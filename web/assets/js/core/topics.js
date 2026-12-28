@@ -16,6 +16,11 @@ export const TOPICS = Object.freeze([
   { id: 'wildcard', title: 'Endless wildcard masks', about: 'Wildcard masks and the ACL and OSPF lines that use them.' },
   { id: 'numbers', title: 'Endless binary and hex', about: 'Binary, decimal and hexadecimal, both ways, and powers of two.' },
   { id: 'routing', title: 'Endless route selection', about: 'Administrative distance, longest match, OSPF cost and the EIGRP metric.' },
+  {
+    id: 'four-operations',
+    title: 'Endless four operations',
+    about: 'Whole numbers from the ground up: places, rounding, adding, subtracting, multiplying, dividing, what comes first, and questions from real life.',
+  },
   { id: 'arithmetic', title: 'Endless arithmetic', about: 'Order of operations, negative numbers, percentages, fractions and powers.' },
   {
     id: 'equations',

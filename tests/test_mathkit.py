@@ -2442,6 +2442,88 @@ def check_whole_numbers(kind: str, q: dict, asked: dict | None) -> None:
             assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
 
 
+def check_four_operations(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about the four operations: a line of numbers is worked out, and for the rest, the numbers are tried one after the other."""
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    plain = re.sub(r"(?<=\d),(?=\d{3})", "", prompt)
+    n = [int(v) for v in re.findall(r"\d+", plain)]
+
+    def worked_out(tex: str) -> Fraction:
+        code = re.sub(r"\\sqrt\{(\d+)\}", lambda m: str(first(lambda r: r * r == int(m[1]))), tex)
+        code = code.replace(r"\times", "*").replace(r"\div", "/").replace("^", "**")
+        return Fraction(eval(re.sub(r"\d+", r"Fraction('\g<0>')", code), {"__builtins__": {}, "Fraction": Fraction}))
+
+    def first(fits) -> int:
+        return next(x for x in range(100_000) if fits(x))
+
+    def said(text: str) -> int:
+        small = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+        tens = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+        whole = now = 0
+        for word in text.replace("-", " ").split():
+            if word == "thousand":
+                whole, now = now * 1000, 0
+            else:
+                now = now * 100 if word == "hundred" else now + (small.index(word) if word in small else 20 + 10 * tens.index(word))
+        return whole + now
+
+    def solve() -> int | Fraction:
+        lines = re.findall(r"\$`(.+?)`\$", prompt)
+        if kind == "ops-worth":
+            digit, number = str(n[0]), str(n[1])
+            assert number.count(digit) == 1, prompt
+            return n[1] - int(number.replace(digit, "0"))
+        if kind == "ops-words":
+            return said(re.search(r": (.+)\.", prompt)[1])
+        if kind == "ops-round":
+            unit = {"ten": 10, "hundred": 100, "thousand": 1000}[prompt.split()[-1].strip(".")]
+            return min(range(0, n[0] + unit + 1, unit), key=lambda m: (abs(m - n[0]), -m))
+        if kind == "ops-smallest":
+            unit = {"ten": 10, "hundred": 100, "thousand": 1000}[prompt.split()[-1].strip("?")]
+            return first(lambda x: 2 * abs(x - n[0]) <= unit)
+        if kind == "ops-gap":
+            return first(lambda x: n[0] + x == n[1])
+        if kind in ("ops-missing", "ops-digit"):
+            left, right = lines[0].split("=")
+            return first(lambda x: worked_out(left.replace(r"\square", str(x))) == int(right))
+        if kind == "ops-neighbor":
+            left, right = lines[0].split("=")
+            assert worked_out(left) == int(right), prompt
+            return worked_out(lines[1])
+        if kind == "ops-box":
+            return worked_out(lines[0]) - sum(n[2:])
+        if kind == "ops-rest":
+            return n[0] % n[1]
+        if kind == "ops-groups":
+            return first(lambda k: k * n[1] >= n[0]) if "trips" in prompt else first(lambda k: (k + 1) * n[1] > n[0])
+        if kind == "ops-back":
+            return first(lambda x: divmod(x, n[0]) == (n[1], n[2]))
+        if kind == "ops-story":
+            if "tickets" in prompt:
+                return sum([n[1]] * n[0]) + n[2]
+            return first(lambda x: x + n[1] * n[2] == n[0]) if "books" in prompt else first(lambda x: x * n[0] + n[2] == n[1])
+        if kind == "ops-time":
+            return first(lambda t: divmod(n[0] * 60 + n[1] + t, 60) == (n[2], n[3]))
+        if kind == "ops-posts":
+            way, gap = (n[0], n[1]) if "both ends" in prompt else (n[1], n[0])
+            return len(range(0, way + ("both ends" in prompt), gap))
+        if kind == "ops-two":
+            found = first(lambda x: x + x + n[1] == n[0])
+            return found + n[1] * ("larger" in prompt)
+        assert prompt == f"$`{lines[0]}`$", prompt
+        return worked_out(lines[0])
+
+    if kind == "ops-largest":
+        values = {k: int(v.replace(",", "")) for k, v in choices.items()}
+        assert values[q["answer"]] == max(values.values()) and len(set(values.values())) == 4, prompt
+        return
+    right = solve()
+    assert Fraction(choices[q["answer"]]) == right, f"{prompt}: {choices[q['answer']]}, not {right}"
+    assert sum(Fraction(v) == right for v in choices.values()) == 1, prompt
+    if asked:
+        assert Fraction(asked["accept"][0]) == right, prompt
+
+
 def check_encryption(kind: str, q: dict, asked: dict | None) -> None:
     """A question about the math behind encryption, checked by trying one number after the other."""
     prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
@@ -3422,6 +3504,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("whl-"):
             check_whole_numbers(kind, q, asked)
+            continue
+        if kind.startswith("ops-"):
+            check_four_operations(kind, q, asked)
             continue
         if kind.startswith("enc-"):
             check_encryption(kind, q, asked)

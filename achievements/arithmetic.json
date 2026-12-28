@@ -1,0 +1,177 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "arithmetic",
+  "title": "Arithmetic from the ground up",
+  "mark": "×",
+  "group": "academy",
+  "order": 99,
+  "achievements": [
+    {
+      "id": "nothing-in-its-place",
+      "name": "Nothing in its place",
+      "tier": "foothold",
+      "about": "You learned why a zero that's worth nothing is needed after all.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar00-ten-digits-are-enough"
+        ]
+      }
+    },
+    {
+      "id": "at-first-glance",
+      "name": "At first glance",
+      "tier": "foothold",
+      "about": "You put numbers in order with a single glance at the right place.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar01-which-one-is-larger"
+        ]
+      }
+    },
+    {
+      "id": "close-enough",
+      "name": "Close enough",
+      "tier": "foothold",
+      "about": "You rounded a number without lying about it.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar02-close-enough"
+        ]
+      }
+    },
+    {
+      "id": "perfect-ten",
+      "name": "Perfect ten",
+      "tier": "foothold",
+      "about": "You fill up the ten first, and the rest is easy.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar03-make-a-ten"
+        ]
+      }
+    },
+    {
+      "id": "carry-on",
+      "name": "Carry on",
+      "tier": "foothold",
+      "about": "You carried a ten to where it belongs.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar04-carry-the-ten"
+        ]
+      }
+    },
+    {
+      "id": "keep-the-change",
+      "name": "Keep the change",
+      "tier": "foothold",
+      "about": "You count up like the person at the till.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar05-how-far-apart"
+        ]
+      }
+    },
+    {
+      "id": "small-change",
+      "name": "Small change",
+      "tier": "foothold",
+      "about": "You broke a ten into ten ones and got across a row of zeros.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar06-take-a-ten-apart"
+        ]
+      }
+    },
+    {
+      "id": "turn-the-tables",
+      "name": "Turn the tables",
+      "tier": "foothold",
+      "about": "You turned a rectangle, and the factors changed places.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar07-rows-and-columns"
+        ]
+      }
+    },
+    {
+      "id": "fifteen-to-go",
+      "name": "Fifteen to go",
+      "tier": "escalation",
+      "about": "You cut the times table down to fifteen facts.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar08-fewer-facts-than-you-think",
+          "arithmetic/ar09-a-zero-at-the-end"
+        ]
+      }
+    },
+    {
+      "id": "four-boxes",
+      "name": "Four boxes",
+      "tier": "escalation",
+      "about": "You let every part of one number meet every part of the other.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar10-cut-it-into-boxes"
+        ]
+      }
+    },
+    {
+      "id": "last-cookie",
+      "name": "Down to the last cookie",
+      "tier": "foothold",
+      "about": "You shared equally, and you know what to do with the rest.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar11-share-it-out"
+        ]
+      }
+    },
+    {
+      "id": "next-digit-please",
+      "name": "Next digit, please",
+      "tier": "escalation",
+      "about": "You divided a long number digit by digit, and you didn't forget the zero.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar12-digit-by-digit"
+        ]
+      }
+    },
+    {
+      "id": "order-order",
+      "name": "Order, order",
+      "tier": "escalation",
+      "about": "You know who goes first: brackets, powers, times, plus.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar13-what-comes-first",
+          "arithmetic/ar14-the-same-number-again"
+        ]
+      }
+    },
+    {
+      "id": "the-captains-age",
+      "name": "The captain's age",
+      "tier": "escalation",
+      "about": "You turned stories into numbers, and noticed when that's not possible.",
+      "needs": {
+        "lessons": [
+          "arithmetic/ar15-from-words-to-numbers"
+        ]
+      }
+    },
+    {
+      "id": "by-hand",
+      "name": "By hand",
+      "tier": "escalation",
+      "about": "You typed your way through the four operations, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "four-operations": 80
+        }
+      }
+    }
+  ]
+}

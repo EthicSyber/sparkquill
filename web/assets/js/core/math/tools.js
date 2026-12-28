@@ -13,6 +13,7 @@ import * as bs from './bases.js';
 import * as ca from './calculus.js';
 import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
+import * as co from './columns.js';
 import * as cn from './connections.js';
 import * as ct from './counting.js';
 import * as ne from './networks.js';
@@ -2127,6 +2128,14 @@ function units(n) {
 }
 
 const RUN = {
+  places: wholeTool(co.places),
+  words: wholeTool(co.words),
+  compare: wholeTool(co.compare),
+  nearest: wholeTool(co.nearest),
+  column: (t) => explained(co.column(t)),
+  boxes: wholeTool(co.boxes),
+  longdiv: wholeTool(co.longDivision),
+  bysteps: (t) => explained(co.bysteps(t)),
   simplify: shorten,
   decimal: (e, digits = num(10)) => {
     const n = small(digits);
@@ -2528,7 +2537,7 @@ export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name))
 const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests'];
 /** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
 const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate'];
-const TAKES_TREES = new Set([...LOGIC_TOOLS, 'domain', 'asymptotes', ...EQUATIONS]);
+const TAKES_TREES = new Set([...LOGIC_TOOLS, 'domain', 'asymptotes', ...EQUATIONS, 'column', 'bysteps']);
 
 function call(t) {
   const [, name, ...args] = t;
@@ -2603,7 +2612,9 @@ function work(t) {
   const endless = isExpr(v) && (has(v, '#inf') ? v.key !== '#inf' && v.key !== al.NEG_INF.key : isNum(v) && constants(t).includes('inf'));
   if (endless) throw new MathDomainError('Infinity is not a number you can calculate with.', { hint: 'Use it in limit, integrate or sum.' });
   const out = shorten(v);
-  return out instanceof Answer ? out : new Answer(out);
+  const a = out instanceof Answer ? out : new Answer(out);
+  if (!a.steps.length) a.steps = co.inOrder(t) ?? [];
+  return a;
 }
 
 const MAX_PARTS = 4000;

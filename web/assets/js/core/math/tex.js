@@ -15,7 +15,7 @@ const pairs = (text) => Object.fromEntries([...text.matchAll(/(\S+)\s+(\S+)/g)].
 const LETTERS = pairs(`
   alpha α beta β gamma γ delta δ epsilon ε varepsilon ε zeta ζ eta η theta θ iota ι kappa κ lambda λ mu μ nu ν xi ξ pi π rho ρ sigma σ tau τ upsilon υ
   phi φ varphi φ chi χ psi ψ omega ω Gamma Γ Delta Δ Theta Θ Lambda Λ Xi Ξ Pi Π Sigma Σ Phi Φ Psi Ψ Omega Ω infty ∞ emptyset ∅ varnothing ∅ partial ∂
-  nabla ∇ triangle △ ell ℓ aleph ℵ hbar ℏ Re ℜ Im ℑ`);
+  nabla ∇ triangle △ square □ ell ℓ aleph ℵ hbar ℏ Re ℜ Im ℑ`);
 const SIGNS = pairs(`
   cdot ⋅ times × div ÷ pm ± mp ∓ ast ∗ circ ∘ bullet ∙ oplus ⊕ otimes ⊗ le ≤ leq ≤ ge ≥ geq ≥ ne ≠ neq ≠ approx ≈ equiv ≡ sim ∼ simeq ≃ cong ≅ propto
   ∝ ll ≪ gg ≫ mid ∣ nmid ∤ parallel ∥ perp ⊥ to → rightarrow → leftarrow ← leftrightarrow ↔ Rightarrow ⇒ implies ⟹ Leftarrow ⇐ Leftrightarrow ⇔ iff ⟺

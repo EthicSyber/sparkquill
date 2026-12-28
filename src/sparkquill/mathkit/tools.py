@@ -19,6 +19,7 @@ from . import bases as bs
 from . import calculus as ca
 from . import chance as pr
 from . import conics
+from . import columns as co
 from . import connections as cn
 from . import counting as ct
 from . import data as da
@@ -2694,7 +2695,7 @@ class Tool:
 
 #: Subjects in the order people learn them.
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
-          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption")
+          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption", "Arithmetic")
 
 
 def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
@@ -2702,6 +2703,14 @@ def _t(topic: int, call: str, about: str, example: str, run: Callable, least: in
 
 
 TOOLS = (
+    _t(13, "places(number)", "What each digit of a whole number is worth.", "places(40507)", _whole(co.places), 1),
+    _t(13, "words(number)", "A whole number in words.", "words(1200034)", _whole(co.words), 1),
+    _t(13, "compare(a, b)", "Which of two numbers is larger, and why.", "compare(4507, 4570)", _whole(co.compare), 2),
+    _t(13, "nearest(number, unit)", "A number rounded to the nearest ten, hundred or any other unit.", "nearest(3472, 100)", _whole(co.nearest), 2),
+    _t(13, "column(calculation)", "A sum, a difference, a product or a division by hand, digit by digit.", "column(5204 - 1768)", lambda t: Answer(*co.column(t)), 1),
+    _t(13, "boxes(a, b)", "A product in boxes: tens times tens, tens times ones and so on.", "boxes(23, 14)", _whole(co.boxes), 2),
+    _t(13, "longdiv(a, b)", "Long division, with the rest.", "longdiv(7384, 6)", _whole(co.long_division), 2),
+    _t(13, "bysteps(calculation)", "One operation at a time, in the right order.", "bysteps(20 - 2*(1 + 3)^2/4)", lambda t: Answer(*co.bysteps(t)), 1),
     _t(0, "simplify(expression)", "The shortest form SparkQuill knows.", "simplify(sqrt(12) + sqrt(27))", t_simplify, 1),
     _t(0, "decimal(number, figures)", "A number as a decimal.", "decimal(pi, 12)", t_decimal, 1, 2),
     _t(0, "scientific(number, figures)", "A number in scientific notation.", "scientific(0.00042)", t_scientific, 1, 2),
@@ -3092,7 +3101,7 @@ def _call(t) -> Answer:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
     if tool.name not in EQUATIONS and dq.has_marks(t):
         raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
-    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS):
+    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps"):
         out = tool.run(*t[2:])
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])
@@ -3278,6 +3287,7 @@ def _work(t) -> Answer:
             raise MathDomainError("Infinity is not a number you can calculate with.", hint="Use it in limit, integrate or sum.")
         a = t_simplify(v)
         a = a if isinstance(a, Answer) else Answer(a)
+        a.steps = a.steps or co.in_order(t) or []
     return a
 
 

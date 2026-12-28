@@ -1,6 +1,78 @@
 /** The math tools. Written by scripts/make_fixtures.py from src/sparkquill/mathkit/tools.py: change that file instead. */
 export const TOOLS = [
   {
+    "name": "places",
+    "call": "places(number)",
+    "topic": "Arithmetic",
+    "about": "What each digit of a whole number is worth.",
+    "example": "places(40507)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "words",
+    "call": "words(number)",
+    "topic": "Arithmetic",
+    "about": "A whole number in words.",
+    "example": "words(1200034)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "compare",
+    "call": "compare(a, b)",
+    "topic": "Arithmetic",
+    "about": "Which of two numbers is larger, and why.",
+    "example": "compare(4507, 4570)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "nearest",
+    "call": "nearest(number, unit)",
+    "topic": "Arithmetic",
+    "about": "A number rounded to the nearest ten, hundred or any other unit.",
+    "example": "nearest(3472, 100)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "column",
+    "call": "column(calculation)",
+    "topic": "Arithmetic",
+    "about": "A sum, a difference, a product or a division by hand, digit by digit.",
+    "example": "column(5204 - 1768)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "boxes",
+    "call": "boxes(a, b)",
+    "topic": "Arithmetic",
+    "about": "A product in boxes: tens times tens, tens times ones and so on.",
+    "example": "boxes(23, 14)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "longdiv",
+    "call": "longdiv(a, b)",
+    "topic": "Arithmetic",
+    "about": "Long division, with the rest.",
+    "example": "longdiv(7384, 6)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "bysteps",
+    "call": "bysteps(calculation)",
+    "topic": "Arithmetic",
+    "about": "One operation at a time, in the right order.",
+    "example": "bysteps(20 - 2*(1 + 3)^2/4)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "simplify",
     "call": "simplify(expression)",
     "topic": "Numbers",

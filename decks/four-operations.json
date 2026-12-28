@@ -1,0 +1,792 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "four-operations",
+  "title": "The four operations",
+  "description": "Places and rounding, adding, subtracting, multiplying and dividing, in your head and on paper, what comes first, and questions from real life. You type every answer.",
+  "tags": [
+    "arithmetic"
+  ],
+  "questions": [
+    {
+      "id": "place-worth",
+      "type": "command",
+      "prompt": "What's the 6 worth in 46,205?",
+      "accept": [
+        "6000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "It stands in the thousands place."
+    },
+    {
+      "id": "place-expanded",
+      "type": "command",
+      "prompt": "Which number is $`70000 + 300 + 9`$?",
+      "accept": [
+        "70309"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are no thousands and no tens, so zeros hold these places."
+    },
+    {
+      "id": "place-words",
+      "type": "command",
+      "prompt": "Write with digits: two million forty thousand six.",
+      "accept": [
+        "2040006"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "The groups of three are 2, 040 and 006."
+    },
+    {
+      "id": "place-tens",
+      "type": "command",
+      "prompt": "How many tens are there in 3,850, all in all?",
+      "accept": [
+        "385"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The 3 thousands are 300 tens, the 8 hundreds are 80 tens, and there are 5 more."
+    },
+    {
+      "id": "place-zero",
+      "type": "command",
+      "prompt": "You put a 0 between the two digits of 58. By how much does the number grow?",
+      "accept": [
+        "450"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "It becomes 508. The 5 is worth 500 now, not 50."
+    },
+    {
+      "id": "place-largest",
+      "type": "command",
+      "prompt": "What's the largest number with four digits that are all different?",
+      "accept": [
+        "9876"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "The largest digit goes to the place that's worth the most."
+    },
+    {
+      "id": "place-smallest",
+      "type": "command",
+      "prompt": "What's the smallest number that you can write with the digits 7, 0, 2 and 4, each used once, without a 0 at the front?",
+      "accept": [
+        "2047"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "2 is the smallest digit that can stand at the front."
+    },
+    {
+      "id": "round-hundred",
+      "type": "command",
+      "prompt": "Round 6,849 to the nearest hundred.",
+      "accept": [
+        "6800"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the 4 in the tens place. The 9 doesn't matter."
+    },
+    {
+      "id": "round-over",
+      "type": "command",
+      "prompt": "Round 7,962 to the nearest hundred.",
+      "accept": [
+        "8000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "It lies between 7,900 and 8,000, and it's closer to 8,000."
+    },
+    {
+      "id": "round-thousand",
+      "type": "command",
+      "prompt": "Round 24,500 to the nearest thousand.",
+      "accept": [
+        "25000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "It's exactly in the middle, and that goes up."
+    },
+    {
+      "id": "round-smallest",
+      "type": "command",
+      "prompt": "What's the smallest whole number that gives 400 when you round it to the nearest hundred?",
+      "accept": [
+        "350"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "350 is in the middle between 300 and 400, so it goes up."
+    },
+    {
+      "id": "round-many",
+      "type": "command",
+      "prompt": "How many whole numbers give 60 when you round them to the nearest ten?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "advanced",
+      "explanation": "55, 56 and so on, up to 64."
+    },
+    {
+      "id": "add-ten",
+      "type": "command",
+      "prompt": "$`67 + 8`$",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "3 to 70, and 5 more."
+    },
+    {
+      "id": "add-friends",
+      "type": "command",
+      "prompt": "$`26 + 17 + 4 + 3`$",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "$`26 + 4 = 30`$ and $`17 + 3 = 20`$"
+    },
+    {
+      "id": "add-almost",
+      "type": "command",
+      "prompt": "$`57 + 99`$",
+      "accept": [
+        "156"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "57 plus 100, less 1."
+    },
+    {
+      "id": "add-columns",
+      "type": "command",
+      "prompt": "$`784 + 658`$",
+      "accept": [
+        "1442"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The ones are 12, the tens $`8 + 5 + 1 = 14`$, and the hundreds $`7 + 6 + 1 = 14`$."
+    },
+    {
+      "id": "add-long",
+      "type": "command",
+      "prompt": "$`18906 + 7457 + 89`$",
+      "accept": [
+        "26452"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The ones are 22, so you carry a 2."
+    },
+    {
+      "id": "add-gap",
+      "type": "command",
+      "prompt": "How far is it from 364 to 1,000?",
+      "accept": [
+        "636"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "6 to 370, 30 to 400, and 600 to 1,000."
+    },
+    {
+      "id": "add-digit",
+      "type": "command",
+      "prompt": "Which digit is missing? $`3\\square7 + 265 = 632`$",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "$`7 + 5 = 12`$, so 1 is carried, and the tens have to make 13: $`6 + 6 + 1`$."
+    },
+    {
+      "id": "add-row",
+      "type": "command",
+      "prompt": "$`1 + 2 + 3 + \\ldots + 20`$",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "advanced",
+      "explanation": "Pair the first with the last: ten pairs, each of them 21."
+    },
+    {
+      "id": "sub-close",
+      "type": "command",
+      "prompt": "$`803 - 796`$",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 4 to 800, and 3 more."
+    },
+    {
+      "id": "sub-almost",
+      "type": "command",
+      "prompt": "$`83 - 29`$",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "83 minus 30, and 1 back."
+    },
+    {
+      "id": "sub-columns",
+      "type": "command",
+      "prompt": "$`931 - 457`$",
+      "accept": [
+        "474"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "$`11 - 7`$, then $`12 - 5`$, then $`8 - 4`$"
+    },
+    {
+      "id": "sub-zeros",
+      "type": "command",
+      "prompt": "$`6000 - 2345`$",
+      "accept": [
+        "3655"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The zeros become 9, 9 and 10. Or take $`5999 - 2344`$."
+    },
+    {
+      "id": "sub-missing",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\square - 48 = 75`$",
+      "accept": [
+        "123"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the minus with a plus."
+    },
+    {
+      "id": "sub-other",
+      "type": "command",
+      "prompt": "Which number is missing? $`210 - \\square = 135`$",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 135 to 210."
+    },
+    {
+      "id": "sub-years",
+      "type": "command",
+      "prompt": "The first people walked on the Moon in 1969. How many years later was the year 2025?",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "31 to the year 2000, and 25 more."
+    },
+    {
+      "id": "sub-both",
+      "type": "command",
+      "prompt": "The difference of two numbers is 40. Both of them grow by 7. What's the difference now?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "Both move the same way, so the distance stays the same."
+    },
+    {
+      "id": "sub-one",
+      "type": "command",
+      "prompt": "The difference of two numbers is 40. Only the smaller one grows by 7. What's the difference now?",
+      "accept": [
+        "33"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The smaller one moves closer."
+    },
+    {
+      "id": "mul-table",
+      "type": "command",
+      "prompt": "$`7 \\times 6`$",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`5 \\times 6 + 2 \\times 6 = 30 + 12`$"
+    },
+    {
+      "id": "mul-nine",
+      "type": "command",
+      "prompt": "$`9 \\times 8`$",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`80 - 8`$"
+    },
+    {
+      "id": "mul-neighbor",
+      "type": "command",
+      "prompt": "$`12 \\times 7 = 84`$. What's $`13 \\times 7`$?",
+      "accept": [
+        "91"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One more 7."
+    },
+    {
+      "id": "mul-zeros",
+      "type": "command",
+      "prompt": "$`400 \\times 70`$",
+      "accept": [
+        "28000"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`4 \\times 7 = 28`$, and three zeros."
+    },
+    {
+      "id": "mul-friends",
+      "type": "command",
+      "prompt": "$`4 \\times 17 \\times 25`$",
+      "accept": [
+        "1700"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\times 25 = 100`$"
+    },
+    {
+      "id": "mul-digit",
+      "type": "command",
+      "prompt": "$`8 \\times 57`$",
+      "accept": [
+        "456"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`400 + 56`$"
+    },
+    {
+      "id": "mul-boxes",
+      "type": "command",
+      "prompt": "$`34 \\times 26`$",
+      "accept": [
+        "884"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`600 + 80 + 180 + 24`$, or $`204 + 680`$"
+    },
+    {
+      "id": "mul-almost",
+      "type": "command",
+      "prompt": "$`98 \\times 15`$",
+      "accept": [
+        "1470"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`100 \\times 15 - 2 \\times 15`$"
+    },
+    {
+      "id": "mul-inner",
+      "type": "command",
+      "prompt": "$`403 \\times 207`$",
+      "accept": [
+        "83421"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "advanced",
+      "explanation": "$`403 \\times 7 = 2821`$ and $`403 \\times 200 = 80600`$"
+    },
+    {
+      "id": "mul-seats",
+      "type": "command",
+      "prompt": "A plane has 28 rows with 6 seats each. How many seats are that?",
+      "accept": [
+        "168"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`28 \\times 6 = 120 + 48`$"
+    },
+    {
+      "id": "mul-double",
+      "type": "command",
+      "prompt": "One factor of a product doubles, and the other one becomes 5 times as large. How many times as large is the product?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\times 5`$: the rectangle grows in both directions."
+    },
+    {
+      "id": "div-table",
+      "type": "command",
+      "prompt": "$`56 \\div 8`$",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`8 \\times 7 = 56`$"
+    },
+    {
+      "id": "div-zeros",
+      "type": "command",
+      "prompt": "$`4200 \\div 60`$",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "The same as $`420 \\div 6`$."
+    },
+    {
+      "id": "div-rest",
+      "type": "command",
+      "prompt": "What's the rest of $`59 \\div 7`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`7 \\times 8 = 56`$"
+    },
+    {
+      "id": "div-long",
+      "type": "command",
+      "prompt": "$`952 \\div 7`$",
+      "accept": [
+        "136"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "9, then 25, then 42."
+    },
+    {
+      "id": "div-inner",
+      "type": "command",
+      "prompt": "$`4836 \\div 12`$",
+      "accept": [
+        "403"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "48, then 3 with a 0 in the answer, then 36."
+    },
+    {
+      "id": "div-two",
+      "type": "command",
+      "prompt": "$`1798 \\div 29`$",
+      "accept": [
+        "62"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "advanced",
+      "explanation": "$`6 \\times 29 = 174`$, 5 is left, and $`58 = 2 \\times 29`$."
+    },
+    {
+      "id": "div-bus",
+      "type": "command",
+      "prompt": "130 people go on a trip, and a bus takes 48 of them. How many buses do they need?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Two buses take only 96."
+    },
+    {
+      "id": "div-back",
+      "type": "command",
+      "prompt": "A number divided by 9 is 12, with the rest 5. What's the number?",
+      "accept": [
+        "113"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`9 \\times 12 + 5`$"
+    },
+    {
+      "id": "div-largest",
+      "type": "command",
+      "prompt": "You divide a number by 13. What's the largest rest that's possible?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "With 13, it would fit once more."
+    },
+    {
+      "id": "div-missing",
+      "type": "command",
+      "prompt": "Which number is missing? $`144 \\div \\square = 9`$",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`144 \\div 9`$"
+    },
+    {
+      "id": "order-times",
+      "type": "command",
+      "prompt": "$`40 - 6 \\times 5`$",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "$`40 - 30`$"
+    },
+    {
+      "id": "order-brackets",
+      "type": "command",
+      "prompt": "$`(30 - 4) \\times 5`$",
+      "accept": [
+        "130"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "$`26 \\times 5`$"
+    },
+    {
+      "id": "order-left",
+      "type": "command",
+      "prompt": "$`36 \\div 6 \\times 3`$",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "From left to right: $`6 \\times 3`$."
+    },
+    {
+      "id": "order-minus",
+      "type": "command",
+      "prompt": "$`50 - 20 - 5 + 10`$",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "From left to right: 30, 25, 35."
+    },
+    {
+      "id": "order-power",
+      "type": "command",
+      "prompt": "$`3 \\times 2^4`$",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The power first: $`3 \\times 16`$."
+    },
+    {
+      "id": "order-all",
+      "type": "command",
+      "prompt": "$`60 - (2 + 3)^2 \\times 2`$",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "intermediate",
+      "explanation": "$`60 - 25 \\times 2 = 60 - 50`$"
+    },
+    {
+      "id": "order-bar",
+      "type": "command",
+      "prompt": "$`\\frac{50 - 8}{2 + 5}`$",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "intermediate",
+      "explanation": "The bar works like brackets: $`42 \\div 7`$."
+    },
+    {
+      "id": "order-root",
+      "type": "command",
+      "prompt": "$`\\sqrt{64} + 6^2`$",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "$`8 + 36`$"
+    },
+    {
+      "id": "order-nested",
+      "type": "command",
+      "prompt": "$`100 - 3 \\times (2 + 4 \\times (9 - 2))`$",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "advanced",
+      "explanation": "$`9 - 2 = 7`$, $`2 + 28 = 30`$, $`100 - 90`$"
+    },
+    {
+      "id": "words-less",
+      "type": "command",
+      "prompt": "Kim has 23 books. That's 9 more than Ali has. How many does Ali have?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "entry",
+      "explanation": "Kim has more, so it's $`23 - 9`$."
+    },
+    {
+      "id": "words-price",
+      "type": "command",
+      "prompt": "You buy 6 notebooks for 3 euros each and a bag for 25 euros. How many euros do you pay?",
+      "accept": [
+        "43"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 3 + 25`$"
+    },
+    {
+      "id": "words-minutes",
+      "type": "command",
+      "prompt": "A film starts at 19:45 and ends at 22:10. How many minutes long is it?",
+      "accept": [
+        "145"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "entry",
+      "explanation": "15 to 20:00, 120 to 22:00, and 10 more."
+    },
+    {
+      "id": "words-share",
+      "type": "command",
+      "prompt": "Four friends win 1,000 euros. They spend 280 of it together and share the rest equally. How many euros does each one get?",
+      "accept": [
+        "180"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`(1000 - 280) \\div 4`$"
+    },
+    {
+      "id": "words-trees",
+      "type": "command",
+      "prompt": "Trees stand along a road that's 200 meters long, one every 20 meters, also at both ends. How many trees are there?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`200 \\div 20 = 10`$ gaps, and one tree more than gaps."
+    },
+    {
+      "id": "words-two",
+      "type": "command",
+      "prompt": "Two numbers add up to 74, and one is 12 more than the other. What's the larger one?",
+      "accept": [
+        "43"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Without the 12, two equal parts are left: $`62 \\div 2 = 31`$. The larger one has the 12, too."
+    }
+  ]
+}

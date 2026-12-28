@@ -288,7 +288,11 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 
 - ✅ **Math tools and objects** (v2.18.0): exact numbers, equations with steps, calculus, matrices, statistics and more, the same in Python and in the browser; formulas, answers marked as math, graphs you can move, endless practice, and every math error on `SparkQuillError`
 - ✅ **Algebra, unit 1: solving equations** (v2.19.0): 11 lessons, a lesson quiz and a deck with typed answers, the first unit of the Mathematics school in the Academy
-- ⬜ **Before algebra**: whole numbers, fractions, decimals, negative numbers, ratios and percentages
+- ✅ **Arithmetic, unit 1: whole numbers** (v2.72.0): 16 lessons, from the place of a digit to questions in words, a deck with typed answers, endless practice, and eight math tools that calculate by hand
+- ⬜ **Arithmetic, unit 2**: fractions
+- ⬜ **Arithmetic, unit 3**: decimals
+- ⬜ **Arithmetic, unit 4**: negative numbers
+- ⬜ **Arithmetic, unit 5**: ratios and percentages
 - ✅ **Algebra, unit 2: lines and systems** (v2.20.0): 10 lessons, from points on a plane to two unknowns in words, and a deck with typed answers
 - ✅ **Algebra, unit 3: inequalities** (v2.21.0): 8 lessons, from the four signs to systems of inequalities, with absolute values and number lines, and a deck with typed answers
 - ✅ **Algebra, unit 4: powers and roots** (v2.22.0): 9 lessons, from what a power is to growth and decay, and a deck with typed answers

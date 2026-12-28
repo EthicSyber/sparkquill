@@ -22,7 +22,7 @@ LETTERS = {
     "iota": "ι", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ", "sigma": "σ", "tau": "τ",
     "upsilon": "υ", "phi": "φ", "varphi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω", "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ",
     "Lambda": "Λ", "Xi": "Ξ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω", "infty": "∞", "emptyset": "∅",
-    "varnothing": "∅", "partial": "∂", "nabla": "∇", "triangle": "△", "ell": "ℓ", "aleph": "ℵ", "hbar": "ℏ", "Re": "ℜ", "Im": "ℑ",
+    "varnothing": "∅", "partial": "∂", "nabla": "∇", "triangle": "△", "square": "□", "ell": "ℓ", "aleph": "ℵ", "hbar": "ℏ", "Re": "ℜ", "Im": "ℑ",
 }
 SIGNS = {
     "cdot": "⋅", "times": "×", "div": "÷", "pm": "±", "mp": "∓", "ast": "∗", "circ": "∘", "bullet": "∙", "oplus": "⊕", "otimes": "⊗",

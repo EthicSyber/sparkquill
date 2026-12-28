@@ -49,6 +49,7 @@ TOPICS = (
     Topic("wildcard", "Endless wildcard masks", "Wildcard masks and the ACL and OSPF lines that use them."),
     Topic("numbers", "Endless binary and hex", "Binary, decimal and hexadecimal, both ways, and powers of two."),
     Topic("routing", "Endless route selection", "Administrative distance, longest match, OSPF cost and the EIGRP metric."),
+    Topic("four-operations", "Endless four operations", "Whole numbers from the ground up: places, rounding, adding, subtracting, multiplying, dividing, what comes first, and questions from real life.", "math"),
     Topic("arithmetic", "Endless arithmetic", "Order of operations, negative numbers, percentages, fractions and powers.", "math"),
     Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
@@ -9582,6 +9583,312 @@ def _enc_proof(rng: Rng) -> Made:
     return _rest_is(f"In a proof without telling, the order is {q}, the secret {_f(f'x = {x}')}, and the random number {_f(f'r = {r}')}. The question is {_f(f'c = {c}')}. What's the answer {_f('s = r + cx')}, from 0 to {q - 1}?", right, [c * x % q, (r + x) % q, q - right, right + 1, (r + c) % q], f"{_f(f'{r} + {c} {DOT} {x} = {v} = {_as_division(v, q)}')}")
 
 
+TIMES = "\\times"
+SMALL_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
+               "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")
+TEN_WORDS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+
+
+def _with_comma(n: int) -> str:
+    return f"{n:,}"
+
+
+def _in_words(n: int) -> str:
+    """A number below a million, in words."""
+    if n >= 1000:
+        return f"{_in_words(n // 1000)} thousand" + (f" {_in_words(n % 1000)}" if n % 1000 else "")
+    if n >= 100:
+        return f"{SMALL_WORDS[n // 100]} hundred" + (f" {_in_words(n % 100)}" if n % 100 else "")
+    return SMALL_WORDS[n] if n < 20 else TEN_WORDS[n // 10] + (f"-{SMALL_WORDS[n % 10]}" if n % 10 else "")
+
+
+def _rounded(n: int, unit: int) -> int:
+    return (n + unit // 2) // unit * unit
+
+
+def _ops_worth(rng: Rng) -> Made:
+    digits = rng.shuffled(range(10))[:rng.int(4, 6)]
+    if not digits[0]:
+        digits = digits[::-1]
+    at = rng.int(0, len(digits) - 2)
+    d, zeros = digits[at], len(digits) - 1 - at
+    if not d:
+        return _ops_worth(rng)
+    n = int("".join(map(str, digits)))
+    right = d * 10 ** zeros
+    return _rest_is(f"What's the {d} worth in {_with_comma(n)}?", right, [d, right // 10, right * 10, n // 10 ** zeros], f"Count the places from the right: 1, 10, 100 and so on. The {d} stands where each one counts {_with_comma(10 ** zeros)}.")
+
+
+def _ops_words(rng: Rng) -> Made:
+    n = rng.int(1, 99) * 1000 + rng.pick((rng.int(1, 9), rng.int(10, 99), rng.int(1, 9) * 100, rng.int(1, 9) * 100 + rng.int(1, 9)))
+    front, back = n // 1000, n % 1000
+    return _rest_is(f"Write with digits: {_in_words(n)}.", n, [int(f"{front}{back}"), front * 10000 + back, int(f"{front}{back:02}"), front * 100 + back, n * 10],
+                    f"There are {front} thousands, and the group behind them always has three digits: {back:03}.")
+
+
+def _ops_largest(rng: Rng) -> Made:
+    a, b, c = rng.shuffled(range(1, 10))[:3]
+    a, b, c = sorted((a, b, c), reverse=True)
+    front = rng.int(1, 9)
+    row = [front * 1000 + int(f"{x}{y}{z}") for x, y, z in ((a, 0, b), (b, a, c), (c, a, b), (0, a, b))]
+    return {"prompt": "Which of these numbers is the largest?", "right": _with_comma(row[0]), "wrong": [_with_comma(n) for n in row[1:]],
+            "why": f"They all start with {front} thousand, so the hundreds decide, and {a} is the largest one."}
+
+
+def _ops_round(rng: Rng) -> Made:
+    unit = rng.pick((10, 100, 100, 1000))
+    n = rng.int(unit + 1, 99 * unit)
+    if n % unit == 0:
+        return _ops_round(rng)
+    name = {10: "ten", 100: "hundred", 1000: "thousand"}[unit]
+    right, down = _rounded(n, unit), n // unit * unit
+    digit = n // (unit // 10) % 10
+    return _rest_is(f"Round {_with_comma(n)} to the nearest {name}.", right, [down, down + unit, _rounded(n, unit // 10) if unit > 10 else down + 5, right + unit, right // 10],
+                    f"Look at the digit to the right of that place: {digit}. So it goes {'up' if digit > 4 else 'down'}.")
+
+
+def _ops_smallest(rng: Rng) -> Made:
+    unit = rng.pick((10, 100, 1000))
+    n = rng.int(2, 60) * unit
+    name = {10: "ten", 100: "hundred", 1000: "thousand"}[unit]
+    right = n - unit // 2
+    return _rest_is(f"What's the smallest whole number that gives {_with_comma(n)} when you round it to the nearest {name}?", right, [right + 1, right - 1, n - unit, n],
+                    f"The middle between {_with_comma(n - unit)} and {_with_comma(n)} is {_with_comma(right)}, and it goes up.")
+
+
+def _ops_ten(rng: Rng) -> Made:
+    a, b = rng.int(1, 9) * 10 + rng.int(5, 9), rng.int(5, 9)
+    if a % 10 + b <= 10:
+        return _ops_ten(rng)
+    to = 10 - a % 10
+    return _rest_is(_f(f"{a} + {b}"), a + b, [a + b - 10, a + b + 10, a + b + 1, a + b - 1], f"{to} to the next ten, {a + to}, and {b - to} more.")
+
+
+def _ops_add(rng: Rng) -> Made:
+    a, b = rng.int(125, 989), rng.int(125, 989)
+    if a % 10 + b % 10 < 10 and a % 100 + b % 100 < 100:
+        return _ops_add(rng)
+    ones, rest = a % 10 + b % 10, a % 100 + b % 100
+    return _rest_is(_f(f"{a} + {b}"), a + b, [a + b - 10, a + b - 100, a + b + 10, a + b - 110],
+                    f"The ones make {ones}{', so carry 1' if ones > 9 else ''}. The tens make {rest // 10}{', so carry 1' if rest > 99 else ''}. The hundreds make {(a + b) // 100}.")
+
+
+def _ops_friends(rng: Rng) -> Made:
+    a, b = rng.int(1, 9), rng.int(1, 9)
+    if a == b or a + b == 10:
+        return _ops_friends(rng)
+    p, q = rng.int(1, 4) * 10, rng.int(1, 4) * 10
+    row = [p + a, q + b, 10 - a, 10 - b]
+    s = sum(row)
+    return _rest_is(_f(" + ".join(map(str, row))), s, [s - 10, s + 10, s - 1, s + 2], f"Look for friends: {_f(f'{row[0]} + {row[2]} = {p + 10}')} and {_f(f'{row[1]} + {row[3]} = {q + 10}')}.")
+
+
+def _ops_gap(rng: Rng) -> Made:
+    goal = rng.pick((100, 1000))
+    a = rng.int(11, 89) if goal == 100 else rng.int(101, 989)
+    if a % 10 == 0:
+        return _ops_gap(rng)
+    right = goal - a
+    return _rest_is(f"How far is it from {a} to {_with_comma(goal)}?", right, [right + 10, right + goal // 10, right - 10, right + 1], f"Go up in steps: first {10 - a % 10} to {a + 10 - a % 10}, then on to {_with_comma(goal)}.")
+
+
+def _ops_close(rng: Rng) -> Made:
+    middle = rng.int(2, 20) * 100
+    up, down = rng.int(1, 9), rng.int(1, 9)
+    return _rest_is(_f(f"{middle + up} - {middle - down}"), up + down, [abs(up - down), up + down + 10, 100 + up - down, up + down + 100], f"They're close together, so count up: {down} to {_with_comma(middle)}, and {up} more.")
+
+
+def _ops_subtract(rng: Rng) -> Made:
+    a, b = rng.int(301, 989), rng.int(118, 689)
+    if a - b < 20 or a % 10 >= b % 10 or a % 10 == 9:
+        return _ops_subtract(rng)
+    d = a - b
+    turned = sum(abs(a // u % 10 - b // u % 10) * u for u in (1, 10, 100))
+    return _rest_is(_f(f"{a} - {b}"), d, [turned, d + 10, d + 100, d - 10], f"{a % 10} is less than {b % 10}, so take a ten apart: {_f(f'{a % 10 + 10} - {b % 10} = {d % 10}')}. Check it with {_f(f'{d} + {b} = {a}')}.")
+
+
+def _ops_missing(rng: Rng) -> Made:
+    a, x, shape = rng.int(12, 89), rng.int(12, 89), rng.int(0, 2)
+    asked = (f"\\square + {a} = {x + a}", f"\\square - {a} = {x}", f"{x + a} - \\square = {x}")[shape]
+    right = (x, x + a, a)[shape]
+    why = (f"Plus is undone by minus: {_f(f'{x + a} - {a}')}.", f"Minus is undone by plus: {_f(f'{x} + {a}')}.", f"It's the distance from {x} to {x + a}.")[shape]
+    return _rest_is(f"Which number is missing? {_f(asked)}", right, [(x + 2 * a, abs(x - a), 2 * x + a)[shape], right + 10, right - 10, right + 1], why)
+
+
+def _ops_digit(rng: Rng) -> Made:
+    d, a, b, c = rng.int(1, 8), rng.int(1, 9), rng.int(1, 9), rng.int(1, 9)
+    if a + b < 10:
+        return _ops_digit(rng)
+    s = 10 * d + a + 10 * c + b
+    return _rest_is(f"Which digit is missing? {_f(f'{chr(92)}square{a} + {10 * c + b} = {s}')}", d, [d + 1, d - 1, abs(s // 10 - 2 * c), s % 10],
+                    f"The ones make {a + b}, so 1 is carried. The tens have to make {s // 10}, and {_f(f'{s // 10} - {c} - 1 = {d}')}.")
+
+
+def _ops_table(rng: Rng) -> Made:
+    a, b = rng.pick((3, 4, 6, 7, 8, 9)), rng.pick((4, 6, 7, 8, 9))
+    low, high = min(a, b), max(a, b)
+    why = f"Ten times less one: {_f(f'{10 * low} - {low}')}." if high == 9 else f"Start with five: {_f(f'5 {TIMES} {low} + {high - 5} {TIMES} {low} = {5 * low} + {(high - 5) * low}')}." if high > 5 else f"Double {2 * low}."
+    return _rest_is(_f(f"{a} {TIMES} {b}"), a * b, [a * b + a, a * b - b, (a + 1) * (b + 1), a * b + 2, a + b], why)
+
+
+def _ops_neighbor(rng: Rng) -> Made:
+    a, b, up = rng.int(12, 48), rng.int(3, 9), rng.int(0, 1)
+    p, c = a * b, a + 1 if up else a - 1
+    return _rest_is(f"{_f(f'{a} {TIMES} {b} = {p}')}. What's {_f(f'{c} {TIMES} {b}')}?", c * b, [p + 1 if up else p - 1, 2 * p - c * b, p + a, c * b + 10], f"One {b} {'more' if up else 'less'}: {_f(f'''{p} {'+' if up else '-'} {b}''')}.")
+
+
+def _ops_zeros(rng: Rng) -> Made:
+    a, b, i, j = rng.int(2, 9), rng.int(2, 9), rng.int(1, 3), rng.int(1, 2)
+    right = a * b * 10 ** (i + j)
+    return _rest_is(_f(f"{a * 10 ** i} {TIMES} {b * 10 ** j}"), right, [right // 10, right * 10, (a + b) * 10 ** (i + j), right * 100], f"{_f(f'{a} {TIMES} {b} = {a * b}')}, and {i + j} zeros come on top.")
+
+
+def _ops_almost(rng: Rng) -> Made:
+    around, off, b = rng.pick((20, 30, 50, 100, 100)), rng.pick((-2, -1, 1)), rng.int(3, 19)
+    right = (around + off) * b
+    return _rest_is(_f(f"{around + off} {TIMES} {b}"), right, [around * b + off, around * b, around * b - off * b, right + 10], f"Take the round number and correct it: {_f(f'''{around} {TIMES} {b} {'+' if off > 0 else '-'} {abs(off) * b} = {right}''')}.")
+
+
+def _ops_multiply(rng: Rng) -> Made:
+    a, b = rng.int(13, 79), rng.int(13, 79)
+    if a % 10 == 0 or b % 10 == 0:
+        return _ops_multiply(rng)
+    ones, tens = a * (b % 10), a * (b - b % 10)
+    return _rest_is(_f(f"{a} {TIMES} {b}"), a * b, [(a // 10) * (b // 10) * 100 + (a % 10) * (b % 10), ones + tens // 10, a * b + 10, a * b - 100], f"{_f(f'{a} {TIMES} {b % 10} = {ones}')} and {_f(f'{a} {TIMES} {b - b % 10} = {tens}')}. Add them.")
+
+
+def _ops_box(rng: Rng) -> Made:
+    a, b, c, d = rng.int(2, 9), rng.int(2, 9), rng.int(2, 9), rng.int(2, 9)
+    boxes = [100 * a * c, 10 * b * c, 10 * a * d, b * d]
+    at = rng.int(0, 3)
+    one, two = ((10 * a, 10 * c), (b, 10 * c), (10 * a, d), (b, d))[at]
+    shown = ", ".join(_with_comma(v) for i, v in enumerate(boxes) if i != at)
+    right = boxes[at]
+    return _rest_is(f"You cut {_f(f'{10 * a + b} {TIMES} {10 * c + d}')} into four boxes at the tens. Three of them are {shown}. What's the fourth one?", right, [right * 10, right // 10, one + two, right + 10],
+                    f"It's {_f(f'{one} {TIMES} {two}')}. Every part of one number meets every part of the other.")
+
+
+def _ops_divide(rng: Rng) -> Made:
+    a, b = rng.int(3, 9), rng.int(6, 24)
+    n = a * b
+    more = f"Split it: {_f(f'{10 * a} {OVER} {a} = 10')}, and {_f(f'{n - 10 * a} {OVER} {a} = {b - 10}')}." if b > 10 else f"Because {_f(f'{a} {TIMES} {b} = {n}')}."
+    return _rest_is(_f(f"{n} {OVER} {a}"), b, [b + 1, b - 1, b + 10, n - a], more)
+
+
+def _ops_rest(rng: Rng) -> Made:
+    b, q = rng.int(4, 9), rng.int(4, 12)
+    r = rng.int(1, b - 1)
+    n = b * q + r
+    return _rest_is(f"What's the rest of {_f(f'{n} {OVER} {b}')}?", r, [q, b - r, r + b, n % 10, 0], f"{_f(f'{b} {TIMES} {q} = {b * q}')}, and {r} {'is' if r == 1 else 'are'} left.")
+
+
+def _ops_long(rng: Rng) -> Made:
+    b, q = rng.int(3, 9), rng.pick((rng.int(102, 109), rng.int(113, 498)))
+    n = b * q
+    dropped = int(str(q).replace("0", "")) if "0" in str(q) else q + 10
+    return _rest_is(_f(f"{n} {OVER} {b}"), q, [dropped, q * 10, q - 1, q + 100], f"Digit by digit, from the left. Check: {_f(f'{q} {TIMES} {b} = {n}')}.")
+
+
+def _ops_groups(rng: Rng) -> Made:
+    size, q = rng.int(4, 12), rng.int(4, 12)
+    r, up = rng.int(1, size - 1), rng.int(0, 1)
+    n = size * q + r
+    ask = f"{n} people want to cross a river, and the boat takes {size} at a time. How many trips does it need?" if up else f"A rope is {n} meters long. How many pieces of {size} meters can you cut from it?"
+    why = f"{q} trips take only {size * q} people, so it needs one more." if up else f"{q} pieces are {size * q} meters. The other {r} {'is' if r == 1 else 'are'} too short for one more."
+    return _rest_is(ask, q + up, [q + 1 - up, r, q + 2, q - 1], why)
+
+
+def _ops_back(rng: Rng) -> Made:
+    b, q = rng.int(4, 12), rng.int(5, 20)
+    r = rng.int(1, b - 1)
+    n = b * q + r
+    return _rest_is(f"You divide a number by {b} and get {q}, with the rest {r}. What's the number?", n, [b * q, b * q - r, (q + r) * b, b + q + r], f"Multiply back and add the rest: {_f(f'{b} {TIMES} {q} + {r}')}.")
+
+
+def _ops_order(rng: Rng) -> Made:
+    a, b, c, shape = rng.int(2, 9), rng.int(3, 9), rng.int(2, 9), rng.int(0, 3)
+    if shape == 0:
+        tex, right, wrong, why = f"{a} + {b} {TIMES} {c}", a + b * c, [(a + b) * c, a * b + c, a + b + c], f"{b} {TIMES} {c} = {b * c}"
+    elif shape == 1:
+        a += b * c
+        tex, right, wrong, why = f"{a} - {b} {TIMES} {c}", a - b * c, [(a - b) * c, a - b - c, a - b + c], f"{b} {TIMES} {c} = {b * c}"
+    elif shape == 2:
+        a += b
+        tex, right, wrong, why = f"{a} + {b * c} {OVER} {c}", a + b, [(a + b * c) // c, a + b * c - c, a + b * c], f"{b * c} {OVER} {c} = {b}"
+    else:
+        d = rng.int(2, 9)
+        tex, right, wrong, why = f"{a} {TIMES} {b} + {c} {TIMES} {d}", a * b + c * d, [(a * b + c) * d, a * (b + c) * d, a + b + c + d], f"{a} {TIMES} {b} = {a * b}"
+    return _rest_is(_f(tex), right, [*wrong, right + 10], f"Times and divided by come before plus and minus: {_f(why)} first.")
+
+
+def _ops_brackets(rng: Rng) -> Made:
+    a, b, c, d = rng.int(2, 9), rng.int(3, 12), rng.int(2, 9), rng.int(2, 20)
+    if rng.int(0, 1):
+        return _rest_is(_f(f"{a} {TIMES} ({b} + {c}) + {d}"), a * (b + c) + d, [a * b + c + d, a * (b + c + d), a * b + a * c, a * (b + c) + d + 10], f"The brackets are {b + c}, and {_f(f'{a} {TIMES} {b + c} = {a * (b + c)}')}.")
+    n = a * (b + c) + d
+    return _rest_is(_f(f"{n} - {a} {TIMES} ({b} + {c})"), d, [(n - a) * (b + c), n - a * b + c, n - a * b, d + 10], f"The brackets are {b + c}, and {_f(f'{a} {TIMES} {b + c} = {a * (b + c)}')}. Only then comes the minus.")
+
+
+def _ops_left(rng: Rng) -> Made:
+    a, b, c = rng.int(3, 9), rng.int(2, 6), rng.int(2, 6)
+    if rng.int(0, 1):
+        n = a * b * c
+        return _rest_is(_f(f"{n} {OVER} {b} {TIMES} {c}"), a * c * c, [a, a * c, n // b + c, a * c * c + 10], f"Both are equally strong, so go from left to right: {_f(f'{n} {OVER} {b} = {a * c}')} first.")
+    n, p, q = rng.int(40, 90), rng.int(11, 29), rng.int(3, 10)
+    return _rest_is(_f(f"{n} - {p} + {q}"), n - p + q, [n - p - q, n + p + q, n - p, n - p + q + 10], f"Both are equally strong, so go from left to right: {_f(f'{n} - {p} = {n - p}')} first.")
+
+
+def _ops_power(rng: Rng) -> Made:
+    a, b, k, shape = rng.int(2, 6), rng.int(2, 5), rng.int(2, 3), rng.int(0, 2)
+    p = b ** k
+    if shape == 0:
+        return _rest_is(_f(f"{b}^{k}"), p, [b * k, b + k, k ** b, p * b], f"The exponent counts the factors: {_f(f' {TIMES} '.join([str(b)] * k))}.")
+    if shape == 1:
+        return _rest_is(_f(f"{a} {TIMES} {b}^{k}"), a * p, [(a * b) ** k, a * b * k, a + p, a * p + 10], f"The power comes first: {_f(f'{b}^{k} = {p}')}.")
+    return _rest_is(_f(f"({a} + {b})^2"), (a + b) ** 2, [a * a + b * b, 2 * (a + b), a + b * b, a * a + b], f"The brackets come first: {_f(f'{a + b}^2')}.")
+
+
+def _ops_root(rng: Rng) -> Made:
+    a, b = rng.int(3, 12), rng.int(2, 9)
+    return _rest_is(_f(f"{ROOT}{{{a * a}}} + {b}"), a + b, [a * a + b, a * a // 2 + b, a, a * b], f"{a} times {a} is {a * a}, so the root is {a}.")
+
+
+def _ops_story(rng: Rng) -> Made:
+    k, p, x, shape = rng.int(3, 12), rng.int(4, 15), rng.int(5, 30), rng.int(0, 2)
+    if shape == 0:
+        return _rest_is(f"You buy {k} tickets for {p} euros each and snacks for {x} euros. How many euros do you pay?", k * p + x, [k + p + x, k * (p + x), k * p, k * p - x], f"The tickets first: {_f(f'{k} {TIMES} {p} = {k * p}')}. The snacks come on top.")
+    if shape == 1:
+        n = k * p + x
+        return _rest_is(f"You have {n} euros and buy {k} books for {p} euros each. How many euros are left?", x, [n - p, n - k - p, k * p, x + 10], f"The books cost {_f(f'{k} {TIMES} {p} = {k * p}')} euros.")
+    total = k * p + x
+    return _rest_is(f"{k} friends rent a boat. It costs {total} euros, and they have a voucher for {x} euros. They share the rest equally. How many euros does each one pay?", p, [total // k, p + x, p + 1, p + 10], f"{_f(f'({total} - {x}) {OVER} {k} = {k * p} {OVER} {k}')}")
+
+
+def _ops_time(rng: Rng) -> Made:
+    start, long = rng.int(7, 19) * 60 + rng.int(1, 11) * 5, rng.int(8, 40) * 5
+    end = start + long
+    at = [f"{t // 60}:{t % 60:02}" for t in (start, end)]
+    first = 60 - start % 60
+    if end // 60 == start // 60:
+        return _ops_time(rng)
+    as_numbers = end // 60 * 100 + end % 60 - start // 60 * 100 - start % 60
+    return _rest_is(f"A train leaves at {at[0]} and arrives at {at[1]}. How many minutes does it take?", long, [as_numbers, long + 60, long - 10, long + 10], f"{first} minutes to {start // 60 + 1}:00, and {long - first} more. An hour has 60 minutes, not 100.")
+
+
+def _ops_posts(rng: Rng) -> Made:
+    gap, k, ends = rng.int(2, 12), rng.int(5, 20), rng.int(0, 1)
+    ask = f"Trees stand along a path of {gap * k} meters, one every {gap} meters, also at both ends. How many trees are there?" if ends else f"Trees stand around a round lake, one every {gap} meters. The way around is {gap * k} meters long. How many trees are there?"
+    why = f"There are {k} gaps, and one tree more than gaps." if ends else f"There are {k} gaps, and in a circle, there are as many trees as gaps."
+    return _rest_is(ask, k + ends, [k + 1 - ends, k - 1, k + 2, gap * k - 1], why)
+
+
+def _ops_two(rng: Rng) -> Made:
+    small, more, asked = rng.int(8, 45), rng.int(2, 19), rng.int(0, 1)
+    s, right = 2 * small + more, small + asked * more
+    return _rest_is(f"Two numbers add up to {s}, and one is {more} more than the other. What's the {'larger' if asked else 'smaller'} one?", right, [small + (1 - asked) * more, s // 2, s - more, right + more],
+                    f"Take the {more} away, and two equal parts are left: {_f(f'{s - more} {OVER} 2 = {small}')}." + (f" The larger one has the {more} on top." if asked else ""))
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -10616,6 +10923,39 @@ KINDS: dict[str, Kind] = {
     "enc-line": Kind("encryption", "Groups, curves and pieces", "entry", _enc_line),
     "enc-pieces": Kind("encryption", "Groups, curves and pieces", "advanced", _enc_pieces),
     "enc-proof": Kind("encryption", "Groups, curves and pieces", "intermediate", _enc_proof),
+    "ops-worth": Kind("four-operations", "Places and rounding", "entry", _ops_worth),
+    "ops-words": Kind("four-operations", "Places and rounding", "entry", _ops_words),
+    "ops-largest": Kind("four-operations", "Places and rounding", "entry", _ops_largest, typed=False),
+    "ops-round": Kind("four-operations", "Places and rounding", "entry", _ops_round),
+    "ops-smallest": Kind("four-operations", "Places and rounding", "intermediate", _ops_smallest),
+    "ops-ten": Kind("four-operations", "Adding and subtracting", "entry", _ops_ten),
+    "ops-add": Kind("four-operations", "Adding and subtracting", "entry", _ops_add),
+    "ops-friends": Kind("four-operations", "Adding and subtracting", "entry", _ops_friends),
+    "ops-gap": Kind("four-operations", "Adding and subtracting", "entry", _ops_gap),
+    "ops-close": Kind("four-operations", "Adding and subtracting", "entry", _ops_close),
+    "ops-subtract": Kind("four-operations", "Adding and subtracting", "entry", _ops_subtract),
+    "ops-missing": Kind("four-operations", "Adding and subtracting", "entry", _ops_missing),
+    "ops-digit": Kind("four-operations", "Adding and subtracting", "intermediate", _ops_digit),
+    "ops-table": Kind("four-operations", "Multiplying", "entry", _ops_table),
+    "ops-neighbor": Kind("four-operations", "Multiplying", "entry", _ops_neighbor),
+    "ops-zeros": Kind("four-operations", "Multiplying", "entry", _ops_zeros),
+    "ops-almost": Kind("four-operations", "Multiplying", "intermediate", _ops_almost),
+    "ops-multiply": Kind("four-operations", "Multiplying", "intermediate", _ops_multiply),
+    "ops-box": Kind("four-operations", "Multiplying", "intermediate", _ops_box),
+    "ops-divide": Kind("four-operations", "Dividing", "entry", _ops_divide),
+    "ops-rest": Kind("four-operations", "Dividing", "entry", _ops_rest),
+    "ops-long": Kind("four-operations", "Dividing", "intermediate", _ops_long),
+    "ops-groups": Kind("four-operations", "Dividing", "intermediate", _ops_groups),
+    "ops-back": Kind("four-operations", "Dividing", "intermediate", _ops_back),
+    "ops-order": Kind("four-operations", "What comes first", "entry", _ops_order),
+    "ops-brackets": Kind("four-operations", "What comes first", "entry", _ops_brackets),
+    "ops-left": Kind("four-operations", "What comes first", "entry", _ops_left),
+    "ops-power": Kind("four-operations", "What comes first", "entry", _ops_power),
+    "ops-root": Kind("four-operations", "What comes first", "entry", _ops_root),
+    "ops-story": Kind("four-operations", "From words to numbers", "intermediate", _ops_story),
+    "ops-time": Kind("four-operations", "From words to numbers", "intermediate", _ops_time),
+    "ops-posts": Kind("four-operations", "From words to numbers", "intermediate", _ops_posts),
+    "ops-two": Kind("four-operations", "From words to numbers", "advanced", _ops_two),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

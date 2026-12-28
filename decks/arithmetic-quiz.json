@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "arithmetic-quiz",
+  "title": "Arithmetic: lesson quiz",
+  "description": "One short quiz per written lesson of the Arithmetic from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "arithmetic"
+  ],
+  "questions": [
+    {
+      "id": "ar00-q1",
+      "type": "multiple-choice",
+      "prompt": "What decides how much a digit is worth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How often it comes up"
+        },
+        {
+          "id": "B",
+          "text": "The digit right after it"
+        },
+        {
+          "id": "C",
+          "text": "The place where it stands"
+        },
+        {
+          "id": "D",
+          "text": "How long the number is"
+        }
+      ],
+      "answer": "C",
+      "category": "AR0: Ten digits are enough",
+      "explanation": "The same 4 can be worth 4, 40 or 400."
+    },
+    {
+      "id": "ar00-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is there a 0 in 2,407?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It holds the place of the tens"
+        },
+        {
+          "id": "B",
+          "text": "It makes the number ten times larger"
+        },
+        {
+          "id": "C",
+          "text": "It shows where the number ends"
+        },
+        {
+          "id": "D",
+          "text": "It stands for ten"
+        }
+      ],
+      "answer": "A",
+      "category": "AR0: Ten digits are enough",
+      "explanation": "Without it, the 2 and the 4 would move, and you'd get 247."
+    },
+    {
+      "id": "ar00-q3",
+      "type": "multiple-choice",
+      "prompt": "How are long numbers read?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In pairs of digits"
+        },
+        {
+          "id": "B",
+          "text": "One digit after the other"
+        },
+        {
+          "id": "C",
+          "text": "In groups of three digits"
+        },
+        {
+          "id": "D",
+          "text": "From right to left"
+        }
+      ],
+      "answer": "C",
+      "category": "AR0: Ten digits are enough",
+      "explanation": "Each group is a number up to 999, followed by its name."
+    },
+    {
+      "id": "ar00-q4",
+      "type": "multiple-choice",
+      "prompt": "How many thousands make a million?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "100"
+        },
+        {
+          "id": "B",
+          "text": "1,000"
+        },
+        {
+          "id": "C",
+          "text": "10,000"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "B",
+      "category": "AR0: Ten digits are enough",
+      "explanation": "Each of the big names is a thousand times as much as the one before."
+    },
+    {
+      "id": "ar01-q1",
+      "type": "multiple-choice",
+      "prompt": "Two whole numbers have a different number of digits. Which one is larger?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one with more digits"
+        },
+        {
+          "id": "B",
+          "text": "The one that starts with the larger digit"
+        },
+        {
+          "id": "C",
+          "text": "The one with the larger last digit"
+        },
+        {
+          "id": "D",
+          "text": "You can't tell without a calculation"
+        }
+      ],
+      "answer": "A",
+      "category": "AR1: Which one is larger?",
+      "explanation": "A place more is worth more than everything below it together."
+    },
+    {
+      "id": "ar01-q2",
+      "type": "multiple-choice",
+      "prompt": "Two numbers have equally many digits. Where do you start to compare?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the right"
+        },
+        {
+          "id": "B",
+          "text": "In the middle"
+        },
+        {
+          "id": "C",
+          "text": "At the left"
+        },
+        {
+          "id": "D",
+          "text": "At the largest digit"
+        }
+      ],
+      "answer": "C",
+      "category": "AR1: Which one is larger?",
+      "explanation": "The first place where they differ decides."
+    },
+    {
+      "id": "ar01-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the sign $`=`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Here comes the answer"
+        },
+        {
+          "id": "B",
+          "text": "The left side is smaller"
+        },
+        {
+          "id": "C",
+          "text": "Both sides are worth the same"
+        },
+        {
+          "id": "D",
+          "text": "Both sides look the same"
+        }
+      ],
+      "answer": "C",
+      "category": "AR1: Which one is larger?",
+      "explanation": "So $`7 = 3 + 4`$ is just as right as $`3 + 4 = 7`$."
+    },
+    {
+      "id": "ar01-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`5 < n < 9`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n`$ is 5 or 9"
+        },
+        {
+          "id": "B",
+          "text": "$`n`$ is less than 5"
+        },
+        {
+          "id": "C",
+          "text": "$`n`$ is greater than 9"
+        },
+        {
+          "id": "D",
+          "text": "$`n`$ is between 5 and 9"
+        }
+      ],
+      "answer": "D",
+      "category": "AR1: Which one is larger?",
+      "explanation": "$`n`$ is greater than 5 and less than 9."
+    },
+    {
+      "id": "ar02-q1",
+      "type": "multiple-choice",
+      "prompt": "You round to hundreds. Which digit tells you the way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one in the hundreds place"
+        },
+        {
+          "id": "B",
+          "text": "The last one"
+        },
+        {
+          "id": "C",
+          "text": "The one in the thousands place"
+        },
+        {
+          "id": "D",
+          "text": "The one in the tens place"
+        }
+      ],
+      "answer": "D",
+      "category": "AR2: Close enough",
+      "explanation": "It's always the digit to the right of the place you round to."
+    },
+    {
+      "id": "ar02-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens to a number that's exactly in the middle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's rounded down"
+        },
+        {
+          "id": "B",
+          "text": "It stays as it is"
+        },
+        {
+          "id": "C",
+          "text": "It's rounded up"
+        },
+        {
+          "id": "D",
+          "text": "You may choose"
+        }
+      ],
+      "answer": "C",
+      "category": "AR2: Close enough",
+      "explanation": "That's what people agreed on, so 3,450 becomes 3,500."
+    },
+    {
+      "id": "ar02-q3",
+      "type": "multiple-choice",
+      "prompt": "Why shouldn't you round twice in a row?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes too much time"
+        },
+        {
+          "id": "B",
+          "text": "The number gets too small"
+        },
+        {
+          "id": "C",
+          "text": "You can end up at the wrong number"
+        },
+        {
+          "id": "D",
+          "text": "The second time changes nothing"
+        }
+      ],
+      "answer": "C",
+      "category": "AR2: Close enough",
+      "explanation": "3,449 would become 3,450 and then 3,500, but it's closer to 3,400."
+    },
+    {
+      "id": "ar02-q4",
+      "type": "multiple-choice",
+      "prompt": "What's an estimate good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives the exact answer"
+        },
+        {
+          "id": "B",
+          "text": "It replaces every calculation"
+        },
+        {
+          "id": "C",
+          "text": "It shows you big mistakes"
+        },
+        {
+          "id": "D",
+          "text": "It makes numbers larger"
+        }
+      ],
+      "answer": "C",
+      "category": "AR2: Close enough",
+      "explanation": "If your result is far away from it, something went wrong."
+    },
+    {
+      "id": "ar03-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you split the 7 to add $`8 + 7`$ in your head?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 and 4"
+        },
+        {
+          "id": "B",
+          "text": "1 and 6"
+        },
+        {
+          "id": "C",
+          "text": "2 and 5"
+        },
+        {
+          "id": "D",
+          "text": "7 and 0"
+        }
+      ],
+      "answer": "C",
+      "category": "AR3: Make a ten",
+      "explanation": "The 8 needs 2 to reach the ten."
+    },
+    {
+      "id": "ar03-q2",
+      "type": "multiple-choice",
+      "prompt": "What may you do with the numbers of a sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only read them from left to right"
+        },
+        {
+          "id": "B",
+          "text": "Leave out the smallest one"
+        },
+        {
+          "id": "C",
+          "text": "Swap them and group them"
+        },
+        {
+          "id": "D",
+          "text": "Double one and halve the other"
+        }
+      ],
+      "answer": "C",
+      "category": "AR3: Make a ten",
+      "explanation": "The result stays the same, so you can look for friends that make ten."
+    },
+    {
+      "id": "ar03-q3",
+      "type": "multiple-choice",
+      "prompt": "What's a fast way to add 99?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add 90 and take 9 away"
+        },
+        {
+          "id": "B",
+          "text": "Add 100 and take 1 away"
+        },
+        {
+          "id": "C",
+          "text": "Add 100 and add 1"
+        },
+        {
+          "id": "D",
+          "text": "Add 9 two times"
+        }
+      ],
+      "answer": "B",
+      "category": "AR3: Make a ten",
+      "explanation": "Take the round number that's close, and correct it."
+    },
+    {
+      "id": "ar03-q4",
+      "type": "multiple-choice",
+      "prompt": "The ones of a sum make 13. What do you do with them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write 13 at the end"
+        },
+        {
+          "id": "B",
+          "text": "Keep 3 ones, and give 1 ten away"
+        },
+        {
+          "id": "C",
+          "text": "Keep the 1 and drop the 3"
+        },
+        {
+          "id": "D",
+          "text": "Round them to 10"
+        }
+      ],
+      "answer": "B",
+      "category": "AR3: Make a ten",
+      "explanation": "$`46 + 27`$ is 73, not 613."
+    },
+    {
+      "id": "ar04-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a carried 1 above the tens column stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One ten, made of ten ones"
+        },
+        {
+          "id": "B",
+          "text": "One extra one"
+        },
+        {
+          "id": "C",
+          "text": "A mistake that you corrected"
+        },
+        {
+          "id": "D",
+          "text": "A hundred that's left over"
+        }
+      ],
+      "answer": "A",
+      "category": "AR4: Carry the ten",
+      "explanation": "Ten small ones were traded for one of the next place."
+    },
+    {
+      "id": "ar04-q2",
+      "type": "multiple-choice",
+      "prompt": "Where do you start when you add in columns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the right, with the ones"
+        },
+        {
+          "id": "B",
+          "text": "At the left, with the largest place"
+        },
+        {
+          "id": "C",
+          "text": "At the largest digit"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter at all"
+        }
+      ],
+      "answer": "A",
+      "category": "AR4: Carry the ten",
+      "explanation": "Only then do you know what's carried to the next column."
+    },
+    {
+      "id": "ar04-q3",
+      "type": "multiple-choice",
+      "prompt": "You add 2,750 and 86 in columns. What stands below the 0 of 2,750?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 8"
+        },
+        {
+          "id": "B",
+          "text": "The 6"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "D",
+          "text": "A carried 1"
+        }
+      ],
+      "answer": "B",
+      "category": "AR4: Carry the ten",
+      "explanation": "Ones go under ones, so the right side is straight."
+    },
+    {
+      "id": "ar04-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the most that you can carry if you add only two numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "A",
+      "category": "AR4: Carry the ten",
+      "explanation": "Even $`9 + 9 + 1`$ is only 19."
+    },
+    {
+      "id": "ar05-q1",
+      "type": "multiple-choice",
+      "prompt": "Besides taking away, what does $`13 - 5`$ tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How often 5 goes into 13"
+        },
+        {
+          "id": "B",
+          "text": "How much 5 and 13 are together"
+        },
+        {
+          "id": "C",
+          "text": "How far it is from 5 to 13"
+        },
+        {
+          "id": "D",
+          "text": "How many digits are left"
+        }
+      ],
+      "answer": "C",
+      "category": "AR5: How far apart?",
+      "explanation": "It's the distance on the number line."
+    },
+    {
+      "id": "ar05-q2",
+      "type": "multiple-choice",
+      "prompt": "When is it best to count up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the second number is small"
+        },
+        {
+          "id": "B",
+          "text": "When the numbers are close together"
+        },
+        {
+          "id": "C",
+          "text": "When both numbers are round"
+        },
+        {
+          "id": "D",
+          "text": "When you have a lot of time"
+        }
+      ],
+      "answer": "B",
+      "category": "AR5: How far apart?",
+      "explanation": "For $`503 - 498`$, it's 2 to 500 and 3 more."
+    },
+    {
+      "id": "ar05-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you check $`83 - 27 = 56`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`83 + 27 = 110`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27 - 56 = 83`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56 - 27 = 29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`56 + 27 = 83`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AR5: How far apart?",
+      "explanation": "Plus undoes minus."
+    },
+    {
+      "id": "ar05-q4",
+      "type": "multiple-choice",
+      "prompt": "$`\\square + 37 = 92`$. How do you find the missing number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`92 + 37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`92 - 37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`37 - 92`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37 + 37`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AR5: How far apart?",
+      "explanation": "It's the distance from 37 to 92."
+    },
+    {
+      "id": "ar06-q1",
+      "type": "multiple-choice",
+      "prompt": "In $`52 - 27`$, you take a ten apart. What does the 52 look like then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 tens and 12 ones"
+        },
+        {
+          "id": "B",
+          "text": "5 tens and 12 ones"
+        },
+        {
+          "id": "C",
+          "text": "4 tens and 2 ones"
+        },
+        {
+          "id": "D",
+          "text": "6 tens and 2 ones"
+        }
+      ],
+      "answer": "A",
+      "category": "AR6: Take a ten apart",
+      "explanation": "You've changed a bill into coins, and you still have as much."
+    },
+    {
+      "id": "ar06-q2",
+      "type": "multiple-choice",
+      "prompt": "What becomes of the zeros in 5,000 if the ones need a ten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9, 9 and 10"
+        },
+        {
+          "id": "B",
+          "text": "10, 10 and 10"
+        },
+        {
+          "id": "C",
+          "text": "9, 9 and 9"
+        },
+        {
+          "id": "D",
+          "text": "0, 0 and 10"
+        }
+      ],
+      "answer": "A",
+      "category": "AR6: Take a ten apart",
+      "explanation": "Every place on the way gets ten and gives one of them on."
+    },
+    {
+      "id": "ar06-q3",
+      "type": "multiple-choice",
+      "prompt": "Somebody writes $`52 - 27 = 35`$. What went wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They turned the ones around"
+        },
+        {
+          "id": "B",
+          "text": "They forgot to write a 0"
+        },
+        {
+          "id": "C",
+          "text": "They added in the tens"
+        },
+        {
+          "id": "D",
+          "text": "They started at the right"
+        }
+      ],
+      "answer": "A",
+      "category": "AR6: Take a ten apart",
+      "explanation": "They did $`7 - 2`$, because that was easier than $`2 - 7`$."
+    },
+    {
+      "id": "ar06-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`5000 - 1768`$ have the same answer as $`4999 - 1767`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4999 is almost 5000"
+        },
+        {
+          "id": "B",
+          "text": "1767 is an odd number"
+        },
+        {
+          "id": "C",
+          "text": "The zeros don't count"
+        },
+        {
+          "id": "D",
+          "text": "Both numbers moved by 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AR6: Take a ten apart",
+      "explanation": "The distance stays the same, and nothing has to be regrouped."
+    },
+    {
+      "id": "ar07-q1",
+      "type": "multiple-choice",
+      "prompt": "What shows best that $`4 \\times 6 = 6 \\times 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number line with one jump"
+        },
+        {
+          "id": "B",
+          "text": "A rectangle that you turn"
+        },
+        {
+          "id": "C",
+          "text": "A list of all even numbers"
+        },
+        {
+          "id": "D",
+          "text": "A sum with ten numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "AR7: Rows and columns",
+      "explanation": "No square is added or lost when rows become columns."
+    },
+    {
+      "id": "ar07-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a product called if one factor is 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's always 1"
+        },
+        {
+          "id": "B",
+          "text": "It's just the other factor"
+        },
+        {
+          "id": "C",
+          "text": "It's always 0"
+        },
+        {
+          "id": "D",
+          "text": "It's one more than the other factor"
+        }
+      ],
+      "answer": "B",
+      "category": "AR7: Rows and columns",
+      "explanation": "One row of 9 is 9."
+    },
+    {
+      "id": "ar07-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is a right way to split $`6 \\times 7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6 \\times 5 + 6 \\times 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6 \\times 5 + 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6 \\times 5 \\times 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3 \\times 5 + 3 \\times 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AR7: Rows and columns",
+      "explanation": "Cut the rectangle after column 5. Both parts keep their 6 rows."
+    },
+    {
+      "id": "ar07-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the 24 in $`4 \\times 6 = 24`$ called?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The product"
+        },
+        {
+          "id": "B",
+          "text": "The factor"
+        },
+        {
+          "id": "C",
+          "text": "The sum"
+        },
+        {
+          "id": "D",
+          "text": "The difference"
+        }
+      ],
+      "answer": "A",
+      "category": "AR7: Rows and columns",
+      "explanation": "4 and 6 are the factors."
+    },
+    {
+      "id": "ar08-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get nine times a number from ten times the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take 1 away"
+        },
+        {
+          "id": "B",
+          "text": "Take 9 away"
+        },
+        {
+          "id": "C",
+          "text": "Halve it"
+        },
+        {
+          "id": "D",
+          "text": "Take the number away once"
+        }
+      ],
+      "answer": "D",
+      "category": "AR8: Fewer facts than you think",
+      "explanation": "$`9 \\times 7 = 70 - 7`$"
+    },
+    {
+      "id": "ar08-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you get five times a number quickly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of ten times the number"
+        },
+        {
+          "id": "B",
+          "text": "Double it and add 5"
+        },
+        {
+          "id": "C",
+          "text": "Ten times the number, less 5"
+        },
+        {
+          "id": "D",
+          "text": "Add a 5 at the end"
+        }
+      ],
+      "answer": "A",
+      "category": "AR8: Fewer facts than you think",
+      "explanation": "$`5 \\times 8`$ is half of 80."
+    },
+    {
+      "id": "ar08-q3",
+      "type": "multiple-choice",
+      "prompt": "You know $`8 \\times 8 = 64`$. What does that say about $`7 \\times 9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the same"
+        },
+        {
+          "id": "B",
+          "text": "It's one more"
+        },
+        {
+          "id": "C",
+          "text": "It's eight less"
+        },
+        {
+          "id": "D",
+          "text": "It's one less"
+        }
+      ],
+      "answer": "D",
+      "category": "AR8: Fewer facts than you think",
+      "explanation": "That's true for the two neighbors of every number."
+    },
+    {
+      "id": "ar08-q4",
+      "type": "multiple-choice",
+      "prompt": "What's a good way to practice the times table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Questions in a random order"
+        },
+        {
+          "id": "B",
+          "text": "Read it from top to bottom"
+        },
+        {
+          "id": "C",
+          "text": "Learn only the even rows"
+        },
+        {
+          "id": "D",
+          "text": "Sing one row at a time"
+        }
+      ],
+      "answer": "A",
+      "category": "AR8: Fewer facts than you think",
+      "explanation": "Otherwise you learn a song, and have to start at the front each time."
+    },
+    {
+      "id": "ar09-q1",
+      "type": "multiple-choice",
+      "prompt": "What really happens if you multiply a whole number by 10?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every digit moves one place left"
+        },
+        {
+          "id": "B",
+          "text": "Every digit grows by 10"
+        },
+        {
+          "id": "C",
+          "text": "The last digit becomes a 0"
+        },
+        {
+          "id": "D",
+          "text": "Only the first digit changes"
+        }
+      ],
+      "answer": "A",
+      "category": "AR9: A zero at the end",
+      "explanation": "The 0 at the end holds the place that's empty now."
+    },
+    {
+      "id": "ar09-q2",
+      "type": "multiple-choice",
+      "prompt": "How many zeros does $`50 \\times 80`$ have at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "D",
+      "category": "AR9: A zero at the end",
+      "explanation": "Two from the factors, and one from $`5 \\times 8 = 40`$."
+    },
+    {
+      "id": "ar09-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`25 \\times 36`$ in a clever way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25 \\times 30 \\times 6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20 \\times 36 + 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25 + 4 \\times 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25 \\times 4 \\times 9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AR9: A zero at the end",
+      "explanation": "25 and 4 make 100, so it's 900."
+    },
+    {
+      "id": "ar09-q4",
+      "type": "multiple-choice",
+      "prompt": "You estimate $`38 \\times 52`$ as 2,000. Your paper says 19,760. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The estimate was wrong"
+        },
+        {
+          "id": "B",
+          "text": "Both of them are fine"
+        },
+        {
+          "id": "C",
+          "text": "There's a mistake somewhere"
+        },
+        {
+          "id": "D",
+          "text": "Take the middle of the two"
+        }
+      ],
+      "answer": "C",
+      "category": "AR9: A zero at the end",
+      "explanation": "It's about ten times too much, so a place slipped. The product is 1,976."
+    },
+    {
+      "id": "ar10-q1",
+      "type": "multiple-choice",
+      "prompt": "How many boxes does $`23 \\times 14`$ have if you cut at the tens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "B",
+      "category": "AR10: Cut it into boxes",
+      "explanation": "Two parts times two parts."
+    },
+    {
+      "id": "ar10-q2",
+      "type": "multiple-choice",
+      "prompt": "What's missing in $`23 \\times 14 = 20 \\times 10 + 3 \\times 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3 \\times 4`$, a second time"
+        },
+        {
+          "id": "B",
+          "text": "$`3 \\times 10`$ and $`20 \\times 4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20 \\times 3`$ and $`10 \\times 4`$"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it's right"
+        }
+      ],
+      "answer": "B",
+      "category": "AR10: Cut it into boxes",
+      "explanation": "Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ar10-q3",
+      "type": "multiple-choice",
+      "prompt": "You multiply by 36 on paper. Why does the line for the 3 start with a 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 3 is an odd number"
+        },
+        {
+          "id": "B",
+          "text": "It leaves room to carry"
+        },
+        {
+          "id": "C",
+          "text": "The line would be too short"
+        },
+        {
+          "id": "D",
+          "text": "The 3 stands for 30"
+        }
+      ],
+      "answer": "D",
+      "category": "AR10: Cut it into boxes",
+      "explanation": "It's ten times as much as with a plain 3."
+    },
+    {
+      "id": "ar10-q4",
+      "type": "multiple-choice",
+      "prompt": "Which digit does the product of 438 and 57 end in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "category": "AR10: Cut it into boxes",
+      "explanation": "Only the ones matter for that: $`8 \\times 7 = 56`$."
+    },
+    {
+      "id": "ar11-q1",
+      "type": "multiple-choice",
+      "prompt": "Which question does $`12 \\div 3`$ ask?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12 times what is 3?"
+        },
+        {
+          "id": "B",
+          "text": "3 times what is 12?"
+        },
+        {
+          "id": "C",
+          "text": "3 plus what is 12?"
+        },
+        {
+          "id": "D",
+          "text": "What's left of 12 without 3?"
+        }
+      ],
+      "answer": "B",
+      "category": "AR11: Share it out",
+      "explanation": "Dividing undoes multiplying."
+    },
+    {
+      "id": "ar11-q2",
+      "type": "multiple-choice",
+      "prompt": "You divide by 6. Which of these can't be the rest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "D",
+      "category": "AR11: Share it out",
+      "explanation": "With 6 left, it would fit once more."
+    },
+    {
+      "id": "ar11-q3",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't $`5 \\div 0`$ have an answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The answer is too large to write"
+        },
+        {
+          "id": "B",
+          "text": "The answer is 0"
+        },
+        {
+          "id": "C",
+          "text": "Nobody has found it yet"
+        },
+        {
+          "id": "D",
+          "text": "0 times anything is 0"
+        }
+      ],
+      "answer": "D",
+      "category": "AR11: Share it out",
+      "explanation": "No number times 0 gives 5."
+    },
+    {
+      "id": "ar11-q4",
+      "type": "multiple-choice",
+      "prompt": "50 people, 8 in each boat. Why isn't the answer 6 trips?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6 doesn't divide 50"
+        },
+        {
+          "id": "B",
+          "text": "A boat needs a captain"
+        },
+        {
+          "id": "C",
+          "text": "50 is an even number"
+        },
+        {
+          "id": "D",
+          "text": "2 people would be left behind"
+        }
+      ],
+      "answer": "D",
+      "category": "AR11: Share it out",
+      "explanation": "The rest has to go, too, so it's 7 trips."
+    },
+    {
+      "id": "ar12-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does long division start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the right, with the ones"
+        },
+        {
+          "id": "B",
+          "text": "At the smallest digit"
+        },
+        {
+          "id": "C",
+          "text": "At the left, with the largest place"
+        },
+        {
+          "id": "D",
+          "text": "Anywhere you like"
+        }
+      ],
+      "answer": "C",
+      "category": "AR12: Digit by digit",
+      "explanation": "What's left there can be broken into smaller pieces."
+    },
+    {
+      "id": "ar12-q2",
+      "type": "multiple-choice",
+      "prompt": "You bring down a digit, and it doesn't fit even once. What do you write in the answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "The digit itself"
+        },
+        {
+          "id": "C",
+          "text": "A 0"
+        },
+        {
+          "id": "D",
+          "text": "A 1"
+        }
+      ],
+      "answer": "C",
+      "category": "AR12: Digit by digit",
+      "explanation": "Every digit you bring down gives one digit of the answer."
+    },
+    {
+      "id": "ar12-q3",
+      "type": "multiple-choice",
+      "prompt": "You guess 4 times, but $`4 \\times 23`$ is more than you have. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Try 5 times"
+        },
+        {
+          "id": "B",
+          "text": "Write a 0"
+        },
+        {
+          "id": "C",
+          "text": "Start all over"
+        },
+        {
+          "id": "D",
+          "text": "Try 3 times"
+        }
+      ],
+      "answer": "D",
+      "category": "AR12: Digit by digit",
+      "explanation": "A guess that's too high goes down by one."
+    },
+    {
+      "id": "ar12-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you check a division with a rest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add all the digits"
+        },
+        {
+          "id": "B",
+          "text": "Divide the rest again"
+        },
+        {
+          "id": "C",
+          "text": "Multiply back and take the rest away"
+        },
+        {
+          "id": "D",
+          "text": "Multiply back and add the rest"
+        }
+      ],
+      "answer": "D",
+      "category": "AR12: Digit by digit",
+      "explanation": "$`1230 \\times 6 + 4 = 7384`$"
+    },
+    {
+      "id": "ar13-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does times come before plus?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiplying is harder"
+        },
+        {
+          "id": "B",
+          "text": "It comes first in the alphabet"
+        },
+        {
+          "id": "C",
+          "text": "A product is a bundle of equal parts"
+        },
+        {
+          "id": "D",
+          "text": "The numbers get larger"
+        }
+      ],
+      "answer": "C",
+      "category": "AR13: What comes first",
+      "explanation": "$`2 + 3 \\times 4`$ says $`2 + 4 + 4 + 4`$."
+    },
+    {
+      "id": "ar13-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you do first in $`24 \\div 4 \\times 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24 \\div 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 \\times 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24 \\times 2`$"
+        },
+        {
+          "id": "D",
+          "text": "Whatever is easier"
+        }
+      ],
+      "answer": "A",
+      "category": "AR13: What comes first",
+      "explanation": "Both are equally strong, so go from left to right."
+    },
+    {
+      "id": "ar13-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you type $`\\frac{8 + 4}{5 - 2}`$ into a phone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8 + 4 \\div 5 - 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(8 + 4) \\div 5 - 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8 + (4 \\div 5) - 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8 + 4) \\div (5 - 2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AR13: What comes first",
+      "explanation": "The bar works like brackets around the top and the bottom."
+    },
+    {
+      "id": "ar13-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one is 14?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 \\times 3 + 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 + 3 \\times 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2 + 3) \\times 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 \\times (3 + 4)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AR13: What comes first",
+      "explanation": "The other ones are 10, 11 and 20."
+    },
+    {
+      "id": "ar14-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the 3 in $`5^3`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 is a factor three times"
+        },
+        {
+          "id": "B",
+          "text": "5 is multiplied by 3"
+        },
+        {
+          "id": "C",
+          "text": "5 is added three times"
+        },
+        {
+          "id": "D",
+          "text": "The result has 3 digits"
+        }
+      ],
+      "answer": "A",
+      "category": "AR14: The same number again",
+      "explanation": "$`5 \\times 5 \\times 5 = 125`$"
+    },
+    {
+      "id": "ar14-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`4^2`$ called 4 squared?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has two digits"
+        },
+        {
+          "id": "B",
+          "text": "A square has 4 corners"
+        },
+        {
+          "id": "C",
+          "text": "It's drawn in a box"
+        },
+        {
+          "id": "D",
+          "text": "It's the area of a square with side 4"
+        }
+      ],
+      "answer": "D",
+      "category": "AR14: The same number again",
+      "explanation": "4 rows with 4 small squares each."
+    },
+    {
+      "id": "ar14-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the exponent of a power of 10 count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The digits"
+        },
+        {
+          "id": "B",
+          "text": "The tens"
+        },
+        {
+          "id": "C",
+          "text": "The zeros"
+        },
+        {
+          "id": "D",
+          "text": "The groups of three"
+        }
+      ],
+      "answer": "C",
+      "category": "AR14: The same number again",
+      "explanation": "$`10^6`$ is a 1 with six zeros, a million."
+    },
+    {
+      "id": "ar14-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you do first in $`2 \\times 3^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 \\times 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 \\times 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AR14: The same number again",
+      "explanation": "A power belongs only to the number it's written on, so it's $`2 \\times 9 = 18`$."
+    },
+    {
+      "id": "ar15-q1",
+      "type": "multiple-choice",
+      "prompt": "Tom has 12 cards. That's 5 more than Lea has. What do you calculate for Lea?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12 + 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12 \\times 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5 - 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12 - 5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AR15: From words to numbers",
+      "explanation": "Tom has more, so Lea has less. The word \"more\" doesn't mean plus."
+    },
+    {
+      "id": "ar15-q2",
+      "type": "multiple-choice",
+      "prompt": "You aren't sure which operation fits. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Try all four and take the largest"
+        },
+        {
+          "id": "B",
+          "text": "Look for the longest word"
+        },
+        {
+          "id": "C",
+          "text": "Add all the numbers"
+        },
+        {
+          "id": "D",
+          "text": "Try the same story with tiny numbers"
+        }
+      ],
+      "answer": "D",
+      "category": "AR15: From words to numbers",
+      "explanation": "With 6 bottles and crates of 2, you see at once what you do."
+    },
+    {
+      "id": "ar15-q3",
+      "type": "multiple-choice",
+      "prompt": "A story gives you two numbers, but they have nothing to do with the question. What's the answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their sum"
+        },
+        {
+          "id": "B",
+          "text": "You can't know"
+        },
+        {
+          "id": "C",
+          "text": "The larger number"
+        },
+        {
+          "id": "D",
+          "text": "Their product"
+        }
+      ],
+      "answer": "B",
+      "category": "AR15: From words to numbers",
+      "explanation": "26 sheep and 10 goats say nothing about the age of the captain."
+    },
+    {
+      "id": "ar15-q4",
+      "type": "multiple-choice",
+      "prompt": "How many minutes are 2 hours and 45 minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "245"
+        },
+        {
+          "id": "B",
+          "text": "105"
+        },
+        {
+          "id": "C",
+          "text": "165"
+        },
+        {
+          "id": "D",
+          "text": "285"
+        }
+      ],
+      "answer": "C",
+      "category": "AR15: From words to numbers",
+      "explanation": "An hour has 60 minutes: $`2 \\times 60 + 45`$."
+    }
+  ]
+}

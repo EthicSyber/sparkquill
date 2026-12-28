@@ -12549,6 +12549,364 @@ function encProof(rng) {
   return restIs(ask, right, [(c * x) % q, (r + x) % q, q - right, right + 1, (r + c) % q], f(`${r} + ${c} ${DOT} ${x} = ${v} = ${asDivision(v, q)}`));
 }
 
+const TIMES = '\\times';
+const SMALL_WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(
+  ' ',
+);
+const TEN_WORDS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const withComma = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+const UNIT_NAMES = { 10: 'ten', 100: 'hundred', 1000: 'thousand' };
+
+/** A number below a million, in words. */
+function inWords(n) {
+  if (n >= 1000) return `${inWords(div(n, 1000))} thousand${n % 1000 ? ` ${inWords(n % 1000)}` : ''}`;
+  if (n >= 100) return `${SMALL_WORDS[div(n, 100)]} hundred${n % 100 ? ` ${inWords(n % 100)}` : ''}`;
+  return n < 20 ? SMALL_WORDS[n] : TEN_WORDS[div(n, 10)] + (n % 10 ? `-${SMALL_WORDS[n % 10]}` : '');
+}
+const roundTo = (n, unit) => div(n + unit / 2, unit) * unit;
+
+function opsWorth(rng) {
+  const shuffled = rng.shuffled(range(0, 9));
+  let digits = shuffled.slice(0, rng.int(4, 6));
+  if (!digits[0]) digits = digits.reverse();
+  const at = rng.int(0, digits.length - 2);
+  const [d, zeros] = [digits[at], digits.length - 1 - at];
+  if (!d) return opsWorth(rng);
+  const n = Number(digits.join(''));
+  const right = d * 10 ** zeros;
+  const why = `Count the places from the right: 1, 10, 100 and so on. The ${d} stands where each one counts ${withComma(10 ** zeros)}.`;
+  return restIs(`What's the ${d} worth in ${withComma(n)}?`, right, [d, right / 10, right * 10, div(n, 10 ** zeros)], why);
+}
+
+function opsWords(rng) {
+  const front = rng.int(1, 99);
+  const back = rng.pick([rng.int(1, 9), rng.int(10, 99), rng.int(1, 9) * 100, rng.int(1, 9) * 100 + rng.int(1, 9)]);
+  const n = front * 1000 + back;
+  const near = [Number(`${front}${back}`), front * 10000 + back, Number(`${front}${String(back).padStart(2, '0')}`), front * 100 + back, n * 10];
+  const why = `There are ${front} thousands, and the group behind them always has three digits: ${String(back).padStart(3, '0')}.`;
+  return restIs(`Write with digits: ${inWords(n)}.`, n, near, why);
+}
+
+function opsLargest(rng) {
+  const [a, b, c] = rng
+    .shuffled(range(1, 9))
+    .slice(0, 3)
+    .sort((x, y) => y - x);
+  const front = rng.int(1, 9);
+  const [right, ...wrong] = [
+    [a, 0, b],
+    [b, a, c],
+    [c, a, b],
+    [0, a, b],
+  ].map((ds) => withComma(front * 1000 + Number(ds.join(''))));
+  const why = `They all start with ${front} thousand, so the hundreds decide, and ${a} is the largest one.`;
+  return { prompt: 'Which of these numbers is the largest?', right, wrong, why };
+}
+
+function opsRound(rng) {
+  const unit = rng.pick([10, 100, 100, 1000]);
+  const n = rng.int(unit + 1, 99 * unit);
+  if (n % unit === 0) return opsRound(rng);
+  const [right, down] = [roundTo(n, unit), div(n, unit) * unit];
+  const digit = div(n, unit / 10) % 10;
+  const near = [down, down + unit, unit > 10 ? roundTo(n, unit / 10) : down + 5, right + unit, div(right, 10)];
+  const why = `Look at the digit to the right of that place: ${digit}. So it goes ${digit > 4 ? 'up' : 'down'}.`;
+  return restIs(`Round ${withComma(n)} to the nearest ${UNIT_NAMES[unit]}.`, right, near, why);
+}
+
+function opsSmallest(rng) {
+  const unit = rng.pick([10, 100, 1000]);
+  const n = rng.int(2, 60) * unit;
+  const right = n - unit / 2;
+  const ask = `What's the smallest whole number that gives ${withComma(n)} when you round it to the nearest ${UNIT_NAMES[unit]}?`;
+  const why = `The middle between ${withComma(n - unit)} and ${withComma(n)} is ${withComma(right)}, and it goes up.`;
+  return restIs(ask, right, [right + 1, right - 1, n - unit, n], why);
+}
+
+function opsTen(rng) {
+  const [a, b] = [rng.int(1, 9) * 10 + rng.int(5, 9), rng.int(5, 9)];
+  if ((a % 10) + b <= 10) return opsTen(rng);
+  const [to, s] = [10 - (a % 10), a + b];
+  return restIs(f(`${a} + ${b}`), s, [s - 10, s + 10, s + 1, s - 1], `${to} to the next ten, ${a + to}, and ${b - to} more.`);
+}
+
+function opsAdd(rng) {
+  const [a, b] = [rng.int(125, 989), rng.int(125, 989)];
+  const [ones, rest, s] = [(a % 10) + (b % 10), (a % 100) + (b % 100), a + b];
+  if (ones < 10 && rest < 100) return opsAdd(rng);
+  const carry = (over) => (over ? ', so carry 1' : '');
+  const why = `The ones make ${ones}${carry(ones > 9)}. The tens make ${div(rest, 10)}${carry(rest > 99)}. The hundreds make ${div(s, 100)}.`;
+  return restIs(f(`${a} + ${b}`), s, [s - 10, s - 100, s + 10, s - 110], why);
+}
+
+function opsFriends(rng) {
+  const [a, b] = [rng.int(1, 9), rng.int(1, 9)];
+  if (a === b || a + b === 10) return opsFriends(rng);
+  const [p, q] = [rng.int(1, 4) * 10, rng.int(1, 4) * 10];
+  const row = [p + a, q + b, 10 - a, 10 - b];
+  const s = total(row);
+  const why = `Look for friends: ${f(`${row[0]} + ${row[2]} = ${p + 10}`)} and ${f(`${row[1]} + ${row[3]} = ${q + 10}`)}.`;
+  return restIs(f(row.join(' + ')), s, [s - 10, s + 10, s - 1, s + 2], why);
+}
+
+function opsGap(rng) {
+  const goal = rng.pick([100, 1000]);
+  const a = goal === 100 ? rng.int(11, 89) : rng.int(101, 989);
+  if (a % 10 === 0) return opsGap(rng);
+  const [right, up] = [goal - a, 10 - (a % 10)];
+  const why = `Go up in steps: first ${up} to ${a + up}, then on to ${withComma(goal)}.`;
+  return restIs(`How far is it from ${a} to ${withComma(goal)}?`, right, [right + 10, right + goal / 10, right - 10, right + 1], why);
+}
+
+function opsClose(rng) {
+  const middle = rng.int(2, 20) * 100;
+  const [up, down] = [rng.int(1, 9), rng.int(1, 9)];
+  const near = [abs(up - down), up + down + 10, 100 + up - down, up + down + 100];
+  const why = `They're close together, so count up: ${down} to ${withComma(middle)}, and ${up} more.`;
+  return restIs(f(`${middle + up} - ${middle - down}`), up + down, near, why);
+}
+
+function opsSubtract(rng) {
+  const [a, b] = [rng.int(301, 989), rng.int(118, 689)];
+  const [d, p, q] = [a - b, a % 10, b % 10];
+  if (d < 20 || p >= q || p === 9) return opsSubtract(rng);
+  const turned = total([1, 10, 100].map((u) => abs((div(a, u) % 10) - (div(b, u) % 10)) * u));
+  const why = `${p} is less than ${q}, so take a ten apart: ${f(`${p + 10} - ${q} = ${d % 10}`)}. Check it with ${f(`${d} + ${b} = ${a}`)}.`;
+  return restIs(f(`${a} - ${b}`), d, [turned, d + 10, d + 100, d - 10], why);
+}
+
+function opsMissing(rng) {
+  const [a, x, shape] = [rng.int(12, 89), rng.int(12, 89), rng.int(0, 2)];
+  const s = x + a;
+  const [asked, right, near, why] = [
+    [`\\square + ${a} = ${s}`, x, s + a, `Plus is undone by minus: ${f(`${s} - ${a}`)}.`],
+    [`\\square - ${a} = ${x}`, s, abs(x - a), `Minus is undone by plus: ${f(`${x} + ${a}`)}.`],
+    [`${s} - \\square = ${x}`, a, x + s, `It's the distance from ${x} to ${s}.`],
+  ][shape];
+  return restIs(`Which number is missing? ${f(asked)}`, right, [near, right + 10, right - 10, right + 1], why);
+}
+
+function opsDigit(rng) {
+  const [d, a, b, c] = [rng.int(1, 8), rng.int(1, 9), rng.int(1, 9), rng.int(1, 9)];
+  if (a + b < 10) return opsDigit(rng);
+  const s = 10 * d + a + 10 * c + b;
+  const tens = div(s, 10);
+  const why = `The ones make ${a + b}, so 1 is carried. The tens have to make ${tens}, and ${f(`${tens} - ${c} - 1 = ${d}`)}.`;
+  return restIs(`Which digit is missing? ${f(`\\square${a} + ${10 * c + b} = ${s}`)}`, d, [d + 1, d - 1, abs(tens - 2 * c), s % 10], why);
+}
+
+function opsTable(rng) {
+  const [a, b] = [rng.pick([3, 4, 6, 7, 8, 9]), rng.pick([4, 6, 7, 8, 9])];
+  const [low, high, p] = [Math.min(a, b), Math.max(a, b), a * b];
+  let why = `Double ${2 * low}.`;
+  if (high === 9) why = `Ten times less one: ${f(`${10 * low} - ${low}`)}.`;
+  else if (high > 5) why = `Start with five: ${f(`5 ${TIMES} ${low} + ${high - 5} ${TIMES} ${low} = ${5 * low} + ${(high - 5) * low}`)}.`;
+  return restIs(f(`${a} ${TIMES} ${b}`), p, [p + a, p - b, (a + 1) * (b + 1), p + 2, a + b], why);
+}
+
+function opsNeighbor(rng) {
+  const [a, b, up] = [rng.int(12, 48), rng.int(3, 9), rng.int(0, 1)];
+  const [p, c] = [a * b, up ? a + 1 : a - 1];
+  const ask = `${f(`${a} ${TIMES} ${b} = ${p}`)}. What's ${f(`${c} ${TIMES} ${b}`)}?`;
+  const near = [up ? p + 1 : p - 1, 2 * p - c * b, p + a, c * b + 10];
+  return restIs(ask, c * b, near, `One ${b} ${up ? 'more' : 'less'}: ${f(`${p} ${up ? '+' : '-'} ${b}`)}.`);
+}
+
+function opsZeros(rng) {
+  const [a, b, i, j] = [rng.int(2, 9), rng.int(2, 9), rng.int(1, 3), rng.int(1, 2)];
+  const all = 10 ** (i + j);
+  const right = a * b * all;
+  const why = `${f(`${a} ${TIMES} ${b} = ${a * b}`)}, and ${i + j} zeros come on top.`;
+  return restIs(f(`${a * 10 ** i} ${TIMES} ${b * 10 ** j}`), right, [right / 10, right * 10, (a + b) * all, right * 100], why);
+}
+
+function opsAlmost(rng) {
+  const [around, off, b] = [rng.pick([20, 30, 50, 100, 100]), rng.pick([-2, -1, 1]), rng.int(3, 19)];
+  const right = (around + off) * b;
+  const near = [around * b + off, around * b, around * b - off * b, right + 10];
+  const why = `Take the round number and correct it: ${f(`${around} ${TIMES} ${b} ${off > 0 ? '+' : '-'} ${abs(off) * b} = ${right}`)}.`;
+  return restIs(f(`${around + off} ${TIMES} ${b}`), right, near, why);
+}
+
+function opsMultiply(rng) {
+  const [a, b] = [rng.int(13, 79), rng.int(13, 79)];
+  if (a % 10 === 0 || b % 10 === 0) return opsMultiply(rng);
+  const [ones, tens, p] = [a * (b % 10), a * (b - (b % 10)), a * b];
+  const near = [div(a, 10) * div(b, 10) * 100 + (a % 10) * (b % 10), ones + tens / 10, p + 10, p - 100];
+  const why = `${f(`${a} ${TIMES} ${b % 10} = ${ones}`)} and ${f(`${a} ${TIMES} ${b - (b % 10)} = ${tens}`)}. Add them.`;
+  return restIs(f(`${a} ${TIMES} ${b}`), p, near, why);
+}
+
+function opsBox(rng) {
+  const [a, b, c, d] = [rng.int(2, 9), rng.int(2, 9), rng.int(2, 9), rng.int(2, 9)];
+  const parts = [
+    [10 * a, 10 * c],
+    [b, 10 * c],
+    [10 * a, d],
+    [b, d],
+  ];
+  const at = rng.int(0, 3);
+  const [one, two] = parts[at];
+  const right = one * two;
+  const shown = parts.filter((_, i) => i !== at).map(([x, y]) => withComma(x * y));
+  const ask = `You cut ${f(`${10 * a + b} ${TIMES} ${10 * c + d}`)} into four boxes at the tens. Three of them are ${shown.join(', ')}. What's the fourth one?`;
+  const why = `It's ${f(`${one} ${TIMES} ${two}`)}. Every part of one number meets every part of the other.`;
+  return restIs(ask, right, [right * 10, div(right, 10), one + two, right + 10], why);
+}
+
+function opsDivide(rng) {
+  const [a, b] = [rng.int(3, 9), rng.int(6, 24)];
+  const n = a * b;
+  const split = `Split it: ${f(`${10 * a} ${OVER} ${a} = 10`)}, and ${f(`${n - 10 * a} ${OVER} ${a} = ${b - 10}`)}.`;
+  return restIs(f(`${n} ${OVER} ${a}`), b, [b + 1, b - 1, b + 10, n - a], b > 10 ? split : `Because ${f(`${a} ${TIMES} ${b} = ${n}`)}.`);
+}
+
+function opsRest(rng) {
+  const [b, q] = [rng.int(4, 9), rng.int(4, 12)];
+  const r = rng.int(1, b - 1);
+  const n = b * q + r;
+  const why = `${f(`${b} ${TIMES} ${q} = ${b * q}`)}, and ${r} ${r === 1 ? 'is' : 'are'} left.`;
+  return restIs(`What's the rest of ${f(`${n} ${OVER} ${b}`)}?`, r, [q, b - r, r + b, n % 10, 0], why);
+}
+
+function opsLong(rng) {
+  const [b, q] = [rng.int(3, 9), rng.pick([rng.int(102, 109), rng.int(113, 498)])];
+  const dropped = String(q).includes('0') ? Number(String(q).replaceAll('0', '')) : q + 10;
+  const why = `Digit by digit, from the left. Check: ${f(`${q} ${TIMES} ${b} = ${b * q}`)}.`;
+  return restIs(f(`${b * q} ${OVER} ${b}`), q, [dropped, q * 10, q - 1, q + 100], why);
+}
+
+function opsGroups(rng) {
+  const [size, q] = [rng.int(4, 12), rng.int(4, 12)];
+  const [r, up] = [rng.int(1, size - 1), rng.int(0, 1)];
+  const n = size * q + r;
+  const near = [q + 1 - up, r, q + 2, q - 1];
+  if (up) {
+    const ask = `${n} people want to cross a river, and the boat takes ${size} at a time. How many trips does it need?`;
+    return restIs(ask, q + 1, near, `${q} trips take only ${size * q} people, so it needs one more.`);
+  }
+  const why = `${q} pieces are ${size * q} meters. The other ${r} ${r === 1 ? 'is' : 'are'} too short for one more.`;
+  return restIs(`A rope is ${n} meters long. How many pieces of ${size} meters can you cut from it?`, q, near, why);
+}
+
+function opsBack(rng) {
+  const [b, q] = [rng.int(4, 12), rng.int(5, 20)];
+  const r = rng.int(1, b - 1);
+  const ask = `You divide a number by ${b} and get ${q}, with the rest ${r}. What's the number?`;
+  return restIs(ask, b * q + r, [b * q, b * q - r, (q + r) * b, b + q + r], `Multiply back and add the rest: ${f(`${b} ${TIMES} ${q} + ${r}`)}.`);
+}
+
+function opsOrder(rng) {
+  let [a, b, c, shape] = [rng.int(2, 9), rng.int(3, 9), rng.int(2, 9), rng.int(0, 3)]; // prettier-ignore
+  const p = b * c;
+  let made;
+  if (shape === 0) made = [`${a} + ${b} ${TIMES} ${c}`, a + p, [(a + b) * c, a * b + c, a + b + c], `${b} ${TIMES} ${c} = ${p}`];
+  else if (shape === 1) {
+    a += p;
+    made = [`${a} - ${b} ${TIMES} ${c}`, a - p, [(a - b) * c, a - b - c, a - b + c], `${b} ${TIMES} ${c} = ${p}`];
+  } else if (shape === 2) {
+    a += b;
+    made = [`${a} + ${p} ${OVER} ${c}`, a + b, [div(a + p, c), a + p - c, a + p], `${p} ${OVER} ${c} = ${b}`];
+  } else {
+    const d = rng.int(2, 9);
+    made = [`${a} ${TIMES} ${b} + ${c} ${TIMES} ${d}`, a * b + c * d, [(a * b + c) * d, a * (b + c) * d, a + b + c + d], `${a} ${TIMES} ${b} = ${a * b}`];
+  }
+  const [tex, right, wrong, first] = made;
+  return restIs(f(tex), right, [...wrong, right + 10], `Times and divided by come before plus and minus: ${f(first)} first.`);
+}
+
+function opsBrackets(rng) {
+  const [a, b, c, d] = [rng.int(2, 9), rng.int(3, 12), rng.int(2, 9), rng.int(2, 20)];
+  const [inside, p] = [b + c, a * (b + c)];
+  const n = p + d;
+  const why = `The brackets are ${inside}, and ${f(`${a} ${TIMES} ${inside} = ${p}`)}.`;
+  if (rng.int(0, 1)) return restIs(f(`${a} ${TIMES} (${b} + ${c}) + ${d}`), n, [a * b + c + d, a * (b + c + d), a * b + a * c, n + 10], why);
+  return restIs(f(`${n} - ${a} ${TIMES} (${b} + ${c})`), d, [(n - a) * inside, n - a * b + c, n - a * b, d + 10], `${why} Only then comes the minus.`);
+}
+
+function opsLeft(rng) {
+  const [a, b, c] = [rng.int(3, 9), rng.int(2, 6), rng.int(2, 6)];
+  const why = (first) => `Both are equally strong, so go from left to right: ${f(first)} first.`;
+  if (rng.int(0, 1)) {
+    const [n, right] = [a * b * c, a * c * c];
+    return restIs(f(`${n} ${OVER} ${b} ${TIMES} ${c}`), right, [a, a * c, a * c + c, right + 10], why(`${n} ${OVER} ${b} = ${a * c}`));
+  }
+  const [n, p, q] = [rng.int(40, 90), rng.int(11, 29), rng.int(3, 10)];
+  return restIs(f(`${n} - ${p} + ${q}`), n - p + q, [n - p - q, n + p + q, n - p, n - p + q + 10], why(`${n} - ${p} = ${n - p}`));
+}
+
+function opsPower(rng) {
+  const [a, b, k, shape] = [rng.int(2, 6), rng.int(2, 5), rng.int(2, 3), rng.int(0, 2)];
+  const p = b ** k;
+  if (shape === 0) {
+    const written = f(Array(k).fill(b).join(` ${TIMES} `));
+    return restIs(f(`${b}^${k}`), p, [b * k, b + k, k ** b, p * b], `The exponent counts the factors: ${written}.`);
+  }
+  if (shape === 1) {
+    return restIs(f(`${a} ${TIMES} ${b}^${k}`), a * p, [(a * b) ** k, a * b * k, a + p, a * p + 10], `The power comes first: ${f(`${b}^${k} = ${p}`)}.`);
+  }
+  const s = a + b;
+  return restIs(f(`(${a} + ${b})^2`), s * s, [a * a + b * b, 2 * s, a + b * b, a * a + b], `The brackets come first: ${f(`${s}^2`)}.`);
+}
+
+function opsRoot(rng) {
+  const [a, b] = [rng.int(3, 12), rng.int(2, 9)];
+  const n = a * a;
+  return restIs(f(`${ROOT}{${n}} + ${b}`), a + b, [n + b, div(n, 2) + b, a, a * b], `${a} times ${a} is ${n}, so the root is ${a}.`);
+}
+
+function opsStory(rng) {
+  const [k, p, x, shape] = [rng.int(3, 12), rng.int(4, 15), rng.int(5, 30), rng.int(0, 2)];
+  const [cost, n] = [k * p, k * p + x];
+  const all = f(`${k} ${TIMES} ${p} = ${cost}`);
+  if (shape === 0) {
+    const ask = `You buy ${k} tickets for ${p} euros each and snacks for ${x} euros. How many euros do you pay?`;
+    return restIs(ask, n, [k + p + x, k * (p + x), cost, cost - x], `The tickets first: ${all}. The snacks come on top.`);
+  }
+  if (shape === 1) {
+    const ask = `You have ${n} euros and buy ${k} books for ${p} euros each. How many euros are left?`;
+    return restIs(ask, x, [n - p, n - k - p, cost, x + 10], `The books cost ${all} euros.`);
+  }
+  const boat = `${k} friends rent a boat. It costs ${n} euros, and they have a voucher for ${x} euros.`;
+  const ask = `${boat} They share the rest equally. How many euros does each one pay?`;
+  return restIs(ask, p, [div(n, k), p + x, p + 1, p + 10], f(`(${n} - ${x}) ${OVER} ${k} = ${cost} ${OVER} ${k}`));
+}
+
+function opsTime(rng) {
+  const begin = rng.int(7, 19) * 60 + rng.int(1, 11) * 5;
+  const long = rng.int(8, 40) * 5;
+  const end = begin + long;
+  const [h, hours] = [div(begin, 60), div(end, 60)];
+  if (hours === h) return opsTime(rng);
+  const clock = (t) => `${div(t, 60)}:${String(t % 60).padStart(2, '0')}`;
+  const first = 60 - (begin % 60);
+  const asNumbers = hours * 100 + (end % 60) - h * 100 - (begin % 60);
+  const why = `${first} minutes to ${h + 1}:00, and ${long - first} more. An hour has 60 minutes, not 100.`;
+  const ask = `A train leaves at ${clock(begin)} and arrives at ${clock(end)}. How many minutes does it take?`;
+  return restIs(ask, long, [asNumbers, long + 60, long - 10, long + 10], why);
+}
+
+function opsPosts(rng) {
+  const [gap, k, ends] = [rng.int(2, 12), rng.int(5, 20), rng.int(0, 1)];
+  const way = gap * k;
+  const near = [k + 1 - ends, k - 1, k + 2, way - 1];
+  if (ends) {
+    const ask = `Trees stand along a path of ${way} meters, one every ${gap} meters, also at both ends. How many trees are there?`;
+    return restIs(ask, k + 1, near, `There are ${k} gaps, and one tree more than gaps.`);
+  }
+  const ask = `Trees stand around a round lake, one every ${gap} meters. The way around is ${way} meters long. How many trees are there?`;
+  return restIs(ask, k, near, `There are ${k} gaps, and in a circle, there are as many trees as gaps.`);
+}
+
+function opsTwo(rng) {
+  const [small, more, asked] = [rng.int(8, 45), rng.int(2, 19), rng.int(0, 1)];
+  const [s, right] = [2 * small + more, small + asked * more];
+  const ask = `Two numbers add up to ${s}, and one is ${more} more than the other. What's the ${asked ? 'larger' : 'smaller'} one?`;
+  const why = `Take the ${more} away, and two equal parts are left: ${f(`${s - more} ${OVER} 2 = ${small}`)}.`;
+  const near = [small + (1 - asked) * more, div(s, 2), s - more, right + more];
+  return restIs(ask, right, near, why + (asked ? ` The larger one has the ${more} on top.` : ''));
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -13667,6 +14025,39 @@ export const KINDS = Object.freeze({
   'enc-line': kind('encryption', 'Groups, curves and pieces', 'entry', encLine),
   'enc-pieces': kind('encryption', 'Groups, curves and pieces', 'advanced', encPieces),
   'enc-proof': kind('encryption', 'Groups, curves and pieces', 'intermediate', encProof),
+  'ops-worth': kind('four-operations', 'Places and rounding', 'entry', opsWorth),
+  'ops-words': kind('four-operations', 'Places and rounding', 'entry', opsWords),
+  'ops-largest': kind('four-operations', 'Places and rounding', 'entry', opsLargest, false),
+  'ops-round': kind('four-operations', 'Places and rounding', 'entry', opsRound),
+  'ops-smallest': kind('four-operations', 'Places and rounding', 'intermediate', opsSmallest),
+  'ops-ten': kind('four-operations', 'Adding and subtracting', 'entry', opsTen),
+  'ops-add': kind('four-operations', 'Adding and subtracting', 'entry', opsAdd),
+  'ops-friends': kind('four-operations', 'Adding and subtracting', 'entry', opsFriends),
+  'ops-gap': kind('four-operations', 'Adding and subtracting', 'entry', opsGap),
+  'ops-close': kind('four-operations', 'Adding and subtracting', 'entry', opsClose),
+  'ops-subtract': kind('four-operations', 'Adding and subtracting', 'entry', opsSubtract),
+  'ops-missing': kind('four-operations', 'Adding and subtracting', 'entry', opsMissing),
+  'ops-digit': kind('four-operations', 'Adding and subtracting', 'intermediate', opsDigit),
+  'ops-table': kind('four-operations', 'Multiplying', 'entry', opsTable),
+  'ops-neighbor': kind('four-operations', 'Multiplying', 'entry', opsNeighbor),
+  'ops-zeros': kind('four-operations', 'Multiplying', 'entry', opsZeros),
+  'ops-almost': kind('four-operations', 'Multiplying', 'intermediate', opsAlmost),
+  'ops-multiply': kind('four-operations', 'Multiplying', 'intermediate', opsMultiply),
+  'ops-box': kind('four-operations', 'Multiplying', 'intermediate', opsBox),
+  'ops-divide': kind('four-operations', 'Dividing', 'entry', opsDivide),
+  'ops-rest': kind('four-operations', 'Dividing', 'entry', opsRest),
+  'ops-long': kind('four-operations', 'Dividing', 'intermediate', opsLong),
+  'ops-groups': kind('four-operations', 'Dividing', 'intermediate', opsGroups),
+  'ops-back': kind('four-operations', 'Dividing', 'intermediate', opsBack),
+  'ops-order': kind('four-operations', 'What comes first', 'entry', opsOrder),
+  'ops-brackets': kind('four-operations', 'What comes first', 'entry', opsBrackets),
+  'ops-left': kind('four-operations', 'What comes first', 'entry', opsLeft),
+  'ops-power': kind('four-operations', 'What comes first', 'entry', opsPower),
+  'ops-root': kind('four-operations', 'What comes first', 'entry', opsRoot),
+  'ops-story': kind('four-operations', 'From words to numbers', 'intermediate', opsStory),
+  'ops-time': kind('four-operations', 'From words to numbers', 'intermediate', opsTime),
+  'ops-posts': kind('four-operations', 'From words to numbers', 'intermediate', opsPosts),
+  'ops-two': kind('four-operations', 'From words to numbers', 'advanced', opsTwo),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

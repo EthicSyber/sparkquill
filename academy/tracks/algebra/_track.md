@@ -10,7 +10,7 @@ tags: [algebra]
 ---
 ## How this track works
 
-Algebra is arithmetic with a number you don't know yet. Everything in it comes from a few ideas, so this track goes in order: each lesson uses only what the lessons before it taught. AL0 repeats the arithmetic you need, and nothing else is assumed.
+Algebra is arithmetic with a number you don't know yet. Everything in it comes from a few ideas, so this track goes in order: each lesson uses only what the lessons before it taught. AL0 repeats the arithmetic you need, and nothing else is assumed. If that goes too fast, [Arithmetic from the ground up](/tracks/arithmetic) takes its time.
 
 Every lesson has:
 

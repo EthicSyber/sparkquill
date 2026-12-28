@@ -12,6 +12,336 @@
   ],
   "run": [
     {
+      "line": "places(40507)",
+      "result": {
+        "typed": "\\operatorname{places}\\left(40507\\right)",
+        "text": "40000 + 500 + 7",
+        "tex": "40000 + 500 + 7",
+        "steps": [
+          {
+            "say": "Ten thousands: the 4 is worth 40000."
+          },
+          {
+            "say": "Thousands: the 0 is worth nothing, but it holds the place."
+          },
+          {
+            "say": "Hundreds: the 5 is worth 500."
+          },
+          {
+            "say": "Tens: the 0 is worth nothing, but it holds the place."
+          },
+          {
+            "say": "Ones: the 7 is worth 7."
+          }
+        ],
+        "note": "In words: forty thousand five hundred seven.",
+        "table": {
+          "head": [
+            "Digit",
+            "Place",
+            "Worth"
+          ],
+          "rows": [
+            [
+              "4",
+              "ten thousands",
+              "40000"
+            ],
+            [
+              "0",
+              "thousands",
+              "0"
+            ],
+            [
+              "5",
+              "hundreds",
+              "500"
+            ],
+            [
+              "0",
+              "tens",
+              "0"
+            ],
+            [
+              "7",
+              "ones",
+              "7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "words(1200034)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(1200034\\right)",
+        "text": "one million two hundred thousand thirty-four",
+        "tex": "\\text{one million two hundred thousand thirty-four}",
+        "steps": [
+          {
+            "say": "Make groups of three digits, starting at the right."
+          },
+          {
+            "say": "1 million: one million."
+          },
+          {
+            "say": "200 thousand: two hundred thousand."
+          },
+          {
+            "say": "34: thirty-four."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(4507, 4570)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(4507, 4570\\right)",
+        "text": "4507 < 4570",
+        "tex": "4507 < 4570",
+        "steps": [
+          {
+            "say": "Both have 4 digits, so compare them from the left."
+          },
+          {
+            "say": "Tens: 0 is less than 7, and that decides it. The digits before them are the same."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(3472, 100)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(3472, 100\\right)",
+        "text": "3500",
+        "tex": "3500",
+        "steps": [
+          {
+            "say": "3472 is between 3400 and 3500."
+          },
+          {
+            "say": "The middle is 3450. 3472 is above the middle, so 3500 is closer."
+          }
+        ]
+      }
+    },
+    {
+      "line": "column(5204 - 1768)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(5204 - 1768\\right)",
+        "text": "3436",
+        "tex": "3436",
+        "steps": [
+          {
+            "say": "Ones: 4 is less than 8, so take 1 ten, which makes 14. 14 - 8 = 6."
+          },
+          {
+            "say": "Tens: 0 has nothing to give, so take 1 hundred. That makes 10, 1 of them is given away, and 9 stays. 9 - 6 = 3."
+          },
+          {
+            "say": "Hundreds: 2 gave 1 away, so 1 stays. That's less than 7, so take 1 thousand, which makes 11. 11 - 7 = 4."
+          },
+          {
+            "say": "Thousands: 5 gave 1 away, so 4 stays. 4 - 1 = 3."
+          }
+        ],
+        "note": "Check: 3436 + 1768 = 5204.",
+        "table": {
+          "head": [
+            "",
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "5",
+              "2",
+              "0",
+              "4"
+            ],
+            [
+              "regrouped",
+              "4",
+              "11",
+              "9",
+              "14"
+            ],
+            [
+              "-",
+              "1",
+              "7",
+              "6",
+              "8"
+            ],
+            [
+              "=",
+              "3",
+              "4",
+              "3",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "boxes(23, 14)",
+      "result": {
+        "typed": "\\operatorname{boxes}\\left(23, 14\\right)",
+        "text": "322",
+        "tex": "322",
+        "steps": [
+          {
+            "say": "Cut both numbers at their places.",
+            "text": "23*14 = (20 + 3)(10 + 4)",
+            "tex": "23 \\cdot 14 = \\left(20 + 3\\right) \\left(10 + 4\\right)"
+          },
+          {
+            "say": "The row for 10:",
+            "text": "10(20 + 3) = 200 + 30",
+            "tex": "10 \\left(20 + 3\\right) = 200 + 30"
+          },
+          {
+            "say": "The row for 4:",
+            "text": "4(20 + 3) = 80 + 12",
+            "tex": "4 \\left(20 + 3\\right) = 80 + 12"
+          },
+          {
+            "say": "Add all the boxes.",
+            "text": "200 + 30 + 80 + 12 = 322",
+            "tex": "200 + 30 + 80 + 12 = 322"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "20",
+            "3"
+          ],
+          "rows": [
+            [
+              "10",
+              "200",
+              "30"
+            ],
+            [
+              "4",
+              "80",
+              "12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "longdiv(7384, 6)",
+      "result": {
+        "typed": "\\operatorname{longdiv}\\left(7384, 6\\right)",
+        "text": "1230 rest 4",
+        "tex": "\\text{1230 rest 4}",
+        "steps": [
+          {
+            "say": "How often does 6 go into 7? It goes in once. Take away 6, and 1 is left."
+          },
+          {
+            "say": "Bring down the next digit, 3: 13."
+          },
+          {
+            "say": "How often does 6 go into 13? It goes in 2 times. Take away 12, and 1 is left."
+          },
+          {
+            "say": "Bring down the next digit, 8: 18."
+          },
+          {
+            "say": "How often does 6 go into 18? It goes in 3 times. Take away 18, and 0 is left."
+          },
+          {
+            "say": "Bring down the next digit, 4: 4."
+          },
+          {
+            "say": "How often does 6 go into 4? It doesn't fit. Write 0, and 4 is left."
+          },
+          {
+            "say": "Check: multiply back and add the rest.",
+            "text": "1230*6 + 4 = 7384",
+            "tex": "1230 \\cdot 6 + 4 = 7384"
+          }
+        ],
+        "table": {
+          "head": [
+            "You have",
+            "6 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "7",
+              "1",
+              "6",
+              "1"
+            ],
+            [
+              "13",
+              "2",
+              "12",
+              "1"
+            ],
+            [
+              "18",
+              "3",
+              "18",
+              "0"
+            ],
+            [
+              "4",
+              "0",
+              "0",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bysteps(20 - 2*(1 + 3)^2/4)",
+      "result": {
+        "typed": "\\operatorname{bysteps}\\left(20 - \\frac{2 \\left(1 + 3\\right)^{2}}{4}\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "In the brackets, add: 1 + 3 = 4.",
+            "text": "20 - 2(1 + 3)^2/4 = 20 - 2*4^2/4",
+            "tex": "20 - \\frac{2 \\left(1 + 3\\right)^{2}}{4} = 20 - \\frac{2 \\cdot 4^{2}}{4}"
+          },
+          {
+            "say": "Above the bar, take the power: 4^2 = 16.",
+            "text": "20 - 2*16/4",
+            "tex": "20 - \\frac{2 \\cdot 16}{4}"
+          },
+          {
+            "say": "Above the bar, multiply: 2 · 16 = 32.",
+            "text": "20 - 32/4",
+            "tex": "20 - \\frac{32}{4}"
+          },
+          {
+            "say": "Divide: 32 ÷ 4 = 8.",
+            "text": "20 - 8",
+            "tex": "20 - 8"
+          },
+          {
+            "say": "Subtract: 20 - 8 = 12.",
+            "text": "12",
+            "tex": "12"
+          }
+        ]
+      }
+    },
+    {
       "line": "simplify(sqrt(12) + sqrt(27))",
       "result": {
         "typed": "\\operatorname{simplify}\\left(\\sqrt{12} + \\sqrt{27}\\right)",
@@ -13741,6 +14071,1294 @@
       }
     },
     {
+      "line": "places(40507)",
+      "result": {
+        "typed": "\\operatorname{places}\\left(40507\\right)",
+        "text": "40000 + 500 + 7",
+        "tex": "40000 + 500 + 7",
+        "steps": [
+          {
+            "say": "Ten thousands: the 4 is worth 40000."
+          },
+          {
+            "say": "Thousands: the 0 is worth nothing, but it holds the place."
+          },
+          {
+            "say": "Hundreds: the 5 is worth 500."
+          },
+          {
+            "say": "Tens: the 0 is worth nothing, but it holds the place."
+          },
+          {
+            "say": "Ones: the 7 is worth 7."
+          }
+        ],
+        "note": "In words: forty thousand five hundred seven.",
+        "table": {
+          "head": [
+            "Digit",
+            "Place",
+            "Worth"
+          ],
+          "rows": [
+            [
+              "4",
+              "ten thousands",
+              "40000"
+            ],
+            [
+              "0",
+              "thousands",
+              "0"
+            ],
+            [
+              "5",
+              "hundreds",
+              "500"
+            ],
+            [
+              "0",
+              "tens",
+              "0"
+            ],
+            [
+              "7",
+              "ones",
+              "7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "places(0)",
+      "result": {
+        "typed": "\\operatorname{places}\\left(0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Ones: the 0 is worth nothing, but it holds the place."
+          }
+        ],
+        "table": {
+          "head": [
+            "Digit",
+            "Place",
+            "Worth"
+          ],
+          "rows": [
+            [
+              "0",
+              "ones",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "places(-3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This works with whole numbers from 0 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "places(10^15)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This works for numbers with up to 15 digits.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "words(1200034)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(1200034\\right)",
+        "text": "one million two hundred thousand thirty-four",
+        "tex": "\\text{one million two hundred thousand thirty-four}",
+        "steps": [
+          {
+            "say": "Make groups of three digits, starting at the right."
+          },
+          {
+            "say": "1 million: one million."
+          },
+          {
+            "say": "200 thousand: two hundred thousand."
+          },
+          {
+            "say": "34: thirty-four."
+          }
+        ]
+      }
+    },
+    {
+      "line": "words(715)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(715\\right)",
+        "text": "seven hundred fifteen",
+        "tex": "\\text{seven hundred fifteen}"
+      }
+    },
+    {
+      "line": "words(0)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(0\\right)",
+        "text": "zero",
+        "tex": "\\text{zero}"
+      }
+    },
+    {
+      "line": "words(20000)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(20000\\right)",
+        "text": "twenty thousand",
+        "tex": "\\text{twenty thousand}",
+        "steps": [
+          {
+            "say": "Make groups of three digits, starting at the right."
+          },
+          {
+            "say": "20 thousand: twenty thousand."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(4507, 4570)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(4507, 4570\\right)",
+        "text": "4507 < 4570",
+        "tex": "4507 < 4570",
+        "steps": [
+          {
+            "say": "Both have 4 digits, so compare them from the left."
+          },
+          {
+            "say": "Tens: 0 is less than 7, and that decides it. The digits before them are the same."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(99, 100)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(99, 100\\right)",
+        "text": "99 < 100",
+        "tex": "99 < 100",
+        "steps": [
+          {
+            "say": "99 has 2 digits, and 100 has 3. The number with more digits is larger."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(7, 7)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(7, 7\\right)",
+        "text": "7 = 7",
+        "tex": "7 = 7",
+        "steps": [
+          {
+            "say": "All the digits are the same."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(5, 3)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(5, 3\\right)",
+        "text": "5 > 3",
+        "tex": "5 > 3",
+        "steps": [
+          {
+            "say": "Both have 1 digit, so compare them from the left."
+          },
+          {
+            "say": "Ones: 5 is more than 3, and that decides it."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(3450, 100)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(3450, 100\\right)",
+        "text": "3500",
+        "tex": "3500",
+        "steps": [
+          {
+            "say": "3450 is between 3400 and 3500."
+          },
+          {
+            "say": "The middle is 3450. 3450 is exactly in the middle, and that goes up."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(3472, 100)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(3472, 100\\right)",
+        "text": "3500",
+        "tex": "3500",
+        "steps": [
+          {
+            "say": "3472 is between 3400 and 3500."
+          },
+          {
+            "say": "The middle is 3450. 3472 is above the middle, so 3500 is closer."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(12, 5)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(12, 5\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "12 is between 10 and 15."
+          },
+          {
+            "say": "The middle is 12.5. 12 is below the middle, so 10 is closer."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(30, 10)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(30, 10\\right)",
+        "text": "30",
+        "tex": "30",
+        "steps": [
+          {
+            "say": "30 is a multiple of 10 already."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(5, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Round to 10, 100 or another number above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "column(347 + 586 + 9)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(347 + 586 + 9\\right)",
+        "text": "942",
+        "tex": "942",
+        "steps": [
+          {
+            "say": "Ones: 7 + 6 + 9 = 22. Write 2 and carry 2."
+          },
+          {
+            "say": "Tens: 4 + 8 + 2 = 14. Write 4 and carry 1."
+          },
+          {
+            "say": "Hundreds: 3 + 5 + 1 = 9."
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "carried",
+              "1",
+              "2",
+              ""
+            ],
+            [
+              "",
+              "3",
+              "4",
+              "7"
+            ],
+            [
+              "+",
+              "5",
+              "8",
+              "6"
+            ],
+            [
+              "+",
+              "",
+              "",
+              "9"
+            ],
+            [
+              "=",
+              "9",
+              "4",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(5204 - 1768)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(5204 - 1768\\right)",
+        "text": "3436",
+        "tex": "3436",
+        "steps": [
+          {
+            "say": "Ones: 4 is less than 8, so take 1 ten, which makes 14. 14 - 8 = 6."
+          },
+          {
+            "say": "Tens: 0 has nothing to give, so take 1 hundred. That makes 10, 1 of them is given away, and 9 stays. 9 - 6 = 3."
+          },
+          {
+            "say": "Hundreds: 2 gave 1 away, so 1 stays. That's less than 7, so take 1 thousand, which makes 11. 11 - 7 = 4."
+          },
+          {
+            "say": "Thousands: 5 gave 1 away, so 4 stays. 4 - 1 = 3."
+          }
+        ],
+        "note": "Check: 3436 + 1768 = 5204.",
+        "table": {
+          "head": [
+            "",
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "5",
+              "2",
+              "0",
+              "4"
+            ],
+            [
+              "regrouped",
+              "4",
+              "11",
+              "9",
+              "14"
+            ],
+            [
+              "-",
+              "1",
+              "7",
+              "6",
+              "8"
+            ],
+            [
+              "=",
+              "3",
+              "4",
+              "3",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(1000 - 347)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(1000 - 347\\right)",
+        "text": "653",
+        "tex": "653",
+        "steps": [
+          {
+            "say": "Ones: 0 is less than 7, so take 1 ten, which makes 10. 10 - 7 = 3."
+          },
+          {
+            "say": "Tens: 0 has nothing to give, so take 1 hundred. That makes 10, 1 of them is given away, and 9 stays. 9 - 4 = 5."
+          },
+          {
+            "say": "Hundreds: 0 has nothing to give, so take 1 thousand. That makes 10, 1 of them is given away, and 9 stays. 9 - 3 = 6."
+          },
+          {
+            "say": "Thousands: 1 gave 1 away, so 0 stays."
+          }
+        ],
+        "note": "Check: 653 + 347 = 1000.",
+        "table": {
+          "head": [
+            "",
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "regrouped",
+              "0",
+              "9",
+              "9",
+              "10"
+            ],
+            [
+              "-",
+              "",
+              "3",
+              "4",
+              "7"
+            ],
+            [
+              "=",
+              "",
+              "6",
+              "5",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(347 - 586)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(347 - 586\\right)",
+        "text": "-239",
+        "tex": "-239",
+        "steps": [
+          {
+            "say": "586 is the larger number, so take 347 away from 586, and put a minus in front at the end."
+          },
+          {
+            "say": "Ones: 6 is less than 7, so take 1 ten, which makes 16. 16 - 7 = 9."
+          },
+          {
+            "say": "Tens: 8 gave 1 away, so 7 stays. 7 - 4 = 3."
+          },
+          {
+            "say": "Hundreds: 5 - 3 = 2."
+          }
+        ],
+        "note": "Check: 239 + 347 = 586.",
+        "table": {
+          "head": [
+            "",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "5",
+              "8",
+              "6"
+            ],
+            [
+              "regrouped",
+              "5",
+              "7",
+              "16"
+            ],
+            [
+              "-",
+              "3",
+              "4",
+              "7"
+            ],
+            [
+              "=",
+              "2",
+              "3",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(47 * 36)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(47 \\cdot 36\\right)",
+        "text": "1692",
+        "tex": "1692",
+        "steps": [
+          {
+            "say": "Times 6: 7 * 6 = 42, write 2, carry 4; 4 * 6 + 4 = 28. That's 282."
+          },
+          {
+            "say": "Times 3: 7 * 3 = 21, write 1, carry 2; 4 * 3 + 2 = 14. That's 141. The 3 stands for 30, so write 1 zero at the end: 1410."
+          },
+          {
+            "say": "Add the lines.",
+            "text": "282 + 1410 = 1692",
+            "tex": "282 + 1410 = 1692"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "",
+              "",
+              "4",
+              "7"
+            ],
+            [
+              "*",
+              "",
+              "",
+              "3",
+              "6"
+            ],
+            [
+              "",
+              "",
+              "2",
+              "8",
+              "2"
+            ],
+            [
+              "+",
+              "1",
+              "4",
+              "1",
+              "0"
+            ],
+            [
+              "=",
+              "1",
+              "6",
+              "9",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(305 * 20)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(305 \\cdot 20\\right)",
+        "text": "6100",
+        "tex": "6100",
+        "steps": [
+          {
+            "say": "Times 2: 5 * 2 = 10, write 0, carry 1; 0 * 2 + 1 = 1; 3 * 2 = 6. That's 610. The 2 stands for 20, so write 1 zero at the end: 6100."
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "",
+              "3",
+              "0",
+              "5"
+            ],
+            [
+              "*",
+              "",
+              "",
+              "2",
+              "0"
+            ],
+            [
+              "=",
+              "6",
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(7 * 8)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(7 \\cdot 8\\right)",
+        "text": "56",
+        "tex": "56",
+        "steps": [
+          {
+            "say": "Times 8: 7 * 8 = 56. That's 56."
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "",
+              "7"
+            ],
+            [
+              "*",
+              "",
+              "8"
+            ],
+            [
+              "=",
+              "5",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(7384 / 6)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(\\frac{7384}{6}\\right)",
+        "text": "1230 rest 4",
+        "tex": "\\text{1230 rest 4}",
+        "steps": [
+          {
+            "say": "How often does 6 go into 7? It goes in once. Take away 6, and 1 is left."
+          },
+          {
+            "say": "Bring down the next digit, 3: 13."
+          },
+          {
+            "say": "How often does 6 go into 13? It goes in 2 times. Take away 12, and 1 is left."
+          },
+          {
+            "say": "Bring down the next digit, 8: 18."
+          },
+          {
+            "say": "How often does 6 go into 18? It goes in 3 times. Take away 18, and 0 is left."
+          },
+          {
+            "say": "Bring down the next digit, 4: 4."
+          },
+          {
+            "say": "How often does 6 go into 4? It doesn't fit. Write 0, and 4 is left."
+          },
+          {
+            "say": "Check: multiply back and add the rest.",
+            "text": "1230*6 + 4 = 7384",
+            "tex": "1230 \\cdot 6 + 4 = 7384"
+          }
+        ],
+        "table": {
+          "head": [
+            "You have",
+            "6 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "7",
+              "1",
+              "6",
+              "1"
+            ],
+            [
+              "13",
+              "2",
+              "12",
+              "1"
+            ],
+            [
+              "18",
+              "3",
+              "18",
+              "0"
+            ],
+            [
+              "4",
+              "0",
+              "0",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(x + 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs whole numbers with one sign between them.",
+        "hint": "Try 347 + 586, 1000 - 347 or 47 * 36."
+      }
+    },
+    {
+      "line": "column(5 - 3 - 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Only a sum can have more than two numbers here.",
+        "hint": "Do one step after the other."
+      }
+    },
+    {
+      "line": "boxes(23, 14)",
+      "result": {
+        "typed": "\\operatorname{boxes}\\left(23, 14\\right)",
+        "text": "322",
+        "tex": "322",
+        "steps": [
+          {
+            "say": "Cut both numbers at their places.",
+            "text": "23*14 = (20 + 3)(10 + 4)",
+            "tex": "23 \\cdot 14 = \\left(20 + 3\\right) \\left(10 + 4\\right)"
+          },
+          {
+            "say": "The row for 10:",
+            "text": "10(20 + 3) = 200 + 30",
+            "tex": "10 \\left(20 + 3\\right) = 200 + 30"
+          },
+          {
+            "say": "The row for 4:",
+            "text": "4(20 + 3) = 80 + 12",
+            "tex": "4 \\left(20 + 3\\right) = 80 + 12"
+          },
+          {
+            "say": "Add all the boxes.",
+            "text": "200 + 30 + 80 + 12 = 322",
+            "tex": "200 + 30 + 80 + 12 = 322"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "20",
+            "3"
+          ],
+          "rows": [
+            [
+              "10",
+              "200",
+              "30"
+            ],
+            [
+              "4",
+              "80",
+              "12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "boxes(7, 48)",
+      "result": {
+        "typed": "\\operatorname{boxes}\\left(7, 48\\right)",
+        "text": "336",
+        "tex": "336",
+        "steps": [
+          {
+            "say": "Cut both numbers at their places.",
+            "text": "7*48 = 7(40 + 8)",
+            "tex": "7 \\cdot 48 = 7 \\left(40 + 8\\right)"
+          },
+          {
+            "say": "The row for 40:",
+            "text": "40*7 = 280",
+            "tex": "40 \\cdot 7 = 280"
+          },
+          {
+            "say": "The row for 8:",
+            "text": "8*7 = 56",
+            "tex": "8 \\cdot 7 = 56"
+          },
+          {
+            "say": "Add all the boxes.",
+            "text": "280 + 56 = 336",
+            "tex": "280 + 56 = 336"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "7"
+          ],
+          "rows": [
+            [
+              "40",
+              "280"
+            ],
+            [
+              "8",
+              "56"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "boxes(0, 5)",
+      "result": {
+        "typed": "\\operatorname{boxes}\\left(0, 5\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The boxes for 5:",
+            "text": "5*0 = 0",
+            "tex": "5 \\cdot 0 = 0"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "0"
+          ],
+          "rows": [
+            [
+              "5",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "longdiv(7384, 6)",
+      "result": {
+        "typed": "\\operatorname{longdiv}\\left(7384, 6\\right)",
+        "text": "1230 rest 4",
+        "tex": "\\text{1230 rest 4}",
+        "steps": [
+          {
+            "say": "How often does 6 go into 7? It goes in once. Take away 6, and 1 is left."
+          },
+          {
+            "say": "Bring down the next digit, 3: 13."
+          },
+          {
+            "say": "How often does 6 go into 13? It goes in 2 times. Take away 12, and 1 is left."
+          },
+          {
+            "say": "Bring down the next digit, 8: 18."
+          },
+          {
+            "say": "How often does 6 go into 18? It goes in 3 times. Take away 18, and 0 is left."
+          },
+          {
+            "say": "Bring down the next digit, 4: 4."
+          },
+          {
+            "say": "How often does 6 go into 4? It doesn't fit. Write 0, and 4 is left."
+          },
+          {
+            "say": "Check: multiply back and add the rest.",
+            "text": "1230*6 + 4 = 7384",
+            "tex": "1230 \\cdot 6 + 4 = 7384"
+          }
+        ],
+        "table": {
+          "head": [
+            "You have",
+            "6 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "7",
+              "1",
+              "6",
+              "1"
+            ],
+            [
+              "13",
+              "2",
+              "12",
+              "1"
+            ],
+            [
+              "18",
+              "3",
+              "18",
+              "0"
+            ],
+            [
+              "4",
+              "0",
+              "0",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "longdiv(1224, 12)",
+      "result": {
+        "typed": "\\operatorname{longdiv}\\left(1224, 12\\right)",
+        "text": "102",
+        "tex": "102",
+        "steps": [
+          {
+            "say": "How often does 12 go into 12? It goes in once. Take away 12, and 0 is left."
+          },
+          {
+            "say": "Bring down the next digit, 2: 2."
+          },
+          {
+            "say": "How often does 12 go into 2? It doesn't fit. Write 0, and 2 is left."
+          },
+          {
+            "say": "Bring down the next digit, 4: 24."
+          },
+          {
+            "say": "How often does 12 go into 24? It goes in 2 times. Take away 24, and 0 is left."
+          },
+          {
+            "say": "Check: multiply back.",
+            "text": "102*12 = 1224",
+            "tex": "102 \\cdot 12 = 1224"
+          }
+        ],
+        "table": {
+          "head": [
+            "You have",
+            "12 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "12",
+              "1",
+              "12",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0",
+              "2"
+            ],
+            [
+              "24",
+              "2",
+              "24",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "longdiv(3, 7)",
+      "result": {
+        "typed": "\\operatorname{longdiv}\\left(3, 7\\right)",
+        "text": "0 rest 3",
+        "tex": "\\text{0 rest 3}",
+        "steps": [
+          {
+            "say": "How often does 7 go into 3? It doesn't fit. Write 0, and 3 is left."
+          },
+          {
+            "say": "Check: multiply back and add the rest.",
+            "text": "0*7 + 3 = 3",
+            "tex": "0 \\cdot 7 + 3 = 3"
+          }
+        ],
+        "table": {
+          "head": [
+            "You have",
+            "7 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "3",
+              "0",
+              "0",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "longdiv(5, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "20 - 2*(1 + 3)^2/4",
+      "result": {
+        "typed": "20 - \\frac{2 \\left(1 + 3\\right)^{2}}{4}",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "In the brackets, add: 1 + 3 = 4.",
+            "text": "20 - 2(1 + 3)^2/4 = 20 - 2*4^2/4",
+            "tex": "20 - \\frac{2 \\left(1 + 3\\right)^{2}}{4} = 20 - \\frac{2 \\cdot 4^{2}}{4}"
+          },
+          {
+            "say": "Above the bar, take the power: 4^2 = 16.",
+            "text": "20 - 2*16/4",
+            "tex": "20 - \\frac{2 \\cdot 16}{4}"
+          },
+          {
+            "say": "Above the bar, multiply: 2 · 16 = 32.",
+            "text": "20 - 32/4",
+            "tex": "20 - \\frac{32}{4}"
+          },
+          {
+            "say": "Divide: 32 ÷ 4 = 8.",
+            "text": "20 - 8",
+            "tex": "20 - 8"
+          },
+          {
+            "say": "Subtract: 20 - 8 = 12.",
+            "text": "12",
+            "tex": "12"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(8 + 4)/(5 - 2)",
+      "result": {
+        "typed": "\\frac{8 + 4}{5 - 2}",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Above the bar, add: 8 + 4 = 12.",
+            "text": "(8 + 4)/(5 - 2) = 12/(5 - 2)",
+            "tex": "\\frac{8 + 4}{5 - 2} = \\frac{12}{5 - 2}"
+          },
+          {
+            "say": "Below the bar, subtract: 5 - 2 = 3.",
+            "text": "12/3",
+            "tex": "\\frac{12}{3}"
+          },
+          {
+            "say": "Divide: 12 ÷ 3 = 4.",
+            "text": "4",
+            "tex": "4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "10 - 4 + 3",
+      "result": {
+        "typed": "10 - 4 + 3",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "Subtract: 10 - 4 = 6.",
+            "text": "10 - 4 + 3 = 6 + 3",
+            "tex": "10 - 4 + 3 = 6 + 3"
+          },
+          {
+            "say": "Add: 6 + 3 = 9.",
+            "text": "9",
+            "tex": "9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "-3^2 + 1",
+      "result": {
+        "typed": "-3^{2} + 1",
+        "text": "-8",
+        "tex": "-8",
+        "steps": [
+          {
+            "say": "Take the power: 3^2 = 9.",
+            "text": "-3^2 + 1 = -9 + 1",
+            "tex": "-3^{2} + 1 = -9 + 1"
+          },
+          {
+            "say": "Add: -9 + 1 = -8.",
+            "text": "-8",
+            "tex": "-8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "7/2 + 3*4",
+      "result": {
+        "typed": "\\frac{7}{2} + 3 \\cdot 4",
+        "text": "31/2",
+        "tex": "\\frac{31}{2}",
+        "decimal": "15.5"
+      }
+    },
+    {
+      "line": "2^3^2",
+      "result": {
+        "typed": "2^{3^{2}}",
+        "text": "512",
+        "tex": "512",
+        "steps": [
+          {
+            "say": "Take the power: 3^2 = 9.",
+            "text": "2^(3^2) = 2^9",
+            "tex": "2^{3^{2}} = 2^{9}"
+          },
+          {
+            "say": "Take the power: 2^9 = 512.",
+            "text": "512",
+            "tex": "512"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(-2)^3*3",
+      "result": {
+        "typed": "\\left(-2\\right)^{3} \\cdot 3",
+        "text": "-24",
+        "tex": "-24",
+        "steps": [
+          {
+            "say": "Take the power: (-2)^3 = -8.",
+            "text": "(-2)^3*3 = (-8)*3",
+            "tex": "\\left(-2\\right)^{3} \\cdot 3 = \\left(-8\\right) \\cdot 3"
+          },
+          {
+            "say": "Multiply: -8 · 3 = -24.",
+            "text": "-24",
+            "tex": "-24"
+          }
+        ]
+      }
+    },
+    {
+      "line": "3 - 5*2",
+      "result": {
+        "typed": "3 - 5 \\cdot 2",
+        "text": "-7",
+        "tex": "-7",
+        "steps": [
+          {
+            "say": "Multiply: 5 · 2 = 10.",
+            "text": "3 - 5*2 = 3 - 10",
+            "tex": "3 - 5 \\cdot 2 = 3 - 10"
+          },
+          {
+            "say": "Subtract: 3 - 10 = -7.",
+            "text": "-7",
+            "tex": "-7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "bysteps(24/4*2)",
+      "result": {
+        "typed": "\\operatorname{bysteps}\\left(\\frac{24}{4} \\cdot 2\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "Divide: 24 ÷ 4 = 6.",
+            "text": "(24/4)*2 = 6*2",
+            "tex": "\\frac{24}{4} \\cdot 2 = 6 \\cdot 2"
+          },
+          {
+            "say": "Multiply: 6 · 2 = 12.",
+            "text": "12",
+            "tex": "12"
+          }
+        ]
+      }
+    },
+    {
+      "line": "bysteps(7 + 8)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a calculation with whole numbers and at least two operations.",
+        "hint": "Try 20 - 2*(1 + 3)^2/4."
+      }
+    },
+    {
+      "line": "-(3 + 4)*2",
+      "result": {
+        "typed": "-\\left(3 + 4\\right) \\cdot 2",
+        "text": "-14",
+        "tex": "-14",
+        "steps": [
+          {
+            "say": "In the brackets, add: 3 + 4 = 7.",
+            "text": "-(3 + 4)*2 = -7*2",
+            "tex": "-\\left(3 + 4\\right) \\cdot 2 = -7 \\cdot 2"
+          },
+          {
+            "say": "Multiply: 7 · 2 = 14.",
+            "text": "-14",
+            "tex": "-14"
+          }
+        ]
+      }
+    },
+    {
+      "line": "6*(5 + 2)",
+      "result": {
+        "typed": "6 \\left(5 + 2\\right)",
+        "text": "42",
+        "tex": "42",
+        "steps": [
+          {
+            "say": "In the brackets, add: 5 + 2 = 7.",
+            "text": "6(5 + 2) = 6*7",
+            "tex": "6 \\left(5 + 2\\right) = 6 \\cdot 7"
+          },
+          {
+            "say": "Multiply: 6 · 7 = 42.",
+            "text": "42",
+            "tex": "42"
+          }
+        ]
+      }
+    },
+    {
       "line": "gcd(252, 198)",
       "result": {
         "typed": "\\operatorname{gcd}\\left(252, 198\\right)",
@@ -18422,7 +20040,19 @@
       "result": {
         "typed": "2 + 3 \\cdot 4",
         "text": "14",
-        "tex": "14"
+        "tex": "14",
+        "steps": [
+          {
+            "say": "Multiply: 3 · 4 = 12.",
+            "text": "2 + 3*4 = 2 + 12",
+            "tex": "2 + 3 \\cdot 4 = 2 + 12"
+          },
+          {
+            "say": "Add: 2 + 12 = 14.",
+            "text": "14",
+            "tex": "14"
+          }
+        ]
       }
     },
     {
@@ -18430,7 +20060,19 @@
       "result": {
         "typed": "\\left(2 + 3\\right) \\cdot 4",
         "text": "20",
-        "tex": "20"
+        "tex": "20",
+        "steps": [
+          {
+            "say": "In the brackets, add: 2 + 3 = 5.",
+            "text": "(2 + 3)*4 = 5*4",
+            "tex": "\\left(2 + 3\\right) \\cdot 4 = 5 \\cdot 4"
+          },
+          {
+            "say": "Multiply: 5 · 4 = 20.",
+            "text": "20",
+            "tex": "20"
+          }
+        ]
       }
     },
     {
@@ -22646,6 +24288,16 @@
             "say": "Put in what the function does.",
             "text": "2*3 + 1",
             "tex": "2 \\cdot 3 + 1"
+          },
+          {
+            "say": "Multiply: 2 · 3 = 6.",
+            "text": "2*3 + 1 = 6 + 1",
+            "tex": "2 \\cdot 3 + 1 = 6 + 1"
+          },
+          {
+            "say": "Add: 6 + 1 = 7.",
+            "text": "7",
+            "tex": "7"
           }
         ]
       }
@@ -22685,6 +24337,16 @@
             "say": "Put in what the function does.",
             "text": "3^2 + 1",
             "tex": "3^{2} + 1"
+          },
+          {
+            "say": "Take the power: 3^2 = 9.",
+            "text": "3^2 + 1 = 9 + 1",
+            "tex": "3^{2} + 1 = 9 + 1"
+          },
+          {
+            "say": "Add: 9 + 1 = 10.",
+            "text": "10",
+            "tex": "10"
           }
         ]
       }
@@ -22725,6 +24387,16 @@
             "say": "Put in what the function does.",
             "text": "(7 - 1)/2",
             "tex": "\\frac{7 - 1}{2}"
+          },
+          {
+            "say": "Above the bar, subtract: 7 - 1 = 6.",
+            "text": "(7 - 1)/2 = 6/2",
+            "tex": "\\frac{7 - 1}{2} = \\frac{6}{2}"
+          },
+          {
+            "say": "Divide: 6 ÷ 2 = 3.",
+            "text": "3",
+            "tex": "3"
           }
         ]
       }
@@ -23546,6 +25218,21 @@
             "say": "Put in what the function does.",
             "text": "2^2 + 3^2",
             "tex": "2^{2} + 3^{2}"
+          },
+          {
+            "say": "Take the power: 2^2 = 4.",
+            "text": "2^2 + 3^2 = 4 + 3^2",
+            "tex": "2^{2} + 3^{2} = 4 + 3^{2}"
+          },
+          {
+            "say": "Take the power: 3^2 = 9.",
+            "text": "4 + 9",
+            "tex": "4 + 9"
+          },
+          {
+            "say": "Add: 4 + 9 = 13.",
+            "text": "13",
+            "tex": "13"
           }
         ]
       }
@@ -23576,6 +25263,16 @@
             "say": "Put in what the function does.",
             "text": "2*3^2",
             "tex": "2 \\cdot 3^{2}"
+          },
+          {
+            "say": "Take the power: 3^2 = 9.",
+            "text": "2*3^2 = 2*9",
+            "tex": "2 \\cdot 3^{2} = 2 \\cdot 9"
+          },
+          {
+            "say": "Multiply: 2 · 9 = 18.",
+            "text": "18",
+            "tex": "18"
           }
         ]
       }
@@ -23591,6 +25288,16 @@
             "say": "Put in what the function does.",
             "text": "(3^2)^2",
             "tex": "\\left(3^{2}\\right)^{2}"
+          },
+          {
+            "say": "Take the power: 3^2 = 9.",
+            "text": "(3^2)^2 = 9^2",
+            "tex": "\\left(3^{2}\\right)^{2} = 9^{2}"
+          },
+          {
+            "say": "Take the power: 9^2 = 81.",
+            "text": "81",
+            "tex": "81"
           }
         ]
       }
@@ -23750,6 +25457,21 @@
             "say": "Put in what the function does.",
             "text": "(1 - 3)^2/4",
             "tex": "\\frac{\\left(1 - 3\\right)^{2}}{4}"
+          },
+          {
+            "say": "In the brackets, subtract: 1 - 3 = -2.",
+            "text": "(1 - 3)^2/4 = (-2)^2/4",
+            "tex": "\\frac{\\left(1 - 3\\right)^{2}}{4} = \\frac{\\left(-2\\right)^{2}}{4}"
+          },
+          {
+            "say": "Take the power: (-2)^2 = 4.",
+            "text": "4/4",
+            "tex": "\\frac{4}{4}"
+          },
+          {
+            "say": "Divide: 4 ÷ 4 = 1.",
+            "text": "1",
+            "tex": "1"
           }
         ]
       }
@@ -23780,6 +25502,16 @@
             "say": "Put in what the function does.",
             "text": "(5 - 1) + 1",
             "tex": "\\left(5 - 1\\right) + 1"
+          },
+          {
+            "say": "Subtract: 5 - 1 = 4.",
+            "text": "(5 - 1) + 1 = 4 + 1",
+            "tex": "\\left(5 - 1\\right) + 1 = 4 + 1"
+          },
+          {
+            "say": "Add: 4 + 1 = 5.",
+            "text": "5",
+            "tex": "5"
           }
         ]
       }
@@ -38987,7 +40719,19 @@
       "result": {
         "typed": "\\left(1200 + 3\\right) \\cdot 2",
         "text": "2406",
-        "tex": "2406"
+        "tex": "2406",
+        "steps": [
+          {
+            "say": "In the brackets, add: 1200 + 3 = 1203.",
+            "text": "(1200 + 3)*2 = 1203*2",
+            "tex": "\\left(1200 + 3\\right) \\cdot 2 = 1203 \\cdot 2"
+          },
+          {
+            "say": "Multiply: 1203 · 2 = 2406.",
+            "text": "2406",
+            "tex": "2406"
+          }
+        ]
       }
     },
     {
@@ -64293,6 +66037,16 @@
             "say": "Put in what the function does.",
             "text": "3*2^2",
             "tex": "3 \\cdot 2^{2}"
+          },
+          {
+            "say": "Take the power: 2^2 = 4.",
+            "text": "3*2^2 = 3*4",
+            "tex": "3 \\cdot 2^{2} = 3 \\cdot 4"
+          },
+          {
+            "say": "Multiply: 3 · 4 = 12.",
+            "text": "12",
+            "tex": "12"
           }
         ]
       }
@@ -79036,6 +80790,13 @@
       "result": [
         "<math><mrow><mi>A</mi><mrow><mspace width=\"0.2222em\"></mspace><mi mathvariant=\"normal\">△</mi><mspace width=\"0.2222em\"></mspace></mrow><mi>B</mi></mrow></math>",
         "A △ B"
+      ]
+    },
+    {
+      "tex": "\\square + 3 = 4 \\times 6",
+      "result": [
+        "<math><mrow><mi>□</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn><mo>×</mo><mn>6</mn></mrow></math>",
+        "□ + 3 = 4 × 6"
       ]
     },
     {

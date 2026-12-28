@@ -137545,9 +137545,5250 @@
       "explanation": "$`12 + 12 \\cdot 13 = 168 = 8 \\cdot 19 + 16`$"
     },
     {
-      "id": "angle-letter-t-9e38c172",
+      "id": "ops-worth-t-9e38c172",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 45) + (4x + 15) = 180`$",
+      "prompt": "What's the 1 worth in 21,379?",
+      "shell": "answer>",
+      "accept": [
+        "1000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 1 stands where each one counts 1,000."
+    },
+    {
+      "id": "ops-worth-t-3c703b23",
+      "type": "command",
+      "prompt": "What's the 5 worth in 203,541?",
+      "shell": "answer>",
+      "accept": [
+        "500"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 5 stands where each one counts 100."
+    },
+    {
+      "id": "ops-worth-t-daa7b4d4",
+      "type": "command",
+      "prompt": "What's the 2 worth in 2,783?",
+      "shell": "answer>",
+      "accept": [
+        "2000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 2 stands where each one counts 1,000."
+    },
+    {
+      "id": "ops-worth-t-78df2e85",
+      "type": "command",
+      "prompt": "What's the 4 worth in 4,132?",
+      "shell": "answer>",
+      "accept": [
+        "4000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 4 stands where each one counts 1,000."
+    },
+    {
+      "id": "ops-worth-c-9e38c172",
+      "type": "multiple-choice",
+      "prompt": "What's the 1 worth in 21,379?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 1 stands where each one counts 1,000."
+    },
+    {
+      "id": "ops-worth-c-3c703b23",
+      "type": "multiple-choice",
+      "prompt": "What's the 5 worth in 203,541?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`500`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2035`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 5 stands where each one counts 100."
+    },
+    {
+      "id": "ops-worth-c-daa7b4d4",
+      "type": "multiple-choice",
+      "prompt": "What's the 2 worth in 2,783?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`200`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 2 stands where each one counts 1,000."
+    },
+    {
+      "id": "ops-worth-c-78df2e85",
+      "type": "multiple-choice",
+      "prompt": "What's the 4 worth in 4,132?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`400`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Count the places from the right: 1, 10, 100 and so on. The 4 stands where each one counts 1,000."
+    },
+    {
+      "id": "ops-words-t-9e38c1d3",
+      "type": "command",
+      "prompt": "Write with digits: eighty-nine thousand one.",
+      "shell": "answer>",
+      "accept": [
+        "89001"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 89 thousands, and the group behind them always has three digits: 001."
+    },
+    {
+      "id": "ops-words-t-3c703b84",
+      "type": "command",
+      "prompt": "Write with digits: twenty-five thousand eight hundred eight.",
+      "shell": "answer>",
+      "accept": [
+        "25808"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 25 thousands, and the group behind them always has three digits: 808."
+    },
+    {
+      "id": "ops-words-t-daa7b535",
+      "type": "command",
+      "prompt": "Write with digits: sixty-seven thousand two hundred.",
+      "shell": "answer>",
+      "accept": [
+        "67200"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 67 thousands, and the group behind them always has three digits: 200."
+    },
+    {
+      "id": "ops-words-t-78df2ee6",
+      "type": "command",
+      "prompt": "Write with digits: thirteen thousand one hundred.",
+      "shell": "answer>",
+      "accept": [
+        "13100"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 13 thousands, and the group behind them always has three digits: 100."
+    },
+    {
+      "id": "ops-words-c-9e38c1d3",
+      "type": "multiple-choice",
+      "prompt": "Write with digits: eighty-nine thousand one.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`891`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8901`$"
+        },
+        {
+          "id": "C",
+          "text": "$`890001`$"
+        },
+        {
+          "id": "D",
+          "text": "$`89001`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 89 thousands, and the group behind them always has three digits: 001."
+    },
+    {
+      "id": "ops-words-c-3c703b84",
+      "type": "multiple-choice",
+      "prompt": "Write with digits: twenty-five thousand eight hundred eight.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25808`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3308`$"
+        },
+        {
+          "id": "C",
+          "text": "$`250808`$"
+        },
+        {
+          "id": "D",
+          "text": "$`258080`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 25 thousands, and the group behind them always has three digits: 808."
+    },
+    {
+      "id": "ops-words-c-daa7b535",
+      "type": "multiple-choice",
+      "prompt": "Write with digits: sixty-seven thousand two hundred.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`67200`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6900`$"
+        },
+        {
+          "id": "C",
+          "text": "$`670200`$"
+        },
+        {
+          "id": "D",
+          "text": "$`672000`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 67 thousands, and the group behind them always has three digits: 200."
+    },
+    {
+      "id": "ops-words-c-78df2ee6",
+      "type": "multiple-choice",
+      "prompt": "Write with digits: thirteen thousand one hundred.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1400`$"
+        },
+        {
+          "id": "B",
+          "text": "$`130100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`131000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13100`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "There are 13 thousands, and the group behind them always has three digits: 100."
+    },
+    {
+      "id": "ops-largest-c-9e38c234",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9,184"
+        },
+        {
+          "id": "B",
+          "text": "9,804"
+        },
+        {
+          "id": "C",
+          "text": "9,084"
+        },
+        {
+          "id": "D",
+          "text": "9,481"
+        }
+      ],
+      "answer": "B",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "They all start with 9 thousand, so the hundreds decide, and 8 is the largest one."
+    },
+    {
+      "id": "ops-largest-c-3c703be5",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4,075"
+        },
+        {
+          "id": "B",
+          "text": "4,574"
+        },
+        {
+          "id": "C",
+          "text": "4,475"
+        },
+        {
+          "id": "D",
+          "text": "4,705"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "They all start with 4 thousand, so the hundreds decide, and 7 is the largest one."
+    },
+    {
+      "id": "ops-largest-c-daa7b596",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1,243"
+        },
+        {
+          "id": "B",
+          "text": "1,342"
+        },
+        {
+          "id": "C",
+          "text": "1,043"
+        },
+        {
+          "id": "D",
+          "text": "1,403"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "They all start with 1 thousand, so the hundreds decide, and 4 is the largest one."
+    },
+    {
+      "id": "ops-largest-c-78df2f47",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7,387"
+        },
+        {
+          "id": "B",
+          "text": "7,783"
+        },
+        {
+          "id": "C",
+          "text": "7,807"
+        },
+        {
+          "id": "D",
+          "text": "7,087"
+        }
+      ],
+      "answer": "C",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "They all start with 7 thousand, so the hundreds decide, and 8 is the largest one."
+    },
+    {
+      "id": "ops-round-t-9e38c295",
+      "type": "command",
+      "prompt": "Round 734 to the nearest ten.",
+      "shell": "answer>",
+      "accept": [
+        "730"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 4. So it goes down."
+    },
+    {
+      "id": "ops-round-t-3c703c46",
+      "type": "command",
+      "prompt": "Round 30,495 to the nearest thousand.",
+      "shell": "answer>",
+      "accept": [
+        "30000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 4. So it goes down."
+    },
+    {
+      "id": "ops-round-t-daa7b5f7",
+      "type": "command",
+      "prompt": "Round 49,566 to the nearest thousand.",
+      "shell": "answer>",
+      "accept": [
+        "50000"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 5. So it goes up."
+    },
+    {
+      "id": "ops-round-t-78df2fa8",
+      "type": "command",
+      "prompt": "Round 356 to the nearest ten.",
+      "shell": "answer>",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 6. So it goes up."
+    },
+    {
+      "id": "ops-round-c-9e38c295",
+      "type": "multiple-choice",
+      "prompt": "Round 734 to the nearest ten.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`740`$"
+        },
+        {
+          "id": "B",
+          "text": "$`73`$"
+        },
+        {
+          "id": "C",
+          "text": "$`735`$"
+        },
+        {
+          "id": "D",
+          "text": "$`730`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 4. So it goes down."
+    },
+    {
+      "id": "ops-round-c-3c703c46",
+      "type": "multiple-choice",
+      "prompt": "Round 30,495 to the nearest thousand.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30500`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3000`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 4. So it goes down."
+    },
+    {
+      "id": "ops-round-c-daa7b5f7",
+      "type": "multiple-choice",
+      "prompt": "Round 49,566 to the nearest thousand.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`49000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`51000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50000`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 5. So it goes up."
+    },
+    {
+      "id": "ops-round-c-78df2fa8",
+      "type": "multiple-choice",
+      "prompt": "Round 356 to the nearest ten.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`370`$"
+        },
+        {
+          "id": "C",
+          "text": "$`360`$"
+        },
+        {
+          "id": "D",
+          "text": "$`355`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Places and rounding",
+      "difficulty": "entry",
+      "explanation": "Look at the digit to the right of that place: 6. So it goes up."
+    },
+    {
+      "id": "ops-smallest-t-9e38c2f6",
+      "type": "command",
+      "prompt": "What's the smallest whole number that gives 150 when you round it to the nearest ten?",
+      "shell": "answer>",
+      "accept": [
+        "145"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 140 and 150 is 145, and it goes up."
+    },
+    {
+      "id": "ops-smallest-t-3c703ca7",
+      "type": "command",
+      "prompt": "What's the smallest whole number that gives 190 when you round it to the nearest ten?",
+      "shell": "answer>",
+      "accept": [
+        "185"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 180 and 190 is 185, and it goes up."
+    },
+    {
+      "id": "ops-smallest-t-daa7b658",
+      "type": "command",
+      "prompt": "What's the smallest whole number that gives 2,000 when you round it to the nearest hundred?",
+      "shell": "answer>",
+      "accept": [
+        "1950"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 1,900 and 2,000 is 1,950, and it goes up."
+    },
+    {
+      "id": "ops-smallest-t-78df3009",
+      "type": "command",
+      "prompt": "What's the smallest whole number that gives 90 when you round it to the nearest ten?",
+      "shell": "answer>",
+      "accept": [
+        "85"
+      ],
+      "match": "math",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 80 and 90 is 85, and it goes up."
+    },
+    {
+      "id": "ops-smallest-c-9e38c2f6",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number that gives 150 when you round it to the nearest ten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`146`$"
+        },
+        {
+          "id": "B",
+          "text": "$`144`$"
+        },
+        {
+          "id": "C",
+          "text": "$`150`$"
+        },
+        {
+          "id": "D",
+          "text": "$`145`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 140 and 150 is 145, and it goes up."
+    },
+    {
+      "id": "ops-smallest-c-3c703ca7",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number that gives 190 when you round it to the nearest ten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`185`$"
+        },
+        {
+          "id": "B",
+          "text": "$`190`$"
+        },
+        {
+          "id": "C",
+          "text": "$`186`$"
+        },
+        {
+          "id": "D",
+          "text": "$`184`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 180 and 190 is 185, and it goes up."
+    },
+    {
+      "id": "ops-smallest-c-daa7b658",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number that gives 2,000 when you round it to the nearest hundred?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1900`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1950`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1951`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 1,900 and 2,000 is 1,950, and it goes up."
+    },
+    {
+      "id": "ops-smallest-c-78df3009",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number that gives 90 when you round it to the nearest ten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`86`$"
+        },
+        {
+          "id": "B",
+          "text": "$`90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`85`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Places and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The middle between 80 and 90 is 85, and it goes up."
+    },
+    {
+      "id": "ops-ten-t-9e38c357",
+      "type": "command",
+      "prompt": "$`18 + 5`$",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "2 to the next ten, 20, and 3 more."
+    },
+    {
+      "id": "ops-ten-t-3c703d08",
+      "type": "command",
+      "prompt": "$`95 + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "101"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "5 to the next ten, 100, and 1 more."
+    },
+    {
+      "id": "ops-ten-t-daa7b6b9",
+      "type": "command",
+      "prompt": "$`17 + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "3 to the next ten, 20, and 4 more."
+    },
+    {
+      "id": "ops-ten-t-78df306a",
+      "type": "command",
+      "prompt": "$`85 + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "94"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "5 to the next ten, 90, and 4 more."
+    },
+    {
+      "id": "ops-ten-c-9e38c357",
+      "type": "multiple-choice",
+      "prompt": "$`18 + 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`33`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "2 to the next ten, 20, and 3 more."
+    },
+    {
+      "id": "ops-ten-c-3c703d08",
+      "type": "multiple-choice",
+      "prompt": "$`95 + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`102`$"
+        },
+        {
+          "id": "B",
+          "text": "$`111`$"
+        },
+        {
+          "id": "C",
+          "text": "$`101`$"
+        },
+        {
+          "id": "D",
+          "text": "$`91`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "5 to the next ten, 100, and 1 more."
+    },
+    {
+      "id": "ops-ten-c-daa7b6b9",
+      "type": "multiple-choice",
+      "prompt": "$`17 + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "3 to the next ten, 20, and 4 more."
+    },
+    {
+      "id": "ops-ten-c-78df306a",
+      "type": "multiple-choice",
+      "prompt": "$`85 + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`93`$"
+        },
+        {
+          "id": "B",
+          "text": "$`104`$"
+        },
+        {
+          "id": "C",
+          "text": "$`94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`95`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "5 to the next ten, 90, and 4 more."
+    },
+    {
+      "id": "ops-add-t-9e38c3b8",
+      "type": "command",
+      "prompt": "$`130 + 172`$",
+      "shell": "answer>",
+      "accept": [
+        "302"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 2. The tens make 10, so carry 1. The hundreds make 3."
+    },
+    {
+      "id": "ops-add-t-3c703d69",
+      "type": "command",
+      "prompt": "$`353 + 583`$",
+      "shell": "answer>",
+      "accept": [
+        "936"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 6. The tens make 13, so carry 1. The hundreds make 9."
+    },
+    {
+      "id": "ops-add-t-daa7b71a",
+      "type": "command",
+      "prompt": "$`597 + 898`$",
+      "shell": "answer>",
+      "accept": [
+        "1495"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 15, so carry 1. The tens make 19, so carry 1. The hundreds make 14."
+    },
+    {
+      "id": "ops-add-t-78df30cb",
+      "type": "command",
+      "prompt": "$`928 + 536`$",
+      "shell": "answer>",
+      "accept": [
+        "1464"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 14, so carry 1. The tens make 6. The hundreds make 14."
+    },
+    {
+      "id": "ops-add-c-9e38c3b8",
+      "type": "multiple-choice",
+      "prompt": "$`130 + 172`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`292`$"
+        },
+        {
+          "id": "B",
+          "text": "$`312`$"
+        },
+        {
+          "id": "C",
+          "text": "$`192`$"
+        },
+        {
+          "id": "D",
+          "text": "$`302`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 2. The tens make 10, so carry 1. The hundreds make 3."
+    },
+    {
+      "id": "ops-add-c-3c703d69",
+      "type": "multiple-choice",
+      "prompt": "$`353 + 583`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`936`$"
+        },
+        {
+          "id": "B",
+          "text": "$`946`$"
+        },
+        {
+          "id": "C",
+          "text": "$`926`$"
+        },
+        {
+          "id": "D",
+          "text": "$`826`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 6. The tens make 13, so carry 1. The hundreds make 9."
+    },
+    {
+      "id": "ops-add-c-daa7b71a",
+      "type": "multiple-choice",
+      "prompt": "$`597 + 898`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1495`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1485`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1505`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1385`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 15, so carry 1. The tens make 19, so carry 1. The hundreds make 14."
+    },
+    {
+      "id": "ops-add-c-78df30cb",
+      "type": "multiple-choice",
+      "prompt": "$`928 + 536`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1454`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1354`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1464`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1474`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The ones make 14, so carry 1. The tens make 6. The hundreds make 14."
+    },
+    {
+      "id": "ops-friends-t-9e38c419",
+      "type": "command",
+      "prompt": "$`42 + 36 + 8 + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`42 + 8 = 50`$ and $`36 + 4 = 40`$."
+    },
+    {
+      "id": "ops-friends-t-3c703dca",
+      "type": "command",
+      "prompt": "$`24 + 17 + 6 + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`24 + 6 = 30`$ and $`17 + 3 = 20`$."
+    },
+    {
+      "id": "ops-friends-t-daa7b77b",
+      "type": "command",
+      "prompt": "$`32 + 47 + 8 + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`32 + 8 = 40`$ and $`47 + 3 = 50`$."
+    },
+    {
+      "id": "ops-friends-t-78df312c",
+      "type": "command",
+      "prompt": "$`18 + 24 + 2 + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`18 + 2 = 20`$ and $`24 + 6 = 30`$."
+    },
+    {
+      "id": "ops-friends-c-9e38c419",
+      "type": "multiple-choice",
+      "prompt": "$`42 + 36 + 8 + 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`92`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`80`$"
+        },
+        {
+          "id": "D",
+          "text": "$`90`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`42 + 8 = 50`$ and $`36 + 4 = 40`$."
+    },
+    {
+      "id": "ops-friends-c-3c703dca",
+      "type": "multiple-choice",
+      "prompt": "$`24 + 17 + 6 + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`52`$"
+        },
+        {
+          "id": "D",
+          "text": "$`49`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`24 + 6 = 30`$ and $`17 + 3 = 20`$."
+    },
+    {
+      "id": "ops-friends-c-daa7b77b",
+      "type": "multiple-choice",
+      "prompt": "$`32 + 47 + 8 + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`90`$"
+        },
+        {
+          "id": "B",
+          "text": "$`92`$"
+        },
+        {
+          "id": "C",
+          "text": "$`89`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`32 + 8 = 40`$ and $`47 + 3 = 50`$."
+    },
+    {
+      "id": "ops-friends-c-78df312c",
+      "type": "multiple-choice",
+      "prompt": "$`18 + 24 + 2 + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`52`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50`$"
+        },
+        {
+          "id": "D",
+          "text": "$`49`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Look for friends: $`18 + 2 = 20`$ and $`24 + 6 = 30`$."
+    },
+    {
+      "id": "ops-gap-t-9e38c47a",
+      "type": "command",
+      "prompt": "How far is it from 73 to 100?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 7 to 80, then on to 100."
+    },
+    {
+      "id": "ops-gap-t-3c703e2b",
+      "type": "command",
+      "prompt": "How far is it from 72 to 100?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 8 to 80, then on to 100."
+    },
+    {
+      "id": "ops-gap-t-daa7b7dc",
+      "type": "command",
+      "prompt": "How far is it from 55 to 100?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 5 to 60, then on to 100."
+    },
+    {
+      "id": "ops-gap-t-78df318d",
+      "type": "command",
+      "prompt": "How far is it from 18 to 100?",
+      "shell": "answer>",
+      "accept": [
+        "82"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 2 to 20, then on to 100."
+    },
+    {
+      "id": "ops-gap-c-9e38c47a",
+      "type": "multiple-choice",
+      "prompt": "How far is it from 73 to 100?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 7 to 80, then on to 100."
+    },
+    {
+      "id": "ops-gap-c-3c703e2b",
+      "type": "multiple-choice",
+      "prompt": "How far is it from 72 to 100?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`38`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 8 to 80, then on to 100."
+    },
+    {
+      "id": "ops-gap-c-daa7b7dc",
+      "type": "multiple-choice",
+      "prompt": "How far is it from 55 to 100?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 5 to 60, then on to 100."
+    },
+    {
+      "id": "ops-gap-c-78df318d",
+      "type": "multiple-choice",
+      "prompt": "How far is it from 18 to 100?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`92`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`82`$"
+        },
+        {
+          "id": "D",
+          "text": "$`83`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Go up in steps: first 2 to 20, then on to 100."
+    },
+    {
+      "id": "ops-close-t-9e38c4db",
+      "type": "command",
+      "prompt": "$`806 - 798`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 2 to 800, and 6 more."
+    },
+    {
+      "id": "ops-close-t-3c703e8c",
+      "type": "command",
+      "prompt": "$`1403 - 1394`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 6 to 1,400, and 3 more."
+    },
+    {
+      "id": "ops-close-t-daa7b83d",
+      "type": "command",
+      "prompt": "$`1504 - 1495`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 5 to 1,500, and 4 more."
+    },
+    {
+      "id": "ops-close-t-78df31ee",
+      "type": "command",
+      "prompt": "$`1808 - 1795`$",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 5 to 1,800, and 8 more."
+    },
+    {
+      "id": "ops-close-c-9e38c4db",
+      "type": "multiple-choice",
+      "prompt": "$`806 - 798`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`108`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 2 to 800, and 6 more."
+    },
+    {
+      "id": "ops-close-c-3c703e8c",
+      "type": "multiple-choice",
+      "prompt": "$`1403 - 1394`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`109`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 6 to 1,400, and 3 more."
+    },
+    {
+      "id": "ops-close-c-daa7b83d",
+      "type": "multiple-choice",
+      "prompt": "$`1504 - 1495`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`109`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`99`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 5 to 1,500, and 4 more."
+    },
+    {
+      "id": "ops-close-c-78df31ee",
+      "type": "multiple-choice",
+      "prompt": "$`1808 - 1795`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`103`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`113`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "They're close together, so count up: 5 to 1,800, and 8 more."
+    },
+    {
+      "id": "ops-subtract-t-9e38c53c",
+      "type": "command",
+      "prompt": "$`702 - 324`$",
+      "shell": "answer>",
+      "accept": [
+        "378"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "2 is less than 4, so take a ten apart: $`12 - 4 = 8`$. Check it with $`378 + 324 = 702`$."
+    },
+    {
+      "id": "ops-subtract-t-3c703eed",
+      "type": "command",
+      "prompt": "$`761 - 495`$",
+      "shell": "answer>",
+      "accept": [
+        "266"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "1 is less than 5, so take a ten apart: $`11 - 5 = 6`$. Check it with $`266 + 495 = 761`$."
+    },
+    {
+      "id": "ops-subtract-t-daa7b89e",
+      "type": "command",
+      "prompt": "$`965 - 459`$",
+      "shell": "answer>",
+      "accept": [
+        "506"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "5 is less than 9, so take a ten apart: $`15 - 9 = 6`$. Check it with $`506 + 459 = 965`$."
+    },
+    {
+      "id": "ops-subtract-t-78df324f",
+      "type": "command",
+      "prompt": "$`823 - 415`$",
+      "shell": "answer>",
+      "accept": [
+        "408"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "3 is less than 5, so take a ten apart: $`13 - 5 = 8`$. Check it with $`408 + 415 = 823`$."
+    },
+    {
+      "id": "ops-subtract-c-9e38c53c",
+      "type": "multiple-choice",
+      "prompt": "$`702 - 324`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`368`$"
+        },
+        {
+          "id": "B",
+          "text": "$`378`$"
+        },
+        {
+          "id": "C",
+          "text": "$`388`$"
+        },
+        {
+          "id": "D",
+          "text": "$`478`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "2 is less than 4, so take a ten apart: $`12 - 4 = 8`$. Check it with $`378 + 324 = 702`$."
+    },
+    {
+      "id": "ops-subtract-c-3c703eed",
+      "type": "multiple-choice",
+      "prompt": "$`761 - 495`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`266`$"
+        },
+        {
+          "id": "B",
+          "text": "$`256`$"
+        },
+        {
+          "id": "C",
+          "text": "$`334`$"
+        },
+        {
+          "id": "D",
+          "text": "$`366`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "1 is less than 5, so take a ten apart: $`11 - 5 = 6`$. Check it with $`266 + 495 = 761`$."
+    },
+    {
+      "id": "ops-subtract-c-daa7b89e",
+      "type": "multiple-choice",
+      "prompt": "$`965 - 459`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`496`$"
+        },
+        {
+          "id": "B",
+          "text": "$`514`$"
+        },
+        {
+          "id": "C",
+          "text": "$`506`$"
+        },
+        {
+          "id": "D",
+          "text": "$`606`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "5 is less than 9, so take a ten apart: $`15 - 9 = 6`$. Check it with $`506 + 459 = 965`$."
+    },
+    {
+      "id": "ops-subtract-c-78df324f",
+      "type": "multiple-choice",
+      "prompt": "$`823 - 415`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`408`$"
+        },
+        {
+          "id": "B",
+          "text": "$`418`$"
+        },
+        {
+          "id": "C",
+          "text": "$`398`$"
+        },
+        {
+          "id": "D",
+          "text": "$`412`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "3 is less than 5, so take a ten apart: $`13 - 5 = 8`$. Check it with $`408 + 415 = 823`$."
+    },
+    {
+      "id": "ops-missing-t-9e38c59d",
+      "type": "command",
+      "prompt": "Which number is missing? $`92 - \\square = 55`$",
+      "shell": "answer>",
+      "accept": [
+        "37"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 55 to 92."
+    },
+    {
+      "id": "ops-missing-t-3c703f4e",
+      "type": "command",
+      "prompt": "Which number is missing? $`58 - \\square = 26`$",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 26 to 58."
+    },
+    {
+      "id": "ops-missing-t-daa7b8ff",
+      "type": "command",
+      "prompt": "Which number is missing? $`69 - \\square = 34`$",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 34 to 69."
+    },
+    {
+      "id": "ops-missing-t-78df32b0",
+      "type": "command",
+      "prompt": "Which number is missing? $`81 - \\square = 50`$",
+      "shell": "answer>",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 50 to 81."
+    },
+    {
+      "id": "ops-missing-c-9e38c59d",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`92 - \\square = 55`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`47`$"
+        },
+        {
+          "id": "C",
+          "text": "$`37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 55 to 92."
+    },
+    {
+      "id": "ops-missing-c-3c703f4e",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`58 - \\square = 26`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`33`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 26 to 58."
+    },
+    {
+      "id": "ops-missing-c-daa7b8ff",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`69 - \\square = 34`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`103`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 34 to 69."
+    },
+    {
+      "id": "ops-missing-c-78df32b0",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`81 - \\square = 50`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`131`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "It's the distance from 50 to 81."
+    },
+    {
+      "id": "ops-digit-t-9e38c5fe",
+      "type": "command",
+      "prompt": "Which digit is missing? $`\\square7 + 19 = 36`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 16, so 1 is carried. The tens have to make 3, and $`3 - 1 - 1 = 1`$."
+    },
+    {
+      "id": "ops-digit-t-3c703faf",
+      "type": "command",
+      "prompt": "Which digit is missing? $`\\square7 + 44 = 131`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 11, so 1 is carried. The tens have to make 13, and $`13 - 4 - 1 = 8`$."
+    },
+    {
+      "id": "ops-digit-t-daa7b960",
+      "type": "command",
+      "prompt": "Which digit is missing? $`\\square2 + 79 = 121`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 11, so 1 is carried. The tens have to make 12, and $`12 - 7 - 1 = 4`$."
+    },
+    {
+      "id": "ops-digit-t-78df3311",
+      "type": "command",
+      "prompt": "Which digit is missing? $`\\square5 + 96 = 151`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 11, so 1 is carried. The tens have to make 15, and $`15 - 9 - 1 = 5`$."
+    },
+    {
+      "id": "ops-digit-c-9e38c5fe",
+      "type": "multiple-choice",
+      "prompt": "Which digit is missing? $`\\square7 + 19 = 36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 16, so 1 is carried. The tens have to make 3, and $`3 - 1 - 1 = 1`$."
+    },
+    {
+      "id": "ops-digit-c-3c703faf",
+      "type": "multiple-choice",
+      "prompt": "Which digit is missing? $`\\square7 + 44 = 131`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 11, so 1 is carried. The tens have to make 13, and $`13 - 4 - 1 = 8`$."
+    },
+    {
+      "id": "ops-digit-c-daa7b960",
+      "type": "multiple-choice",
+      "prompt": "Which digit is missing? $`\\square2 + 79 = 121`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 11, so 1 is carried. The tens have to make 12, and $`12 - 7 - 1 = 4`$."
+    },
+    {
+      "id": "ops-digit-c-78df3311",
+      "type": "multiple-choice",
+      "prompt": "Which digit is missing? $`\\square5 + 96 = 151`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "The ones make 11, so 1 is carried. The tens have to make 15, and $`15 - 9 - 1 = 5`$."
+    },
+    {
+      "id": "ops-table-t-9e38c65f",
+      "type": "command",
+      "prompt": "$`3 \\times 9`$",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Ten times less one: $`30 - 3`$."
+    },
+    {
+      "id": "ops-table-t-3c704010",
+      "type": "command",
+      "prompt": "$`7 \\times 6`$",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Start with five: $`5 \\times 6 + 2 \\times 6 = 30 + 12`$."
+    },
+    {
+      "id": "ops-table-t-daa7b9c1",
+      "type": "command",
+      "prompt": "$`7 \\times 4`$",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Start with five: $`5 \\times 4 + 2 \\times 4 = 20 + 8`$."
+    },
+    {
+      "id": "ops-table-t-78df3372",
+      "type": "command",
+      "prompt": "$`8 \\times 8`$",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Start with five: $`5 \\times 8 + 3 \\times 8 = 40 + 24`$."
+    },
+    {
+      "id": "ops-table-c-9e38c65f",
+      "type": "multiple-choice",
+      "prompt": "$`3 \\times 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Ten times less one: $`30 - 3`$."
+    },
+    {
+      "id": "ops-table-c-3c704010",
+      "type": "multiple-choice",
+      "prompt": "$`7 \\times 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`56`$"
+        },
+        {
+          "id": "B",
+          "text": "$`42`$"
+        },
+        {
+          "id": "C",
+          "text": "$`44`$"
+        },
+        {
+          "id": "D",
+          "text": "$`49`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Start with five: $`5 \\times 6 + 2 \\times 6 = 30 + 12`$."
+    },
+    {
+      "id": "ops-table-c-daa7b9c1",
+      "type": "multiple-choice",
+      "prompt": "$`7 \\times 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Start with five: $`5 \\times 4 + 2 \\times 4 = 20 + 8`$."
+    },
+    {
+      "id": "ops-table-c-78df3372",
+      "type": "multiple-choice",
+      "prompt": "$`8 \\times 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`66`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Start with five: $`5 \\times 8 + 3 \\times 8 = 40 + 24`$."
+    },
+    {
+      "id": "ops-neighbor-t-9e38c6c0",
+      "type": "command",
+      "prompt": "$`38 \\times 4 = 152`$. What's $`37 \\times 4`$?",
+      "shell": "answer>",
+      "accept": [
+        "148"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 4 less: $`152 - 4`$."
+    },
+    {
+      "id": "ops-neighbor-t-3c704071",
+      "type": "command",
+      "prompt": "$`25 \\times 3 = 75`$. What's $`24 \\times 3`$?",
+      "shell": "answer>",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 3 less: $`75 - 3`$."
+    },
+    {
+      "id": "ops-neighbor-t-daa7ba22",
+      "type": "command",
+      "prompt": "$`28 \\times 7 = 196`$. What's $`29 \\times 7`$?",
+      "shell": "answer>",
+      "accept": [
+        "203"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 7 more: $`196 + 7`$."
+    },
+    {
+      "id": "ops-neighbor-t-78df33d3",
+      "type": "command",
+      "prompt": "$`20 \\times 8 = 160`$. What's $`19 \\times 8`$?",
+      "shell": "answer>",
+      "accept": [
+        "152"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 8 less: $`160 - 8`$."
+    },
+    {
+      "id": "ops-neighbor-c-9e38c6c0",
+      "type": "multiple-choice",
+      "prompt": "$`38 \\times 4 = 152`$. What's $`37 \\times 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`151`$"
+        },
+        {
+          "id": "B",
+          "text": "$`158`$"
+        },
+        {
+          "id": "C",
+          "text": "$`156`$"
+        },
+        {
+          "id": "D",
+          "text": "$`148`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 4 less: $`152 - 4`$."
+    },
+    {
+      "id": "ops-neighbor-c-3c704071",
+      "type": "multiple-choice",
+      "prompt": "$`25 \\times 3 = 75`$. What's $`24 \\times 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`74`$"
+        },
+        {
+          "id": "D",
+          "text": "$`82`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 3 less: $`75 - 3`$."
+    },
+    {
+      "id": "ops-neighbor-c-daa7ba22",
+      "type": "multiple-choice",
+      "prompt": "$`28 \\times 7 = 196`$. What's $`29 \\times 7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`189`$"
+        },
+        {
+          "id": "B",
+          "text": "$`203`$"
+        },
+        {
+          "id": "C",
+          "text": "$`213`$"
+        },
+        {
+          "id": "D",
+          "text": "$`197`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 7 more: $`196 + 7`$."
+    },
+    {
+      "id": "ops-neighbor-c-78df33d3",
+      "type": "multiple-choice",
+      "prompt": "$`20 \\times 8 = 160`$. What's $`19 \\times 8`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`159`$"
+        },
+        {
+          "id": "B",
+          "text": "$`152`$"
+        },
+        {
+          "id": "C",
+          "text": "$`168`$"
+        },
+        {
+          "id": "D",
+          "text": "$`162`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "One 8 less: $`160 - 8`$."
+    },
+    {
+      "id": "ops-zeros-t-9e38c721",
+      "type": "command",
+      "prompt": "$`20 \\times 30`$",
+      "shell": "answer>",
+      "accept": [
+        "600"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`2 \\times 3 = 6`$, and 2 zeros come on top."
+    },
+    {
+      "id": "ops-zeros-t-3c7040d2",
+      "type": "command",
+      "prompt": "$`70 \\times 700`$",
+      "shell": "answer>",
+      "accept": [
+        "49000"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`7 \\times 7 = 49`$, and 3 zeros come on top."
+    },
+    {
+      "id": "ops-zeros-t-daa7ba83",
+      "type": "command",
+      "prompt": "$`600 \\times 30`$",
+      "shell": "answer>",
+      "accept": [
+        "18000"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 3 = 18`$, and 3 zeros come on top."
+    },
+    {
+      "id": "ops-zeros-t-78df3434",
+      "type": "command",
+      "prompt": "$`5000 \\times 80`$",
+      "shell": "answer>",
+      "accept": [
+        "400000"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`5 \\times 8 = 40`$, and 4 zeros come on top."
+    },
+    {
+      "id": "ops-zeros-c-9e38c721",
+      "type": "multiple-choice",
+      "prompt": "$`20 \\times 30`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`500`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`600`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60000`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`2 \\times 3 = 6`$, and 2 zeros come on top."
+    },
+    {
+      "id": "ops-zeros-c-3c7040d2",
+      "type": "multiple-choice",
+      "prompt": "$`70 \\times 700`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4900`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4900000`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`7 \\times 7 = 49`$, and 3 zeros come on top."
+    },
+    {
+      "id": "ops-zeros-c-daa7ba83",
+      "type": "multiple-choice",
+      "prompt": "$`600 \\times 30`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1800`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1800000`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 3 = 18`$, and 3 zeros come on top."
+    },
+    {
+      "id": "ops-zeros-c-78df3434",
+      "type": "multiple-choice",
+      "prompt": "$`5000 \\times 80`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40000000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`130000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`400000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40000`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`5 \\times 8 = 40`$, and 4 zeros come on top."
+    },
+    {
+      "id": "ops-almost-t-9e38c782",
+      "type": "command",
+      "prompt": "$`31 \\times 15`$",
+      "shell": "answer>",
+      "accept": [
+        "465"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`30 \\times 15 + 15 = 465`$."
+    },
+    {
+      "id": "ops-almost-t-3c704133",
+      "type": "command",
+      "prompt": "$`101 \\times 8`$",
+      "shell": "answer>",
+      "accept": [
+        "808"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`100 \\times 8 + 8 = 808`$."
+    },
+    {
+      "id": "ops-almost-t-daa7bae4",
+      "type": "command",
+      "prompt": "$`99 \\times 13`$",
+      "shell": "answer>",
+      "accept": [
+        "1287"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`100 \\times 13 - 13 = 1287`$."
+    },
+    {
+      "id": "ops-almost-t-78df3495",
+      "type": "command",
+      "prompt": "$`29 \\times 15`$",
+      "shell": "answer>",
+      "accept": [
+        "435"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`30 \\times 15 - 15 = 435`$."
+    },
+    {
+      "id": "ops-almost-c-9e38c782",
+      "type": "multiple-choice",
+      "prompt": "$`31 \\times 15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`465`$"
+        },
+        {
+          "id": "B",
+          "text": "$`450`$"
+        },
+        {
+          "id": "C",
+          "text": "$`475`$"
+        },
+        {
+          "id": "D",
+          "text": "$`435`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`30 \\times 15 + 15 = 465`$."
+    },
+    {
+      "id": "ops-almost-c-3c704133",
+      "type": "multiple-choice",
+      "prompt": "$`101 \\times 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`801`$"
+        },
+        {
+          "id": "B",
+          "text": "$`792`$"
+        },
+        {
+          "id": "C",
+          "text": "$`808`$"
+        },
+        {
+          "id": "D",
+          "text": "$`818`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`100 \\times 8 + 8 = 808`$."
+    },
+    {
+      "id": "ops-almost-c-daa7bae4",
+      "type": "multiple-choice",
+      "prompt": "$`99 \\times 13`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1297`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1300`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1287`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1299`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`100 \\times 13 - 13 = 1287`$."
+    },
+    {
+      "id": "ops-almost-c-78df3495",
+      "type": "multiple-choice",
+      "prompt": "$`29 \\times 15`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`449`$"
+        },
+        {
+          "id": "B",
+          "text": "$`465`$"
+        },
+        {
+          "id": "C",
+          "text": "$`450`$"
+        },
+        {
+          "id": "D",
+          "text": "$`435`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "Take the round number and correct it: $`30 \\times 15 - 15 = 435`$."
+    },
+    {
+      "id": "ops-multiply-t-9e38c7e3",
+      "type": "command",
+      "prompt": "$`25 \\times 26`$",
+      "shell": "answer>",
+      "accept": [
+        "650"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`25 \\times 6 = 150`$ and $`25 \\times 20 = 500`$. Add them."
+    },
+    {
+      "id": "ops-multiply-t-3c704194",
+      "type": "command",
+      "prompt": "$`17 \\times 59`$",
+      "shell": "answer>",
+      "accept": [
+        "1003"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`17 \\times 9 = 153`$ and $`17 \\times 50 = 850`$. Add them."
+    },
+    {
+      "id": "ops-multiply-t-daa7bb45",
+      "type": "command",
+      "prompt": "$`13 \\times 44`$",
+      "shell": "answer>",
+      "accept": [
+        "572"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`13 \\times 4 = 52`$ and $`13 \\times 40 = 520`$. Add them."
+    },
+    {
+      "id": "ops-multiply-t-78df34f6",
+      "type": "command",
+      "prompt": "$`32 \\times 25`$",
+      "shell": "answer>",
+      "accept": [
+        "800"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`32 \\times 5 = 160`$ and $`32 \\times 20 = 640`$. Add them."
+    },
+    {
+      "id": "ops-multiply-c-9e38c7e3",
+      "type": "multiple-choice",
+      "prompt": "$`25 \\times 26`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`650`$"
+        },
+        {
+          "id": "B",
+          "text": "$`550`$"
+        },
+        {
+          "id": "C",
+          "text": "$`430`$"
+        },
+        {
+          "id": "D",
+          "text": "$`200`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`25 \\times 6 = 150`$ and $`25 \\times 20 = 500`$. Add them."
+    },
+    {
+      "id": "ops-multiply-c-3c704194",
+      "type": "multiple-choice",
+      "prompt": "$`17 \\times 59`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`238`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1003`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1013`$"
+        },
+        {
+          "id": "D",
+          "text": "$`903`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`17 \\times 9 = 153`$ and $`17 \\times 50 = 850`$. Add them."
+    },
+    {
+      "id": "ops-multiply-c-daa7bb45",
+      "type": "multiple-choice",
+      "prompt": "$`13 \\times 44`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`104`$"
+        },
+        {
+          "id": "B",
+          "text": "$`412`$"
+        },
+        {
+          "id": "C",
+          "text": "$`472`$"
+        },
+        {
+          "id": "D",
+          "text": "$`572`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`13 \\times 4 = 52`$ and $`13 \\times 40 = 520`$. Add them."
+    },
+    {
+      "id": "ops-multiply-c-78df34f6",
+      "type": "multiple-choice",
+      "prompt": "$`32 \\times 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`700`$"
+        },
+        {
+          "id": "B",
+          "text": "$`610`$"
+        },
+        {
+          "id": "C",
+          "text": "$`224`$"
+        },
+        {
+          "id": "D",
+          "text": "$`800`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`32 \\times 5 = 160`$ and $`32 \\times 20 = 640`$. Add them."
+    },
+    {
+      "id": "ops-box-t-9e38c844",
+      "type": "command",
+      "prompt": "You cut $`67 \\times 82`$ into four boxes at the tens. Three of them are 4,800, 560, 120. What's the fourth one?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`7 \\times 2`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-box-t-3c7041f5",
+      "type": "command",
+      "prompt": "You cut $`27 \\times 99`$ into four boxes at the tens. Three of them are 1,800, 630, 180. What's the fourth one?",
+      "shell": "answer>",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`7 \\times 9`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-box-t-daa7bba6",
+      "type": "command",
+      "prompt": "You cut $`44 \\times 54`$ into four boxes at the tens. Three of them are 2,000, 160, 16. What's the fourth one?",
+      "shell": "answer>",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`4 \\times 50`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-box-t-78df3557",
+      "type": "command",
+      "prompt": "You cut $`72 \\times 58`$ into four boxes at the tens. Three of them are 3,500, 100, 560. What's the fourth one?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`2 \\times 8`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-box-c-9e38c844",
+      "type": "multiple-choice",
+      "prompt": "You cut $`67 \\times 82`$ into four boxes at the tens. Three of them are 4,800, 560, 120. What's the fourth one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`140`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`7 \\times 2`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-box-c-3c7041f5",
+      "type": "multiple-choice",
+      "prompt": "You cut $`27 \\times 99`$ into four boxes at the tens. Three of them are 1,800, 630, 180. What's the fourth one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`63`$"
+        },
+        {
+          "id": "D",
+          "text": "$`630`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`7 \\times 9`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-box-c-daa7bba6",
+      "type": "multiple-choice",
+      "prompt": "You cut $`44 \\times 54`$ into four boxes at the tens. Three of them are 2,000, 160, 16. What's the fourth one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`200`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`210`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`4 \\times 50`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-box-c-78df3557",
+      "type": "multiple-choice",
+      "prompt": "You cut $`72 \\times 58`$ into four boxes at the tens. Three of them are 3,500, 100, 560. What's the fourth one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`160`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It's $`2 \\times 8`$. Every part of one number meets every part of the other."
+    },
+    {
+      "id": "ops-divide-t-9e38c8a5",
+      "type": "command",
+      "prompt": "$`80 \\div 4`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Split it: $`40 \\div 4 = 10`$, and $`40 \\div 4 = 10`$."
+    },
+    {
+      "id": "ops-divide-t-3c704256",
+      "type": "command",
+      "prompt": "$`96 \\div 8`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Split it: $`80 \\div 8 = 10`$, and $`16 \\div 8 = 2`$."
+    },
+    {
+      "id": "ops-divide-t-daa7bc07",
+      "type": "command",
+      "prompt": "$`56 \\div 4`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Split it: $`40 \\div 4 = 10`$, and $`16 \\div 4 = 4`$."
+    },
+    {
+      "id": "ops-divide-t-78df35b8",
+      "type": "command",
+      "prompt": "$`42 \\div 7`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Because $`7 \\times 6 = 42`$."
+    },
+    {
+      "id": "ops-divide-c-9e38c8a5",
+      "type": "multiple-choice",
+      "prompt": "$`80 \\div 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`76`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Split it: $`40 \\div 4 = 10`$, and $`40 \\div 4 = 10`$."
+    },
+    {
+      "id": "ops-divide-c-3c704256",
+      "type": "multiple-choice",
+      "prompt": "$`96 \\div 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Split it: $`80 \\div 8 = 10`$, and $`16 \\div 8 = 2`$."
+    },
+    {
+      "id": "ops-divide-c-daa7bc07",
+      "type": "multiple-choice",
+      "prompt": "$`56 \\div 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`52`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Split it: $`40 \\div 4 = 10`$, and $`16 \\div 4 = 4`$."
+    },
+    {
+      "id": "ops-divide-c-78df35b8",
+      "type": "multiple-choice",
+      "prompt": "$`42 \\div 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Because $`7 \\times 6 = 42`$."
+    },
+    {
+      "id": "ops-rest-t-9e38c906",
+      "type": "command",
+      "prompt": "What's the rest of $`27 \\div 4`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`4 \\times 6 = 24`$, and 3 are left."
+    },
+    {
+      "id": "ops-rest-t-3c7042b7",
+      "type": "command",
+      "prompt": "What's the rest of $`25 \\div 4`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`4 \\times 6 = 24`$, and 1 is left."
+    },
+    {
+      "id": "ops-rest-t-daa7bc68",
+      "type": "command",
+      "prompt": "What's the rest of $`64 \\div 6`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 10 = 60`$, and 4 are left."
+    },
+    {
+      "id": "ops-rest-t-78df3619",
+      "type": "command",
+      "prompt": "What's the rest of $`73 \\div 6`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 12 = 72`$, and 1 is left."
+    },
+    {
+      "id": "ops-rest-c-9e38c906",
+      "type": "multiple-choice",
+      "prompt": "What's the rest of $`27 \\div 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`4 \\times 6 = 24`$, and 3 are left."
+    },
+    {
+      "id": "ops-rest-c-3c7042b7",
+      "type": "multiple-choice",
+      "prompt": "What's the rest of $`25 \\div 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`4 \\times 6 = 24`$, and 1 is left."
+    },
+    {
+      "id": "ops-rest-c-daa7bc68",
+      "type": "multiple-choice",
+      "prompt": "What's the rest of $`64 \\div 6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 10 = 60`$, and 4 are left."
+    },
+    {
+      "id": "ops-rest-c-78df3619",
+      "type": "multiple-choice",
+      "prompt": "What's the rest of $`73 \\div 6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 12 = 72`$, and 1 is left."
+    },
+    {
+      "id": "ops-long-t-9e38c967",
+      "type": "command",
+      "prompt": "$`2418 \\div 6`$",
+      "shell": "answer>",
+      "accept": [
+        "403"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`403 \\times 6 = 2418`$."
+    },
+    {
+      "id": "ops-long-t-3c704318",
+      "type": "command",
+      "prompt": "$`927 \\div 9`$",
+      "shell": "answer>",
+      "accept": [
+        "103"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`103 \\times 9 = 927`$."
+    },
+    {
+      "id": "ops-long-t-daa7bcc9",
+      "type": "command",
+      "prompt": "$`3896 \\div 8`$",
+      "shell": "answer>",
+      "accept": [
+        "487"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`487 \\times 8 = 3896`$."
+    },
+    {
+      "id": "ops-long-t-78df367a",
+      "type": "command",
+      "prompt": "$`630 \\div 6`$",
+      "shell": "answer>",
+      "accept": [
+        "105"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`105 \\times 6 = 630`$."
+    },
+    {
+      "id": "ops-long-c-9e38c967",
+      "type": "multiple-choice",
+      "prompt": "$`2418 \\div 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`403`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43`$"
+        },
+        {
+          "id": "C",
+          "text": "$`503`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4030`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`403 \\times 6 = 2418`$."
+    },
+    {
+      "id": "ops-long-c-3c704318",
+      "type": "multiple-choice",
+      "prompt": "$`927 \\div 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`203`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1030`$"
+        },
+        {
+          "id": "D",
+          "text": "$`103`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`103 \\times 9 = 927`$."
+    },
+    {
+      "id": "ops-long-c-daa7bcc9",
+      "type": "multiple-choice",
+      "prompt": "$`3896 \\div 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`486`$"
+        },
+        {
+          "id": "B",
+          "text": "$`497`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4870`$"
+        },
+        {
+          "id": "D",
+          "text": "$`487`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`487 \\times 8 = 3896`$."
+    },
+    {
+      "id": "ops-long-c-78df367a",
+      "type": "multiple-choice",
+      "prompt": "$`630 \\div 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`205`$"
+        },
+        {
+          "id": "B",
+          "text": "$`105`$"
+        },
+        {
+          "id": "C",
+          "text": "$`104`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Digit by digit, from the left. Check: $`105 \\times 6 = 630`$."
+    },
+    {
+      "id": "ops-groups-t-9e38c9c8",
+      "type": "command",
+      "prompt": "A rope is 76 meters long. How many pieces of 12 meters can you cut from it?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "6 pieces are 72 meters. The other 4 are too short for one more."
+    },
+    {
+      "id": "ops-groups-t-3c704379",
+      "type": "command",
+      "prompt": "A rope is 78 meters long. How many pieces of 10 meters can you cut from it?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "7 pieces are 70 meters. The other 8 are too short for one more."
+    },
+    {
+      "id": "ops-groups-t-daa7bd2a",
+      "type": "command",
+      "prompt": "121 people want to cross a river, and the boat takes 12 at a time. How many trips does it need?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "10 trips take only 120 people, so it needs one more."
+    },
+    {
+      "id": "ops-groups-t-78df36db",
+      "type": "command",
+      "prompt": "A rope is 29 meters long. How many pieces of 4 meters can you cut from it?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "7 pieces are 28 meters. The other 1 is too short for one more."
+    },
+    {
+      "id": "ops-groups-c-9e38c9c8",
+      "type": "multiple-choice",
+      "prompt": "A rope is 76 meters long. How many pieces of 12 meters can you cut from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "6 pieces are 72 meters. The other 4 are too short for one more."
+    },
+    {
+      "id": "ops-groups-c-3c704379",
+      "type": "multiple-choice",
+      "prompt": "A rope is 78 meters long. How many pieces of 10 meters can you cut from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "7 pieces are 70 meters. The other 8 are too short for one more."
+    },
+    {
+      "id": "ops-groups-c-daa7bd2a",
+      "type": "multiple-choice",
+      "prompt": "121 people want to cross a river, and the boat takes 12 at a time. How many trips does it need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "10 trips take only 120 people, so it needs one more."
+    },
+    {
+      "id": "ops-groups-c-78df36db",
+      "type": "multiple-choice",
+      "prompt": "A rope is 29 meters long. How many pieces of 4 meters can you cut from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "7 pieces are 28 meters. The other 1 is too short for one more."
+    },
+    {
+      "id": "ops-back-t-9e38ca29",
+      "type": "command",
+      "prompt": "You divide a number by 11 and get 14, with the rest 9. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "163"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`11 \\times 14 + 9`$."
+    },
+    {
+      "id": "ops-back-t-3c7043da",
+      "type": "command",
+      "prompt": "You divide a number by 12 and get 10, with the rest 9. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "129"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`12 \\times 10 + 9`$."
+    },
+    {
+      "id": "ops-back-t-daa7bd8b",
+      "type": "command",
+      "prompt": "You divide a number by 8 and get 6, with the rest 5. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "53"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`8 \\times 6 + 5`$."
+    },
+    {
+      "id": "ops-back-t-78df373c",
+      "type": "command",
+      "prompt": "You divide a number by 11 and get 7, with the rest 3. What's the number?",
+      "shell": "answer>",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`11 \\times 7 + 3`$."
+    },
+    {
+      "id": "ops-back-c-9e38ca29",
+      "type": "multiple-choice",
+      "prompt": "You divide a number by 11 and get 14, with the rest 9. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`145`$"
+        },
+        {
+          "id": "B",
+          "text": "$`163`$"
+        },
+        {
+          "id": "C",
+          "text": "$`154`$"
+        },
+        {
+          "id": "D",
+          "text": "$`253`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`11 \\times 14 + 9`$."
+    },
+    {
+      "id": "ops-back-c-3c7043da",
+      "type": "multiple-choice",
+      "prompt": "You divide a number by 12 and get 10, with the rest 9. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`228`$"
+        },
+        {
+          "id": "B",
+          "text": "$`129`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`111`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`12 \\times 10 + 9`$."
+    },
+    {
+      "id": "ops-back-c-daa7bd8b",
+      "type": "multiple-choice",
+      "prompt": "You divide a number by 8 and get 6, with the rest 5. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`53`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`43`$"
+        },
+        {
+          "id": "D",
+          "text": "$`88`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`8 \\times 6 + 5`$."
+    },
+    {
+      "id": "ops-back-c-78df373c",
+      "type": "multiple-choice",
+      "prompt": "You divide a number by 11 and get 7, with the rest 3. What's the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`110`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`74`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Multiply back and add the rest: $`11 \\times 7 + 3`$."
+    },
+    {
+      "id": "ops-order-t-9e38ca8a",
+      "type": "command",
+      "prompt": "$`41 - 5 \\times 7`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`5 \\times 7 = 35`$ first."
+    },
+    {
+      "id": "ops-order-t-3c70443b",
+      "type": "command",
+      "prompt": "$`3 \\times 8 + 5 \\times 9`$",
+      "shell": "answer>",
+      "accept": [
+        "69"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`3 \\times 8 = 24`$ first."
+    },
+    {
+      "id": "ops-order-t-daa7bdec",
+      "type": "command",
+      "prompt": "$`7 \\times 6 + 5 \\times 6`$",
+      "shell": "answer>",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`7 \\times 6 = 42`$ first."
+    },
+    {
+      "id": "ops-order-t-78df379d",
+      "type": "command",
+      "prompt": "$`10 + 28 \\div 4`$",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`28 \\div 4 = 7`$ first."
+    },
+    {
+      "id": "ops-order-c-9e38ca8a",
+      "type": "multiple-choice",
+      "prompt": "$`41 - 5 \\times 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`252`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`5 \\times 7 = 35`$ first."
+    },
+    {
+      "id": "ops-order-c-3c70443b",
+      "type": "multiple-choice",
+      "prompt": "$`3 \\times 8 + 5 \\times 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`69`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`261`$"
+        },
+        {
+          "id": "D",
+          "text": "$`79`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`3 \\times 8 = 24`$ first."
+    },
+    {
+      "id": "ops-order-c-daa7bdec",
+      "type": "multiple-choice",
+      "prompt": "$`7 \\times 6 + 5 \\times 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`462`$"
+        },
+        {
+          "id": "D",
+          "text": "$`282`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`7 \\times 6 = 42`$ first."
+    },
+    {
+      "id": "ops-order-c-78df379d",
+      "type": "multiple-choice",
+      "prompt": "$`10 + 28 \\div 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`34`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Times and divided by come before plus and minus: $`28 \\div 4 = 7`$ first."
+    },
+    {
+      "id": "ops-brackets-t-9e38caeb",
+      "type": "command",
+      "prompt": "$`8 \\times (5 + 7) + 17`$",
+      "shell": "answer>",
+      "accept": [
+        "113"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 12, and $`8 \\times 12 = 96`$."
+    },
+    {
+      "id": "ops-brackets-t-3c70449c",
+      "type": "command",
+      "prompt": "$`33 - 2 \\times (3 + 9)`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 12, and $`2 \\times 12 = 24`$. Only then comes the minus."
+    },
+    {
+      "id": "ops-brackets-t-daa7be4d",
+      "type": "command",
+      "prompt": "$`9 \\times (10 + 4) + 16`$",
+      "shell": "answer>",
+      "accept": [
+        "142"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 14, and $`9 \\times 14 = 126`$."
+    },
+    {
+      "id": "ops-brackets-t-78df37fe",
+      "type": "command",
+      "prompt": "$`101 - 6 \\times (12 + 2)`$",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 14, and $`6 \\times 14 = 84`$. Only then comes the minus."
+    },
+    {
+      "id": "ops-brackets-c-9e38caeb",
+      "type": "multiple-choice",
+      "prompt": "$`8 \\times (5 + 7) + 17`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`123`$"
+        },
+        {
+          "id": "C",
+          "text": "$`113`$"
+        },
+        {
+          "id": "D",
+          "text": "$`96`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 12, and $`8 \\times 12 = 96`$."
+    },
+    {
+      "id": "ops-brackets-c-3c70449c",
+      "type": "multiple-choice",
+      "prompt": "$`33 - 2 \\times (3 + 9)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`372`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 12, and $`2 \\times 12 = 24`$. Only then comes the minus."
+    },
+    {
+      "id": "ops-brackets-c-daa7be4d",
+      "type": "multiple-choice",
+      "prompt": "$`9 \\times (10 + 4) + 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`270`$"
+        },
+        {
+          "id": "B",
+          "text": "$`152`$"
+        },
+        {
+          "id": "C",
+          "text": "$`142`$"
+        },
+        {
+          "id": "D",
+          "text": "$`110`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 14, and $`9 \\times 14 = 126`$."
+    },
+    {
+      "id": "ops-brackets-c-78df37fe",
+      "type": "multiple-choice",
+      "prompt": "$`101 - 6 \\times (12 + 2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1330`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets are 14, and $`6 \\times 14 = 84`$. Only then comes the minus."
+    },
+    {
+      "id": "ops-left-t-9e38cb4c",
+      "type": "command",
+      "prompt": "$`79 - 12 + 10`$",
+      "shell": "answer>",
+      "accept": [
+        "77"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`79 - 12 = 67`$ first."
+    },
+    {
+      "id": "ops-left-t-3c7044fd",
+      "type": "command",
+      "prompt": "$`64 \\div 2 \\times 4`$",
+      "shell": "answer>",
+      "accept": [
+        "128"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`64 \\div 2 = 32`$ first."
+    },
+    {
+      "id": "ops-left-t-daa7beae",
+      "type": "command",
+      "prompt": "$`54 - 24 + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "37"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`54 - 24 = 30`$ first."
+    },
+    {
+      "id": "ops-left-t-78df385f",
+      "type": "command",
+      "prompt": "$`36 \\div 2 \\times 6`$",
+      "shell": "answer>",
+      "accept": [
+        "108"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`36 \\div 2 = 18`$ first."
+    },
+    {
+      "id": "ops-left-c-9e38cb4c",
+      "type": "multiple-choice",
+      "prompt": "$`79 - 12 + 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`67`$"
+        },
+        {
+          "id": "C",
+          "text": "$`77`$"
+        },
+        {
+          "id": "D",
+          "text": "$`101`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`79 - 12 = 67`$ first."
+    },
+    {
+      "id": "ops-left-c-3c7044fd",
+      "type": "multiple-choice",
+      "prompt": "$`64 \\div 2 \\times 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`128`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`64 \\div 2 = 32`$ first."
+    },
+    {
+      "id": "ops-left-c-daa7beae",
+      "type": "multiple-choice",
+      "prompt": "$`54 - 24 + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`47`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`54 - 24 = 30`$ first."
+    },
+    {
+      "id": "ops-left-c-78df385f",
+      "type": "multiple-choice",
+      "prompt": "$`36 \\div 2 \\times 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`108`$"
+        },
+        {
+          "id": "B",
+          "text": "$`118`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "Both are equally strong, so go from left to right: $`36 \\div 2 = 18`$ first."
+    },
+    {
+      "id": "ops-power-t-9e38cbad",
+      "type": "command",
+      "prompt": "$`2^2`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The exponent counts the factors: $`2 \\times 2`$."
+    },
+    {
+      "id": "ops-power-t-3c70455e",
+      "type": "command",
+      "prompt": "$`(2 + 2)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets come first: $`4^2`$."
+    },
+    {
+      "id": "ops-power-t-daa7bf0f",
+      "type": "command",
+      "prompt": "$`3 \\times 5^3`$",
+      "shell": "answer>",
+      "accept": [
+        "375"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The power comes first: $`5^3 = 125`$."
+    },
+    {
+      "id": "ops-power-t-78df38c0",
+      "type": "command",
+      "prompt": "$`5^3`$",
+      "shell": "answer>",
+      "accept": [
+        "125"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The exponent counts the factors: $`5 \\times 5 \\times 5`$."
+    },
+    {
+      "id": "ops-power-c-9e38cbad",
+      "type": "multiple-choice",
+      "prompt": "$`2^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The exponent counts the factors: $`2 \\times 2`$."
+    },
+    {
+      "id": "ops-power-c-3c70455e",
+      "type": "multiple-choice",
+      "prompt": "$`(2 + 2)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The brackets come first: $`4^2`$."
+    },
+    {
+      "id": "ops-power-c-daa7bf0f",
+      "type": "multiple-choice",
+      "prompt": "$`3 \\times 5^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3375`$"
+        },
+        {
+          "id": "C",
+          "text": "$`385`$"
+        },
+        {
+          "id": "D",
+          "text": "$`375`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The power comes first: $`5^3 = 125`$."
+    },
+    {
+      "id": "ops-power-c-78df38c0",
+      "type": "multiple-choice",
+      "prompt": "$`5^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`243`$"
+        },
+        {
+          "id": "C",
+          "text": "$`125`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "The exponent counts the factors: $`5 \\times 5 \\times 5`$."
+    },
+    {
+      "id": "ops-root-t-9e38cc0e",
+      "type": "command",
+      "prompt": "$`\\sqrt{100} + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "10 times 10 is 100, so the root is 10."
+    },
+    {
+      "id": "ops-root-t-3c7045bf",
+      "type": "command",
+      "prompt": "$`\\sqrt{16} + 9`$",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "4 times 4 is 16, so the root is 4."
+    },
+    {
+      "id": "ops-root-t-daa7bf70",
+      "type": "command",
+      "prompt": "$`\\sqrt{9} + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "3 times 3 is 9, so the root is 3."
+    },
+    {
+      "id": "ops-root-t-78df3921",
+      "type": "command",
+      "prompt": "$`\\sqrt{9} + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "3 times 3 is 9, so the root is 3."
+    },
+    {
+      "id": "ops-root-c-9e38cc0e",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{100} + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "10 times 10 is 100, so the root is 10."
+    },
+    {
+      "id": "ops-root-c-3c7045bf",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{16} + 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "4 times 4 is 16, so the root is 4."
+    },
+    {
+      "id": "ops-root-c-daa7bf70",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{9} + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "3 times 3 is 9, so the root is 3."
+    },
+    {
+      "id": "ops-root-c-78df3921",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{9} + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What comes first",
+      "difficulty": "entry",
+      "explanation": "3 times 3 is 9, so the root is 3."
+    },
+    {
+      "id": "ops-story-t-9e38cc6f",
+      "type": "command",
+      "prompt": "12 friends rent a boat. It costs 68 euros, and they have a voucher for 8 euros. They share the rest equally. How many euros does each one pay?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`(68 - 8) \\div 12 = 60 \\div 12`$"
+    },
+    {
+      "id": "ops-story-t-3c704620",
+      "type": "command",
+      "prompt": "You buy 6 tickets for 8 euros each and snacks for 25 euros. How many euros do you pay?",
+      "shell": "answer>",
+      "accept": [
+        "73"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "The tickets first: $`6 \\times 8 = 48`$. The snacks come on top."
+    },
+    {
+      "id": "ops-story-t-daa7bfd1",
+      "type": "command",
+      "prompt": "You buy 3 tickets for 12 euros each and snacks for 9 euros. How many euros do you pay?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "The tickets first: $`3 \\times 12 = 36`$. The snacks come on top."
+    },
+    {
+      "id": "ops-story-t-78df3982",
+      "type": "command",
+      "prompt": "7 friends rent a boat. It costs 66 euros, and they have a voucher for 17 euros. They share the rest equally. How many euros does each one pay?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`(66 - 17) \\div 7 = 49 \\div 7`$"
+    },
+    {
+      "id": "ops-story-c-9e38cc6f",
+      "type": "multiple-choice",
+      "prompt": "12 friends rent a boat. It costs 68 euros, and they have a voucher for 8 euros. They share the rest equally. How many euros does each one pay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`(68 - 8) \\div 12 = 60 \\div 12`$"
+    },
+    {
+      "id": "ops-story-c-3c704620",
+      "type": "multiple-choice",
+      "prompt": "You buy 6 tickets for 8 euros each and snacks for 25 euros. How many euros do you pay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`39`$"
+        },
+        {
+          "id": "B",
+          "text": "$`198`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`73`$"
+        }
+      ],
+      "answer": "D",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "The tickets first: $`6 \\times 8 = 48`$. The snacks come on top."
+    },
+    {
+      "id": "ops-story-c-daa7bfd1",
+      "type": "multiple-choice",
+      "prompt": "You buy 3 tickets for 12 euros each and snacks for 9 euros. How many euros do you pay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`63`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "B",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "The tickets first: $`3 \\times 12 = 36`$. The snacks come on top."
+    },
+    {
+      "id": "ops-story-c-78df3982",
+      "type": "multiple-choice",
+      "prompt": "7 friends rent a boat. It costs 66 euros, and they have a voucher for 17 euros. They share the rest equally. How many euros does each one pay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "B",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "$`(66 - 17) \\div 7 = 49 \\div 7`$"
+    },
+    {
+      "id": "ops-time-t-9e38ccd0",
+      "type": "command",
+      "prompt": "A train leaves at 17:20 and arrives at 19:45. How many minutes does it take?",
+      "shell": "answer>",
+      "accept": [
+        "145"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "40 minutes to 18:00, and 105 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-time-t-3c704681",
+      "type": "command",
+      "prompt": "A train leaves at 13:40 and arrives at 15:10. How many minutes does it take?",
+      "shell": "answer>",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "20 minutes to 14:00, and 70 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-time-t-daa7c032",
+      "type": "command",
+      "prompt": "A train leaves at 18:20 and arrives at 20:35. How many minutes does it take?",
+      "shell": "answer>",
+      "accept": [
+        "135"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "40 minutes to 19:00, and 95 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-time-t-78df39e3",
+      "type": "command",
+      "prompt": "A train leaves at 9:55 and arrives at 13:00. How many minutes does it take?",
+      "shell": "answer>",
+      "accept": [
+        "185"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "5 minutes to 10:00, and 180 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-time-c-9e38ccd0",
+      "type": "multiple-choice",
+      "prompt": "A train leaves at 17:20 and arrives at 19:45. How many minutes does it take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`145`$"
+        },
+        {
+          "id": "B",
+          "text": "$`205`$"
+        },
+        {
+          "id": "C",
+          "text": "$`135`$"
+        },
+        {
+          "id": "D",
+          "text": "$`155`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "40 minutes to 18:00, and 105 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-time-c-3c704681",
+      "type": "multiple-choice",
+      "prompt": "A train leaves at 13:40 and arrives at 15:10. How many minutes does it take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`150`$"
+        },
+        {
+          "id": "B",
+          "text": "$`90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`80`$"
+        },
+        {
+          "id": "D",
+          "text": "$`170`$"
+        }
+      ],
+      "answer": "B",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "20 minutes to 14:00, and 70 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-time-c-daa7c032",
+      "type": "multiple-choice",
+      "prompt": "A train leaves at 18:20 and arrives at 20:35. How many minutes does it take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`125`$"
+        },
+        {
+          "id": "B",
+          "text": "$`135`$"
+        },
+        {
+          "id": "C",
+          "text": "$`195`$"
+        },
+        {
+          "id": "D",
+          "text": "$`145`$"
+        }
+      ],
+      "answer": "B",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "40 minutes to 19:00, and 95 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-time-c-78df39e3",
+      "type": "multiple-choice",
+      "prompt": "A train leaves at 9:55 and arrives at 13:00. How many minutes does it take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`185`$"
+        },
+        {
+          "id": "B",
+          "text": "$`195`$"
+        },
+        {
+          "id": "C",
+          "text": "$`175`$"
+        },
+        {
+          "id": "D",
+          "text": "$`345`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "5 minutes to 10:00, and 180 more. An hour has 60 minutes, not 100."
+    },
+    {
+      "id": "ops-posts-t-9e38cd31",
+      "type": "command",
+      "prompt": "Trees stand along a path of 80 meters, one every 5 meters, also at both ends. How many trees are there?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 16 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-posts-t-3c7046e2",
+      "type": "command",
+      "prompt": "Trees stand along a path of 190 meters, one every 10 meters, also at both ends. How many trees are there?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 19 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-posts-t-daa7c093",
+      "type": "command",
+      "prompt": "Trees stand along a path of 52 meters, one every 4 meters, also at both ends. How many trees are there?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 13 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-posts-t-78df3a44",
+      "type": "command",
+      "prompt": "Trees stand along a path of 18 meters, one every 2 meters, also at both ends. How many trees are there?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 9 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-posts-c-9e38cd31",
+      "type": "multiple-choice",
+      "prompt": "Trees stand along a path of 80 meters, one every 5 meters, also at both ends. How many trees are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`79`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 16 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-posts-c-3c7046e2",
+      "type": "multiple-choice",
+      "prompt": "Trees stand along a path of 190 meters, one every 10 meters, also at both ends. How many trees are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`189`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 19 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-posts-c-daa7c093",
+      "type": "multiple-choice",
+      "prompt": "Trees stand along a path of 52 meters, one every 4 meters, also at both ends. How many trees are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`51`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 13 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-posts-c-78df3a44",
+      "type": "multiple-choice",
+      "prompt": "Trees stand along a path of 18 meters, one every 2 meters, also at both ends. How many trees are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "intermediate",
+      "explanation": "There are 9 gaps, and one tree more than gaps."
+    },
+    {
+      "id": "ops-two-t-9e38cd92",
+      "type": "command",
+      "prompt": "Two numbers add up to 25, and one is 5 more than the other. What's the larger one?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 5 away, and two equal parts are left: $`20 \\div 2 = 10`$. The larger one has the 5 on top."
+    },
+    {
+      "id": "ops-two-t-3c704743",
+      "type": "command",
+      "prompt": "Two numbers add up to 100, and one is 16 more than the other. What's the larger one?",
+      "shell": "answer>",
+      "accept": [
+        "58"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 16 away, and two equal parts are left: $`84 \\div 2 = 42`$. The larger one has the 16 on top."
+    },
+    {
+      "id": "ops-two-t-daa7c0f4",
+      "type": "command",
+      "prompt": "Two numbers add up to 95, and one is 15 more than the other. What's the smaller one?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 15 away, and two equal parts are left: $`80 \\div 2 = 40`$."
+    },
+    {
+      "id": "ops-two-t-78df3aa5",
+      "type": "command",
+      "prompt": "Two numbers add up to 76, and one is 4 more than the other. What's the smaller one?",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 4 away, and two equal parts are left: $`72 \\div 2 = 36`$."
+    },
+    {
+      "id": "ops-two-c-9e38cd92",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 25, and one is 5 more than the other. What's the larger one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 5 away, and two equal parts are left: $`20 \\div 2 = 10`$. The larger one has the 5 on top."
+    },
+    {
+      "id": "ops-two-c-3c704743",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 100, and one is 16 more than the other. What's the larger one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`74`$"
+        },
+        {
+          "id": "C",
+          "text": "$`58`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "C",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 16 away, and two equal parts are left: $`84 \\div 2 = 42`$. The larger one has the 16 on top."
+    },
+    {
+      "id": "ops-two-c-daa7c0f4",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 95, and one is 15 more than the other. What's the smaller one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`80`$"
+        },
+        {
+          "id": "C",
+          "text": "$`47`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 15 away, and two equal parts are left: $`80 \\div 2 = 40`$."
+    },
+    {
+      "id": "ops-two-c-78df3aa5",
+      "type": "multiple-choice",
+      "prompt": "Two numbers add up to 76, and one is 4 more than the other. What's the smaller one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`38`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "A",
+      "category": "From words to numbers",
+      "difficulty": "advanced",
+      "explanation": "Take the 4 away, and two equal parts are left: $`72 \\div 2 = 36`$."
+    },
+    {
+      "id": "angle-letter-t-9e38cdf3",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 129) + (2x + 3) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 16"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-t-3c7047a4",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 11 = 8x - 85`$",
       "shell": "answer>",
       "accept": [
         "x = 24"
@@ -137555,154 +142796,141 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-t-3c703b23",
+      "id": "angle-letter-t-daa7c155",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 56) + (4x + 19) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 7x - 34`$",
       "shell": "answer>",
       "accept": [
-        "x = 21"
+        "x = 12"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = 3x - 34`$. Add $`34`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
     },
     {
-      "id": "angle-letter-t-daa7b4d4",
+      "id": "angle-letter-t-78df3b06",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 5 = 4x - 13`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 4x + 3`$",
       "shell": "answer>",
       "accept": [
-        "x = 18"
+        "x = 14"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`5 = x - 13`$. Add $`13`$ to both sides: $`18 = x`$. So $`x = 18`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = x + 3`$. Subtract $`3`$ from both sides: $`14 = x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-t-78df2e85",
-      "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 58) + (4x + 2) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 24"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
-    },
-    {
-      "id": "angle-letter-c-9e38c172",
+      "id": "angle-letter-c-9e38cdf3",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 45) + (4x + 15) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 129) + (2x + 3) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 6`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "B",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 132 = 180`$. Subtract $`132`$ from both sides: $`3x = 48`$. Then divide by $`3`$: $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-3c7047a4",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 11 = 8x - 85`$",
+      "choices": [
+        {
+          "id": "A",
           "text": "$`x = 24`$"
         },
         {
+          "id": "B",
+          "text": "$`x = \\frac{127}{6}`$"
+        },
+        {
           "id": "C",
-          "text": "$`x = 25`$"
+          "text": "$`x = -\\frac{37}{2}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 39`$"
+          "text": "$`x = 35`$"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`11 = 4x - 85`$. Add $`85`$ to both sides: $`96 = 4x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-3c703b23",
+      "id": "angle-letter-c-daa7c155",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 56) + (4x + 19) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 7x - 34`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 36`$"
+          "text": "$`x = 12`$"
         },
         {
           "id": "B",
-          "text": "$`x = 21`$"
+          "text": "$`x = 13`$"
         },
         {
           "id": "C",
-          "text": "$`x = 40`$"
+          "text": "$`x = 14`$"
         },
         {
           "id": "D",
-          "text": "$`x = 22`$"
+          "text": "$`x = -\\frac{32}{3}`$"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = 3x - 34`$. Add $`34`$ to both sides: $`36 = 3x`$. So $`x = 12`$."
     },
     {
-      "id": "angle-letter-c-daa7b4d4",
+      "id": "angle-letter-c-78df3b06",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 5 = 4x - 13`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 17 = 4x + 3`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 19`$"
+          "text": "$`x = 15`$"
         },
         {
           "id": "B",
-          "text": "$`x = -8`$"
+          "text": "$`x = 31`$"
         },
         {
           "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`x = \\frac{160}{7}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 18`$"
+          "text": "$`x = 14`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`5 = x - 13`$. Add $`13`$ to both sides: $`18 = x`$. So $`x = 18`$."
-    },
-    {
-      "id": "angle-letter-c-78df2e85",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 58) + (4x + 2) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 6`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 25`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 24`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`17 = x + 3`$. Subtract $`3`$ from both sides: $`14 = x`$. So $`x = 14`$."
     }
   ],
   "runs": [

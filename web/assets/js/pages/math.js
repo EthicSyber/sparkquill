@@ -149,10 +149,10 @@ boot(() => {
     { class: 'math-tools' },
     h('h2', { class: 'section-title' }, `All ${TOOLS.length} tools`),
     h('p', { class: 'muted' }, 'Press an example to try it. Without a tool, an equation is solved and anything else is simplified.'),
-    topics.map((topic, i) =>
+    topics.map((topic) =>
       h(
         'details',
-        { class: 'math-topic panel', open: i === 1 },
+        { class: 'math-topic panel', open: topic === 'Algebra' },
         h('summary', {}, topic),
         h(
           'ul',

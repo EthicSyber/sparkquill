@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.72.0] - 2026-12-28
+
+### Added
+
+- **Arithmetic from the ground up**, a new track for everything that comes before algebra, with unit 1: whole numbers. 16 lessons, AR0 to AR15: ten digits are enough, which one is larger, close enough, make a ten, carry the ten, how far apart, take a ten apart, rows and columns, fewer facts than you think, a zero at the end, cut it into boxes, share it out, digit by digit, what comes first, the same number again, and from words to numbers.
+- **The four operations**, a deck of 65 questions with typed answers, the arithmetic lesson quiz with 64 questions, and 15 achievements.
+- **Endless four operations**: 33 kinds of questions with new numbers on every run, on the site and with `sparkquill generate four-operations`.
+- **Math tools that calculate by hand**: `column` adds, subtracts and multiplies in columns, with everything that's carried or regrouped, `longdiv` divides digit by digit, `boxes` cuts a product into easy parts, `places` and `words` take a number apart, `compare` and `nearest` compare and round, and `bysteps` does one operation at a time.
+- `\square` in a formula is an empty box, for a missing number.
+
+### Changed
+
+- A calculation with whole numbers, such as `20 - 2*(1 + 3)^2/4`, shows every step in the right order.
+
 ## [2.71.0] - 2026-12-28
 
 ### Added
@@ -3066,7 +3080,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.71.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.72.0...HEAD
+[2.72.0]: https://github.com/EthicSyber/sparkquill/compare/v2.71.0...v2.72.0
 [2.71.0]: https://github.com/EthicSyber/sparkquill/compare/v2.70.0...v2.71.0
 [2.70.0]: https://github.com/EthicSyber/sparkquill/compare/v2.69.0...v2.70.0
 [2.69.0]: https://github.com/EthicSyber/sparkquill/compare/v2.68.0...v2.69.0
