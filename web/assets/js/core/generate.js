@@ -14039,6 +14039,412 @@ function dcmFuel(rng) {
   return decimalIs(ask, n, 2, near, `${hundreds * 10} km are ${times100} times 100 km: ${f(`${times100} ${TIMES} ${liters}`)}.`);
 }
 
+/** A question with a whole number as its answer, also below zero. */
+function signedIs(ask, n, wrong, why) {
+  return {
+    prompt: ask,
+    right: f(String(n)),
+    accept: [String(n)],
+    match: 'math',
+    wrong: without(
+      wrong.map((w) => f(String(w))),
+      f(String(n)),
+    ),
+    more: [1, -1, 2, -2, 3].map((k) => f(String(n + k))),
+    why,
+  };
+}
+
+function negColder(rng) {
+  const [a, b] = [rng.int(1, 9), rng.int(3, 20)];
+  if (b <= a) return negColder(rng);
+  const ask = `In the evening, it's ${a} degree${plural(a)}. During the night, it gets ${b} degrees colder. How many degrees is it then?`;
+  return signedIs(ask, a - b, [b - a, -a - b, a + b, a - b - 1], `${a} down to 0, and the other ${b - a} below zero.`);
+}
+
+function negLevel(rng) {
+  const [a, b] = [-rng.int(1, 5), rng.int(1, 9)];
+  if (a + b === 0) return negLevel(rng);
+  const ask = `The ground floor is 0, and parking level 1 is ${f('-1')}. You get into the elevator at ${f(String(a))} and go up ${b} floor${plural(b)}. Where are you?`;
+  return signedIs(ask, a + b, [b - a, -a - b, a + b + 1, a - b], `Up is plus: ${f(`${a} + ${b} = ${a + b}`)}.`);
+}
+
+function negLargest(rng) {
+  const row = rng
+    .shuffled(range(1, 30))
+    .slice(0, 4)
+    .map((n) => -n)
+    .sort((a, b) => a - b);
+  const isSmall = rng.int(0, 1);
+  const right = isSmall ? row[0] : row.at(-1);
+  const [ask, side, word] = isSmall ? ['smallest', 'left', 'coldest'] : ['largest', 'right', 'warmest'];
+  return {
+    prompt: `Which of these numbers is the ${ask}?`,
+    right: f(String(right)),
+    wrong: row.filter((n) => n !== right).map((n) => f(String(n))),
+    why: `It's the one furthest to the ${side} on the number line. Think of temperatures: ${f(String(right))} is the ${word}.`,
+  };
+}
+
+function negNext(rng) {
+  const [n, up] = [-rng.int(2, 40), rng.int(0, 1)];
+  const right = up ? n + 1 : n - 1;
+  const why = up ? 'After is one step to the right.' : 'Before is one step to the left.';
+  const ask = `Which whole number comes right ${up ? 'after' : 'before'} ${f(String(n))} when you count up?`;
+  return signedIs(ask, right, [2 * n - right, -right, n + (up ? 2 : -2), -n], why);
+}
+
+function negMiddle(rng) {
+  const [a, half] = [-rng.int(1, 20), rng.int(2, 12)];
+  const b = a + 2 * half;
+  const why = `They are ${2 * half} apart, so go ${half} to the right from ${f(String(a))}.`;
+  return signedIs(
+    `Which number is exactly in the middle between ${f(String(a))} and ${f(String(b))}?`,
+    a + half,
+    [half, b - a, a + half + 1, -a - half, a + b],
+    why,
+  );
+}
+
+function negSize(rng) {
+  const [a, b] = [rng.int(1, 15), rng.int(1, 15)];
+  if (a >= b) return negSize(rng);
+  const why = `Inside the bars, it's ${f(String(a - b))}, and its distance from 0 is ${b - a}.`;
+  return signedIs(`Work it out: ${f(`|${a} - ${b}|`)}`, b - a, [a - b, a + b, -a - b, b - a + 1], why);
+}
+
+function negOpposite(rng) {
+  const [n, shape] = [rng.int(2, 50), rng.int(0, 2)];
+  const why = "It's just as far from 0, on the other side.";
+  if (shape === 0) return signedIs(`What's the opposite of ${f(String(-n))}?`, n, [-n, 0, -n - 1, n + 1], why);
+  if (shape === 1) return signedIs(`What's the opposite of ${n}?`, -n, [n, 0, 1 - n, -n - 1], why);
+  const turns = `Every minus turns you around to the other side of 0. After three of them, you're at ${f(String(-n))}.`;
+  return signedIs(`Work it out: ${f(`-(-(-${n}))`)}`, -n, [n, -3 * n, 0, 3 * n], turns);
+}
+
+function negFurthest(rng) {
+  const sizes = rng.shuffled(range(1, 24)).slice(0, 4);
+  const row = sizes.map((n) => (rng.int(0, 1) ? n : -n));
+  if (Math.max(...row) < 0 || Math.min(...row) > 0) return negFurthest(rng);
+  const right = row.find((n) => abs(n) === Math.max(...sizes));
+  return {
+    prompt: 'Which of these numbers is the furthest away from 0?',
+    right: f(String(right)),
+    wrong: row.filter((n) => n !== right).map((n) => f(String(n))),
+    why: `Leave out the signs, and compare the distances. The largest one is ${abs(right)}.`,
+  };
+}
+
+function negAdd(rng) {
+  const [a, b, turn] = [rng.int(2, 60), rng.int(2, 60), rng.int(0, 1)];
+  if (a === b) return negAdd(rng);
+  const n = b - a;
+  const why = `The signs are different, so take the difference, ${abs(n)}. The ${n < 0 ? 'minus' : 'plus'} has the larger amount.`;
+  return signedIs(`Work it out: ${f(turn ? `${b} + (-${a})` : `-${a} + ${b}`)}`, n, [-n, a + b, -a - b, n + 10], why);
+}
+
+function negBoth(rng) {
+  const [a, b, turn] = [rng.int(2, 60), rng.int(2, 60), rng.int(0, 1)];
+  const n = -a - b;
+  const why = `Both go to the left, so the amounts add up: ${f(`${a} + ${b} = ${a + b}`)}. The minus stays.`;
+  return signedIs(`Work it out: ${f(turn ? `-${a} - ${b}` : `-${a} + (-${b})`)}`, n, [a + b, b - a, a - b, n + 10], why);
+}
+
+function negMissing(rng) {
+  const [a, x] = [-rng.int(2, 20), rng.int(-20, 20)];
+  if (x === 0 || abs(x) === abs(a)) return negMissing(rng);
+  const why = `From ${f(String(a))} to ${f(String(a + x))}, it's ${abs(x)} to the ${x < 0 ? 'left' : 'right'}.`;
+  return signedIs(`Which number is missing? ${f(`${a} + ${BOX} = ${a + x}`)}`, x, [-x, 2 * a + x, a + x, x + 1], why);
+}
+
+function negPast(rng) {
+  const [a, b] = [rng.int(1, 60), rng.int(5, 99)];
+  if (a >= b) return negPast(rng);
+  const why = `Swap them, subtract, and put a minus in front: ${f(`${b} - ${a} = ${b - a}`)}.`;
+  return signedIs(`Work it out: ${f(`${a} - ${b}`)}`, a - b, [b - a, -a - b, a + b, a - b - 1], why);
+}
+
+function negDebt(rng) {
+  const [a, b] = [rng.int(-30, 30), rng.int(2, 30)];
+  if (a === 0 || abs(a) === b) return negDebt(rng);
+  return signedIs(`Work it out: ${f(`${a} - (-${b})`)}`, a + b, [a - b, -a - b, b - a, a + b + 1], `Taking away a debt is a plus: ${f(`${a} + ${b}`)}.`);
+}
+
+function negSame(rng) {
+  const [a, b, shape] = [rng.int(2, 9), rng.int(2, 9), rng.int(0, 2)];
+  if (a === b) return negSame(rng);
+  const [plus, minus] = [f(`${a} + ${b}`), f(`${a} - ${b}`)];
+  const [ask, right, wrong] = [
+    [`${a} - (-${b})`, plus, minus],
+    [`${a} + (-${b})`, minus, plus],
+    [`-${a} - (-${b})`, f(`-${a} + ${b}`), f(`-${a} - ${b}`)],
+  ][shape];
+  const others = shape < 2 ? [f(`${b} - ${a}`), f(`-${a} - ${b}`)] : [plus, minus];
+  const why = shape === 1 ? 'Adding a debt is a minus.' : 'Two minus signs next to each other are a plus.';
+  return { prompt: `Which calculation is the same as ${f(ask)}?`, right, wrong: [wrong, ...others], why };
+}
+
+function negApart(rng) {
+  const [a, b] = [-rng.int(1, 30), rng.int(-29, 30)];
+  if (a >= b || !b) return negApart(rng);
+  const why = b < 0 ? `They are on the same side of 0, so take ${-b} from ${-a}.` : `${-a} to zero, and ${b} on the other side.`;
+  const near = [abs(a + b), a - b, b - a + 1, b - a - 1];
+  return signedIs(`How far are ${f(String(a))} and ${f(String(b))} apart on the number line?`, b - a, near, why);
+}
+
+function negChange(rng) {
+  const [old, now] = [rng.int(-15, 15), rng.int(-15, 15)];
+  if (old === now || Math.min(old, now) >= 0 || !old || !now) return negChange(rng);
+  const n = now - old;
+  const ask = `The temperature goes from ${f(String(old))} to ${f(String(now))} degrees. How large is the change? Write a minus if it gets colder.`;
+  return signedIs(ask, n, [-n, now + old, -now - old, n + 1], `New minus old: ${f(`${now} - ${inBrackets(old)} = ${n}`)}.`);
+}
+
+function negRow(rng) {
+  const [a, b, c, d] = [rng.int(2, 20), rng.int(2, 20), rng.int(2, 20), rng.int(2, 20)];
+  const n = -a + b - c + d;
+  if (new Set([a, b, c, d]).size < 4) return negRow(rng);
+  const near = [-n, a + b - c + d, -a + b - c - d, n + 2 * c, n + 1];
+  const piles = `Plus: ${f(`${b} + ${d} = ${b + d}`)}. Minus: ${f(`${a} + ${c} = ${a + c}`)}.`;
+  return signedIs(`Work it out: ${f(`-${a} + ${b} - ${c} + ${d}`)}`, n, near, `${piles} Together: ${f(`${b + d} - ${a + c} = ${n}`)}.`);
+}
+
+function negGone(rng) {
+  const [a, b, c] = [rng.int(21, 99), rng.int(2, 20), rng.int(2, 20)];
+  if (b === c) return negGone(rng);
+  const why = `The ${a} and the ${f(String(-a))} are opposites, so they are gone. What's left is ${f(`-${b} + ${c}`)}.`;
+  return signedIs(`Work it out: ${f(`${a} - ${b} - ${a} + ${c}`)}`, c - b, [b - c, -b - c, b + c, 2 * a - b + c], why);
+}
+
+function negTimes(rng) {
+  const [a, b, turn] = [rng.int(2, 12), rng.int(2, 12), rng.int(0, 1)];
+  const n = -a * b;
+  const line = f(turn ? `(-${a}) ${TIMES} ${b}` : `${a} ${TIMES} (-${b})`);
+  return signedIs(`Work it out: ${line}`, n, [-n, -a - b, a - b, n + a], `Different signs give a minus, and ${f(`${a} ${TIMES} ${b} = ${a * b}`)}.`);
+}
+
+function negProduct(rng) {
+  const [a, b] = [rng.int(2, 12), rng.int(2, 12)];
+  const n = a * b;
+  const why = `Minus times minus is plus, and ${f(`${a} ${TIMES} ${b} = ${n}`)}.`;
+  return signedIs(`Work it out: ${f(`(-${a}) ${TIMES} (-${b})`)}`, n, [-n, -a - b, a + b, n + a], why);
+}
+
+function negThree(rng) {
+  const row = [];
+  for (let i = 0; i < 3; i += 1) {
+    const size = rng.int(2, 6);
+    row.push(size * rng.pick([-1, -1, 1]));
+  }
+  const count = row.filter((n) => n < 0).length;
+  if (count < 2) return negThree(rng);
+  const n = row[0] * row[1] * row[2];
+  const why = `There are ${count} minus signs, so the result is ${count === 2 ? 'positive' : 'negative'}.`;
+  return signedIs(`Work it out: ${f(row.map(inBrackets).join(` ${TIMES} `))}`, n, [-n, sum(row), n + row[0], -n + row[1]], why);
+}
+
+function negWhich(rng) {
+  const [a, b, c, isMinus] = [rng.int(2, 9), rng.int(2, 9), rng.int(2, 9), rng.int(0, 1)];
+  const even = [`(-${a}) ${TIMES} (-${b})`, `(-${c}) ${TIMES} ${b} ${TIMES} (-${a})`, `${b} ${TIMES} (-${a}) ${TIMES} (-1)`];
+  const odd = [`(-${a}) ${TIMES} ${b}`, `(-${c}) ${TIMES} (-${b}) ${TIMES} (-${a})`, `${b} ${TIMES} ${c} ${TIMES} (-${a})`];
+  return {
+    prompt: `Which of these products is ${isMinus ? 'negative' : 'positive'}?`,
+    right: f(rng.pick(isMinus ? odd : even)),
+    wrong: (isMinus ? even : odd).map(f),
+    why: `It has an ${isMinus ? 'odd' : 'even'} number of minus signs. You don't have to multiply.`,
+  };
+}
+
+function negFactor(rng) {
+  const signed = () => {
+    const size = rng.int(2, 12);
+    return size * rng.pick([-1, 1]);
+  };
+  const [a, x] = [signed(), signed()];
+  if (a > 0 && x > 0) return negFactor(rng);
+  const why = `${abs(a * x)} divided by ${abs(a)} is ${abs(x)}, and ${x < 0 ? 'different signs give a minus' : 'same signs give a plus'}.`;
+  return signedIs(`Which number is missing? ${f(`${inBrackets(a)} ${TIMES} ${BOX} = ${a * x}`)}`, x, [-x, a * x - a, x + 1, x - 1], why);
+}
+
+function negDivide(rng) {
+  const [b, q] = [rng.int(2, 12), rng.int(2, 12)];
+  const [s, t] = rng.pick([
+    [-1, 1],
+    [1, -1],
+    [-1, -1],
+  ]);
+  const n = q * s * t;
+  const why = `${f(`${b * q} ${OVER} ${b} = ${q}`)}, and ${s === t ? 'same signs give a plus' : 'different signs give a minus'}.`;
+  return signedIs(`Work it out: ${f(`${inBrackets(s * b * q)} ${OVER} ${inBrackets(t * b)}`)}`, n, [-n, n + 1, s * b * q - t * b, -n - 1], why);
+}
+
+function negMean(rng) {
+  const [mean, a, b] = [rng.int(-8, 3), rng.int(-9, 9), rng.int(-9, 9)];
+  const c = 3 * mean - a - b;
+  const row = [a, b, c];
+  if (abs(c) > 12 || new Set(row).size < 3 || row.includes(0) || Math.min(...row) > 0 || !mean) return negMean(rng);
+  const size = sum(row.map(abs));
+  const [x, y, z] = row.map((n) => f(String(n)));
+  const why = `Together, they are ${f(String(3 * mean))}, and there are 3 of them: ${f(`${inBrackets(3 * mean)} ${OVER} 3 = ${mean}`)}.`;
+  return signedIs(`What's the mean of ${x}, ${y} and ${z}?`, mean, [-mean, 3 * mean, div(size, 3), mean + 1, mean - 1], why);
+}
+
+function negPower(rng) {
+  const [base, k] = rng.pick([
+    [2, 3],
+    [2, 4],
+    [2, 5],
+    [3, 2],
+    [3, 3],
+    [3, 4],
+    [4, 2],
+    [4, 3],
+    [5, 2],
+    [5, 3],
+    [6, 2],
+    [7, 2],
+    [8, 2],
+    [9, 2],
+    [10, 2],
+    [10, 3],
+    [10, 5],
+  ]);
+  const n = (-base) ** k;
+  const why = `That's ${k} minus signs, an ${k % 2 ? 'odd' : 'even'} number. So the result is ${n > 0 ? 'positive' : 'negative'}.`;
+  return signedIs(`Work it out: ${f(`(-${base})^${k}`)}`, n, [-n, -base * k, base * k, n + base], why);
+}
+
+function negSquare(rng) {
+  const a = rng.int(3, 12);
+  const why = `Without brackets, the exponent belongs only to the ${a}. So square first, and then put the minus in front.`;
+  return signedIs(`Work it out: ${f(`-${a}^2`)}`, -a * a, [a * a, -2 * a, 2 * a, -a * a + a], why);
+}
+
+function negOnes(rng) {
+  const [k, more] = [rng.int(11, 99), rng.int(2, 9)];
+  const n = k % 2 ? -more : more;
+  const why = `${k} is an ${k % 2 ? 'odd' : 'even'} number, so the power is ${f(k % 2 ? '-1' : '1')}.`;
+  return signedIs(`Work it out: ${f(`${more} ${TIMES} (-1)^{${k}}`)}`, n, [-n, -k * more, 0, k * more], why);
+}
+
+function negOrder(rng) {
+  const [a, b, c] = [rng.int(2, 15), rng.int(2, 9), rng.int(2, 9)];
+  const n = a + b * c;
+  const why = `Times comes first: ${f(`${b} ${TIMES} (-${c}) = -${b * c}`)}. Then ${f(`${a} - (-${b * c}) = ${n}`)}.`;
+  return signedIs(`Work it out: ${f(`${a} - ${b} ${TIMES} (-${c})`)}`, n, [a - b * c, (a - b) * -c, -n, n + 1], why);
+}
+
+function negInside(rng) {
+  const [a, b, c] = [rng.int(1, 9), rng.int(2, 15), rng.int(2, 9)];
+  if (a >= b) return negInside(rng);
+  const n = (b - a) * c;
+  const why = `The brackets first: ${f(`${a} - ${b} = ${a - b}`)}. Then minus times minus is plus.`;
+  return signedIs(`Work it out: ${f(`(${a} - ${b}) ${TIMES} (-${c})`)}`, n, [-n, a + b * c, a - b - c, n + c], why);
+}
+
+function negLetter(rng) {
+  const [x, b] = [-rng.int(2, 9), rng.int(2, 9)];
+  if (x + b === 0) return negLetter(rng);
+  const [square, more] = [x * x, b * x];
+  const why = `With brackets: ${f(`(${x})^2 + ${b} ${TIMES} (${x}) = ${square} - ${-more}`)}.`;
+  const near = [-square + more, square - more, -square - more, square + more + 1];
+  return signedIs(`How much is ${f(`x^2 + ${b}x`)} if ${f('x')} is ${f(String(x))}?`, square + more, near, why);
+}
+
+function negBar(rng) {
+  const [a, b, q] = [rng.int(1, 9), rng.int(2, 9), rng.int(2, 6)];
+  const low = rng.int(1, 5);
+  const [top, bottom] = [-b * q, b * rng.pick([-1, 1])];
+  const n = top / bottom;
+  const line = f(`\\frac{${a} - ${a - top}}{${low} - ${inBrackets(low - bottom)}}`);
+  return signedIs(`Work it out: ${line}`, n, [-n, n + 1, top - bottom, top + bottom], `First the top, then the bottom: ${f(`\\frac{${top}}{${bottom}}`)}.`);
+}
+
+function negDecimal(rng) {
+  const [a, b, isMinus] = [noZeroEnd(rng, 2, 99), noZeroEnd(rng, 2, 99), rng.int(0, 1)];
+  const n = isMinus ? -a - b : b - a;
+  if (n >= 0 || n % 10 === 0) return negDecimal(rng);
+  const show = (w) => `${w < 0 ? '-' : ''}${decimal(abs(w), 1)}`;
+  const near = [-n, ...(isMinus ? [a - b, b - a] : [-a - b, a + b]), n - 10].map((w) => f(show(w)));
+  const why = isMinus ? 'Both go to the left, so add the amounts.' : 'The signs are different, so take the difference. The minus has the larger amount.';
+  return {
+    prompt: `Work it out: ${f(`-${decimal(a, 1)} ${isMinus ? '-' : '+'} ${decimal(b, 1)}`)}`,
+    right: f(show(n)),
+    accept: [show(n)],
+    match: 'math',
+    wrong: without(near, f(show(n))),
+    more: [1, 2, 3].map((k) => f(show(n - k))),
+    why,
+  };
+}
+
+function negFraction(rng) {
+  const [a, b, c, d] = twoParts(rng, 8);
+  const low = lcm(b, d);
+  const [p, q] = [(a * low) / b, (c * low) / d];
+  if (p <= q) return negFraction(rng);
+  const show = ([top, below]) => f(`${top < 0 ? '-' : ''}${frac(abs(top), below)}`);
+  const right = show([q - p, low]);
+  const near = [
+    [p - q, low],
+    [-p - q, low],
+    [-a - c, b + d],
+  ];
+  const more = [
+    [q - p - 1, low + 1],
+    [q - p, low + 1],
+    [q - p, low + 2],
+  ];
+  const line = f(`-${over(p, low)} + ${over(q, low)}`);
+  return {
+    prompt: `${SHORT} ${f(`-${over(a, b)} + ${over(c, d)}`)}`,
+    right,
+    accept: [`-${slash(p - q, low)}`],
+    match: 'math',
+    form: 'simplest',
+    wrong: without(near.map(show), right),
+    more: more.map(show),
+    why: `With the bottom ${low}, it's ${line}. The minus is stronger, and the difference is ${f(over(p - q, low))}.`,
+  };
+}
+
+function negAccount(rng) {
+  const [a, b, c] = [rng.int(2, 20) * 5, rng.int(5, 40) * 5, rng.int(5, 40) * 5];
+  const n = -a + b - c;
+  if (b === c || n >= 0 || b <= a) return negAccount(rng);
+  const ask = `Your account shows ${f(String(-a))} euros. You put ${b} euros in and pay a bill of ${c} euros. What does it show then?`;
+  return signedIs(ask, n, [-n, a + b - c, -a - b + c, -a - b - c, n + 10], f(`-${a} + ${b} - ${c} = ${n}`));
+}
+
+function negDive(rng) {
+  const [deep, up, down] = [rng.int(5, 30) * 10, rng.int(1, 20) * 5, rng.int(1, 20) * 5];
+  if (up === down || up >= deep) return negDive(rng);
+  const n = -deep + up - down;
+  const ask = `A submarine is at a depth of ${deep} m, so at ${f(String(-deep))} m. It rises ${up} m and then dives ${down} m. At which height is it now? The surface is 0.`;
+  const near = [-n, -deep - up + down, deep + up - down, -deep - up - down, n + 10];
+  return signedIs(ask, n, near, `Up is plus, and down is minus: ${f(`-${deep} + ${up} - ${down} = ${n}`)}.`);
+}
+
+function negPoints(rng) {
+  const [good, bad, gain, loss] = [rng.int(2, 9), rng.int(3, 12), rng.int(2, 5), rng.int(1, 4)];
+  const n = good * gain - bad * loss;
+  if (!n || good === bad) return negPoints(rng);
+  const rule = `A quiz gives ${gain} points for a right answer and takes ${loss} point${plural(loss)} for a wrong one.`;
+  const why = f(`${good} ${TIMES} ${gain} - ${bad} ${TIMES} ${loss} = ${good * gain} - ${bad * loss}`);
+  const near = [-n, good * gain + bad * loss, good - bad, bad * gain - good * loss, n + 1];
+  return signedIs(`${rule} You have ${good} right and ${bad} wrong answers. How many points is that?`, n, near, why);
+}
+
+function negHourly(rng) {
+  const [hours, step, start] = [rng.int(2, 9), rng.int(2, 6), rng.int(1, 15)];
+  const end = start - hours * step;
+  if (end >= 0) return negHourly(rng);
+  const fall = end - start;
+  const ask = `In ${hours} hours, the temperature in a freezer falls from ${start} to ${f(String(end))} degrees, by the same amount every hour. What's the change in one hour?`;
+  const why = `The change is ${f(`${end} - ${start} = ${fall}`)} degrees, and ${f(`${inBrackets(fall)} ${OVER} ${hours} = -${step}`)}.`;
+  return signedIs(ask, -step, [step, end, -step - 1, -hours, 1 - step], why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -15263,6 +15669,44 @@ export const KINDS = Object.freeze({
   'dcm-trip': kind('decimals', 'Decimals in real life', 'intermediate', dcmTrip),
   'dcm-shop': kind('decimals', 'Decimals in real life', 'intermediate', dcmShop),
   'dcm-fuel': kind('decimals', 'Decimals in real life', 'intermediate', dcmFuel),
+  'neg-colder': kind('negative-numbers', 'Below zero', 'entry', negColder),
+  'neg-level': kind('negative-numbers', 'Below zero', 'entry', negLevel),
+  'neg-largest': kind('negative-numbers', 'Below zero', 'entry', negLargest, false),
+  'neg-next': kind('negative-numbers', 'Below zero', 'entry', negNext),
+  'neg-middle': kind('negative-numbers', 'Below zero', 'intermediate', negMiddle),
+  'neg-size': kind('negative-numbers', 'Distance and opposite', 'entry', negSize),
+  'neg-opposite': kind('negative-numbers', 'Distance and opposite', 'entry', negOpposite),
+  'neg-furthest': kind('negative-numbers', 'Distance and opposite', 'entry', negFurthest, false),
+  'neg-add': kind('negative-numbers', 'Adding', 'entry', negAdd),
+  'neg-both': kind('negative-numbers', 'Adding', 'entry', negBoth),
+  'neg-missing': kind('negative-numbers', 'Adding', 'entry', negMissing),
+  'neg-row': kind('negative-numbers', 'Adding', 'intermediate', negRow),
+  'neg-gone': kind('negative-numbers', 'Adding', 'intermediate', negGone),
+  'neg-past': kind('negative-numbers', 'Subtracting', 'entry', negPast),
+  'neg-debt': kind('negative-numbers', 'Subtracting', 'entry', negDebt),
+  'neg-same': kind('negative-numbers', 'Subtracting', 'entry', negSame, false),
+  'neg-apart': kind('negative-numbers', 'Subtracting', 'entry', negApart),
+  'neg-change': kind('negative-numbers', 'Subtracting', 'intermediate', negChange),
+  'neg-times': kind('negative-numbers', 'Multiplying', 'entry', negTimes),
+  'neg-product': kind('negative-numbers', 'Multiplying', 'entry', negProduct),
+  'neg-three': kind('negative-numbers', 'Multiplying', 'intermediate', negThree),
+  'neg-which': kind('negative-numbers', 'Multiplying', 'intermediate', negWhich, false),
+  'neg-factor': kind('negative-numbers', 'Multiplying', 'intermediate', negFactor),
+  'neg-divide': kind('negative-numbers', 'Dividing and powers', 'entry', negDivide),
+  'neg-mean': kind('negative-numbers', 'Dividing and powers', 'intermediate', negMean),
+  'neg-power': kind('negative-numbers', 'Dividing and powers', 'intermediate', negPower),
+  'neg-square': kind('negative-numbers', 'Dividing and powers', 'intermediate', negSquare),
+  'neg-ones': kind('negative-numbers', 'Dividing and powers', 'intermediate', negOnes),
+  'neg-order': kind('negative-numbers', 'Several steps', 'intermediate', negOrder),
+  'neg-inside': kind('negative-numbers', 'Several steps', 'intermediate', negInside),
+  'neg-letter': kind('negative-numbers', 'Several steps', 'advanced', negLetter),
+  'neg-bar': kind('negative-numbers', 'Several steps', 'advanced', negBar),
+  'neg-decimal': kind('negative-numbers', 'Several steps', 'intermediate', negDecimal),
+  'neg-fraction': kind('negative-numbers', 'Several steps', 'advanced', negFraction),
+  'neg-account': kind('negative-numbers', 'Stories with a minus', 'entry', negAccount),
+  'neg-dive': kind('negative-numbers', 'Stories with a minus', 'entry', negDive),
+  'neg-points': kind('negative-numbers', 'Stories with a minus', 'intermediate', negPoints),
+  'neg-hourly': kind('negative-numbers', 'Stories with a minus', 'intermediate', negHourly),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

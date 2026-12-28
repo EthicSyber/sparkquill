@@ -63,6 +63,9 @@ def places(v: Fraction) -> tuple:
 
 def words(v: Fraction) -> tuple:
     """A number in words."""
+    if v < 0:
+        said, steps, *more = words(-v)
+        return ("word", f"minus {said[1]}"), [("The number is below zero, so it starts with minus.", None), *steps], *more
     if _whole(v):
         return co.words(int(v))
     (n,), after = _cut(v)

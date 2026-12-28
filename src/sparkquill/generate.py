@@ -52,6 +52,7 @@ TOPICS = (
     Topic("four-operations", "Endless four operations", "Whole numbers from the ground up: places, rounding, adding, subtracting, multiplying, dividing, what comes first, and questions from real life.", "math"),
     Topic("fractions", "Endless fractions", "Fractions from the ground up: what they are, shortening, comparing, adding, subtracting, multiplying, dividing, and questions from real life.", "math"),
     Topic("decimals", "Endless decimals", "Decimals from the ground up: places, comparing, rounding, fractions and decimals, all four operations, units, and questions about prices and speed.", "math"),
+    Topic("negative-numbers", "Endless negative numbers", "Numbers below zero: comparing, distances, all four operations, powers, long calculations, and questions about cold nights and bank accounts.", "math"),
     Topic("arithmetic", "Endless arithmetic", "Order of operations, negative numbers, percentages, fractions and powers.", "math"),
     Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
@@ -10577,6 +10578,314 @@ def _dcm_fuel(rng: Rng) -> Made:
     return _decimal_is(f"A car uses {_decimal(use, 1)} liters of fuel for 100 km. How many liters does it use for {hundreds * 10} km?", n, 2, [(n, 1), (n, 3), (use + hundreds, 1), (n + use * 10, 2)], f"{hundreds * 10} km are {_decimal(hundreds, 1)} times 100 km: {_f(f'{_decimal(hundreds, 1)} {TIMES} {_decimal(use, 1)}')}.")
 
 
+def _signed_is(ask: str, n: int, wrong: Iterable[int], why: str) -> Made:
+    """A question with a whole number as its answer, also below zero."""
+    return {"prompt": ask, "right": _f(str(n)), "accept": [str(n)], "match": "math", "wrong": _without((_f(str(w)) for w in wrong), _f(str(n))),
+            "more": [_f(str(n + k)) for k in (1, -1, 2, -2, 3)], "why": why}
+
+
+def _side(n: int) -> str:
+    return "left" if n < 0 else "right"
+
+
+def _neg_colder(rng: Rng) -> Made:
+    a, b = rng.int(1, 9), rng.int(3, 20)
+    if b <= a:
+        return _neg_colder(rng)
+    return _signed_is(f"In the evening, it's {a} degree{'' if a == 1 else 's'}. During the night, it gets {b} degrees colder. How many degrees is it then?", a - b, [b - a, -a - b, a + b, a - b - 1], f"{a} down to 0, and the other {b - a} below zero.")
+
+
+def _neg_level(rng: Rng) -> Made:
+    a, b = -rng.int(1, 5), rng.int(1, 9)
+    if a + b == 0:
+        return _neg_level(rng)
+    return _signed_is(f"The ground floor is 0, and parking level 1 is {_f('-1')}. You get into the elevator at {_f(str(a))} and go up {b} floor{'' if b == 1 else 's'}. Where are you?", a + b, [b - a, -a - b, a + b + 1, a - b], f"Up is plus: {_f(f'{a} + {b} = {a + b}')}.")
+
+
+def _neg_largest(rng: Rng) -> Made:
+    row = sorted(-n for n in rng.shuffled(range(1, 31))[:4])
+    small = rng.int(0, 1)
+    right = row[0] if small else row[-1]
+    return {"prompt": f"Which of these numbers is the {'smallest' if small else 'largest'}?", "right": _f(str(right)), "wrong": [_f(str(n)) for n in row if n != right],
+            "why": f"It's the one furthest to the {'left' if small else 'right'} on the number line. Think of temperatures: {_f(str(right))} is the {'coldest' if small else 'warmest'}."}
+
+
+def _neg_next(rng: Rng) -> Made:
+    n, up = -rng.int(2, 40), rng.int(0, 1)
+    right = n + 1 if up else n - 1
+    return _signed_is(f"Which whole number comes right {'after' if up else 'before'} {_f(str(n))} when you count up?", right, [2 * n - right, -right, n + (2 if up else -2), -n], f"{'After is one step to the right' if up else 'Before is one step to the left'}.")
+
+
+def _neg_middle(rng: Rng) -> Made:
+    a, half = -rng.int(1, 20), rng.int(2, 12)
+    b = a + 2 * half
+    return _signed_is(f"Which number is exactly in the middle between {_f(str(a))} and {_f(str(b))}?", a + half, [half, (b - a), a + half + 1, -a - half, a + b], f"They are {2 * half} apart, so go {half} to the right from {_f(str(a))}.")
+
+
+def _neg_size(rng: Rng) -> Made:
+    a, b = rng.int(1, 15), rng.int(1, 15)
+    if a >= b:
+        return _neg_size(rng)
+    return _signed_is(f"Work it out: {_f(f'|{a} - {b}|')}", b - a, [a - b, a + b, -a - b, b - a + 1], f"Inside the bars, it's {_f(str(a - b))}, and its distance from 0 is {b - a}.")
+
+
+def _neg_opposite(rng: Rng) -> Made:
+    n, shape = rng.int(2, 50), rng.int(0, 2)
+    if shape == 0:
+        return _signed_is(f"What's the opposite of {_f(str(-n))}?", n, [-n, 0, -n - 1, n + 1], "It's just as far from 0, on the other side.")
+    if shape == 1:
+        return _signed_is(f"What's the opposite of {n}?", -n, [n, 0, 1 - n, -n - 1], "It's just as far from 0, on the other side.")
+    return _signed_is(f"Work it out: {_f(f'-(-(-{n}))')}", -n, [n, -3 * n, 0, 3 * n], f"Every minus turns you around to the other side of 0. After three of them, you're at {_f(str(-n))}.")
+
+
+def _neg_furthest(rng: Rng) -> Made:
+    sizes = rng.shuffled(range(1, 25))[:4]
+    row = [n if rng.int(0, 1) else -n for n in sizes]
+    right = max(row, key=abs)
+    if max(row) < 0 or min(row) > 0:
+        return _neg_furthest(rng)
+    return {"prompt": "Which of these numbers is the furthest away from 0?", "right": _f(str(right)), "wrong": [_f(str(n)) for n in row if n != right], "why": f"Leave out the signs, and compare the distances. The largest one is {abs(right)}."}
+
+
+def _neg_add(rng: Rng) -> Made:
+    a, b, turn = rng.int(2, 60), rng.int(2, 60), rng.int(0, 1)
+    if a == b:
+        return _neg_add(rng)
+    n = b - a
+    ask = f"{b} + (-{a})" if turn else f"-{a} + {b}"
+    return _signed_is(f"Work it out: {_f(ask)}", n, [-n, a + b, -a - b, n + 10], f"The signs are different, so take the difference, {abs(n)}. The {'minus' if n < 0 else 'plus'} has the larger amount.")
+
+
+def _neg_both(rng: Rng) -> Made:
+    a, b, turn = rng.int(2, 60), rng.int(2, 60), rng.int(0, 1)
+    n = -a - b
+    return _signed_is(f"Work it out: {_f(f'-{a} - {b}' if turn else f'-{a} + (-{b})')}", n, [a + b, b - a, a - b, n + 10], f"Both go to the left, so the amounts add up: {_f(f'{a} + {b} = {a + b}')}. The minus stays.")
+
+
+def _neg_missing(rng: Rng) -> Made:
+    a, x = -rng.int(2, 20), rng.int(-20, 20)
+    if x in (0, a, -a) or a + x == 0:
+        return _neg_missing(rng)
+    return _signed_is(f"Which number is missing? {_f(f'{a} + {BOX} = {a + x}')}", x, [-x, 2 * a + x, a + x, x + 1], f"From {_f(str(a))} to {_f(str(a + x))}, it's {abs(x)} to the {_side(x)}.")
+
+
+def _neg_past(rng: Rng) -> Made:
+    a, b = rng.int(1, 60), rng.int(5, 99)
+    if a >= b:
+        return _neg_past(rng)
+    return _signed_is(f"Work it out: {_f(f'{a} - {b}')}", a - b, [b - a, -a - b, a + b, a - b - 1], f"Swap them, subtract, and put a minus in front: {_f(f'{b} - {a} = {b - a}')}.")
+
+
+def _neg_debt(rng: Rng) -> Made:
+    a, b = rng.int(-30, 30), rng.int(2, 30)
+    if a in (0, b, -b):
+        return _neg_debt(rng)
+    return _signed_is(f"Work it out: {_f(f'{a} - (-{b})')}", a + b, [a - b, -a - b, b - a, a + b + 1], f"Taking away a debt is a plus: {_f(f'{a} + {b}')}.")
+
+
+def _neg_same(rng: Rng) -> Made:
+    a, b, shape = rng.int(2, 9), rng.int(2, 9), rng.int(0, 2)
+    if a == b:
+        return _neg_same(rng)
+    plus, minus = _f(f"{a} + {b}"), _f(f"{a} - {b}")
+    ask, right, wrong = ((f"{a} - (-{b})", plus, minus), (f"{a} + (-{b})", minus, plus), (f"-{a} - (-{b})", _f(f"-{a} + {b}"), _f(f"-{a} - {b}")))[shape]
+    return {"prompt": f"Which calculation is the same as {_f(ask)}?", "right": right, "wrong": [wrong, _f(f"{b} - {a}") if shape < 2 else plus, _f(f"-{a} - {b}") if shape < 2 else minus],
+            "why": "Two minus signs next to each other are a plus." if shape != 1 else "Adding a debt is a minus."}
+
+
+def _neg_apart(rng: Rng) -> Made:
+    a, b = -rng.int(1, 30), rng.int(-29, 30)
+    if a >= b or not b:
+        return _neg_apart(rng)
+    why = f"They are on the same side of 0, so take {-b} from {-a}." if b < 0 else f"{-a} to zero, and {b} on the other side."
+    return _signed_is(f"How far are {_f(str(a))} and {_f(str(b))} apart on the number line?", b - a, [abs(a + b), a - b, b - a + 1, b - a - 1], why)
+
+
+def _neg_change(rng: Rng) -> Made:
+    old, new = rng.int(-15, 15), rng.int(-15, 15)
+    if old == new or min(old, new) >= 0 or not old or not new:
+        return _neg_change(rng)
+    n = new - old
+    return _signed_is(f"The temperature goes from {_f(str(old))} to {_f(str(new))} degrees. How large is the change? Write a minus if it gets colder.", n, [-n, new + old, -new - old, n + 1], f"New minus old: {_f(f'{new} - {_signed(old)} = {n}')}.")
+
+
+def _neg_row(rng: Rng) -> Made:
+    a, b, c, d = rng.int(2, 20), rng.int(2, 20), rng.int(2, 20), rng.int(2, 20)
+    n = -a + b - c + d
+    if len({a, b, c, d}) < 4:
+        return _neg_row(rng)
+    return _signed_is(f"Work it out: {_f(f'-{a} + {b} - {c} + {d}')}", n, [-n, a + b - c + d, -a + b - c - d, n + 2 * c, n + 1], f"Plus: {_f(f'{b} + {d} = {b + d}')}. Minus: {_f(f'{a} + {c} = {a + c}')}. Together: {_f(f'{b + d} - {a + c} = {n}')}.")
+
+
+def _neg_gone(rng: Rng) -> Made:
+    a, b, c = rng.int(21, 99), rng.int(2, 20), rng.int(2, 20)
+    if b == c:
+        return _neg_gone(rng)
+    return _signed_is(f"Work it out: {_f(f'{a} - {b} - {a} + {c}')}", c - b, [b - c, -b - c, b + c, 2 * a - b + c], f"The {a} and the {_f(str(-a))} are opposites, so they are gone. What's left is {_f(f'-{b} + {c}')}.")
+
+
+def _neg_times(rng: Rng) -> Made:
+    a, b, turn = rng.int(2, 12), rng.int(2, 12), rng.int(0, 1)
+    n = -a * b
+    return _signed_is(f"Work it out: {_f(f'(-{a}) {TIMES} {b}' if turn else f'{a} {TIMES} (-{b})')}", n, [-n, -a - b, a - b, n + a], f"Different signs give a minus, and {_f(f'{a} {TIMES} {b} = {a * b}')}.")
+
+
+def _neg_product(rng: Rng) -> Made:
+    a, b = rng.int(2, 12), rng.int(2, 12)
+    n = a * b
+    return _signed_is(f"Work it out: {_f(f'(-{a}) {TIMES} (-{b})')}", n, [-n, -a - b, a + b, n + a], f"Minus times minus is plus, and {_f(f'{a} {TIMES} {b} = {n}')}.")
+
+
+def _neg_three(rng: Rng) -> Made:
+    row = [rng.int(2, 6) * rng.pick((-1, -1, 1)) for _ in range(3)]
+    count = sum(n < 0 for n in row)
+    if count < 2:
+        return _neg_three(rng)
+    n = math.prod(row)
+    line = f" {TIMES} ".join(map(_signed, row))
+    return _signed_is(f"Work it out: {_f(line)}", n, [-n, sum(row), n + row[0], -n + row[1]], f"There are {count} minus signs, so the result is {'positive' if count == 2 else 'negative'}.")
+
+
+def _neg_which(rng: Rng) -> Made:
+    a, b, c, minus = rng.int(2, 9), rng.int(2, 9), rng.int(2, 9), rng.int(0, 1)
+    even = [f"(-{a}) {TIMES} (-{b})", f"(-{c}) {TIMES} {b} {TIMES} (-{a})", f"{b} {TIMES} (-{a}) {TIMES} (-1)"]
+    odd = [f"(-{a}) {TIMES} {b}", f"(-{c}) {TIMES} (-{b}) {TIMES} (-{a})", f"{b} {TIMES} {c} {TIMES} (-{a})"]
+    right, wrong = (rng.pick(odd), even) if minus else (rng.pick(even), odd)
+    return {"prompt": f"Which of these products is {'negative' if minus else 'positive'}?", "right": _f(right), "wrong": [_f(w) for w in wrong], "why": f"It has an {'odd' if minus else 'even'} number of minus signs. You don't have to multiply."}
+
+
+def _neg_factor(rng: Rng) -> Made:
+    a, x = rng.int(2, 12) * rng.pick((-1, 1)), rng.int(2, 12) * rng.pick((-1, 1))
+    if a > 0 and x > 0:
+        return _neg_factor(rng)
+    return _signed_is(f"Which number is missing? {_f(f'{_signed(a)} {TIMES} {BOX} = {a * x}')}", x, [-x, a * x - a, x + 1, x - 1], f"{abs(a * x)} divided by {abs(a)} is {abs(x)}, and {'different signs give a minus' if x < 0 else 'same signs give a plus'}.")
+
+
+def _neg_divide(rng: Rng) -> Made:
+    b, q = rng.int(2, 12), rng.int(2, 12)
+    s, t = rng.pick(((-1, 1), (1, -1), (-1, -1)))
+    n = q * s * t
+    line = f"{_signed(s * b * q)} {OVER} {_signed(t * b)}"
+    return _signed_is(f"Work it out: {_f(line)}", n, [-n, n + 1, s * b * q - t * b, -n - 1], f"{_f(f'{b * q} {OVER} {b} = {q}')}, and {'same signs give a plus' if s == t else 'different signs give a minus'}.")
+
+
+def _neg_mean(rng: Rng) -> Made:
+    mean, a, b = rng.int(-8, 3), rng.int(-9, 9), rng.int(-9, 9)
+    c = 3 * mean - a - b
+    row = [a, b, c]
+    if not -12 <= c <= 12 or len(set(row)) < 3 or 0 in row or min(row) > 0 or not mean:
+        return _neg_mean(rng)
+    size = sum(map(abs, row))
+    return _signed_is(f"What's the mean of {_f(str(a))}, {_f(str(b))} and {_f(str(c))}?", mean, [-mean, 3 * mean, size // 3, mean + 1, mean - 1], f"Together, they are {_f(str(3 * mean))}, and there are 3 of them: {_f(f'{_signed(3 * mean)} {OVER} 3 = {mean}')}.")
+
+
+def _neg_power(rng: Rng) -> Made:
+    base, k = rng.pick(((2, 3), (2, 4), (2, 5), (3, 2), (3, 3), (3, 4), (4, 2), (4, 3), (5, 2), (5, 3), (6, 2), (7, 2), (8, 2), (9, 2), (10, 2), (10, 3), (10, 5)))
+    n = (-base) ** k
+    return _signed_is(f"Work it out: {_f(f'(-{base})^{k}')}", n, [-n, -base * k, base * k, n + base], f"That's {k} minus signs, an {'even' if k % 2 == 0 else 'odd'} number. So the result is {'positive' if n > 0 else 'negative'}.")
+
+
+def _neg_square(rng: Rng) -> Made:
+    a = rng.int(3, 12)
+    return _signed_is(f"Work it out: {_f(f'-{a}^2')}", -a * a, [a * a, -2 * a, 2 * a, -a * a + a], f"Without brackets, the exponent belongs only to the {a}. So square first, and then put the minus in front.")
+
+
+def _neg_ones(rng: Rng) -> Made:
+    k, more = rng.int(11, 99), rng.int(2, 9)
+    n = (-1) ** k * more
+    return _signed_is(f"Work it out: {_f(f'{more} {TIMES} (-1)^{{{k}}}')}", n, [-n, -k * more, 0, k * more], f"{k} is an {'even' if k % 2 == 0 else 'odd'} number, so the power is {_f(str((-1) ** k))}.")
+
+
+def _neg_order(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 15), rng.int(2, 9), rng.int(2, 9)
+    n = a + b * c
+    return _signed_is(f"Work it out: {_f(f'{a} - {b} {TIMES} (-{c})')}", n, [a - b * c, (a - b) * -c, -n, n + 1], f"Times comes first: {_f(f'{b} {TIMES} (-{c}) = -{b * c}')}. Then {_f(f'{a} - (-{b * c}) = {n}')}.")
+
+
+def _neg_inside(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 9), rng.int(2, 15), rng.int(2, 9)
+    if a >= b:
+        return _neg_inside(rng)
+    n = (a - b) * -c
+    return _signed_is(f"Work it out: {_f(f'({a} - {b}) {TIMES} (-{c})')}", n, [-n, a + b * c, a - b - c, n + c], f"The brackets first: {_f(f'{a} - {b} = {a - b}')}. Then minus times minus is plus.")
+
+
+def _neg_letter(rng: Rng) -> Made:
+    x, b = -rng.int(2, 9), rng.int(2, 9)
+    n = x * x + b * x
+    if x + b == 0:
+        return _neg_letter(rng)
+    return _signed_is(f"How much is {_f(f'x^2 + {b}x')} if {_f('x')} is {_f(str(x))}?", n, [-x * x + b * x, x * x - b * x, -n, n + 1], f"With brackets: {_f(f'({x})^2 + {b} {TIMES} ({x}) = {x * x} - {-b * x}')}.")
+
+
+def _neg_bar(rng: Rng) -> Made:
+    a, b, q = rng.int(1, 9), rng.int(2, 9), rng.int(2, 6)
+    low = rng.int(1, 5)
+    top, bottom = -b * q, b * rng.pick((-1, 1))
+    n = top // bottom
+    line = f"\\frac{{{a} - {a - top}}}{{{low} - {_signed(low - bottom)}}}"
+    then = f"\\frac{{{top}}}{{{bottom}}}"
+    return _signed_is(f"Work it out: {_f(line)}", n, [-n, n + 1, top - bottom, top + bottom], f"First the top, then the bottom: {_f(then)}.")
+
+
+def _neg_decimal(rng: Rng) -> Made:
+    a, b, minus = _no_zero_end(rng, 2, 99), _no_zero_end(rng, 2, 99), rng.int(0, 1)
+    n = -a - b if minus else b - a
+    if n >= 0 or n % 10 == 0:
+        return _neg_decimal(rng)
+    show = [_f("-" + _decimal(abs(w), 1)) if w < 0 else _f(_decimal(w, 1)) for w in (n, -n, *((a - b, b - a) if minus else (-a - b, a + b)), n - 10, n - 1, n - 2, n - 3)]
+    why = "Both go to the left, so add the amounts." if minus else "The signs are different, so take the difference. The minus has the larger amount."
+    return {"prompt": f"Work it out: {_f(f'''-{_decimal(a, 1)} {'-' if minus else '+'} {_decimal(b, 1)}''')}", "right": show[0], "accept": [show[0].strip("$`")], "match": "math", "wrong": _without(show[1:5], show[0]), "more": show[5:], "why": why}
+
+
+def _neg_fraction(rng: Rng) -> Made:
+    a, b, c, d = _two_parts(rng, 8)
+    low = math.lcm(b, d)
+    p, q = a * low // b, c * low // d
+    if p <= q:
+        return _neg_fraction(rng)
+
+    def minus(top: int, below: int) -> str:
+        return _f(("-" if top < 0 else "") + _frac(abs(top), below))
+
+    row = [minus(top, below) for top, below in ((q - p, low), (p - q, low), (-p - q, low), (-a - c, b + d), (q - p - 1, low + 1), (q - p, low + 1), (q - p, low + 2))]
+    return {"prompt": f"{SHORT} {_f(f'-{_over(a, b)} + {_over(c, d)}')}", "right": row[0], "accept": [f"-{_slash(*_lowest(p - q, low))}"], "match": "math", "form": "simplest", "wrong": _without(row[1:4], row[0]), "more": row[4:],
+            "why": f"With the bottom {low}, it's {_f(f'-{_over(p, low)} + {_over(q, low)}')}. The minus is stronger, and the difference is {_f(_over(p - q, low))}."}
+
+
+def _neg_account(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 20) * 5, rng.int(5, 40) * 5, rng.int(5, 40) * 5
+    n = -a + b - c
+    if b == c or n >= 0 or b <= a:
+        return _neg_account(rng)
+    return _signed_is(f"Your account shows {_f(str(-a))} euros. You put {b} euros in and pay a bill of {c} euros. What does it show then?", n, [-n, a + b - c, -a - b + c, -a - b - c, n + 10], f"{_f(f'-{a} + {b} - {c} = {n}')}")
+
+
+def _neg_dive(rng: Rng) -> Made:
+    deep, up, down = rng.int(5, 30) * 10, rng.int(1, 20) * 5, rng.int(1, 20) * 5
+    if up == down or up >= deep:
+        return _neg_dive(rng)
+    n = -deep + up - down
+    return _signed_is(f"A submarine is at a depth of {deep} m, so at {_f(str(-deep))} m. It rises {up} m and then dives {down} m. At which height is it now? The surface is 0.", n, [-n, -deep - up + down, deep + up - down, -deep - up - down, n + 10], f"Up is plus, and down is minus: {_f(f'-{deep} + {up} - {down} = {n}')}.")
+
+
+def _neg_points(rng: Rng) -> Made:
+    good, bad, plus, minus = rng.int(2, 9), rng.int(3, 12), rng.int(2, 5), rng.int(1, 4)
+    n = good * plus - bad * minus
+    if not n or good == bad:
+        return _neg_points(rng)
+    return _signed_is(f"A quiz gives {plus} points for a right answer and takes {minus} point{'' if minus == 1 else 's'} for a wrong one. You have {good} right and {bad} wrong answers. How many points is that?", n, [-n, good * plus + bad * minus, good - bad, bad * plus - good * minus, n + 1],
+                      f"{_f(f'{good} {TIMES} {plus} - {bad} {TIMES} {minus} = {good * plus} - {bad * minus}')}")
+
+
+def _neg_hourly(rng: Rng) -> Made:
+    hours, step, start = rng.int(2, 9), rng.int(2, 6), rng.int(1, 15)
+    end = start - hours * step
+    if end >= 0:
+        return _neg_hourly(rng)
+    return _signed_is(f"In {hours} hours, the temperature in a freezer falls from {start} to {_f(str(end))} degrees, by the same amount every hour. What's the change in one hour?", -step, [step, end, -step - 1, -hours, 1 - step], f"The change is {_f(f'{end} - {start} = {end - start}')} degrees, and {_f(f'{_signed(end - start)} {OVER} {hours} = -{step}')}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -11717,6 +12026,44 @@ KINDS: dict[str, Kind] = {
     "dcm-trip": Kind("decimals", "Decimals in real life", "intermediate", _dcm_trip),
     "dcm-shop": Kind("decimals", "Decimals in real life", "intermediate", _dcm_shop),
     "dcm-fuel": Kind("decimals", "Decimals in real life", "intermediate", _dcm_fuel),
+    "neg-colder": Kind("negative-numbers", "Below zero", "entry", _neg_colder),
+    "neg-level": Kind("negative-numbers", "Below zero", "entry", _neg_level),
+    "neg-largest": Kind("negative-numbers", "Below zero", "entry", _neg_largest, typed=False),
+    "neg-next": Kind("negative-numbers", "Below zero", "entry", _neg_next),
+    "neg-middle": Kind("negative-numbers", "Below zero", "intermediate", _neg_middle),
+    "neg-size": Kind("negative-numbers", "Distance and opposite", "entry", _neg_size),
+    "neg-opposite": Kind("negative-numbers", "Distance and opposite", "entry", _neg_opposite),
+    "neg-furthest": Kind("negative-numbers", "Distance and opposite", "entry", _neg_furthest, typed=False),
+    "neg-add": Kind("negative-numbers", "Adding", "entry", _neg_add),
+    "neg-both": Kind("negative-numbers", "Adding", "entry", _neg_both),
+    "neg-missing": Kind("negative-numbers", "Adding", "entry", _neg_missing),
+    "neg-row": Kind("negative-numbers", "Adding", "intermediate", _neg_row),
+    "neg-gone": Kind("negative-numbers", "Adding", "intermediate", _neg_gone),
+    "neg-past": Kind("negative-numbers", "Subtracting", "entry", _neg_past),
+    "neg-debt": Kind("negative-numbers", "Subtracting", "entry", _neg_debt),
+    "neg-same": Kind("negative-numbers", "Subtracting", "entry", _neg_same, typed=False),
+    "neg-apart": Kind("negative-numbers", "Subtracting", "entry", _neg_apart),
+    "neg-change": Kind("negative-numbers", "Subtracting", "intermediate", _neg_change),
+    "neg-times": Kind("negative-numbers", "Multiplying", "entry", _neg_times),
+    "neg-product": Kind("negative-numbers", "Multiplying", "entry", _neg_product),
+    "neg-three": Kind("negative-numbers", "Multiplying", "intermediate", _neg_three),
+    "neg-which": Kind("negative-numbers", "Multiplying", "intermediate", _neg_which, typed=False),
+    "neg-factor": Kind("negative-numbers", "Multiplying", "intermediate", _neg_factor),
+    "neg-divide": Kind("negative-numbers", "Dividing and powers", "entry", _neg_divide),
+    "neg-mean": Kind("negative-numbers", "Dividing and powers", "intermediate", _neg_mean),
+    "neg-power": Kind("negative-numbers", "Dividing and powers", "intermediate", _neg_power),
+    "neg-square": Kind("negative-numbers", "Dividing and powers", "intermediate", _neg_square),
+    "neg-ones": Kind("negative-numbers", "Dividing and powers", "intermediate", _neg_ones),
+    "neg-order": Kind("negative-numbers", "Several steps", "intermediate", _neg_order),
+    "neg-inside": Kind("negative-numbers", "Several steps", "intermediate", _neg_inside),
+    "neg-letter": Kind("negative-numbers", "Several steps", "advanced", _neg_letter),
+    "neg-bar": Kind("negative-numbers", "Several steps", "advanced", _neg_bar),
+    "neg-decimal": Kind("negative-numbers", "Several steps", "intermediate", _neg_decimal),
+    "neg-fraction": Kind("negative-numbers", "Several steps", "advanced", _neg_fraction),
+    "neg-account": Kind("negative-numbers", "Stories with a minus", "entry", _neg_account),
+    "neg-dive": Kind("negative-numbers", "Stories with a minus", "entry", _neg_dive),
+    "neg-points": Kind("negative-numbers", "Stories with a minus", "intermediate", _neg_points),
+    "neg-hourly": Kind("negative-numbers", "Stories with a minus", "intermediate", _neg_hourly),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

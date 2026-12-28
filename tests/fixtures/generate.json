@@ -154092,35 +154092,5885 @@
       "explanation": "150 km are 1.5 times 100 km: $`1.5 \\times 7.1`$."
     },
     {
-      "id": "angle-letter-t-9e38e99c",
+      "id": "neg-colder-t-9e38e99c",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (3x + 8) = 180`$",
+      "prompt": "In the evening, it's 9 degrees. During the night, it gets 14 degrees colder. How many degrees is it then?",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "-5"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "9 down to 0, and the other 5 below zero."
     },
     {
-      "id": "angle-letter-t-3c70634d",
+      "id": "neg-colder-t-3c70634d",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 108) + (3x + 20) = 180`$",
+      "prompt": "In the evening, it's 3 degrees. During the night, it gets 13 degrees colder. How many degrees is it then?",
       "shell": "answer>",
       "accept": [
-        "x = 13"
+        "-10"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 128 = 180`$. Subtract $`128`$ from both sides: $`4x = 52`$. Then divide by $`4`$: $`x = 13`$."
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "3 down to 0, and the other 10 below zero."
     },
     {
-      "id": "angle-letter-t-daa7dcfe",
+      "id": "neg-colder-t-daa7dcfe",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 98) + (3x + 18) = 180`$",
+      "prompt": "In the evening, it's 4 degrees. During the night, it gets 11 degrees colder. How many degrees is it then?",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "4 down to 0, and the other 7 below zero."
+    },
+    {
+      "id": "neg-colder-t-78df56af",
+      "type": "command",
+      "prompt": "In the evening, it's 3 degrees. During the night, it gets 14 degrees colder. How many degrees is it then?",
+      "shell": "answer>",
+      "accept": [
+        "-11"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "3 down to 0, and the other 11 below zero."
+    },
+    {
+      "id": "neg-colder-c-9e38e99c",
+      "type": "multiple-choice",
+      "prompt": "In the evening, it's 9 degrees. During the night, it gets 14 degrees colder. How many degrees is it then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "9 down to 0, and the other 5 below zero."
+    },
+    {
+      "id": "neg-colder-c-3c70634d",
+      "type": "multiple-choice",
+      "prompt": "In the evening, it's 3 degrees. During the night, it gets 13 degrees colder. How many degrees is it then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "3 down to 0, and the other 10 below zero."
+    },
+    {
+      "id": "neg-colder-c-daa7dcfe",
+      "type": "multiple-choice",
+      "prompt": "In the evening, it's 4 degrees. During the night, it gets 11 degrees colder. How many degrees is it then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "4 down to 0, and the other 7 below zero."
+    },
+    {
+      "id": "neg-colder-c-78df56af",
+      "type": "multiple-choice",
+      "prompt": "In the evening, it's 3 degrees. During the night, it gets 14 degrees colder. How many degrees is it then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "3 down to 0, and the other 11 below zero."
+    },
+    {
+      "id": "neg-level-t-9e38e9fd",
+      "type": "command",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-4`$ and go up 2 floors. Where are you?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-4 + 2 = -2`$."
+    },
+    {
+      "id": "neg-level-t-3c7063ae",
+      "type": "command",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-3`$ and go up 5 floors. Where are you?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-3 + 5 = 2`$."
+    },
+    {
+      "id": "neg-level-t-daa7dd5f",
+      "type": "command",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-4`$ and go up 1 floor. Where are you?",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-4 + 1 = -3`$."
+    },
+    {
+      "id": "neg-level-t-78df5710",
+      "type": "command",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-3`$ and go up 1 floor. Where are you?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-3 + 1 = -2`$."
+    },
+    {
+      "id": "neg-level-c-9e38e9fd",
+      "type": "multiple-choice",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-4`$ and go up 2 floors. Where are you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-4 + 2 = -2`$."
+    },
+    {
+      "id": "neg-level-c-3c7063ae",
+      "type": "multiple-choice",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-3`$ and go up 5 floors. Where are you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-3 + 5 = 2`$."
+    },
+    {
+      "id": "neg-level-c-daa7dd5f",
+      "type": "multiple-choice",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-4`$ and go up 1 floor. Where are you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-4 + 1 = -3`$."
+    },
+    {
+      "id": "neg-level-c-78df5710",
+      "type": "multiple-choice",
+      "prompt": "The ground floor is 0, and parking level 1 is $`-1`$. You get into the elevator at $`-3`$ and go up 1 floor. Where are you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Up is plus: $`-3 + 1 = -2`$."
+    },
+    {
+      "id": "neg-largest-c-9e38ea5e",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-29`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "It's the one furthest to the right on the number line. Think of temperatures: $`-7`$ is the warmest."
+    },
+    {
+      "id": "neg-largest-c-3c70640f",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-29`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "It's the one furthest to the right on the number line. Think of temperatures: $`-7`$ is the warmest."
+    },
+    {
+      "id": "neg-largest-c-daa7ddc0",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "It's the one furthest to the right on the number line. Think of temperatures: $`-1`$ is the warmest."
+    },
+    {
+      "id": "neg-largest-c-78df5771",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-28`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "It's the one furthest to the right on the number line. Think of temperatures: $`-5`$ is the warmest."
+    },
+    {
+      "id": "neg-next-t-9e38eabf",
+      "type": "command",
+      "prompt": "Which whole number comes right before $`-23`$ when you count up?",
+      "shell": "answer>",
+      "accept": [
+        "-24"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Before is one step to the left."
+    },
+    {
+      "id": "neg-next-t-3c706470",
+      "type": "command",
+      "prompt": "Which whole number comes right after $`-2`$ when you count up?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "After is one step to the right."
+    },
+    {
+      "id": "neg-next-t-daa7de21",
+      "type": "command",
+      "prompt": "Which whole number comes right before $`-24`$ when you count up?",
+      "shell": "answer>",
+      "accept": [
+        "-25"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Before is one step to the left."
+    },
+    {
+      "id": "neg-next-t-78df57d2",
+      "type": "command",
+      "prompt": "Which whole number comes right after $`-7`$ when you count up?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "After is one step to the right."
+    },
+    {
+      "id": "neg-next-c-9e38eabf",
+      "type": "multiple-choice",
+      "prompt": "Which whole number comes right before $`-23`$ when you count up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-25`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Before is one step to the left."
+    },
+    {
+      "id": "neg-next-c-3c706470",
+      "type": "multiple-choice",
+      "prompt": "Which whole number comes right after $`-2`$ when you count up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "After is one step to the right."
+    },
+    {
+      "id": "neg-next-c-daa7de21",
+      "type": "multiple-choice",
+      "prompt": "Which whole number comes right before $`-24`$ when you count up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "Before is one step to the left."
+    },
+    {
+      "id": "neg-next-c-78df57d2",
+      "type": "multiple-choice",
+      "prompt": "Which whole number comes right after $`-7`$ when you count up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "After is one step to the right."
+    },
+    {
+      "id": "neg-middle-t-9e38eb20",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between $`-10`$ and $`-6`$?",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 4 apart, so go 2 to the right from $`-10`$."
+    },
+    {
+      "id": "neg-middle-t-3c7064d1",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between $`-9`$ and $`11`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 20 apart, so go 10 to the right from $`-9`$."
+    },
+    {
+      "id": "neg-middle-t-daa7de82",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between $`-11`$ and $`-7`$?",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 4 apart, so go 2 to the right from $`-11`$."
+    },
+    {
+      "id": "neg-middle-t-78df5833",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between $`-17`$ and $`7`$?",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 24 apart, so go 12 to the right from $`-17`$."
+    },
+    {
+      "id": "neg-middle-c-9e38eb20",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between $`-10`$ and $`-6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 4 apart, so go 2 to the right from $`-10`$."
+    },
+    {
+      "id": "neg-middle-c-3c7064d1",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between $`-9`$ and $`11`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 20 apart, so go 10 to the right from $`-9`$."
+    },
+    {
+      "id": "neg-middle-c-daa7de82",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between $`-11`$ and $`-7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 4 apart, so go 2 to the right from $`-11`$."
+    },
+    {
+      "id": "neg-middle-c-78df5833",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between $`-17`$ and $`7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 24 apart, so go 12 to the right from $`-17`$."
+    },
+    {
+      "id": "neg-size-t-9e38eb81",
+      "type": "command",
+      "prompt": "Work it out: $`|4 - 5|`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-1`$, and its distance from 0 is 1."
+    },
+    {
+      "id": "neg-size-t-3c706532",
+      "type": "command",
+      "prompt": "Work it out: $`|5 - 9|`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-4`$, and its distance from 0 is 4."
+    },
+    {
+      "id": "neg-size-t-daa7dee3",
+      "type": "command",
+      "prompt": "Work it out: $`|1 - 14|`$",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-13`$, and its distance from 0 is 13."
+    },
+    {
+      "id": "neg-size-t-78df5894",
+      "type": "command",
+      "prompt": "Work it out: $`|6 - 9|`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-3`$, and its distance from 0 is 3."
+    },
+    {
+      "id": "neg-size-c-9e38eb81",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`|4 - 5|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-1`$, and its distance from 0 is 1."
+    },
+    {
+      "id": "neg-size-c-3c706532",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`|5 - 9|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-4`$, and its distance from 0 is 4."
+    },
+    {
+      "id": "neg-size-c-daa7dee3",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`|1 - 14|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-13`$, and its distance from 0 is 13."
+    },
+    {
+      "id": "neg-size-c-78df5894",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`|6 - 9|`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-3`$, and its distance from 0 is 3."
+    },
+    {
+      "id": "neg-opposite-t-9e38ebe2",
+      "type": "command",
+      "prompt": "What's the opposite of 33?",
+      "shell": "answer>",
+      "accept": [
+        "-33"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-opposite-t-3c706593",
+      "type": "command",
+      "prompt": "What's the opposite of 20?",
+      "shell": "answer>",
+      "accept": [
+        "-20"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-opposite-t-daa7df44",
+      "type": "command",
+      "prompt": "What's the opposite of $`-50`$?",
+      "shell": "answer>",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-opposite-t-78df58f5",
+      "type": "command",
+      "prompt": "What's the opposite of $`-29`$?",
+      "shell": "answer>",
+      "accept": [
+        "29"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-opposite-c-9e38ebe2",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of 33?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`33`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-opposite-c-3c706593",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of 20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-19`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-opposite-c-daa7df44",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`-50`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`51`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-51`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-opposite-c-78df58f5",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`-29`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "It's just as far from 0, on the other side."
+    },
+    {
+      "id": "neg-furthest-c-9e38ec43",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the furthest away from 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Leave out the signs, and compare the distances. The largest one is 22."
+    },
+    {
+      "id": "neg-furthest-c-3c7065f4",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the furthest away from 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Leave out the signs, and compare the distances. The largest one is 22."
+    },
+    {
+      "id": "neg-furthest-c-daa7dfa5",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the furthest away from 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Leave out the signs, and compare the distances. The largest one is 24."
+    },
+    {
+      "id": "neg-furthest-c-78df5956",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the furthest away from 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Leave out the signs, and compare the distances. The largest one is 20."
+    },
+    {
+      "id": "neg-add-t-9e38eca4",
+      "type": "command",
+      "prompt": "Work it out: $`4 + (-17)`$",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 13. The minus has the larger amount."
+    },
+    {
+      "id": "neg-add-t-3c706655",
+      "type": "command",
+      "prompt": "Work it out: $`-52 + 6`$",
+      "shell": "answer>",
+      "accept": [
+        "-46"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 46. The minus has the larger amount."
+    },
+    {
+      "id": "neg-add-t-daa7e006",
+      "type": "command",
+      "prompt": "Work it out: $`-55 + 18`$",
+      "shell": "answer>",
+      "accept": [
+        "-37"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 37. The minus has the larger amount."
+    },
+    {
+      "id": "neg-add-t-78df59b7",
+      "type": "command",
+      "prompt": "Work it out: $`-21 + 52`$",
+      "shell": "answer>",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 31. The plus has the larger amount."
+    },
+    {
+      "id": "neg-add-c-9e38eca4",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`4 + (-17)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 13. The minus has the larger amount."
+    },
+    {
+      "id": "neg-add-c-3c706655",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-52 + 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-46`$"
+        },
+        {
+          "id": "C",
+          "text": "$`46`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-58`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 46. The minus has the larger amount."
+    },
+    {
+      "id": "neg-add-c-daa7e006",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-55 + 18`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-73`$"
+        },
+        {
+          "id": "D",
+          "text": "$`73`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 37. The minus has the larger amount."
+    },
+    {
+      "id": "neg-add-c-78df59b7",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-21 + 52`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-73`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "The signs are different, so take the difference, 31. The plus has the larger amount."
+    },
+    {
+      "id": "neg-both-t-9e38ed05",
+      "type": "command",
+      "prompt": "Work it out: $`-20 + (-42)`$",
+      "shell": "answer>",
+      "accept": [
+        "-62"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`20 + 42 = 62`$. The minus stays."
+    },
+    {
+      "id": "neg-both-t-3c7066b6",
+      "type": "command",
+      "prompt": "Work it out: $`-25 - 33`$",
+      "shell": "answer>",
+      "accept": [
+        "-58"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`25 + 33 = 58`$. The minus stays."
+    },
+    {
+      "id": "neg-both-t-daa7e067",
+      "type": "command",
+      "prompt": "Work it out: $`-25 - 42`$",
+      "shell": "answer>",
+      "accept": [
+        "-67"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`25 + 42 = 67`$. The minus stays."
+    },
+    {
+      "id": "neg-both-t-78df5a18",
+      "type": "command",
+      "prompt": "Work it out: $`-42 - 51`$",
+      "shell": "answer>",
+      "accept": [
+        "-93"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`42 + 51 = 93`$. The minus stays."
+    },
+    {
+      "id": "neg-both-c-9e38ed05",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-20 + (-42)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-62`$"
+        },
+        {
+          "id": "C",
+          "text": "$`62`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`20 + 42 = 62`$. The minus stays."
+    },
+    {
+      "id": "neg-both-c-3c7066b6",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-25 - 33`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`58`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-58`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`25 + 33 = 58`$. The minus stays."
+    },
+    {
+      "id": "neg-both-c-daa7e067",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-25 - 42`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-67`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`25 + 42 = 67`$. The minus stays."
+    },
+    {
+      "id": "neg-both-c-78df5a18",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-42 - 51`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-93`$"
+        },
+        {
+          "id": "D",
+          "text": "$`93`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "Both go to the left, so the amounts add up: $`42 + 51 = 93`$. The minus stays."
+    },
+    {
+      "id": "neg-missing-t-9e38ed66",
+      "type": "command",
+      "prompt": "Which number is missing? $`-8 + \\square = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-8`$ to $`8`$, it's 16 to the right."
+    },
+    {
+      "id": "neg-missing-t-3c706717",
+      "type": "command",
+      "prompt": "Which number is missing? $`-8 + \\square = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-8`$ to $`10`$, it's 18 to the right."
+    },
+    {
+      "id": "neg-missing-t-daa7e0c8",
+      "type": "command",
+      "prompt": "Which number is missing? $`-13 + \\square = -8`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-13`$ to $`-8`$, it's 5 to the right."
+    },
+    {
+      "id": "neg-missing-t-78df5a79",
+      "type": "command",
+      "prompt": "Which number is missing? $`-11 + \\square = -20`$",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-11`$ to $`-20`$, it's 9 to the left."
+    },
+    {
+      "id": "neg-missing-c-9e38ed66",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`-8 + \\square = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-8`$ to $`8`$, it's 16 to the right."
+    },
+    {
+      "id": "neg-missing-c-3c706717",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`-8 + \\square = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-8`$ to $`10`$, it's 18 to the right."
+    },
+    {
+      "id": "neg-missing-c-daa7e0c8",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`-13 + \\square = -8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-13`$ to $`-8`$, it's 5 to the right."
+    },
+    {
+      "id": "neg-missing-c-78df5a79",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`-11 + \\square = -20`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding",
+      "difficulty": "entry",
+      "explanation": "From $`-11`$ to $`-20`$, it's 9 to the left."
+    },
+    {
+      "id": "neg-row-t-9e38edc7",
+      "type": "command",
+      "prompt": "Work it out: $`-16 + 2 - 19 + 4`$",
+      "shell": "answer>",
+      "accept": [
+        "-29"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`2 + 4 = 6`$. Minus: $`16 + 19 = 35`$. Together: $`6 - 35 = -29`$."
+    },
+    {
+      "id": "neg-row-t-3c706778",
+      "type": "command",
+      "prompt": "Work it out: $`-16 + 6 - 15 + 12`$",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`6 + 12 = 18`$. Minus: $`16 + 15 = 31`$. Together: $`18 - 31 = -13`$."
+    },
+    {
+      "id": "neg-row-t-daa7e129",
+      "type": "command",
+      "prompt": "Work it out: $`-4 + 5 - 15 + 3`$",
+      "shell": "answer>",
+      "accept": [
+        "-11"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`5 + 3 = 8`$. Minus: $`4 + 15 = 19`$. Together: $`8 - 19 = -11`$."
+    },
+    {
+      "id": "neg-row-t-78df5ada",
+      "type": "command",
+      "prompt": "Work it out: $`-18 + 10 - 7 + 17`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`10 + 17 = 27`$. Minus: $`18 + 7 = 25`$. Together: $`27 - 25 = 2`$."
+    },
+    {
+      "id": "neg-row-c-9e38edc7",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-16 + 2 - 19 + 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`2 + 4 = 6`$. Minus: $`16 + 19 = 35`$. Together: $`6 - 35 = -29`$."
+    },
+    {
+      "id": "neg-row-c-3c706778",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-16 + 6 - 15 + 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`6 + 12 = 18`$. Minus: $`16 + 15 = 31`$. Together: $`18 - 31 = -13`$."
+    },
+    {
+      "id": "neg-row-c-daa7e129",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-4 + 5 - 15 + 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`5 + 3 = 8`$. Minus: $`4 + 15 = 19`$. Together: $`8 - 19 = -11`$."
+    },
+    {
+      "id": "neg-row-c-78df5ada",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-18 + 10 - 7 + 17`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-32`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "Plus: $`10 + 17 = 27`$. Minus: $`18 + 7 = 25`$. Together: $`27 - 25 = 2`$."
+    },
+    {
+      "id": "neg-gone-t-9e38ee28",
+      "type": "command",
+      "prompt": "Work it out: $`48 - 16 - 48 + 7`$",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 48 and the $`-48`$ are opposites, so they are gone. What's left is $`-16 + 7`$."
+    },
+    {
+      "id": "neg-gone-t-3c7067d9",
+      "type": "command",
+      "prompt": "Work it out: $`30 - 14 - 30 + 16`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 30 and the $`-30`$ are opposites, so they are gone. What's left is $`-14 + 16`$."
+    },
+    {
+      "id": "neg-gone-t-daa7e18a",
+      "type": "command",
+      "prompt": "Work it out: $`67 - 11 - 67 + 16`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 67 and the $`-67`$ are opposites, so they are gone. What's left is $`-11 + 16`$."
+    },
+    {
+      "id": "neg-gone-t-78df5b3b",
+      "type": "command",
+      "prompt": "Work it out: $`37 - 11 - 37 + 17`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 37 and the $`-37`$ are opposites, so they are gone. What's left is $`-11 + 17`$."
+    },
+    {
+      "id": "neg-gone-c-9e38ee28",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`48 - 16 - 48 + 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 48 and the $`-48`$ are opposites, so they are gone. What's left is $`-16 + 7`$."
+    },
+    {
+      "id": "neg-gone-c-3c7067d9",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`30 - 14 - 30 + 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`62`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 30 and the $`-30`$ are opposites, so they are gone. What's left is $`-14 + 16`$."
+    },
+    {
+      "id": "neg-gone-c-daa7e18a",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`67 - 11 - 67 + 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`139`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-27`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 67 and the $`-67`$ are opposites, so they are gone. What's left is $`-11 + 16`$."
+    },
+    {
+      "id": "neg-gone-c-78df5b3b",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`37 - 11 - 37 + 17`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding",
+      "difficulty": "intermediate",
+      "explanation": "The 37 and the $`-37`$ are opposites, so they are gone. What's left is $`-11 + 17`$."
+    },
+    {
+      "id": "neg-past-t-9e38ee89",
+      "type": "command",
+      "prompt": "Work it out: $`18 - 72`$",
+      "shell": "answer>",
+      "accept": [
+        "-54"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`72 - 18 = 54`$."
+    },
+    {
+      "id": "neg-past-t-3c70683a",
+      "type": "command",
+      "prompt": "Work it out: $`23 - 80`$",
+      "shell": "answer>",
+      "accept": [
+        "-57"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`80 - 23 = 57`$."
+    },
+    {
+      "id": "neg-past-t-daa7e1eb",
+      "type": "command",
+      "prompt": "Work it out: $`60 - 64`$",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`64 - 60 = 4`$."
+    },
+    {
+      "id": "neg-past-t-78df5b9c",
+      "type": "command",
+      "prompt": "Work it out: $`9 - 93`$",
+      "shell": "answer>",
+      "accept": [
+        "-84"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`93 - 9 = 84`$."
+    },
+    {
+      "id": "neg-past-c-9e38ee89",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`18 - 72`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-54`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`72 - 18 = 54`$."
+    },
+    {
+      "id": "neg-past-c-3c70683a",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`23 - 80`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`103`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-57`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-103`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-58`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`80 - 23 = 57`$."
+    },
+    {
+      "id": "neg-past-c-daa7e1eb",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`60 - 64`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`124`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-124`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`64 - 60 = 4`$."
+    },
+    {
+      "id": "neg-past-c-78df5b9c",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`9 - 93`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-85`$"
+        },
+        {
+          "id": "C",
+          "text": "$`102`$"
+        },
+        {
+          "id": "D",
+          "text": "$`84`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Swap them, subtract, and put a minus in front: $`93 - 9 = 84`$."
+    },
+    {
+      "id": "neg-debt-t-9e38eeea",
+      "type": "command",
+      "prompt": "Work it out: $`11 - (-3)`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`11 + 3`$."
+    },
+    {
+      "id": "neg-debt-t-3c70689b",
+      "type": "command",
+      "prompt": "Work it out: $`-14 - (-20)`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`-14 + 20`$."
+    },
+    {
+      "id": "neg-debt-t-daa7e24c",
+      "type": "command",
+      "prompt": "Work it out: $`-29 - (-26)`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`-29 + 26`$."
+    },
+    {
+      "id": "neg-debt-t-78df5bfd",
+      "type": "command",
+      "prompt": "Work it out: $`3 - (-25)`$",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`3 + 25`$."
+    },
+    {
+      "id": "neg-debt-c-9e38eeea",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`11 - (-3)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`11 + 3`$."
+    },
+    {
+      "id": "neg-debt-c-3c70689b",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-14 - (-20)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-34`$"
+        },
+        {
+          "id": "B",
+          "text": "$`34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`-14 + 20`$."
+    },
+    {
+      "id": "neg-debt-c-daa7e24c",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-29 - (-26)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-55`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`-29 + 26`$."
+    },
+    {
+      "id": "neg-debt-c-78df5bfd",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`3 - (-25)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus: $`3 + 25`$."
+    },
+    {
+      "id": "neg-same-c-9e38ef4b",
+      "type": "multiple-choice",
+      "prompt": "Which calculation is the same as $`-8 - (-2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8 + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8 - 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8 + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8 - 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Two minus signs next to each other are a plus."
+    },
+    {
+      "id": "neg-same-c-3c7068fc",
+      "type": "multiple-choice",
+      "prompt": "Which calculation is the same as $`4 + (-5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5 - 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4 - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4 - 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4 + 5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Adding a debt is a minus."
+    },
+    {
+      "id": "neg-same-c-daa7e2ad",
+      "type": "multiple-choice",
+      "prompt": "Which calculation is the same as $`-3 - (-9)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3 - 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3 + 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3 + 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3 - 9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Two minus signs next to each other are a plus."
+    },
+    {
+      "id": "neg-same-c-78df5c5e",
+      "type": "multiple-choice",
+      "prompt": "Which calculation is the same as $`-4 - (-3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4 - 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4 + 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4 + 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4 - 3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "Two minus signs next to each other are a plus."
+    },
+    {
+      "id": "neg-apart-t-9e38efac",
+      "type": "command",
+      "prompt": "How far are $`-27`$ and $`30`$ apart on the number line?",
+      "shell": "answer>",
+      "accept": [
+        "57"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "27 to zero, and 30 on the other side."
+    },
+    {
+      "id": "neg-apart-t-3c70695d",
+      "type": "command",
+      "prompt": "How far are $`-30`$ and $`-12`$ apart on the number line?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "They are on the same side of 0, so take 12 from 30."
+    },
+    {
+      "id": "neg-apart-t-daa7e30e",
+      "type": "command",
+      "prompt": "How far are $`-24`$ and $`-19`$ apart on the number line?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "They are on the same side of 0, so take 19 from 24."
+    },
+    {
+      "id": "neg-apart-t-78df5cbf",
+      "type": "command",
+      "prompt": "How far are $`-5`$ and $`20`$ apart on the number line?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "5 to zero, and 20 on the other side."
+    },
+    {
+      "id": "neg-apart-c-9e38efac",
+      "type": "multiple-choice",
+      "prompt": "How far are $`-27`$ and $`30`$ apart on the number line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`58`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`57`$"
+        },
+        {
+          "id": "D",
+          "text": "$`56`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "27 to zero, and 30 on the other side."
+    },
+    {
+      "id": "neg-apart-c-3c70695d",
+      "type": "multiple-choice",
+      "prompt": "How far are $`-30`$ and $`-12`$ apart on the number line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "They are on the same side of 0, so take 12 from 30."
+    },
+    {
+      "id": "neg-apart-c-daa7e30e",
+      "type": "multiple-choice",
+      "prompt": "How far are $`-24`$ and $`-19`$ apart on the number line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "They are on the same side of 0, so take 19 from 24."
+    },
+    {
+      "id": "neg-apart-c-78df5cbf",
+      "type": "multiple-choice",
+      "prompt": "How far are $`-5`$ and $`20`$ apart on the number line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Subtracting",
+      "difficulty": "entry",
+      "explanation": "5 to zero, and 20 on the other side."
+    },
+    {
+      "id": "neg-change-t-9e38f00d",
+      "type": "command",
+      "prompt": "The temperature goes from $`-5`$ to $`4`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`4 - (-5) = 9`$."
+    },
+    {
+      "id": "neg-change-t-3c7069be",
+      "type": "command",
+      "prompt": "The temperature goes from $`-7`$ to $`1`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`1 - (-7) = 8`$."
+    },
+    {
+      "id": "neg-change-t-daa7e36f",
+      "type": "command",
+      "prompt": "The temperature goes from $`-6`$ to $`-13`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`-13 - (-6) = -7`$."
+    },
+    {
+      "id": "neg-change-t-78df5d20",
+      "type": "command",
+      "prompt": "The temperature goes from $`-6`$ to $`9`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`9 - (-6) = 15`$."
+    },
+    {
+      "id": "neg-change-c-9e38f00d",
+      "type": "multiple-choice",
+      "prompt": "The temperature goes from $`-5`$ to $`4`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`4 - (-5) = 9`$."
+    },
+    {
+      "id": "neg-change-c-3c7069be",
+      "type": "multiple-choice",
+      "prompt": "The temperature goes from $`-7`$ to $`1`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`1 - (-7) = 8`$."
+    },
+    {
+      "id": "neg-change-c-daa7e36f",
+      "type": "multiple-choice",
+      "prompt": "The temperature goes from $`-6`$ to $`-13`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`-13 - (-6) = -7`$."
+    },
+    {
+      "id": "neg-change-c-78df5d20",
+      "type": "multiple-choice",
+      "prompt": "The temperature goes from $`-6`$ to $`9`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Subtracting",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`9 - (-6) = 15`$."
+    },
+    {
+      "id": "neg-times-t-9e38f06e",
+      "type": "command",
+      "prompt": "Work it out: $`(-11) \\times 5`$",
+      "shell": "answer>",
+      "accept": [
+        "-55"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`11 \\times 5 = 55`$."
+    },
+    {
+      "id": "neg-times-t-3c706a1f",
+      "type": "command",
+      "prompt": "Work it out: $`11 \\times (-7)`$",
+      "shell": "answer>",
+      "accept": [
+        "-77"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`11 \\times 7 = 77`$."
+    },
+    {
+      "id": "neg-times-t-daa7e3d0",
+      "type": "command",
+      "prompt": "Work it out: $`(-12) \\times 8`$",
+      "shell": "answer>",
+      "accept": [
+        "-96"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`12 \\times 8 = 96`$."
+    },
+    {
+      "id": "neg-times-t-78df5d81",
+      "type": "command",
+      "prompt": "Work it out: $`6 \\times (-12)`$",
+      "shell": "answer>",
+      "accept": [
+        "-72"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`6 \\times 12 = 72`$."
+    },
+    {
+      "id": "neg-times-c-9e38f06e",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-11) \\times 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-44`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-55`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`11 \\times 5 = 55`$."
+    },
+    {
+      "id": "neg-times-c-3c706a1f",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`11 \\times (-7)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`77`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-77`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-66`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`11 \\times 7 = 77`$."
+    },
+    {
+      "id": "neg-times-c-daa7e3d0",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-12) \\times 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-96`$"
+        },
+        {
+          "id": "C",
+          "text": "$`96`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-84`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`12 \\times 8 = 96`$."
+    },
+    {
+      "id": "neg-times-c-78df5d81",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`6 \\times (-12)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-66`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus, and $`6 \\times 12 = 72`$."
+    },
+    {
+      "id": "neg-product-t-9e38f0cf",
+      "type": "command",
+      "prompt": "Work it out: $`(-12) \\times (-11)`$",
+      "shell": "answer>",
+      "accept": [
+        "132"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`12 \\times 11 = 132`$."
+    },
+    {
+      "id": "neg-product-t-3c706a80",
+      "type": "command",
+      "prompt": "Work it out: $`(-12) \\times (-2)`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`12 \\times 2 = 24`$."
+    },
+    {
+      "id": "neg-product-t-daa7e431",
+      "type": "command",
+      "prompt": "Work it out: $`(-10) \\times (-5)`$",
+      "shell": "answer>",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`10 \\times 5 = 50`$."
+    },
+    {
+      "id": "neg-product-t-78df5de2",
+      "type": "command",
+      "prompt": "Work it out: $`(-10) \\times (-2)`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`10 \\times 2 = 20`$."
+    },
+    {
+      "id": "neg-product-c-9e38f0cf",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-12) \\times (-11)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-132`$"
+        },
+        {
+          "id": "B",
+          "text": "$`132`$"
+        },
+        {
+          "id": "C",
+          "text": "$`144`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-23`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`12 \\times 11 = 132`$."
+    },
+    {
+      "id": "neg-product-c-3c706a80",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-12) \\times (-2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`12 \\times 2 = 24`$."
+    },
+    {
+      "id": "neg-product-c-daa7e431",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-10) \\times (-5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`10 \\times 5 = 50`$."
+    },
+    {
+      "id": "neg-product-c-78df5de2",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-10) \\times (-2)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus, and $`10 \\times 2 = 20`$."
+    },
+    {
+      "id": "neg-three-t-9e38f130",
+      "type": "command",
+      "prompt": "Work it out: $`(-2) \\times (-3) \\times (-3)`$",
+      "shell": "answer>",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 3 minus signs, so the result is negative."
+    },
+    {
+      "id": "neg-three-t-3c706ae1",
+      "type": "command",
+      "prompt": "Work it out: $`(-6) \\times (-3) \\times (-5)`$",
+      "shell": "answer>",
+      "accept": [
+        "-90"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 3 minus signs, so the result is negative."
+    },
+    {
+      "id": "neg-three-t-daa7e492",
+      "type": "command",
+      "prompt": "Work it out: $`(-3) \\times 6 \\times (-4)`$",
+      "shell": "answer>",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 2 minus signs, so the result is positive."
+    },
+    {
+      "id": "neg-three-t-78df5e43",
+      "type": "command",
+      "prompt": "Work it out: $`(-5) \\times (-2) \\times 5`$",
+      "shell": "answer>",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 2 minus signs, so the result is positive."
+    },
+    {
+      "id": "neg-three-c-9e38f130",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-2) \\times (-3) \\times (-3)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 3 minus signs, so the result is negative."
+    },
+    {
+      "id": "neg-three-c-3c706ae1",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-6) \\times (-3) \\times (-5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`87`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-96`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 3 minus signs, so the result is negative."
+    },
+    {
+      "id": "neg-three-c-daa7e492",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-3) \\times 6 \\times (-4)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-66`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 2 minus signs, so the result is positive."
+    },
+    {
+      "id": "neg-three-c-78df5e43",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-5) \\times (-2) \\times 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-52`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 2 minus signs, so the result is positive."
+    },
+    {
+      "id": "neg-which-c-9e38f191",
+      "type": "multiple-choice",
+      "prompt": "Which of these products is negative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-6) \\times 7 \\times (-3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-6) \\times (-7) \\times (-3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3) \\times (-7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7 \\times (-3) \\times (-1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It has an odd number of minus signs. You don't have to multiply."
+    },
+    {
+      "id": "neg-which-c-3c706b42",
+      "type": "multiple-choice",
+      "prompt": "Which of these products is positive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9) \\times (-3) \\times (-3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3) \\times 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 \\times 9 \\times (-3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-9) \\times 3 \\times (-3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It has an even number of minus signs. You don't have to multiply."
+    },
+    {
+      "id": "neg-which-c-daa7e4f3",
+      "type": "multiple-choice",
+      "prompt": "Which of these products is negative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4) \\times (-9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9 \\times (-4) \\times (-1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4) \\times 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-9) \\times 9 \\times (-4)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It has an odd number of minus signs. You don't have to multiply."
+    },
+    {
+      "id": "neg-which-c-78df5ea4",
+      "type": "multiple-choice",
+      "prompt": "Which of these products is negative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9) \\times 8 \\times (-9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8 \\times 9 \\times (-9)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-9) \\times (-8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8 \\times (-9) \\times (-1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "It has an odd number of minus signs. You don't have to multiply."
+    },
+    {
+      "id": "neg-factor-t-9e38f1f2",
+      "type": "command",
+      "prompt": "Which number is missing? $`8 \\times \\square = -56`$",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "56 divided by 8 is 7, and different signs give a minus."
+    },
+    {
+      "id": "neg-factor-t-3c706ba3",
+      "type": "command",
+      "prompt": "Which number is missing? $`(-7) \\times \\square = 49`$",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "49 divided by 7 is 7, and different signs give a minus."
+    },
+    {
+      "id": "neg-factor-t-daa7e554",
+      "type": "command",
+      "prompt": "Which number is missing? $`11 \\times \\square = -66`$",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "66 divided by 11 is 6, and different signs give a minus."
+    },
+    {
+      "id": "neg-factor-t-78df5f05",
+      "type": "command",
+      "prompt": "Which number is missing? $`(-9) \\times \\square = 27`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "27 divided by 9 is 3, and different signs give a minus."
+    },
+    {
+      "id": "neg-factor-c-9e38f1f2",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`8 \\times \\square = -56`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "56 divided by 8 is 7, and different signs give a minus."
+    },
+    {
+      "id": "neg-factor-c-3c706ba3",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`(-7) \\times \\square = 49`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "49 divided by 7 is 7, and different signs give a minus."
+    },
+    {
+      "id": "neg-factor-c-daa7e554",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`11 \\times \\square = -66`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-77`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "66 divided by 11 is 6, and different signs give a minus."
+    },
+    {
+      "id": "neg-factor-c-78df5f05",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`(-9) \\times \\square = 27`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "27 divided by 9 is 3, and different signs give a minus."
+    },
+    {
+      "id": "neg-divide-t-9e38f253",
+      "type": "command",
+      "prompt": "Work it out: $`(-24) \\div 3`$",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`24 \\div 3 = 8`$, and different signs give a minus."
+    },
+    {
+      "id": "neg-divide-t-3c706c04",
+      "type": "command",
+      "prompt": "Work it out: $`(-40) \\div (-5)`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`40 \\div 5 = 8`$, and same signs give a plus."
+    },
+    {
+      "id": "neg-divide-t-daa7e5b5",
+      "type": "command",
+      "prompt": "Work it out: $`(-8) \\div 4`$",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`8 \\div 4 = 2`$, and different signs give a minus."
+    },
+    {
+      "id": "neg-divide-t-78df5f66",
+      "type": "command",
+      "prompt": "Work it out: $`(-121) \\div 11`$",
+      "shell": "answer>",
+      "accept": [
+        "-11"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`121 \\div 11 = 11`$, and different signs give a minus."
+    },
+    {
+      "id": "neg-divide-c-9e38f253",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-24) \\div 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`24 \\div 3 = 8`$, and different signs give a minus."
+    },
+    {
+      "id": "neg-divide-c-3c706c04",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-40) \\div (-5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-35`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`40 \\div 5 = 8`$, and same signs give a plus."
+    },
+    {
+      "id": "neg-divide-c-daa7e5b5",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-8) \\div 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`8 \\div 4 = 2`$, and different signs give a minus."
+    },
+    {
+      "id": "neg-divide-c-78df5f66",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-121) \\div 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing and powers",
+      "difficulty": "entry",
+      "explanation": "$`121 \\div 11 = 11`$, and different signs give a minus."
+    },
+    {
+      "id": "neg-mean-t-9e38f2b4",
+      "type": "command",
+      "prompt": "What's the mean of $`-2`$, $`7`$ and $`1`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`6`$, and there are 3 of them: $`6 \\div 3 = 2`$."
+    },
+    {
+      "id": "neg-mean-t-3c706c65",
+      "type": "command",
+      "prompt": "What's the mean of $`4`$, $`-4`$ and $`9`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`9`$, and there are 3 of them: $`9 \\div 3 = 3`$."
+    },
+    {
+      "id": "neg-mean-t-daa7e616",
+      "type": "command",
+      "prompt": "What's the mean of $`-6`$, $`4`$ and $`-4`$?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`-6`$, and there are 3 of them: $`(-6) \\div 3 = -2`$."
+    },
+    {
+      "id": "neg-mean-t-78df5fc7",
+      "type": "command",
+      "prompt": "What's the mean of $`-2`$, $`-8`$ and $`-5`$?",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`-15`$, and there are 3 of them: $`(-15) \\div 3 = -5`$."
+    },
+    {
+      "id": "neg-mean-c-9e38f2b4",
+      "type": "multiple-choice",
+      "prompt": "What's the mean of $`-2`$, $`7`$ and $`1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`6`$, and there are 3 of them: $`6 \\div 3 = 2`$."
+    },
+    {
+      "id": "neg-mean-c-3c706c65",
+      "type": "multiple-choice",
+      "prompt": "What's the mean of $`4`$, $`-4`$ and $`9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`9`$, and there are 3 of them: $`9 \\div 3 = 3`$."
+    },
+    {
+      "id": "neg-mean-c-daa7e616",
+      "type": "multiple-choice",
+      "prompt": "What's the mean of $`-6`$, $`4`$ and $`-4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`-6`$, and there are 3 of them: $`(-6) \\div 3 = -2`$."
+    },
+    {
+      "id": "neg-mean-c-78df5fc7",
+      "type": "multiple-choice",
+      "prompt": "What's the mean of $`-2`$, $`-8`$ and $`-5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`-15`$, and there are 3 of them: $`(-15) \\div 3 = -5`$."
+    },
+    {
+      "id": "neg-power-t-9e38f315",
+      "type": "command",
+      "prompt": "Work it out: $`(-10)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 2 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-power-t-3c706cc6",
+      "type": "command",
+      "prompt": "Work it out: $`(-3)^4`$",
+      "shell": "answer>",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 4 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-power-t-daa7e677",
+      "type": "command",
+      "prompt": "Work it out: $`(-6)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 2 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-power-t-78df6028",
+      "type": "command",
+      "prompt": "Work it out: $`(-8)^2`$",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 2 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-power-c-9e38f315",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-10)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 2 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-power-c-3c706cc6",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-3)^4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 4 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-power-c-daa7e677",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-6)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 2 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-power-c-78df6028",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(-8)^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "That's 2 minus signs, an even number. So the result is positive."
+    },
+    {
+      "id": "neg-square-t-9e38f376",
+      "type": "command",
+      "prompt": "Work it out: $`-12^2`$",
+      "shell": "answer>",
+      "accept": [
+        "-144"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 12. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-square-t-3c706d27",
+      "type": "command",
+      "prompt": "Work it out: $`-3^2`$",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 3. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-square-t-daa7e6d8",
+      "type": "command",
+      "prompt": "Work it out: $`-4^2`$",
+      "shell": "answer>",
+      "accept": [
+        "-16"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 4. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-square-t-78df6089",
+      "type": "command",
+      "prompt": "Work it out: $`-5^2`$",
+      "shell": "answer>",
+      "accept": [
+        "-25"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 5. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-square-c-9e38f376",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-12^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-132`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-144`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 12. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-square-c-3c706d27",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-3^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 3. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-square-c-daa7e6d8",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-4^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 4. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-square-c-78df6089",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-5^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "Without brackets, the exponent belongs only to the 5. So square first, and then put the minus in front."
+    },
+    {
+      "id": "neg-ones-t-9e38f3d7",
+      "type": "command",
+      "prompt": "Work it out: $`7 \\times (-1)^{48}`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "48 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-ones-t-3c706d88",
+      "type": "command",
+      "prompt": "Work it out: $`7 \\times (-1)^{42}`$",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "42 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-ones-t-daa7e739",
+      "type": "command",
+      "prompt": "Work it out: $`5 \\times (-1)^{80}`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "80 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-ones-t-78df60ea",
+      "type": "command",
+      "prompt": "Work it out: $`5 \\times (-1)^{90}`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "90 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-ones-c-9e38f3d7",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`7 \\times (-1)^{48}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-336`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "48 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-ones-c-3c706d88",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`7 \\times (-1)^{42}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-294`$"
+        },
+        {
+          "id": "D",
+          "text": "$`294`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "42 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-ones-c-daa7e739",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`5 \\times (-1)^{80}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-400`$"
+        },
+        {
+          "id": "C",
+          "text": "$`400`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "80 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-ones-c-78df60ea",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`5 \\times (-1)^{90}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-450`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing and powers",
+      "difficulty": "intermediate",
+      "explanation": "90 is an even number, so the power is $`1`$."
+    },
+    {
+      "id": "neg-order-t-9e38f438",
+      "type": "command",
+      "prompt": "Work it out: $`12 - 9 \\times (-9)`$",
+      "shell": "answer>",
+      "accept": [
+        "93"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`9 \\times (-9) = -81`$. Then $`12 - (-81) = 93`$."
+    },
+    {
+      "id": "neg-order-t-3c706de9",
+      "type": "command",
+      "prompt": "Work it out: $`8 - 9 \\times (-8)`$",
+      "shell": "answer>",
+      "accept": [
+        "80"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`9 \\times (-8) = -72`$. Then $`8 - (-72) = 80`$."
+    },
+    {
+      "id": "neg-order-t-daa7e79a",
+      "type": "command",
+      "prompt": "Work it out: $`3 - 5 \\times (-9)`$",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`5 \\times (-9) = -45`$. Then $`3 - (-45) = 48`$."
+    },
+    {
+      "id": "neg-order-t-78df614b",
+      "type": "command",
+      "prompt": "Work it out: $`9 - 9 \\times (-6)`$",
+      "shell": "answer>",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`9 \\times (-6) = -54`$. Then $`9 - (-54) = 63`$."
+    },
+    {
+      "id": "neg-order-c-9e38f438",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`12 - 9 \\times (-9)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-93`$"
+        },
+        {
+          "id": "C",
+          "text": "$`94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`93`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`9 \\times (-9) = -81`$. Then $`12 - (-81) = 93`$."
+    },
+    {
+      "id": "neg-order-c-3c706de9",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`8 - 9 \\times (-8)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-80`$"
+        },
+        {
+          "id": "D",
+          "text": "$`81`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`9 \\times (-8) = -72`$. Then $`8 - (-72) = 80`$."
+    },
+    {
+      "id": "neg-order-c-daa7e79a",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`3 - 5 \\times (-9)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`5 \\times (-9) = -45`$. Then $`3 - (-45) = 48`$."
+    },
+    {
+      "id": "neg-order-c-78df614b",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`9 - 9 \\times (-6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-63`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`63`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Times comes first: $`9 \\times (-6) = -54`$. Then $`9 - (-54) = 63`$."
+    },
+    {
+      "id": "neg-inside-t-9e38f499",
+      "type": "command",
+      "prompt": "Work it out: $`(1 - 8) \\times (-6)`$",
+      "shell": "answer>",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`1 - 8 = -7`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-inside-t-3c706e4a",
+      "type": "command",
+      "prompt": "Work it out: $`(5 - 15) \\times (-5)`$",
+      "shell": "answer>",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`5 - 15 = -10`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-inside-t-daa7e7fb",
+      "type": "command",
+      "prompt": "Work it out: $`(4 - 6) \\times (-8)`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`4 - 6 = -2`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-inside-t-78df61ac",
+      "type": "command",
+      "prompt": "Work it out: $`(7 - 8) \\times (-3)`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`7 - 8 = -1`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-inside-c-9e38f499",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(1 - 8) \\times (-6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-42`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`1 - 8 = -7`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-inside-c-3c706e4a",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(5 - 15) \\times (-5)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`5 - 15 = -10`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-inside-c-daa7e7fb",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(4 - 6) \\times (-8)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`52`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`4 - 6 = -2`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-inside-c-78df61ac",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`(7 - 8) \\times (-3)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The brackets first: $`7 - 8 = -1`$. Then minus times minus is plus."
+    },
+    {
+      "id": "neg-letter-t-9e38f4fa",
+      "type": "command",
+      "prompt": "How much is $`x^2 + 7x`$ if $`x`$ is $`-5`$?",
+      "shell": "answer>",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-5)^2 + 7 \\times (-5) = 25 - 35`$."
+    },
+    {
+      "id": "neg-letter-t-3c706eab",
+      "type": "command",
+      "prompt": "How much is $`x^2 + 2x`$ if $`x`$ is $`-7`$?",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-7)^2 + 2 \\times (-7) = 49 - 14`$."
+    },
+    {
+      "id": "neg-letter-t-daa7e85c",
+      "type": "command",
+      "prompt": "How much is $`x^2 + 9x`$ if $`x`$ is $`-3`$?",
+      "shell": "answer>",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-3)^2 + 9 \\times (-3) = 9 - 27`$."
+    },
+    {
+      "id": "neg-letter-t-78df620d",
+      "type": "command",
+      "prompt": "How much is $`x^2 + 4x`$ if $`x`$ is $`-9`$?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-9)^2 + 4 \\times (-9) = 81 - 36`$."
+    },
+    {
+      "id": "neg-letter-c-9e38f4fa",
+      "type": "multiple-choice",
+      "prompt": "How much is $`x^2 + 7x`$ if $`x`$ is $`-5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-5)^2 + 7 \\times (-5) = 25 - 35`$."
+    },
+    {
+      "id": "neg-letter-c-3c706eab",
+      "type": "multiple-choice",
+      "prompt": "How much is $`x^2 + 2x`$ if $`x`$ is $`-7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`63`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-63`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-7)^2 + 2 \\times (-7) = 49 - 14`$."
+    },
+    {
+      "id": "neg-letter-c-daa7e85c",
+      "type": "multiple-choice",
+      "prompt": "How much is $`x^2 + 9x`$ if $`x`$ is $`-3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-3)^2 + 9 \\times (-3) = 9 - 27`$."
+    },
+    {
+      "id": "neg-letter-c-78df620d",
+      "type": "multiple-choice",
+      "prompt": "How much is $`x^2 + 4x`$ if $`x`$ is $`-9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`117`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`46`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-45`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With brackets: $`(-9)^2 + 4 \\times (-9) = 81 - 36`$."
+    },
+    {
+      "id": "neg-bar-t-9e38f55b",
+      "type": "command",
+      "prompt": "Work it out: $`\\frac{6 - 18}{1 - (-2)}`$",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-12}{3}`$."
+    },
+    {
+      "id": "neg-bar-t-3c706f0c",
+      "type": "command",
+      "prompt": "Work it out: $`\\frac{7 - 47}{1 - 9}`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-40}{-8}`$."
+    },
+    {
+      "id": "neg-bar-t-daa7e8bd",
+      "type": "command",
+      "prompt": "Work it out: $`\\frac{7 - 31}{2 - (-6)}`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-24}{8}`$."
+    },
+    {
+      "id": "neg-bar-t-78df626e",
+      "type": "command",
+      "prompt": "Work it out: $`\\frac{4 - 31}{2 - (-7)}`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-27}{9}`$."
+    },
+    {
+      "id": "neg-bar-c-9e38f55b",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`\\frac{6 - 18}{1 - (-2)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-12}{3}`$."
+    },
+    {
+      "id": "neg-bar-c-3c706f0c",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`\\frac{7 - 47}{1 - 9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-32`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-40}{-8}`$."
+    },
+    {
+      "id": "neg-bar-c-daa7e8bd",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`\\frac{7 - 31}{2 - (-6)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-24}{8}`$."
+    },
+    {
+      "id": "neg-bar-c-78df626e",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`\\frac{4 - 31}{2 - (-7)}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-18`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "First the top, then the bottom: $`\\frac{-27}{9}`$."
+    },
+    {
+      "id": "neg-decimal-t-9e38f5bc",
+      "type": "command",
+      "prompt": "Work it out: $`-5.5 + 4.4`$",
+      "shell": "answer>",
+      "accept": [
+        "-1.1"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The signs are different, so take the difference. The minus has the larger amount."
+    },
+    {
+      "id": "neg-decimal-t-3c706f6d",
+      "type": "command",
+      "prompt": "Work it out: $`-7.3 - 2.9`$",
+      "shell": "answer>",
+      "accept": [
+        "-10.2"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Both go to the left, so add the amounts."
+    },
+    {
+      "id": "neg-decimal-t-daa7e91e",
+      "type": "command",
+      "prompt": "Work it out: $`-7.9 - 2.2`$",
+      "shell": "answer>",
+      "accept": [
+        "-10.1"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Both go to the left, so add the amounts."
+    },
+    {
+      "id": "neg-decimal-t-78df62cf",
+      "type": "command",
+      "prompt": "Work it out: $`-8.2 - 6.1`$",
+      "shell": "answer>",
+      "accept": [
+        "-14.3"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Both go to the left, so add the amounts."
+    },
+    {
+      "id": "neg-decimal-c-9e38f5bc",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-5.5 + 4.4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1.1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9.9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The signs are different, so take the difference. The minus has the larger amount."
+    },
+    {
+      "id": "neg-decimal-c-3c706f6d",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-7.3 - 2.9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-10.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-11.2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Both go to the left, so add the amounts."
+    },
+    {
+      "id": "neg-decimal-c-daa7e91e",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-7.9 - 2.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-11.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-10.1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Both go to the left, so add the amounts."
+    },
+    {
+      "id": "neg-decimal-c-78df62cf",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`-8.2 - 6.1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-14.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2.1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-15.3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Both go to the left, so add the amounts."
+    },
+    {
+      "id": "neg-fraction-t-9e38f61d",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{3}{5} + \\frac{1}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "-19/40"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 40, it's $`-\\frac{24}{40} + \\frac{5}{40}`$. The minus is stronger, and the difference is $`\\frac{19}{40}`$."
+    },
+    {
+      "id": "neg-fraction-t-3c706fce",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{5}{6} + \\frac{2}{7}`$",
+      "shell": "answer>",
+      "accept": [
+        "-23/42"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 42, it's $`-\\frac{35}{42} + \\frac{12}{42}`$. The minus is stronger, and the difference is $`\\frac{23}{42}`$."
+    },
+    {
+      "id": "neg-fraction-t-daa7e97f",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{2}{3} + \\frac{1}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "-13/24"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 24, it's $`-\\frac{16}{24} + \\frac{3}{24}`$. The minus is stronger, and the difference is $`\\frac{13}{24}`$."
+    },
+    {
+      "id": "neg-fraction-t-78df6330",
+      "type": "command",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{2}{3} + \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "-5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 12, it's $`-\\frac{8}{12} + \\frac{3}{12}`$. The minus is stronger, and the difference is $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "neg-fraction-c-9e38f61d",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{3}{5} + \\frac{1}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{29}{40}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{19}{40}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{4}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{19}{40}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 40, it's $`-\\frac{24}{40} + \\frac{5}{40}`$. The minus is stronger, and the difference is $`\\frac{19}{40}`$."
+    },
+    {
+      "id": "neg-fraction-c-3c706fce",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{5}{6} + \\frac{2}{7}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{23}{42}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{47}{42}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{23}{42}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{7}{13}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 42, it's $`-\\frac{35}{42} + \\frac{12}{42}`$. The minus is stronger, and the difference is $`\\frac{23}{42}`$."
+    },
+    {
+      "id": "neg-fraction-c-daa7e97f",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{2}{3} + \\frac{1}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{13}{24}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{19}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{3}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{24}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 24, it's $`-\\frac{16}{24} + \\frac{3}{24}`$. The minus is stronger, and the difference is $`\\frac{13}{24}`$."
+    },
+    {
+      "id": "neg-fraction-c-78df6330",
+      "type": "multiple-choice",
+      "prompt": "Work it out, and shorten the result if you can: $`-\\frac{2}{3} + \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{3}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{11}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{5}{12}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "With the bottom 12, it's $`-\\frac{8}{12} + \\frac{3}{12}`$. The minus is stronger, and the difference is $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "neg-account-t-9e38f67e",
+      "type": "command",
+      "prompt": "Your account shows $`-75`$ euros. You put 140 euros in and pay a bill of 130 euros. What does it show then?",
+      "shell": "answer>",
+      "accept": [
+        "-65"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-75 + 140 - 130 = -65`$"
+    },
+    {
+      "id": "neg-account-t-3c70702f",
+      "type": "command",
+      "prompt": "Your account shows $`-90`$ euros. You put 170 euros in and pay a bill of 160 euros. What does it show then?",
+      "shell": "answer>",
+      "accept": [
+        "-80"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-90 + 170 - 160 = -80`$"
+    },
+    {
+      "id": "neg-account-t-daa7e9e0",
+      "type": "command",
+      "prompt": "Your account shows $`-95`$ euros. You put 140 euros in and pay a bill of 155 euros. What does it show then?",
+      "shell": "answer>",
+      "accept": [
+        "-110"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-95 + 140 - 155 = -110`$"
+    },
+    {
+      "id": "neg-account-t-78df6391",
+      "type": "command",
+      "prompt": "Your account shows $`-65`$ euros. You put 150 euros in and pay a bill of 115 euros. What does it show then?",
+      "shell": "answer>",
+      "accept": [
+        "-30"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-65 + 150 - 115 = -30`$"
+    },
+    {
+      "id": "neg-account-c-9e38f67e",
+      "type": "multiple-choice",
+      "prompt": "Your account shows $`-75`$ euros. You put 140 euros in and pay a bill of 130 euros. What does it show then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`65`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-65`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-345`$"
+        },
+        {
+          "id": "D",
+          "text": "$`85`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-75 + 140 - 130 = -65`$"
+    },
+    {
+      "id": "neg-account-c-3c70702f",
+      "type": "multiple-choice",
+      "prompt": "Your account shows $`-90`$ euros. You put 170 euros in and pay a bill of 160 euros. What does it show then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-420`$"
+        },
+        {
+          "id": "C",
+          "text": "$`80`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-90 + 170 - 160 = -80`$"
+    },
+    {
+      "id": "neg-account-c-daa7e9e0",
+      "type": "multiple-choice",
+      "prompt": "Your account shows $`-95`$ euros. You put 140 euros in and pay a bill of 155 euros. What does it show then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-110`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-390`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-100`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-95 + 140 - 155 = -110`$"
+    },
+    {
+      "id": "neg-account-c-78df6391",
+      "type": "multiple-choice",
+      "prompt": "Your account shows $`-65`$ euros. You put 150 euros in and pay a bill of 115 euros. What does it show then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-30`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-65 + 150 - 115 = -30`$"
+    },
+    {
+      "id": "neg-dive-t-9e38f6df",
+      "type": "command",
+      "prompt": "A submarine is at a depth of 290 m, so at $`-290`$ m. It rises 35 m and then dives 25 m. At which height is it now? The surface is 0.",
+      "shell": "answer>",
+      "accept": [
+        "-280"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-290 + 35 - 25 = -280`$."
+    },
+    {
+      "id": "neg-dive-t-3c707090",
+      "type": "command",
+      "prompt": "A submarine is at a depth of 260 m, so at $`-260`$ m. It rises 5 m and then dives 75 m. At which height is it now? The surface is 0.",
+      "shell": "answer>",
+      "accept": [
+        "-330"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-260 + 5 - 75 = -330`$."
+    },
+    {
+      "id": "neg-dive-t-daa7ea41",
+      "type": "command",
+      "prompt": "A submarine is at a depth of 210 m, so at $`-210`$ m. It rises 20 m and then dives 70 m. At which height is it now? The surface is 0.",
+      "shell": "answer>",
+      "accept": [
+        "-260"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-210 + 20 - 70 = -260`$."
+    },
+    {
+      "id": "neg-dive-t-78df63f2",
+      "type": "command",
+      "prompt": "A submarine is at a depth of 210 m, so at $`-210`$ m. It rises 25 m and then dives 85 m. At which height is it now? The surface is 0.",
+      "shell": "answer>",
+      "accept": [
+        "-270"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-210 + 25 - 85 = -270`$."
+    },
+    {
+      "id": "neg-dive-c-9e38f6df",
+      "type": "multiple-choice",
+      "prompt": "A submarine is at a depth of 290 m, so at $`-290`$ m. It rises 35 m and then dives 25 m. At which height is it now? The surface is 0.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-280`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-270`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-350`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-300`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-290 + 35 - 25 = -280`$."
+    },
+    {
+      "id": "neg-dive-c-3c707090",
+      "type": "multiple-choice",
+      "prompt": "A submarine is at a depth of 260 m, so at $`-260`$ m. It rises 5 m and then dives 75 m. At which height is it now? The surface is 0.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-330`$"
+        },
+        {
+          "id": "B",
+          "text": "$`330`$"
+        },
+        {
+          "id": "C",
+          "text": "$`190`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-340`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-260 + 5 - 75 = -330`$."
+    },
+    {
+      "id": "neg-dive-c-daa7ea41",
+      "type": "multiple-choice",
+      "prompt": "A submarine is at a depth of 210 m, so at $`-210`$ m. It rises 20 m and then dives 70 m. At which height is it now? The surface is 0.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-260`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-250`$"
+        },
+        {
+          "id": "C",
+          "text": "$`260`$"
+        },
+        {
+          "id": "D",
+          "text": "$`160`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-210 + 20 - 70 = -260`$."
+    },
+    {
+      "id": "neg-dive-c-78df63f2",
+      "type": "multiple-choice",
+      "prompt": "A submarine is at a depth of 210 m, so at $`-210`$ m. It rises 25 m and then dives 85 m. At which height is it now? The surface is 0.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`150`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-270`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-260`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-320`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "Up is plus, and down is minus: $`-210 + 25 - 85 = -270`$."
+    },
+    {
+      "id": "neg-points-t-9e38f740",
+      "type": "command",
+      "prompt": "A quiz gives 5 points for a right answer and takes 3 points for a wrong one. You have 8 right and 6 wrong answers. How many points is that?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`8 \\times 5 - 6 \\times 3 = 40 - 18`$"
+    },
+    {
+      "id": "neg-points-t-3c7070f1",
+      "type": "command",
+      "prompt": "A quiz gives 2 points for a right answer and takes 2 points for a wrong one. You have 2 right and 8 wrong answers. How many points is that?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\times 2 - 8 \\times 2 = 4 - 16`$"
+    },
+    {
+      "id": "neg-points-t-daa7eaa2",
+      "type": "command",
+      "prompt": "A quiz gives 5 points for a right answer and takes 4 points for a wrong one. You have 3 right and 7 wrong answers. How many points is that?",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\times 5 - 7 \\times 4 = 15 - 28`$"
+    },
+    {
+      "id": "neg-points-t-78df6453",
+      "type": "command",
+      "prompt": "A quiz gives 5 points for a right answer and takes 2 points for a wrong one. You have 3 right and 11 wrong answers. How many points is that?",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\times 5 - 11 \\times 2 = 15 - 22`$"
+    },
+    {
+      "id": "neg-points-c-9e38f740",
+      "type": "multiple-choice",
+      "prompt": "A quiz gives 5 points for a right answer and takes 3 points for a wrong one. You have 8 right and 6 wrong answers. How many points is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`58`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`8 \\times 5 - 6 \\times 3 = 40 - 18`$"
+    },
+    {
+      "id": "neg-points-c-3c7070f1",
+      "type": "multiple-choice",
+      "prompt": "A quiz gives 2 points for a right answer and takes 2 points for a wrong one. You have 2 right and 8 wrong answers. How many points is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\times 2 - 8 \\times 2 = 4 - 16`$"
+    },
+    {
+      "id": "neg-points-c-daa7eaa2",
+      "type": "multiple-choice",
+      "prompt": "A quiz gives 5 points for a right answer and takes 4 points for a wrong one. You have 3 right and 7 wrong answers. How many points is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\times 5 - 7 \\times 4 = 15 - 28`$"
+    },
+    {
+      "id": "neg-points-c-78df6453",
+      "type": "multiple-choice",
+      "prompt": "A quiz gives 5 points for a right answer and takes 2 points for a wrong one. You have 3 right and 11 wrong answers. How many points is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\times 5 - 11 \\times 2 = 15 - 22`$"
+    },
+    {
+      "id": "neg-hourly-t-9e38f7a1",
+      "type": "command",
+      "prompt": "In 4 hours, the temperature in a freezer falls from 12 to $`-8`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-8 - 12 = -20`$ degrees, and $`(-20) \\div 4 = -5`$."
+    },
+    {
+      "id": "neg-hourly-t-3c707152",
+      "type": "command",
+      "prompt": "In 5 hours, the temperature in a freezer falls from 9 to $`-21`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-21 - 9 = -30`$ degrees, and $`(-30) \\div 5 = -6`$."
+    },
+    {
+      "id": "neg-hourly-t-daa7eb03",
+      "type": "command",
+      "prompt": "In 8 hours, the temperature in a freezer falls from 9 to $`-15`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-15 - 9 = -24`$ degrees, and $`(-24) \\div 8 = -3`$."
+    },
+    {
+      "id": "neg-hourly-t-78df64b4",
+      "type": "command",
+      "prompt": "In 5 hours, the temperature in a freezer falls from 13 to $`-7`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-7 - 13 = -20`$ degrees, and $`(-20) \\div 5 = -4`$."
+    },
+    {
+      "id": "neg-hourly-c-9e38f7a1",
+      "type": "multiple-choice",
+      "prompt": "In 4 hours, the temperature in a freezer falls from 12 to $`-8`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-8 - 12 = -20`$ degrees, and $`(-20) \\div 4 = -5`$."
+    },
+    {
+      "id": "neg-hourly-c-3c707152",
+      "type": "multiple-choice",
+      "prompt": "In 5 hours, the temperature in a freezer falls from 9 to $`-21`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-21 - 9 = -30`$ degrees, and $`(-30) \\div 5 = -6`$."
+    },
+    {
+      "id": "neg-hourly-c-daa7eb03",
+      "type": "multiple-choice",
+      "prompt": "In 8 hours, the temperature in a freezer falls from 9 to $`-15`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-15 - 9 = -24`$ degrees, and $`(-24) \\div 8 = -3`$."
+    },
+    {
+      "id": "neg-hourly-c-78df64b4",
+      "type": "multiple-choice",
+      "prompt": "In 5 hours, the temperature in a freezer falls from 13 to $`-7`$ degrees, by the same amount every hour. What's the change in one hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-7 - 13 = -20`$ degrees, and $`(-20) \\div 5 = -4`$."
+    },
+    {
+      "id": "angle-letter-t-9e38f802",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 13 = 7x - 51`$",
       "shell": "answer>",
       "accept": [
         "x = 16"
@@ -154128,79 +159978,51 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`13 = 4x - 51`$. Add $`51`$ to both sides: $`64 = 4x`$. So $`x = 16`$."
     },
     {
-      "id": "angle-letter-t-78df56af",
+      "id": "angle-letter-t-3c7071b3",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 15 = 5x - 13`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 9 = 4x - 39`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "x = 24"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`15 = 2x - 13`$. Add $`13`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`9 = 2x - 39`$. Add $`39`$ to both sides: $`48 = 2x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-9e38e99c",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (3x + 8) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 25`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 33`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 24`$"
-        }
+      "id": "angle-letter-t-daa7eb64",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 13 = 3x - 7`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
       ],
-      "answer": "A",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`13 = x - 7`$. Add $`7`$ to both sides: $`20 = x`$. So $`x = 20`$."
     },
     {
-      "id": "angle-letter-c-3c70634d",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 108) + (3x + 20) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = -\\frac{19}{2}`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 45`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 15`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 13`$"
-        }
+      "id": "angle-letter-t-78df6515",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 80) + (3x + 4) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
       ],
-      "answer": "D",
+      "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 128 = 180`$. Subtract $`128`$ from both sides: $`4x = 52`$. Then divide by $`4`$: $`x = 13`$."
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-daa7dcfe",
+      "id": "angle-letter-c-9e38f802",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 98) + (3x + 18) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 13 = 7x - 51`$",
       "choices": [
         {
           "id": "A",
@@ -154208,48 +160030,102 @@
         },
         {
           "id": "B",
-          "text": "$`x = 16`$"
+          "text": "$`x = \\frac{109}{5}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 18`$"
+          "text": "$`x = 16`$"
         },
         {
           "id": "D",
-          "text": "$`x = -\\frac{13}{2}`$"
+          "text": "$`x = 18`$"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`13 = 4x - 51`$. Add $`51`$ to both sides: $`64 = 4x`$. So $`x = 16`$."
     },
     {
-      "id": "angle-letter-c-78df56af",
+      "id": "angle-letter-c-3c7071b3",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 15 = 5x - 13`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 9 = 4x - 39`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 16`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "B",
-          "text": "$`x = 14`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "C",
-          "text": "$`x = 1`$"
+          "text": "$`x = 35`$"
         },
         {
           "id": "D",
-          "text": "$`x = 13`$"
+          "text": "$`x = -15`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`15 = 2x - 13`$. Add $`13`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`9 = 2x - 39`$. Add $`39`$ to both sides: $`48 = 2x`$. So $`x = 24`$."
+    },
+    {
+      "id": "angle-letter-c-daa7eb64",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 13 = 3x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 33`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 22`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`13 = x - 7`$. Add $`7`$ to both sides: $`20 = x`$. So $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-78df6515",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 80) + (3x + 4) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 25`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 84 = 180`$. Subtract $`84`$ from both sides: $`4x = 96`$. Then divide by $`4`$: $`x = 24`$."
     }
   ],
   "runs": [

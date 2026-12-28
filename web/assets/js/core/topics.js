@@ -32,6 +32,11 @@ export const TOPICS = Object.freeze([
     about:
       'Decimals from the ground up: places, comparing, rounding, fractions and decimals, all four operations, units, and questions about prices and speed.',
   },
+  {
+    id: 'negative-numbers',
+    title: 'Endless negative numbers',
+    about: 'Numbers below zero: comparing, distances, all four operations, powers, long calculations, and questions about cold nights and bank accounts.',
+  },
   { id: 'arithmetic', title: 'Endless arithmetic', about: 'Order of operations, negative numbers, percentages, fractions and powers.' },
   {
     id: 'equations',

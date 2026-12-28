@@ -44,6 +44,7 @@ import * as sy from './systems.js';
 import * as tr from './trig.js';
 import * as tri from './triangle.js';
 import * as vec from './vectors.js';
+import * as sg from './signs.js';
 import * as te from './tenths.js';
 import * as wh from './wholes.js';
 import { TOOLS } from './catalog.js';
@@ -1779,7 +1780,7 @@ const partTool =
 
 /** What a calculation comes to, with every step if its numbers are whole or fractions. */
 function byHand(t, found, least = 2) {
-  const whole = co.inOrder(t);
+  const whole = sg.oneStep(t) ?? co.inOrder(t);
   let [steps, note] = whole ? [whole, ''] : (pt.inParts(t) ?? [[], '']);
   if (steps.length < least && ['Add.', 'Subtract.', 'Multiply.', 'Divide.', 'Take the power.'].includes(steps[0]?.[0])) steps = [];
   return new Answer(found.value, { steps, note: found.note || note });
@@ -2173,6 +2174,11 @@ const RUN = {
   wholefrom: partTool(pt.wholeFrom),
   todecimal: partTool(te.toDecimal),
   tofraction: (...ts) => explained(te.toFraction(...ts)),
+  walk: (t) => explained(sg.walk(t)),
+  gather: (t) => explained(sg.gather(t)),
+  signs: (t) => explained(sg.signs(t)),
+  opposite: (t) => explained(sg.opposite(t)),
+  howfar: (a, b) => explained(sg.howFar(a, b)),
   bysteps: byStepsTool,
   simplify: shorten,
   decimal: (e, digits = num(10)) => {
@@ -2575,7 +2581,22 @@ export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name))
 const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests'];
 /** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
 const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate'];
-const TAKES_TREES = new Set([...LOGIC_TOOLS, 'domain', 'asymptotes', ...EQUATIONS, 'column', 'bysteps', 'shorten', 'compare', 'tofraction']);
+const TAKES_TREES = new Set([
+  ...LOGIC_TOOLS,
+  'domain',
+  'asymptotes',
+  ...EQUATIONS,
+  'column',
+  'bysteps',
+  'shorten',
+  'compare',
+  'tofraction',
+  'walk',
+  'gather',
+  'signs',
+  'opposite',
+  'howfar',
+]);
 
 function call(t) {
   const [, name, ...args] = t;

@@ -38,7 +38,7 @@ from . import machines as mc
 from . import matrix as mx
 from . import measures as me
 from . import numbers as nt
-from . import parts as pt, tenths as te
+from . import parts as pt, signs as sg, tenths as te
 from . import perpendicular as pp
 from . import samples as sa
 from . import series as se
@@ -2231,7 +2231,7 @@ def _parts(work: Callable):
 
 def _by_hand(t, found: Answer, least: int = 2) -> Answer:
     """What a calculation comes to, with every step if its numbers are whole or fractions."""
-    steps, note = co.in_order(t), ""
+    steps, note = sg.one_step(t) or co.in_order(t), ""
     if not steps:
         steps, note = pt.in_parts(t) or ([], "")
         if len(steps) < least and steps[:1] and steps[0][0] in ("Add.", "Subtract.", "Multiply.", "Divide.", "Take the power."):
@@ -2748,6 +2748,11 @@ TOOLS = (
     _t(13, "wholefrom(share, part)", "The whole behind a part: 3/4 of what is 45?", "wholefrom(3/4, 45)", _parts(pt.whole_from), 2),
     _t(13, "todecimal(fraction)", "A fraction as a decimal, also if its digits never end.", "todecimal(3/8)", _parts(te.to_decimal), 1),
     _t(13, "tofraction(decimal, digits)", "A decimal as a fraction. The digits that repeat come after it, if there are any.", "tofraction(0.375)", lambda *ts: Answer(*te.to_fraction(*ts)), 1, 2),
+    _t(13, "walk(sum)", "A sum as a walk on the number line, also below zero.", "walk(5 - 8 + 1)", lambda t: Answer(*sg.walk(t)), 1),
+    _t(13, "gather(sum)", "A long sum with the pluses and the minuses apart.", "gather(3 - 8 + 5 - 2)", lambda t: Answer(*sg.gather(t)), 1),
+    _t(13, "signs(product)", "The sign of a product, by counting the minus signs.", "signs((-2)*3*(-4))", lambda t: Answer(*sg.signs(t)), 1),
+    _t(13, "opposite(number)", "The number just as far on the other side of zero.", "opposite(-5)", lambda t: Answer(*sg.opposite(t)), 1),
+    _t(13, "howfar(a, b)", "How far two numbers are apart on the number line.", "howfar(-7, 12)", lambda a, b: Answer(*sg.how_far(a, b)), 2),
     _t(13, "bysteps(calculation)", "One operation at a time, in the right order.", "bysteps(20 - 2*(1 + 3)^2/4)", t_bysteps, 1),
     _t(0, "simplify(expression)", "The shortest form SparkQuill knows.", "simplify(sqrt(12) + sqrt(27))", t_simplify, 1),
     _t(0, "decimal(number, figures)", "A number as a decimal.", "decimal(pi, 12)", t_decimal, 1, 2),
@@ -3139,7 +3144,7 @@ def _call(t) -> Answer:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
     if tool.name not in EQUATIONS and dq.has_marks(t):
         raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
-    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction"):
+    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction", "walk", "gather", "signs", "opposite", "howfar"):
         out = tool.run(*t[2:])
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])

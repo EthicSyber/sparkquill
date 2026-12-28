@@ -109,7 +109,7 @@ def test_what_a_step_says():
 
 
 @pytest.mark.parametrize(("line", "error"), [
-    ("longdiv(5, 0)", MathDomainError), ("words(-3)", MathDomainError), ("nearest(5, 0)", MathDomainError), ("places(10^15)", MathLimitError),
+    ("longdiv(5, 0)", MathDomainError), ("words(1/3)", MathDomainError), ("nearest(5, 0)", MathDomainError), ("places(10^15)", MathLimitError),
     ("column(10^9 * 10^9)", MathSyntaxError), ("column(1000000000 * 1000000000)", MathLimitError), ("column(x + 1)", MathSyntaxError), ("column(5 - 3 - 1)", MathSyntaxError),
     ("column(1/2 + 3)", MathSyntaxError), ("bysteps(3)", MathSyntaxError), ("column(" + " + ".join("1" * 13) + ")", MathLimitError), ("1/0 + 3*2", MathDomainError),
 ])

@@ -35,7 +35,7 @@ export function short(v) {
   return letters(v).length || (isPlain && text.length <= 9) ? text : `≈ ${decimal(evalf(v), 5)}`;
 }
 
-const sameTree = (a, b) => (Array.isArray(a) ? a.length === b?.length && a.every((x, i) => sameTree(x, b[i])) : a === b);
+export const sameTree = (a, b) => (Array.isArray(a) ? a.length === b?.length && a.every((x, i) => sameTree(x, b[i])) : a === b);
 export const digits = (n) => ['num', String(n)];
 export const listOf = (vs) => ['group', '[', ']', ...vs.map(treeFor)];
 export const is = (left, right) => (sameTree(left, right) ? left : ['rel', '=', left, right]);

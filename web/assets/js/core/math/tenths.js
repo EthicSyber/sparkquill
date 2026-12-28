@@ -61,6 +61,10 @@ export function places(v) {
 
 /** A number in words. */
 export function words(v) {
+  if (v.n < 0n) {
+    const [said, steps, ...more] = words(v.neg());
+    return [['word', `minus ${said[1]}`], [['The number is below zero, so it starts with minus.'], ...steps], ...more];
+  }
   if (isWhole(v)) return co.words(v.n);
   const [[n], after] = cut(v);
   const [whole, rest] = [n / ten(after), n % ten(after)];

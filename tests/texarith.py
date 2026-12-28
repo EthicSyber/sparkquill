@@ -32,7 +32,7 @@ def value(tex: str) -> Fraction | None:
     if not re.search(r"\d", code) or re.search(r"\\|…|[A-EG-Za-z]", code):
         return None
     try:
-        return Fraction(eval(code, {"__builtins__": {}}, {"F": Fraction}))
+        return Fraction(eval(re.sub(r"\|([^|]+)\|", r"abs(\1)", code), {"__builtins__": {}}, {"F": Fraction, "abs": abs}))
     except (SyntaxError, TypeError, ZeroDivisionError):
         return None
 

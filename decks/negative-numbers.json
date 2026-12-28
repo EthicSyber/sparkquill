@@ -1,0 +1,698 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "negative-numbers",
+  "title": "Negative Numbers",
+  "description": "Numbers below zero, distances and opposites, adding, subtracting, multiplying and dividing with signs, powers, long calculations, and questions from real life. You type every answer.",
+  "tags": [
+    "arithmetic"
+  ],
+  "questions": [
+    {
+      "id": "below-colder",
+      "type": "command",
+      "prompt": "It's 4 degrees, and it gets 11 degrees colder. How many degrees is it then?",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "4 degrees down to 0, and 7 more."
+    },
+    {
+      "id": "below-min",
+      "type": "command",
+      "prompt": "Which number is the smallest: $`-13`$, 4, $`-31`$ or $`-3`$?",
+      "accept": [
+        "-31"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "It's the furthest to the left on the number line."
+    },
+    {
+      "id": "below-max",
+      "type": "command",
+      "prompt": "Which number is the largest: $`-8`$, $`-18`$, $`-0.8`$ or $`-1.8`$?",
+      "accept": [
+        "-0.8"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "It's the closest to 0."
+    },
+    {
+      "id": "below-count",
+      "type": "command",
+      "prompt": "Which whole number comes right after $`-20`$ when you count up?",
+      "accept": [
+        "-19"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "entry",
+      "explanation": "One step to the right."
+    },
+    {
+      "id": "below-middle",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between $`-11`$ and 3?",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "They are 14 apart, so go 7 to the right from $`-11`$."
+    },
+    {
+      "id": "below-many",
+      "type": "command",
+      "prompt": "How many whole numbers are larger than $`-5`$ and less than 5?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "intermediate",
+      "explanation": "4 on each side, and 0."
+    },
+    {
+      "id": "below-next",
+      "type": "command",
+      "prompt": "What's the largest whole number that's less than $`-6.3`$?",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Below zero",
+      "difficulty": "advanced",
+      "explanation": "Less means to the left, and $`-6`$ is to the right of it."
+    },
+    {
+      "id": "abs-one",
+      "type": "command",
+      "prompt": "$`|-17|`$",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "The distance from 0."
+    },
+    {
+      "id": "abs-inside",
+      "type": "command",
+      "prompt": "$`|5 - 14|`$",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Inside the bars, it's $`-9`$."
+    },
+    {
+      "id": "abs-minus",
+      "type": "command",
+      "prompt": "$`-|-6|`$",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "intermediate",
+      "explanation": "The distance is 6, and there's one more minus in front of the bars."
+    },
+    {
+      "id": "abs-opposite",
+      "type": "command",
+      "prompt": "What's the opposite of $`-24`$?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "Just as far from 0, on the other side."
+    },
+    {
+      "id": "abs-three",
+      "type": "command",
+      "prompt": "$`-(-(-9))`$",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "intermediate",
+      "explanation": "Every minus turns you around, and three of them leave you on the left."
+    },
+    {
+      "id": "abs-other",
+      "type": "command",
+      "prompt": "Two different numbers have the same absolute value. One of them is 2.6. What's the other one?",
+      "accept": [
+        "-2.6"
+      ],
+      "match": "math",
+      "category": "Distance and opposite",
+      "difficulty": "entry",
+      "explanation": "There's one on each side of 0."
+    },
+    {
+      "id": "sum-up",
+      "type": "command",
+      "prompt": "$`-9 + 15`$",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "9 steps to 0, and 6 more."
+    },
+    {
+      "id": "sum-short",
+      "type": "command",
+      "prompt": "$`-32 + 17`$",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The minus is stronger, and the difference is 15."
+    },
+    {
+      "id": "sum-both",
+      "type": "command",
+      "prompt": "$`-26 + (-38)`$",
+      "accept": [
+        "-64"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Two debts add up."
+    },
+    {
+      "id": "sum-past",
+      "type": "command",
+      "prompt": "$`16 - 41`$",
+      "accept": [
+        "-25"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "$`41 - 16 = 25`$, with a minus."
+    },
+    {
+      "id": "sum-down",
+      "type": "command",
+      "prompt": "$`-19 - 23`$",
+      "accept": [
+        "-42"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Both go to the left."
+    },
+    {
+      "id": "sum-debt",
+      "type": "command",
+      "prompt": "$`11 - (-14)`$",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Taking away a debt is a plus."
+    },
+    {
+      "id": "sum-back",
+      "type": "command",
+      "prompt": "$`-30 - (-12)`$",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "$`-30 + 12`$"
+    },
+    {
+      "id": "sum-row",
+      "type": "command",
+      "prompt": "$`-7 + 15 - 9 + 4 - 6`$",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "Plus: 19. Minus: 22."
+    },
+    {
+      "id": "sum-tidy",
+      "type": "command",
+      "prompt": "$`6 - (-8) + (-20) - 3`$",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "$`6 + 8 - 20 - 3`$"
+    },
+    {
+      "id": "sum-gone",
+      "type": "command",
+      "prompt": "$`58 - 17 - 58 + 9`$",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "The 58s cancel."
+    },
+    {
+      "id": "sum-missing",
+      "type": "command",
+      "prompt": "Which number is missing? $`-12 - \\square = 5`$",
+      "accept": [
+        "-17"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "It has to be a debt that's taken away: $`-12 + 17 = 5`$."
+    },
+    {
+      "id": "sum-long",
+      "type": "command",
+      "prompt": "$`1 - 2 + 3 - 4 + 5 - 6`$ and so on, up to $`- 100`$",
+      "accept": [
+        "-50"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "advanced",
+      "explanation": "That's 50 pairs, and each of them is $`-1`$."
+    },
+    {
+      "id": "gap-across",
+      "type": "command",
+      "prompt": "How far are $`-16`$ and 9 apart on the number line?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Distance and change",
+      "difficulty": "entry",
+      "explanation": "16 to zero, and 9 on the other side."
+    },
+    {
+      "id": "gap-same",
+      "type": "command",
+      "prompt": "How far are $`-45`$ and $`-18`$ apart on the number line?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Distance and change",
+      "difficulty": "entry",
+      "explanation": "Same side of 0: $`45 - 18`$"
+    },
+    {
+      "id": "gap-change",
+      "type": "command",
+      "prompt": "The temperature goes from 3 to $`-14`$ degrees. How large is the change? Write a minus if it gets colder.",
+      "accept": [
+        "-17"
+      ],
+      "match": "math",
+      "category": "Distance and change",
+      "difficulty": "intermediate",
+      "explanation": "New minus old: $`-14 - 3`$"
+    },
+    {
+      "id": "gap-before",
+      "type": "command",
+      "prompt": "After it got 12 degrees warmer, it's $`-5`$ degrees. How many degrees was it before?",
+      "accept": [
+        "-17"
+      ],
+      "match": "math",
+      "category": "Distance and change",
+      "difficulty": "intermediate",
+      "explanation": "$`-17 + 12 = -5`$"
+    },
+    {
+      "id": "prod-one",
+      "type": "command",
+      "prompt": "$`7 \\times (-8)`$",
+      "accept": [
+        "-56"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "entry",
+      "explanation": "7 debts of 8."
+    },
+    {
+      "id": "prod-two",
+      "type": "command",
+      "prompt": "$`(-9) \\times (-6)`$",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "entry",
+      "explanation": "Minus times minus is plus."
+    },
+    {
+      "id": "prod-three",
+      "type": "command",
+      "prompt": "$`(-2) \\times (-5) \\times (-7)`$",
+      "accept": [
+        "-70"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "intermediate",
+      "explanation": "Three minus signs, so one is left over."
+    },
+    {
+      "id": "prod-five",
+      "type": "command",
+      "prompt": "Which number is missing? $`(-1) \\times 2 \\times (-3) \\times \\square = -24`$",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "advanced",
+      "explanation": "The first three make 6."
+    },
+    {
+      "id": "prod-zero",
+      "type": "command",
+      "prompt": "$`(-15) \\times 4 \\times 0 \\times (-3)`$",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "entry",
+      "explanation": "As soon as there's a 0, everything is 0."
+    },
+    {
+      "id": "quot-one",
+      "type": "command",
+      "prompt": "$`-63 \\div 9`$",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "entry",
+      "explanation": "Different signs give a minus."
+    },
+    {
+      "id": "quot-two",
+      "type": "command",
+      "prompt": "$`(-48) \\div (-6)`$",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "entry",
+      "explanation": "Same signs give a plus."
+    },
+    {
+      "id": "quot-bar",
+      "type": "command",
+      "prompt": "$`\\frac{-7}{-2}`$",
+      "accept": [
+        "3.5"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "intermediate",
+      "explanation": "The two minus signs cancel."
+    },
+    {
+      "id": "quot-mean",
+      "type": "command",
+      "prompt": "What's the mean of $`-7`$, 2, $`-4`$ and 1?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Multiplying and dividing",
+      "difficulty": "intermediate",
+      "explanation": "Together, they are $`-8`$."
+    },
+    {
+      "id": "pow-square",
+      "type": "command",
+      "prompt": "$`(-8)^2`$",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "$`(-8) \\times (-8)`$"
+    },
+    {
+      "id": "pow-bare",
+      "type": "command",
+      "prompt": "$`-7^2`$",
+      "accept": [
+        "-49"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "The exponent belongs only to the 7."
+    },
+    {
+      "id": "pow-cube",
+      "type": "command",
+      "prompt": "$`(-4)^3`$",
+      "accept": [
+        "-64"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "entry",
+      "explanation": "Three minus signs."
+    },
+    {
+      "id": "pow-ones",
+      "type": "command",
+      "prompt": "$`(-1)^{17} + (-1)^{18}`$",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "$`-1 + 1`$"
+    },
+    {
+      "id": "pow-root",
+      "type": "command",
+      "prompt": "Which negative number, multiplied by itself, is 144?",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Powers",
+      "difficulty": "intermediate",
+      "explanation": "$`(-12) \\times (-12) = 144`$"
+    },
+    {
+      "id": "mix-order",
+      "type": "command",
+      "prompt": "$`9 - 4 \\times (-2)`$",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "entry",
+      "explanation": "$`9 - (-8)`$"
+    },
+    {
+      "id": "mix-brackets",
+      "type": "command",
+      "prompt": "$`(3 - 11) \\times (-4) - 40`$",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "$`(-8) \\times (-4) = 32`$"
+    },
+    {
+      "id": "mix-power",
+      "type": "command",
+      "prompt": "$`-3 \\times (-2)^3 - 5`$",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "The power is $`-8`$, and $`-3 \\times (-8) = 24`$."
+    },
+    {
+      "id": "mix-bar",
+      "type": "command",
+      "prompt": "$`\\frac{2 - 20}{-4 - (-7)}`$",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{-18}{3}`$"
+    },
+    {
+      "id": "mix-letter",
+      "type": "command",
+      "prompt": "How much is $`x^2 - 4x + 1`$ if $`x`$ is $`-3`$?",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "advanced",
+      "explanation": "$`(-3)^2 - 4 \\times (-3) + 1 = 9 + 12 + 1`$"
+    },
+    {
+      "id": "mix-fraction",
+      "type": "command",
+      "prompt": "$`-\\frac{5}{6} + \\frac{1}{3}`$, as short as possible",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "$`-\\frac{5}{6} + \\frac{2}{6} = -\\frac{3}{6}`$"
+    },
+    {
+      "id": "mix-product",
+      "type": "command",
+      "prompt": "$`-\\frac{4}{9} \\times \\left(-\\frac{3}{8}\\right)`$, as short as possible",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "Two minus signs, and then cross out above and below."
+    },
+    {
+      "id": "mix-decimal",
+      "type": "command",
+      "prompt": "$`-0.6 - 1.7`$",
+      "accept": [
+        "-2.3"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "entry",
+      "explanation": "Both go to the left."
+    },
+    {
+      "id": "mix-divide",
+      "type": "command",
+      "prompt": "$`-2.4 \\div (-0.6)`$",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Several steps",
+      "difficulty": "intermediate",
+      "explanation": "$`24 \\div 6`$, and same signs give a plus."
+    },
+    {
+      "id": "story-account",
+      "type": "command",
+      "prompt": "Your account shows $`-85`$ euros, and you put 150 euros in. How many euros does it show then?",
+      "accept": [
+        "65"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-85 + 150`$"
+    },
+    {
+      "id": "story-lift",
+      "type": "command",
+      "prompt": "An elevator starts at level $`-3`$, goes up 10 floors and then down 4. Where is it?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "entry",
+      "explanation": "$`-3 + 10 - 4`$"
+    },
+    {
+      "id": "story-quiz",
+      "type": "command",
+      "prompt": "A right answer gives 5 points, and a wrong one takes 3 points. How many points do you have with 4 right and 9 wrong answers?",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\times 5 - 9 \\times 3 = 20 - 27`$"
+    },
+    {
+      "id": "story-cool",
+      "type": "command",
+      "prompt": "A freezer is at 16 degrees and cools down by 3 degrees every hour. After how many hours is it at $`-20`$ degrees?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "intermediate",
+      "explanation": "The change is $`-36`$ degrees: $`-36 \\div (-3) = 12`$"
+    },
+    {
+      "id": "story-sum",
+      "type": "command",
+      "prompt": "Two numbers add up to $`-3`$, and their product is $`-40`$. What's the smaller one?",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Stories with a minus",
+      "difficulty": "advanced",
+      "explanation": "$`-8 + 5 = -3`$ and $`(-8) \\times 5 = -40`$"
+    }
+  ]
+}

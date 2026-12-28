@@ -2442,6 +2442,71 @@ def check_whole_numbers(kind: str, q: dict, asked: dict | None) -> None:
             assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
 
 
+def check_negative(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about negative numbers: everything is worked out again from the prompt alone."""
+    F = Fraction
+    prompt, choices = q["prompt"], {c["id"]: c["text"] for c in q["choices"]}
+    lines = re.findall(r"\$`(.+?)`\$", prompt)
+
+    def worth(tex: str, x: int = 0) -> Fraction:
+        code = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", tex.strip("$`")).replace("^", "**").replace("{", "(").replace("}", ")")
+        code = re.sub(r"\|(.+?)\|", r"abs(\1)", re.sub(r"(\d)x", r"\1*x", code.replace(r"\times", "*").replace(r"\div", "/")))
+        return F(eval(re.sub(r"\d+(\.\d+)?", r"F('\g<0>')", code), {"__builtins__": {}, "F": F, "abs": abs, "x": F(x)}))
+
+    values = {k: worth(v) for k, v in choices.items()}
+    right = values[q["answer"]]
+    n = [int(v) for v in re.findall(r"-?\d+", prompt.replace("$`", "").replace("`$", ""))]
+    if kind == "neg-which":
+        assert [k for k, v in values.items() if (v < 0) == ("negative" in prompt)] == [q["answer"]], prompt
+        return
+    if kind == "neg-same":
+        assert [k for k, v in values.items() if v == worth(lines[0])] == [q["answer"]], prompt
+        return
+    assert len(set(values.values())) == 4, prompt
+    if kind == "neg-largest":
+        assert right == (min if "smallest" in prompt else max)(values.values()), prompt
+        return
+    if kind == "neg-furthest":
+        assert [k for k, v in values.items() if abs(v) == max(map(abs, values.values()))] == [q["answer"]], prompt
+        return
+
+    def solve() -> int | Fraction:
+        if kind == "neg-colder":
+            return n[0] - n[1]
+        if kind == "neg-level":
+            assert n[:3] == [0, 1, -1]
+            return n[3] + n[4]
+        if kind == "neg-next":
+            return n[0] + (1 if "after" in prompt else -1)
+        if kind == "neg-middle":
+            return F(n[0] + n[1], 2)
+        if kind == "neg-opposite" and "opposite" in prompt:
+            return -n[0]
+        if kind in ("neg-missing", "neg-factor"):
+            left, whole = lines[0].split("=")
+            return next(x for x in range(-200, 200) if worth(left.replace(r"\square", f"({x})")) == worth(whole))
+        if kind == "neg-apart":
+            return abs(n[0] - n[1])
+        if kind == "neg-change":
+            return n[1] - n[0]
+        if kind == "neg-mean":
+            return F(sum(n), len(n))
+        if kind == "neg-letter":
+            return worth(lines[0], n[-1])
+        if kind == "neg-account":
+            return sum(n[:2]) - n[2]
+        if kind == "neg-dive":
+            assert n[1] == -n[0]
+            return n[1] + n[2] - n[3]
+        if kind == "neg-points":
+            return n[2] * n[0] - n[3] * n[1]
+        if kind == "neg-hourly":
+            return F(n[2] - n[1], n[0])
+        return worth(lines[0])
+
+    assert right == solve() and worth(asked["accept"][0]) == right, prompt
+
+
 def check_decimal(kind: str, q: dict, asked: dict | None) -> None:
     """A question about decimals: everything is worked out again from the prompt alone."""
     F = Fraction
@@ -3676,6 +3741,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("dcm-"):
             check_decimal(kind, q, asked)
+            continue
+        if kind.startswith("neg-"):
+            check_negative(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

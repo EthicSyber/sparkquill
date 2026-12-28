@@ -468,6 +468,96 @@
       }
     },
     {
+      "line": "walk(5 - 8 + 1)",
+      "result": {
+        "typed": "\\operatorname{walk}\\left(5 - 8 + 1\\right)",
+        "text": "-2",
+        "tex": "-2",
+        "steps": [
+          {
+            "say": "Start at 5."
+          },
+          {
+            "say": "Go 8 to the left: from 5 to -3. That's past zero."
+          },
+          {
+            "say": "Go 1 to the right: from -3 to -2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gather(3 - 8 + 5 - 2)",
+      "result": {
+        "typed": "\\operatorname{gather}\\left(3 - 8 + 5 - 2\\right)",
+        "text": "-2",
+        "tex": "-2",
+        "steps": [
+          {
+            "say": "The numbers with a plus:",
+            "text": "3 + 5 = 8",
+            "tex": "3 + 5 = 8"
+          },
+          {
+            "say": "The numbers with a minus:",
+            "text": "8 + 2 = 10",
+            "tex": "8 + 2 = 10"
+          },
+          {
+            "say": "There's more minus, so the result is negative. Take the smaller amount from the larger one.",
+            "text": "10 - 8 = 2",
+            "tex": "10 - 8 = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs((-2)*3*(-4))",
+      "result": {
+        "typed": "\\operatorname{signs}\\left(\\left(-2\\right) \\cdot 3 \\left(-4\\right)\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "There are 2 minus signs. That's an even number: they cancel in pairs, so the result is positive."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "2*3*4 = 24",
+            "tex": "2 \\cdot 3 \\cdot 4 = 24"
+          }
+        ]
+      }
+    },
+    {
+      "line": "opposite(-5)",
+      "result": {
+        "typed": "\\operatorname{opposite}\\left(-5\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "-5 is 5 to the left of 0. Its opposite is 5 to the right."
+          }
+        ]
+      }
+    },
+    {
+      "line": "howfar(-7, 12)",
+      "result": {
+        "typed": "\\operatorname{howfar}\\left(-7, 12\\right)",
+        "text": "19",
+        "tex": "19",
+        "steps": [
+          {
+            "say": "-7 is 7 to the left of 0, and 12 is 12 to the right. 0 is in between, so add the two ways.",
+            "text": "7 + 12 = 19",
+            "tex": "7 + 12 = 19"
+          }
+        ]
+      }
+    },
+    {
       "line": "bysteps(20 - 2*(1 + 3)^2/4)",
       "result": {
         "typed": "\\operatorname{bysteps}\\left(20 - \\frac{2 \\left(1 + 3\\right)^{2}}{4}\\right)",
@@ -16225,6 +16315,624 @@
       }
     },
     {
+      "line": "walk(5 - 8 + 1)",
+      "result": {
+        "typed": "\\operatorname{walk}\\left(5 - 8 + 1\\right)",
+        "text": "-2",
+        "tex": "-2",
+        "steps": [
+          {
+            "say": "Start at 5."
+          },
+          {
+            "say": "Go 8 to the left: from 5 to -3. That's past zero."
+          },
+          {
+            "say": "Go 1 to the right: from -3 to -2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "walk(-1.5 + 0.75 - (-2))",
+      "result": {
+        "typed": "\\operatorname{walk}\\left(-1.5 + 0.75 - \\left(-2\\right)\\right)",
+        "text": "1.25",
+        "tex": "1.25",
+        "steps": [
+          {
+            "say": "Start at -1.5."
+          },
+          {
+            "say": "Go 0.75 to the right: from -1.5 to -0.75."
+          },
+          {
+            "say": "Taking away -2 is the same as adding 2. Go 2 to the right: from -0.75 to 1.25. That's past zero."
+          }
+        ]
+      }
+    },
+    {
+      "line": "walk(-4 + 4 + 0)",
+      "result": {
+        "typed": "\\operatorname{walk}\\left(-4 + 4 + 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Start at -4."
+          },
+          {
+            "say": "Go 4 to the right: from -4 to 0. That's exactly zero."
+          },
+          {
+            "say": "0 changes nothing, so stay there."
+          }
+        ]
+      }
+    },
+    {
+      "line": "walk(7)",
+      "result": {
+        "typed": "\\operatorname{walk}\\left(7\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Start at 7."
+          }
+        ]
+      }
+    },
+    {
+      "line": "walk(-1/2 + 3/4)",
+      "result": {
+        "typed": "\\operatorname{walk}\\left(-\\frac{1}{2} + \\frac{3}{4}\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "steps": [
+          {
+            "say": "Start at -1/2."
+          },
+          {
+            "say": "Go 3/4 to the right: from -1/2 to 1/4. That's past zero."
+          }
+        ]
+      }
+    },
+    {
+      "line": "walk(2*3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs numbers with plus and minus between them.",
+        "hint": "Try -3 + 5 - 8."
+      }
+    },
+    {
+      "line": "gather(3 - 8 + 5 - 2 - (-4))",
+      "result": {
+        "typed": "\\operatorname{gather}\\left(3 - 8 + 5 - 2 - \\left(-4\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Taking away -4 is the same as adding 4."
+          },
+          {
+            "say": "The numbers with a plus:",
+            "text": "3 + 5 + 4 = 12",
+            "tex": "3 + 5 + 4 = 12"
+          },
+          {
+            "say": "The numbers with a minus:",
+            "text": "8 + 2 = 10",
+            "tex": "8 + 2 = 10"
+          },
+          {
+            "say": "There's more plus, so the result is positive. Take the smaller amount from the larger one.",
+            "text": "12 - 10 = 2",
+            "tex": "12 - 10 = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gather(-3 - 4)",
+      "result": {
+        "typed": "\\operatorname{gather}\\left(-3 - 4\\right)",
+        "text": "-7",
+        "tex": "-7",
+        "steps": [
+          {
+            "say": "There's no number with a plus."
+          },
+          {
+            "say": "The numbers with a minus:",
+            "text": "3 + 4 = 7",
+            "tex": "3 + 4 = 7"
+          },
+          {
+            "say": "There's more minus, so the result is negative. Take the smaller amount from the larger one.",
+            "text": "7",
+            "tex": "7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gather(2 - 2)",
+      "result": {
+        "typed": "\\operatorname{gather}\\left(2 - 2\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The numbers with a plus:",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "The numbers with a minus:",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Both are the same, so nothing is left."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gather(6 + 1)",
+      "result": {
+        "typed": "\\operatorname{gather}\\left(6 + 1\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "The numbers with a plus:",
+            "text": "6 + 1 = 7",
+            "tex": "6 + 1 = 7"
+          },
+          {
+            "say": "There's no number with a minus."
+          },
+          {
+            "say": "There's more plus, so the result is positive. Take the smaller amount from the larger one.",
+            "text": "7",
+            "tex": "7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs((-2)*3*(-4))",
+      "result": {
+        "typed": "\\operatorname{signs}\\left(\\left(-2\\right) \\cdot 3 \\left(-4\\right)\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "There are 2 minus signs. That's an even number: they cancel in pairs, so the result is positive."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "2*3*4 = 24",
+            "tex": "2 \\cdot 3 \\cdot 4 = 24"
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs((-2)^5)",
+      "result": {
+        "typed": "\\operatorname{signs}\\left(\\left(-2\\right)^{5}\\right)",
+        "text": "-32",
+        "tex": "-32",
+        "steps": [
+          {
+            "say": "The minus is in the brackets, so it counts 5 times."
+          },
+          {
+            "say": "There are 5 minus signs. That's an odd number: one is left over, so the result is negative."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "2^5 = 32",
+            "tex": "2^{5} = 32"
+          },
+          {
+            "say": "Put the minus back: -32."
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs(-2^4)",
+      "result": {
+        "typed": "\\operatorname{signs}\\left(-2^{4}\\right)",
+        "text": "-16",
+        "tex": "-16",
+        "steps": [
+          {
+            "say": "There's one minus sign, so the result is negative."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "2^4 = 16",
+            "tex": "2^{4} = 16"
+          },
+          {
+            "say": "Put the minus back: -16."
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs(-12/(-3)/(-0.5))",
+      "result": {
+        "typed": "\\operatorname{signs}\\left(-\\frac{\\frac{12}{-3}}{-0.5}\\right)",
+        "text": "-8",
+        "tex": "-8",
+        "steps": [
+          {
+            "say": "There are 3 minus signs. That's an odd number: one is left over, so the result is negative."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "12/3/0.5 = 8",
+            "tex": "\\frac{\\frac{12}{3}}{0.5} = 8"
+          },
+          {
+            "say": "Put the minus back: -8."
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs(4*5)",
+      "result": {
+        "typed": "\\operatorname{signs}\\left(4 \\cdot 5\\right)",
+        "text": "20",
+        "tex": "20",
+        "steps": [
+          {
+            "say": "There's no minus sign, so the result is positive."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "4*5 = 20",
+            "tex": "4 \\cdot 5 = 20"
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs(0*(-3))",
+      "result": {
+        "typed": "\\operatorname{signs}\\left(0 \\left(-3\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "One of the numbers is 0, so the result is 0, with or without a minus."
+          }
+        ]
+      }
+    },
+    {
+      "line": "signs((-3)/0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "signs(2 + 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs numbers with times and divided by between them.",
+        "hint": "Try (-2)*3*(-4) or (-2)^5."
+      }
+    },
+    {
+      "line": "signs((-9)^40)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "These numbers are too long to show every step.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "opposite(-2.5)",
+      "result": {
+        "typed": "\\operatorname{opposite}\\left(-2.5\\right)",
+        "text": "2.5",
+        "tex": "2.5",
+        "steps": [
+          {
+            "say": "-2.5 is 2.5 to the left of 0. Its opposite is 2.5 to the right."
+          }
+        ]
+      }
+    },
+    {
+      "line": "opposite(7)",
+      "result": {
+        "typed": "\\operatorname{opposite}\\left(7\\right)",
+        "text": "-7",
+        "tex": "-7",
+        "steps": [
+          {
+            "say": "7 is 7 to the right of 0. Its opposite is 7 to the left."
+          }
+        ]
+      }
+    },
+    {
+      "line": "opposite(0)",
+      "result": {
+        "typed": "\\operatorname{opposite}\\left(0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "0 is its own opposite."
+          }
+        ]
+      }
+    },
+    {
+      "line": "opposite(x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a number, such as -7, -2.5 or -3/4.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "howfar(-7, 12)",
+      "result": {
+        "typed": "\\operatorname{howfar}\\left(-7, 12\\right)",
+        "text": "19",
+        "tex": "19",
+        "steps": [
+          {
+            "say": "-7 is 7 to the left of 0, and 12 is 12 to the right. 0 is in between, so add the two ways.",
+            "text": "7 + 12 = 19",
+            "tex": "7 + 12 = 19"
+          }
+        ]
+      }
+    },
+    {
+      "line": "howfar(-3, -10.5)",
+      "result": {
+        "typed": "\\operatorname{howfar}\\left(-3, -10.5\\right)",
+        "text": "7.5",
+        "tex": "7.5",
+        "steps": [
+          {
+            "say": "Both are on the same side of 0, 10.5 and 3 away. So take the shorter way from the longer one.",
+            "text": "10.5 - 3 = 7.5",
+            "tex": "10.5 - 3 = 7.5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "howfar(4, 4)",
+      "result": {
+        "typed": "\\operatorname{howfar}\\left(4, 4\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "It's the same number, so the distance is 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "howfar(0, -6)",
+      "result": {
+        "typed": "\\operatorname{howfar}\\left(0, -6\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "One of them is 0, so it's how far the other one is from 0: 6."
+          }
+        ]
+      }
+    },
+    {
+      "line": "howfar(-1/2, 3)",
+      "result": {
+        "typed": "\\operatorname{howfar}\\left(-\\frac{1}{2}, 3\\right)",
+        "text": "7/2",
+        "tex": "\\frac{7}{2}",
+        "steps": [
+          {
+            "say": "-1/2 is 1/2 to the left of 0, and 3 is 3 to the right. 0 is in between, so add the two ways.",
+            "text": "1/2 + 3 = 7/2",
+            "tex": "\\frac{1}{2} + 3 = \\frac{7}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "3 - 8",
+      "result": {
+        "typed": "3 - 8",
+        "text": "-5",
+        "tex": "-5",
+        "steps": [
+          {
+            "say": "Start at 3."
+          },
+          {
+            "say": "Go 8 to the left: from 3 to -5. That's past zero."
+          }
+        ]
+      }
+    },
+    {
+      "line": "-3 + 5",
+      "result": {
+        "typed": "-3 + 5",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Start at -3."
+          },
+          {
+            "say": "Go 5 to the right: from -3 to 2. That's past zero."
+          }
+        ]
+      }
+    },
+    {
+      "line": "5 - (-3)",
+      "result": {
+        "typed": "5 - \\left(-3\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Start at 5."
+          },
+          {
+            "say": "Taking away -3 is the same as adding 3. Go 3 to the right: from 5 to 8."
+          }
+        ]
+      }
+    },
+    {
+      "line": "-3*4",
+      "result": {
+        "typed": "-3 \\cdot 4",
+        "text": "-12",
+        "tex": "-12",
+        "steps": [
+          {
+            "say": "There's one minus sign, so the result is negative."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "3*4 = 12",
+            "tex": "3 \\cdot 4 = 12"
+          },
+          {
+            "say": "Put the minus back: -12."
+          }
+        ]
+      }
+    },
+    {
+      "line": "(-12)/(-3)",
+      "result": {
+        "typed": "\\frac{-12}{-3}",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "There are 2 minus signs. That's an even number: they cancel in pairs, so the result is positive."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "12/3 = 4",
+            "tex": "\\frac{12}{3} = 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "(-2)^4",
+      "result": {
+        "typed": "\\left(-2\\right)^{4}",
+        "text": "16",
+        "tex": "16",
+        "steps": [
+          {
+            "say": "The minus is in the brackets, so it counts 4 times."
+          },
+          {
+            "say": "There are 4 minus signs. That's an even number: they cancel in pairs, so the result is positive."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "2^4 = 16",
+            "tex": "2^{4} = 16"
+          }
+        ]
+      }
+    },
+    {
+      "line": "-(-5)",
+      "result": {
+        "typed": "-\\left(-5\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "A minus in front of a number gives its opposite, and the opposite of -5 is 5."
+          }
+        ]
+      }
+    },
+    {
+      "line": "-7 + 7",
+      "result": {
+        "typed": "-7 + 7",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Start at -7."
+          },
+          {
+            "say": "Go 7 to the right: from -7 to 0. That's exactly zero."
+          }
+        ]
+      }
+    },
+    {
+      "line": "words(-7.5)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(-7.5\\right)",
+        "text": "minus seven point five",
+        "tex": "\\text{minus seven point five}",
+        "steps": [
+          {
+            "say": "The number is below zero, so it starts with minus."
+          },
+          {
+            "say": "Before the point: seven."
+          },
+          {
+            "say": "After the point, say one digit after the other: five."
+          }
+        ],
+        "note": "The digits after the point are five tenths."
+      }
+    },
+    {
+      "line": "words(-12)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(-12\\right)",
+        "text": "minus twelve",
+        "tex": "\\text{minus twelve}",
+        "steps": [
+          {
+            "say": "The number is below zero, so it starts with minus."
+          }
+        ]
+      }
+    },
+    {
       "line": "places(3.075)",
       "result": {
         "typed": "\\operatorname{places}\\left(3.075\\right)",
@@ -22448,7 +23156,20 @@
       "result": {
         "typed": "\\left(-3\\right)^{2}",
         "text": "9",
-        "tex": "9"
+        "tex": "9",
+        "steps": [
+          {
+            "say": "The minus is in the brackets, so it counts 2 times."
+          },
+          {
+            "say": "There are 2 minus signs. That's an even number: they cancel in pairs, so the result is positive."
+          },
+          {
+            "say": "Calculate without the signs.",
+            "text": "3^2 = 9",
+            "tex": "3^{2} = 9"
+          }
+        ]
       }
     },
     {

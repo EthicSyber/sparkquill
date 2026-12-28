@@ -39,7 +39,7 @@ function asMixed(v) {
 const isPlain = (t) => t[0] === 'num' && /^\d+$/.test(t[1]);
 
 /** The top and the bottom of a number that is written as a whole number, a fraction or a mixed number. */
-function read(t) {
+export function read(t) {
   if (t[0] === 'neg') {
     const found = read(t[1]);
     return found && [-found[0], found[1]];

@@ -127,6 +127,51 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "walk",
+    "call": "walk(sum)",
+    "topic": "Arithmetic",
+    "about": "A sum as a walk on the number line, also below zero.",
+    "example": "walk(5 - 8 + 1)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "gather",
+    "call": "gather(sum)",
+    "topic": "Arithmetic",
+    "about": "A long sum with the pluses and the minuses apart.",
+    "example": "gather(3 - 8 + 5 - 2)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "signs",
+    "call": "signs(product)",
+    "topic": "Arithmetic",
+    "about": "The sign of a product, by counting the minus signs.",
+    "example": "signs((-2)*3*(-4))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "opposite",
+    "call": "opposite(number)",
+    "topic": "Arithmetic",
+    "about": "The number just as far on the other side of zero.",
+    "example": "opposite(-5)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "howfar",
+    "call": "howfar(a, b)",
+    "topic": "Arithmetic",
+    "about": "How far two numbers are apart on the number line.",
+    "example": "howfar(-7, 12)",
+    "least": 2,
+    "most": 2
+  },
+  {
     "name": "bysteps",
     "call": "bysteps(calculation)",
     "topic": "Arithmetic",

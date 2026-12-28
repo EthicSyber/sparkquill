@@ -4,7 +4,7 @@ summary: "Everything that comes before algebra, from the first digit on: whole n
 project: change, recipes, distances and discounts, worked out by hand and checked
 school: Mathematics
 order: 99
-decks: [four-operations, fractions, decimals]
+decks: [four-operations, fractions, decimals, negative-numbers]
 quiz: arithmetic-quiz
 tags: [arithmetic]
 ---
@@ -24,9 +24,9 @@ Take a pen and paper. Most of this can be done in your head, but your head works
 
 Before you calculate, guess. After you've calculated, compare. That one habit finds more mistakes than anything else.
 
-The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. For fractions, there are `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`. For decimals, `todecimal` keeps dividing after the point, and `tofraction` goes the way back. If you type a calculation such as `20 - 2*(1 + 3)^2/4` or `3/4 + 5/6`, you see every step. Do it yourself, and then look where your way was different.
+The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. For fractions, there are `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`. For decimals, `todecimal` keeps dividing after the point, and `tofraction` goes the way back. Below zero, there are `walk`, `gather`, `signs`, `opposite` and `howfar`. If you type a calculation such as `20 - 2*(1 + 3)^2/4` or `3/4 + 5/6`, you see every step. Do it yourself, and then look where your way was different.
 
-After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations), [Endless fractions](/decks/generate:fractions) and [Endless decimals](/decks/generate:decimals) have new numbers on every run. In the decks [The four operations](/decks/four-operations), [Fractions](/decks/fractions) and [Decimals](/decks/decimals), you type your answers.
+After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations), [Endless fractions](/decks/generate:fractions), [Endless decimals](/decks/generate:decimals) and [Endless negative numbers](/decks/generate:negative-numbers) have new numbers on every run. In the decks [The four operations](/decks/four-operations), [Fractions](/decks/fractions), [Decimals](/decks/decimals) and [Negative numbers](/decks/negative-numbers), you type your answers.
 
 ## The path
 
@@ -92,3 +92,24 @@ After each lesson, take its quiz. [Endless four operations](/decks/generate:four
 | AR45 | Move both points, and divide by a whole number |
 | AR46 | The exponent says how far the point moves |
 | AR47 | Tell the story with small whole numbers first |
+
+### Unit 4: Negative numbers
+
+| Lesson | The new idea |
+|---|---|
+| AR48 | The number line goes on to the left of 0 |
+| AR49 | Further to the right is always more |
+| AR50 | A distance has no sign, and every number has a partner |
+| AR51 | Plus a negative number goes to the left |
+| AR52 | Same signs add up, different signs fight |
+| AR53 | You can take away more than there is |
+| AR54 | Minus a minus is a plus |
+| AR55 | A distance across zero has two parts |
+| AR56 | Sort the pluses and the minuses first |
+| AR57 | Different signs give a minus |
+| AR58 | Two minus signs cancel |
+| AR59 | Dividing has the same signs as multiplying |
+| AR60 | An exponent only takes what it touches |
+| AR61 | The old order stays, one step per line |
+| AR62 | The sign first, then the fraction |
+| AR63 | Decide what 0 is and which way is plus |

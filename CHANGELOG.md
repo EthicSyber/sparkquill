@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.75.0] - 2026-12-28
+
+### Added
+
+- **Arithmetic, unit 4: negative numbers.** 16 lessons, AR48 to AR63: below zero, further left is less, how far from zero, walk the line, debts and money, past zero, take away a debt, across the zero, a row of signs, times a minus, minus times minus, divide with signs, brackets and powers, what comes first below zero, parts below zero, and below zero in words.
+- **Negative numbers**, a deck of 57 questions with typed answers, 64 more questions in the arithmetic lesson quiz, and 15 achievements.
+- **Endless negative numbers**: 38 kinds of questions with new numbers on every run, on the site and with `sparkquill generate negative-numbers`.
+- **Math tools for signs**: `walk` goes along the number line, `gather` puts the pluses and the minuses apart, `signs` counts the minus signs of a product, `opposite` goes to the other side of zero, and `howfar` finds the distance of two numbers.
+
+### Changed
+
+- A short calculation below zero, such as `3 - 8`, `5 - (-3)` or `(-2)^4`, shows why the sign is what it is.
+
 ## [2.74.0] - 2026-12-28
 
 ### Added
@@ -3109,7 +3122,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.74.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.75.0...HEAD
+[2.75.0]: https://github.com/EthicSyber/sparkquill/compare/v2.74.0...v2.75.0
 [2.74.0]: https://github.com/EthicSyber/sparkquill/compare/v2.73.0...v2.74.0
 [2.73.0]: https://github.com/EthicSyber/sparkquill/compare/v2.72.0...v2.73.0
 [2.72.0]: https://github.com/EthicSyber/sparkquill/compare/v2.71.0...v2.72.0
