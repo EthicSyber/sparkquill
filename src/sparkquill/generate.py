@@ -78,6 +78,7 @@ TOPICS = (
     Topic("matrix-machines", "Endless matrix machines", "What a matrix does with vectors: turns, shadows, chains, ways back, determinants, perspective, networks and factories.", "math"),
     Topic("spaces-and-bases", "Endless spaces and bases", "What a matrix loses and reaches, bases, dimensions, your own directions, polynomials as vectors, magic squares and codes.", "math"),
     Topic("lengths-and-right-angles", "Endless lengths and right angles", "Nearest points and shadows, straight bases, machines that keep lengths, least squares, projections, mirrors, waves and pictures.", "math"),
+    Topic("eigenvalues", "Endless eigenvalues", "Directions that a matrix only stretches, powers and sequences, steady states, turns and springs, bowls and saddles, singular values and the widest direction.", "math"),
 )
 
 
@@ -7008,6 +7009,405 @@ def _prp_towers(rng: Rng) -> Made:
     return _vector(ask, right, _without_rows([[y, x], [s - x, s - y], [x, s - y], [s - x, y]], right), why)
 
 
+#: Two directions in the plane whose matrix has the determinant 1 or -1, so everything stays whole.
+WHOLE_WAYS = (((1, 1), (1, 2)), ((1, 1), (2, 1)), ((1, 0), (1, 1)), ((2, 1), (1, 1)), ((1, 2), (1, 3)), ((2, 1), (3, 1)), ((1, -1), (2, -1)), ((1, -1), (1, -2)), ((1, 2), (0, 1)), ((3, 2), (1, 1)),
+              ((1, 3), (1, 2)), ((2, 3), (1, 1)), ((1, -2), (0, 1)), ((3, 1), (2, 1)))
+EIGEN = f"{chr(92)}lambda"
+OMEGA = f"{chr(92)}omega"
+PRIME = "'"
+
+
+def _stretching(u: tuple, v: tuple, p: int, q: int) -> list[list[int]]:
+    """The matrix that stretches ``u`` by ``p`` and ``v`` by ``q``."""
+    d = u[0] * v[1] - u[1] * v[0]
+    return [[d * (p * u[0] * v[1] - q * v[0] * u[1]), d * u[0] * v[0] * (q - p)], [d * u[1] * v[1] * (p - q), d * (q * v[1] * u[0] - p * u[1] * v[0])]]
+
+
+def _two_stretches(rng: Rng, most: int) -> tuple:
+    """Two directions and two different factors for them."""
+    u, v = rng.pick(WHOLE_WAYS)
+    p = _nonzero(rng, -most, most)
+    q = _nonzero(rng, -most, most - 1)
+    return u, v, p, q if q < p else (q + 1 or 1)
+
+
+def _eig_own(rng: Rng) -> Made:
+    u, v, p, q = _two_stretches(rng, 6)
+    m = _stretching(u, v, p, q)
+    k = rng.pick((1, 1, 2, -1))
+    w = _mixed(k, u, 0, u)
+    why = f"The matrix sends it to {_f(_places(_mixed(p, w, 0, w)))}, and that's {p} times the vector."
+    return _length(f"{_f(_places(w))} is an eigenvector of {_f(_grid_tex(m))}. What's its eigenvalue?", p, _without((q, -p, p + q, p * q, m[0][0]), p), why)
+
+
+def _eig_mix(rng: Rng) -> Made:
+    u, v, p, q = _two_stretches(rng, 5)
+    c, d = _some_row(rng, 2, 4)
+    w, right = _mixed(c, u, d, v), _mixed(c * p, u, d * q, v)
+    ask = f"A machine stretches {_f(_places(u))} by {p} and {_f(_places(v))} by {q}. What does it make of {_f(f'{_places(w)} = {_first_part(c)}{_places(u)} {_plus(d, _places(v))}')}?"
+    why = f"Stretch each part by its own number: {_f(f'{_first_part(c * p)}{_places(u)} {_plus(d * q, _places(v))}')}."
+    return _vector(ask, right, _without_rows([_mixed(c * q, u, d * p, v), _mixed(p, w, 0, w), _mixed(q, w, 0, w), _mixed(p, u, q, v)], right), why)
+
+
+def _first_part(k: int) -> str:
+    """A factor at the start of a mix: nothing for 1, a minus for -1."""
+    return "" if k == 1 else "-" if k == -1 else f"{k} {DOT} "
+
+
+def _eig_poly(rng: Rng) -> Made:
+    m = [_some_row(rng, 2, 7), _some_row(rng, 2, 7)]
+    total, product = m[0][0] + m[1][1], m[0][0] * m[1][1] - m[0][1] * m[1][0]
+    right = [-total, product]
+    ask = f"For {_f(f'A = {_grid_tex(m)}')}, {_f(f'{chr(92)}det(A - {EIGEN} I)')} is {_f(f'{EIGEN}^2 + b{EIGEN} + c')}. What's {_f('(b, c)')}?"
+    why = f"The trace is {total}, and it comes with a minus. The determinant is {product}."
+    return _vector(ask, right, _without_rows([[total, product], [product, -total], [-total, m[0][0] * m[1][1] + m[0][1] * m[1][0]], [total, -product]], right), why)
+
+
+def _eig_larger(rng: Rng) -> Made:
+    u, v, p, q = _two_stretches(rng, 6)
+    m, right = _stretching(u, v, p, q), max(p, q)
+    why = f"The sum is {p + q} and the product is {p * q}, so the eigenvalues are {p} and {q}."
+    return _length(f"What's the larger eigenvalue of {_f(_grid_tex(m))}?", right, _without((min(p, q), p + q, -min(p, q), max(m[0][0], m[1][1]), p * q), right), why)
+
+
+def _eig_other(rng: Rng) -> Made:
+    u, v, p, q = _two_stretches(rng, 9)
+    m = _stretching(u, v, p, q)
+    why = f"The eigenvalues add up to the trace: {_f(f'{m[0][0]} {_signed_tail(m[1][1])} = {p + q}')}."
+    return _length(f"One eigenvalue of {_f(_grid_tex(m))} is {p}. What's the other one?", q, _without((-q, p + q, p * q, q + 1, m[1][1]), q), why)
+
+
+def _signed_tail(k: int) -> str:
+    return f"{'-' if k < 0 else '+'} {abs(k)}"
+
+
+def _eig_sum(rng: Rng) -> Made:
+    p, q = rng.int(3, 12), _nonzero(rng, -8, 2)
+    why = f"Which two numbers have this sum and this product? {_f(f'{p} {_signed_tail(q)} = {p + q}')} and {_f(f'{p} {DOT} {_signed(q)} = {p * q}')}."
+    return _length(f"A 2 × 2 matrix has the trace {p + q} and the determinant {p * q}. What's its larger eigenvalue?", p, _without((q, -q, p + q, p + 1, p - 1), p), why)
+
+
+def _eig_triangle(rng: Rng) -> Made:
+    a, b, c = d = _some_row(rng, 3, 9)
+    p, q, r = _some_row(rng, 3, 9)
+    lower = rng.int(0, 1)
+    m = [[a, 0, 0], [p, b, 0], [q, r, c]] if lower else [[a, p, q], [0, b, r], [0, 0, c]]
+    right = max(d)
+    return _length(f"What's the largest eigenvalue of {_f(_grid_tex(m))}?", right, _without((min(d), sum(d), max(p, q, r), sorted(d)[1], a * b * c), right), f"It's a triangle, so the eigenvalues stand on the diagonal: {a}, {b} and {c}.")
+
+
+def _eig_second(rng: Rng) -> Made:
+    u, v, p, q = _two_stretches(rng, 5)
+    m = _stretching(u, v, p, q)
+    if u[0] < 0:
+        u = _mixed(-1, u, 0, u)
+    k = rng.pick((1, 2, 3))
+    right = k * u[1]
+    top = [m[0][0] - p, m[0][1]]
+    bottom = [m[1][0], m[1][1] - p]
+    row = top if any(top) else bottom
+    ask = f"{p} is an eigenvalue of {_f(_grid_tex(m))}. For which {_f('y')} is {_f(f'({k * u[0]}, y)')} an eigenvector for it?"
+    why = f"Take {p} away on the diagonal. Then {_f(f'{_places(row)} {DOT} ({k * u[0]}, y)')} has to be 0."
+    return _length(ask, right, _without((-right, k * v[1], k * u[0], right + k, right - k), right), why)
+
+
+def _eig_rebuild(rng: Rng) -> Made:
+    u, v, p, q = _two_stretches(rng, 5)
+    right = _stretching(u, v, p, q)
+    ask = f"A machine stretches {_f(_places(u))} by {p} and {_f(_places(v))} by {q}. What's its matrix?"
+    wrong = [_stretching(u, v, q, p), [[p, 0], [0, q]], _flipped(right), [[p * u[0], q * v[0]], [p * u[1], q * v[1]]]]
+    why = f"It's {_f('PDP^{-1}')} with {_f(f'P = {_grid_tex(_flipped([u, v]))}')} and {_f(f'D = {_grid_tex([[p, 0], [0, q]])}')}."
+    return _tables(ask, right, wrong, why)
+
+
+def _eig_det(rng: Rng) -> Made:
+    a, b, c = _some_row(rng, 3, 6)
+    right = a * b * c
+    return _length(f"A 3 × 3 matrix has the eigenvalues {a}, {b} and {c}. What's its determinant?", right, _without((a + b + c, -right, a * b, b * c, right + a), right), f"It's the product of the eigenvalues: {_f(f'{a} {DOT} {_signed(b)} {DOT} {_signed(c)} = {right}')}.")
+
+
+def _eig_again(rng: Rng) -> Made:
+    p, n = _nonzero(rng, -5, 5), rng.int(2, 4)
+    if abs(p) == 1:
+        p *= 6
+    right = p ** n
+    ask = f"{_f(f'A{chr(92)}vec{{v}} = {p}{chr(92)}vec{{v}}')}. By which number does {_f(f'A^{n}')} stretch {_f(f'{chr(92)}vec{{v}}')}?"
+    return _length(ask, right, _without((n * p, -right, p, p ** (n - 1), p + n), right), f"Each use multiplies by {p}: {_f(f'{_signed(p)}^{n} = {right}')}.")
+
+
+def _eig_steps(rng: Rng) -> Made:
+    u, v = rng.pick(WHOLE_WAYS)
+    p, q = rng.pick(((2, 1), (3, 1), (2, -1), (3, -1), (3, 2), (1, 2), (-1, 2), (-2, 1), (1, -2), (4, 1), (1, 0), (2, 0)))
+    n, (c, d) = rng.int(3, 4), _some_row(rng, 2, 3)
+    w, right = _mixed(c, u, d, v), _mixed(c * p ** n, u, d * q ** n, v)
+    ask = f"{_f('A')} stretches {_f(_places(u))} by {p} and {_f(_places(v))} by {q}, and {_f(f'{_places(w)} = {_first_part(c)}{_places(u)} {_plus(d, _places(v))}')}. What's {_f(f'A^{n}{_places(w)}')}?"
+    why = f"The powers are {_f(f'{_signed(p)}^{n} = {p ** n}')} and {_f(f'{_signed(q)}^{n} = {q ** n}')}. Multiply each part by its own one, and add."
+    return _vector(ask, right, _without_rows([_mixed(c * q ** n, u, d * p ** n, v), _mixed(c * p * n, u, d * q * n, v), _mixed(c * p, u, d * q, v), _mixed(p ** n, w, 0, w)], right), why)
+
+
+def _eig_sequence(rng: Rng) -> Made:
+    p, q = rng.int(2, 7), _nonzero(rng, -6, 1)
+    b, c = p + q, -p * q
+    rule = f"{'' if b == 1 else '-' if b == -1 else b}a_n{_tail(c, 'a_{n-1}')}" if b else f"{_in_front(c)}a_{{n-1}}"
+    square = f"{EIGEN}^2 = {'' if b == 1 else '-' if b == -1 else b}{EIGEN}{_tail(c, '')}" if b else f"{EIGEN}^2 = {c}"
+    ask = f"A sequence follows {_f(f'a_{{n+1}} = {rule}')}. What's its larger eigenvalue?"
+    return _length(ask, p, _without((q, b, c, p + 1, -p), p), f"{_f(square)} has the solutions {p} and {q}.")
+
+
+def _eig_weights(rng: Rng) -> Made:
+    p, q = rng.pick(((2, -1), (3, 1), (3, -1), (2, 1), (3, 2), (4, 1), (5, 2), (4, -1), (3, -2)))
+    c, d = right = _some_row(rng, 2, 5)
+    start, following = c + d, c * p + d * q
+    ask = f"A sequence has the form {_f(f'a_n = c {DOT} {_signed(p)}^n + d {DOT} {_signed(q)}^n')}. It starts with {_f(f'a_0 = {start}')} and {_f(f'a_1 = {following}')}. What's {_f('(c, d)')}?"
+    why = f"Solve {_f(f'c + d = {start}')} and {_f(f'{p}c{_tail(q, chr(100))} = {following}')}."
+    return _vector(ask, right, _without_rows([right[::-1], [start, following], [-c, -d], [following, start]], right), why)
+
+
+#: Percent that leave each of two places, and how many things there are, so that the end comes out whole.
+SHARED_MOVES = ((10, 20, 30), (20, 30, 50), (10, 40, 50), (30, 10, 40), (20, 40, 60), (5, 15, 80), (10, 30, 80), (25, 15, 40), (20, 5, 100), (40, 10, 100), (15, 45, 80), (30, 20, 100), (12, 8, 100), (6, 14, 60))
+
+
+def _eig_settle(rng: Rng) -> Made:
+    a, b, whole = rng.pick(SHARED_MOVES)
+    whole *= rng.int(1, 5)
+    right = whole * b // (a + b)
+    ask = f"A town has {whole} bikes. Every day, {a}% of the bikes at A go to B, and {b}% of those at B go to A. How many are at A in the long run?"
+    why = f"As many leave as come, so {a} times the bikes at A is {b} times the bikes at B. That's a share of {_f(_frac(b, a + b))}."
+    return _length(ask, right, _without((whole - right, whole // 2, whole * b // 100, right + 1, whole), right), why)
+
+
+def _eig_left(rng: Rng) -> Made:
+    a, b = rng.int(3, 40), rng.int(3, 40)
+    right = 100 - a - b
+    ask = f"Every day, {a}% of the bikes at A go to B, and {b}% of those at B go to A. How many percent of the distance to the steady state are left after one day?"
+    why = f"The eigenvalues add up to the trace, {100 - a}% and {100 - b}% together, and one of them is 100%. So the other one is {right}%."
+    return _length(ask, right, _without((a + b, 100 - a, 100 - b, abs(a - b), 100), right), why)
+
+
+def _eig_day(rng: Rng) -> Made:
+    a, b = 10 * rng.int(1, 5), 10 * rng.int(1, 5)
+    x, y = 10 * rng.int(1, 12), 10 * rng.int(1, 12)
+    leave, come = a * x // 100, b * y // 100
+    right = [x - leave + come, y + leave - come]
+    ask = f"Every day, {a}% of the bikes at A go to B, and {b}% of those at B go to A. Today, there are {x} at A and {y} at B. How many are there tomorrow?"
+    return _vector(ask, right, _without_rows([[x - leave, y - come], [y + leave - come, x - leave + come], [x + leave - come, y - leave + come], [x, y]], right), f"{leave} go from A to B, and {come} from B to A.")
+
+
+def _eig_votes(rng: Rng) -> Made:
+    m, n = rng.int(2, 5), rng.int(2, 5)
+    a, b = rng.int(2, 7), rng.int(2, 7)
+    right = a + b
+    ask = f"Page A has {a * m}% of all visits and links to {m} pages. Page B has {b * n}% and links to {n} pages. C is linked from both, and from nowhere else. How many percent does C get, without random jumps?"
+    return _length(ask, right, _without((a * m + b * n, max(a, b), right + 1, a * m, (a * m + b * n) // 2), right), f"Each page shares its visits among its links: {_f(f'{_over(a * m, m)} + {_over(b * n, n)} = {right}')}.")
+
+
+def _eig_stretch(rng: Rng) -> Made:
+    p, q, h = rng.pick(EVEN_LENGTHS[:5])
+    k = rng.int(1, 3)
+    a, b, right = k * p, k * q * rng.pick((-1, 1)), k * h
+    ask = f"{_f(_grid_tex([[a, -b], [b, a]]))} turns every arrow and stretches it. By which factor does it stretch?"
+    why = f"The eigenvalues are {_f(f'{a} {chr(92)}pm {abs(b)}i')}, and their size is {_f(f'{ROOT}{{{a * a} + {b * b}}} = {right}')}."
+    return _length(ask, right, _without((a + abs(b), right * right, a, abs(b), right + 1), right), why)
+
+
+def _eig_complex(rng: Rng) -> Made:
+    a, b = right = [rng.int(-6, 6), rng.int(1, 6)]
+    total, product = 2 * a, a * a + b * b
+    ask = f"A real 2 × 2 matrix has the trace {total} and the determinant {product}. Its eigenvalues are {_f(f'a {chr(92)}pm bi')} with a positive {_f('b')}. What's {_f('(a, b)')}?"
+    why = f"{_f('a')} is half of the trace, and {_f(f'a^2 + b^2 = {product}')}."
+    return _vector(ask, right, _without_rows([[total, b], [a, b * b], [b, a], [-a, b]], right), why)
+
+
+def _eig_spring(rng: Rng) -> Made:
+    p, q = rng.int(1, 5), rng.int(1, 5)
+    q += 5 if p == q else 0
+    right = -min(p, q)
+    ask = f"A spring with a brake follows {_f(f'x{PRIME}{PRIME} = -{_in_front(p * q)}x - {p + q}x{PRIME}')}. Its matrix is {_f(_grid_tex([[0, 1], [-p * q, -p - q]]))}. What's the larger eigenvalue?"
+    why = f"{_f(f'{EIGEN}^2 + {p + q}{EIGEN} + {p * q} = 0')} has the solutions {-p} and {-q}. Both are negative, so the spring comes to rest."
+    return _length(ask, right, _without((-max(p, q), -right, -p - q, right - 1, -p * q), right), why)
+
+
+def _eig_swing(rng: Rng) -> Made:
+    r, b = rng.int(1, 6), rng.int(1, 9)
+    a = r * r + b
+    ask = f"Two weights on springs follow {_f(f'{chr(92)}vec{{x}}{PRIME}{PRIME} = -K{chr(92)}vec{{x}}')} with {_f(f'K = {_grid_tex([[a, -b], [-b, a]])}')}. In the slow mode, both move together, along {_f('(1, 1)')}. What's its {_f(OMEGA)}?"
+    why = f"{_f('(1, 1)')} has the eigenvalue {_f(f'{a} - {b} = {r * r}')}, and {_f(OMEGA)} is the root of it."
+    return _length(ask, r, _without((r * r, a, a + b, b, r + 1), r), why)
+
+
+def _eig_shrink(rng: Rng) -> Made:
+    p, q, r = rng.int(5, 12), rng.int(3, 4), rng.pick((-2, -1, 1, 2))
+    s = rng.pick((-1, 1))
+    ask = f"A matrix has the eigenvalues {s * p}, {-s * q} and {r}. By which factor does the unwanted rest shrink in each step of the power method, in the long run?"
+    why = f"The largest size is {p} and the second largest {q}, so it's {_f(_over(q, p))}."
+    wrong = [w for w in dict.fromkeys(map(_frac, (p, abs(r), abs(r), 1), (q, p, q, p))) if w != _frac(q, p)]
+    return {"prompt": ask, "right": _f(_frac(q, p)), "accept": [_slash(q, p)], "match": "math", "wrong": [_f(w) for w in wrong], "more": [_f(_frac(q, p + k)) for k in (1, 2, 3)], "why": why}
+
+
+def _eig_target(rng: Rng) -> Made:
+    a, b, c = rng.int(-6, -1), rng.int(1, 4), rng.int(5, 9)
+    s = _nonzero(rng, -9, 12)
+    if 2 * s == a + c:
+        s += 1
+    right = a if c - s < s - a else c
+    ask = f"{_f('A')} has the eigenvalues {a}, {b} and {c}. You use the power method with {_f(f'A {_signed_tail(-s)}I' if abs(s) > 1 else f'A {chr(45) if s > 0 else chr(43)} I')}. Which eigenvalue of {_f('A')} does it lead to?"
+    why = f"The new eigenvalues are {a - s}, {b - s} and {c - s}, and {right - s} has the largest size."
+    return _length(ask, right, _without((a, b, c, right - s, s), right), why)
+
+
+def _eig_partner(rng: Rng) -> Made:
+    a, b = rng.int(1, 9), _nonzero(rng, -9, 9)
+    k = rng.pick((1, 1, 2))
+    right = -k * a
+    ask = f"{_f(_places((a, b)))} is an eigenvector of a symmetric matrix, and {_f(f'({k * b}, k)')} is one for another eigenvalue. What's {_f('k')}?"
+    return _length(ask, right, _without((-right, k * b, a, -b, right - 1), right), f"The directions are perpendicular, so {_f(f'{a} {DOT} {_signed(k * b)}{_tail(b, chr(107))} = 0')}.")
+
+
+def _eig_symmetric(rng: Rng) -> Made:
+    a, b = rng.int(-6, 6), _nonzero(rng, -6, 6)
+    p, q, right = a + b, a - b, [[a, b], [b, a]]
+    ask = f"A symmetric matrix stretches {_f('(1, 1)')} by {p} and {_f('(1, -1)')} by {q}. What's the matrix?"
+    return _tables(ask, right, [[[p, 0], [0, q]], [[a, -b], [-b, a]], [[p, q], [q, p]], [[b, a], [a, b]]], f"The diagonal is half of the sum, {a}, and the other two numbers are half of the difference, {b}.")
+
+
+def _form(a: int, b: int, c: int) -> str:
+    """``ax^2 + bxy + cy^2``, and a isn't 0."""
+    return f"{'' if a == 1 else '-' if a == -1 else a}x^2{_tail(b, 'xy')}{_tail(c, 'y^2')}"
+
+
+def _eig_form(rng: Rng) -> Made:
+    a, b, c = _some_row(rng, 3, 8)
+    ask = f"What's the symmetric matrix of {_f(_form(a, 2 * b, c))}?"
+    why = f"The squares go on the diagonal, and {2 * b} is split into two halves."
+    return _tables(ask, [[a, b], [b, c]], [[[a, 2 * b], [2 * b, c]], [[a, 2 * b], [0, c]], [[c, b], [b, a]], [[a, -b], [-b, c]]], why)
+
+
+def _eig_value(rng: Rng) -> Made:
+    (a, b, c), (x, y) = _some_row(rng, 3, 6), _some_row(rng, 2, 4)
+    right = a * x * x + 2 * b * x * y + c * y * y
+    ask = f"What's {_f(f'{chr(92)}vec{{x}}^T S {chr(92)}vec{{x}}')} for {_f(f'S = {_grid_tex([[a, b], [b, c]])}')} and {_f(f'{chr(92)}vec{{x}} = {_places((x, y))}')}?"
+    why = f"It's {_f(_form(a, 2 * b, c))}, so {_f(f'{a * x * x} {_signed_tail(2 * b * x * y)} {_signed_tail(c * y * y)} = {right}')}."
+    return _length(ask, right, _without((a * x * x + b * x * y + c * y * y, a * x * x + c * y * y, a * x + 2 * b + c * y, -right, right + 2), right), why)
+
+
+def _eig_most(rng: Rng) -> Made:
+    a, b = _some_row(rng, 2, 9)
+    least = rng.int(0, 1)
+    right = a - abs(b) if least else a + abs(b)
+    ask = f"What's the **{'smallest' if least else 'largest'}** value of {_f(_form(a, 2 * b, a))} on the unit circle?"
+    why = f"The matrix is {_f(_grid_tex([[a, b], [b, a]]))}, with the eigenvalues {a + b} and {a - b}. The values on the unit circle lie between them."
+    return _length(ask, right, _without((a - abs(b) if not least else a + abs(b), a, 2 * a + 2 * b, a + 2 * b, b), right), why)
+
+
+def _eig_floor(rng: Rng) -> Made:
+    m, n = rng.int(1, 7), rng.int(1, 7)
+    right = 2 * m * n
+    shown = f"{_in_front(m * m)}x^2 + kxy + {_in_front(n * n)}y^2"
+    ask = f"For which positive {_f('k')} is {_f(shown)} a valley with a flat floor, so that one eigenvalue is 0?"
+    square = f"({_in_front(m)}x + {_in_front(n)}y)^2"
+    return _length(ask, right, _without((m * n, m * m * n * n, m * m + n * n, m + n, right + 2), right), f"Then it's {_f(square)}, and the mixed term of this square is {_f(f'{right}xy')}.")
+
+
+def _eig_axis(rng: Rng) -> Made:
+    p, q, r = rng.int(2, 9), rng.int(1, 6), rng.int(1, 6)
+    if p == q:
+        q += 1
+    total = q * r * r
+    ask = f"In its own directions, an ellipse is {_f(f'{p}u^2 + {_in_front(q)}v^2 = {total}')}. How long is its half axis along the {_f('v')} direction?"
+    return _length(ask, r, _without((r * r, total, q, 2 * r, r + 1), r), f"With {_f('u = 0')}, you get {_f(f'v^2 = {_over(total, q)} = {r * r}')}.")
+
+
+def _eig_sigma(rng: Rng) -> Made:
+    p, q, h = rng.pick(EVEN_LENGTHS[:3])
+    a, b = rng.int(1, 4), rng.int(1, 4)
+    b += 1 if a == b else 0
+    s = rng.pick((-1, 1))
+    m, right = [[a * p, -s * b * q], [a * q, s * b * p]], h * max(a, b)
+    ask = f"The columns of {_f(_grid_tex(m))} are perpendicular. What's its largest singular value?"
+    why = f"{_f('A^T A')} is {_f(_grid_tex([[a * a * h * h, 0], [0, b * b * h * h]]))}. So the singular values are the lengths of the columns, {a * h} and {b * h}."
+    return _length(ask, right, _without((h * min(a, b), right * right, max(a, b) * max(p, q), h * (a + b), h), right), why)
+
+
+def _eig_condition(rng: Rng) -> Made:
+    b, right = rng.int(2, 9), rng.int(2, 12)
+    a, s = b * right, rng.pick((-1, 1))
+    m = [[a, 0], [0, s * b]] if rng.int(0, 1) else [[s * b, 0], [0, a]]
+    ask = f"What's the condition number of {_f(_grid_tex(m))}, the largest singular value divided by the smallest one?"
+    return _length(ask, right, _without((-right, a, a - b, a * b, right + 1), right), f"The singular values are {a} and {b}, because they're never negative: {_f(f'{_over(a, b)} = {right}')}.")
+
+
+def _eig_squares(rng: Rng) -> Made:
+    a, b, c = sizes = [rng.int(5, 12), rng.int(3, 5), rng.int(1, 3)]
+    right = _dot_of(sizes, sizes)
+    ask = f"A matrix has the singular values {a}, {b} and {c}. What do the squares of all its numbers add up to?"
+    return _length(ask, right, _without((sum(sizes), sum(sizes) ** 2, a * a, a * b * c, right + 2), right), f"To the squares of the singular values: {_f(f'{a}^2 + {b}^2 + {c}^2 = {right}')}.")
+
+
+def _eig_gap(rng: Rng) -> Made:
+    a, b, c, d = sizes = [rng.int(9, 15), rng.int(6, 9), rng.int(3, 6), rng.int(1, 3)]
+    k = rng.int(1, 3)
+    rest = sizes[k:]
+    right = _dot_of(rest, rest)
+    ask = f"A matrix has the singular values {a}, {b}, {c} and {d}. You take the best matrix with the rank {k}. What do the squares of the gaps add up to?"
+    kept = sizes[:k]
+    return _length(ask, right, _without((_dot_of(kept, kept), sum(rest), rest[0] ** 2 if k < 3 else d, right + c * c, right + 1), right), f"To the squares of the ones that you left out: {_f(f'{_squares_of(rest)} = {right}')}.")
+
+
+def _squares_of(sizes) -> str:
+    return " + ".join(f"{s}^2" for s in sizes)
+
+
+#: Singular values whose first piece holds a whole percentage.
+WHOLE_SHARES = ((3, 1), (2, 1), (7, 1), (6, 3), (6, 2), (8, 4), (5, 4, 3), (8, 4, 4, 2), (7, 5, 5, 1), (9, 3, 3, 1), (4, 2, 2, 1), (7, 4, 4, 4, 1, 1, 1), (12, 4), (9, 3))
+
+
+def _eig_share(rng: Rng) -> Made:
+    sizes = rng.pick(WHOLE_SHARES)
+    whole = _dot_of(sizes, sizes)
+    right = 100 * sizes[0] ** 2 // whole
+    names = f"{', '.join(map(str, sizes[:-1]))} and {sizes[-1]}"
+    ask = f"A matrix has the singular values {names}. How many percent of the sum of all squares does the first piece keep?"
+    return _length(ask, right, _without((100 - right, 100 * sizes[0] // sum(sizes), 100, right + 5, right - 5), right), f"It's {_f(f'{_over(sizes[0] ** 2, whole)}')}, with {_f(f'{_squares_of(sizes)} = {whole}')} at the bottom.")
+
+
+def _eig_pieces(rng: Rng) -> Made:
+    k, m, n = rng.int(2, 9) * 5, rng.int(3, 20) * 100, rng.int(3, 20) * 100
+    right = k * (m + n + 1)
+    ask = f"You store a photo with {m} × {n} dots as {k} pieces, each with a column, a row and a singular value. How many numbers is that?"
+    return _length(ask, right, _without((m * n, k * (m + n), k * m * n, m + n + k, k * m + n), right), f"{_f(f'{k} {DOT} ({m} + {n} + 1) = {right}')}, instead of {m * n}.")
+
+
+def _eig_piece(rng: Rng) -> Made:
+    (a, b), (c, d) = _some_row(rng, 2, 6), _some_row(rng, 2, 6)
+    ask = f"What's the column {_f(_places((a, b)))} times the row {_f(_places((c, d)))}, as a matrix of rank 1?"
+    return _tables(ask, [[a * c, a * d], [b * c, b * d]], [[[a * c, b * c], [a * d, b * d]], [[a * c, 0], [0, b * d]], [[a, c], [b, d]], [[a * d, a * c], [b * d, b * c]]], "Each number of the column times each one of the row. All the rows are multiples of the same one.")
+
+
+#: Ways of three points from their mean. Everything about them stays whole.
+AWAY = ((-2, 0, 2), (2, 0, -2), (0, 2, -2), (-2, 2, 0), (2, -2, 0), (4, -2, -2), (-2, 4, -2), (-2, -2, 4), (2, 2, -4), (-4, 2, 2))
+
+
+def _eig_covariance(rng: Rng) -> Made:
+    xs, ys = rng.pick(AWAY), rng.pick(AWAY)
+    p, q = rng.int(3, 9), rng.int(3, 9)
+    one, two, three = (_f(_places((p + x, q + y))) for x, y in zip(xs, ys))
+    a, b, c = _dot_of(xs, xs) // 2, _dot_of(xs, ys) // 2, _dot_of(ys, ys) // 2
+    ask = f"What's the covariance matrix of the points {one}, {two} and {three}? Divide by {_f('n - 1')}."
+    why = f"The mean is {_f(_places((p, q)))}. The squares of the ways from there add up to {2 * a} and {2 * c}, and the products to {2 * b}. Divide by 2."
+    return _tables(ask, [[a, b], [b, c]], [[[2 * a, 2 * b], [2 * b, 2 * c]], [[c, b], [b, a]], [[a, -b], [-b, c]], [[a, 0], [0, c]]], why)
+
+
+def _eig_widest(rng: Rng) -> Made:
+    half = rng.pick((5, 10, 20, 25, 50))
+    part = rng.int(1, 9) * half // 10 if half > 5 else rng.int(1, 4)
+    b = part * rng.pick((-1, 1))
+    top = half + part
+    right = 100 * top // (2 * half)
+    ask = f"The covariance matrix of some data is {_f(_grid_tex([[half, b], [b, half]]))}. How many percent of the spread does the widest direction hold?"
+    why = f"The eigenvalues are {top} and {half - part}, and together that's {2 * half}: {_f(_over(top, 2 * half))} is {right}%."
+    return _length(ask, right, _without((100 - right, 50, top, right + 5, right - 5), right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -7817,6 +8217,46 @@ KINDS: dict[str, Kind] = {
     "prp-blocks": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "intermediate", _prp_blocks),
     "prp-dots": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "entry", _prp_dots),
     "prp-error": Kind("lengths-and-right-angles", "Mirrors, waves and pictures", "intermediate", _prp_error),
+    "eig-own": Kind("eigenvalues", "Directions and numbers", "entry", _eig_own),
+    "eig-mix": Kind("eigenvalues", "Directions and numbers", "intermediate", _eig_mix),
+    "eig-poly": Kind("eigenvalues", "Directions and numbers", "intermediate", _eig_poly),
+    "eig-larger": Kind("eigenvalues", "Directions and numbers", "intermediate", _eig_larger),
+    "eig-other": Kind("eigenvalues", "Directions and numbers", "entry", _eig_other),
+    "eig-sum": Kind("eigenvalues", "Directions and numbers", "entry", _eig_sum),
+    "eig-triangle": Kind("eigenvalues", "Directions and numbers", "entry", _eig_triangle),
+    "eig-second": Kind("eigenvalues", "Directions and numbers", "intermediate", _eig_second),
+    "eig-rebuild": Kind("eigenvalues", "Directions and numbers", "advanced", _eig_rebuild),
+    "eig-det": Kind("eigenvalues", "Directions and numbers", "entry", _eig_det),
+    "eig-again": Kind("eigenvalues", "Directions and numbers", "entry", _eig_again),
+    "eig-steps": Kind("eigenvalues", "Steps and motion", "advanced", _eig_steps),
+    "eig-sequence": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_sequence),
+    "eig-weights": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_weights),
+    "eig-settle": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_settle),
+    "eig-left": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_left),
+    "eig-day": Kind("eigenvalues", "Steps and motion", "entry", _eig_day),
+    "eig-votes": Kind("eigenvalues", "Steps and motion", "entry", _eig_votes),
+    "eig-stretch": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_stretch),
+    "eig-complex": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_complex),
+    "eig-spring": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_spring),
+    "eig-swing": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_swing),
+    "eig-shrink": Kind("eigenvalues", "Steps and motion", "intermediate", _eig_shrink),
+    "eig-target": Kind("eigenvalues", "Steps and motion", "advanced", _eig_target),
+    "eig-partner": Kind("eigenvalues", "Symmetric matrices", "entry", _eig_partner),
+    "eig-symmetric": Kind("eigenvalues", "Symmetric matrices", "intermediate", _eig_symmetric),
+    "eig-form": Kind("eigenvalues", "Symmetric matrices", "entry", _eig_form),
+    "eig-value": Kind("eigenvalues", "Symmetric matrices", "intermediate", _eig_value),
+    "eig-most": Kind("eigenvalues", "Symmetric matrices", "intermediate", _eig_most),
+    "eig-floor": Kind("eigenvalues", "Symmetric matrices", "advanced", _eig_floor),
+    "eig-axis": Kind("eigenvalues", "Symmetric matrices", "intermediate", _eig_axis),
+    "eig-sigma": Kind("eigenvalues", "Singular values and data", "advanced", _eig_sigma),
+    "eig-condition": Kind("eigenvalues", "Singular values and data", "entry", _eig_condition),
+    "eig-squares": Kind("eigenvalues", "Singular values and data", "entry", _eig_squares),
+    "eig-gap": Kind("eigenvalues", "Singular values and data", "intermediate", _eig_gap),
+    "eig-share": Kind("eigenvalues", "Singular values and data", "intermediate", _eig_share),
+    "eig-pieces": Kind("eigenvalues", "Singular values and data", "entry", _eig_pieces),
+    "eig-piece": Kind("eigenvalues", "Singular values and data", "entry", _eig_piece),
+    "eig-covariance": Kind("eigenvalues", "Singular values and data", "advanced", _eig_covariance),
+    "eig-widest": Kind("eigenvalues", "Singular values and data", "intermediate", _eig_widest),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

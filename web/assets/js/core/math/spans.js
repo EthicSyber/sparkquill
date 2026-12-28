@@ -78,7 +78,7 @@ export function weights(target, list) {
 }
 
 /** The same relation in the smallest whole numbers, if it has only fractions. The first number that isn't 0 is positive. */
-function whole(v) {
+export function whole(v) {
   if (!v.every((e) => e.kind === 'n')) return v;
   const k = v.map((e) => e.args[0].d).reduce((a, b) => (a * b) / gcdBig(a, b), 1n);
   const large = v.map((e) => mul(e, num(k)));

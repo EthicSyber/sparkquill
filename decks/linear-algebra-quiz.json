@@ -6665,6 +6665,1670 @@
       "answer": "A",
       "category": "LA63: Where are you?",
       "explanation": "The columns depend on each other, so there isn't just one answer."
+    },
+    {
+      "id": "la64-q1",
+      "type": "multiple-choice",
+      "prompt": "What's an eigenvector of a machine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A vector that the machine always sends to the zero vector"
+        },
+        {
+          "id": "B",
+          "text": "A vector that isn't zero and that's only stretched"
+        },
+        {
+          "id": "C",
+          "text": "A vector that has the length 1 before and after"
+        },
+        {
+          "id": "D",
+          "text": "A vector that's perpendicular to all the others"
+        }
+      ],
+      "answer": "B",
+      "category": "LA64: Directions that don't turn",
+      "explanation": "It stays on its line, and the eigenvalue says by how much it's stretched."
+    },
+    {
+      "id": "la64-q2",
+      "type": "multiple-choice",
+      "prompt": "$`\\vec{v}`$ is an eigenvector with the eigenvalue 4. What do you know about $`5\\vec{v}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's one too, and its eigenvalue is 20"
+        },
+        {
+          "id": "B",
+          "text": "It's one too, and its eigenvalue is 4"
+        },
+        {
+          "id": "C",
+          "text": "It isn't one, because it's too long"
+        },
+        {
+          "id": "D",
+          "text": "It's one too, and its eigenvalue is 9"
+        }
+      ],
+      "answer": "B",
+      "category": "LA64: Directions that don't turn",
+      "explanation": "The whole line gets the same factor."
+    },
+    {
+      "id": "la64-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the eigenvalue 0 tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing moves at all"
+        },
+        {
+          "id": "B",
+          "text": "A whole direction gets lost"
+        },
+        {
+          "id": "C",
+          "text": "There's been a mistake"
+        },
+        {
+          "id": "D",
+          "text": "The machine is a turn"
+        }
+      ],
+      "answer": "B",
+      "category": "LA64: Directions that don't turn",
+      "explanation": "Its eigenvectors are the nullspace."
+    },
+    {
+      "id": "la64-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these machines in the plane has no real eigenvector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A quarter turn"
+        },
+        {
+          "id": "B",
+          "text": "A mirror"
+        },
+        {
+          "id": "C",
+          "text": "A shear"
+        },
+        {
+          "id": "D",
+          "text": "A drop onto a line"
+        }
+      ],
+      "answer": "A",
+      "category": "LA64: Directions that don't turn",
+      "explanation": "A quarter turn moves every arrow away from its line."
+    },
+    {
+      "id": "la65-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\det(A - \\lambda I)`$ have to be 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The eigenvalues of $`A`$ always add up to 0"
+        },
+        {
+          "id": "B",
+          "text": "$`A`$ itself has to lose a direction"
+        },
+        {
+          "id": "C",
+          "text": "The determinant of $`I`$ is 0"
+        },
+        {
+          "id": "D",
+          "text": "$`A - \\lambda I`$ sends the eigenvector to zero"
+        }
+      ],
+      "answer": "D",
+      "category": "LA65: One equation for all",
+      "explanation": "A machine that loses a direction has the determinant 0."
+    },
+    {
+      "id": "la65-q2",
+      "type": "multiple-choice",
+      "prompt": "What do the eigenvalues add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The determinant"
+        },
+        {
+          "id": "B",
+          "text": "The number of rows"
+        },
+        {
+          "id": "C",
+          "text": "The trace"
+        },
+        {
+          "id": "D",
+          "text": "Always 1"
+        }
+      ],
+      "answer": "C",
+      "category": "LA65: One equation for all",
+      "explanation": "And their product is the determinant."
+    },
+    {
+      "id": "la65-q3",
+      "type": "multiple-choice",
+      "prompt": "A matrix is a triangle. Where do you find its eigenvalues?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the first row"
+        },
+        {
+          "id": "B",
+          "text": "On the diagonal"
+        },
+        {
+          "id": "C",
+          "text": "In the last column"
+        },
+        {
+          "id": "D",
+          "text": "In the corner with the zeros"
+        }
+      ],
+      "answer": "B",
+      "category": "LA65: One equation for all",
+      "explanation": "The determinant of $`A - \\lambda I`$ is the product of its diagonal."
+    },
+    {
+      "id": "la65-q4",
+      "type": "multiple-choice",
+      "prompt": "You know an eigenvalue $`\\lambda`$. How do you get its direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply $`A`$ by $`\\lambda`$ and take the first column"
+        },
+        {
+          "id": "B",
+          "text": "Find what $`A - \\lambda I`$ sends to zero"
+        },
+        {
+          "id": "C",
+          "text": "Divide the trace by $`\\lambda`$"
+        },
+        {
+          "id": "D",
+          "text": "Take the row of $`A`$ that contains $`\\lambda`$"
+        }
+      ],
+      "answer": "B",
+      "category": "LA65: One equation for all",
+      "explanation": "If the two rows don't say the same, there's a mistake somewhere."
+    },
+    {
+      "id": "la66-q1",
+      "type": "multiple-choice",
+      "prompt": "What stands in the columns of $`P`$ in $`A = PDP^{-1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The eigenvectors"
+        },
+        {
+          "id": "B",
+          "text": "The eigenvalues"
+        },
+        {
+          "id": "C",
+          "text": "The columns of $`A`$"
+        },
+        {
+          "id": "D",
+          "text": "The unit vectors"
+        }
+      ],
+      "answer": "A",
+      "category": "LA66: A machine that only stretches",
+      "explanation": "And the eigenvalues stand on the diagonal of $`D`$, in the same order."
+    },
+    {
+      "id": "la66-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`P^{-1}`$ do in $`PDP^{-1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It finds the coordinates along the eigenvectors"
+        },
+        {
+          "id": "B",
+          "text": "It stretches each coordinate on its own"
+        },
+        {
+          "id": "C",
+          "text": "It makes all vectors one step long"
+        },
+        {
+          "id": "D",
+          "text": "It undoes the stretch by $`D`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA66: A machine that only stretches",
+      "explanation": "Then $`D`$ stretches each one, and $`P`$ translates back."
+    },
+    {
+      "id": "la66-q3",
+      "type": "multiple-choice",
+      "prompt": "When can you always diagonalize a matrix with 5 rows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When its determinant isn't 0"
+        },
+        {
+          "id": "B",
+          "text": "When it has 5 different eigenvalues"
+        },
+        {
+          "id": "C",
+          "text": "When all its numbers are whole"
+        },
+        {
+          "id": "D",
+          "text": "When one eigenvalue comes 5 times"
+        }
+      ],
+      "answer": "B",
+      "category": "LA66: A machine that only stretches",
+      "explanation": "Eigenvectors with different eigenvalues are independent, so they're a basis."
+    },
+    {
+      "id": "la66-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't you diagonalize a shear?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its determinant is 0"
+        },
+        {
+          "id": "B",
+          "text": "It has only one direction of its own"
+        },
+        {
+          "id": "C",
+          "text": "It has no real eigenvalues"
+        },
+        {
+          "id": "D",
+          "text": "Its eigenvalues are too small"
+        }
+      ],
+      "answer": "B",
+      "category": "LA66: A machine that only stretches",
+      "explanation": "One arrow is no basis for the plane."
+    },
+    {
+      "id": "la67-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`A^n`$ for $`A = PDP^{-1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P^nDP^{-1}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P^nD^n(P^{-1})^n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`PD^nP^{-1}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`nPDP^{-1}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA67: A thousand steps at once",
+      "explanation": "All the pairs $`P^{-1}P`$ in the middle cancel."
+    },
+    {
+      "id": "la67-q2",
+      "type": "multiple-choice",
+      "prompt": "Which eigenvalue decides in the long run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that's closest to 1"
+        },
+        {
+          "id": "B",
+          "text": "The first one on the diagonal"
+        },
+        {
+          "id": "C",
+          "text": "The one with the longest eigenvector"
+        },
+        {
+          "id": "D",
+          "text": "The one with the largest size"
+        }
+      ],
+      "answer": "D",
+      "category": "LA67: A thousand steps at once",
+      "explanation": "Its part grows faster than all the others, whatever its sign is."
+    },
+    {
+      "id": "la67-q3",
+      "type": "multiple-choice",
+      "prompt": "All eigenvalues are smaller than 1 in size. What happens in the long run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everything dies out"
+        },
+        {
+          "id": "B",
+          "text": "Everything stays as it is"
+        },
+        {
+          "id": "C",
+          "text": "Everything grows without end"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the start"
+        }
+      ],
+      "answer": "A",
+      "category": "LA67: A thousand steps at once",
+      "explanation": "Each part shrinks in every step."
+    },
+    {
+      "id": "la67-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the eigenvector of the largest eigenvalue say about a population?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of animals at the start"
+        },
+        {
+          "id": "B",
+          "text": "The mix that it ends up with"
+        },
+        {
+          "id": "C",
+          "text": "The year in which it dies out"
+        },
+        {
+          "id": "D",
+          "text": "The largest number it can reach"
+        }
+      ],
+      "answer": "B",
+      "category": "LA67: A thousand steps at once",
+      "explanation": "The eigenvalue says how fast it grows, and the eigenvector how it's made up."
+    },
+    {
+      "id": "la68-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the vector hold two neighbors of the Fibonacci sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two numbers are easier to draw"
+        },
+        {
+          "id": "B",
+          "text": "One of them checks the other"
+        },
+        {
+          "id": "C",
+          "text": "You need both to find the next one"
+        },
+        {
+          "id": "D",
+          "text": "Each number is twice the one before"
+        }
+      ],
+      "answer": "C",
+      "category": "LA68: Rabbits and the golden ratio",
+      "explanation": "Each number is the sum of the two before it."
+    },
+    {
+      "id": "la68-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does the golden ratio come from in this lesson?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's an eigenvalue of the step matrix"
+        },
+        {
+          "id": "B",
+          "text": "It's the first number of the sequence"
+        },
+        {
+          "id": "C",
+          "text": "It's the determinant of the step matrix"
+        },
+        {
+          "id": "D",
+          "text": "It's measured in shells and temples"
+        }
+      ],
+      "answer": "A",
+      "category": "LA68: Rabbits and the golden ratio",
+      "explanation": "It's the solution of $`\\lambda^2 = \\lambda + 1`$ with the larger size."
+    },
+    {
+      "id": "la68-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can you leave out $`\\psi^n`$ and round?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its size gets close to 0"
+        },
+        {
+          "id": "B",
+          "text": "It's always a whole number"
+        },
+        {
+          "id": "C",
+          "text": "It's the same for every $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "It cancels with $`\\sqrt{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA68: Rabbits and the golden ratio",
+      "explanation": "$`\\psi`$ is about $`-0.618`$, so its powers shrink."
+    },
+    {
+      "id": "la68-q4",
+      "type": "multiple-choice",
+      "prompt": "$`a_{n+1} = b a_n + c a_{n-1}`$. Which equation gives the eigenvalues?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\lambda^2 = b\\lambda + c`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\lambda^2 = c\\lambda + b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\lambda = b + c`$"
+        },
+        {
+          "id": "D",
+          "text": "$`b\\lambda^2 + c\\lambda = 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA68: Rabbits and the golden ratio",
+      "explanation": "If $`\\lambda^n`$ follows the rule, divide by $`\\lambda^{n-1}`$."
+    },
+    {
+      "id": "la69-q1",
+      "type": "multiple-choice",
+      "prompt": "What does each column of such a matrix add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "The number of bikes"
+        },
+        {
+          "id": "C",
+          "text": "The trace"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "category": "LA69: Where everything settles down",
+      "explanation": "Nothing gets lost: all the shares of one place go somewhere."
+    },
+    {
+      "id": "la69-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the steady state?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A state in which no bike moves at all"
+        },
+        {
+          "id": "B",
+          "text": "An eigenvector with the eigenvalue 1"
+        },
+        {
+          "id": "C",
+          "text": "The state at the very beginning"
+        },
+        {
+          "id": "D",
+          "text": "The column with the largest numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "LA69: Where everything settles down",
+      "explanation": "Bikes still move, but as many come as go."
+    },
+    {
+      "id": "la69-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the second eigenvalue tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How fast everything settles down"
+        },
+        {
+          "id": "B",
+          "text": "How many bikes there are"
+        },
+        {
+          "id": "C",
+          "text": "Which station is the larger one"
+        },
+        {
+          "id": "D",
+          "text": "How many stations there are"
+        }
+      ],
+      "answer": "A",
+      "category": "LA69: Where everything settles down",
+      "explanation": "The rest shrinks by this factor in each step."
+    },
+    {
+      "id": "la69-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the end depend on the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the shares are too small"
+        },
+        {
+          "id": "B",
+          "text": "When there are more than two places"
+        },
+        {
+          "id": "C",
+          "text": "When two groups never exchange anything"
+        },
+        {
+          "id": "D",
+          "text": "When the second eigenvalue is 0.5"
+        }
+      ],
+      "answer": "C",
+      "category": "LA69: Where everything settles down",
+      "explanation": "Then each group has its own steady state."
+    },
+    {
+      "id": "la70-q1",
+      "type": "multiple-choice",
+      "prompt": "When is a page important?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it links to many other pages"
+        },
+        {
+          "id": "B",
+          "text": "When important pages link to it"
+        },
+        {
+          "id": "C",
+          "text": "When it contains the word many times"
+        },
+        {
+          "id": "D",
+          "text": "When it's older than the others"
+        }
+      ],
+      "answer": "B",
+      "category": "LA70: Sort the web",
+      "explanation": "It sounds like a circle, but it's an eigenvector."
+    },
+    {
+      "id": "la70-q2",
+      "type": "multiple-choice",
+      "prompt": "A page has 5 links. How much of its vote does each one get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of it"
+        },
+        {
+          "id": "B",
+          "text": "A half"
+        },
+        {
+          "id": "C",
+          "text": "As much as it wants"
+        },
+        {
+          "id": "D",
+          "text": "A fifth"
+        }
+      ],
+      "answer": "D",
+      "category": "LA70: Sort the web",
+      "explanation": "So its column adds up to 1."
+    },
+    {
+      "id": "la70-q3",
+      "type": "multiple-choice",
+      "prompt": "What are the random jumps for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They make each step of the calculation shorter"
+        },
+        {
+          "id": "B",
+          "text": "You can't get stuck, and there's one steady state"
+        },
+        {
+          "id": "C",
+          "text": "They give new pages the most votes"
+        },
+        {
+          "id": "D",
+          "text": "They remove pages with too many links"
+        }
+      ],
+      "answer": "B",
+      "category": "LA70: Sort the web",
+      "explanation": "Now you can get from everywhere to everywhere."
+    },
+    {
+      "id": "la70-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is one step quick, even with billions of pages?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The matrix is symmetric"
+        },
+        {
+          "id": "B",
+          "text": "Only the first page is calculated"
+        },
+        {
+          "id": "C",
+          "text": "All the shares are the same"
+        },
+        {
+          "id": "D",
+          "text": "Nearly all the numbers in the matrix are 0"
+        }
+      ],
+      "answer": "D",
+      "category": "LA70: Sort the web",
+      "explanation": "A page links to a few others, not to billions."
+    },
+    {
+      "id": "la71-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a pair of complex eigenvalues tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The machine is a mirror"
+        },
+        {
+          "id": "B",
+          "text": "The machine loses a direction"
+        },
+        {
+          "id": "C",
+          "text": "The machine turns"
+        },
+        {
+          "id": "D",
+          "text": "There's been a mistake"
+        }
+      ],
+      "answer": "C",
+      "category": "LA71: When everything turns",
+      "explanation": "There's no real direction that stays on its line."
+    },
+    {
+      "id": "la71-q2",
+      "type": "multiple-choice",
+      "prompt": "The eigenvalues are $`a \\pm bi`$. By how much does the machine stretch in each step, in the long run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By $`\\sqrt{a^2 + b^2}`$"
+        },
+        {
+          "id": "B",
+          "text": "By $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "By $`a + b`$"
+        },
+        {
+          "id": "D",
+          "text": "By $`a^2 + b^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA71: When everything turns",
+      "explanation": "That's the size of both of them."
+    },
+    {
+      "id": "la71-q3",
+      "type": "multiple-choice",
+      "prompt": "The size of both complex eigenvalues is 0.9. Where do the points go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a spiral outwards"
+        },
+        {
+          "id": "B",
+          "text": "Round and round for ever"
+        },
+        {
+          "id": "C",
+          "text": "On a spiral towards zero"
+        },
+        {
+          "id": "D",
+          "text": "Straight to infinity"
+        }
+      ],
+      "answer": "C",
+      "category": "LA71: When everything turns",
+      "explanation": "Every step turns them and makes them shorter."
+    },
+    {
+      "id": "la71-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does every turn in space have an axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The three axes always stay where they are"
+        },
+        {
+          "id": "B",
+          "text": "Its determinant is always 0"
+        },
+        {
+          "id": "C",
+          "text": "All its eigenvalues are real"
+        },
+        {
+          "id": "D",
+          "text": "A real 3 × 3 matrix always has a real eigenvalue"
+        }
+      ],
+      "answer": "D",
+      "category": "LA71: When everything turns",
+      "explanation": "Complex ones come in pairs, and 3 is odd."
+    },
+    {
+      "id": "la72-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the spectral theorem say about symmetric matrices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All their eigenvalues are positive and different from each other"
+        },
+        {
+          "id": "B",
+          "text": "They have real eigenvalues and perpendicular eigenvectors"
+        },
+        {
+          "id": "C",
+          "text": "They always have an inverse, and it's their transpose"
+        },
+        {
+          "id": "D",
+          "text": "Their eigenvectors are always the axes of the coordinate system"
+        }
+      ],
+      "answer": "B",
+      "category": "LA72: Symmetric means straight",
+      "explanation": "So they can always be diagonalized, with a matrix that keeps lengths."
+    },
+    {
+      "id": "la72-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do you write $`QDQ^T`$ and not $`QDQ^{-1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Q`$ has no inverse at all"
+        },
+        {
+          "id": "B",
+          "text": "For $`Q`$, the transpose is the inverse"
+        },
+        {
+          "id": "C",
+          "text": "The transpose is always more exact"
+        },
+        {
+          "id": "D",
+          "text": "$`D`$ is symmetric"
+        }
+      ],
+      "answer": "B",
+      "category": "LA72: Symmetric means straight",
+      "explanation": "Its columns are orthonormal."
+    },
+    {
+      "id": "la72-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a symmetric machine make of the unit circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle that's been turned"
+        },
+        {
+          "id": "B",
+          "text": "A square with the same area"
+        },
+        {
+          "id": "C",
+          "text": "An ellipse along its own directions"
+        },
+        {
+          "id": "D",
+          "text": "An ellipse along the x-axis, every time"
+        }
+      ],
+      "answer": "C",
+      "category": "LA72: Symmetric means straight",
+      "explanation": "It only pulls or pushes, without any turning."
+    },
+    {
+      "id": "la72-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`7\\vec{u}\\vec{u}^T + 2\\vec{v}\\vec{v}^T`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two turns, one after the other"
+        },
+        {
+          "id": "B",
+          "text": "The product of the two eigenvalues"
+        },
+        {
+          "id": "C",
+          "text": "The length of $`\\vec{u}`$ and $`\\vec{v}`$"
+        },
+        {
+          "id": "D",
+          "text": "Two shadows, each one stretched by its eigenvalue"
+        }
+      ],
+      "answer": "D",
+      "category": "LA72: Symmetric means straight",
+      "explanation": "A symmetric matrix is a sum of stretched shadow machines."
+    },
+    {
+      "id": "la73-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the 4 in $`5x^2 + 4xy + 2y^2`$ go in the matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of it in the top right corner"
+        },
+        {
+          "id": "B",
+          "text": "On the diagonal, between 5 and 2"
+        },
+        {
+          "id": "C",
+          "text": "Half of it in each of the two places off the diagonal"
+        },
+        {
+          "id": "D",
+          "text": "Nowhere, because it isn't a square"
+        }
+      ],
+      "answer": "C",
+      "category": "LA73: Bowls and saddles",
+      "explanation": "$`2xy + 2yx = 4xy`$"
+    },
+    {
+      "id": "la73-q2",
+      "type": "multiple-choice",
+      "prompt": "One eigenvalue is positive and one is negative. What does the surface look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bowl"
+        },
+        {
+          "id": "B",
+          "text": "A dome"
+        },
+        {
+          "id": "C",
+          "text": "A saddle"
+        },
+        {
+          "id": "D",
+          "text": "A flat plane"
+        }
+      ],
+      "answer": "C",
+      "category": "LA73: Bowls and saddles",
+      "explanation": "It goes up in one direction and down in another."
+    },
+    {
+      "id": "la73-q3",
+      "type": "multiple-choice",
+      "prompt": "Which axis of the ellipse belongs to the largest eigenvalue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shortest one"
+        },
+        {
+          "id": "B",
+          "text": "The longest one"
+        },
+        {
+          "id": "C",
+          "text": "The x-axis"
+        },
+        {
+          "id": "D",
+          "text": "None of them"
+        }
+      ],
+      "answer": "A",
+      "category": "LA73: Bowls and saddles",
+      "explanation": "It's steep in this direction, so the height is reached soon."
+    },
+    {
+      "id": "la73-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the largest value of a quadratic form on the unit circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The determinant"
+        },
+        {
+          "id": "B",
+          "text": "The largest eigenvalue"
+        },
+        {
+          "id": "C",
+          "text": "The largest number in the matrix"
+        },
+        {
+          "id": "D",
+          "text": "The trace"
+        }
+      ],
+      "answer": "B",
+      "category": "LA73: Bowls and saddles",
+      "explanation": "And the smallest value is the smallest eigenvalue."
+    },
+    {
+      "id": "la74-q1",
+      "type": "multiple-choice",
+      "prompt": "$`A\\vec{v} = \\lambda\\vec{v}`$. Which motion solves $`\\vec{x}\\,' = A\\vec{x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\lambda^t\\vec{v}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos(\\lambda t)\\vec{v}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{\\lambda t}\\vec{v}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\lambda t\\vec{v}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA74: Motion in its own directions",
+      "explanation": "On this line, it's as if there were only one quantity."
+    },
+    {
+      "id": "la74-q2",
+      "type": "multiple-choice",
+      "prompt": "When does everything in a flow come back to zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When all sizes are less than 1"
+        },
+        {
+          "id": "B",
+          "text": "When all real parts are negative"
+        },
+        {
+          "id": "C",
+          "text": "When the trace is 0"
+        },
+        {
+          "id": "D",
+          "text": "When all eigenvalues are real"
+        }
+      ],
+      "answer": "B",
+      "category": "LA74: Motion in its own directions",
+      "explanation": "$`e^{\\lambda t}`$ shrinks if the real part of $`\\lambda`$ is negative."
+    },
+    {
+      "id": "la74-q3",
+      "type": "multiple-choice",
+      "prompt": "The difference of the two rooms has the eigenvalue $`-3`$, and what they share has $`-1`$. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They cool down first, and then become equal"
+        },
+        {
+          "id": "B",
+          "text": "They get further and further apart"
+        },
+        {
+          "id": "C",
+          "text": "They become equal first, and then cool down"
+        },
+        {
+          "id": "D",
+          "text": "Both of them swing back and forth"
+        }
+      ],
+      "answer": "C",
+      "category": "LA74: Motion in its own directions",
+      "explanation": "The part with $`-3`$ fades three times as fast."
+    },
+    {
+      "id": "la74-q4",
+      "type": "multiple-choice",
+      "prompt": "An eigenvalue is $`-3`$. What does it mean in steps, and what in a flow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It dies out in both of them"
+        },
+        {
+          "id": "B",
+          "text": "It explodes in both of them"
+        },
+        {
+          "id": "C",
+          "text": "It explodes in steps, and dies out in a flow"
+        },
+        {
+          "id": "D",
+          "text": "It dies out in steps, and explodes in a flow"
+        }
+      ],
+      "answer": "C",
+      "category": "LA74: Motion in its own directions",
+      "explanation": "For steps, the size is compared with 1, and for a flow, the real part with 0."
+    },
+    {
+      "id": "la75-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a normal mode?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The place where a bridge stands still"
+        },
+        {
+          "id": "B",
+          "text": "A motion in which everything swings in one rhythm"
+        },
+        {
+          "id": "C",
+          "text": "The fastest motion that a bridge can take"
+        },
+        {
+          "id": "D",
+          "text": "A push that comes at the right moment"
+        }
+      ],
+      "answer": "B",
+      "category": "LA75: Why bridges swing",
+      "explanation": "It's an eigenvector, and every other motion is a mix of modes."
+    },
+    {
+      "id": "la75-q2",
+      "type": "multiple-choice",
+      "prompt": "A mode has the eigenvalue $`\\lambda`$. What's its $`\\omega`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{\\lambda}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\lambda`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\lambda^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi\\lambda`$"
+        }
+      ],
+      "answer": "A",
+      "category": "LA75: Why bridges swing",
+      "explanation": "$`\\cos(\\omega t)`$ has the second derivative $`-\\omega^2 \\cos(\\omega t)`$."
+    },
+    {
+      "id": "la75-q3",
+      "type": "multiple-choice",
+      "prompt": "What's resonance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two modes cancel each other"
+        },
+        {
+          "id": "B",
+          "text": "A bridge becomes stiffer in the wind"
+        },
+        {
+          "id": "C",
+          "text": "Pushes in the right rhythm add up"
+        },
+        {
+          "id": "D",
+          "text": "Sounds come back from a wall"
+        }
+      ],
+      "answer": "C",
+      "category": "LA75: Why bridges swing",
+      "explanation": "Pushes in any other rhythm cancel out."
+    },
+    {
+      "id": "la75-q4",
+      "type": "multiple-choice",
+      "prompt": "Which eigenvalues of $`K`$ do engineers look at first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The largest ones"
+        },
+        {
+          "id": "B",
+          "text": "The negative ones"
+        },
+        {
+          "id": "C",
+          "text": "The complex ones"
+        },
+        {
+          "id": "D",
+          "text": "The smallest ones"
+        }
+      ],
+      "answer": "D",
+      "category": "LA75: Why bridges swing",
+      "explanation": "Those are the slow modes, which people, wind and earthquakes can reach."
+    },
+    {
+      "id": "la76-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you divide in each step of the power method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the arrow turns faster to its goal"
+        },
+        {
+          "id": "B",
+          "text": "So that the numbers don't get too large or too small"
+        },
+        {
+          "id": "C",
+          "text": "So that the matrix gets an inverse"
+        },
+        {
+          "id": "D",
+          "text": "So that all the numbers become whole"
+        }
+      ],
+      "answer": "B",
+      "category": "LA76: Just keep multiplying",
+      "explanation": "The direction is all you need, and the factor shows the eigenvalue."
+    },
+    {
+      "id": "la76-q2",
+      "type": "multiple-choice",
+      "prompt": "How fast is the power method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rest shrinks by the second largest size divided by the largest"
+        },
+        {
+          "id": "B",
+          "text": "The rest shrinks to a half in each step, for every matrix"
+        },
+        {
+          "id": "C",
+          "text": "It needs as many steps as the matrix has rows"
+        },
+        {
+          "id": "D",
+          "text": "It's always finished after ten steps"
+        }
+      ],
+      "answer": "A",
+      "category": "LA76: Just keep multiplying",
+      "explanation": "If the two are nearly equal, it takes many steps."
+    },
+    {
+      "id": "la76-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the eigenvalue with the smallest size?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use the power method on $`A^{-1}`$"
+        },
+        {
+          "id": "B",
+          "text": "Use the power method on $`-A`$"
+        },
+        {
+          "id": "C",
+          "text": "Stop the power method early"
+        },
+        {
+          "id": "D",
+          "text": "Start with a very short arrow"
+        }
+      ],
+      "answer": "A",
+      "category": "LA76: Just keep multiplying",
+      "explanation": "The eigenvalues of $`A^{-1}`$ are $`\\frac{1}{\\lambda}`$, so the smallest one becomes the largest."
+    },
+    {
+      "id": "la76-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the QR algorithm do again and again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It solves the characteristic equation"
+        },
+        {
+          "id": "B",
+          "text": "It swaps two rows and two columns"
+        },
+        {
+          "id": "C",
+          "text": "It adds $`Q`$ and $`R`$"
+        },
+        {
+          "id": "D",
+          "text": "It splits $`A = QR`$ and multiplies $`RQ`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA76: Just keep multiplying",
+      "explanation": "The eigenvalues stay the same, and the numbers below the diagonal disappear."
+    },
+    {
+      "id": "la77-q1",
+      "type": "multiple-choice",
+      "prompt": "What does every matrix make of the unit circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An ellipse"
+        },
+        {
+          "id": "B",
+          "text": "Another circle"
+        },
+        {
+          "id": "C",
+          "text": "A square"
+        },
+        {
+          "id": "D",
+          "text": "A spiral"
+        }
+      ],
+      "answer": "A",
+      "category": "LA77: Turn, stretch, turn",
+      "explanation": "It can be a flat one, if a direction gets lost."
+    },
+    {
+      "id": "la77-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the singular values of $`A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the sizes of the eigenvalues of $`A`$"
+        },
+        {
+          "id": "B",
+          "text": "Take the squares of the diagonal of $`A`$"
+        },
+        {
+          "id": "C",
+          "text": "Take the roots of the eigenvalues of $`A^T A`$"
+        },
+        {
+          "id": "D",
+          "text": "Take the lengths of the rows of $`A`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA77: Turn, stretch, turn",
+      "explanation": "$`\\vec{x}^T A^T A\\vec{x}`$ is the square of the length of $`A\\vec{x}`$."
+    },
+    {
+      "id": "la77-q3",
+      "type": "multiple-choice",
+      "prompt": "For which matrices does the SVD work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For all of them"
+        },
+        {
+          "id": "B",
+          "text": "Only for square ones"
+        },
+        {
+          "id": "C",
+          "text": "Only for symmetric ones"
+        },
+        {
+          "id": "D",
+          "text": "Only for those with an inverse"
+        }
+      ],
+      "answer": "A",
+      "category": "LA77: Turn, stretch, turn",
+      "explanation": "Tall ones, flat ones, and ones that lose directions."
+    },
+    {
+      "id": "la77-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the condition number say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many steps a computer needs for the solution"
+        },
+        {
+          "id": "B",
+          "text": "How many solutions the system has"
+        },
+        {
+          "id": "C",
+          "text": "How many digits each number of the matrix has"
+        },
+        {
+          "id": "D",
+          "text": "How much an error can grow when you solve a system"
+        }
+      ],
+      "answer": "D",
+      "category": "LA77: Turn, stretch, turn",
+      "explanation": "It's the largest singular value divided by the smallest one."
+    },
+    {
+      "id": "la78-q1",
+      "type": "multiple-choice",
+      "prompt": "What does one piece $`\\sigma\\vec{u}\\vec{v}^T`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A matrix with the rank 1"
+        },
+        {
+          "id": "B",
+          "text": "A single number"
+        },
+        {
+          "id": "C",
+          "text": "A matrix with one row"
+        },
+        {
+          "id": "D",
+          "text": "A matrix full of zeros and ones"
+        }
+      ],
+      "answer": "A",
+      "category": "LA78: The best small picture",
+      "explanation": "It's a column times a row, so all its columns point in the same direction."
+    },
+    {
+      "id": "la78-q2",
+      "type": "multiple-choice",
+      "prompt": "You keep the $`k`$ largest singular values. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The best matrix with the rank $`k`$"
+        },
+        {
+          "id": "B",
+          "text": "The first $`k`$ columns of the matrix"
+        },
+        {
+          "id": "C",
+          "text": "The first $`k`$ rows and columns"
+        },
+        {
+          "id": "D",
+          "text": "A matrix with $`k`$ numbers in it"
+        }
+      ],
+      "answer": "A",
+      "category": "LA78: The best small picture",
+      "explanation": "No other matrix with this rank has smaller squares of the gaps."
+    },
+    {
+      "id": "la78-q3",
+      "type": "multiple-choice",
+      "prompt": "What do the squares of the gaps add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The largest singular value that you've kept"
+        },
+        {
+          "id": "B",
+          "text": "The number of pieces that you've left out"
+        },
+        {
+          "id": "C",
+          "text": "The squares of the singular values you've left out"
+        },
+        {
+          "id": "D",
+          "text": "The product of all the singular values"
+        }
+      ],
+      "answer": "C",
+      "category": "LA78: The best small picture",
+      "explanation": "So you know the error before you calculate the picture."
+    },
+    {
+      "id": "la78-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can you store a photo with few pieces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its dots are all the same"
+        },
+        {
+          "id": "B",
+          "text": "Its numbers are all positive"
+        },
+        {
+          "id": "C",
+          "text": "Its singular values fall quickly"
+        },
+        {
+          "id": "D",
+          "text": "It has as many rows as columns"
+        }
+      ],
+      "answer": "C",
+      "category": "LA78: The best small picture",
+      "explanation": "Neighboring dots are alike, so a few pieces hold nearly everything."
+    },
+    {
+      "id": "la79-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do first in PCA?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sort the rows by their size"
+        },
+        {
+          "id": "B",
+          "text": "Throw away the smallest column"
+        },
+        {
+          "id": "C",
+          "text": "Take away the mean of each column"
+        },
+        {
+          "id": "D",
+          "text": "Draw the best line for $`y`$"
+        }
+      ],
+      "answer": "C",
+      "category": "LA79: The widest direction",
+      "explanation": "The directions are measured from the middle of the data."
+    },
+    {
+      "id": "la79-q2",
+      "type": "multiple-choice",
+      "prompt": "Which direction shows the most differences in the data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The column with the largest number in it"
+        },
+        {
+          "id": "B",
+          "text": "The direction from the origin to the mean"
+        },
+        {
+          "id": "C",
+          "text": "The eigenvector for the largest eigenvalue of $`C`$"
+        },
+        {
+          "id": "D",
+          "text": "The eigenvector for the eigenvalue 0"
+        }
+      ],
+      "answer": "C",
+      "category": "LA79: The widest direction",
+      "explanation": "The variance along $`\\vec{w}`$ is $`\\vec{w}^T C\\vec{w}`$, and it's largest there."
+    },
+    {
+      "id": "la79-q3",
+      "type": "multiple-choice",
+      "prompt": "When should you divide each column by its standard deviation first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When there are more than two columns"
+        },
+        {
+          "id": "B",
+          "text": "When the columns have different units"
+        },
+        {
+          "id": "C",
+          "text": "When the mean isn't 0"
+        },
+        {
+          "id": "D",
+          "text": "Always, or the directions aren't perpendicular"
+        }
+      ],
+      "answer": "B",
+      "category": "LA79: The widest direction",
+      "explanation": "Otherwise, the column with the largest numbers wins, and it means nothing."
+    },
+    {
+      "id": "la79-q4",
+      "type": "multiple-choice",
+      "prompt": "How does the first direction differ from the best line for $`y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It always goes through the origin"
+        },
+        {
+          "id": "B",
+          "text": "It measures the gaps straight up"
+        },
+        {
+          "id": "C",
+          "text": "It measures the gaps perpendicular to the line"
+        },
+        {
+          "id": "D",
+          "text": "It uses only the first column"
+        }
+      ],
+      "answer": "C",
+      "category": "LA79: The widest direction",
+      "explanation": "PCA treats all the columns the same. The best line wants to predict $`y`$."
     }
   ]
 }

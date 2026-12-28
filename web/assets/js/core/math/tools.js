@@ -31,6 +31,7 @@ import * as sa from './samples.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
 import * as sn from './spans.js';
+import * as st from './stretches.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -1609,20 +1610,6 @@ const gradient = (e, names) => mx.vector(names).map((x) => simplify(ca.diff(expr
 
 // --- matrices and vectors ---------------------------------------------------
 
-function eigenTool(m) {
-  const found = mx.eigen(m);
-  if (!found.length) return new Answer(['word', 'none'], { note: 'This matrix has no real eigenvalues.' });
-  return new Answer(
-    found.map((f) => f[0]),
-    {
-      table: {
-        head: ['value', 'times', 'vectors'],
-        rows: found.map(([v, k, vs]) => [String(v), String(k), vs.map(say).join('; ') || '-']),
-      },
-    },
-  );
-}
-
 /** Vectors one after the other, or in one more pair of brackets. */
 const several = (vs) => (vs.length === 1 && isGrid(vs[0]) ? vs[0] : vs);
 
@@ -2083,7 +2070,17 @@ const RUN = {
   inbasis: (m, vs) => explained(bs.inBasis(m, vs)),
   cr: (m) => explained(bs.needed(m)),
   interpolate: (...points) => explained(bs.through(several(points))),
-  eigen: eigenTool,
+  eigen: (m) => explained(st.eigen(m)),
+  diagonalize: (m) => explained(st.diagonalize(m)),
+  matpower: (m, n) => explained(st.matpower(m, n)),
+  powermethod: (...parts) => explained(st.powermethod(...parts)),
+  steady: (m) => explained(st.steady(m)),
+  dsystem: (m, v) => explained(st.dsystem(m, v)),
+  spectral: (m) => explained(st.spectral(m)),
+  quadform: (e) => explained(st.quadform(e)),
+  svd: (m) => explained(st.svd(m)),
+  lowrank: (m, k) => explained(st.lowrank(m, k)),
+  pca: (...points) => explained(st.pca(several(points))),
   charpoly: (m) => mx.charpoly(m),
   trace: (m) => simplify(add(...mx.check(m, true).map((r, i) => r[i]))),
   identity: (n) => mx.identity(small(n)),

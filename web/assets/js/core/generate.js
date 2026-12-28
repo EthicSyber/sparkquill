@@ -9295,6 +9295,666 @@ function prpTowers(rng) {
   return vector(ask, [x, y], withoutRows(near, [x, y]), `Take the first equation away from the others: ${one} and ${two}.`);
 }
 
+/** Two directions in the plane whose matrix has the determinant 1 or -1, so everything stays whole. */
+// prettier-ignore
+const WHOLE_WAYS = [
+  [[1, 1], [1, 2]], [[1, 1], [2, 1]], [[1, 0], [1, 1]], [[2, 1], [1, 1]], [[1, 2], [1, 3]], [[2, 1], [3, 1]], [[1, -1], [2, -1]], [[1, -1], [1, -2]], [[1, 2], [0, 1]], [[3, 2], [1, 1]],
+  [[1, 3], [1, 2]], [[2, 3], [1, 1]], [[1, -2], [0, 1]], [[3, 1], [2, 1]],
+];
+const EIGEN = '\\lambda';
+const OMEGA = '\\omega';
+
+/** The matrix that stretches `u` by `p` and `v` by `q`. */
+function stretching(u, v, p, q) {
+  const d = u[0] * v[1] - u[1] * v[0];
+  // prettier-ignore
+  return [
+    [d * (p * u[0] * v[1] - q * v[0] * u[1]) + 0, d * u[0] * v[0] * (q - p) + 0],
+    [d * u[1] * v[1] * (p - q) + 0, d * (q * v[1] * u[0] - p * u[1] * v[0]) + 0],
+  ];
+}
+
+/** Two directions and two different factors for them. */
+function twoStretches(rng, most) {
+  const [u, v] = rng.pick(WHOLE_WAYS);
+  const p = nonzero(rng, -most, most);
+  const q = nonzero(rng, -most, most - 1);
+  return [u, v, p, q < p ? q : q + 1 || 1];
+}
+
+/** A factor at the start of a mix: nothing for 1, a minus for -1. */
+const firstPart = (k) => (k === 1 ? '' : k === -1 ? '-' : `${k} ${DOT} `);
+const signedTail = (k) => `${k < 0 ? '-' : '+'} ${abs(k)}`;
+const sumOfSquares = (sizes) => sizes.map((s) => `${s}^2`).join(' + ');
+
+function eigOwn(rng) {
+  const [u, v, p, q] = twoStretches(rng, 6);
+  const m = stretching(u, v, p, q);
+  const w = times(rng.pick([1, 1, 2, -1]), u);
+  const why = `The matrix sends it to ${f(vecOf(times(p, w)))}, and that's ${p} times the vector.`;
+  return length(`${f(vecOf(w))} is an eigenvector of ${f(gridTex(m))}. What's its eigenvalue?`, p, without([q, -p, p + q, p * q, m[0][0]], p), why);
+}
+
+function eigMix(rng) {
+  const [u, v, p, q] = twoStretches(rng, 5);
+  const [c, d] = someRow(rng, 2, 4);
+  const [w, right] = [mixed(c, u, d, v), mixed(c * p, u, d * q, v)];
+  const shown = f(`${vecOf(w)} = ${firstPart(c)}${vecOf(u)} ${plusPart(d, vecOf(v))}`);
+  const ask = `A machine stretches ${f(vecOf(u))} by ${p} and ${f(vecOf(v))} by ${q}. What does it make of ${shown}?`;
+  const why = `Stretch each part by its own number: ${f(`${firstPart(c * p)}${vecOf(u)} ${plusPart(d * q, vecOf(v))}`)}.`;
+  return vector(ask, right, withoutRows([mixed(c * q, u, d * p, v), times(p, w), times(q, w), mixed(p, u, q, v)], right), why);
+}
+
+function eigPoly(rng) {
+  const m = [someRow(rng, 2, 7), someRow(rng, 2, 7)];
+  const [[a, b], [c, d]] = m;
+  const [total, product] = [a + d, a * d - b * c];
+  const right = [-total + 0, product];
+  const ask = `For ${f(`A = ${gridTex(m)}`)}, ${f(`\\det(A - ${EIGEN} I)`)} is ${f(`${EIGEN}^2 + b${EIGEN} + c`)}. What's ${f('(b, c)')}?`;
+  const why = `The trace is ${total}, and it comes with a minus. The determinant is ${product}.`;
+  const near = [
+    [total, product],
+    [product, -total],
+    [-total, a * d + b * c],
+    [total, -product],
+  ];
+  return vector(ask, right, withoutRows(near, right), why);
+}
+
+function eigLarger(rng) {
+  const [u, v, p, q] = twoStretches(rng, 6);
+  const [m, right, least] = [stretching(u, v, p, q), Math.max(p, q), Math.min(p, q)];
+  const why = `The sum is ${p + q} and the product is ${p * q}, so the eigenvalues are ${p} and ${q}.`;
+  const near = [least, p + q, -least, Math.max(m[0][0], m[1][1]), p * q];
+  return length(`What's the larger eigenvalue of ${f(gridTex(m))}?`, right, without(near, right), why);
+}
+
+function eigOther(rng) {
+  const [u, v, p, q] = twoStretches(rng, 9);
+  const m = stretching(u, v, p, q);
+  const why = `The eigenvalues add up to the trace: ${f(`${m[0][0]} ${signedTail(m[1][1])} = ${p + q}`)}.`;
+  return length(`One eigenvalue of ${f(gridTex(m))} is ${p}. What's the other one?`, q, without([-q, p + q, p * q, q + 1, m[1][1]], q), why);
+}
+
+function eigSum(rng) {
+  const [p, q] = [rng.int(3, 12), nonzero(rng, -8, 2)];
+  const [one, two] = [f(`${p} ${signedTail(q)} = ${p + q}`), f(`${p} ${DOT} ${inBrackets(q)} = ${p * q}`)];
+  const ask = `A 2 × 2 matrix has the trace ${p + q} and the determinant ${p * q}. What's its larger eigenvalue?`;
+  return length(ask, p, without([q, -q, p + q, p + 1, p - 1], p), `Which two numbers have this sum and this product? ${one} and ${two}.`);
+}
+
+function eigTriangle(rng) {
+  const own = someRow(rng, 3, 9);
+  const [a, b, c] = own;
+  const [p, q, r] = someRow(rng, 3, 9);
+  const m = rng.int(0, 1)
+    ? [
+        [a, 0, 0],
+        [p, b, 0],
+        [q, r, c],
+      ]
+    : [
+        [a, p, q],
+        [0, b, r],
+        [0, 0, c],
+      ];
+  const right = Math.max(...own);
+  const near = [Math.min(...own), totalOf(own), Math.max(p, q, r), [...own].sort((x, y) => x - y)[1], a * b * c];
+  const why = `It's a triangle, so the eigenvalues stand on the diagonal: ${a}, ${b} and ${c}.`;
+  return length(`What's the largest eigenvalue of ${f(gridTex(m))}?`, right, without(near, right), why);
+}
+
+function eigSecond(rng) {
+  const [u, v, p, q] = twoStretches(rng, 5);
+  const m = stretching(u, v, p, q);
+  const k = rng.pick([1, 2, 3]);
+  const [x, right] = [k * u[0], k * u[1]];
+  const top = [m[0][0] - p, m[0][1]];
+  const line = top.some(Boolean) ? top : [m[1][0], m[1][1] - p];
+  const ask = `${p} is an eigenvalue of ${f(gridTex(m))}. For which ${f('y')} is ${f(`(${x}, y)`)} an eigenvector for it?`;
+  const why = `Take ${p} away on the diagonal. Then ${f(`${vecOf(line)} ${DOT} (${x}, y)`)} has to be 0.`;
+  return length(ask, right, without([-right + 0, k * v[1], x, right + k, right - k], right), why);
+}
+
+function eigRebuild(rng) {
+  const [u, v, p, q] = twoStretches(rng, 5);
+  const right = stretching(u, v, p, q);
+  const ask = `A machine stretches ${f(vecOf(u))} by ${p} and ${f(vecOf(v))} by ${q}. What's its matrix?`;
+  const near = [
+    stretching(u, v, q, p),
+    [
+      [p, 0],
+      [0, q],
+    ],
+    flipped(right),
+    [
+      [p * u[0], q * v[0]],
+      [p * u[1], q * v[1]],
+    ],
+  ];
+  const why = `It's ${f('PDP^{-1}')} with ${f(`P = ${gridTex(flipped([u, v]))}`)} and ${f(
+    `D = ${gridTex([
+      [p, 0],
+      [0, q],
+    ])}`,
+  )}.`;
+  return tables(ask, right, near, why);
+}
+
+function eigDet(rng) {
+  const [a, b, c] = someRow(rng, 3, 6);
+  const right = a * b * c;
+  const ask = `A 3 × 3 matrix has the eigenvalues ${a}, ${b} and ${c}. What's its determinant?`;
+  const why = `It's the product of the eigenvalues: ${f(`${a} ${DOT} ${inBrackets(b)} ${DOT} ${inBrackets(c)} = ${right}`)}.`;
+  return length(ask, right, without([a + b + c, -right, a * b, b * c, right + a], right), why);
+}
+
+function eigAgain(rng) {
+  const [first, n] = [nonzero(rng, -5, 5), rng.int(2, 4)];
+  const p = abs(first) === 1 ? 6 * first : first;
+  const right = p ** n;
+  const ask = `${f(`A\\vec{v} = ${p}\\vec{v}`)}. By which number does ${f(`A^${n}`)} stretch ${f('\\vec{v}')}?`;
+  const why = `Each use multiplies by ${p}: ${f(`${inBrackets(p)}^${n} = ${right}`)}.`;
+  return length(ask, right, without([n * p, -right, p, p ** (n - 1), p + n], right), why);
+}
+
+function eigSteps(rng) {
+  const [u, v] = rng.pick(WHOLE_WAYS);
+  // prettier-ignore
+  const [p, q] = rng.pick([[2, 1], [3, 1], [2, -1], [3, -1], [3, 2], [1, 2], [-1, 2], [-2, 1], [1, -2], [4, 1], [1, 0], [2, 0]]);
+  const n = rng.int(3, 4);
+  const [c, d] = someRow(rng, 2, 3);
+  const [w, right] = [mixed(c, u, d, v), mixed(c * p ** n, u, d * q ** n, v)];
+  const shown = f(`${vecOf(w)} = ${firstPart(c)}${vecOf(u)} ${plusPart(d, vecOf(v))}`);
+  const ask = `${f('A')} stretches ${f(vecOf(u))} by ${p} and ${f(vecOf(v))} by ${q}, and ${shown}. What's ${f(`A^${n}${vecOf(w)}`)}?`;
+  const [one, two] = [p, q].map((k) => f(`${inBrackets(k)}^${n} = ${k ** n}`));
+  const why = `The powers are ${one} and ${two}. Multiply each part by its own one, and add.`;
+  const near = [mixed(c * q ** n, u, d * p ** n, v), mixed(c * p * n, u, d * q * n, v), mixed(c * p, u, d * q, v), times(p ** n, w)];
+  return vector(ask, right, withoutRows(near, right), why);
+}
+
+function eigSequence(rng) {
+  const [p, q] = [rng.int(2, 7), nonzero(rng, -6, 1)];
+  const [b, c] = [p + q, -p * q];
+  const rule = b ? `${lead(b)}a_n${tailTerm(c, 'a_{n-1}')}` : `${inFront(c)}a_{n-1}`;
+  const square = b ? `${EIGEN}^2 = ${lead(b)}${EIGEN}${tailTerm(c, '')}` : `${EIGEN}^2 = ${c}`;
+  const ask = `A sequence follows ${f(`a_{n+1} = ${rule}`)}. What's its larger eigenvalue?`;
+  return length(ask, p, without([q, b, c, p + 1, -p], p), `${f(square)} has the solutions ${p} and ${q}.`);
+}
+
+function eigWeights(rng) {
+  const [p, q] = rng.pick([
+    [2, -1],
+    [3, 1],
+    [3, -1],
+    [2, 1],
+    [3, 2],
+    [4, 1],
+    [5, 2],
+    [4, -1],
+    [3, -2],
+  ]);
+  const right = someRow(rng, 2, 5);
+  const [c, d] = right;
+  const [start, following] = [c + d, c * p + d * q];
+  const form = f(`a_n = c ${DOT} ${inBrackets(p)}^n + d ${DOT} ${inBrackets(q)}^n`);
+  const ask = `A sequence has the form ${form}. It starts with ${f(`a_0 = ${start}`)} and ${f(`a_1 = ${following}`)}. What's ${f('(c, d)')}?`;
+  const why = `Solve ${f(`c + d = ${start}`)} and ${f(`${p}c${tailTerm(q, 'd')} = ${following}`)}.`;
+  return vector(
+    ask,
+    right,
+    withoutRows(
+      [
+        [d, c],
+        [start, following],
+        [-c, -d],
+        [following, start],
+      ],
+      right,
+    ),
+    why,
+  );
+}
+
+/** Percent that leave each of two places, and how many things there are, so that the end comes out whole. */
+// prettier-ignore
+const SHARED_MOVES = [[10, 20, 30], [20, 30, 50], [10, 40, 50], [30, 10, 40], [20, 40, 60], [5, 15, 80], [10, 30, 80], [25, 15, 40], [20, 5, 100], [40, 10, 100], [15, 45, 80], [30, 20, 100], [12, 8, 100], [6, 14, 60]];
+
+function eigSettle(rng) {
+  const [a, b, few] = rng.pick(SHARED_MOVES);
+  const whole = few * rng.int(1, 5);
+  const right = (whole * b) / (a + b);
+  const ask = `A town has ${whole} bikes. Every day, ${a}% of the bikes at A go to B, and ${b}% of those at B go to A. How many are at A in the long run?`;
+  const why = `As many leave as come, so ${a} times the bikes at A is ${b} times the bikes at B. That's a share of ${f(frac(b, a + b))}.`;
+  const near = [whole - right, Math.floor(whole / 2), Math.floor((whole * b) / 100), right + 1, whole];
+  return length(ask, right, without(near, right), why);
+}
+
+function eigLeft(rng) {
+  const [a, b] = [rng.int(3, 40), rng.int(3, 40)];
+  const right = 100 - a - b;
+  const moves = `Every day, ${a}% of the bikes at A go to B, and ${b}% of those at B go to A.`;
+  const sum = `The eigenvalues add up to the trace, ${100 - a}% and ${100 - b}% together, and one of them is 100%.`;
+  const ask = `${moves} How many percent of the distance to the steady state are left after one day?`;
+  return length(ask, right, without([a + b, 100 - a, 100 - b, abs(a - b), 100], right), `${sum} So the other one is ${right}%.`);
+}
+
+function eigDay(rng) {
+  const [a, b] = [10 * rng.int(1, 5), 10 * rng.int(1, 5)];
+  const [x, y] = [10 * rng.int(1, 12), 10 * rng.int(1, 12)];
+  const [leave, come] = [(a * x) / 100, (b * y) / 100];
+  const right = [x - leave + come, y + leave - come];
+  const moves = `Every day, ${a}% of the bikes at A go to B, and ${b}% of those at B go to A.`;
+  const near = [
+    [x - leave, y - come],
+    [right[1], right[0]],
+    [x + leave - come, y - leave + come],
+    [x, y],
+  ];
+  const why = `${leave} go from A to B, and ${come} from B to A.`;
+  return vector(`${moves} Today, there are ${x} at A and ${y} at B. How many are there tomorrow?`, right, withoutRows(near, right), why);
+}
+
+function eigVotes(rng) {
+  const [m, n] = [rng.int(2, 5), rng.int(2, 5)];
+  const [a, b] = [rng.int(2, 7), rng.int(2, 7)];
+  const [right, all] = [a + b, a * m + b * n];
+  const pages = `Page A has ${a * m}% of all visits and links to ${m} pages. Page B has ${b * n}% and links to ${n} pages.`;
+  const ask = `${pages} C is linked from both, and from nowhere else. How many percent does C get, without random jumps?`;
+  const why = `Each page shares its visits among its links: ${f(`${over(a * m, m)} + ${over(b * n, n)} = ${right}`)}.`;
+  return length(ask, right, without([all, Math.max(a, b), right + 1, a * m, Math.floor(all / 2)], right), why);
+}
+
+function eigStretch(rng) {
+  const [p, q, h] = rng.pick(EVEN_LENGTHS.slice(0, 5));
+  const k = rng.int(1, 3);
+  const [a, b, right] = [k * p, k * q * rng.pick([-1, 1]), k * h];
+  const ask = `${f(
+    gridTex([
+      [a, -b],
+      [b, a],
+    ]),
+  )} turns every arrow and stretches it. By which factor does it stretch?`;
+  const why = `The eigenvalues are ${f(`${a} \\pm ${abs(b)}i`)}, and their size is ${f(`${ROOT}{${a * a} + ${b * b}} = ${right}`)}.`;
+  return length(ask, right, without([a + abs(b), right * right, a, abs(b), right + 1], right), why);
+}
+
+function eigComplex(rng) {
+  const right = [rng.int(-6, 6), rng.int(1, 6)];
+  const [a, b] = right;
+  const [total, product] = [2 * a, a * a + b * b];
+  const start = `A real 2 × 2 matrix has the trace ${total} and the determinant ${product}.`;
+  const ask = `${start} Its eigenvalues are ${f('a \\pm bi')} with a positive ${f('b')}. What's ${f('(a, b)')}?`;
+  const why = `${f('a')} is half of the trace, and ${f(`a^2 + b^2 = ${product}`)}.`;
+  return vector(
+    ask,
+    right,
+    withoutRows(
+      [
+        [total, b],
+        [a, b * b],
+        [b, a],
+        [-a, b],
+      ],
+      right,
+    ),
+    why,
+  );
+}
+
+function eigSpring(rng) {
+  const [p, next] = [rng.int(1, 5), rng.int(1, 5)];
+  const q = p === next ? next + 5 : next;
+  const right = -Math.min(p, q);
+  const start = `A spring with a brake follows ${f(`x'' = -${inFront(p * q)}x - ${p + q}x'`)}.`;
+  const ask = `${start} Its matrix is ${f(
+    gridTex([
+      [0, 1],
+      [-p * q, -p - q],
+    ]),
+  )}. What's the larger eigenvalue?`;
+  const square = f(`${EIGEN}^2 + ${p + q}${EIGEN} + ${p * q} = 0`);
+  const why = `${square} has the solutions ${-p} and ${-q}. Both are negative, so the spring comes to rest.`;
+  return length(ask, right, without([-Math.max(p, q), -right, -p - q, right - 1, -p * q], right), why);
+}
+
+function eigSwing(rng) {
+  const [r, b] = [rng.int(1, 6), rng.int(1, 9)];
+  const a = r * r + b;
+  const start = `Two weights on springs follow ${f("\\vec{x}'' = -K\\vec{x}")} with ${f(
+    `K = ${gridTex([
+      [a, -b],
+      [-b, a],
+    ])}`,
+  )}.`;
+  const ask = `${start} In the slow mode, both move together, along ${f('(1, 1)')}. What's its ${f(OMEGA)}?`;
+  const why = `${f('(1, 1)')} has the eigenvalue ${f(`${a} - ${b} = ${r * r}`)}, and ${f(OMEGA)} is the root of it.`;
+  return length(ask, r, without([r * r, a, a + b, b, r + 1], r), why);
+}
+
+function eigShrink(rng) {
+  const [p, q, r, s] = [rng.int(5, 12), rng.int(3, 4), rng.pick([-2, -1, 1, 2]), rng.pick([-1, 1])];
+  const start = `A matrix has the eigenvalues ${s * p}, ${-s * q} and ${r}.`;
+  const small = abs(r);
+  return {
+    prompt: `${start} By which factor does the unwanted rest shrink in each step of the power method, in the long run?`,
+    right: f(frac(q, p)),
+    accept: [slash(q, p)],
+    match: 'math',
+    wrong: without([frac(p, q), frac(small, p), frac(small, q), frac(1, p)], frac(q, p)).map(f),
+    more: [1, 2, 3].map((k) => f(frac(q, p + k))),
+    why: `The largest size is ${p} and the second largest ${q}, so it's ${f(over(q, p))}.`,
+  };
+}
+
+function eigTarget(rng) {
+  const [a, b, c, first] = [rng.int(-6, -1), rng.int(1, 4), rng.int(5, 9), nonzero(rng, -9, 12)];
+  const s = 2 * first === a + c ? first + 1 : first;
+  const right = c - s < s - a ? a : c;
+  const machine = abs(s) > 1 ? `A ${signedTail(-s)}I` : `A ${s > 0 ? '-' : '+'} I`;
+  const start = `${f('A')} has the eigenvalues ${a}, ${b} and ${c}. You use the power method with ${f(machine)}.`;
+  const why = `The new eigenvalues are ${a - s}, ${b - s} and ${c - s}, and ${right - s} has the largest size.`;
+  return length(`${start} Which eigenvalue of ${f('A')} does it lead to?`, right, without([a, b, c, right - s, s], right), why);
+}
+
+function eigPartner(rng) {
+  const [a, b, k] = [rng.int(1, 9), nonzero(rng, -9, 9), rng.pick([1, 1, 2])];
+  const right = -k * a;
+  const ask = `${f(vecOf([a, b]))} is an eigenvector of a symmetric matrix, and ${f(`(${k * b}, k)`)} is one for another eigenvalue. What's ${f('k')}?`;
+  const why = `The directions are perpendicular, so ${f(`${a} ${DOT} ${inBrackets(k * b)}${tailTerm(b, 'k')} = 0`)}.`;
+  return length(ask, right, without([-right, k * b, a, -b, right - 1], right), why);
+}
+
+function eigSymmetric(rng) {
+  const [a, b] = [rng.int(-6, 6), nonzero(rng, -6, 6)];
+  const [p, q] = [a + b, a - b];
+  const ask = `A symmetric matrix stretches ${f('(1, 1)')} by ${p} and ${f('(1, -1)')} by ${q}. What's the matrix?`;
+  const near = [
+    [
+      [p, 0],
+      [0, q],
+    ],
+    [
+      [a, -b],
+      [-b, a],
+    ],
+    [
+      [p, q],
+      [q, p],
+    ],
+    [
+      [b, a],
+      [a, b],
+    ],
+  ];
+  const why = `The diagonal is half of the sum, ${a}, and the other two numbers are half of the difference, ${b}.`;
+  return tables(
+    ask,
+    [
+      [a, b],
+      [b, a],
+    ],
+    near,
+    why,
+  );
+}
+
+/** `ax^2 + bxy + cy^2`, and a isn't 0. */
+const formOf = (a, b, c) => `${lead(a)}x^2${tailTerm(b, 'xy')}${tailTerm(c, 'y^2')}`;
+
+function eigForm(rng) {
+  const [a, b, c] = someRow(rng, 3, 8);
+  const near = [
+    [
+      [a, 2 * b],
+      [2 * b, c],
+    ],
+    [
+      [a, 2 * b],
+      [0, c],
+    ],
+    [
+      [c, b],
+      [b, a],
+    ],
+    [
+      [a, -b],
+      [-b, c],
+    ],
+  ];
+  const why = `The squares go on the diagonal, and ${2 * b} is split into two halves.`;
+  return tables(
+    `What's the symmetric matrix of ${f(formOf(a, 2 * b, c))}?`,
+    [
+      [a, b],
+      [b, c],
+    ],
+    near,
+    why,
+  );
+}
+
+function eigValue(rng) {
+  const [[a, b, c], [x, y]] = [someRow(rng, 3, 6), someRow(rng, 2, 4)];
+  const [one, two, three] = [a * x * x, 2 * b * x * y, c * y * y];
+  const right = one + two + three;
+  const ask = `What's ${f('\\vec{x}^T S \\vec{x}')} for ${f(
+    `S = ${gridTex([
+      [a, b],
+      [b, c],
+    ])}`,
+  )} and ${f(`\\vec{x} = ${vecOf([x, y])}`)}?`;
+  const why = `It's ${f(formOf(a, 2 * b, c))}, so ${f(`${one} ${signedTail(two)} ${signedTail(three)} = ${right}`)}.`;
+  return length(ask, right, without([one + b * x * y + three, one + three, a * x + 2 * b + c * y, -right + 0, right + 2], right), why);
+}
+
+function eigMost(rng) {
+  const [a, b] = someRow(rng, 2, 9);
+  const least = rng.int(0, 1);
+  const right = least ? a - abs(b) : a + abs(b);
+  const ask = `What's the **${least ? 'smallest' : 'largest'}** value of ${f(formOf(a, 2 * b, a))} on the unit circle?`;
+  const start = `The matrix is ${f(
+    gridTex([
+      [a, b],
+      [b, a],
+    ]),
+  )}, with the eigenvalues ${a + b} and ${a - b}.`;
+  const near = [2 * a - right, a, 2 * a + 2 * b, a + 2 * b, b];
+  return length(ask, right, without(near, right), `${start} The values on the unit circle lie between them.`);
+}
+
+function eigFloor(rng) {
+  const [m, n] = [rng.int(1, 7), rng.int(1, 7)];
+  const right = 2 * m * n;
+  const shown = f(`${inFront(m * m)}x^2 + kxy + ${inFront(n * n)}y^2`);
+  const ask = `For which positive ${f('k')} is ${shown} a valley with a flat floor, so that one eigenvalue is 0?`;
+  const why = `Then it's ${f(`(${inFront(m)}x + ${inFront(n)}y)^2`)}, and the mixed term of this square is ${f(`${right}xy`)}.`;
+  return length(ask, right, without([m * n, m * m * n * n, m * m + n * n, m + n, right + 2], right), why);
+}
+
+function eigAxis(rng) {
+  const [p, first, r] = [rng.int(2, 9), rng.int(1, 6), rng.int(1, 6)];
+  const q = p === first ? first + 1 : first;
+  const whole = q * r * r;
+  const shown = f(`${p}u^2 + ${inFront(q)}v^2 = ${whole}`);
+  const ask = `In its own directions, an ellipse is ${shown}. How long is its half axis along the ${f('v')} direction?`;
+  return length(ask, r, without([r * r, whole, q, 2 * r, r + 1], r), `With ${f('u = 0')}, you get ${f(`v^2 = ${over(whole, q)} = ${r * r}`)}.`);
+}
+
+function eigSigma(rng) {
+  const [p, q, h] = rng.pick(EVEN_LENGTHS.slice(0, 3));
+  const [a, first] = [rng.int(1, 4), rng.int(1, 4)];
+  const b = a === first ? first + 1 : first;
+  const s = rng.pick([-1, 1]);
+  const [m, right] = [
+    [
+      [a * p, -s * b * q],
+      [a * q, s * b * p],
+    ],
+    h * Math.max(a, b),
+  ];
+  const ask = `The columns of ${f(gridTex(m))} are perpendicular. What's its largest singular value?`;
+  const square = f(
+    gridTex([
+      [a * a * h * h, 0],
+      [0, b * b * h * h],
+    ]),
+  );
+  const why = `${f('A^T A')} is ${square}. So the singular values are the lengths of the columns, ${a * h} and ${b * h}.`;
+  return length(ask, right, without([h * Math.min(a, b), right * right, Math.max(a, b) * Math.max(p, q), h * (a + b), h], right), why);
+}
+
+function eigCondition(rng) {
+  const [b, right] = [rng.int(2, 9), rng.int(2, 12)];
+  const [a, s] = [b * right, rng.pick([-1, 1])];
+  const m = rng.int(0, 1)
+    ? [
+        [a, 0],
+        [0, s * b],
+      ]
+    : [
+        [s * b, 0],
+        [0, a],
+      ];
+  const ask = `What's the condition number of ${f(gridTex(m))}, the largest singular value divided by the smallest one?`;
+  const why = `The singular values are ${a} and ${b}, because they're never negative: ${f(`${over(a, b)} = ${right}`)}.`;
+  return length(ask, right, without([-right, a, a - b, a * b, right + 1], right), why);
+}
+
+function eigSquares(rng) {
+  const sizes = [rng.int(5, 12), rng.int(3, 5), rng.int(1, 3)];
+  const [a, b, c] = sizes;
+  const right = dotOf(sizes, sizes);
+  const ask = `A matrix has the singular values ${a}, ${b} and ${c}. What do the squares of all its numbers add up to?`;
+  const why = `To the squares of the singular values: ${f(`${sumOfSquares(sizes)} = ${right}`)}.`;
+  return length(ask, right, without([totalOf(sizes), totalOf(sizes) ** 2, a * a, a * b * c, right + 2], right), why);
+}
+
+function eigGap(rng) {
+  const sizes = [rng.int(9, 15), rng.int(6, 9), rng.int(3, 6), rng.int(1, 3)];
+  const [a, b, c, d] = sizes;
+  const k = rng.int(1, 3);
+  const [kept, rest] = [sizes.slice(0, k), sizes.slice(k)];
+  const right = dotOf(rest, rest);
+  const start = `A matrix has the singular values ${a}, ${b}, ${c} and ${d}. You take the best matrix with the rank ${k}.`;
+  const why = `To the squares of the ones that you left out: ${f(`${sumOfSquares(rest)} = ${right}`)}.`;
+  const near = [dotOf(kept, kept), totalOf(rest), k < 3 ? rest[0] ** 2 : d, right + c * c, right + 1];
+  return length(`${start} What do the squares of the gaps add up to?`, right, without(near, right), why);
+}
+
+/** Singular values whose first piece holds a whole percentage. */
+// prettier-ignore
+const WHOLE_SHARES = [[3, 1], [2, 1], [7, 1], [6, 3], [6, 2], [8, 4], [5, 4, 3], [8, 4, 4, 2], [7, 5, 5, 1], [9, 3, 3, 1], [4, 2, 2, 1], [7, 4, 4, 4, 1, 1, 1], [12, 4], [9, 3]];
+
+function eigShare(rng) {
+  const sizes = rng.pick(WHOLE_SHARES);
+  const [first, whole] = [sizes[0], dotOf(sizes, sizes)];
+  const right = (100 * first ** 2) / whole;
+  const names = `${sizes.slice(0, -1).join(', ')} and ${sizes.at(-1)}`;
+  const ask = `A matrix has the singular values ${names}. How many percent of the sum of all squares does the first piece keep?`;
+  const why = `It's ${f(over(first ** 2, whole))}, with ${f(`${sumOfSquares(sizes)} = ${whole}`)} at the bottom.`;
+  const near = [100 - right, Math.floor((100 * first) / totalOf(sizes)), 100, right + 5, right - 5];
+  return length(ask, right, without(near, right), why);
+}
+
+function eigPieces(rng) {
+  const [k, m, n] = [rng.int(2, 9) * 5, rng.int(3, 20) * 100, rng.int(3, 20) * 100];
+  const right = k * (m + n + 1);
+  const start = `You store a photo with ${m} × ${n} dots as ${k} pieces, each with a column, a row and a singular value.`;
+  const why = `${f(`${k} ${DOT} (${m} + ${n} + 1) = ${right}`)}, instead of ${m * n}.`;
+  return length(`${start} How many numbers is that?`, right, without([m * n, k * (m + n), k * m * n, m + n + k, k * m + n], right), why);
+}
+
+function eigPiece(rng) {
+  const [[a, b], [c, d]] = [someRow(rng, 2, 6), someRow(rng, 2, 6)];
+  const ask = `What's the column ${f(vecOf([a, b]))} times the row ${f(vecOf([c, d]))}, as a matrix of rank 1?`;
+  const near = [
+    [
+      [a * c, b * c],
+      [a * d, b * d],
+    ],
+    [
+      [a * c, 0],
+      [0, b * d],
+    ],
+    [
+      [a, c],
+      [b, d],
+    ],
+    [
+      [a * d, a * c],
+      [b * d, b * c],
+    ],
+  ];
+  const why = 'Each number of the column times each one of the row. All the rows are multiples of the same one.';
+  return tables(
+    ask,
+    [
+      [a * c, a * d],
+      [b * c, b * d],
+    ],
+    near,
+    why,
+  );
+}
+
+/** Ways of three points from their mean. Everything about them stays whole. */
+// prettier-ignore
+const AWAY = [[-2, 0, 2], [2, 0, -2], [0, 2, -2], [-2, 2, 0], [2, -2, 0], [4, -2, -2], [-2, 4, -2], [-2, -2, 4], [2, 2, -4], [-4, 2, 2]];
+
+function eigCovariance(rng) {
+  const [xs, ys] = [rng.pick(AWAY), rng.pick(AWAY)];
+  const [p, q] = [rng.int(3, 9), rng.int(3, 9)];
+  const [one, two, three] = xs.map((x, i) => f(vecOf([p + x, q + ys[i]])));
+  const [a, b, c] = [dotOf(xs, xs) / 2, dotOf(xs, ys) / 2, dotOf(ys, ys) / 2];
+  const ask = `What's the covariance matrix of the points ${one}, ${two} and ${three}? Divide by ${f('n - 1')}.`;
+  const start = `The mean is ${f(vecOf([p, q]))}. The squares of the ways from there add up to ${2 * a} and ${2 * c}, and the products to ${2 * b}.`;
+  const near = [
+    [
+      [2 * a, 2 * b],
+      [2 * b, 2 * c],
+    ],
+    [
+      [c, b],
+      [b, a],
+    ],
+    [
+      [a, -b + 0],
+      [-b + 0, c],
+    ],
+    [
+      [a, 0],
+      [0, c],
+    ],
+  ];
+  return tables(
+    ask,
+    [
+      [a, b],
+      [b, c],
+    ],
+    near,
+    `${start} Divide by 2.`,
+  );
+}
+
+function eigWidest(rng) {
+  const half = rng.pick([5, 10, 20, 25, 50]);
+  const part = half > 5 ? Math.floor((rng.int(1, 9) * half) / 10) : rng.int(1, 4);
+  const b = part * rng.pick([-1, 1]);
+  const top = half + part;
+  const right = (100 * top) / (2 * half);
+  const start = `The covariance matrix of some data is ${f(
+    gridTex([
+      [half, b],
+      [b, half],
+    ]),
+  )}.`;
+  const why = `The eigenvalues are ${top} and ${half - part}, and together that's ${2 * half}: ${f(over(top, 2 * half))} is ${right}%.`;
+  const ask = `${start} How many percent of the spread does the widest direction hold?`;
+  return length(ask, right, without([100 - right, 50, top, right + 5, right - 5], right), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -10188,6 +10848,46 @@ export const KINDS = Object.freeze({
   'prp-blocks': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'intermediate', prpBlocks),
   'prp-dots': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'entry', prpDots),
   'prp-error': kind('lengths-and-right-angles', 'Mirrors, waves and pictures', 'intermediate', prpError),
+  'eig-own': kind('eigenvalues', 'Directions and numbers', 'entry', eigOwn),
+  'eig-mix': kind('eigenvalues', 'Directions and numbers', 'intermediate', eigMix),
+  'eig-poly': kind('eigenvalues', 'Directions and numbers', 'intermediate', eigPoly),
+  'eig-larger': kind('eigenvalues', 'Directions and numbers', 'intermediate', eigLarger),
+  'eig-other': kind('eigenvalues', 'Directions and numbers', 'entry', eigOther),
+  'eig-sum': kind('eigenvalues', 'Directions and numbers', 'entry', eigSum),
+  'eig-triangle': kind('eigenvalues', 'Directions and numbers', 'entry', eigTriangle),
+  'eig-second': kind('eigenvalues', 'Directions and numbers', 'intermediate', eigSecond),
+  'eig-rebuild': kind('eigenvalues', 'Directions and numbers', 'advanced', eigRebuild),
+  'eig-det': kind('eigenvalues', 'Directions and numbers', 'entry', eigDet),
+  'eig-again': kind('eigenvalues', 'Directions and numbers', 'entry', eigAgain),
+  'eig-steps': kind('eigenvalues', 'Steps and motion', 'advanced', eigSteps),
+  'eig-sequence': kind('eigenvalues', 'Steps and motion', 'intermediate', eigSequence),
+  'eig-weights': kind('eigenvalues', 'Steps and motion', 'intermediate', eigWeights),
+  'eig-settle': kind('eigenvalues', 'Steps and motion', 'intermediate', eigSettle),
+  'eig-left': kind('eigenvalues', 'Steps and motion', 'intermediate', eigLeft),
+  'eig-day': kind('eigenvalues', 'Steps and motion', 'entry', eigDay),
+  'eig-votes': kind('eigenvalues', 'Steps and motion', 'entry', eigVotes),
+  'eig-stretch': kind('eigenvalues', 'Steps and motion', 'intermediate', eigStretch),
+  'eig-complex': kind('eigenvalues', 'Steps and motion', 'intermediate', eigComplex),
+  'eig-spring': kind('eigenvalues', 'Steps and motion', 'intermediate', eigSpring),
+  'eig-swing': kind('eigenvalues', 'Steps and motion', 'intermediate', eigSwing),
+  'eig-shrink': kind('eigenvalues', 'Steps and motion', 'intermediate', eigShrink),
+  'eig-target': kind('eigenvalues', 'Steps and motion', 'advanced', eigTarget),
+  'eig-partner': kind('eigenvalues', 'Symmetric matrices', 'entry', eigPartner),
+  'eig-symmetric': kind('eigenvalues', 'Symmetric matrices', 'intermediate', eigSymmetric),
+  'eig-form': kind('eigenvalues', 'Symmetric matrices', 'entry', eigForm),
+  'eig-value': kind('eigenvalues', 'Symmetric matrices', 'intermediate', eigValue),
+  'eig-most': kind('eigenvalues', 'Symmetric matrices', 'intermediate', eigMost),
+  'eig-floor': kind('eigenvalues', 'Symmetric matrices', 'advanced', eigFloor),
+  'eig-axis': kind('eigenvalues', 'Symmetric matrices', 'intermediate', eigAxis),
+  'eig-sigma': kind('eigenvalues', 'Singular values and data', 'advanced', eigSigma),
+  'eig-condition': kind('eigenvalues', 'Singular values and data', 'entry', eigCondition),
+  'eig-squares': kind('eigenvalues', 'Singular values and data', 'entry', eigSquares),
+  'eig-gap': kind('eigenvalues', 'Singular values and data', 'intermediate', eigGap),
+  'eig-share': kind('eigenvalues', 'Singular values and data', 'intermediate', eigShare),
+  'eig-pieces': kind('eigenvalues', 'Singular values and data', 'entry', eigPieces),
+  'eig-piece': kind('eigenvalues', 'Singular values and data', 'entry', eigPiece),
+  'eig-covariance': kind('eigenvalues', 'Singular values and data', 'advanced', eigCovariance),
+  'eig-widest': kind('eigenvalues', 'Singular values and data', 'intermediate', eigWidest),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

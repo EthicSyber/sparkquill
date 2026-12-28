@@ -209,6 +209,7 @@ class _Reader:
             out = self.total()
             self.bars -= 1
             self.take("|")
+            out = tuple(x for x, in out) if isinstance(out, Grid) else out  # A times x is a column
             return math.hypot(*out) if isinstance(out, tuple) else abs(out)
         assert m[0] == "(", f"{m[0]} isn't expected here"
         bars, self.bars = self.bars, 0

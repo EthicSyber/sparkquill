@@ -4,7 +4,7 @@ summary: "Lists of numbers that you can add and stretch, and machines that turn 
 project: recipes, traffic, movie tastes, and pictures that move
 school: Mathematics
 order: 107
-decks: [vectors-and-combinations, matrices-as-machines, spaces-and-bases, lengths-and-right-angles]
+decks: [vectors-and-combinations, matrices-as-machines, spaces-and-bases, lengths-and-right-angles, eigenvalues]
 quiz: linear-algebra-quiz
 tags: [linear-algebra]
 ---
@@ -19,7 +19,7 @@ As before, each lesson has one new idea and uses only what came before it. Most 
 - **[Algebra from the ground up](/tracks/algebra)**: solving two equations with two letters.
 - From [Trigonometry](/tracks/trigonometry), arrows and the dot product, and from [Precalculus](/tracks/precalculus), systems as tables. Lessons that use them link to the place, and repeat the most important things.
 
-You don't need calculus. Only LA43 is about derivatives, and LA60 and LA61 use integrals. You can leave these three for later.
+You don't need calculus. Only LA43 is about derivatives, LA60 and LA61 use integrals, and LA74 and LA75 are about motion. You can leave these five for later.
 
 ## How to use it
 
@@ -33,7 +33,9 @@ A matrix is a list of rows, such as `[[1, 2], [3, 4]]`. `use` lets it work on a 
 
 `onto` finds the nearest point of a span, `straighten` gives a basis right angles, and `qr` does the same for the columns of a matrix. If a system has no exact answer, `leastsquares` finds the best one, and if it has many, `shortest` finds the shortest. `polyfit` fits a line or a curve to points.
 
-After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations), [Endless matrix machines](/decks/generate:matrix-machines), [Endless spaces and bases](/decks/generate:spaces-and-bases) and [Endless lengths and right angles](/decks/generate:lengths-and-right-angles) have new numbers on every run. In the decks [Vectors and combinations](/decks/vectors-and-combinations), [Matrices as machines](/decks/matrices-as-machines), [Spaces and bases](/decks/spaces-and-bases) and [Lengths and right angles](/decks/lengths-and-right-angles) you type your answers.
+`eigen` finds the directions that a matrix only stretches, `diagonalize` writes the matrix in them, and `matpower` jumps many steps ahead. `steady` finds where everything settles down, `svd` takes any matrix apart, and `pca` finds the widest direction of your data.
+
+After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations), [Endless matrix machines](/decks/generate:matrix-machines), [Endless spaces and bases](/decks/generate:spaces-and-bases), [Endless lengths and right angles](/decks/generate:lengths-and-right-angles) and [Endless eigenvalues](/decks/generate:eigenvalues) have new numbers on every run. In the decks [Vectors and combinations](/decks/vectors-and-combinations), [Matrices as machines](/decks/matrices-as-machines), [Spaces and bases](/decks/spaces-and-bases), [Lengths and right angles](/decks/lengths-and-right-angles) and [Eigenvalues](/decks/eigenvalues) you type your answers.
 
 ## The path
 
@@ -120,3 +122,28 @@ After each lesson, take its quiz. [Endless vector combinations](/decks/generate:
 | LA61 | Waves are perpendicular, so each one can be found alone |
 | LA62 | In a good basis, most of a picture is nearly 0 |
 | LA63 | Distances turn into a linear system |
+
+### Unit 5: Eigenvalues
+
+| Lesson | The new idea |
+|---|---|
+| LA64 | An eigenvector stays on its line |
+| LA65 | A machine less its eigenvalue loses a direction |
+| LA66 | In its own directions, a matrix is only a diagonal |
+| LA67 | Powers of a matrix are powers of numbers |
+| LA68 | The golden ratio is an eigenvalue |
+| LA69 | The steady state is an eigenvector for 1 |
+| LA70 | Importance is a steady state, too |
+| LA71 | Complex eigenvalues say how a machine turns |
+| LA72 | A symmetric matrix always has directions at right angles |
+| LA73 | The signs of the eigenvalues tell a bowl from a saddle |
+| LA74 | In an eigenvector, linked equations fall apart |
+| LA75 | The rhythm of a swing is the root of an eigenvalue |
+| LA76 | Multiply often enough, and the largest eigenvalue shows up |
+| LA77 | Any matrix is a turn, a stretch and another turn |
+| LA78 | The largest singular values make the best small picture |
+| LA79 | The widest direction of data is an eigenvector |
+
+### Where to go from here
+
+That's the whole track. [Differential equations](/tracks/calculus) are the last unit of the calculus track, and with eigenvalues, you can solve whole systems of them. The best line and the widest direction are also at home in [Statistics and probability](/tracks/statistics). And if you want to use all this on real data, the [Python projects](/tracks/python-projects) are a good place to go on.

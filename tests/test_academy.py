@@ -129,7 +129,7 @@ def test_the_real_academy_loads_cleanly():
     statistics = next(t for t in academy.tracks if t.id == "statistics")
     assert statistics.school == "Mathematics" and statistics.written == len(statistics.lessons) >= 96 and statistics.decks == ["describing-data", "chance", "distributions", "samples-and-estimates", "tests", "connections"]
     linear = next(t for t in academy.tracks if t.id == "linear-algebra")
-    assert linear.school == "Mathematics" and linear.written == len(linear.lessons) >= 64 and linear.decks == ["vectors-and-combinations", "matrices-as-machines", "spaces-and-bases", "lengths-and-right-angles"]
+    assert linear.school == "Mathematics" and linear.written == len(linear.lessons) >= 80 and linear.decks == ["vectors-and-combinations", "matrices-as-machines", "spaces-and-bases", "lengths-and-right-angles", "eigenvalues"]
     calculus = next(t for t in academy.tracks if t.id == "calculus")
     assert calculus.school == "Mathematics" and calculus.written == len(calculus.lessons) >= 92 and calculus.decks == ["derivatives", "derivatives-at-work", "integrals", "integrals-at-work", "series", "differential-equations"]
     algebra_2 = next(t for t in academy.tracks if t.id == "algebra-2")

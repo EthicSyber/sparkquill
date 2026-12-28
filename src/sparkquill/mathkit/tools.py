@@ -37,6 +37,7 @@ from . import series as se
 from . import shape as sh
 from . import space as sp
 from . import spans as sn
+from . import stretches as st
 from . import systems as sy
 from . import triangle as tri
 from . import trig as tr
@@ -1883,12 +1884,8 @@ def t_interpolate(*points):
     return Answer(*bs.through(_several(points)))
 
 
-def t_eigen(m):
-    found = mx.eigen(m)
-    if not found:
-        return Answer(("word", "none"), note="This matrix has no real eigenvalues.")
-    return Answer([v for v, _, _ in found], table={"head": ["value", "times", "vectors"], "rows": [
-        [str(v), str(k), "; ".join(to_text(tree(w)) for w in vs) or "-"] for v, k, vs in found]})
+def t_pca(*points):
+    return Answer(*st.pca(_several(points)))
 
 
 def t_charpoly(m):
@@ -2591,8 +2588,18 @@ TOOLS = (
     _t(5, "inbasis(matrix, basis)", "The same machine in other directions.", "inbasis([[2, 1], [1, 2]], [[1, 1], [1, -1]])", lambda m, vs: Answer(*bs.in_basis(m, vs)), 2),
     _t(5, "cr(matrix)", "A matrix as the columns that it needs, times how to mix them.", "cr([[1, 2, 3], [2, 4, 6]])", lambda m: Answer(*bs.needed(m)), 1),
     _t(5, "interpolate(point, ...)", "The polynomial of the lowest degree through all the points.", "interpolate([1, 2], [2, 5], [3, 10])", t_interpolate, 1, 11),
-    _t(5, "eigen(matrix)", "Real eigenvalues and their vectors.", "eigen([[2, 1], [1, 2]])", t_eigen, 1),
+    _t(5, "eigen(matrix)", "The numbers by which a matrix only stretches, and the directions in which it does.", "eigen([[2, 1], [1, 2]])", lambda m: Answer(*st.eigen(m)), 1),
     _t(5, "charpoly(matrix)", "The characteristic polynomial.", "charpoly([[2, 1], [1, 2]])", t_charpoly, 1),
+    _t(5, "diagonalize(matrix)", "A matrix as P*D*P^-1, where D only stretches.", "diagonalize([[4, 1], [2, 3]])", lambda m: Answer(*st.diagonalize(m)), 1),
+    _t(5, "matpower(matrix, exponent)", "A power of a matrix, also with a letter as the exponent.", "matpower([[4, 1], [2, 3]], n)", lambda m, n: Answer(*st.matpower(m, n)), 2),
+    _t(5, "powermethod(matrix, start, steps)", "The largest eigenvalue by using the matrix again and again, with a table.", "powermethod([[4, 1], [2, 3]], [1, 0], 10)", lambda *a: Answer(*st.powermethod(*a)), 2, 3),
+    _t(5, "steady(matrix)", "The shares that stay as they are, if each column says where things move.", "steady([[0.9, 0.2], [0.1, 0.8]])", lambda m: Answer(*st.steady(m)), 1),
+    _t(5, "dsystem(matrix, start)", "The motion x' = M*x from a start, with t for the time.", "dsystem([[1, 2], [2, 1]], [3, 1])", lambda m, v: Answer(*st.dsystem(m, v)), 2),
+    _t(5, "spectral(matrix)", "A symmetric matrix as Q*D*Q^T, with right angles in Q.", "spectral([[2, 1], [1, 2]])", lambda m: Answer(*st.spectral(m)), 1),
+    _t(5, "quadform(expression)", "The matrix of squares and mixed terms, and whether they can be negative.", "quadform(5x^2 + 4x*y + 2y^2)", lambda e: Answer(*st.quadform(e)), 1),
+    _t(5, "svd(matrix)", "Any matrix as a turn, a stretch and another turn: U*S*V^T.", "svd([[3, 0], [4, 5]])", lambda m: Answer(*st.svd(m)), 1),
+    _t(5, "lowrank(matrix, rank)", "The matrix with this rank that comes closest.", "lowrank([[3, 0], [4, 5]], 1)", lambda m, k: Answer(*st.lowrank(m, k)), 2),
+    _t(5, "pca(point, ...)", "The directions in which a cloud of points is widest.", "pca([1, 1], [2, 3], [3, 2], [4, 4])", t_pca, 1, 200),
     _t(5, "trace(matrix)", "The diagonal added up.", "trace([[1, 2], [3, 4]])", t_trace, 1),
     _t(5, "identity(size)", "The identity matrix.", "identity(3)", t_identity, 1),
     _t(5, "combine(numbers, vectors)", "A mix of vectors: each one times its number, and then all added.", "combine([2, -1], [[1, 2], [3, 0]])", lambda c, vs: Answer(*sn.combine(c, vs)), 2),

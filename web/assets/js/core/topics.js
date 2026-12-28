@@ -100,4 +100,10 @@ export const TOPICS = Object.freeze([
     title: 'Endless lengths and right angles',
     about: 'Nearest points and shadows, straight bases, machines that keep lengths, least squares, projections, mirrors, waves and pictures.',
   },
+  {
+    id: 'eigenvalues',
+    title: 'Endless eigenvalues',
+    about:
+      'Directions that a matrix only stretches, powers and sequences, steady states, turns and springs, bowls and saddles, singular values and the widest direction.',
+  },
 ]);

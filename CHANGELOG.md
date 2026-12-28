@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.65.0] - 2026-12-28
+
+### Added
+
+- **Linear algebra, unit 5: eigenvalues.** 16 lessons, LA64 to LA79: directions that don't turn, one equation for all, a machine that only stretches, a thousand steps at once, rabbits and the golden ratio, where everything settles down, sort the web, when everything turns, symmetric means straight, bowls and saddles, motion in its own directions, why bridges swing, just keep multiplying, turn, stretch, turn, the best small picture, and the widest direction. **With this unit, the linear algebra track is complete**: 80 lessons.
+- **Eigenvalues**, a deck of 77 questions with typed answers, 64 more questions in the linear algebra lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless eigenvalues**: forty kinds of questions with new numbers on every run, on the site and with `sparkquill generate eigenvalues`.
+- **New math tools for eigenvalues**, all with steps: `diagonalize` and `spectral` write a matrix in its own directions, `matpower` finds a formula for its powers, `powermethod` finds the largest eigenvalue by multiplying, `steady` finds where shares settle down, `dsystem` solves linked differential equations, `quadform` tells a bowl from a saddle, `svd` takes any matrix apart, `lowrank` finds the best small picture of it, and `pca` finds the widest directions of a list of points.
+
+### Changed
+
+- `eigen` shows its steps, names complex eigenvalues, and gives decimals when there's no simple form.
+
 ## [2.64.0] - 2026-12-28
 
 ### Added
@@ -2984,7 +2997,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.64.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.65.0...HEAD
+[2.65.0]: https://github.com/EthicSyber/sparkquill/compare/v2.64.0...v2.65.0
 [2.64.0]: https://github.com/EthicSyber/sparkquill/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/EthicSyber/sparkquill/compare/v2.62.0...v2.63.0
 [2.62.0]: https://github.com/EthicSyber/sparkquill/compare/v2.61.0...v2.62.0

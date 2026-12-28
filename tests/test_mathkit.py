@@ -95,6 +95,7 @@ FACTS = [
     ("nullspace([[1, 2, 1, 4], [1, 2, 2, 7]])", "[[-2, 1, 0, 0], [-1, 0, -3, 1]]"), ("nullspace([[1, 2], [3, 4]])", "[]"), ("nullity([[1, 2, 3], [2, 4, 6]])", "2"), ("colspace([[1, 2, 0], [2, 4, 1], [3, 6, 1]])", "[[1, 2, 3], [0, 1, 1]]"),
     ("rowspace([[1, 2, 0], [2, 4, 1], [3, 6, 1]])", "[[1, 2, 0], [0, 0, 1]]"), ("basis([1, 2], [2, 4], [0, 1])", "[[1, 2], [0, 1]]"), ("coords([5, 8], [[1, 1], [1, -1]])", "[13/2, -3/2]"), ("coords([1, 0, 1], [[1, 0, 0], [0, 1, 0]])", "none"), ("inbasis([[4, 1], [2, 3]], [[1, 1], [1, -2]])", "[[5, 0], [0, 2]]"),
     ("cr([[1, 2, 3], [2, 4, 6]])", "[[[1], [2]], [[1, 2, 3]]]"), ("interpolate([1, 2], [2, 5], [3, 10])", "x^2 + 1"), ("interpolate([0, 1], [1, 2], [2, 3])", "x + 1"),
+    ("eigen([[4, 1], [2, 3]])", "[2, 5]"), ("eigen([[0, -1], [1, 0]])", "none"), ("diagonalize([[4, 1], [2, 3]])", "[[1, 1], [-2, 1]], [[2, 0], [0, 5]]"), ("matpower([[4, 1], [2, 3]], n)", "[[2^n/3 + 2*5^n/3, 5^n/3 - 2^n/3], [2*5^n/3 - 2*2^n/3, 2*2^n/3 + 5^n/3]]"), ("matpower([[2, 1], [0, 2]], k)", "[[2^k, k*2^(k - 1)], [0, 2^k]]"), ("matpower([[2, 1], [1, 2]], 5)", "[[122, 121], [121, 122]]"), ("steady([[0.9, 0.2], [0.1, 0.8]])", "[2/3, 1/3]"), ("dsystem([[1, 2], [2, 1]], [3, 1])", "[1/e^t + 2e^(3t), 2e^(3t) - 1/e^t]"), ("dsystem([[0, -1], [1, 0]], [1, 0])", "[cos(t), sin(t)]"), ("dsystem([[2, 1], [0, 2]], [1, 3])", "[e^(2t)(3t + 1), 3e^(2t)]"), ("spectral([[2, 1], [1, 2]])", "[[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]], [[1, 0], [0, 3]]"), ("quadform(5x^2 + 4x*y + 2y^2)", "[[5, 2], [2, 2]]"), ("svd([[3, 0], [4, 5]])", "[[sqrt(10)/10, 3sqrt(10)/10], [3sqrt(10)/10, -sqrt(10)/10]], [[3sqrt(5), 0], [0, sqrt(5)]], [[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]"), ("lowrank([[3, 0], [4, 5]], 1)", "[[3/2, 3/2], [9/2, 9/2]]"), ("pca([1, 1], [2, 3], [3, 2], [4, 4])", "[[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]"),
     ("straighten([1, 1, 0], [2, 0, 1], [4, 0, -1])", "[[1, 1, 0], [1, -1, 1], [1, -1, -2]]"), ("straighten([1, 2], [3, 6])", "[[1, 2]]"), ("orthonormal([3, 4], [1, 0])", "[[3/5, 4/5], [4/5, -3/5]]"), ("perp([1, 0, 2], [0, 1, -3])", "[[-2, 3, 1]]"), ("perp([1, 0], [0, 1])", "[]"),
     ("onto([4, 0, -1], [[1, 1, 0], [1, -1, 1]])", "[3, 1, 1]"), ("onto([1, 0], [[1, 0], [1, 1]])", "[1, 0]"), ("projector([1, 2])", "[[1/5, 2/5], [2/5, 4/5]]"), ("flip([1, -2])", "[[3/5, 4/5], [4/5, -3/5]]"), ("qr([[4, 11], [3, 2]])", "[[[4/5, 3/5], [3/5, -4/5]], [[5, 10], [0, 5]]]"),
     ("leastsquares([[1, 0], [1, 1], [1, 2]], [1, 0, 5])", "[0, 2]"), ("shortest([[1, 2, 2]], [9])", "[1, 2, 2]"), ("shortest([[1, 2], [2, 4]], [1, 1])", "[3/25, 6/25]"), ("polyfit(1, [0, 2], [1, 2], [2, 5])", "3x/2 + 3/2"), ("polyfit(2, [-2, 4], [-1, -1], [0, 1], [1, 5], [2, 6])", "x^2 + x + 1"),
@@ -280,6 +281,26 @@ def test_bases_come_with_steps_and_a_reason():
                        "interpolate([0, 1], [1, 2], [2, 3])": "3 points would allow the degree 2, but a lower one is enough here.", "nullity([[1, 2]])": "", "inbasis([[4, 1], [2, 3]], [[1, 1], [1, -2]])": ""}.items():
         found = run(line)
         assert found.steps and found.note == note, line
+
+
+@pytest.mark.parametrize("line", ["eigen([1, 2])", "eigen([[1, 2]])", "diagonalize([[1, 1], [0, 1]])", "diagonalize([[0, -1], [1, 0]])", "diagonalize([[1, 2, 3], [4, 5, 6], [7, 8, 10]])", "matpower([[1, 2], [3, 4]], 1/2)", "matpower([[a, 0], [0, 1]], n)", "matpower([[1, 2], [3, 4]], [1, 2])", "powermethod([[1, 1], [1, 1]], [1, -1])", "powermethod([[1, 1], [1, 1]], [1, 2], 0)", "powermethod([[1, 1], [1, 1]], [1, 2], 500)", "powermethod([[1, 1], [1, 1]], [1, 2, 3])", "steady([[0.9, 0.1], [0.2, 0.8]])", "steady([[1, 0], [0, 1]])", "steady([[2, 0], [-1, 1]])", "dsystem([[1, 2], [2, 1]], [1])", "spectral([[1, 2], [3, 4]])", "quadform(x^2 + y)", "quadform(3)", "quadform(a*x^2)", "svd([[0, 0]])", "lowrank([[1, 2], [2, 3]], 0)", "pca([1, 1])", "pca([1, 1], [1, 1])", "pca([1, 1], [1, 1, 2])"])
+def test_stretches_that_cannot_be(line):
+    with pytest.raises(MathError):
+        run(line)
+
+
+@pytest.mark.parametrize("line,note", [("eigen([[0, -1], [1, 0]])", "This matrix has no real eigenvalues. The complex ones are i and -i."), ("eigen([[1, -2, 0], [2, 1, 0], [0, 0, 3]])", "It also has the complex eigenvalues 1 + 2i and 1 - 2i."), ("steady([[0, 1], [1, 0]])", "From other starts the shares go round and round, and never settle down."), ("matpower([[0, 1], [0, 0]], n)", "This holds from the second power on."), ("matpower([[1, 2], [2, 4]], n)", "One eigenvalue is 0, so this holds from the first power on."), ("dsystem([[0, 1], [0, 0]], [1, 0])", "It never moves."), ("dsystem([[-1, 0], [1, 0]], [1, 0])", "It settles down, but not at zero."), ("quadform(x^2 + 4x*y + y^2)", "It's positive in some directions and negative in others: a saddle."), ("quadform(x^2 + 2x*y + y^2)", "It's never negative, but it's 0 along a whole direction."), ("quadform(-x^2 - y^2)", "It's negative everywhere except at 0."), ("lowrank([[3, 0], [4, 5]], 1)", "It keeps 90% of the sum of all squares. The squares of the gaps add up to 5."), ("lowrank([[1, 2], [2, 4]], 1)", "The rank of this matrix is 1, so nothing changes."), ("pca([1, 1], [2, 3], [3, 2], [4, 4])", "The first direction holds 90% of the spread.")])
+def test_what_is_said_about_stretches(line, note):
+    assert run(line).note == note
+
+
+def test_decimals_when_there_is_no_simple_form():
+    assert run("spectral([[2, 1], [1, 1]])").text == "[[0.525731, 0.850651], [-0.850651, 0.525731]], [[0.381966, 0], [0, 2.61803]]"
+    assert "decimals" in run("svd([[1, 1], [0, 1]])").steps[1][0]
+    found = run("eigen([[1, 2, 3], [4, 5, 6], [7, 8, 10]])")
+    assert found.text == "[-0.9057401795, 0.1982468634, 16.70749332]" and "rounded" in found.note
+    grown = run("powermethod([[2, 0], [0, 1]], [1, 1], 30)")
+    assert float(grown.value) == pytest.approx(2) and "settled down. It" in grown.note and len(grown.table["rows"]) == 11
 
 
 @pytest.mark.parametrize("line", ["straighten([1, 2], [1, 2, 3])", "orthonormal([a, 1])", "perp([1, 2], [1])", "onto([1, 2, 3], [[1, 1]])", "onto([1, 2], [1, 2])", "projector([0, 0])", "flip([0, 0])", "qr([[1, 2], [2, 4]])", "qr([1, 2])",
@@ -1799,6 +1820,155 @@ def check_perpendicular(kind: str, q: dict, asked: dict) -> None:
     check_span(kind, q, asked, perpendicular_answer)
 
 
+def eigen_answer(kind: str, prompt: str):
+    """The answer to a question about eigenvalues: by using the matrix and looking what happens, by many small steps, or by trying numbers."""
+    from .texmath import Grid, value
+    grids = [value(m) for m in re.findall(r"\\begin\{bmatrix\}[^k]*?\\end\{bmatrix\}", prompt)]
+    rows = [tuple(map(int, m.split(", "))) for m in re.findall(r"\((-?\d+(?:, -?\d+)+)\)", prompt)]
+    parts = re.findall(r"\$`(.+?)`\$", prompt)
+    n = [int(v) for v in re.findall(r"(?<![\w.^])-?\d+(?!\w|\.\d)", re.sub(r"\$`.*?`\$", "", prompt))]
+    dot = lambda u, v: sum(a * b for a, b in zip(u, v, strict=True))  # noqa: E731
+    mix = lambda c, vs: tuple(dot(c, column) for column in zip(*vs))  # noqa: E731
+    use = lambda m, v: tuple(dot(r, v) for r in m)  # noqa: E731
+    without = lambda m, k: Grid(tuple(x - k * (i == j) for j, x in enumerate(r)) for i, r in enumerate(m))  # noqa: E731
+    own = lambda m: [k for k in range(-60, 61) if without(m, k).det() == 0]  # noqa: E731
+    first = lambda good, *ranges: next(c for c in itertools.product(*ranges) if good(*c))  # noqa: E731
+    circle = [(math.cos(k * math.pi / 720), math.sin(k * math.pi / 720)) for k in range(1440)]
+
+    def doing(u, p, v, q) -> Grid:
+        """The matrix with whole numbers that stretches ``u`` by ``p`` and ``v`` by ``q``: each row is found by trying."""
+        line = lambda i: first(lambda a, b: a * u[0] + b * u[1] == p * u[i] and a * v[0] + b * v[1] == q * v[i], range(-200, 201), range(-200, 201))  # noqa: E731
+        return Grid((line(0), line(1)))
+
+    def halfway(good, low: float, high: float) -> float:
+        for _ in range(60):
+            middle = (low + high) / 2
+            low, high = (middle, high) if good(middle) else (low, middle)
+        return round(low, 9)
+
+    if kind == "eig-own":
+        return first(lambda k: use(grids[0], rows[0]) == tuple(k * x for x in rows[0]), range(-9, 10))[0]
+    if kind in ("eig-mix", "eig-steps"):
+        u, v = rows[:2]
+        w = rows[2]
+        c = first(lambda a, b: mix((a, b), (u, v)) == w, range(-9, 10), range(-9, 10))
+        many = int(re.search(r"A\^(\d)", prompt)[1]) if kind == "eig-steps" else 1
+        for _ in range(many):
+            c = tuple(a * k for a, k in zip(c, n[:2]))
+        return mix(c, (u, v))
+    if kind == "eig-poly":  # the values at 0 and 1 are enough
+        c, at_one = without(grids[0], 0).det(), without(grids[0], 1).det()
+        return at_one - 1 - c, c
+    if kind in ("eig-larger", "eig-triangle", "eig-spring"):
+        return max(own(grids[0]))
+    if kind == "eig-other":
+        return next(k for k in own(grids[0]) if k != n[-1])
+    if kind == "eig-sum":
+        return first(lambda k: k * (n[2] - k) == n[3] and 2 * k >= n[2], range(-60, 61))[0]
+    if kind == "eig-second":
+        x = int(re.search(r"\((-?\d+), y\)", prompt)[1])
+        return first(lambda y: use(grids[0], (x, y)) == (n[0] * x, n[0] * y), range(-30, 31))[0]
+    if kind == "eig-rebuild":
+        return doing(rows[0], n[0], rows[1], n[1])
+    if kind == "eig-det":
+        a, b, c = n[-3:]
+        return Grid(((a, 5, 7), (0, b, 2), (0, 0, c))).det()
+    if kind == "eig-again":
+        k, many = int(re.search(r"= (-?\d+)\\vec", prompt)[1]), int(re.search(r"A\^(\d)", prompt)[1])
+        return Grid(((k, 3), (0, 1))).power(many)[0][0]
+    if kind == "eig-sequence":  # far out, each number is nearly this factor times the one before, or it cancels exactly
+        rule = parts[0].split("=")[1]
+        good = [k for k in range(-9, 10) if k and k * k == value(rule.replace("a_{n-1}", "p").replace("a_n", "q"), {"q": k, "p": 1})]
+        return max(good)
+    if kind == "eig-weights":
+        form = next(p for p in parts if "c " in p).split("=", 1)[1]
+        starts = [int(p.split("=")[1]) for p in parts if re.match(r"a_[01] = ", p)]
+        return first(lambda c, d: all(value(form, {"c": c, "d": d, "n": k}) == s for k, s in enumerate(starts)), range(-9, 10), range(-9, 10))
+    if kind == "eig-settle":
+        whole, a, b = n[:3]
+        at = float(whole)
+        for _ in range(2000):
+            at += (whole - at) * b / 100 - at * a / 100
+        return round(at, 6)
+    if kind == "eig-left":  # two towns with different starts: how much closer are they one day later?
+        a, b = (Fraction(v, 100) for v in n[:2])
+        x, y = (at - a * at + b * (1 - at) for at in (Fraction(1), Fraction(0)))
+        return (x - y) * 100
+    if kind == "eig-day":
+        a, b, x, y = n[:4]
+        return x - Fraction(a * x, 100) + Fraction(b * y, 100), y + Fraction(a * x, 100) - Fraction(b * y, 100)
+    if kind == "eig-votes":
+        a, m, b, k = n[:4]
+        return Fraction(a, m) + Fraction(b, k)
+    if kind == "eig-stretch":
+        return math.hypot(*use(grids[0], (1, 0)))
+    if kind == "eig-complex":
+        total, product = n[2:4]
+        return first(lambda a, b: (a + b * 1j) + (a - b * 1j) == total and (a + b * 1j) * (a - b * 1j) == product, range(-20, 21), range(1, 20))
+    if kind == "eig-swing":
+        pull = use(grids[0], (1, 1))
+        assert pull[0] == pull[1]
+        return math.sqrt(pull[0])
+    if kind == "eig-shrink":  # what's left of the rest after many steps, one step compared with the next
+        values = [Fraction(v) for v in n[:3]]
+        rest = lambda k: sum(abs(v / max(values, key=abs)) ** k for v in values) - 1  # noqa: E731
+        return float(rest(61) / rest(60))
+    if kind == "eig-target":
+        change = value(parts[-2].replace("A", "0").replace("I", "e"), {"e": 1}) if re.search(r"\dI", parts[-2]) else (1 if "+" in parts[-2] else -1)
+        weights = {k: 1.0 for k in n[:3]}
+        for _ in range(3000):
+            weights = {k: w * abs(k + change) for k, w in weights.items()}
+            top = max(weights.values())
+            weights = {k: w / top for k, w in weights.items()}
+        return max(weights, key=weights.get)
+    if kind == "eig-partner":
+        x = int(re.search(r"\((-?\d+), k\)", prompt)[1])
+        return first(lambda k: dot(rows[0], (x, k)) == 0, range(-99, 100))[0]
+    if kind == "eig-symmetric":
+        return doing((1, 1), n[0], (1, -1), n[1])
+    if kind == "eig-form":  # the values at (1, 0), (0, 1) and (1, 1)
+        a, c, both = (value(parts[0], {"x": x, "y": y}) for x, y in ((1, 0), (0, 1), (1, 1)))
+        return Grid(((a, (both - a - c) / 2), ((both - a - c) / 2, c)))
+    if kind == "eig-value":
+        return dot(rows[0], use(grids[0], rows[0]))
+    if kind == "eig-most":
+        heights = [value(parts[0], {"x": x, "y": y}) for x, y in circle]
+        return round(max(heights) if "largest" in prompt else min(heights), 9)
+    if kind == "eig-floor":
+        a, c = (round(value(parts[1], {"x": x, "y": y, "k": 0})) for x, y in ((1, 0), (0, 1)))
+        return first(lambda k: Grid(((2 * a, k), (k, 2 * c))).det() == 0, range(1, 200))[0]
+    if kind == "eig-axis":
+        left, right = parts[0].split("=")
+        return halfway(lambda v: value(left, {"u": 0, "v": v}) < int(right), 0, 50)
+    if kind in ("eig-sigma", "eig-condition"):  # the longest and the shortest way to the ellipse
+        far = [math.hypot(*use(grids[0], p)) for p in circle] + [math.hypot(*c) for c in zip(*grids[0])]
+        return round(max(far) if kind == "eig-sigma" else max(far) / min(far), 9)
+    if kind in ("eig-squares", "eig-gap", "eig-share"):
+        sizes = n[:4] if kind == "eig-gap" else n
+        kept = n[-1] if kind == "eig-gap" else 1
+        total = Grid(tuple(s * (i == j) for j in range(len(sizes))) for i, s in enumerate(sizes))
+        squares = [x * x for r in total for x in r]
+        if kind == "eig-share":
+            return Fraction(100 * max(squares), sum(squares))
+        return sum(sorted(squares, reverse=True)[kept if kind == "eig-gap" else 0:])
+    if kind == "eig-pieces":
+        high, wide, k = n[:3]
+        return sum(high + wide + 1 for _ in range(k))
+    if kind == "eig-piece":
+        return Grid(tuple(a * b for b in rows[1]) for a in rows[0])
+    if kind == "eig-covariance":
+        xs, ys = zip(*rows[:3])
+        return Grid(((statistics.variance(xs), statistics.covariance(xs, ys)), (statistics.covariance(xs, ys), statistics.variance(ys))))
+    if kind == "eig-widest":
+        spread = [dot(p, use(grids[0], p)) for p in circle]
+        return round(100 * max(spread) / (max(spread) + min(spread)), 9)
+    raise AssertionError(f"nothing checks {kind} yet")
+
+
+def check_eigen(kind: str, q: dict, asked: dict) -> None:
+    check_span(kind, q, asked, eigen_answer)
+
+
 def connection_answer(kind: str, prompt: str) -> Fraction | float:
     """The answer to a question about connections, found another way than in the question: from lists that fit the numbers, or by trying."""
     ask, tex = prompt.split("\n\n")
@@ -2360,6 +2530,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("prp-"):
             check_perpendicular(kind, q, asked)
+            continue
+        if kind.startswith("eig-"):
+            check_eigen(kind, q, asked)
             continue
         if kind.startswith("cor-"):
             check_chance(kind, q, connection_answer)

@@ -1318,7 +1318,7 @@ export const TOOLS = [
     "name": "eigen",
     "call": "eigen(matrix)",
     "topic": "Linear algebra",
-    "about": "Real eigenvalues and their vectors.",
+    "about": "The numbers by which a matrix only stretches, and the directions in which it does.",
     "example": "eigen([[2, 1], [1, 2]])",
     "least": 1,
     "most": 1
@@ -1331,6 +1331,96 @@ export const TOOLS = [
     "example": "charpoly([[2, 1], [1, 2]])",
     "least": 1,
     "most": 1
+  },
+  {
+    "name": "diagonalize",
+    "call": "diagonalize(matrix)",
+    "topic": "Linear algebra",
+    "about": "A matrix as P*D*P^-1, where D only stretches.",
+    "example": "diagonalize([[4, 1], [2, 3]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "matpower",
+    "call": "matpower(matrix, exponent)",
+    "topic": "Linear algebra",
+    "about": "A power of a matrix, also with a letter as the exponent.",
+    "example": "matpower([[4, 1], [2, 3]], n)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "powermethod",
+    "call": "powermethod(matrix, start, steps)",
+    "topic": "Linear algebra",
+    "about": "The largest eigenvalue by using the matrix again and again, with a table.",
+    "example": "powermethod([[4, 1], [2, 3]], [1, 0], 10)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "steady",
+    "call": "steady(matrix)",
+    "topic": "Linear algebra",
+    "about": "The shares that stay as they are, if each column says where things move.",
+    "example": "steady([[0.9, 0.2], [0.1, 0.8]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "dsystem",
+    "call": "dsystem(matrix, start)",
+    "topic": "Linear algebra",
+    "about": "The motion x' = M*x from a start, with t for the time.",
+    "example": "dsystem([[1, 2], [2, 1]], [3, 1])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "spectral",
+    "call": "spectral(matrix)",
+    "topic": "Linear algebra",
+    "about": "A symmetric matrix as Q*D*Q^T, with right angles in Q.",
+    "example": "spectral([[2, 1], [1, 2]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "quadform",
+    "call": "quadform(expression)",
+    "topic": "Linear algebra",
+    "about": "The matrix of squares and mixed terms, and whether they can be negative.",
+    "example": "quadform(5x^2 + 4x*y + 2y^2)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "svd",
+    "call": "svd(matrix)",
+    "topic": "Linear algebra",
+    "about": "Any matrix as a turn, a stretch and another turn: U*S*V^T.",
+    "example": "svd([[3, 0], [4, 5]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "lowrank",
+    "call": "lowrank(matrix, rank)",
+    "topic": "Linear algebra",
+    "about": "The matrix with this rank that comes closest.",
+    "example": "lowrank([[3, 0], [4, 5]], 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "pca",
+    "call": "pca(point, ...)",
+    "topic": "Linear algebra",
+    "about": "The directions in which a cloud of points is widest.",
+    "example": "pca([1, 1], [2, 3], [3, 2], [4, 4])",
+    "least": 1,
+    "most": 200
   },
   {
     "name": "trace",

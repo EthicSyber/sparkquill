@@ -137,4 +137,4 @@ And the summary:
 
 ## Checkpoint
 
-That's unit 4. You can find the nearest point of any space, give a basis right angles, and answer questions that have no exact answer. The [practice deck](/decks/lengths-and-right-angles) has more problems. In the last unit, you'll look for the directions that a machine doesn't turn at all. They explain how search engines sort the web, why bridges swing, and how to find the best picture of low rank.
+That's unit 4. You can find the nearest point of any space, give a basis right angles, and answer questions that have no exact answer. The [practice deck](/decks/lengths-and-right-angles) has more problems. In the last unit, you'll look for the directions that a machine doesn't turn at all. They explain how search engines sort the web, why bridges swing, and how to find the best picture of low rank: [LA64](/tracks/linear-algebra/la64-directions-that-dont-turn).

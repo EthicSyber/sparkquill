@@ -1,0 +1,927 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "eigenvalues",
+  "title": "Eigenvalues",
+  "description": "Directions that a machine doesn't turn, and what they're good for: the characteristic equation, diagonal matrices, many steps, sequences, steady states, turns, symmetric matrices, bowls and saddles, motion, the power method, singular values, and the widest direction. You type every answer, and it's compared as math.",
+  "tags": [
+    "linear-algebra"
+  ],
+  "questions": [
+    {
+      "id": "own-test",
+      "type": "command",
+      "prompt": "By which number does $`\\begin{bmatrix}5 & 2 \\\\ 1 & 4\\end{bmatrix}`$ stretch $`(2, 1)`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Directions that stay",
+      "difficulty": "entry",
+      "explanation": "It goes to $`(12, 6)`$."
+    },
+    {
+      "id": "own-no",
+      "type": "command",
+      "prompt": "Is $`(1, 2)`$ an eigenvector of $`\\begin{bmatrix}3 & 1 \\\\ 0 & 2\\end{bmatrix}`$? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Directions that stay",
+      "difficulty": "entry",
+      "explanation": "It goes to $`(5, 4)`$, which is on another line."
+    },
+    {
+      "id": "own-multiple",
+      "type": "command",
+      "prompt": "A machine sends $`(1, -3)`$ to $`(4, -12)`$. What's the eigenvalue of $`(-2, 6)`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Directions that stay",
+      "difficulty": "entry",
+      "explanation": "It's on the same line, so it gets the same number."
+    },
+    {
+      "id": "own-lost",
+      "type": "command",
+      "prompt": "What's the eigenvalue of $`(2, -1)`$ for $`\\begin{bmatrix}1 & 2 \\\\ 3 & 6\\end{bmatrix}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Directions that stay",
+      "difficulty": "entry",
+      "explanation": "It's sent to zero, and 0 is allowed."
+    },
+    {
+      "id": "own-mirror",
+      "type": "command",
+      "prompt": "A machine mirrors in the line $`y = 2x`$. What's the eigenvalue of $`(2, -1)`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Directions that stay",
+      "difficulty": "entry",
+      "explanation": "This arrow is perpendicular to the mirror, so it flips."
+    },
+    {
+      "id": "own-shadow",
+      "type": "command",
+      "prompt": "A machine drops everything onto the line along $`(3, 4)`$. What's the eigenvalue of $`(4, -3)`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Directions that stay",
+      "difficulty": "intermediate",
+      "explanation": "It's perpendicular to the line, so nothing is left of it."
+    },
+    {
+      "id": "char-larger",
+      "type": "command",
+      "prompt": "What's the larger eigenvalue of $`\\begin{bmatrix}3 & 4 \\\\ 1 & 3\\end{bmatrix}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "The characteristic equation",
+      "difficulty": "entry",
+      "explanation": "$`\\lambda^2 - 6\\lambda + 5 = 0`$"
+    },
+    {
+      "id": "char-smaller",
+      "type": "command",
+      "prompt": "What's the smaller eigenvalue of $`\\begin{bmatrix}2 & 6 \\\\ 3 & -1\\end{bmatrix}`$?",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "The characteristic equation",
+      "difficulty": "intermediate",
+      "explanation": "$`\\lambda^2 - \\lambda - 20 = (\\lambda - 5)(\\lambda + 4)`$"
+    },
+    {
+      "id": "char-second",
+      "type": "command",
+      "prompt": "One eigenvalue of $`\\begin{bmatrix}8 & 3 \\\\ 2 & 3\\end{bmatrix}`$ is 9. What's the other one?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "The characteristic equation",
+      "difficulty": "entry",
+      "explanation": "The trace is 11."
+    },
+    {
+      "id": "char-both",
+      "type": "command",
+      "prompt": "A 2 × 2 matrix has the trace 3 and the determinant $`-28`$. What's its larger eigenvalue?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "The characteristic equation",
+      "difficulty": "entry",
+      "explanation": "$`7 - 4 = 3`$ and $`7 \\cdot (-4) = -28`$"
+    },
+    {
+      "id": "char-triangle",
+      "type": "command",
+      "prompt": "What's the largest eigenvalue of $`\\begin{bmatrix}-3 & 8 & 5 \\\\ 0 & 4 & 9 \\\\ 0 & 0 & 1\\end{bmatrix}`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The characteristic equation",
+      "difficulty": "entry",
+      "explanation": "It's a triangle, so they stand on the diagonal."
+    },
+    {
+      "id": "char-direction",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}7 & 2 \\\\ 3 & 2\\end{bmatrix}`$ has the eigenvalue 8. Its eigenvector is $`(2, y)`$. Type the whole vector.",
+      "accept": [
+        "(2, 1)"
+      ],
+      "match": "math",
+      "category": "The characteristic equation",
+      "difficulty": "intermediate",
+      "explanation": "$`-x + 2y = 0`$"
+    },
+    {
+      "id": "char-three",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}2 & 0 & 1 \\\\ 0 & 3 & 0 \\\\ 1 & 0 & 2\\end{bmatrix}`$ has the eigenvalues 1 and 3. Which of the two comes twice?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "The characteristic equation",
+      "difficulty": "advanced",
+      "explanation": "The trace is 7, so the third one is 3."
+    },
+    {
+      "id": "split-build",
+      "type": "command",
+      "prompt": "A matrix stretches $`(1, 1)`$ by 4 and $`(1, -1)`$ by $`-2`$. What's the matrix? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1, 3], [3, 1]]"
+      ],
+      "match": "math",
+      "category": "Only stretches",
+      "difficulty": "intermediate",
+      "explanation": "$`PDP^{-1}`$, or try it: $`1 + 3 = 4`$ and $`1 - 3 = -2`$"
+    },
+    {
+      "id": "split-mix",
+      "type": "command",
+      "prompt": "A matrix stretches $`(2, 1)`$ by 3 and $`(1, 3)`$ by $`-1`$. What does it make of $`(3, 4)`$?",
+      "accept": [
+        "(5, 0)"
+      ],
+      "match": "math",
+      "category": "Only stretches",
+      "difficulty": "entry",
+      "explanation": "$`(3, 4) = (2, 1) + (1, 3)`$, so it's $`(6, 3) - (1, 3)`$."
+    },
+    {
+      "id": "split-det",
+      "type": "command",
+      "prompt": "$`A = P \\begin{bmatrix}5 & 0 \\\\ 0 & -3\\end{bmatrix} P^{-1}`$. What's the determinant of $`A`$?",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Only stretches",
+      "difficulty": "entry",
+      "explanation": "$`P`$ and $`P^{-1}`$ cancel each other."
+    },
+    {
+      "id": "split-twice",
+      "type": "command",
+      "prompt": "Can you diagonalize $`\\begin{bmatrix}5 & 2 \\\\ 0 & 5\\end{bmatrix}`$? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Only stretches",
+      "difficulty": "intermediate",
+      "explanation": "5 comes twice, and only $`(1, 0)`$ belongs to it."
+    },
+    {
+      "id": "split-different",
+      "type": "command",
+      "prompt": "A 4 × 4 matrix has the eigenvalues $`-1`$, 0, 2 and 7. Can you diagonalize it? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Only stretches",
+      "difficulty": "entry",
+      "explanation": "They're all different, so there are four independent directions."
+    },
+    {
+      "id": "split-same",
+      "type": "command",
+      "prompt": "A 2 × 2 matrix can be diagonalized, and its only eigenvalue is $`-4`$. What's the matrix? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[-4, 0], [0, -4]]"
+      ],
+      "match": "math",
+      "category": "Only stretches",
+      "difficulty": "advanced",
+      "explanation": "$`P \\cdot (-4I) \\cdot P^{-1} = -4I`$"
+    },
+    {
+      "id": "steps-power",
+      "type": "command",
+      "prompt": "$`A\\vec{v} = 2\\vec{v}`$. By which number does $`A^6`$ stretch $`\\vec{v}`$?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Many steps",
+      "difficulty": "entry",
+      "explanation": "$`2^6`$"
+    },
+    {
+      "id": "steps-far",
+      "type": "command",
+      "prompt": "A matrix stretches $`(1, 2)`$ by 2 and $`(1, -1)`$ by $`-1`$. What does its fifth power make of $`(2, 1)`$?",
+      "accept": [
+        "(31, 65)"
+      ],
+      "match": "math",
+      "category": "Many steps",
+      "difficulty": "intermediate",
+      "explanation": "$`(2, 1) = (1, 2) + (1, -1)`$, so it's $`32 \\cdot (1, 2) - (1, -1)`$."
+    },
+    {
+      "id": "steps-back",
+      "type": "command",
+      "prompt": "$`A`$ has the eigenvalues 4 and $`-10`$. What's the largest eigenvalue of $`A^{-1}`$?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Many steps",
+      "difficulty": "intermediate",
+      "explanation": "They're $`\\frac{1}{4}`$ and $`-\\frac{1}{10}`$."
+    },
+    {
+      "id": "steps-grow",
+      "type": "command",
+      "prompt": "The eigenvalues of a population are 1.05 and 0.6. By how many percent does it grow per year in the long run?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Many steps",
+      "difficulty": "entry",
+      "explanation": "The part with 0.6 dies out."
+    },
+    {
+      "id": "steps-winner",
+      "type": "command",
+      "prompt": "The eigenvalues are 3, $`-5`$ and 4. Which one decides in the long run?",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Many steps",
+      "difficulty": "intermediate",
+      "explanation": "It has the largest size."
+    },
+    {
+      "id": "steps-matrix",
+      "type": "command",
+      "prompt": "What's $`\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}^4`$? Use the eigenvalues 3 and 1. Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[41, 40], [40, 41]]"
+      ],
+      "match": "math",
+      "category": "Many steps",
+      "difficulty": "advanced",
+      "explanation": "The mean of 81 and 1 is 41, and half of the difference is 40."
+    },
+    {
+      "id": "seq-step",
+      "type": "command",
+      "prompt": "What does $`\\begin{bmatrix}0 & 1 \\\\ 1 & 1\\end{bmatrix}`$ make of the neighbors $`(34, 55)`$?",
+      "accept": [
+        "(55, 89)"
+      ],
+      "match": "math",
+      "category": "Sequences",
+      "difficulty": "entry",
+      "explanation": "The next pair of Fibonacci numbers"
+    },
+    {
+      "id": "seq-larger",
+      "type": "command",
+      "prompt": "$`a_{n+1} = 2a_n + 8a_{n-1}`$. By which factor does the sequence grow in the long run?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Sequences",
+      "difficulty": "intermediate",
+      "explanation": "$`\\lambda^2 = 2\\lambda + 8`$ has the solutions 4 and $`-2`$."
+    },
+    {
+      "id": "seq-formula",
+      "type": "command",
+      "prompt": "$`a_{n+1} = 5a_n - 6a_{n-1}`$, with $`a_0 = 2`$ and $`a_1 = 5`$. What's $`a_n`$? Type a formula with $`n`$.",
+      "accept": [
+        "2^n + 3^n"
+      ],
+      "match": "math",
+      "category": "Sequences",
+      "difficulty": "advanced",
+      "explanation": "$`\\lambda^2 = 5\\lambda - 6`$ has the solutions 2 and 3, and both weights are 1."
+    },
+    {
+      "id": "seq-golden",
+      "type": "command",
+      "prompt": "$`\\varphi`$ and $`\\psi`$ are the solutions of $`\\lambda^2 - \\lambda - 1 = 0`$. What's $`\\varphi \\cdot \\psi`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Sequences",
+      "difficulty": "entry",
+      "explanation": "It's the determinant."
+    },
+    {
+      "id": "seq-round",
+      "type": "command",
+      "prompt": "$`\\frac{\\varphi^{15}}{\\sqrt{5}} \\approx 609.9997`$. What's the Fibonacci number $`F_{15}`$?",
+      "accept": [
+        "610"
+      ],
+      "match": "math",
+      "category": "Sequences",
+      "difficulty": "intermediate",
+      "explanation": "The other part is tiny, so you just round."
+    },
+    {
+      "id": "steady-day",
+      "type": "command",
+      "prompt": "Every day, 30% of the bikes at A go to B, and 20% of those at B go to A. Today, there are 40 at A and 10 at B. How many are there tomorrow?",
+      "accept": [
+        "(30, 20)"
+      ],
+      "match": "math",
+      "category": "Steady states",
+      "difficulty": "entry",
+      "explanation": "12 leave A, and 2 come back."
+    },
+    {
+      "id": "steady-end",
+      "type": "command",
+      "prompt": "Every day, 30% of the bikes at A go to B, and 20% of those at B go to A. There are 50 bikes. How many are at A in the long run?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Steady states",
+      "difficulty": "intermediate",
+      "explanation": "$`0.3x = 0.2(50 - x)`$"
+    },
+    {
+      "id": "steady-second",
+      "type": "command",
+      "prompt": "Every day, 30% of the bikes at A go to B, and 20% of those at B go to A. What's the second eigenvalue of this matrix?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Steady states",
+      "difficulty": "intermediate",
+      "explanation": "The trace is 1.5, and one eigenvalue is 1."
+    },
+    {
+      "id": "steady-column",
+      "type": "command",
+      "prompt": "The numbers in the matrix are shares, and one column is $`(0.25, x, 0.4)`$. What's $`x`$?",
+      "accept": [
+        "0.35"
+      ],
+      "match": "math",
+      "category": "Steady states",
+      "difficulty": "entry",
+      "explanation": "Each column adds up to 1."
+    },
+    {
+      "id": "steady-rain",
+      "type": "command",
+      "prompt": "After a dry day, it rains with a chance of 10%. After a rainy day, it rains again with a chance of 60%. On which share of all days does it rain?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Steady states",
+      "difficulty": "intermediate",
+      "explanation": "As many days turn wet as dry: $`0.1(1 - x) = 0.4x`$"
+    },
+    {
+      "id": "steady-web",
+      "type": "command",
+      "prompt": "Page A links only to B. B links to A and C. C links only to B. What are the shares of A, B and C in the steady state?",
+      "accept": [
+        "(1/4, 1/2, 1/4)"
+      ],
+      "match": "math",
+      "category": "Steady states",
+      "difficulty": "advanced",
+      "explanation": "B gives a half of its share to each of the others, and gets everything back."
+    },
+    {
+      "id": "steady-jump",
+      "type": "command",
+      "prompt": "A web has 300 pages, and nobody links to yours. What share does it get, if 15% of all moves are random jumps?",
+      "accept": [
+        "0.0005"
+      ],
+      "match": "math",
+      "category": "Steady states",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.15}{300}`$"
+    },
+    {
+      "id": "turn-stretch",
+      "type": "command",
+      "prompt": "By which factor does $`\\begin{bmatrix}5 & -12 \\\\ 12 & 5\\end{bmatrix}`$ stretch?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "entry",
+      "explanation": "It's the size of $`5 + 12i`$."
+    },
+    {
+      "id": "turn-pair",
+      "type": "command",
+      "prompt": "A real matrix has the eigenvalue $`7 - 2i`$. Which other one does it have?",
+      "accept": [
+        "7 + 2i"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "entry",
+      "explanation": "They come in pairs."
+    },
+    {
+      "id": "turn-find",
+      "type": "command",
+      "prompt": "A matrix has the trace 6 and the determinant 25. What's its eigenvalue with a positive number in front of $`i`$?",
+      "accept": [
+        "3 + 4i"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "Half of the trace is 3, and $`3^2 + 4^2 = 25`$."
+    },
+    {
+      "id": "turn-size",
+      "type": "command",
+      "prompt": "The eigenvalues are $`0.3 \\pm 0.4i`$. By which factor does the spiral shrink in each step?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{0.09 + 0.16}`$"
+    },
+    {
+      "id": "turn-back",
+      "type": "command",
+      "prompt": "After how many steps of $`\\begin{bmatrix}0 & -1 \\\\ 1 & 1\\end{bmatrix}`$ is every point back at its start for the first time?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Turns",
+      "difficulty": "advanced",
+      "explanation": "The trace is 1, so the eigenvalues are $`\\frac{1}{2} \\pm \\frac{\\sqrt{3}}{2}i`$. That's a turn by 60°."
+    },
+    {
+      "id": "turn-odd",
+      "type": "command",
+      "prompt": "Does every real 7 × 7 matrix have a real eigenvalue? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Turns",
+      "difficulty": "intermediate",
+      "explanation": "Complex ones come in pairs, and 7 is odd."
+    },
+    {
+      "id": "sym-other",
+      "type": "command",
+      "prompt": "$`(2, 5)`$ is an eigenvector of a symmetric matrix, and $`(10, y)`$ is one for another eigenvalue. What's $`y`$?",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Symmetric matrices",
+      "difficulty": "entry",
+      "explanation": "$`20 + 5y = 0`$"
+    },
+    {
+      "id": "sym-larger",
+      "type": "command",
+      "prompt": "What's the larger eigenvalue of $`\\begin{bmatrix}4 & 3 \\\\ 3 & -4\\end{bmatrix}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Symmetric matrices",
+      "difficulty": "entry",
+      "explanation": "The trace is 0 and the determinant $`-25`$."
+    },
+    {
+      "id": "sym-build",
+      "type": "command",
+      "prompt": "A symmetric matrix stretches $`(1, 2)`$ by 5, and its other eigenvalue is 0. What's the matrix? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1, 2], [2, 4]]"
+      ],
+      "match": "math",
+      "category": "Symmetric matrices",
+      "difficulty": "intermediate",
+      "explanation": "It's 5 times the shadow machine, $`\\vec{u}\\vec{u}^T`$."
+    },
+    {
+      "id": "sym-real",
+      "type": "command",
+      "prompt": "Can $`\\begin{bmatrix}1 & 9 \\\\ 9 & -2\\end{bmatrix}`$ have complex eigenvalues? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Symmetric matrices",
+      "difficulty": "entry",
+      "explanation": "It's symmetric."
+    },
+    {
+      "id": "form-matrix",
+      "type": "command",
+      "prompt": "What's the symmetric matrix of $`3x^2 - 10xy + y^2`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[3, -5], [-5, 1]]"
+      ],
+      "match": "math",
+      "category": "Bowls and saddles",
+      "difficulty": "entry",
+      "explanation": "$`-10`$ is split into two halves."
+    },
+    {
+      "id": "form-saddle",
+      "type": "command",
+      "prompt": "Is $`x^2 + 8xy + 3y^2`$ a saddle? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Bowls and saddles",
+      "difficulty": "entry",
+      "explanation": "The determinant is $`3 - 16 = -13`$, so the signs are different."
+    },
+    {
+      "id": "form-most",
+      "type": "command",
+      "prompt": "What's the largest value of $`3x^2 + 8xy + 3y^2`$ on the unit circle?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Bowls and saddles",
+      "difficulty": "intermediate",
+      "explanation": "The eigenvalues are 7 and $`-1`$."
+    },
+    {
+      "id": "form-flat",
+      "type": "command",
+      "prompt": "For which positive $`k`$ is $`9x^2 + kxy + 4y^2`$ a valley with a flat floor?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Bowls and saddles",
+      "difficulty": "intermediate",
+      "explanation": "It's $`(3x + 2y)^2`$ then."
+    },
+    {
+      "id": "form-axis",
+      "type": "command",
+      "prompt": "How long is the longer half axis of the ellipse $`5x^2 + 6xy + 5y^2 = 8`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Bowls and saddles",
+      "difficulty": "advanced",
+      "explanation": "The smaller eigenvalue is 2, so $`2v^2 = 8`$."
+    },
+    {
+      "id": "move-one",
+      "type": "command",
+      "prompt": "$`x' = -2x`$ and $`x(0) = 7`$. What's $`x`$ at the time $`t`$?",
+      "accept": [
+        "7e^(-2t)"
+      ],
+      "match": "math",
+      "category": "Motion",
+      "difficulty": "entry",
+      "explanation": "$`c \\cdot e^{at}`$"
+    },
+    {
+      "id": "move-line",
+      "type": "command",
+      "prompt": "$`\\vec{x}\\,' = \\begin{bmatrix}1 & 3 \\\\ 3 & 1\\end{bmatrix}\\vec{x}`$, and the start is $`(2, 2)`$. What's the first number at the time $`t`$?",
+      "accept": [
+        "2e^(4t)"
+      ],
+      "match": "math",
+      "category": "Motion",
+      "difficulty": "intermediate",
+      "explanation": "$`(1, 1)`$ has the eigenvalue 4."
+    },
+    {
+      "id": "move-mix",
+      "type": "command",
+      "prompt": "$`\\vec{x}\\,' = \\begin{bmatrix}1 & 3 \\\\ 3 & 1\\end{bmatrix}\\vec{x}`$, and the start is $`(4, 0)`$. What's the first number at the time $`t`$?",
+      "accept": [
+        "2e^(4t) + 2e^(-2t)"
+      ],
+      "match": "math",
+      "category": "Motion",
+      "difficulty": "advanced",
+      "explanation": "$`(4, 0) = 2 \\cdot (1, 1) + 2 \\cdot (1, -1)`$, with the eigenvalues 4 and $`-2`$."
+    },
+    {
+      "id": "move-stable",
+      "type": "command",
+      "prompt": "A flow has the eigenvalues $`-4`$ and $`-0.1`$. Does everything come back to zero? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Motion",
+      "difficulty": "entry",
+      "explanation": "Both are negative."
+    },
+    {
+      "id": "move-spiral",
+      "type": "command",
+      "prompt": "A flow has the eigenvalues $`0.2 \\pm 5i`$. Is it stable? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Motion",
+      "difficulty": "intermediate",
+      "explanation": "The real part is positive, so the spiral goes out."
+    },
+    {
+      "id": "move-omega",
+      "type": "command",
+      "prompt": "A mode of a bridge has the eigenvalue 49. What's its $`\\omega`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Motion",
+      "difficulty": "entry",
+      "explanation": "It's the root of the eigenvalue."
+    },
+    {
+      "id": "move-slow",
+      "type": "command",
+      "prompt": "$`\\vec{x}\\,'' = -K\\vec{x}`$ with $`K = \\begin{bmatrix}10 & -6 \\\\ -6 & 10\\end{bmatrix}`$. What's the $`\\omega`$ of the slow mode?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Motion",
+      "difficulty": "intermediate",
+      "explanation": "The smaller eigenvalue is 4, for $`(1, 1)`$."
+    },
+    {
+      "id": "pow-first",
+      "type": "command",
+      "prompt": "You use $`\\begin{bmatrix}2 & 3 \\\\ 4 & 1\\end{bmatrix}`$ on $`(1, 1)`$. What does it make of it?",
+      "accept": [
+        "(5, 5)"
+      ],
+      "match": "math",
+      "category": "The power method",
+      "difficulty": "entry",
+      "explanation": "It's an eigenvector already."
+    },
+    {
+      "id": "pow-short",
+      "type": "command",
+      "prompt": "You use $`\\begin{bmatrix}1 & 2 \\\\ 4 & 3\\end{bmatrix}`$ on $`(1, 0)`$ and divide by the largest number. What's the arrow?",
+      "accept": [
+        "(1/4, 1)"
+      ],
+      "match": "math",
+      "category": "The power method",
+      "difficulty": "intermediate",
+      "explanation": "$`(1, 4)`$, divided by 4"
+    },
+    {
+      "id": "pow-speed",
+      "type": "command",
+      "prompt": "The eigenvalues are 8, 2 and $`-6`$. By which factor does the unwanted rest shrink in each step, in the long run?",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "The power method",
+      "difficulty": "entry",
+      "explanation": "The second largest size is 6."
+    },
+    {
+      "id": "pow-near",
+      "type": "command",
+      "prompt": "$`A`$ has the eigenvalues 1, 6 and 10. Which one do you find with the inverse of $`A - 7I`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The power method",
+      "difficulty": "advanced",
+      "explanation": "It's the one closest to 7."
+    },
+    {
+      "id": "pow-jump",
+      "type": "command",
+      "prompt": "The eigenvalues are 4, $`-4`$ and 1. Does the power method settle down? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "The power method",
+      "difficulty": "intermediate",
+      "explanation": "Neither 4 nor $`-4`$ wins."
+    },
+    {
+      "id": "svd-square",
+      "type": "command",
+      "prompt": "What's $`A^T A`$ for $`A = \\begin{bmatrix}2 & 1 \\\\ 1 & 3\\end{bmatrix}`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[5, 5], [5, 10]]"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "entry",
+      "explanation": "The dot products of the columns"
+    },
+    {
+      "id": "svd-root",
+      "type": "command",
+      "prompt": "The larger eigenvalue of $`A^T A`$ is 36. What's the largest singular value of $`A`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "entry",
+      "explanation": "$`\\sigma^2`$ is the eigenvalue."
+    },
+    {
+      "id": "svd-sign",
+      "type": "command",
+      "prompt": "What's the larger singular value of $`\\begin{bmatrix}2 & 0 \\\\ 0 & -7\\end{bmatrix}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "entry",
+      "explanation": "Singular values are never negative."
+    },
+    {
+      "id": "svd-condition",
+      "type": "command",
+      "prompt": "The singular values are 60, 12 and 0.3. What's the condition number?",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{60}{0.3}`$"
+    },
+    {
+      "id": "svd-rank",
+      "type": "command",
+      "prompt": "A matrix has 8 rows and 6 columns, and its nullspace has the dimension 2. How many singular values above 0 does it have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "intermediate",
+      "explanation": "As many as the rank."
+    },
+    {
+      "id": "svd-keep",
+      "type": "command",
+      "prompt": "A matrix has the singular values 6, 2 and 3. You keep the best two pieces. What do the squares of the gaps add up to?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "intermediate",
+      "explanation": "The 2 is left out."
+    },
+    {
+      "id": "svd-percent",
+      "type": "command",
+      "prompt": "The singular values are 9, 3, 3 and 1. How many percent of the squares does the first piece hold?",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "intermediate",
+      "explanation": "The squares add up to 100."
+    },
+    {
+      "id": "svd-piece",
+      "type": "command",
+      "prompt": "What's the column $`(2, -1)`$ times the row $`(3, 5)`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[6, 10], [-3, -5]]"
+      ],
+      "match": "math",
+      "category": "Singular values",
+      "difficulty": "entry",
+      "explanation": "Each number of the column times each one of the row"
+    },
+    {
+      "id": "wide-variance",
+      "type": "command",
+      "prompt": "Three points are $`(1, 2)`$, $`(3, 8)`$ and $`(5, 5)`$. What's the variance of the first column? Divide by $`n - 1`$.",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The widest direction",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{4 + 0 + 4}{2}`$"
+    },
+    {
+      "id": "wide-cov",
+      "type": "command",
+      "prompt": "Three points are $`(1, 2)`$, $`(3, 8)`$ and $`(5, 5)`$. What's the covariance of the two columns? Divide by $`n - 1`$.",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "The widest direction",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{(-2) \\cdot (-3) + 0 + 2 \\cdot 0}{2}`$"
+    },
+    {
+      "id": "wide-along",
+      "type": "command",
+      "prompt": "The covariance matrix is $`\\begin{bmatrix}8 & 4 \\\\ 4 & 2\\end{bmatrix}`$. What's the variance along the widest direction?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "The widest direction",
+      "difficulty": "intermediate",
+      "explanation": "The determinant is 0, so the other one is 0: all the points are on one line."
+    },
+    {
+      "id": "wide-share",
+      "type": "command",
+      "prompt": "The eigenvalues of a covariance matrix are 14, 5 and 1. How many percent does the first direction hold?",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "The widest direction",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{14}{20}`$"
+    },
+    {
+      "id": "wide-two",
+      "type": "command",
+      "prompt": "The eigenvalues of a covariance matrix are 30, 15, 4 and 1. How many percent do the first two directions hold together?",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "The widest direction",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{45}{50}`$"
+    }
+  ]
+}

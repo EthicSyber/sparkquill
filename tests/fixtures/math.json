@@ -3949,6 +3949,33 @@
         "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}\\right)",
         "text": "[1, 3]",
         "tex": "\\left[1, 3\\right]",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[2 - x, 1], [1, 2 - x]]",
+            "tex": "\\begin{bmatrix}2 - x & 1 \\\\ 1 & 2 - x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0.",
+            "text": "x^2 - 4x + 3 = 0",
+            "tex": "x^{2} - 4x + 3 = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{1, 3}",
+            "tex": "\\left\\{1, 3\\right\\}"
+          },
+          {
+            "say": "For 1: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[1, 1], [1, 1]], [1, -1]",
+            "tex": "\\begin{bmatrix}1 & 1 \\\\ 1 & 1\\end{bmatrix},\\; \\left[1, -1\\right]"
+          },
+          {
+            "say": "For 3: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[-1, 1], [1, -1]], [1, 1]",
+            "tex": "\\begin{bmatrix}-1 & 1 \\\\ 1 & -1\\end{bmatrix},\\; \\left[1, 1\\right]"
+          }
+        ],
         "table": {
           "head": [
             "value",
@@ -3959,7 +3986,7 @@
             [
               "1",
               "1",
-              "[-1, 1]"
+              "[1, -1]"
             ],
             [
               "3",
@@ -3976,6 +4003,362 @@
         "typed": "\\operatorname{charpoly}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}\\right)",
         "text": "x^2 - 4x + 3",
         "tex": "x^{2} - 4x + 3"
+      }
+    },
+    {
+      "line": "diagonalize([[4, 1], [2, 3]])",
+      "result": {
+        "typed": "\\operatorname{diagonalize}\\left(\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}\\right)",
+        "text": "[[1, 1], [-2, 1]], [[2, 0], [0, 5]]",
+        "tex": "\\begin{bmatrix}1 & 1 \\\\ -2 & 1\\end{bmatrix},\\; \\begin{bmatrix}2 & 0 \\\\ 0 & 5\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "2[1, -2] = [2, -4], 5[1, 1] = [5, 5]",
+            "tex": "2 \\left[1, -2\\right] = \\left[2, -4\\right],\\; 5 \\left[1, 1\\right] = \\left[5, 5\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[1, 1], [-2, 1]]",
+            "tex": "P = \\begin{bmatrix}1 & 1 \\\\ -2 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[2, 0], [0, 5]]",
+            "tex": "D = \\begin{bmatrix}2 & 0 \\\\ 0 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "This is the inverse of P. It turns a vector into its numbers along these directions.",
+            "text": "[[1/3, -1/3], [2/3, 1/3]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{3} & -\\frac{1}{3} \\\\ \\frac{2}{3} & \\frac{1}{3}\\end{bmatrix}"
+          }
+        ],
+        "note": "P times D times the inverse of P is the matrix."
+      }
+    },
+    {
+      "line": "matpower([[4, 1], [2, 3]], n)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}, n\\right)",
+        "text": "[[2^n/3 + 2*5^n/3, 5^n/3 - 2^n/3], [2*5^n/3 - 2*2^n/3, 2*2^n/3 + 5^n/3]]",
+        "tex": "\\begin{bmatrix}\\frac{2^{n}}{3} + \\frac{2 \\cdot 5^{n}}{3} & \\frac{5^{n}}{3} - \\frac{2^{n}}{3} \\\\ \\frac{2 \\cdot 5^{n}}{3} - \\frac{2 \\cdot 2^{n}}{3} & \\frac{2 \\cdot 2^{n}}{3} + \\frac{5^{n}}{3}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "2[1, -2] = [2, -4], 5[1, 1] = [5, 5]",
+            "tex": "2 \\left[1, -2\\right] = \\left[2, -4\\right],\\; 5 \\left[1, 1\\right] = \\left[5, 5\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[1, 1], [-2, 1]]",
+            "tex": "P = \\begin{bmatrix}1 & 1 \\\\ -2 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[2, 0], [0, 5]]",
+            "tex": "D = \\begin{bmatrix}2 & 0 \\\\ 0 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "In a power, every P^-1 meets the next P, and they cancel. Only D gets the exponent.",
+            "text": "[[2^n, 0], [0, 5^n]]",
+            "tex": "\\begin{bmatrix}2^{n} & 0 \\\\ 0 & 5^{n}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply P, this power and the inverse of P.",
+            "text": "[[2^n/3 + 2*5^n/3, 5^n/3 - 2^n/3], [2*5^n/3 - 2*2^n/3, 2*2^n/3 + 5^n/3]]",
+            "tex": "\\begin{bmatrix}\\frac{2^{n}}{3} + \\frac{2 \\cdot 5^{n}}{3} & \\frac{5^{n}}{3} - \\frac{2^{n}}{3} \\\\ \\frac{2 \\cdot 5^{n}}{3} - \\frac{2 \\cdot 2^{n}}{3} & \\frac{2 \\cdot 2^{n}}{3} + \\frac{5^{n}}{3}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "powermethod([[4, 1], [2, 3]], [1, 0], 10)",
+      "result": {
+        "typed": "\\operatorname{powermethod}\\left(\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}, \\left[1, 0\\right], 10\\right)",
+        "text": "4.999606836",
+        "tex": "4.999606836",
+        "steps": [
+          {
+            "say": "Use the matrix, and divide by the number with the largest size. Do it again and again."
+          }
+        ],
+        "note": "The factor hasn't settled down yet.",
+        "table": {
+          "head": [
+            "step",
+            "vector",
+            "factor"
+          ],
+          "rows": [
+            [
+              "0",
+              "[1, 0]",
+              "-"
+            ],
+            [
+              "1",
+              "[1, 0.5]",
+              "4"
+            ],
+            [
+              "2",
+              "[1, 0.777778]",
+              "4.5"
+            ],
+            [
+              "3",
+              "[1, 0.906977]",
+              "4.77778"
+            ],
+            [
+              "4",
+              "[1, 0.962085]",
+              "4.90698"
+            ],
+            [
+              "5",
+              "[1, 0.984718]",
+              "4.96209"
+            ],
+            [
+              "6",
+              "[1, 0.993869]",
+              "4.98472"
+            ],
+            [
+              "7",
+              "[1, 0.997544]",
+              "4.99387"
+            ],
+            [
+              "8",
+              "[1, 0.999017]",
+              "4.99754"
+            ],
+            [
+              "9",
+              "[1, 0.999607]",
+              "4.99902"
+            ],
+            [
+              "10",
+              "[1, 0.999843]",
+              "4.99961"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "steady([[0.9, 0.2], [0.1, 0.8]])",
+      "result": {
+        "typed": "\\operatorname{steady}\\left(\\begin{bmatrix}0.9 & 0.2 \\\\ 0.1 & 0.8\\end{bmatrix}\\right)",
+        "text": "[2/3, 1/3]",
+        "tex": "\\left[\\frac{2}{3}, \\frac{1}{3}\\right]",
+        "decimal": "0.6666666667, 0.3333333333",
+        "steps": [
+          {
+            "say": "Nothing changes if the matrix sends the shares to themselves. Take 1 away on the diagonal.",
+            "text": "[[-1/10, 1/5], [1/10, -1/5]]",
+            "tex": "\\begin{bmatrix}-\\frac{1}{10} & \\frac{1}{5} \\\\ \\frac{1}{10} & -\\frac{1}{5}\\end{bmatrix}"
+          },
+          {
+            "say": "Find what this matrix sends to zero.",
+            "text": "[2, 1]",
+            "tex": "\\left[2, 1\\right]"
+          },
+          {
+            "say": "Divide by the sum, so that the shares add up to 1.",
+            "text": "[2/3, 1/3]",
+            "tex": "\\left[\\frac{2}{3}, \\frac{1}{3}\\right]"
+          }
+        ],
+        "note": "From every start, the shares come closer and closer to these."
+      }
+    },
+    {
+      "line": "dsystem([[1, 2], [2, 1]], [3, 1])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 1\\end{bmatrix}, \\left[3, 1\\right]\\right)",
+        "text": "[1/e^t + 2e^(3t), 2e^(3t) - 1/e^t]",
+        "tex": "\\left[\\frac{1}{e^{t}} + 2e^{3t}, 2e^{3t} - \\frac{1}{e^{t}}\\right]",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "(-1)*[1, -1] = [-1, 1], 3[1, 1] = [3, 3]",
+            "tex": "\\left(-1\\right) \\left[1, -1\\right] = \\left[-1, 1\\right],\\; 3 \\left[1, 1\\right] = \\left[3, 3\\right]"
+          },
+          {
+            "say": "Mix the start from these vectors. These are the weights.",
+            "text": "[1, 2]",
+            "tex": "\\left[1, 2\\right]"
+          },
+          {
+            "say": "Along each vector, the motion only grows or shrinks, with e to the eigenvalue times t. Add the pieces.",
+            "text": "[1/e^t + 2e^(3t), 2e^(3t) - 1/e^t]",
+            "tex": "\\left[\\frac{1}{e^{t}} + 2e^{3t}, 2e^{3t} - \\frac{1}{e^{t}}\\right]"
+          }
+        ],
+        "note": "It gets further and further away."
+      }
+    },
+    {
+      "line": "spectral([[2, 1], [1, 2]])",
+      "result": {
+        "typed": "\\operatorname{spectral}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}\\right)",
+        "text": "[[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]], [[1, 0], [0, 3]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\\end{bmatrix},\\; \\begin{bmatrix}1 & 0 \\\\ 0 & 3\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The matrix is symmetric, so its eigenvectors can be chosen with right angles between them.",
+            "text": "[1, -1], [1, 1]",
+            "tex": "\\left[1, -1\\right],\\; \\left[1, 1\\right]"
+          },
+          {
+            "say": "Divide each vector by its length. These are the columns of Q.",
+            "text": "Q = [[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]]",
+            "tex": "Q = \\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues are on the diagonal of D.",
+            "text": "D = [[1, 0], [0, 3]]",
+            "tex": "D = \\begin{bmatrix}1 & 0 \\\\ 0 & 3\\end{bmatrix}"
+          }
+        ],
+        "note": "Q times D times the transpose of Q is the matrix."
+      }
+    },
+    {
+      "line": "quadform(5x^2 + 4x*y + 2y^2)",
+      "result": {
+        "typed": "\\operatorname{quadform}\\left(5x^{2} + 4x y + 2y^{2}\\right)",
+        "text": "[[5, 2], [2, 2]]",
+        "tex": "\\begin{bmatrix}5 & 2 \\\\ 2 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The numbers in front of the squares go on the diagonal, in the order x, y. The others are split into two halves.",
+            "text": "[[5, 2], [2, 2]]",
+            "tex": "\\begin{bmatrix}5 & 2 \\\\ 2 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues tell the signs.",
+            "text": "{6, 1}",
+            "tex": "\\left\\{6, 1\\right\\}"
+          }
+        ],
+        "note": "It's positive everywhere except at 0."
+      }
+    },
+    {
+      "line": "svd([[3, 0], [4, 5]])",
+      "result": {
+        "typed": "\\operatorname{svd}\\left(\\begin{bmatrix}3 & 0 \\\\ 4 & 5\\end{bmatrix}\\right)",
+        "text": "[[sqrt(10)/10, 3sqrt(10)/10], [3sqrt(10)/10, -sqrt(10)/10]], [[3sqrt(5), 0], [0, sqrt(5)]], [[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{10}}{10} & \\frac{3 \\sqrt{10}}{10} \\\\ \\frac{3 \\sqrt{10}}{10} & -\\frac{\\sqrt{10}}{10}\\end{bmatrix},\\; \\begin{bmatrix}3 \\sqrt{5} & 0 \\\\ 0 & \\sqrt{5}\\end{bmatrix},\\; \\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply the transpose by the matrix. The result is symmetric.",
+            "text": "[[25, 20], [20, 25]]",
+            "tex": "\\begin{bmatrix}25 & 20 \\\\ 20 & 25\\end{bmatrix}"
+          },
+          {
+            "say": "Find its eigenvalues above 0. Their roots are the singular values.",
+            "text": "45, 5",
+            "tex": "45,\\; 5"
+          },
+          {
+            "say": "The singular values go on the diagonal of S, the largest first.",
+            "text": "S = [[3sqrt(5), 0], [0, sqrt(5)]]",
+            "tex": "S = \\begin{bmatrix}3 \\sqrt{5} & 0 \\\\ 0 & \\sqrt{5}\\end{bmatrix}"
+          },
+          {
+            "say": "The unit eigenvectors are the columns of V.",
+            "text": "V = [[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]",
+            "tex": "V = \\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Use the matrix on each of them, and divide by the singular value. These are the columns of U.",
+            "text": "U = [[sqrt(10)/10, 3sqrt(10)/10], [3sqrt(10)/10, -sqrt(10)/10]]",
+            "tex": "U = \\begin{bmatrix}\\frac{\\sqrt{10}}{10} & \\frac{3 \\sqrt{10}}{10} \\\\ \\frac{3 \\sqrt{10}}{10} & -\\frac{\\sqrt{10}}{10}\\end{bmatrix}"
+          }
+        ],
+        "note": "U times S times the transpose of V is the matrix."
+      }
+    },
+    {
+      "line": "lowrank([[3, 0], [4, 5]], 1)",
+      "result": {
+        "typed": "\\operatorname{lowrank}\\left(\\begin{bmatrix}3 & 0 \\\\ 4 & 5\\end{bmatrix}, 1\\right)",
+        "text": "[[3/2, 3/2], [9/2, 9/2]]",
+        "tex": "\\begin{bmatrix}\\frac{3}{2} & \\frac{3}{2} \\\\ \\frac{9}{2} & \\frac{9}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "These are the squares of the singular values.",
+            "text": "45, 5",
+            "tex": "45,\\; 5"
+          },
+          {
+            "say": "Keep only the largest ones, with these directions.",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "For each direction, multiply the matrix by the vector, and each result by the vector's numbers, divided by the square of its length.",
+            "text": "[[3/2, 3/2], [9/2, 9/2]]",
+            "tex": "\\begin{bmatrix}\\frac{3}{2} & \\frac{3}{2} \\\\ \\frac{9}{2} & \\frac{9}{2}\\end{bmatrix}"
+          }
+        ],
+        "note": "It keeps 90% of the sum of all squares. The squares of the gaps add up to 5."
+      }
+    },
+    {
+      "line": "pca([1, 1], [2, 3], [3, 2], [4, 4])",
+      "result": {
+        "typed": "\\operatorname{pca}\\left(\\left[1, 1\\right], \\left[2, 3\\right], \\left[3, 2\\right], \\left[4, 4\\right]\\right)",
+        "text": "[[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the mean of each column.",
+            "text": "[5/2, 5/2]",
+            "tex": "\\left[\\frac{5}{2}, \\frac{5}{2}\\right]"
+          },
+          {
+            "say": "Take it away from every point.",
+            "text": "[[-3/2, -3/2], [-1/2, 1/2], [1/2, -1/2], [3/2, 3/2]]",
+            "tex": "\\begin{bmatrix}-\\frac{3}{2} & -\\frac{3}{2} \\\\ -\\frac{1}{2} & \\frac{1}{2} \\\\ \\frac{1}{2} & -\\frac{1}{2} \\\\ \\frac{3}{2} & \\frac{3}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply the transpose of this table by the table, and divide by 3. These are the variances and covariances.",
+            "text": "[[5/3, 4/3], [4/3, 5/3]]",
+            "tex": "\\begin{bmatrix}\\frac{5}{3} & \\frac{4}{3} \\\\ \\frac{4}{3} & \\frac{5}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Find the eigenvectors, the one with the largest eigenvalue first.",
+            "text": "[1, 1], [1, -1]",
+            "tex": "\\left[1, 1\\right],\\; \\left[1, -1\\right]"
+          }
+        ],
+        "note": "The first direction holds 90% of the spread.",
+        "table": {
+          "head": [
+            "direction",
+            "variance",
+            "share"
+          ],
+          "rows": [
+            [
+              "[sqrt(2)/2, sqrt(2)/2]",
+              "3",
+              "90%"
+            ],
+            [
+              "[sqrt(2)/2, -sqrt(2)/2]",
+              "1/3",
+              "10%"
+            ]
+          ]
+        }
       }
     },
     {
@@ -11041,6 +11424,33 @@
         "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}2 & 0 \\\\ 0 & 3\\end{bmatrix}\\right)",
         "text": "[2, 3]",
         "tex": "\\left[2, 3\\right]",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[2 - x, 0], [0, 3 - x]]",
+            "tex": "\\begin{bmatrix}2 - x & 0 \\\\ 0 & 3 - x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0.",
+            "text": "x^2 - 5x + 6 = 0",
+            "tex": "x^{2} - 5x + 6 = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{2, 3}",
+            "tex": "\\left\\{2, 3\\right\\}"
+          },
+          {
+            "say": "For 2: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[0, 0], [0, 1]], [1, 0]",
+            "tex": "\\begin{bmatrix}0 & 0 \\\\ 0 & 1\\end{bmatrix},\\; \\left[1, 0\\right]"
+          },
+          {
+            "say": "For 3: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[-1, 0], [0, 0]], [0, 1]",
+            "tex": "\\begin{bmatrix}-1 & 0 \\\\ 0 & 0\\end{bmatrix},\\; \\left[0, 1\\right]"
+          }
+        ],
         "table": {
           "head": [
             "value",
@@ -64287,6 +64697,1821 @@
         "error": "SQ_MATH_UNSOLVED",
         "message": "This works only with numbers, not with letters.",
         "hint": ""
+      }
+    },
+    {
+      "line": "eigen([[4,1],[2,3]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}\\right)",
+        "text": "[2, 5]",
+        "tex": "\\left[2, 5\\right]",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[4 - x, 1], [2, 3 - x]]",
+            "tex": "\\begin{bmatrix}4 - x & 1 \\\\ 2 & 3 - x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0.",
+            "text": "x^2 - 7x + 10 = 0",
+            "tex": "x^{2} - 7x + 10 = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{2, 5}",
+            "tex": "\\left\\{2, 5\\right\\}"
+          },
+          {
+            "say": "For 2: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[2, 1], [2, 1]], [1, -2]",
+            "tex": "\\begin{bmatrix}2 & 1 \\\\ 2 & 1\\end{bmatrix},\\; \\left[1, -2\\right]"
+          },
+          {
+            "say": "For 5: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[-1, 1], [2, -2]], [1, 1]",
+            "tex": "\\begin{bmatrix}-1 & 1 \\\\ 2 & -2\\end{bmatrix},\\; \\left[1, 1\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "2",
+              "1",
+              "[1, -2]"
+            ],
+            [
+              "5",
+              "1",
+              "[1, 1]"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eigen([[0,-1],[1,0]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[-x, -1], [1, -x]]",
+            "tex": "\\begin{bmatrix}-x & -1 \\\\ 1 & -x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0.",
+            "text": "x^2 + 1 = 0",
+            "tex": "x^{2} + 1 = 0"
+          }
+        ],
+        "note": "This matrix has no real eigenvalues. The complex ones are i and -i."
+      }
+    },
+    {
+      "line": "eigen([[1,2,3],[4,5,6],[7,8,10]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10\\end{bmatrix}\\right)",
+        "text": "[-0.9057401795, 0.1982468634, 16.70749332]",
+        "tex": "\\left[-0.9057401795, 0.1982468634, 16.70749332\\right]",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[1 - x, 2, 3], [4, 5 - x, 6], [7, 8, 10 - x]]",
+            "tex": "\\begin{bmatrix}1 - x & 2 & 3 \\\\ 4 & 5 - x & 6 \\\\ 7 & 8 & 10 - x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0, here with all signs changed.",
+            "text": "x^3 - 16x^2 - 12x + 3 = 0",
+            "tex": "x^{3} - 16x^{2} - 12x + 3 = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{-0.9057401795, 0.1982468634, 16.70749332}",
+            "tex": "\\left\\{-0.9057401795, 0.1982468634, 16.70749332\\right\\}"
+          }
+        ],
+        "note": "Some values are rounded, so they come without vectors.",
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "-0.9057401795",
+              "1",
+              "-"
+            ],
+            [
+              "0.1982468634",
+              "1",
+              "-"
+            ],
+            [
+              "16.70749332",
+              "1",
+              "-"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eigen([[1,-2,0],[2,1,0],[0,0,3]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}1 & -2 & 0 \\\\ 2 & 1 & 0 \\\\ 0 & 0 & 3\\end{bmatrix}\\right)",
+        "text": "[3]",
+        "tex": "\\left[3\\right]",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[1 - x, -2, 0], [2, 1 - x, 0], [0, 0, 3 - x]]",
+            "tex": "\\begin{bmatrix}1 - x & -2 & 0 \\\\ 2 & 1 - x & 0 \\\\ 0 & 0 & 3 - x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0, here with all signs changed.",
+            "text": "x^3 - 5x^2 + 11x - 15 = 0",
+            "tex": "x^{3} - 5x^{2} + 11x - 15 = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{3}",
+            "tex": "\\left\\{3\\right\\}"
+          },
+          {
+            "say": "For 3: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[-2, -2, 0], [2, -2, 0], [0, 0, 0]], [0, 0, 1]",
+            "tex": "\\begin{bmatrix}-2 & -2 & 0 \\\\ 2 & -2 & 0 \\\\ 0 & 0 & 0\\end{bmatrix},\\; \\left[0, 0, 1\\right]"
+          }
+        ],
+        "note": "It also has the complex eigenvalues 1 + 2i and 1 - 2i.",
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "3",
+              "1",
+              "[0, 0, 1]"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eigen([[a,b],[b,a]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}a & b \\\\ b & a\\end{bmatrix}\\right)",
+        "text": "[a - abs(b), a + abs(b)]",
+        "tex": "\\left[a - \\left|b\\right|, a + \\left|b\\right|\\right]",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[a - x, b], [b, a - x]]",
+            "tex": "\\begin{bmatrix}a - x & b \\\\ b & a - x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0.",
+            "text": "a^2 - 2a*x - b^2 + x^2 = 0",
+            "tex": "a^{2} - 2a x - b^{2} + x^{2} = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{a - abs(b), a + abs(b)}",
+            "tex": "\\left\\{a - \\left|b\\right|, a + \\left|b\\right|\\right\\}"
+          },
+          {
+            "say": "For a - abs(b): take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[abs(b), b], [b, abs(b)]], [-b/abs(b), 1]",
+            "tex": "\\begin{bmatrix}\\left|b\\right| & b \\\\ b & \\left|b\\right|\\end{bmatrix},\\; \\left[-\\frac{b}{\\left|b\\right|}, 1\\right]"
+          },
+          {
+            "say": "For a + abs(b): take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[-abs(b), b], [b, -abs(b)]], [b/abs(b), 1]",
+            "tex": "\\begin{bmatrix}-\\left|b\\right| & b \\\\ b & -\\left|b\\right|\\end{bmatrix},\\; \\left[\\frac{b}{\\left|b\\right|}, 1\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "a - abs(b)",
+              "1",
+              "[-b/abs(b), 1]"
+            ],
+            [
+              "a + abs(b)",
+              "1",
+              "[b/abs(b), 1]"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eigen([[0,1,0],[0,0,1],[2,0,0]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 2 & 0 & 0\\end{bmatrix}\\right)",
+        "text": "[cbrt(2)]",
+        "tex": "\\left[\\sqrt[3]{2}\\right]",
+        "decimal": "1.25992105",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[-x, 1, 0], [0, -x, 1], [2, 0, -x]]",
+            "tex": "\\begin{bmatrix}-x & 1 & 0 \\\\ 0 & -x & 1 \\\\ 2 & 0 & -x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0, here with all signs changed.",
+            "text": "x^3 - 2 = 0",
+            "tex": "x^{3} - 2 = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{cbrt(2)}",
+            "tex": "\\left\\{\\sqrt[3]{2}\\right\\}"
+          },
+          {
+            "say": "For cbrt(2): take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[-cbrt(2), 1, 0], [0, -cbrt(2), 1], [2, 0, -cbrt(2)]], [cbrt(2)/2, cbrt(4)/2, 1]",
+            "tex": "\\begin{bmatrix}-\\sqrt[3]{2} & 1 & 0 \\\\ 0 & -\\sqrt[3]{2} & 1 \\\\ 2 & 0 & -\\sqrt[3]{2}\\end{bmatrix},\\; \\left[\\frac{\\sqrt[3]{2}}{2}, \\frac{\\sqrt[3]{4}}{2}, 1\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "cbrt(2)",
+              "1",
+              "[cbrt(2)/2, cbrt(4)/2, 1]"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "diagonalize([[4,1],[2,3]])",
+      "result": {
+        "typed": "\\operatorname{diagonalize}\\left(\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}\\right)",
+        "text": "[[1, 1], [-2, 1]], [[2, 0], [0, 5]]",
+        "tex": "\\begin{bmatrix}1 & 1 \\\\ -2 & 1\\end{bmatrix},\\; \\begin{bmatrix}2 & 0 \\\\ 0 & 5\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "2[1, -2] = [2, -4], 5[1, 1] = [5, 5]",
+            "tex": "2 \\left[1, -2\\right] = \\left[2, -4\\right],\\; 5 \\left[1, 1\\right] = \\left[5, 5\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[1, 1], [-2, 1]]",
+            "tex": "P = \\begin{bmatrix}1 & 1 \\\\ -2 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[2, 0], [0, 5]]",
+            "tex": "D = \\begin{bmatrix}2 & 0 \\\\ 0 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "This is the inverse of P. It turns a vector into its numbers along these directions.",
+            "text": "[[1/3, -1/3], [2/3, 1/3]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{3} & -\\frac{1}{3} \\\\ \\frac{2}{3} & \\frac{1}{3}\\end{bmatrix}"
+          }
+        ],
+        "note": "P times D times the inverse of P is the matrix."
+      }
+    },
+    {
+      "line": "diagonalize([[0,1],[1,1]])",
+      "result": {
+        "typed": "\\operatorname{diagonalize}\\left(\\begin{bmatrix}0 & 1 \\\\ 1 & 1\\end{bmatrix}\\right)",
+        "text": "[[-1/2 - sqrt(5)/2, sqrt(5)/2 - 1/2], [1, 1]], [[(1 - sqrt(5))/2, 0], [0, (1 + sqrt(5))/2]]",
+        "tex": "\\begin{bmatrix}-\\frac{1}{2} - \\frac{\\sqrt{5}}{2} & \\frac{\\sqrt{5}}{2} - \\frac{1}{2} \\\\ 1 & 1\\end{bmatrix},\\; \\begin{bmatrix}\\frac{1 - \\sqrt{5}}{2} & 0 \\\\ 0 & \\frac{1 + \\sqrt{5}}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "((1 - sqrt(5))/2)*[-1/2 - sqrt(5)/2, 1] = [1, 1/2 - sqrt(5)/2], ((1 + sqrt(5))/2)*[sqrt(5)/2 - 1/2, 1] = [1, 1/2 + sqrt(5)/2]",
+            "tex": "\\frac{1 - \\sqrt{5}}{2} \\left[-\\frac{1}{2} - \\frac{\\sqrt{5}}{2}, 1\\right] = \\left[1, \\frac{1}{2} - \\frac{\\sqrt{5}}{2}\\right],\\; \\frac{1 + \\sqrt{5}}{2} \\left[\\frac{\\sqrt{5}}{2} - \\frac{1}{2}, 1\\right] = \\left[1, \\frac{1}{2} + \\frac{\\sqrt{5}}{2}\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[-1/2 - sqrt(5)/2, sqrt(5)/2 - 1/2], [1, 1]]",
+            "tex": "P = \\begin{bmatrix}-\\frac{1}{2} - \\frac{\\sqrt{5}}{2} & \\frac{\\sqrt{5}}{2} - \\frac{1}{2} \\\\ 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[(1 - sqrt(5))/2, 0], [0, (1 + sqrt(5))/2]]",
+            "tex": "D = \\begin{bmatrix}\\frac{1 - \\sqrt{5}}{2} & 0 \\\\ 0 & \\frac{1 + \\sqrt{5}}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "This is the inverse of P. It turns a vector into its numbers along these directions.",
+            "text": "[[-sqrt(5)/5, 1/2 - sqrt(5)/10], [sqrt(5)/5, 2/(5 - sqrt(5))]]",
+            "tex": "\\begin{bmatrix}-\\frac{\\sqrt{5}}{5} & \\frac{1}{2} - \\frac{\\sqrt{5}}{10} \\\\ \\frac{\\sqrt{5}}{5} & \\frac{2}{5 - \\sqrt{5}}\\end{bmatrix}"
+          }
+        ],
+        "note": "P times D times the inverse of P is the matrix."
+      }
+    },
+    {
+      "line": "diagonalize([[1,1],[0,1]])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This matrix has only 1 independent eigenvector, and it needs 2.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "diagonalize([[0,-1],[1,0]])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Some eigenvalues of this matrix are complex, so there aren't enough real directions.",
+        "hint": "eigen shows them."
+      }
+    },
+    {
+      "line": "matpower([[4,1],[2,3]], n)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}, n\\right)",
+        "text": "[[2^n/3 + 2*5^n/3, 5^n/3 - 2^n/3], [2*5^n/3 - 2*2^n/3, 2*2^n/3 + 5^n/3]]",
+        "tex": "\\begin{bmatrix}\\frac{2^{n}}{3} + \\frac{2 \\cdot 5^{n}}{3} & \\frac{5^{n}}{3} - \\frac{2^{n}}{3} \\\\ \\frac{2 \\cdot 5^{n}}{3} - \\frac{2 \\cdot 2^{n}}{3} & \\frac{2 \\cdot 2^{n}}{3} + \\frac{5^{n}}{3}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "2[1, -2] = [2, -4], 5[1, 1] = [5, 5]",
+            "tex": "2 \\left[1, -2\\right] = \\left[2, -4\\right],\\; 5 \\left[1, 1\\right] = \\left[5, 5\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[1, 1], [-2, 1]]",
+            "tex": "P = \\begin{bmatrix}1 & 1 \\\\ -2 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[2, 0], [0, 5]]",
+            "tex": "D = \\begin{bmatrix}2 & 0 \\\\ 0 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "In a power, every P^-1 meets the next P, and they cancel. Only D gets the exponent.",
+            "text": "[[2^n, 0], [0, 5^n]]",
+            "tex": "\\begin{bmatrix}2^{n} & 0 \\\\ 0 & 5^{n}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply P, this power and the inverse of P.",
+            "text": "[[2^n/3 + 2*5^n/3, 5^n/3 - 2^n/3], [2*5^n/3 - 2*2^n/3, 2*2^n/3 + 5^n/3]]",
+            "tex": "\\begin{bmatrix}\\frac{2^{n}}{3} + \\frac{2 \\cdot 5^{n}}{3} & \\frac{5^{n}}{3} - \\frac{2^{n}}{3} \\\\ \\frac{2 \\cdot 5^{n}}{3} - \\frac{2 \\cdot 2^{n}}{3} & \\frac{2 \\cdot 2^{n}}{3} + \\frac{5^{n}}{3}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matpower([[0,1],[1,1]], n)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}0 & 1 \\\\ 1 & 1\\end{bmatrix}, n\\right)",
+        "text": "[[((1 + sqrt(5))/2)^n*(1/2 - sqrt(5)/10) + (1/2 + sqrt(5)/10)((1 - sqrt(5))/2)^n, sqrt(5)((1 + sqrt(5))/2)^n/5 - sqrt(5)((1 - sqrt(5))/2)^n/5], [sqrt(5)((1 + sqrt(5))/2)^n/5 - sqrt(5)((1 - sqrt(5))/2)^n/5, (1/2 - sqrt(5)/10)((1 - sqrt(5))/2)^n + ((1 + sqrt(5))/2)^n*(1/2 + sqrt(5)/10)]]",
+        "tex": "\\begin{bmatrix}\\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n} \\left(\\frac{1}{2} - \\frac{\\sqrt{5}}{10}\\right) + \\left(\\frac{1}{2} + \\frac{\\sqrt{5}}{10}\\right) \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n} & \\frac{\\sqrt{5} \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n}}{5} - \\frac{\\sqrt{5} \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n}}{5} \\\\ \\frac{\\sqrt{5} \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n}}{5} - \\frac{\\sqrt{5} \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n}}{5} & \\left(\\frac{1}{2} - \\frac{\\sqrt{5}}{10}\\right) \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n} + \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n} \\left(\\frac{1}{2} + \\frac{\\sqrt{5}}{10}\\right)\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "((1 - sqrt(5))/2)*[-1/2 - sqrt(5)/2, 1] = [1, 1/2 - sqrt(5)/2], ((1 + sqrt(5))/2)*[sqrt(5)/2 - 1/2, 1] = [1, 1/2 + sqrt(5)/2]",
+            "tex": "\\frac{1 - \\sqrt{5}}{2} \\left[-\\frac{1}{2} - \\frac{\\sqrt{5}}{2}, 1\\right] = \\left[1, \\frac{1}{2} - \\frac{\\sqrt{5}}{2}\\right],\\; \\frac{1 + \\sqrt{5}}{2} \\left[\\frac{\\sqrt{5}}{2} - \\frac{1}{2}, 1\\right] = \\left[1, \\frac{1}{2} + \\frac{\\sqrt{5}}{2}\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[-1/2 - sqrt(5)/2, sqrt(5)/2 - 1/2], [1, 1]]",
+            "tex": "P = \\begin{bmatrix}-\\frac{1}{2} - \\frac{\\sqrt{5}}{2} & \\frac{\\sqrt{5}}{2} - \\frac{1}{2} \\\\ 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[(1 - sqrt(5))/2, 0], [0, (1 + sqrt(5))/2]]",
+            "tex": "D = \\begin{bmatrix}\\frac{1 - \\sqrt{5}}{2} & 0 \\\\ 0 & \\frac{1 + \\sqrt{5}}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "In a power, every P^-1 meets the next P, and they cancel. Only D gets the exponent.",
+            "text": "[[((1 - sqrt(5))/2)^n, 0], [0, ((1 + sqrt(5))/2)^n]]",
+            "tex": "\\begin{bmatrix}\\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n} & 0 \\\\ 0 & \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply P, this power and the inverse of P.",
+            "text": "[[((1 + sqrt(5))/2)^n*(1/2 - sqrt(5)/10) + (1/2 + sqrt(5)/10)((1 - sqrt(5))/2)^n, sqrt(5)((1 + sqrt(5))/2)^n/5 - sqrt(5)((1 - sqrt(5))/2)^n/5], [sqrt(5)((1 + sqrt(5))/2)^n/5 - sqrt(5)((1 - sqrt(5))/2)^n/5, (1/2 - sqrt(5)/10)((1 - sqrt(5))/2)^n + ((1 + sqrt(5))/2)^n*(1/2 + sqrt(5)/10)]]",
+            "tex": "\\begin{bmatrix}\\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n} \\left(\\frac{1}{2} - \\frac{\\sqrt{5}}{10}\\right) + \\left(\\frac{1}{2} + \\frac{\\sqrt{5}}{10}\\right) \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n} & \\frac{\\sqrt{5} \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n}}{5} - \\frac{\\sqrt{5} \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n}}{5} \\\\ \\frac{\\sqrt{5} \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n}}{5} - \\frac{\\sqrt{5} \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n}}{5} & \\left(\\frac{1}{2} - \\frac{\\sqrt{5}}{10}\\right) \\left(\\frac{1 - \\sqrt{5}}{2}\\right)^{n} + \\left(\\frac{1 + \\sqrt{5}}{2}\\right)^{n} \\left(\\frac{1}{2} + \\frac{\\sqrt{5}}{10}\\right)\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matpower([[2,1],[0,2]], k)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}2 & 1 \\\\ 0 & 2\\end{bmatrix}, k\\right)",
+        "text": "[[2^k, k*2^(k - 1)], [0, 2^k]]",
+        "tex": "\\begin{bmatrix}2^{k} & k \\cdot 2^{k - 1} \\\\ 0 & 2^{k}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The only eigenvalue is 2, with one direction. Split the matrix into 2 times the identity and a rest.",
+            "text": "R = [[0, 1], [0, 0]]",
+            "tex": "R = \\begin{bmatrix}0 & 1 \\\\ 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The square of the rest is zero, so only two terms of the power are left."
+          },
+          {
+            "say": "The power of the value times the identity, plus n times one power less times the rest.",
+            "text": "[[2^k, k*2^(k - 1)], [0, 2^k]]",
+            "tex": "\\begin{bmatrix}2^{k} & k \\cdot 2^{k - 1} \\\\ 0 & 2^{k}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matpower([[0.9,0.2],[0.1,0.8]], n)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}0.9 & 0.2 \\\\ 0.1 & 0.8\\end{bmatrix}, n\\right)",
+        "text": "[[(7/10)^n/3 + 2/3, 2/3 - 2(7/10)^n/3], [1/3 - (7/10)^n/3, 2(7/10)^n/3 + 1/3]]",
+        "tex": "\\begin{bmatrix}\\frac{\\left(\\frac{7}{10}\\right)^{n}}{3} + \\frac{2}{3} & \\frac{2}{3} - \\frac{2 \\left(\\frac{7}{10}\\right)^{n}}{3} \\\\ \\frac{1}{3} - \\frac{\\left(\\frac{7}{10}\\right)^{n}}{3} & \\frac{2 \\left(\\frac{7}{10}\\right)^{n}}{3} + \\frac{1}{3}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "(7/10)*[1, -1] = [7/10, -7/10], 1[2, 1] = [2, 1]",
+            "tex": "\\frac{7}{10} \\left[1, -1\\right] = \\left[\\frac{7}{10}, -\\frac{7}{10}\\right],\\; 1 \\left[2, 1\\right] = \\left[2, 1\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[1, 2], [-1, 1]]",
+            "tex": "P = \\begin{bmatrix}1 & 2 \\\\ -1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[7/10, 0], [0, 1]]",
+            "tex": "D = \\begin{bmatrix}\\frac{7}{10} & 0 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "In a power, every P^-1 meets the next P, and they cancel. Only D gets the exponent.",
+            "text": "[[(7/10)^n, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}\\left(\\frac{7}{10}\\right)^{n} & 0 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply P, this power and the inverse of P.",
+            "text": "[[(7/10)^n/3 + 2/3, 2/3 - 2(7/10)^n/3], [1/3 - (7/10)^n/3, 2(7/10)^n/3 + 1/3]]",
+            "tex": "\\begin{bmatrix}\\frac{\\left(\\frac{7}{10}\\right)^{n}}{3} + \\frac{2}{3} & \\frac{2}{3} - \\frac{2 \\left(\\frac{7}{10}\\right)^{n}}{3} \\\\ \\frac{1}{3} - \\frac{\\left(\\frac{7}{10}\\right)^{n}}{3} & \\frac{2 \\left(\\frac{7}{10}\\right)^{n}}{3} + \\frac{1}{3}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "matpower([[1,2],[2,4]], n)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}, n\\right)",
+        "text": "[[5^n/5, 2*5^n/5], [2*5^n/5, 4*5^n/5]]",
+        "tex": "\\begin{bmatrix}\\frac{5^{n}}{5} & \\frac{2 \\cdot 5^{n}}{5} \\\\ \\frac{2 \\cdot 5^{n}}{5} & \\frac{4 \\cdot 5^{n}}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "0[2, -1] = [0, 0], 5[1, 2] = [5, 10]",
+            "tex": "0 \\left[2, -1\\right] = \\left[0, 0\\right],\\; 5 \\left[1, 2\\right] = \\left[5, 10\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[2, 1], [-1, 2]]",
+            "tex": "P = \\begin{bmatrix}2 & 1 \\\\ -1 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[0, 0], [0, 5]]",
+            "tex": "D = \\begin{bmatrix}0 & 0 \\\\ 0 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "In a power, every P^-1 meets the next P, and they cancel. Only D gets the exponent.",
+            "text": "[[0, 0], [0, 5^n]]",
+            "tex": "\\begin{bmatrix}0 & 0 \\\\ 0 & 5^{n}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply P, this power and the inverse of P.",
+            "text": "[[5^n/5, 2*5^n/5], [2*5^n/5, 4*5^n/5]]",
+            "tex": "\\begin{bmatrix}\\frac{5^{n}}{5} & \\frac{2 \\cdot 5^{n}}{5} \\\\ \\frac{2 \\cdot 5^{n}}{5} & \\frac{4 \\cdot 5^{n}}{5}\\end{bmatrix}"
+          }
+        ],
+        "note": "One eigenvalue is 0, so this holds from the first power on."
+      }
+    },
+    {
+      "line": "matpower([[-1,2],[0,3]], n)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}-1 & 2 \\\\ 0 & 3\\end{bmatrix}, n\\right)",
+        "text": "[[(-1)^n, 3^n/2 - (-1)^n/2], [0, 3^n]]",
+        "tex": "\\begin{bmatrix}\\left(-1\\right)^{n} & \\frac{3^{n}}{2} - \\frac{\\left(-1\\right)^{n}}{2} \\\\ 0 & 3^{n}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "(-1)*[1, 0] = [-1, 0], 3[1, 2] = [3, 6]",
+            "tex": "\\left(-1\\right) \\left[1, 0\\right] = \\left[-1, 0\\right],\\; 3 \\left[1, 2\\right] = \\left[3, 6\\right]"
+          },
+          {
+            "say": "Write the vectors as the columns of P.",
+            "text": "P = [[1, 1], [0, 2]]",
+            "tex": "P = \\begin{bmatrix}1 & 1 \\\\ 0 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Write the eigenvalues on the diagonal of D, in the same order.",
+            "text": "D = [[-1, 0], [0, 3]]",
+            "tex": "D = \\begin{bmatrix}-1 & 0 \\\\ 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "In a power, every P^-1 meets the next P, and they cancel. Only D gets the exponent.",
+            "text": "[[(-1)^n, 0], [0, 3^n]]",
+            "tex": "\\begin{bmatrix}\\left(-1\\right)^{n} & 0 \\\\ 0 & 3^{n}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply P, this power and the inverse of P.",
+            "text": "[[(-1)^n, 3^n/2 - (-1)^n/2], [0, 3^n]]",
+            "tex": "\\begin{bmatrix}\\left(-1\\right)^{n} & \\frac{3^{n}}{2} - \\frac{\\left(-1\\right)^{n}}{2} \\\\ 0 & 3^{n}\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "powermethod([[4,1],[2,3]], [1,0], 10)",
+      "result": {
+        "typed": "\\operatorname{powermethod}\\left(\\begin{bmatrix}4 & 1 \\\\ 2 & 3\\end{bmatrix}, \\left[1, 0\\right], 10\\right)",
+        "text": "4.999606836",
+        "tex": "4.999606836",
+        "steps": [
+          {
+            "say": "Use the matrix, and divide by the number with the largest size. Do it again and again."
+          }
+        ],
+        "note": "The factor hasn't settled down yet.",
+        "table": {
+          "head": [
+            "step",
+            "vector",
+            "factor"
+          ],
+          "rows": [
+            [
+              "0",
+              "[1, 0]",
+              "-"
+            ],
+            [
+              "1",
+              "[1, 0.5]",
+              "4"
+            ],
+            [
+              "2",
+              "[1, 0.777778]",
+              "4.5"
+            ],
+            [
+              "3",
+              "[1, 0.906977]",
+              "4.77778"
+            ],
+            [
+              "4",
+              "[1, 0.962085]",
+              "4.90698"
+            ],
+            [
+              "5",
+              "[1, 0.984718]",
+              "4.96209"
+            ],
+            [
+              "6",
+              "[1, 0.993869]",
+              "4.98472"
+            ],
+            [
+              "7",
+              "[1, 0.997544]",
+              "4.99387"
+            ],
+            [
+              "8",
+              "[1, 0.999017]",
+              "4.99754"
+            ],
+            [
+              "9",
+              "[1, 0.999607]",
+              "4.99902"
+            ],
+            [
+              "10",
+              "[1, 0.999843]",
+              "4.99961"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "powermethod([[0,1],[1,1]], [1,1])",
+      "result": {
+        "typed": "\\operatorname{powermethod}\\left(\\begin{bmatrix}0 & 1 \\\\ 1 & 1\\end{bmatrix}, \\left[1, 1\\right]\\right)",
+        "text": "1.617977528",
+        "tex": "1.617977528",
+        "steps": [
+          {
+            "say": "Use the matrix, and divide by the number with the largest size. Do it again and again."
+          }
+        ],
+        "note": "The factor hasn't settled down yet.",
+        "table": {
+          "head": [
+            "step",
+            "vector",
+            "factor"
+          ],
+          "rows": [
+            [
+              "0",
+              "[1, 1]",
+              "-"
+            ],
+            [
+              "1",
+              "[0.5, 1]",
+              "2"
+            ],
+            [
+              "2",
+              "[0.666667, 1]",
+              "1.5"
+            ],
+            [
+              "3",
+              "[0.6, 1]",
+              "1.66667"
+            ],
+            [
+              "4",
+              "[0.625, 1]",
+              "1.6"
+            ],
+            [
+              "5",
+              "[0.615385, 1]",
+              "1.625"
+            ],
+            [
+              "6",
+              "[0.619048, 1]",
+              "1.61538"
+            ],
+            [
+              "7",
+              "[0.617647, 1]",
+              "1.61905"
+            ],
+            [
+              "8",
+              "[0.618182, 1]",
+              "1.61765"
+            ],
+            [
+              "9",
+              "[0.617978, 1]",
+              "1.61818"
+            ],
+            [
+              "10",
+              "[0.618056, 1]",
+              "1.61798"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "powermethod([[0,-1],[1,0]], [1,1], 5)",
+      "result": {
+        "typed": "\\operatorname{powermethod}\\left(\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}, \\left[1, 1\\right], 5\\right)",
+        "text": "-1",
+        "tex": "-1",
+        "steps": [
+          {
+            "say": "Use the matrix, and divide by the number with the largest size. Do it again and again."
+          }
+        ],
+        "note": "The factor hasn't settled down yet.",
+        "table": {
+          "head": [
+            "step",
+            "vector",
+            "factor"
+          ],
+          "rows": [
+            [
+              "0",
+              "[1, 1]",
+              "-"
+            ],
+            [
+              "1",
+              "[1, -1]",
+              "-1"
+            ],
+            [
+              "2",
+              "[1, 1]",
+              "1"
+            ],
+            [
+              "3",
+              "[1, -1]",
+              "-1"
+            ],
+            [
+              "4",
+              "[1, 1]",
+              "1"
+            ],
+            [
+              "5",
+              "[1, -1]",
+              "-1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "steady([[0.9,0.2],[0.1,0.8]])",
+      "result": {
+        "typed": "\\operatorname{steady}\\left(\\begin{bmatrix}0.9 & 0.2 \\\\ 0.1 & 0.8\\end{bmatrix}\\right)",
+        "text": "[2/3, 1/3]",
+        "tex": "\\left[\\frac{2}{3}, \\frac{1}{3}\\right]",
+        "decimal": "0.6666666667, 0.3333333333",
+        "steps": [
+          {
+            "say": "Nothing changes if the matrix sends the shares to themselves. Take 1 away on the diagonal.",
+            "text": "[[-1/10, 1/5], [1/10, -1/5]]",
+            "tex": "\\begin{bmatrix}-\\frac{1}{10} & \\frac{1}{5} \\\\ \\frac{1}{10} & -\\frac{1}{5}\\end{bmatrix}"
+          },
+          {
+            "say": "Find what this matrix sends to zero.",
+            "text": "[2, 1]",
+            "tex": "\\left[2, 1\\right]"
+          },
+          {
+            "say": "Divide by the sum, so that the shares add up to 1.",
+            "text": "[2/3, 1/3]",
+            "tex": "\\left[\\frac{2}{3}, \\frac{1}{3}\\right]"
+          }
+        ],
+        "note": "From every start, the shares come closer and closer to these."
+      }
+    },
+    {
+      "line": "steady([[0,1],[1,0]])",
+      "result": {
+        "typed": "\\operatorname{steady}\\left(\\begin{bmatrix}0 & 1 \\\\ 1 & 0\\end{bmatrix}\\right)",
+        "text": "[1/2, 1/2]",
+        "tex": "\\left[\\frac{1}{2}, \\frac{1}{2}\\right]",
+        "decimal": "0.5, 0.5",
+        "steps": [
+          {
+            "say": "Nothing changes if the matrix sends the shares to themselves. Take 1 away on the diagonal.",
+            "text": "[[-1, 1], [1, -1]]",
+            "tex": "\\begin{bmatrix}-1 & 1 \\\\ 1 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Find what this matrix sends to zero.",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "Divide by the sum, so that the shares add up to 1.",
+            "text": "[1/2, 1/2]",
+            "tex": "\\left[\\frac{1}{2}, \\frac{1}{2}\\right]"
+          }
+        ],
+        "note": "From other starts the shares go round and round, and never settle down."
+      }
+    },
+    {
+      "line": "steady([[0.9,0.1],[0.2,0.8]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Every column has to add up to 1.",
+        "hint": "Here the rows do. Use transpose to turn them into columns."
+      }
+    },
+    {
+      "line": "steady([[1,0],[0,1]])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "There are 2 places or groups that nothing leaves, so the end depends on the start.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "dsystem([[1,2],[2,1]],[3,1])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 1\\end{bmatrix}, \\left[3, 1\\right]\\right)",
+        "text": "[1/e^t + 2e^(3t), 2e^(3t) - 1/e^t]",
+        "tex": "\\left[\\frac{1}{e^{t}} + 2e^{3t}, 2e^{3t} - \\frac{1}{e^{t}}\\right]",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "(-1)*[1, -1] = [-1, 1], 3[1, 1] = [3, 3]",
+            "tex": "\\left(-1\\right) \\left[1, -1\\right] = \\left[-1, 1\\right],\\; 3 \\left[1, 1\\right] = \\left[3, 3\\right]"
+          },
+          {
+            "say": "Mix the start from these vectors. These are the weights.",
+            "text": "[1, 2]",
+            "tex": "\\left[1, 2\\right]"
+          },
+          {
+            "say": "Along each vector, the motion only grows or shrinks, with e to the eigenvalue times t. Add the pieces.",
+            "text": "[1/e^t + 2e^(3t), 2e^(3t) - 1/e^t]",
+            "tex": "\\left[\\frac{1}{e^{t}} + 2e^{3t}, 2e^{3t} - \\frac{1}{e^{t}}\\right]"
+          }
+        ],
+        "note": "It gets further and further away."
+      }
+    },
+    {
+      "line": "dsystem([[0,-1],[1,0]],[1,0])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}0 & -1 \\\\ 1 & 0\\end{bmatrix}, \\left[1, 0\\right]\\right)",
+        "text": "[cos(t), sin(t)]",
+        "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right)\\right]",
+        "steps": [
+          {
+            "say": "The eigenvalues are i and -i, so the motion turns."
+          },
+          {
+            "say": "Take 0 away on the diagonal, use this matrix on the start, and divide by 1.",
+            "text": "[0, 1]",
+            "tex": "\\left[0, 1\\right]"
+          },
+          {
+            "say": "The start goes with cos(t), and this vector with sin(t).",
+            "text": "[cos(t), sin(t)]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right)\\right]"
+          }
+        ],
+        "note": "It goes round for ever."
+      }
+    },
+    {
+      "line": "dsystem([[-1,-2],[2,-1]],[1,0])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}-1 & -2 \\\\ 2 & -1\\end{bmatrix}, \\left[1, 0\\right]\\right)",
+        "text": "[cos(2t)/e^t, sin(2t)/e^t]",
+        "tex": "\\left[\\frac{\\cos\\left(2t\\right)}{e^{t}}, \\frac{\\sin\\left(2t\\right)}{e^{t}}\\right]",
+        "steps": [
+          {
+            "say": "The eigenvalues are -1 + 2i and -1 - 2i, so the motion turns."
+          },
+          {
+            "say": "Take -1 away on the diagonal, use this matrix on the start, and divide by 2.",
+            "text": "[0, 1]",
+            "tex": "\\left[0, 1\\right]"
+          },
+          {
+            "say": "The start goes with cos(2t), and this vector with sin(2t).",
+            "text": "[cos(2t)/e^t, sin(2t)/e^t]",
+            "tex": "\\left[\\frac{\\cos\\left(2t\\right)}{e^{t}}, \\frac{\\sin\\left(2t\\right)}{e^{t}}\\right]"
+          }
+        ],
+        "note": "It goes back to zero."
+      }
+    },
+    {
+      "line": "dsystem([[0,1],[-2,-3]],[1,0])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}0 & 1 \\\\ -2 & -3\\end{bmatrix}, \\left[1, 0\\right]\\right)",
+        "text": "[2/e^t - 1/e^(2t), 2/e^(2t) - 2/e^t]",
+        "tex": "\\left[\\frac{2}{e^{t}} - \\frac{1}{e^{2t}}, \\frac{2}{e^{2t}} - \\frac{2}{e^{t}}\\right]",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "(-2)*[1, -2] = [-2, 4], (-1)*[1, -1] = [-1, 1]",
+            "tex": "\\left(-2\\right) \\left[1, -2\\right] = \\left[-2, 4\\right],\\; \\left(-1\\right) \\left[1, -1\\right] = \\left[-1, 1\\right]"
+          },
+          {
+            "say": "Mix the start from these vectors. These are the weights.",
+            "text": "[-1, 2]",
+            "tex": "\\left[-1, 2\\right]"
+          },
+          {
+            "say": "Along each vector, the motion only grows or shrinks, with e to the eigenvalue times t. Add the pieces.",
+            "text": "[2/e^t - 1/e^(2t), 2/e^(2t) - 2/e^t]",
+            "tex": "\\left[\\frac{2}{e^{t}} - \\frac{1}{e^{2t}}, \\frac{2}{e^{2t}} - \\frac{2}{e^{t}}\\right]"
+          }
+        ],
+        "note": "It goes back to zero."
+      }
+    },
+    {
+      "line": "dsystem([[2,1],[0,2]],[1,3])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}2 & 1 \\\\ 0 & 2\\end{bmatrix}, \\left[1, 3\\right]\\right)",
+        "text": "[e^(2t)(3t + 1), 3e^(2t)]",
+        "tex": "\\left[e^{2t} \\left(3t + 1\\right), 3e^{2t}\\right]",
+        "steps": [
+          {
+            "say": "The only eigenvalue is 2, with one direction."
+          },
+          {
+            "say": "Take it away on the diagonal, and use this matrix on the start.",
+            "text": "[3, 0]",
+            "tex": "\\left[3, 0\\right]"
+          },
+          {
+            "say": "The motion is the start plus t times this vector, all times the power of e.",
+            "text": "[e^(2t)(3t + 1), 3e^(2t)]",
+            "tex": "\\left[e^{2t} \\left(3t + 1\\right), 3e^{2t}\\right]"
+          }
+        ],
+        "note": "It gets further and further away."
+      }
+    },
+    {
+      "line": "spectral([[2,1],[1,2]])",
+      "result": {
+        "typed": "\\operatorname{spectral}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}\\right)",
+        "text": "[[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]], [[1, 0], [0, 3]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\\end{bmatrix},\\; \\begin{bmatrix}1 & 0 \\\\ 0 & 3\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The matrix is symmetric, so its eigenvectors can be chosen with right angles between them.",
+            "text": "[1, -1], [1, 1]",
+            "tex": "\\left[1, -1\\right],\\; \\left[1, 1\\right]"
+          },
+          {
+            "say": "Divide each vector by its length. These are the columns of Q.",
+            "text": "Q = [[sqrt(2)/2, sqrt(2)/2], [-sqrt(2)/2, sqrt(2)/2]]",
+            "tex": "Q = \\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues are on the diagonal of D.",
+            "text": "D = [[1, 0], [0, 3]]",
+            "tex": "D = \\begin{bmatrix}1 & 0 \\\\ 0 & 3\\end{bmatrix}"
+          }
+        ],
+        "note": "Q times D times the transpose of Q is the matrix."
+      }
+    },
+    {
+      "line": "spectral([[2,1],[1,1]])",
+      "result": {
+        "typed": "\\operatorname{spectral}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}\\right)",
+        "text": "[[0.525731, 0.850651], [-0.850651, 0.525731]], [[0.381966, 0], [0, 2.61803]]",
+        "tex": "\\begin{bmatrix}0.525731 & 0.850651 \\\\ -0.850651 & 0.525731\\end{bmatrix},\\; \\begin{bmatrix}0.381966 & 0 \\\\ 0 & 2.61803\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The eigenvalues have no simple form, so these are decimals."
+          },
+          {
+            "say": "Divide each vector by its length. These are the columns of Q.",
+            "text": "Q = [[0.525731, 0.850651], [-0.850651, 0.525731]]",
+            "tex": "Q = \\begin{bmatrix}0.525731 & 0.850651 \\\\ -0.850651 & 0.525731\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues are on the diagonal of D.",
+            "text": "D = [[0.381966, 0], [0, 2.61803]]",
+            "tex": "D = \\begin{bmatrix}0.381966 & 0 \\\\ 0 & 2.61803\\end{bmatrix}"
+          }
+        ],
+        "note": "Q times D times the transpose of Q is the matrix."
+      }
+    },
+    {
+      "line": "spectral([[2,1,1],[1,2,1],[1,1,2]])",
+      "result": {
+        "typed": "\\operatorname{spectral}\\left(\\begin{bmatrix}2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2\\end{bmatrix}\\right)",
+        "text": "[[sqrt(6)/6, sqrt(2)/2, sqrt(3)/3], [sqrt(6)/6, -sqrt(2)/2, sqrt(3)/3], [-sqrt(6)/3, 0, sqrt(3)/3]], [[1, 0, 0], [0, 1, 0], [0, 0, 4]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{6}}{6} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{3} \\\\ \\frac{\\sqrt{6}}{6} & -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{3} \\\\ -\\frac{\\sqrt{6}}{3} & 0 & \\frac{\\sqrt{3}}{3}\\end{bmatrix},\\; \\begin{bmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 4\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The matrix is symmetric, so its eigenvectors can be chosen with right angles between them.",
+            "text": "[1, 1, -2], [1, -1, 0], [1, 1, 1]",
+            "tex": "\\left[1, 1, -2\\right],\\; \\left[1, -1, 0\\right],\\; \\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "Divide each vector by its length. These are the columns of Q.",
+            "text": "Q = [[sqrt(6)/6, sqrt(2)/2, sqrt(3)/3], [sqrt(6)/6, -sqrt(2)/2, sqrt(3)/3], [-sqrt(6)/3, 0, sqrt(3)/3]]",
+            "tex": "Q = \\begin{bmatrix}\\frac{\\sqrt{6}}{6} & \\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{3} \\\\ \\frac{\\sqrt{6}}{6} & -\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{3}}{3} \\\\ -\\frac{\\sqrt{6}}{3} & 0 & \\frac{\\sqrt{3}}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues are on the diagonal of D.",
+            "text": "D = [[1, 0, 0], [0, 1, 0], [0, 0, 4]]",
+            "tex": "D = \\begin{bmatrix}1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 4\\end{bmatrix}"
+          }
+        ],
+        "note": "Q times D times the transpose of Q is the matrix."
+      }
+    },
+    {
+      "line": "quadform(5x^2 + 4x*y + 2y^2)",
+      "result": {
+        "typed": "\\operatorname{quadform}\\left(5x^{2} + 4x y + 2y^{2}\\right)",
+        "text": "[[5, 2], [2, 2]]",
+        "tex": "\\begin{bmatrix}5 & 2 \\\\ 2 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The numbers in front of the squares go on the diagonal, in the order x, y. The others are split into two halves.",
+            "text": "[[5, 2], [2, 2]]",
+            "tex": "\\begin{bmatrix}5 & 2 \\\\ 2 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues tell the signs.",
+            "text": "{6, 1}",
+            "tex": "\\left\\{6, 1\\right\\}"
+          }
+        ],
+        "note": "It's positive everywhere except at 0."
+      }
+    },
+    {
+      "line": "quadform(x^2 + 4x*y + y^2)",
+      "result": {
+        "typed": "\\operatorname{quadform}\\left(x^{2} + 4x y + y^{2}\\right)",
+        "text": "[[1, 2], [2, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 \\\\ 2 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The numbers in front of the squares go on the diagonal, in the order x, y. The others are split into two halves.",
+            "text": "[[1, 2], [2, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 2 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues tell the signs.",
+            "text": "{3, -1}",
+            "tex": "\\left\\{3, -1\\right\\}"
+          }
+        ],
+        "note": "It's positive in some directions and negative in others: a saddle."
+      }
+    },
+    {
+      "line": "quadform(x^2 + 2x*y + y^2)",
+      "result": {
+        "typed": "\\operatorname{quadform}\\left(x^{2} + 2x y + y^{2}\\right)",
+        "text": "[[1, 1], [1, 1]]",
+        "tex": "\\begin{bmatrix}1 & 1 \\\\ 1 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The numbers in front of the squares go on the diagonal, in the order x, y. The others are split into two halves.",
+            "text": "[[1, 1], [1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 1 \\\\ 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues tell the signs.",
+            "text": "{2, 0}",
+            "tex": "\\left\\{2, 0\\right\\}"
+          }
+        ],
+        "note": "It's never negative, but it's 0 along a whole direction."
+      }
+    },
+    {
+      "line": "svd([[3,0],[4,5]])",
+      "result": {
+        "typed": "\\operatorname{svd}\\left(\\begin{bmatrix}3 & 0 \\\\ 4 & 5\\end{bmatrix}\\right)",
+        "text": "[[sqrt(10)/10, 3sqrt(10)/10], [3sqrt(10)/10, -sqrt(10)/10]], [[3sqrt(5), 0], [0, sqrt(5)]], [[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{10}}{10} & \\frac{3 \\sqrt{10}}{10} \\\\ \\frac{3 \\sqrt{10}}{10} & -\\frac{\\sqrt{10}}{10}\\end{bmatrix},\\; \\begin{bmatrix}3 \\sqrt{5} & 0 \\\\ 0 & \\sqrt{5}\\end{bmatrix},\\; \\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply the transpose by the matrix. The result is symmetric.",
+            "text": "[[25, 20], [20, 25]]",
+            "tex": "\\begin{bmatrix}25 & 20 \\\\ 20 & 25\\end{bmatrix}"
+          },
+          {
+            "say": "Find its eigenvalues above 0. Their roots are the singular values.",
+            "text": "45, 5",
+            "tex": "45,\\; 5"
+          },
+          {
+            "say": "The singular values go on the diagonal of S, the largest first.",
+            "text": "S = [[3sqrt(5), 0], [0, sqrt(5)]]",
+            "tex": "S = \\begin{bmatrix}3 \\sqrt{5} & 0 \\\\ 0 & \\sqrt{5}\\end{bmatrix}"
+          },
+          {
+            "say": "The unit eigenvectors are the columns of V.",
+            "text": "V = [[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]",
+            "tex": "V = \\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Use the matrix on each of them, and divide by the singular value. These are the columns of U.",
+            "text": "U = [[sqrt(10)/10, 3sqrt(10)/10], [3sqrt(10)/10, -sqrt(10)/10]]",
+            "tex": "U = \\begin{bmatrix}\\frac{\\sqrt{10}}{10} & \\frac{3 \\sqrt{10}}{10} \\\\ \\frac{3 \\sqrt{10}}{10} & -\\frac{\\sqrt{10}}{10}\\end{bmatrix}"
+          }
+        ],
+        "note": "U times S times the transpose of V is the matrix."
+      }
+    },
+    {
+      "line": "svd([[1,1],[0,1]])",
+      "result": {
+        "typed": "\\operatorname{svd}\\left(\\begin{bmatrix}1 & 1 \\\\ 0 & 1\\end{bmatrix}\\right)",
+        "text": "[[0.850651, 0.525731], [0.525731, -0.850651]], [[1.61803, 0], [0, 0.618034]], [[0.525731, 0.850651], [0.850651, -0.525731]]",
+        "tex": "\\begin{bmatrix}0.850651 & 0.525731 \\\\ 0.525731 & -0.850651\\end{bmatrix},\\; \\begin{bmatrix}1.61803 & 0 \\\\ 0 & 0.618034\\end{bmatrix},\\; \\begin{bmatrix}0.525731 & 0.850651 \\\\ 0.850651 & -0.525731\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply the transpose by the matrix. The result is symmetric.",
+            "text": "[[1, 1], [1, 2]]",
+            "tex": "\\begin{bmatrix}1 & 1 \\\\ 1 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues have no simple form, so these are decimals."
+          },
+          {
+            "say": "Find its eigenvalues above 0. Their roots are the singular values.",
+            "text": "2.61803, 0.381966",
+            "tex": "2.61803,\\; 0.381966"
+          },
+          {
+            "say": "The singular values go on the diagonal of S, the largest first.",
+            "text": "S = [[1.61803, 0], [0, 0.618034]]",
+            "tex": "S = \\begin{bmatrix}1.61803 & 0 \\\\ 0 & 0.618034\\end{bmatrix}"
+          },
+          {
+            "say": "The unit eigenvectors are the columns of V.",
+            "text": "V = [[0.525731, 0.850651], [0.850651, -0.525731]]",
+            "tex": "V = \\begin{bmatrix}0.525731 & 0.850651 \\\\ 0.850651 & -0.525731\\end{bmatrix}"
+          },
+          {
+            "say": "Use the matrix on each of them, and divide by the singular value. These are the columns of U.",
+            "text": "U = [[0.850651, 0.525731], [0.525731, -0.850651]]",
+            "tex": "U = \\begin{bmatrix}0.850651 & 0.525731 \\\\ 0.525731 & -0.850651\\end{bmatrix}"
+          }
+        ],
+        "note": "U times S times the transpose of V is the matrix."
+      }
+    },
+    {
+      "line": "svd([[1,2],[2,4],[3,6]])",
+      "result": {
+        "typed": "\\operatorname{svd}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 4 \\\\ 3 & 6\\end{bmatrix}\\right)",
+        "text": "[[sqrt(14)/14], [sqrt(14)/7], [3sqrt(14)/14]], [[sqrt(70)]], [[sqrt(5)/5], [2sqrt(5)/5]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{14}}{14} \\\\ \\frac{\\sqrt{14}}{7} \\\\ \\frac{3 \\sqrt{14}}{14}\\end{bmatrix},\\; \\begin{bmatrix}\\sqrt{70}\\end{bmatrix},\\; \\begin{bmatrix}\\frac{\\sqrt{5}}{5} \\\\ \\frac{2 \\sqrt{5}}{5}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Multiply the transpose by the matrix. The result is symmetric.",
+            "text": "[[14, 28], [28, 56]]",
+            "tex": "\\begin{bmatrix}14 & 28 \\\\ 28 & 56\\end{bmatrix}"
+          },
+          {
+            "say": "Find its eigenvalues above 0. Their roots are the singular values.",
+            "text": "70",
+            "tex": "70"
+          },
+          {
+            "say": "The singular values go on the diagonal of S, the largest first.",
+            "text": "S = [[sqrt(70)]]",
+            "tex": "S = \\begin{bmatrix}\\sqrt{70}\\end{bmatrix}"
+          },
+          {
+            "say": "The unit eigenvectors are the columns of V.",
+            "text": "V = [[sqrt(5)/5], [2sqrt(5)/5]]",
+            "tex": "V = \\begin{bmatrix}\\frac{\\sqrt{5}}{5} \\\\ \\frac{2 \\sqrt{5}}{5}\\end{bmatrix}"
+          },
+          {
+            "say": "Use the matrix on each of them, and divide by the singular value. These are the columns of U.",
+            "text": "U = [[sqrt(14)/14], [sqrt(14)/7], [3sqrt(14)/14]]",
+            "tex": "U = \\begin{bmatrix}\\frac{\\sqrt{14}}{14} \\\\ \\frac{\\sqrt{14}}{7} \\\\ \\frac{3 \\sqrt{14}}{14}\\end{bmatrix}"
+          }
+        ],
+        "note": "U times S times the transpose of V is the matrix."
+      }
+    },
+    {
+      "line": "lowrank([[3,0],[4,5]],1)",
+      "result": {
+        "typed": "\\operatorname{lowrank}\\left(\\begin{bmatrix}3 & 0 \\\\ 4 & 5\\end{bmatrix}, 1\\right)",
+        "text": "[[3/2, 3/2], [9/2, 9/2]]",
+        "tex": "\\begin{bmatrix}\\frac{3}{2} & \\frac{3}{2} \\\\ \\frac{9}{2} & \\frac{9}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "These are the squares of the singular values.",
+            "text": "45, 5",
+            "tex": "45,\\; 5"
+          },
+          {
+            "say": "Keep only the largest ones, with these directions.",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "For each direction, multiply the matrix by the vector, and each result by the vector's numbers, divided by the square of its length.",
+            "text": "[[3/2, 3/2], [9/2, 9/2]]",
+            "tex": "\\begin{bmatrix}\\frac{3}{2} & \\frac{3}{2} \\\\ \\frac{9}{2} & \\frac{9}{2}\\end{bmatrix}"
+          }
+        ],
+        "note": "It keeps 90% of the sum of all squares. The squares of the gaps add up to 5."
+      }
+    },
+    {
+      "line": "lowrank([[1,2,3],[4,5,6],[7,8,10]],1)",
+      "result": {
+        "typed": "\\operatorname{lowrank}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10\\end{bmatrix}, 1\\right)",
+        "text": "[[1.69375, 2.01848, 2.51865], [4.07665, 4.85824, 6.06207], [6.78062, 8.08061, 10.0829]]",
+        "tex": "\\begin{bmatrix}1.69375 & 2.01848 & 2.51865 \\\\ 4.07665 & 4.85824 & 6.06207 \\\\ 6.78062 & 8.08061 & 10.0829\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The eigenvalues have no simple form, so these are decimals."
+          },
+          {
+            "say": "These are the squares of the singular values.",
+            "text": "303.195, 0.765907, 0.0387564",
+            "tex": "303.195,\\; 0.765907,\\; 0.0387564"
+          },
+          {
+            "say": "Keep only the largest ones, with these directions.",
+            "text": "[0.464668, 0.553755, 0.69097]",
+            "tex": "\\left[0.464668, 0.553755, 0.69097\\right]"
+          },
+          {
+            "say": "For each direction, multiply the matrix by the vector, and each result by the vector's numbers, divided by the square of its length.",
+            "text": "[[1.69375, 2.01848, 2.51865], [4.07665, 4.85824, 6.06207], [6.78062, 8.08061, 10.0829]]",
+            "tex": "\\begin{bmatrix}1.69375 & 2.01848 & 2.51865 \\\\ 4.07665 & 4.85824 & 6.06207 \\\\ 6.78062 & 8.08061 & 10.0829\\end{bmatrix}"
+          }
+        ],
+        "note": "It keeps 99.74% of the sum of all squares. The squares of the gaps add up to 0.804664."
+      }
+    },
+    {
+      "line": "lowrank([[1,2,3],[4,5,6],[7,8,10]],2)",
+      "result": {
+        "typed": "\\operatorname{lowrank}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10\\end{bmatrix}, 2\\right)",
+        "text": "[[0.990466, 2.0265, 2.98517], [4.05089, 4.85853, 6.07915], [6.97178, 8.07844, 9.95612]]",
+        "tex": "\\begin{bmatrix}0.990466 & 2.0265 & 2.98517 \\\\ 4.05089 & 4.85853 & 6.07915 \\\\ 6.97178 & 8.07844 & 9.95612\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The eigenvalues have no simple form, so these are decimals."
+          },
+          {
+            "say": "These are the squares of the singular values.",
+            "text": "303.195, 0.765907, 0.0387564",
+            "tex": "303.195,\\; 0.765907,\\; 0.0387564"
+          },
+          {
+            "say": "Keep only the largest ones, with these directions.",
+            "text": "[0.464668, 0.553755, 0.69097], [0.833286, -0.00949949, -0.55276]",
+            "tex": "\\left[0.464668, 0.553755, 0.69097\\right],\\; \\left[0.833286, -0.00949949, -0.55276\\right]"
+          },
+          {
+            "say": "For each direction, multiply the matrix by the vector, and each result by the vector's numbers, divided by the square of its length.",
+            "text": "[[1.69375, 2.01848, 2.51865], [4.07665, 4.85824, 6.06207], [6.78062, 8.08061, 10.0829]], [[-0.703288, 0.0080175, 0.466525], [-0.0257585, 0.000293648, 0.0170869], [0.191163, -0.00217926, -0.126808]]",
+            "tex": "\\begin{bmatrix}1.69375 & 2.01848 & 2.51865 \\\\ 4.07665 & 4.85824 & 6.06207 \\\\ 6.78062 & 8.08061 & 10.0829\\end{bmatrix},\\; \\begin{bmatrix}-0.703288 & 0.0080175 & 0.466525 \\\\ -0.0257585 & 0.000293648 & 0.0170869 \\\\ 0.191163 & -0.00217926 & -0.126808\\end{bmatrix}"
+          },
+          {
+            "say": "Add these matrices.",
+            "text": "[[0.990466, 2.0265, 2.98517], [4.05089, 4.85853, 6.07915], [6.97178, 8.07844, 9.95612]]",
+            "tex": "\\begin{bmatrix}0.990466 & 2.0265 & 2.98517 \\\\ 4.05089 & 4.85853 & 6.07915 \\\\ 6.97178 & 8.07844 & 9.95612\\end{bmatrix}"
+          }
+        ],
+        "note": "It keeps 99.99% of the sum of all squares. The squares of the gaps add up to 0.0387564."
+      }
+    },
+    {
+      "line": "pca([1,1],[2,3],[3,2],[4,4])",
+      "result": {
+        "typed": "\\operatorname{pca}\\left(\\left[1, 1\\right], \\left[2, 3\\right], \\left[3, 2\\right], \\left[4, 4\\right]\\right)",
+        "text": "[[sqrt(2)/2, sqrt(2)/2], [sqrt(2)/2, -sqrt(2)/2]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{2}}{2} & \\frac{\\sqrt{2}}{2} \\\\ \\frac{\\sqrt{2}}{2} & -\\frac{\\sqrt{2}}{2}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the mean of each column.",
+            "text": "[5/2, 5/2]",
+            "tex": "\\left[\\frac{5}{2}, \\frac{5}{2}\\right]"
+          },
+          {
+            "say": "Take it away from every point.",
+            "text": "[[-3/2, -3/2], [-1/2, 1/2], [1/2, -1/2], [3/2, 3/2]]",
+            "tex": "\\begin{bmatrix}-\\frac{3}{2} & -\\frac{3}{2} \\\\ -\\frac{1}{2} & \\frac{1}{2} \\\\ \\frac{1}{2} & -\\frac{1}{2} \\\\ \\frac{3}{2} & \\frac{3}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply the transpose of this table by the table, and divide by 3. These are the variances and covariances.",
+            "text": "[[5/3, 4/3], [4/3, 5/3]]",
+            "tex": "\\begin{bmatrix}\\frac{5}{3} & \\frac{4}{3} \\\\ \\frac{4}{3} & \\frac{5}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Find the eigenvectors, the one with the largest eigenvalue first.",
+            "text": "[1, 1], [1, -1]",
+            "tex": "\\left[1, 1\\right],\\; \\left[1, -1\\right]"
+          }
+        ],
+        "note": "The first direction holds 90% of the spread.",
+        "table": {
+          "head": [
+            "direction",
+            "variance",
+            "share"
+          ],
+          "rows": [
+            [
+              "[sqrt(2)/2, sqrt(2)/2]",
+              "3",
+              "90%"
+            ],
+            [
+              "[sqrt(2)/2, -sqrt(2)/2]",
+              "1/3",
+              "10%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pca([1,2],[2,3],[4,8])",
+      "result": {
+        "typed": "\\operatorname{pca}\\left(\\left[1, 2\\right], \\left[2, 3\\right], \\left[4, 8\\right]\\right)",
+        "text": "[[0.425695, 0.904867], [0.904867, -0.425695]]",
+        "tex": "\\begin{bmatrix}0.425695 & 0.904867 \\\\ 0.904867 & -0.425695\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the mean of each column.",
+            "text": "[7/3, 13/3]",
+            "tex": "\\left[\\frac{7}{3}, \\frac{13}{3}\\right]"
+          },
+          {
+            "say": "Take it away from every point.",
+            "text": "[[-4/3, -7/3], [-1/3, -4/3], [5/3, 11/3]]",
+            "tex": "\\begin{bmatrix}-\\frac{4}{3} & -\\frac{7}{3} \\\\ -\\frac{1}{3} & -\\frac{4}{3} \\\\ \\frac{5}{3} & \\frac{11}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply the transpose of this table by the table, and divide by 2. These are the variances and covariances.",
+            "text": "[[7/3, 29/6], [29/6, 31/3]]",
+            "tex": "\\begin{bmatrix}\\frac{7}{3} & \\frac{29}{6} \\\\ \\frac{29}{6} & \\frac{31}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues have no simple form, so these are decimals."
+          }
+        ],
+        "note": "The first direction holds 99.53% of the spread.",
+        "table": {
+          "head": [
+            "direction",
+            "variance",
+            "share"
+          ],
+          "rows": [
+            [
+              "[0.425695, 0.904867]",
+              "12.6072",
+              "99.53%"
+            ],
+            [
+              "[0.904867, -0.425695]",
+              "0.0594899",
+              "0.4697%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "eigen([[1,2],[3,4],[5,6]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a square matrix, and yours is 3 by 2.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "eigen([[3]])",
+      "result": {
+        "typed": "\\operatorname{eigen}\\left(\\begin{bmatrix}3\\end{bmatrix}\\right)",
+        "text": "[3]",
+        "tex": "\\left[3\\right]",
+        "steps": [
+          {
+            "say": "Take x away from each number on the diagonal.",
+            "text": "[[3 - x]]",
+            "tex": "\\begin{bmatrix}3 - x\\end{bmatrix}"
+          },
+          {
+            "say": "This matrix loses a direction only if its determinant is 0, here with all signs changed.",
+            "text": "x - 3 = 0",
+            "tex": "x - 3 = 0"
+          },
+          {
+            "say": "Solve this equation. These are the eigenvalues.",
+            "text": "{3}",
+            "tex": "\\left\\{3\\right\\}"
+          },
+          {
+            "say": "For 3: take it away on the diagonal, and find what this matrix sends to zero.",
+            "text": "[[0]], [1]",
+            "tex": "\\begin{bmatrix}0\\end{bmatrix},\\; \\left[1\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "times",
+            "vectors"
+          ],
+          "rows": [
+            [
+              "3",
+              "1",
+              "[1]"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "diagonalize([[1,2,3],[4,5,6],[7,8,10]])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The eigenvalues of this matrix can't be written exactly.",
+        "hint": "eigen gives them as decimals."
+      }
+    },
+    {
+      "line": "matpower([[2,1],[1,2]], 5)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}, 5\\right)",
+        "text": "[[122, 121], [121, 122]]",
+        "tex": "\\begin{bmatrix}122 & 121 \\\\ 121 & 122\\end{bmatrix}"
+      }
+    },
+    {
+      "line": "matpower([[0,1],[0,0]], n)",
+      "result": {
+        "typed": "\\operatorname{matpower}\\left(\\begin{bmatrix}0 & 1 \\\\ 0 & 0\\end{bmatrix}, n\\right)",
+        "text": "[[0, 0], [0, 0]]",
+        "tex": "\\begin{bmatrix}0 & 0 \\\\ 0 & 0\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The only eigenvalue is 0, with one direction. Split the matrix into 0 times the identity and a rest.",
+            "text": "R = [[0, 1], [0, 0]]",
+            "tex": "R = \\begin{bmatrix}0 & 1 \\\\ 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The square of the rest is zero, so only two terms of the power are left."
+          }
+        ],
+        "note": "This holds from the second power on."
+      }
+    },
+    {
+      "line": "matpower([[1,2],[3,4]], 1/2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The exponent is a whole number or a letter.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "powermethod([[1,1],[1,1]], [1,-1])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This start is sent to zero.",
+        "hint": "Take another start."
+      }
+    },
+    {
+      "line": "powermethod([[2,0],[0,1]], [1,1], 30)",
+      "result": {
+        "typed": "\\operatorname{powermethod}\\left(\\begin{bmatrix}2 & 0 \\\\ 0 & 1\\end{bmatrix}, \\left[1, 1\\right], 30\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Use the matrix, and divide by the number with the largest size. Do it again and again."
+          }
+        ],
+        "note": "The factor has settled down. It's the eigenvalue with the largest size.",
+        "table": {
+          "head": [
+            "step",
+            "vector",
+            "factor"
+          ],
+          "rows": [
+            [
+              "0",
+              "[1, 1]",
+              "-"
+            ],
+            [
+              "3",
+              "[1, 0.125]",
+              "2"
+            ],
+            [
+              "6",
+              "[1, 0.015625]",
+              "2"
+            ],
+            [
+              "9",
+              "[1, 0.00195313]",
+              "2"
+            ],
+            [
+              "12",
+              "[1, 0.000244141]",
+              "2"
+            ],
+            [
+              "15",
+              "[1, 0.0000305176]",
+              "2"
+            ],
+            [
+              "18",
+              "[1, 0.0000038147]",
+              "2"
+            ],
+            [
+              "21",
+              "[1, 4.76837e-7]",
+              "2"
+            ],
+            [
+              "24",
+              "[1, 5.96046e-8]",
+              "2"
+            ],
+            [
+              "27",
+              "[1, 7.45058e-9]",
+              "2"
+            ],
+            [
+              "30",
+              "[1, 0]",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "powermethod([[2,0],[0,1]], [1,1], 500)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The number of steps is a whole number from 1 to 200.",
+        "hint": "Write powermethod([[4, 1], [2, 3]], [1, 0], 10)."
+      }
+    },
+    {
+      "line": "steady([[0,0,1/2],[1/2,0,1/2],[1/2,1,0]])",
+      "result": {
+        "typed": "\\operatorname{steady}\\left(\\begin{bmatrix}0 & 0 & \\frac{1}{2} \\\\ \\frac{1}{2} & 0 & \\frac{1}{2} \\\\ \\frac{1}{2} & 1 & 0\\end{bmatrix}\\right)",
+        "text": "[2/9, 1/3, 4/9]",
+        "tex": "\\left[\\frac{2}{9}, \\frac{1}{3}, \\frac{4}{9}\\right]",
+        "decimal": "0.2222222222, 0.3333333333, 0.4444444444",
+        "steps": [
+          {
+            "say": "Nothing changes if the matrix sends the shares to themselves. Take 1 away on the diagonal.",
+            "text": "[[-1, 0, 1/2], [1/2, -1, 1/2], [1/2, 1, -1]]",
+            "tex": "\\begin{bmatrix}-1 & 0 & \\frac{1}{2} \\\\ \\frac{1}{2} & -1 & \\frac{1}{2} \\\\ \\frac{1}{2} & 1 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Find what this matrix sends to zero.",
+            "text": "[2, 3, 4]",
+            "tex": "\\left[2, 3, 4\\right]"
+          },
+          {
+            "say": "Divide by the sum, so that the shares add up to 1.",
+            "text": "[2/9, 1/3, 4/9]",
+            "tex": "\\left[\\frac{2}{9}, \\frac{1}{3}, \\frac{4}{9}\\right]"
+          }
+        ],
+        "note": "From every start, the shares come closer and closer to these."
+      }
+    },
+    {
+      "line": "steady([[1/2,1],[1/3,0]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Every column has to add up to 1.",
+        "hint": "A column says where everything from one place goes."
+      }
+    },
+    {
+      "line": "steady([[-1,1],[2,0]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A share can't be negative.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "dsystem([[0,1],[0,0]],[1,2])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}0 & 1 \\\\ 0 & 0\\end{bmatrix}, \\left[1, 2\\right]\\right)",
+        "text": "[2t + 1, 2]",
+        "tex": "\\left[2t + 1, 2\\right]",
+        "steps": [
+          {
+            "say": "The only eigenvalue is 0, with one direction."
+          },
+          {
+            "say": "Take it away on the diagonal, and use this matrix on the start.",
+            "text": "[2, 0]",
+            "tex": "\\left[2, 0\\right]"
+          },
+          {
+            "say": "The motion is the start plus t times this vector, all times the power of e.",
+            "text": "[2t + 1, 2]",
+            "tex": "\\left[2t + 1, 2\\right]"
+          }
+        ],
+        "note": "It goes round for ever."
+      }
+    },
+    {
+      "line": "dsystem([[-1,0],[1,0]],[1,0])",
+      "result": {
+        "typed": "\\operatorname{dsystem}\\left(\\begin{bmatrix}-1 & 0 \\\\ 1 & 0\\end{bmatrix}, \\left[1, 0\\right]\\right)",
+        "text": "[1/e^t, 1 - 1/e^t]",
+        "tex": "\\left[\\frac{1}{e^{t}}, 1 - \\frac{1}{e^{t}}\\right]",
+        "steps": [
+          {
+            "say": "Find the eigenvalues, and a vector for each one.",
+            "text": "(-1)*[1, -1] = [-1, 1], 0[0, 1] = [0, 0]",
+            "tex": "\\left(-1\\right) \\left[1, -1\\right] = \\left[-1, 1\\right],\\; 0 \\left[0, 1\\right] = \\left[0, 0\\right]"
+          },
+          {
+            "say": "Mix the start from these vectors. These are the weights.",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "Along each vector, the motion only grows or shrinks, with e to the eigenvalue times t. Add the pieces.",
+            "text": "[1/e^t, 1 - 1/e^t]",
+            "tex": "\\left[\\frac{1}{e^{t}}, 1 - \\frac{1}{e^{t}}\\right]"
+          }
+        ],
+        "note": "It settles down, but not at zero."
+      }
+    },
+    {
+      "line": "dsystem([[1,2],[2,1]],[1,2,3])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Both need the same number of values, and yours have 2 and 3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "spectral([[1,2],[3,4]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This matrix isn't symmetric.",
+        "hint": "Use diagonalize, or svd, which works for every matrix."
+      }
+    },
+    {
+      "line": "quadform(x^2 + y)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Every term has to be a number times a square or times two letters.",
+        "hint": "Write quadform(5x^2 + 4x*y + 2y^2)."
+      }
+    },
+    {
+      "line": "quadform(-x^2 - y^2)",
+      "result": {
+        "typed": "\\operatorname{quadform}\\left(-x^{2} - y^{2}\\right)",
+        "text": "[[-1, 0], [0, -1]]",
+        "tex": "\\begin{bmatrix}-1 & 0 \\\\ 0 & -1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The numbers in front of the squares go on the diagonal, in the order x, y. The others are split into two halves.",
+            "text": "[[-1, 0], [0, -1]]",
+            "tex": "\\begin{bmatrix}-1 & 0 \\\\ 0 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "The eigenvalues tell the signs.",
+            "text": "{-1, -1}",
+            "tex": "\\left\\{-1, -1\\right\\}"
+          }
+        ],
+        "note": "It's negative everywhere except at 0."
+      }
+    },
+    {
+      "line": "quadform(3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an expression with 1 to 6 letters.",
+        "hint": "Write quadform(5x^2 + 4x*y + 2y^2)."
+      }
+    },
+    {
+      "line": "svd([[0,0],[0,0]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This matrix has only zeros in it.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "lowrank([[1,2],[2,4]],1)",
+      "result": {
+        "typed": "\\operatorname{lowrank}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}, 1\\right)",
+        "text": "[[1, 2], [2, 4]]",
+        "tex": "\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}",
+        "note": "The rank of this matrix is 1, so nothing changes."
+      }
+    },
+    {
+      "line": "lowrank([[1,2],[2,3]],0)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The rank is a whole number, and at least 1.",
+        "hint": "Write lowrank([[1, 2], [2, 3]], 1)."
+      }
+    },
+    {
+      "line": "pca([1,1])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs at least two points.",
+        "hint": "Write pca([1, 2], [2, 4], [3, 5])."
+      }
+    },
+    {
+      "line": "pca([1,1],[1,1])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "All the points are the same, so there's no direction.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "pca([1,2,3],[2,4,6],[4,8,12])",
+      "result": {
+        "typed": "\\operatorname{pca}\\left(\\left[1, 2, 3\\right], \\left[2, 4, 6\\right], \\left[4, 8, 12\\right]\\right)",
+        "text": "[[sqrt(14)/14, sqrt(14)/7, 3sqrt(14)/14]]",
+        "tex": "\\begin{bmatrix}\\frac{\\sqrt{14}}{14} & \\frac{\\sqrt{14}}{7} & \\frac{3 \\sqrt{14}}{14}\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Find the mean of each column.",
+            "text": "[7/3, 14/3, 7]",
+            "tex": "\\left[\\frac{7}{3}, \\frac{14}{3}, 7\\right]"
+          },
+          {
+            "say": "Take it away from every point.",
+            "text": "[[-4/3, -8/3, -4], [-1/3, -2/3, -1], [5/3, 10/3, 5]]",
+            "tex": "\\begin{bmatrix}-\\frac{4}{3} & -\\frac{8}{3} & -4 \\\\ -\\frac{1}{3} & -\\frac{2}{3} & -1 \\\\ \\frac{5}{3} & \\frac{10}{3} & 5\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply the transpose of this table by the table, and divide by 2. These are the variances and covariances.",
+            "text": "[[7/3, 14/3, 7], [14/3, 28/3, 14], [7, 14, 21]]",
+            "tex": "\\begin{bmatrix}\\frac{7}{3} & \\frac{14}{3} & 7 \\\\ \\frac{14}{3} & \\frac{28}{3} & 14 \\\\ 7 & 14 & 21\\end{bmatrix}"
+          },
+          {
+            "say": "Find the eigenvectors, the one with the largest eigenvalue first.",
+            "text": "[1, 2, 3]",
+            "tex": "\\left[1, 2, 3\\right]"
+          }
+        ],
+        "note": "The first direction holds 100% of the spread.",
+        "table": {
+          "head": [
+            "direction",
+            "variance",
+            "share"
+          ],
+          "rows": [
+            [
+              "[sqrt(14)/14, sqrt(14)/7, 3sqrt(14)/14]",
+              "98/3",
+              "100%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pca + 1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "pca needs brackets.",
+        "hint": "Write pca(...)."
       }
     },
     {
