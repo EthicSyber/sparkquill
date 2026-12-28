@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.58.0] - 2026-12-28
+
+### Added
+
+- **Statistics and probability, unit 4: samples and estimates**, with 16 lessons, ST48 to ST63: a few for everybody, bias, drawing lots, why every sample is different, the standard error of a mean and of a share, a net for the truth, what 95% means, shares with a margin, how many people you need, the t distribution, comparing two groups, small numbers, counting what you can't see, the bootstrap, and how to read a poll.
+- **Samples and estimates**, a deck of 65 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless samples**: twenty-two kinds of questions with new numbers on every run, on the site and with `sparkquill generate samples`.
+- **New math tools for estimates**, all with steps: `meanerror` and `properror` for standard errors, `zinterval`, `tinterval`, `propinterval` and `wilson` for confidence intervals, `meandiff` and `propdiff` for two groups, `meansize` and `propsize` for the size of a sample, `tinv` for the t distribution, `recapture` and `tanks` for sizes that nobody can count, and `bootstrap`.
+- **Samples in graphs**: `student 9` draws a t curve, `means 170, 2 for 1000 from k` the means of 1000 random samples as bars, and `nets 170, 2, 1.96 for 20 from k` an interval around each of 20 means, with the ones that miss the truth in another color. The math page draws the t curve for `tcdf` and `tinv`.
+
 ## [2.57.0] - 2026-12-28
 
 ### Added
@@ -2882,7 +2892,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.57.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.58.0...HEAD
+[2.58.0]: https://github.com/EthicSyber/sparkquill/compare/v2.57.0...v2.58.0
 [2.57.0]: https://github.com/EthicSyber/sparkquill/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/EthicSyber/sparkquill/compare/v2.55.0...v2.56.0
 [2.55.0]: https://github.com/EthicSyber/sparkquill/compare/v2.54.0...v2.55.0

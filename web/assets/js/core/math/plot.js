@@ -5,7 +5,7 @@ import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js
 import { onlyThese } from './algebra.js';
 import { sumsOf } from './chance.js';
 import { graphProblem } from './graph.js';
-import { normalInverse } from './numbers.js';
+import { normalInverse, tInverse } from './numbers.js';
 import { heights as heightsOf } from './spread.js';
 import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
@@ -32,6 +32,8 @@ const OF_SPREADS = {
   poissoncdf: ([m, k]) => ['poisson', [m], [0, k]],
   normcdf: ([x, m = 0, sd = 1]) => ['bell', [m, sd], [Math.min(x, m - 4 * sd), x]],
   normbetween: ([low, high, m = 0, sd = 1]) => ['bell', [m, sd], [low, high]],
+  tcdf: ([t, df]) => ['student', [df], [Math.min(t, -8), t]],
+  tinv: ([p, df]) => ['student', [df], [-60, tInverse(p, df)]],
   norminv: ([p, m = 0, sd = 1]) => ['bell', [m, sd], [m - 4 * sd, m + sd * normalInverse(p)]],
 };
 const REACH = 10;
@@ -194,6 +196,15 @@ function spreadOf(t) {
   const about = part ? ' The part that counts is filled.' : '';
   const tail = part ? ` from ${part[0]} to ${part[1]}` : '';
   const line = `${word} ${of.join(', ')}${tail}`;
+  if (word === 'student') {
+    const far = Math.max(4, Math.min(12, 1.3 * Math.abs(part[1])));
+    return [
+      'alt: A t curve with its middle at 0. The part that counts is filled.',
+      `x: ${-far}..${far}`,
+      `y: ${-0.09 * height(0)}..${1.12 * height(0)}`,
+      line,
+    ].join('\n');
+  }
   if (word === 'bell') {
     const [m, sd] = of;
     return [`alt: A bell curve with its middle at ${m}.${about}`, `x: ${m - 4 * sd}..${m + 4 * sd}`, `y: ${-0.09 * height(m)}..${1.12 * height(m)}`, line].join(

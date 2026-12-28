@@ -6952,6 +6952,255 @@ function disHalf(rng) {
   return inParts(ask, `\\text{${words} ${k} hits}`, right, 2, near, why);
 }
 
+/** A share p and how many people, where the standard error is whole. The share and the error count hundredths. */
+// prettier-ignore
+const CLEAN_SHARES = [[50, 100, 5], [50, 625, 2], [50, 2500, 1], [20, 100, 4], [80, 100, 4], [20, 400, 2], [80, 400, 2], [20, 1600, 1], [80, 1600, 1],
+  [10, 100, 3], [90, 100, 3], [10, 225, 2], [90, 225, 2], [10, 900, 1], [90, 900, 1], [36, 64, 6], [64, 64, 6], [36, 144, 4], [64, 144, 4], [36, 256, 3], [64, 256, 3], [36, 576, 2], [64, 576, 2]];
+/** The rule of thumb: how many people, and the margin in tenths of a percentage point. */
+// prettier-ignore
+const THUMBS = [[100, 100], [400, 50], [625, 40], [1600, 25], [2500, 20], [10000, 10]];
+/** The root of how many values there are, and t for 95%, in thousandths. */
+// prettier-ignore
+const SMALL_T = [[2, 3182], [3, 2306], [4, 2131], [5, 2064]];
+/** Two short sides of a right triangle, and the long one. */
+// prettier-ignore
+const RIGHT_SIDES = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5], [9, 12, 15], [12, 5, 13], [8, 15, 17]];
+
+/** 2.776, 0.05 or 4, from 2776, 50 or 4000. */
+function thousandths(n) {
+  const digits = String(n % 1000)
+    .padStart(3, '0')
+    .replace(/0+$/, '');
+  return `${div(n, 1000)}${digits ? `.${digits}` : ''}`;
+}
+
+/** A question whose answer has two decimals. The numbers count hundredths. */
+const inHundredths = (ask, tex, right, wrong, why) => math(ask, tex, hundredths(right), hundredths(right), without(wrong, right).map(hundredths), why);
+
+function samScale(rng) {
+  const [n, k, times] = [rng.int(4, 20) * 10, rng.int(5, 35), rng.int(5, 60)];
+  const [people, right] = [n * times, k * times];
+  const share = over(k, n);
+  const why = `The share in the sample is ${f(share)}. Take the same share of all: ${f(`${share} ${DOT} ${people} = ${right}`)}.`;
+  const ask = `A town has ${people} homes. You ask some of them by lot. About how many homes in the town have a garden?`;
+  const tex = said(countOf(n, 'homes asked'), countOf(k, 'with a garden'));
+  return whole(ask, tex, right, without([k * n, people - right, div(people, k), right + times, right - times], right), why);
+}
+
+function samStrata(rng) {
+  const [a, b, k] = [rng.int(2, 9), rng.int(2, 9), rng.int(3, 12)];
+  const size = rng.pick([10, 20, 50]);
+  const [n, right] = [(a + b) * k, a * k];
+  const share = over(a * size, (a + b) * size);
+  const why = `The first group is ${f(share)} of everybody, so it gets the same share of the sample: ${f(`${share} ${DOT} ${n} = ${right}`)}.`;
+  const ask = `Two groups have these sizes. You want a stratified sample of ${n}. How many come from the first group?`;
+  return whole(ask, said(a * size, b * size), right, without([b * k, div(n, 2), n - a, div(a * size, 10)], right), why);
+}
+
+function samWeight(rng) {
+  const [w, p] = [rng.pick([1, 2, 3, 4, 6, 7, 8, 9]), rng.int(1, 9)];
+  const q = rng.pick([1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => v !== p));
+  const right = w * p + (10 - w) * q;
+  const why = `Weight each group by its true share: ${f(`${tenths(w)} ${DOT} ${p * 10} + ${tenths(10 - w)} ${DOT} ${q * 10} = ${right}`)}.`;
+  const ask = `${w * 10}% of a town are under 60, and ${100 - w * 10}% are older. In a poll, this many percent of each group say yes. How many percent of the whole town is that?`;
+  const tex = said(`\\text{under 60: } ${p * 10}`, `\\text{older: } ${q * 10}`);
+  return whole(ask, tex, right, without([5 * (p + q), (10 - w) * p + w * q, 10 * p, 10 * q], right), why);
+}
+
+function samMeans(rng) {
+  const [a, b, c, m] = [rng.int(1, 9), rng.int(1, 9), rng.int(1, 9), rng.int(7, 12)];
+  const values = [a, b, c, 4 * m - a - b - c];
+  const why = `The mean of a sample is right on average, so it's the mean of the population: ${f(`${4 * m} : 4 = ${m}`)}.`;
+  const ask = "These four numbers are the whole population. You draw two of them, and take their mean. What's the mean of all the means that you can get?";
+  return whole(ask, values.join(', '), m, without([2 * m, 4 * m, Math.max(...values), Math.min(...values), div(m, 2)], m), why);
+}
+
+function samError(rng) {
+  const [root, right] = [rng.int(2, 12), rng.int(1, 9)];
+  const [n, sd] = [root * root, root * right];
+  const steps = `${tall(sd, `\\sqrt{${n}}`)} = ${over(sd, root)} = ${right}`;
+  const why = `Divide by the root of how many values there are: ${f(steps)}.`;
+  const near = without([sd, root, sd * root, right * 2, root + right], right);
+  return whole("What's the standard error of the mean?", said(`\\sigma = ${sd}`, `n = ${n}`), right, near, why);
+}
+
+function samValues(rng) {
+  const [root, error] = [rng.int(2, 12), rng.int(1, 6)];
+  const [sd, right] = [root * error, root * root];
+  const why = `The root of the number has to be ${f(`${sd} : ${error} = ${root}`)}, so you need ${f(`${root}^2 = ${right}`)} values.`;
+  const near = without([root, sd * error, sd, 2 * root, sd * sd], right);
+  return whole('How many values do you need for this standard error of the mean?', said(`\\sigma = ${sd}`, `SE = ${error}`), right, near, why);
+}
+
+function samFactor(rng) {
+  const [n, k] = [rng.int(2, 40) * 10, rng.pick([2, 3, 4, 5, 10])];
+  const small = rng.int(1, 4);
+  const [square, right] = [k * k, n * k * k];
+  const steps = `The root of the number needs a factor of ${k}, so the number needs ${f(`${k}^2 = ${square}`)}`;
+  const why = `The margin should be ${k} times as small. ${steps}: ${f(`${square} ${DOT} ${n} = ${right}`)}.`;
+  const ask = `With this many values, the margin of error is ${k * small}. How many values do you need for the margin ${small}?`;
+  return whole(ask, countOf(n, 'values'), right, without([n * k, n * k * 2, n + square, right * k], right), why);
+}
+
+function samShare(rng) {
+  const [p, n, right] = rng.pick(CLEAN_SHARES);
+  const [yes, no] = [p, 100 - p].map(hundredths);
+  const root = f(`\\sqrt{${tall(`${yes} ${DOT} ${no}`, n)}} = ${hundredths(right)}`);
+  const why = `Multiply the chances of yes and no, divide by how many you ask, and take the root: ${root}.`;
+  const near = [right * 2, right + 1, right * 10, right + 3, div(p, 10), right * 5];
+  return inHundredths("What's the standard error of the share?", said(`p = ${yes}`, `n = ${n}`), right, near, why);
+}
+
+function samMargin(rng) {
+  const [root, error] = [rng.int(2, 10), rng.int(1, 6)];
+  const [n, sd, right] = [root * root, root * error, 196 * error];
+  const near = [100 * error, 196 * sd, 98 * error, 392 * error, 165 * error, right + 100];
+  const [first, last] = [`${sd} : ${root} = ${error}`, `1.96 ${DOT} ${error} = ${hundredths(right)}`].map(f);
+  const why = `The standard error is ${first}, and the margin is ${last}.`;
+  const ask = 'How large is the margin of error for the mean, with 95%? Use 1.96.';
+  return inHundredths(ask, said(`\\sigma = ${sd}`, `n = ${n}`), right, near, why);
+}
+
+function samEnd(rng) {
+  const [m, error] = [rng.int(30, 200), rng.int(1, 5)];
+  const isLow = rng.int(0, 1) === 1;
+  const middle = 100 * m;
+  const right = isLow ? middle - 196 * error : middle + 196 * error;
+  const near = [2 * middle - right, middle - 100 * error, middle + 100 * error, middle - 196, middle + 196, middle];
+  const steps = f(`${m} ${isLow ? '-' : '+'} 1.96 ${DOT} ${error} = ${hundredths(right)}`);
+  const why = `Go ${isLow ? 'down' : 'up'} by the margin of error: ${steps}.`;
+  const ask = `Where does the 95% interval for the mean ${isLow ? 'begin' : 'end'}? Use 1.96.`;
+  return inHundredths(ask, said(`\\bar{x} = ${m}`, `SE = ${error}`), right, near, why);
+}
+
+function samMiddle(rng) {
+  const [a, wide] = [rng.int(10, 150), rng.int(3, 24)];
+  const isMean = rng.int(0, 1) === 1;
+  const b = a + wide;
+  const right = isMean ? a + b : wide;
+  const half = f(`${tall(`${isMean ? a : b} ${isMean ? '+' : '-'} ${isMean ? b : a}`, 2)} = ${parts(right, 2)}`);
+  const why = isMean ? `The mean is in the middle: ${half}.` : `The margin goes from the middle to an end, so it's half of the whole width: ${half}.`;
+  const ask = `This is a 95% interval. ${isMean ? "What's the mean of the sample" : 'How large is the margin of error'}?`;
+  return inParts(ask, `${a} < \\mu < ${b}`, right, 2, [2 * wide, 2 * a, 2 * b, isMean ? wide : a + b], why);
+}
+
+function samThumb(rng) {
+  const [n, margin] = rng.pick(THUMBS);
+  const isBack = rng.int(0, 1) === 1;
+  const [points, share, root] = [tenths(margin), thousandths(margin), Math.sqrt(n)];
+  if (isBack) {
+    const why = `Turn the rule of thumb around: ${f(`${over(1, `${share}^2`)} = ${n}`)}.`;
+    const ask = 'You want this margin of error for a share. How many people does the rule of thumb say?';
+    const near = without([root, n * 2, div(n, 2), n * 4, div(n, 4)], n);
+    return whole(ask, `${points} \\text{ percentage points}`, n, near, why);
+  }
+  const why = `The rule of thumb is 1 divided by the root of how many you ask: ${f(`${over(1, root)} = ${share}`)}, and that's ${points} percentage points.`;
+  const ask = 'What margin of error does the rule of thumb give for a share? Answer in percentage points.';
+  return inParts(ask, countOf(n, 'people'), margin, 10, [margin * 2, div(margin, 2), root, margin + 10, margin * 3], why);
+}
+
+function samNeed(rng) {
+  const [margin, half] = [rng.int(1, 5), rng.int(2, 10)];
+  const [sd, root] = [margin * half, 2 * half];
+  const right = root * root;
+  const steps = f(`(${tall(`2 ${DOT} ${sd}`, margin)})^2 = ${root}^2 = ${right}`);
+  const why = `Twice the standard deviation, divided by the margin, and then the square: ${steps}.`;
+  const ask = 'How many values do you need for this margin of error, with about 95%? Use 2 instead of 1.96.';
+  const near = without([root, half * half, half, 2 * sd * margin, 2 * right], right);
+  return whole(ask, said(`\\sigma = ${sd}`, `E = ${margin}`), right, near, why);
+}
+
+function samMiss(rng) {
+  const [level, tens] = [rng.pick([80, 90, 95, 99]), rng.int(1, 9)];
+  const [n, out] = [tens * 100, 100 - level];
+  const right = out * tens;
+  const why = `${level}% of them catch it, so ${out}% miss: ${f(`${hundredths(out)} ${DOT} ${n} = ${right}`)}.`;
+  const ask = `${n} labs each publish one interval at this level. About how many of the intervals miss the truth?`;
+  return whole(ask, `${level}\\%`, right, without([n - right, out, right * 2, tens, 5 * tens], right), why);
+}
+
+function samSmall(rng) {
+  const [root, t] = rng.pick(SMALL_T);
+  const error = rng.int(1, 6);
+  const [n, s, right] = [root * root, root * error, t * error];
+  const near = without([1960 * error, t * s, t, right + 1000, 1000 * error, div(t * s, n)], right);
+  const [first, last] = [`${s} : ${root} = ${error}`, `${thousandths(t)} ${DOT} ${error} = ${thousandths(right)}`].map(f);
+  const why = `The standard error is ${first}, and the margin is ${last}.`;
+  const ask = `For ${n - 1} degrees of freedom and 95%, t is ${thousandths(t)}. How large is the margin of error of the mean?`;
+  return math(ask, said(`s = ${s}`, `n = ${n}`), thousandths(right), thousandths(right), near.map(thousandths), why);
+}
+
+function samGap(rng) {
+  const [a, b, right] = rng.pick(RIGHT_SIDES);
+  const why = `The variances add: ${f(`\\sqrt{${a}^2 + ${b}^2} = \\sqrt{${right * right}} = ${right}`)}.`;
+  const ask = "The means of two groups have these standard errors. What's the standard error of the difference?";
+  const near = without([a + b, abs(a - b), right * right, Math.max(a, b)], right);
+  return whole(ask, said(`SE_1 = ${a}`, `SE_2 = ${b}`), right, near, why);
+}
+
+function samApart(rng) {
+  const [a, b, error] = rng.pick(RIGHT_SIDES.slice(0, 5));
+  const [m, gap] = [rng.int(40, 90), rng.int(5, 40)];
+  const [right, end] = [gap - 2 * error, gap + 2 * error];
+  const zero = right <= 0 ? '0 is inside, and it could be luck' : '0 is outside';
+  const steps = `The error of the difference is ${f(`\\sqrt{${a}^2 + ${b}^2} = ${error}`)}. Go two of them down: ${f(`${gap} - 2 ${DOT} ${error} = ${right}`)}.`;
+  const why = `${steps} The interval ends at ${end}, so ${zero}.`;
+  const ask = `Two groups have the means ${m + gap} and ${m}, with these standard errors. Where does the interval for the difference begin? Go two standard errors to each side.`;
+  const near = without([gap - error, gap - 2 * (a + b), end, gap, gap - a - b], right);
+  return whole(ask, said(`SE_1 = ${a}`, `SE_2 = ${b}`), right, near, why);
+}
+
+function samThree(rng) {
+  const n = rng.pick([10, 12, 15, 20, 24, 30, 50, 60, 75, 90, 100, 120, 150, 200, 300, 500, 600, 1000, 1500]);
+  const why = `The rule of three: divide 3 by the number of tries. That's ${f(over(3, n))}.${reduced(3, n)}`;
+  const ask = 'Something never happened in this many tries. How large can its chance be, with 95% confidence? Use the rule of three.';
+  // prettier-ignore
+  const near = [[1, n], [5, n], [3, 100], [1, 3 * n], [2, n]];
+  return chanceIs(ask, countOf(n, 'tries'), 3, n, near, why);
+}
+
+function samTwo(rng) {
+  const n = rng.int(3, 20);
+  const k = rng.int(0, n);
+  const [good, all] = [k + 2, n + 4];
+  const sum = f(`${tall(`${k} + 2`, `${n} + 4`)} = ${over(good, all)}`);
+  const why = `Act as if there had been two more hits and two more misses: ${sum}.${reduced(good, all)}`;
+  // prettier-ignore
+  const near = [[good, n + 2], k > 0 && k < n ? [k, n] : [1, n + 1], [k + 1, all], [k + 1, n + 2], [good, n + 5]];
+  const ask = "The sample is small. Add two hits and two misses. What's the share then?";
+  return chanceIs(ask, said(countOf(k, 'hits'), countOf(n, 'tries')), good, all, near, why);
+}
+
+function samFish(rng) {
+  const [marked, again, q] = [rng.int(3, 20) * 10, rng.int(3, 12), rng.int(2, 9)];
+  const [caught, right] = [again * q, marked * q];
+  const steps = f(`${tall(`${marked} ${DOT} ${caught}`, again)} = ${right}`);
+  const why = `Marked fish times the second catch, divided by the marked ones in it: ${steps}.`;
+  const ask = `You mark ${marked} fish in a lake. This is what you catch later. About how many fish are there?`;
+  const tex = said(countOf(caught, 'fish'), countOf(again, 'of them marked'));
+  const near = without([marked + caught - again, marked + caught, marked * again, caught * again, right + marked], right);
+  return whole(ask, tex, right, near, why);
+}
+
+function samTanks(rng) {
+  const [k, gap] = [rng.int(2, 9), rng.int(4, 30)];
+  const top = k * gap;
+  const right = top + gap - 1;
+  const why = `Add the usual gap to the largest number: ${f(`${top} + ${over(top, k)} - 1 = ${right}`)}.`;
+  const ask = `Things are numbered 1, 2, 3 and so on. You've seen ${k} of them, and this is the largest number. How many are there, about?`;
+  return whole(ask, String(top), right, without([top, right + 1, 2 * top - 1, top + k - 1, top + k], right), why);
+}
+
+function samCut(rng) {
+  const [runs, level] = [rng.int(1, 10) * 1000, rng.pick([80, 90, 95, 98])];
+  const out = 100 - level;
+  const right = (runs * out) / 200;
+  const why = `${out}% are outside, half of them at each end: ${f(`${thousandths(out * 5)} ${DOT} ${runs} = ${right}`)}.`;
+  const ask = `For a bootstrap, you put these means in order. You want the middle ${level}%. How many do you cut off at each end?`;
+  const near = without([2 * right, out, (runs * level) / 100, div(right, 2), right * 10], right);
+  return whole(ask, countOf(runs, 'means'), right, near, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -7655,6 +7904,28 @@ export const KINDS = Object.freeze({
   'dis-total': kind('distributions', 'Bell curves', 'intermediate', disTotal),
   'dis-load': kind('distributions', 'Bell curves', 'intermediate', disLoad),
   'dis-half': kind('distributions', 'Bell curves', 'intermediate', disHalf),
+  'sam-scale': kind('samples', 'Drawing samples', 'entry', samScale),
+  'sam-strata': kind('samples', 'Drawing samples', 'entry', samStrata),
+  'sam-weight': kind('samples', 'Drawing samples', 'intermediate', samWeight),
+  'sam-means': kind('samples', 'Drawing samples', 'entry', samMeans),
+  'sam-error': kind('samples', 'Standard errors', 'entry', samError),
+  'sam-values': kind('samples', 'Standard errors', 'intermediate', samValues),
+  'sam-factor': kind('samples', 'Standard errors', 'entry', samFactor),
+  'sam-share': kind('samples', 'Standard errors', 'intermediate', samShare),
+  'sam-margin': kind('samples', 'Nets for the truth', 'intermediate', samMargin),
+  'sam-end': kind('samples', 'Nets for the truth', 'intermediate', samEnd),
+  'sam-middle': kind('samples', 'Nets for the truth', 'entry', samMiddle),
+  'sam-thumb': kind('samples', 'Nets for the truth', 'entry', samThumb),
+  'sam-need': kind('samples', 'Nets for the truth', 'intermediate', samNeed),
+  'sam-miss': kind('samples', 'Nets for the truth', 'entry', samMiss),
+  'sam-small': kind('samples', 'Nets for the truth', 'intermediate', samSmall),
+  'sam-gap': kind('samples', 'Two groups and small numbers', 'intermediate', samGap),
+  'sam-apart': kind('samples', 'Two groups and small numbers', 'intermediate', samApart),
+  'sam-three': kind('samples', 'Two groups and small numbers', 'entry', samThree),
+  'sam-two': kind('samples', 'Two groups and small numbers', 'entry', samTwo),
+  'sam-fish': kind('samples', 'Hidden numbers', 'entry', samFish),
+  'sam-tanks': kind('samples', 'Hidden numbers', 'entry', samTanks),
+  'sam-cut': kind('samples', 'Hidden numbers', 'intermediate', samCut),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

@@ -4,7 +4,7 @@ summary: "What do many different answers say together, and what can you know abo
 project: late buses, fair dice, and how sure you can be
 school: Mathematics
 order: 106
-decks: [describing-data, chance, distributions]
+decks: [describing-data, chance, distributions, samples-and-estimates]
 quiz: statistics-quiz
 tags: [statistics]
 ---
@@ -25,9 +25,9 @@ All people, classes and companies in the examples are invented, unless a lesson 
 
 Do the practice problems on paper, or with a calculator. The lists are short on purpose. Once you've found a standard deviation by hand three times, let a machine do it.
 
-The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. For distributions, there are `binomial`, `poissonpdf`, `normcdf`, `norminv` and others. Press "Draw the graph" for a dot plot with its box plot, a histogram, the bars of two dice, or a bell curve.
+The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. For distributions, there are `binomial`, `poissonpdf`, `normcdf`, `norminv` and others. For samples, there are `zinterval`, `tinterval`, `propinterval`, `propsize` and more. Press "Draw the graph" for a dot plot with its box plot, a histogram, the bars of two dice, or a bell curve.
 
-After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless chance](/decks/generate:chance) and [Endless distributions](/decks/generate:distributions) have new numbers on every run. In the [Describing data](/decks/describing-data), [Chance](/decks/chance) and [Distributions](/decks/distributions) decks you type your answers.
+After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless chance](/decks/generate:chance), [Endless distributions](/decks/generate:distributions) and [Endless samples](/decks/generate:samples) have new numbers on every run. In the [Describing data](/decks/describing-data), [Chance](/decks/chance), [Distributions](/decks/distributions) and [Samples and estimates](/decks/samples-and-estimates) decks you type your answers.
 
 ## The path
 
@@ -94,6 +94,27 @@ After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless
 | ST46 | Look at the data before you trust the bell |
 | ST47 | Do you count, or do you measure? |
 
+### Unit 4: Samples and estimates
+
+| Lesson | The new idea |
+|---|---|
+| ST48 | A well stirred spoon tells you about the whole pot |
+| ST49 | More people don't help against bias |
+| ST50 | Let chance choose |
+| ST51 | Look at what all possible samples would say |
+| ST52 | Half the error costs four times as much |
+| ST53 | A share is a mean of ones and zeros |
+| ST54 | If the mean is close to the truth, the truth is close to the mean |
+| ST55 | The 95% belong to the method |
+| ST56 | For a share, the margin is about 1 over the root of n |
+| ST57 | Choose the margin first, and round up |
+| ST58 | If you guess the spread, too, go further out |
+| ST59 | Make one net for the difference, and look for the zero |
+| ST60 | Never in n tries means at most about 3 in n |
+| ST61 | The share of marked ones is the same in the net and in the lake |
+| ST62 | Let your sample play the population |
+| ST63 | A lead has twice the margin |
+
 ### What comes next
 
-Unit 4 is about samples: what a small group tells you about everybody, and how sure you can be. After that come tests, and how two things are connected.
+Unit 5 is about tests: could that be just luck? After that comes how two things are connected.

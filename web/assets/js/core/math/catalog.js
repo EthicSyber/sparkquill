@@ -1711,6 +1711,132 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "tinv",
+    "call": "tinv(p, df)",
+    "topic": "Statistics and probability",
+    "about": "The value with chance p below it in Student's t distribution.",
+    "example": "tinv(0.975, 10)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "meanerror",
+    "call": "meanerror(sd, n)",
+    "topic": "Statistics and probability",
+    "about": "The standard error: how far the mean of n values usually is from the true mean.",
+    "example": "meanerror(12, 36)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "properror",
+    "call": "properror(p, n)",
+    "topic": "Statistics and probability",
+    "about": "The standard error of a share in a sample of n.",
+    "example": "properror(0.5, 400)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "zinterval",
+    "call": "zinterval(mean, sd, n, level)",
+    "topic": "Statistics and probability",
+    "about": "An interval for the true mean, if you know the standard deviation of everybody.",
+    "example": "zinterval(52, 6, 36, 0.95)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "tinterval",
+    "call": "tinterval(mean, sd, n, level)",
+    "topic": "Statistics and probability",
+    "about": "An interval for the true mean from a sample, or from a list.",
+    "example": "tinterval(52, 6, 9, 0.95)",
+    "least": 1,
+    "most": 4
+  },
+  {
+    "name": "propinterval",
+    "call": "propinterval(hits, n, level)",
+    "topic": "Statistics and probability",
+    "about": "An interval for the true share, from the hits in a sample.",
+    "example": "propinterval(540, 1000)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "wilson",
+    "call": "wilson(hits, n, level)",
+    "topic": "Statistics and probability",
+    "about": "An interval for a share that also works for few hits, or none.",
+    "example": "wilson(0, 20)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "meandiff",
+    "call": "meandiff(mean, sd, n, mean, sd, n, level)",
+    "topic": "Statistics and probability",
+    "about": "An interval for the difference of two true means.",
+    "example": "meandiff(83, 12, 40, 78, 10, 50)",
+    "least": 6,
+    "most": 7
+  },
+  {
+    "name": "propdiff",
+    "call": "propdiff(hits, n, hits, n, level)",
+    "topic": "Statistics and probability",
+    "about": "An interval for the difference of two true shares.",
+    "example": "propdiff(120, 200, 90, 180)",
+    "least": 4,
+    "most": 5
+  },
+  {
+    "name": "meansize",
+    "call": "meansize(margin, sd, level)",
+    "topic": "Statistics and probability",
+    "about": "How many values you need for a mean with this margin of error.",
+    "example": "meansize(2, 15)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "propsize",
+    "call": "propsize(margin, level, p)",
+    "topic": "Statistics and probability",
+    "about": "How many people to ask for a share with this margin of error.",
+    "example": "propsize(0.03)",
+    "least": 1,
+    "most": 3
+  },
+  {
+    "name": "recapture",
+    "call": "recapture(marked, caught, again)",
+    "topic": "Statistics and probability",
+    "about": "How many animals there are, from marking some and catching some again.",
+    "example": "recapture(50, 40, 8)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "tanks",
+    "call": "tanks(largest, count)",
+    "topic": "Statistics and probability",
+    "about": "How many numbered things there are, from the largest number you've seen.",
+    "example": "tanks(60, 4)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "bootstrap",
+    "call": "bootstrap([a, b, ...], runs, luck)",
+    "topic": "Statistics and probability",
+    "about": "Draw new samples from your sample, and see how much their means jump.",
+    "example": "bootstrap([3, 5, 8, 12, 14], 1000)",
+    "least": 1,
+    "most": 3
+  },
+  {
     "name": "chisqcdf",
     "call": "chisqcdf(x, df)",
     "topic": "Statistics and probability",

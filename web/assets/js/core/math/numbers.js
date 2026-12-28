@@ -304,6 +304,20 @@ export function tCdf(t, df) {
   return t > 0 ? 1 - tail : tail;
 }
 
+export function tInverse(p, df) {
+  if (!(p > 0 && p < 1)) throw new MathDomainError('A probability here must be between 0 and 1.');
+  if (p === 0.5) return 0 * tCdf(0, df);
+  if (p < 0.5) return -tInverse(1 - p, df);
+  let [low, high] = [0, 2];
+  while (tCdf(high, df) < p && high < 1e12) high *= 2;
+  for (let k = 0; k < 100; k += 1) {
+    const mid = (low + high) / 2;
+    if (tCdf(mid, df) < p) low = mid;
+    else high = mid;
+  }
+  return (low + high) / 2;
+}
+
 export function chi2Cdf(x, df) {
   freedom(df);
   return gammaLower(df / 2, x / 2);

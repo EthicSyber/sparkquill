@@ -19,7 +19,7 @@ const MAX_ROWS = 25;
 
 const rounded = (left, v) => ['rel', '≈', left, numberTree(decimal(v, 5))];
 /** `left = v` where the value is short, and `left ≈ 0.13865` where it isn't. */
-const near = (left, v, w) => (toText(w(v)).length <= 9 ? is(left, w(v)) : rounded(left, evalf(v)));
+export const near = (left, v, w) => (toText(w(v)).length <= 9 ? is(left, w(v)) : rounded(left, evalf(v)));
 const powers = (base, n) => (n === 1 ? base : ['pow', base, digits(n)]);
 const tooLarge = () => new MathLimitError('That number is too large.');
 const percent = (v) => `${decimal(100 * v, 4)}%`;
@@ -243,13 +243,14 @@ function scored(x, m, sd, words) {
   return [z, [[words, near(['div', ['group', '(', ')', ['add', treeFor(x), treeFor(neg(m))]], treeFor(sd)], z, treeFor)]]];
 }
 
-function numbersOnly(...vs) {
+/** Refuses letters. */
+export function needNumbers(...vs) {
   if (vs.some((v) => letters(v).length)) throw new MathDomainError('This needs a number.');
 }
 
 /** The area under a bell curve to the left of x. */
 export function below(x, m, sd) {
-  numbersOnly(x, m, sd);
+  needNumbers(x, m, sd);
   const [z, steps] = scored(x, m, sd, 'How many standard deviations is it from the mean?');
   const out = nt.normalCdf(evalf(z));
   return [out, [...steps, ['The area under the standard bell curve to the left of that.', numberTree(decimal(out, 5))]]];
@@ -257,7 +258,7 @@ export function below(x, m, sd) {
 
 /** The area under a bell curve from one value to another. */
 export function between(low, high, m, sd) {
-  numbersOnly(low, high, m, sd);
+  needNumbers(low, high, m, sd);
   if (evalf(low) > evalf(high)) {
     throw new MathDomainError('The first value must be the smaller one.', {
       hint: 'From 85 to 115 with the mean 100 and the standard deviation 15: normbetween(85, 115, 100, 15).',
@@ -280,7 +281,7 @@ export function between(low, high, m, sd) {
 
 /** The value of a bell curve with the area p to its left. */
 export function valueAt(p, m, sd) {
-  numbersOnly(p, m, sd);
+  needNumbers(p, m, sd);
   if (evalf(sd) <= 0) throw new MathDomainError('A standard deviation must be above 0.');
   const z = nt.normalInverse(evalf(p));
   const out = evalf(m) + evalf(sd) * z;

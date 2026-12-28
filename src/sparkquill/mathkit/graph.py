@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``student 9`` draws the t curve. ``means 170, 2 for 200 from k`` draws the means of 200 samples as bars, and ``nets 170, 2, 1.96 for 20 from k`` an interval around each of 20 means. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -47,8 +47,12 @@ _FROM = re.compile(r"^(.+)[ ]+from[ ]+(.+)$")
 _TRIES = re.compile(r"^(.+?)[ ]+for[ ]+(.+?)[ ]+from[ ]+(.+)$")
 MAX_TRIES = 5000
 _PART = re.compile(r"^(.+?)[ ]+from[ ]+(.+?)[ ]+to[ ]+(.+)$")
-_SPREADS = {"binomial": 2, "geometric": 1, "poisson": 1, "bell": 2}   # distributions, and how many numbers they need
+_SPREADS = {"binomial": 2, "geometric": 1, "poisson": 1, "bell": 2, "student": 1}   # distributions, and how many numbers they need
 MAX_HITS = 200
+MAX_FREEDOM = 1000
+_SAMPLES = {"means": 2, "nets": 3}   # many samples, and how many numbers they need
+MAX_MEANS = 2000
+MAX_NETS = 100
 _DASHED = ("segment", "line", "ray", "curve", "r", "follow")   # what `dashed` can stand in front of
 _LISTS = ("dots", "boxplot", "histogram", "bars")
 _MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
@@ -237,7 +241,8 @@ def _spread(r: _Reader, word: str, rest: str, label: str) -> dict[str, Any]:
     of = [r.expr(p) for p in split_top(m.group(1) if m else rest)]
     if len(of) != _SPREADS[word]:
         raise MathSyntaxError({"binomial": "binomial needs the number of tries and the chance: binomial 10, 1/2.", "geometric": "geometric needs the chance of a hit: geometric 1/6.",
-                               "poisson": "poisson needs the mean: poisson 3.", "bell": "bell needs the mean and the standard deviation: bell 100, 15."}[word])
+                               "poisson": "poisson needs the mean: poisson 3.", "bell": "bell needs the mean and the standard deviation: bell 100, 15.",
+                               "student": "student needs the degrees of freedom: student 9."}[word])
     first, last = (None if letters(v) else evalf(v) for v in (of[0], of[-1]))
     if word == "binomial" and first is not None and (first != math.floor(first) or not 1 <= first <= MAX_HITS):
         raise MathSyntaxError(f"The number of tries goes from 1 to {MAX_HITS}.")
@@ -247,7 +252,24 @@ def _spread(r: _Reader, word: str, rest: str, label: str) -> dict[str, Any]:
         raise MathSyntaxError(f"The mean must be above 0, and at most {MAX_HITS}.")
     if word == "bell" and last is not None and not last > 0:
         raise MathSyntaxError("A standard deviation must be above 0.")
+    if word == "student" and last is not None and not 0 < last <= MAX_FREEDOM:
+        raise MathSyntaxError(f"The degrees of freedom must be above 0, and at most {MAX_FREEDOM}.")
     return {"kind": "spread", "name": word, "of": of, "part": [r.expr(m.group(2)), r.expr(m.group(3))] if m else None, "label": label}
+
+
+def _samples(r: _Reader, word: str, rest: str, label: str) -> dict[str, Any]:
+    """Many samples of a bell curve: their means as bars, or an interval around each of them."""
+    m = _TRIES.match(rest)
+    of = [r.expr(p) for p in split_top(m.group(1))] if m else []
+    if len(of) != _SAMPLES[word]:
+        raise MathSyntaxError({"means": "means needs the true mean, the standard error, how many samples, and a number for the luck: means 170, 2 for 200 from 1.",
+                               "nets": "nets needs the true mean, the standard error, how many errors to go to each side, how many samples, and a number for the luck: nets 170, 2, 1.96 for 20 from 1."}[word])
+    count, most = r.number(m.group(2)), {"means": MAX_MEANS, "nets": MAX_NETS}[word]
+    if count != int(count) or not 5 <= count <= most:
+        raise MathSyntaxError(f"The number of samples goes from 5 to {most}.")
+    if any(not letters(v) and evalf(v) <= 0 for v in of[1:]):
+        raise MathSyntaxError("A standard error must be above 0.")
+    return {"kind": "samples", "name": word, "of": of, "count": int(count), "luck": r.expr(m.group(3)), "label": label}
 
 
 def _item(r: _Reader, line: str) -> dict[str, Any]:
@@ -322,6 +344,8 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         return {"kind": "slopes", "value": r.expr(rest, ("x", "y")), "label": label}
     if word in _SPREADS:
         return _spread(r, word, rest, label)
+    if word in _SAMPLES:
+        return _samples(r, word, rest, label)
     if word == "tries":
         m = _TRIES.match(rest)
         if not m:

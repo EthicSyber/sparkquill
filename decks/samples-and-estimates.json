@@ -1,0 +1,800 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "samples-and-estimates",
+  "title": "Samples and estimates",
+  "description": "Samples and bias, standard errors, confidence intervals for means and shares, the t distribution, two groups, small numbers, and sizes that nobody can count. You type every answer, and it's compared as math.",
+  "tags": [
+    "statistics"
+  ],
+  "questions": [
+    {
+      "id": "draw-guess",
+      "type": "command",
+      "prompt": "You ask 250 of 12,000 students by lot, and 35 play chess. About how many of all students play chess?",
+      "accept": [
+        "1680"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{35}{250} \\cdot 12000`$"
+    },
+    {
+      "id": "draw-weight",
+      "type": "command",
+      "prompt": "40 bricks from a load of 3000 weigh 3.2 kg on average. How many kg does the whole load weigh, about?",
+      "accept": [
+        "9600"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "entry",
+      "explanation": "$`3000 \\cdot 3.2`$"
+    },
+    {
+      "id": "draw-every",
+      "type": "command",
+      "prompt": "A list has 4500 names, and you want a systematic sample of 150. You take every how many-th name?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{4500}{150}`$"
+    },
+    {
+      "id": "draw-strata",
+      "type": "command",
+      "prompt": "A company has 450 workers in the office and 1050 in the factory. How many workers from the office belong in a stratified sample of 60?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{450}{1500} \\cdot 60`$"
+    },
+    {
+      "id": "draw-count",
+      "type": "command",
+      "prompt": "In how many ways can you draw a sample of 2 from 20 people?",
+      "accept": [
+        "190"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{20}{2} = \\frac{20 \\cdot 19}{2}`$"
+    },
+    {
+      "id": "draw-one",
+      "type": "command",
+      "prompt": "You draw a simple random sample of 40 from 1000 people. What's the chance that one certain person is in it?",
+      "accept": [
+        "0.04"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{40}{1000}`$"
+    },
+    {
+      "id": "draw-weights",
+      "type": "command",
+      "prompt": "70% of a town live in flats and 30% in houses. 20% of the people in flats have a dog, and 50% of those in houses. Which share of the town has a dog?",
+      "accept": [
+        "0.29"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "intermediate",
+      "explanation": "$`0.7 \\cdot 0.2 + 0.3 \\cdot 0.5`$"
+    },
+    {
+      "id": "draw-silent",
+      "type": "command",
+      "prompt": "You write to 500 people. 200 answer, and 150 of these say yes. What would the share of yes among all 500 be if everybody who's silent would say no?",
+      "accept": [
+        "0.3"
+      ],
+      "match": "math",
+      "category": "Drawing a sample",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{150}{500}`$. Among the answers it's 0.75, so the silent ones matter a lot."
+    },
+    {
+      "id": "all-means",
+      "type": "command",
+      "prompt": "The population is 2, 6, 7 and 9. You take the mean of every possible sample of two. What's the mean of all these means?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Every sample is different",
+      "difficulty": "intermediate",
+      "explanation": "The mean of a sample is right on average, so it's the mean of the population."
+    },
+    {
+      "id": "all-smallest",
+      "type": "command",
+      "prompt": "The population is 2, 6, 7 and 9. What's the smallest mean that a sample of two can have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Every sample is different",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{2 + 6}{2}`$"
+    },
+    {
+      "id": "all-hit",
+      "type": "command",
+      "prompt": "The population is 1, 2, 3, 4 and 5. You draw two numbers. What's the chance that their mean is exactly 3?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Every sample is different",
+      "difficulty": "intermediate",
+      "explanation": "Only 1 and 5, and 2 and 4: $`\\frac{2}{10}`$"
+    },
+    {
+      "id": "all-largest",
+      "type": "command",
+      "prompt": "The population is 1, 2, 3 and 4. You draw two numbers and take the larger one. What's the mean of that over all samples?",
+      "accept": [
+        "10/3"
+      ],
+      "match": "math",
+      "category": "Every sample is different",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{2 + 3 + 4 + 3 + 4 + 4}{6}`$. That's less than 4, so the largest value is a biased guess."
+    },
+    {
+      "id": "se-mean",
+      "type": "command",
+      "prompt": "The standard deviation is 18. What's the standard error of the mean of 81 values?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{18}{\\sqrt{81}}`$"
+    },
+    {
+      "id": "se-decimal",
+      "type": "command",
+      "prompt": "The standard deviation is 3. What's the standard error of the mean of 400 values?",
+      "accept": [
+        "0.15"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{3}{\\sqrt{400}}`$"
+    },
+    {
+      "id": "se-needed",
+      "type": "command",
+      "prompt": "The standard deviation is 24. How many values do you need for a standard error of 3?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\left(\\frac{24}{3}\\right)^2`$"
+    },
+    {
+      "id": "se-quarter",
+      "type": "command",
+      "prompt": "You want a quarter of the standard error. How many times as many values do you need?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "entry",
+      "explanation": "$`4^2`$"
+    },
+    {
+      "id": "se-share",
+      "type": "command",
+      "prompt": "What's the standard error of a share if the true share is 0.5, and you ask 400 people?",
+      "accept": [
+        "0.025"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{\\frac{0.5 \\cdot 0.5}{400}}`$"
+    },
+    {
+      "id": "se-share-far",
+      "type": "command",
+      "prompt": "What's the standard error of a share if the true share is 0.9, and you ask 225 people?",
+      "accept": [
+        "0.02"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{\\frac{0.9 \\cdot 0.1}{225}} = \\sqrt{0.0004}`$"
+    },
+    {
+      "id": "se-z",
+      "type": "command",
+      "prompt": "The true mean is 60, and the standard deviation is 20. What's the z-score of a sample of 100 with the mean 57?",
+      "accept": [
+        "-1.5"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is 2: $`\\frac{57 - 60}{2}`$"
+    },
+    {
+      "id": "se-chance",
+      "type": "command",
+      "prompt": "The true mean is 60, and the standard deviation is 20. How likely does a sample of 100 have a mean below 57? A table or the math tools help. Round to three decimals.",
+      "accept": [
+        "0.067"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Standard errors",
+      "difficulty": "intermediate",
+      "explanation": "57 is 1.5 standard errors below the truth."
+    },
+    {
+      "id": "se-back",
+      "type": "command",
+      "prompt": "The mean of 49 values has the standard error 0.6. What's the standard deviation of the values?",
+      "accept": [
+        "4.2"
+      ],
+      "match": "math",
+      "category": "Standard errors",
+      "difficulty": "advanced",
+      "explanation": "$`0.6 \\cdot \\sqrt{49}`$"
+    },
+    {
+      "id": "se-finite",
+      "type": "command",
+      "prompt": "You draw 36 of only 100 people without putting back. By which factor does the standard error get smaller? Round to three decimals.",
+      "accept": [
+        "0.804"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Standard errors",
+      "difficulty": "advanced",
+      "explanation": "$`\\sqrt{\\frac{100 - 36}{100 - 1}}`$"
+    },
+    {
+      "id": "net-margin",
+      "type": "command",
+      "prompt": "The standard error is 5. What's the margin of error for 95%? Use 1.96.",
+      "accept": [
+        "9.8"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "entry",
+      "explanation": "$`1.96 \\cdot 5`$"
+    },
+    {
+      "id": "net-low",
+      "type": "command",
+      "prompt": "The mean is 80, and the margin of error is 3.7. Where does the interval begin?",
+      "accept": [
+        "76.3"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "entry",
+      "explanation": "$`80 - 3.7`$"
+    },
+    {
+      "id": "net-high",
+      "type": "command",
+      "prompt": "64 values have the mean 150. The standard deviation is known to be 16. Where does the 95% interval end? Use 1.96.",
+      "accept": [
+        "153.92"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is 2, so $`150 + 1.96 \\cdot 2`$."
+    },
+    {
+      "id": "net-middle",
+      "type": "command",
+      "prompt": "An interval goes from 12.4 to 17.6. What was the mean of the sample?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12.4 + 17.6}{2}`$"
+    },
+    {
+      "id": "net-half",
+      "type": "command",
+      "prompt": "An interval goes from 12.4 to 17.6. What's the margin of error?",
+      "accept": [
+        "2.6"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{17.6 - 12.4}{2}`$"
+    },
+    {
+      "id": "net-99",
+      "type": "command",
+      "prompt": "The standard error is 5. What's the margin of error for 99%? Use 2.576.",
+      "accept": [
+        "12.88"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "intermediate",
+      "explanation": "$`2.576 \\cdot 5`$"
+    },
+    {
+      "id": "net-area",
+      "type": "command",
+      "prompt": "For a 98% interval, which area of the bell curve lies to the left of z?",
+      "accept": [
+        "0.99"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "intermediate",
+      "explanation": "1% is left in each tail."
+    },
+    {
+      "id": "net-find-n",
+      "type": "command",
+      "prompt": "A 95% interval goes from 46.08 to 53.92. The standard deviation is known to be 10. How many values were in the sample? Use 1.96.",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Intervals for a mean",
+      "difficulty": "advanced",
+      "explanation": "The margin is 3.92, so the standard error is 2: $`\\left(\\frac{10}{2}\\right)^2 = 25`$"
+    },
+    {
+      "id": "sure-miss",
+      "type": "command",
+      "prompt": "400 studies each publish a 95% interval. About how many of them miss the truth?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "How sure?",
+      "difficulty": "entry",
+      "explanation": "$`0.05 \\cdot 400`$"
+    },
+    {
+      "id": "sure-two",
+      "type": "command",
+      "prompt": "What's the chance that two independent 90% intervals both catch the truth?",
+      "accept": [
+        "0.81"
+      ],
+      "match": "math",
+      "category": "How sure?",
+      "difficulty": "intermediate",
+      "explanation": "$`0.9^2`$"
+    },
+    {
+      "id": "sure-one",
+      "type": "command",
+      "prompt": "What's the chance that at least one of two independent 90% intervals misses the truth?",
+      "accept": [
+        "0.19"
+      ],
+      "match": "math",
+      "category": "How sure?",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - 0.9^2`$"
+    },
+    {
+      "id": "sure-twenty",
+      "type": "command",
+      "prompt": "What's the chance that 20 independent 95% intervals all catch the truth? Round to three decimals.",
+      "accept": [
+        "0.358"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "How sure?",
+      "difficulty": "advanced",
+      "explanation": "$`0.95^{20}`$"
+    },
+    {
+      "id": "poll-thumb",
+      "type": "command",
+      "prompt": "What margin does the rule of thumb give for a share if you ask 625 people? Answer in percentage points.",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Shares and polls",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{\\sqrt{625}} = 0.04`$"
+    },
+    {
+      "id": "poll-margin",
+      "type": "command",
+      "prompt": "90 of 100 people are happy. What's the margin of error of the share for 95%? Use 1.96, and answer as a decimal, such as 0.02.",
+      "accept": [
+        "0.0588"
+      ],
+      "match": "math",
+      "category": "Shares and polls",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is 0.03, and $`1.96 \\cdot 0.03 = 0.0588`$."
+    },
+    {
+      "id": "poll-low",
+      "type": "command",
+      "prompt": "240 of 400 people say yes. Where does the 95% interval for the share begin? Round to three decimals.",
+      "accept": [
+        "0.552"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Shares and polls",
+      "difficulty": "intermediate",
+      "explanation": "$`0.6 - 1.96 \\cdot \\sqrt{\\frac{0.6 \\cdot 0.4}{400}}`$"
+    },
+    {
+      "id": "poll-lead",
+      "type": "command",
+      "prompt": "Each share in a poll has a margin of 2.5 percentage points. What's the margin of the lead, about? Answer in percentage points.",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Shares and polls",
+      "difficulty": "intermediate",
+      "explanation": "If one party gets a vote too many, the other one often loses it. So it's about twice as large."
+    },
+    {
+      "id": "poll-together",
+      "type": "command",
+      "prompt": "Nine polls with 1111 people each are put together, so they have about 10,000. What margin does the rule of thumb give, in percentage points?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Shares and polls",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{\\sqrt{10000}} = 0.01`$"
+    },
+    {
+      "id": "poll-group",
+      "type": "command",
+      "prompt": "A poll has 2500 people, and 400 of them are over 70. What margin does the rule of thumb give for this group, in percentage points?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Shares and polls",
+      "difficulty": "intermediate",
+      "explanation": "Only the 400 count: $`\\frac{1}{\\sqrt{400}} = 0.05`$"
+    },
+    {
+      "id": "size-thumb",
+      "type": "command",
+      "prompt": "You want a margin of 10 percentage points for a share. How many people does the rule of thumb say?",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "How many do you need?",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{0.1^2}`$"
+    },
+    {
+      "id": "size-share",
+      "type": "command",
+      "prompt": "How many people do you need for a margin of 4 percentage points with 95%, in the worst case? Don't use the rule of thumb.",
+      "accept": [
+        "601"
+      ],
+      "match": "math",
+      "category": "How many do you need?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1.96^2 \\cdot 0.25}{0.04^2} \\approx 600.25`$, and you always round up."
+    },
+    {
+      "id": "size-mean",
+      "type": "command",
+      "prompt": "The standard deviation is 20, and you want the mean up to 4, with 95%. How many values do you need?",
+      "accept": [
+        "97"
+      ],
+      "match": "math",
+      "category": "How many do you need?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\left(\\frac{1.96 \\cdot 20}{4}\\right)^2 \\approx 96.04`$, and you always round up."
+    },
+    {
+      "id": "size-answers",
+      "type": "command",
+      "prompt": "You need 450 answers, and 30% of the people answer. How many do you ask?",
+      "accept": [
+        "1500"
+      ],
+      "match": "math",
+      "category": "How many do you need?",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{450}{0.3}`$"
+    },
+    {
+      "id": "size-known",
+      "type": "command",
+      "prompt": "You expect a share of about 0.2, and you want a margin of 0.04. How many people do you need? Use 2 instead of 1.96.",
+      "accept": [
+        "400"
+      ],
+      "match": "math",
+      "category": "How many do you need?",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{2^2 \\cdot 0.2 \\cdot 0.8}{0.04^2}`$"
+    },
+    {
+      "id": "t-freedom",
+      "type": "command",
+      "prompt": "You have 16 values, and don't know the true spread. How many degrees of freedom does the t distribution have?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Small samples",
+      "difficulty": "entry",
+      "explanation": "One less than the number of values."
+    },
+    {
+      "id": "t-margin",
+      "type": "command",
+      "prompt": "16 values have the standard deviation $`s = 8`$. For 15 degrees of freedom, $`t = 2.131`$. What's the margin of error?",
+      "accept": [
+        "4.262"
+      ],
+      "match": "math",
+      "category": "Small samples",
+      "difficulty": "intermediate",
+      "explanation": "$`2.131 \\cdot \\frac{8}{\\sqrt{16}}`$"
+    },
+    {
+      "id": "t-value",
+      "type": "command",
+      "prompt": "What's t for 95% and 7 values? A table or the math tools help. Round to three decimals.",
+      "accept": [
+        "2.447"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Small samples",
+      "difficulty": "intermediate",
+      "explanation": "6 degrees of freedom, and 97.5% of the area to the left: $`tinv(0.975, 6)`$."
+    },
+    {
+      "id": "t-list",
+      "type": "command",
+      "prompt": "The values are 10, 12, 14, 16 and 18. Where does the 95% interval for the mean begin? For 4 degrees of freedom, $`t = 2.776`$. Round to two decimals.",
+      "accept": [
+        "10.07"
+      ],
+      "match": "math",
+      "tolerance": 0.0101,
+      "category": "Small samples",
+      "difficulty": "advanced",
+      "explanation": "The mean is 14, $`s = \\sqrt{10}`$, and the standard error is $`\\sqrt{2}`$. So it's $`14 - 2.776 \\cdot \\sqrt{2}`$."
+    },
+    {
+      "id": "few-three",
+      "type": "command",
+      "prompt": "Nothing went wrong in 150 flights. How large can the chance of a problem be with 95% confidence, by the rule of three?",
+      "accept": [
+        "0.02"
+      ],
+      "match": "math",
+      "category": "Small samples",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{3}{150}`$"
+    },
+    {
+      "id": "few-tests",
+      "type": "command",
+      "prompt": "How many tests without a fault show that the chance of a fault is at most 0.5%? Use the rule of three.",
+      "accept": [
+        "600"
+      ],
+      "match": "math",
+      "category": "Small samples",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3}{0.005}`$"
+    },
+    {
+      "id": "few-two",
+      "type": "command",
+      "prompt": "4 of 6 plants grew. Add two hits and two misses. What's the share then?",
+      "accept": [
+        "0.6"
+      ],
+      "match": "math",
+      "category": "Small samples",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4 + 2}{6 + 4}`$"
+    },
+    {
+      "id": "few-wilson",
+      "type": "command",
+      "prompt": "0 of 10 tests failed. Where does Wilson's 95% interval end? The math tools help. Round to three decimals.",
+      "accept": [
+        "0.278"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Small samples",
+      "difficulty": "advanced",
+      "explanation": "wilson(0, 10) in the math tools. The rule of three says 0.3."
+    },
+    {
+      "id": "two-error",
+      "type": "command",
+      "prompt": "Two means have the standard errors 7 and 24. What's the standard error of their difference?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Two groups",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{7^2 + 24^2} = \\sqrt{625}`$"
+    },
+    {
+      "id": "two-low",
+      "type": "command",
+      "prompt": "Two groups have the means 41 and 30. The standard error of the difference is 4. Where does the interval for the difference begin? Go two standard errors to each side.",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Two groups",
+      "difficulty": "intermediate",
+      "explanation": "$`11 - 2 \\cdot 4`$. 0 is outside, so chance alone hardly explains the difference."
+    },
+    {
+      "id": "two-need",
+      "type": "command",
+      "prompt": "The standard error of a difference is 6. How large must the difference be at least, so that 0 isn't inside the 95% interval? Use 1.96.",
+      "accept": [
+        "11.76"
+      ],
+      "match": "math",
+      "category": "Two groups",
+      "difficulty": "advanced",
+      "explanation": "$`1.96 \\cdot 6`$"
+    },
+    {
+      "id": "two-shares",
+      "type": "command",
+      "prompt": "80 of 100 people pass a test after course A, and 64 of 100 after course B. What's the standard error of the difference of the shares? Round to three decimals.",
+      "accept": [
+        "0.062"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Two groups",
+      "difficulty": "advanced",
+      "explanation": "$`\\sqrt{\\frac{0.8 \\cdot 0.2}{100} + \\frac{0.64 \\cdot 0.36}{100}}`$"
+    },
+    {
+      "id": "two-pairs",
+      "type": "command",
+      "prompt": "8 people take a test before and after a course. How many degrees of freedom does the t interval for the change have?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Two groups",
+      "difficulty": "intermediate",
+      "explanation": "The same people twice give one list of 8 differences."
+    },
+    {
+      "id": "fish-lake",
+      "type": "command",
+      "prompt": "You mark 60 turtles. Later you catch 45, and 9 are marked. How many turtles are there, about?",
+      "accept": [
+        "300"
+      ],
+      "match": "math",
+      "category": "Counting what you can't see",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{60 \\cdot 45}{9}`$"
+    },
+    {
+      "id": "fish-typos",
+      "type": "command",
+      "prompt": "Two readers look for typos on their own. They find 18 and 20, and 12 are on both lists. How many typos are there in all, about?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Counting what you can't see",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{18 \\cdot 20}{12}`$"
+    },
+    {
+      "id": "fish-hidden",
+      "type": "command",
+      "prompt": "Two readers find 18 and 20 typos, and 12 are on both lists. About how many typos has nobody found?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Counting what you can't see",
+      "difficulty": "advanced",
+      "explanation": "There are about 30 in all, and together they found $`18 + 20 - 12 = 26`$."
+    },
+    {
+      "id": "tank-guess",
+      "type": "command",
+      "prompt": "Tickets are numbered 1, 2, 3 and so on. You see 6 of them, and the largest number is 120. How many are there, about?",
+      "accept": [
+        "139"
+      ],
+      "match": "math",
+      "category": "Counting what you can't see",
+      "difficulty": "entry",
+      "explanation": "$`120 + \\frac{120}{6} - 1`$"
+    },
+    {
+      "id": "boot-ways",
+      "type": "command",
+      "prompt": "Your sample has 5 different values. In how many ways can you draw 5 of them with putting back?",
+      "accept": [
+        "3125"
+      ],
+      "match": "math",
+      "category": "Counting what you can't see",
+      "difficulty": "intermediate",
+      "explanation": "$`5^5`$"
+    },
+    {
+      "id": "boot-cut",
+      "type": "command",
+      "prompt": "You have 5000 bootstrap means in order, and you want the middle 95%. How many do you cut off at each end?",
+      "accept": [
+        "125"
+      ],
+      "match": "math",
+      "category": "Counting what you can't see",
+      "difficulty": "intermediate",
+      "explanation": "$`0.025 \\cdot 5000`$"
+    },
+    {
+      "id": "boot-out",
+      "type": "command",
+      "prompt": "Your sample has 4 values, and you draw 4 with putting back. What's the chance that the first value isn't drawn at all?",
+      "accept": [
+        "81/256"
+      ],
+      "match": "math",
+      "category": "Counting what you can't see",
+      "difficulty": "advanced",
+      "explanation": "$`\\left(\\frac{3}{4}\\right)^4`$"
+    }
+  ]
+}

@@ -2,13 +2,21 @@
  * The heights and the areas of distributions, as plain numbers, for drawing them.
  * The math tools work the same things out exactly, with steps, in distributions.js.
  */
-import { lgamma, normalCdf } from './numbers.js';
+import { createRng } from '../random.js';
+import { lgamma, normalCdf, tCdf } from './numbers.js';
 
 const logOfChoices = (n, k) => lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1);
+
+/** The distributions that are a curve. The others are bars. */
+export const CURVES = ['bell', 'student'];
 
 /** How high the bar at a whole number is, or the bell curve at any number. */
 export function heights(name, [a, b]) {
   if (name === 'bell') return b > 0 ? (x) => Math.exp(-(((x - a) / b) ** 2) / 2) / (b * Math.sqrt(2 * Math.PI)) : () => NaN;
+  if (name === 'student') {
+    const top = Math.exp(lgamma((a + 1) / 2) - lgamma(a / 2)) / Math.sqrt(a * Math.PI);
+    return a > 0 ? (x) => top * (1 + (x * x) / a) ** (-(a + 1) / 2) : () => NaN;
+  }
   if (name === 'poisson') return (k) => (k >= 0 && a > 0 ? Math.exp(k * Math.log(a) - a - lgamma(k + 1)) : 0);
   if (name === 'geometric') return (k) => (k >= 1 ? (1 - a) ** (k - 1) * a : 0);
   const n = Math.round(a);
@@ -23,8 +31,19 @@ export function shareOf(name, numbers, [low, high]) {
     const [mean, sd] = numbers;
     return sd > 0 ? normalCdf((high - mean) / sd) - normalCdf((low - mean) / sd) : NaN;
   }
+  if (name === 'student') return numbers[0] > 0 ? tCdf(high, numbers[0]) - tCdf(low, numbers[0]) : NaN;
   const height = heights(name, numbers);
   let sum = 0;
   for (let k = Math.max(0, Math.ceil(low - 1e-9)); k <= Math.min(high + 1e-9, 5000); k += 1) sum += height(k);
   return sum;
 }
+
+/** The means of `count` samples, if they spread around `mean` with this standard error. The same luck always gives the same ones. */
+export function sampleMeans(mean, error, count, luck) {
+  const rng = createRng(Math.round(luck));
+  // two even random numbers make one of a bell curve
+  return Array.from({ length: count }, () => mean + error * Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng()));
+}
+
+/** How many of the intervals around these means hold the true one. */
+export const caught = ([mean, error, width], count, luck) => sampleMeans(mean, error, count, luck).filter((m) => Math.abs(m - mean) <= width * error).length;

@@ -5320,6 +5320,405 @@
       }
     },
     {
+      "line": "tinv(0.975, 10)",
+      "result": {
+        "typed": "\\operatorname{tinv}\\left(0.975, 10\\right)",
+        "text": "2.228138852",
+        "tex": "2.228138852"
+      }
+    },
+    {
+      "line": "meanerror(12, 36)",
+      "result": {
+        "typed": "\\operatorname{meanerror}\\left(12, 36\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Divide the standard deviation by the root of how many values there are.",
+            "text": "12/sqrt(36) = 2",
+            "tex": "\\frac{12}{\\sqrt{36}} = 2"
+          }
+        ],
+        "note": "Four times as many values make this half as large."
+      }
+    },
+    {
+      "line": "properror(0.5, 400)",
+      "result": {
+        "typed": "\\operatorname{properror}\\left(0.5, 400\\right)",
+        "text": "1/40",
+        "tex": "\\frac{1}{40}",
+        "decimal": "0.025",
+        "steps": [
+          {
+            "say": "One answer is a hit or a miss. That has the variance p(1 - p).",
+            "text": "0.5*0.5 = 0.25",
+            "tex": "0.5 \\cdot 0.5 = 0.25"
+          },
+          {
+            "say": "Divide by how many you ask, and take the root.",
+            "text": "sqrt(0.25/400) = 0.025",
+            "tex": "\\sqrt{\\frac{0.25}{400}} = 0.025"
+          }
+        ],
+        "note": "Four times as many people make this half as large."
+      }
+    },
+    {
+      "line": "zinterval(52, 6, 36, 0.95)",
+      "result": {
+        "typed": "\\operatorname{zinterval}\\left(52, 6, 36, 0.95\\right)",
+        "text": "[50.04, 53.96]",
+        "tex": "\\left[50.04, 53.96\\right]",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "6/sqrt(36) = 1",
+            "tex": "\\frac{6}{\\sqrt{36}} = 1"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*1 ≈ 1.96",
+            "tex": "1.96 \\cdot 1 \\approx 1.96"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "52 - 1.96 ≈ 50.04, 52 + 1.96 ≈ 53.96",
+            "tex": "52 - 1.96 \\approx 50.04,\\; 52 + 1.96 \\approx 53.96"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tinterval(52, 6, 9, 0.95)",
+      "result": {
+        "typed": "\\operatorname{tinterval}\\left(52, 6, 9, 0.95\\right)",
+        "text": "[47.388, 56.612]",
+        "tex": "\\left[47.388, 56.612\\right]",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "6/sqrt(9) = 2",
+            "tex": "\\frac{6}{\\sqrt{9}} = 2"
+          },
+          {
+            "say": "The standard deviation is only an estimate, so take the t curve with 8 degrees of freedom, one less than the number of values. Its middle 95% go this many standard errors to each side.",
+            "text": "2.306",
+            "tex": "2.306"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "2.306*2 ≈ 4.612",
+            "tex": "2.306 \\cdot 2 \\approx 4.612"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "52 - 4.612 ≈ 47.388, 52 + 4.612 ≈ 56.612",
+            "tex": "52 - 4.612 \\approx 47.388,\\; 52 + 4.612 \\approx 56.612"
+          }
+        ]
+      }
+    },
+    {
+      "line": "propinterval(540, 1000)",
+      "result": {
+        "typed": "\\operatorname{propinterval}\\left(540, 1000\\right)",
+        "text": "[0.50911, 0.57089]",
+        "tex": "\\left[0.50911, 0.57089\\right]",
+        "steps": [
+          {
+            "say": "The share in the sample.",
+            "text": "540/1000 = 0.54",
+            "tex": "\\frac{540}{1000} = 0.54"
+          },
+          {
+            "say": "The standard error of a share.",
+            "text": "sqrt(0.54(1 - 0.54)/1000) ≈ 0.015761",
+            "tex": "\\sqrt{\\frac{0.54 \\left(1 - 0.54\\right)}{1000}} \\approx 0.015761"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*0.015761 ≈ 0.03089",
+            "tex": "1.96 \\cdot 0.015761 \\approx 0.03089"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.54 - 0.03089 ≈ 0.50911, 0.54 + 0.03089 ≈ 0.57089",
+            "tex": "0.54 - 0.03089 \\approx 0.50911,\\; 0.54 + 0.03089 \\approx 0.57089"
+          }
+        ]
+      }
+    },
+    {
+      "line": "wilson(0, 20)",
+      "result": {
+        "typed": "\\operatorname{wilson}\\left(0, 20\\right)",
+        "text": "[0, 0.161125]",
+        "tex": "\\left[0, 0.161125\\right]",
+        "steps": [
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Act as if you had asked z² = 3.8415 more people, and half of them were hits. That's the middle.",
+            "text": "(0 + 1.9207)/(20 + 3.8415) ≈ 0.080563",
+            "tex": "\\frac{\\left(0 + 1.9207\\right)}{\\left(20 + 3.8415\\right)} \\approx 0.080563"
+          },
+          {
+            "say": "The margin of error, with the formula of Wilson.",
+            "text": "0.080563",
+            "tex": "0.080563"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.080563 - 0.080563 = 0, 0.080563 + 0.080563 ≈ 0.16113",
+            "tex": "0.080563 - 0.080563 = 0,\\; 0.080563 + 0.080563 \\approx 0.16113"
+          }
+        ]
+      }
+    },
+    {
+      "line": "meandiff(83, 12, 40, 78, 10, 50)",
+      "result": {
+        "typed": "\\operatorname{meandiff}\\left(83, 12, 40, 78, 10, 50\\right)",
+        "text": "[0.361879, 9.63812]",
+        "tex": "\\left[0.361879, 9.63812\\right]",
+        "steps": [
+          {
+            "say": "The difference of the two means.",
+            "text": "83 - 78 = 5",
+            "tex": "83 - 78 = 5"
+          },
+          {
+            "say": "The standard errors of both groups.",
+            "text": "12/sqrt(40) ≈ 1.8974, 10/sqrt(50) ≈ 1.4142",
+            "tex": "\\frac{12}{\\sqrt{40}} \\approx 1.8974,\\; \\frac{10}{\\sqrt{50}} \\approx 1.4142"
+          },
+          {
+            "say": "The variances of two independent samples add, so the errors add like the sides of a right triangle.",
+            "text": "sqrt(1.8974^2 + 1.4142^2) ≈ 2.3664",
+            "tex": "\\sqrt{1.8974^{2} + 1.4142^{2}} \\approx 2.3664"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*2.3664 ≈ 4.6381",
+            "tex": "1.96 \\cdot 2.3664 \\approx 4.6381"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "5 - 4.6381 ≈ 0.36188, 5 + 4.6381 ≈ 9.6381",
+            "tex": "5 - 4.6381 \\approx 0.36188,\\; 5 + 4.6381 \\approx 9.6381"
+          }
+        ],
+        "note": "0 is outside, so chance alone hardly explains the difference."
+      }
+    },
+    {
+      "line": "propdiff(120, 200, 90, 180)",
+      "result": {
+        "typed": "\\operatorname{propdiff}\\left(120, 200, 90, 180\\right)",
+        "text": "[0.000274827, 0.199725]",
+        "tex": "\\left[0.000274827, 0.199725\\right]",
+        "steps": [
+          {
+            "say": "The difference of the two shares.",
+            "text": "120/200 - 90/180 = 0.1",
+            "tex": "\\frac{120}{200} - \\frac{90}{180} = 0.1"
+          },
+          {
+            "say": "The standard errors of both groups.",
+            "text": "0.034641, 0.037268",
+            "tex": "0.034641,\\; 0.037268"
+          },
+          {
+            "say": "The variances of two independent samples add, so the errors add like the sides of a right triangle.",
+            "text": "sqrt(0.034641^2 + 0.037268^2) ≈ 0.050881",
+            "tex": "\\sqrt{0.034641^{2} + 0.037268^{2}} \\approx 0.050881"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*0.050881 ≈ 0.099725",
+            "tex": "1.96 \\cdot 0.050881 \\approx 0.099725"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.1 - 0.099725 ≈ 0.00027483, 0.1 + 0.099725 ≈ 0.19973",
+            "tex": "0.1 - 0.099725 \\approx 0.00027483,\\; 0.1 + 0.099725 \\approx 0.19973"
+          }
+        ],
+        "note": "0 is outside, so chance alone hardly explains the difference."
+      }
+    },
+    {
+      "line": "meansize(2, 15)",
+      "result": {
+        "typed": "\\operatorname{meansize}\\left(2, 15\\right)",
+        "text": "217",
+        "tex": "217",
+        "steps": [
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "How many values make the margin of error this small?",
+            "text": "(1.96*15/2)^2 ≈ 216.08",
+            "tex": "\\left(\\frac{1.96 \\cdot 15}{2}\\right)^{2} \\approx 216.08"
+          },
+          {
+            "say": "Round up, so that it's enough.",
+            "text": "217",
+            "tex": "217"
+          }
+        ]
+      }
+    },
+    {
+      "line": "propsize(0.03)",
+      "result": {
+        "typed": "\\operatorname{propsize}\\left(0.03\\right)",
+        "text": "1068",
+        "tex": "1068",
+        "steps": [
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "How many people make the margin of error this small?",
+            "text": "1.96^2*0.5*0.5/0.03^2 ≈ 1067.1",
+            "tex": "\\frac{1.96^{2} \\cdot 0.5 \\cdot 0.5}{0.03^{2}} \\approx 1067.1"
+          },
+          {
+            "say": "Round up, so that it's enough.",
+            "text": "1068",
+            "tex": "1068"
+          }
+        ],
+        "note": "This is for the hardest case, a share of one half. If you know that the share is far from that, put it at the end."
+      }
+    },
+    {
+      "line": "recapture(50, 40, 8)",
+      "result": {
+        "typed": "\\operatorname{recapture}\\left(50, 40, 8\\right)",
+        "text": "250",
+        "tex": "250",
+        "steps": [
+          {
+            "say": "The share of marked ones in the second catch.",
+            "text": "8/40 = 0.2",
+            "tex": "\\frac{8}{40} = 0.2"
+          },
+          {
+            "say": "It should be about the share of marked ones among all of them. So divide the number you marked by it.",
+            "text": "50*40/8 = 250",
+            "tex": "\\frac{50 \\cdot 40}{8} = 250"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tanks(60, 4)",
+      "result": {
+        "typed": "\\operatorname{tanks}\\left(60, 4\\right)",
+        "text": "74",
+        "tex": "74",
+        "steps": [
+          {
+            "say": "The numbers you've seen leave gaps. How large is a gap on average?",
+            "text": "60/4 - 1 = 14",
+            "tex": "\\frac{60}{4} - 1 = 14"
+          },
+          {
+            "say": "There should be such a gap above the largest one, too.",
+            "text": "60 + 14 = 74",
+            "tex": "60 + 14 = 74"
+          }
+        ]
+      }
+    },
+    {
+      "line": "bootstrap([3, 5, 8, 12, 14], 1000)",
+      "result": {
+        "typed": "\\operatorname{bootstrap}\\left(\\left[3, 5, 8, 12, 14\\right], 1000\\right)",
+        "text": "[4.8, 12]",
+        "tex": "\\left[4.8, 12\\right]",
+        "steps": [
+          {
+            "say": "The mean of your sample.",
+            "text": "8.4",
+            "tex": "8.4"
+          },
+          {
+            "say": "Draw 5 of its values with putting back, and take their mean. Do that 1000 times. The middle 95% of these means are your interval.",
+            "text": "[4.8, 12]",
+            "tex": "\\left[4.8, 12\\right]"
+          }
+        ],
+        "note": "With another number at the end, you get other luck: bootstrap([1, 2, 5], 1000, 2).",
+        "table": {
+          "head": [
+            "the middle",
+            "from",
+            "to"
+          ],
+          "rows": [
+            [
+              "50%",
+              "7",
+              "9.6"
+            ],
+            [
+              "80%",
+              "5.8",
+              "10.8"
+            ],
+            [
+              "90%",
+              "5.2",
+              "11.6"
+            ],
+            [
+              "95%",
+              "4.8",
+              "12"
+            ],
+            [
+              "99%",
+              "4",
+              "13.2"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "chisqcdf(3.84, 1)",
       "result": {
         "typed": "\\operatorname{chisqcdf}\\left(3.84, 1\\right)",
@@ -56933,6 +57332,656 @@
         "message": "A probability here must be between 0 and 1.",
         "hint": ""
       }
+    },
+    {
+      "line": "meanerror(8, 16)",
+      "result": {
+        "typed": "\\operatorname{meanerror}\\left(8, 16\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Divide the standard deviation by the root of how many values there are.",
+            "text": "8/sqrt(16) = 2",
+            "tex": "\\frac{8}{\\sqrt{16}} = 2"
+          }
+        ],
+        "note": "Four times as many values make this half as large."
+      }
+    },
+    {
+      "line": "meanerror(8, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A sample needs at least one value.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "properror(0.4, 600)",
+      "result": {
+        "typed": "\\operatorname{properror}\\left(0.4, 600\\right)",
+        "text": "1/50",
+        "tex": "\\frac{1}{50}",
+        "decimal": "0.02",
+        "steps": [
+          {
+            "say": "One answer is a hit or a miss. That has the variance p(1 - p).",
+            "text": "0.4*0.6 = 0.24",
+            "tex": "0.4 \\cdot 0.6 = 0.24"
+          },
+          {
+            "say": "Divide by how many you ask, and take the root.",
+            "text": "sqrt(0.24/600) = 0.02",
+            "tex": "\\sqrt{\\frac{0.24}{600}} = 0.02"
+          }
+        ],
+        "note": "Four times as many people make this half as large."
+      }
+    },
+    {
+      "line": "properror(2, 600)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A probability must be from 0 to 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "zinterval(498, 4, 25)",
+      "result": {
+        "typed": "\\operatorname{zinterval}\\left(498, 4, 25\\right)",
+        "text": "[496.432, 499.568]",
+        "tex": "\\left[496.432, 499.568\\right]",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "4/sqrt(25) = 0.8",
+            "tex": "\\frac{4}{\\sqrt{25}} = 0.8"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*0.8 ≈ 1.568",
+            "tex": "1.96 \\cdot 0.8 \\approx 1.568"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "498 - 1.568 ≈ 496.43, 498 + 1.568 ≈ 499.57",
+            "tex": "498 - 1.568 \\approx 496.43,\\; 498 + 1.568 \\approx 499.57"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zinterval(498, 4, 25, 0.99)",
+      "result": {
+        "typed": "\\operatorname{zinterval}\\left(498, 4, 25, 0.99\\right)",
+        "text": "[495.939, 500.061]",
+        "tex": "\\left[495.939, 500.061\\right]",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "4/sqrt(25) = 0.8",
+            "tex": "\\frac{4}{\\sqrt{25}} = 0.8"
+          },
+          {
+            "say": "The middle 99% of a bell curve go this many standard errors to each side.",
+            "text": "2.5758",
+            "tex": "2.5758"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "2.5758*0.8 ≈ 2.0607",
+            "tex": "2.5758 \\cdot 0.8 \\approx 2.0607"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "498 - 2.0607 ≈ 495.94, 498 + 2.0607 ≈ 500.06",
+            "tex": "498 - 2.0607 \\approx 495.94,\\; 498 + 2.0607 \\approx 500.06"
+          }
+        ]
+      }
+    },
+    {
+      "line": "zinterval(498, 4, 25, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "How sure you want to be is a number between 0 and 1.",
+        "hint": "For 95%, type 0.95."
+      }
+    },
+    {
+      "line": "tinterval([12, 15, 11, 14, 13])",
+      "result": {
+        "typed": "\\operatorname{tinterval}\\left(\\left[12, 15, 11, 14, 13\\right]\\right)",
+        "text": "[11.0368, 14.9632]",
+        "tex": "\\left[11.0368, 14.9632\\right]",
+        "steps": [
+          {
+            "say": "The mean of the sample.",
+            "text": "(12 + 15 + 11 + 14 + 13)/5 = 13",
+            "tex": "\\frac{\\left(12 + 15 + 11 + 14 + 13\\right)}{5} = 13"
+          },
+          {
+            "say": "Its standard deviation. For a sample, you divide by one less than the number of values.",
+            "text": "1.5811",
+            "tex": "1.5811"
+          },
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "1.5811/sqrt(5) ≈ 0.70711",
+            "tex": "\\frac{1.5811}{\\sqrt{5}} \\approx 0.70711"
+          },
+          {
+            "say": "The standard deviation is only an estimate, so take the t curve with 4 degrees of freedom, one less than the number of values. Its middle 95% go this many standard errors to each side.",
+            "text": "2.7764",
+            "tex": "2.7764"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "2.7764*0.70711 ≈ 1.9632",
+            "tex": "2.7764 \\cdot 0.70711 \\approx 1.9632"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "13 - 1.9632 ≈ 11.037, 13 + 1.9632 ≈ 14.963",
+            "tex": "13 - 1.9632 \\approx 11.037,\\; 13 + 1.9632 \\approx 14.963"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tinterval([12])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs at least 2 values.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tinterval(40, 10, 25)",
+      "result": {
+        "typed": "\\operatorname{tinterval}\\left(40, 10, 25\\right)",
+        "text": "[35.8722, 44.1278]",
+        "tex": "\\left[35.8722, 44.1278\\right]",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "10/sqrt(25) = 2",
+            "tex": "\\frac{10}{\\sqrt{25}} = 2"
+          },
+          {
+            "say": "The standard deviation is only an estimate, so take the t curve with 24 degrees of freedom, one less than the number of values. Its middle 95% go this many standard errors to each side.",
+            "text": "2.0639",
+            "tex": "2.0639"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "2.0639*2 ≈ 4.1278",
+            "tex": "2.0639 \\cdot 2 \\approx 4.1278"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "40 - 4.1278 ≈ 35.872, 40 + 4.1278 ≈ 44.128",
+            "tex": "40 - 4.1278 \\approx 35.872,\\; 40 + 4.1278 \\approx 44.128"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tinterval(40, 10, 25, 0.9)",
+      "result": {
+        "typed": "\\operatorname{tinterval}\\left(40, 10, 25, 0.9\\right)",
+        "text": "[36.5782, 43.4218]",
+        "tex": "\\left[36.5782, 43.4218\\right]",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "10/sqrt(25) = 2",
+            "tex": "\\frac{10}{\\sqrt{25}} = 2"
+          },
+          {
+            "say": "The standard deviation is only an estimate, so take the t curve with 24 degrees of freedom, one less than the number of values. Its middle 90% go this many standard errors to each side.",
+            "text": "1.7109",
+            "tex": "1.7109"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.7109*2 ≈ 3.4218",
+            "tex": "1.7109 \\cdot 2 \\approx 3.4218"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "40 - 3.4218 ≈ 36.578, 40 + 3.4218 ≈ 43.422",
+            "tex": "40 - 3.4218 \\approx 36.578,\\; 40 + 3.4218 \\approx 43.422"
+          }
+        ]
+      }
+    },
+    {
+      "line": "propinterval(540, 1000)",
+      "result": {
+        "typed": "\\operatorname{propinterval}\\left(540, 1000\\right)",
+        "text": "[0.50911, 0.57089]",
+        "tex": "\\left[0.50911, 0.57089\\right]",
+        "steps": [
+          {
+            "say": "The share in the sample.",
+            "text": "540/1000 = 0.54",
+            "tex": "\\frac{540}{1000} = 0.54"
+          },
+          {
+            "say": "The standard error of a share.",
+            "text": "sqrt(0.54(1 - 0.54)/1000) ≈ 0.015761",
+            "tex": "\\sqrt{\\frac{0.54 \\left(1 - 0.54\\right)}{1000}} \\approx 0.015761"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*0.015761 ≈ 0.03089",
+            "tex": "1.96 \\cdot 0.015761 \\approx 0.03089"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.54 - 0.03089 ≈ 0.50911, 0.54 + 0.03089 ≈ 0.57089",
+            "tex": "0.54 - 0.03089 \\approx 0.50911,\\; 0.54 + 0.03089 \\approx 0.57089"
+          }
+        ]
+      }
+    },
+    {
+      "line": "propinterval(5, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The number of hits goes from 0 to the size of the sample.",
+        "hint": "540 of 1000 people say yes: propinterval(540, 1000)."
+      }
+    },
+    {
+      "line": "wilson(9, 10)",
+      "result": {
+        "typed": "\\operatorname{wilson}\\left(9, 10\\right)",
+        "text": "[0.59585, 0.982124]",
+        "tex": "\\left[0.59585, 0.982124\\right]",
+        "steps": [
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Act as if you had asked z² = 3.8415 more people, and half of them were hits. That's the middle.",
+            "text": "(9 + 1.9207)/(10 + 3.8415) ≈ 0.78899",
+            "tex": "\\frac{\\left(9 + 1.9207\\right)}{\\left(10 + 3.8415\\right)} \\approx 0.78899"
+          },
+          {
+            "say": "The margin of error, with the formula of Wilson.",
+            "text": "0.19314",
+            "tex": "0.19314"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.78899 - 0.19314 ≈ 0.59585, 0.78899 + 0.19314 ≈ 0.98212",
+            "tex": "0.78899 - 0.19314 \\approx 0.59585,\\; 0.78899 + 0.19314 \\approx 0.98212"
+          }
+        ]
+      }
+    },
+    {
+      "line": "wilson(0, 20)",
+      "result": {
+        "typed": "\\operatorname{wilson}\\left(0, 20\\right)",
+        "text": "[0, 0.161125]",
+        "tex": "\\left[0, 0.161125\\right]",
+        "steps": [
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Act as if you had asked z² = 3.8415 more people, and half of them were hits. That's the middle.",
+            "text": "(0 + 1.9207)/(20 + 3.8415) ≈ 0.080563",
+            "tex": "\\frac{\\left(0 + 1.9207\\right)}{\\left(20 + 3.8415\\right)} \\approx 0.080563"
+          },
+          {
+            "say": "The margin of error, with the formula of Wilson.",
+            "text": "0.080563",
+            "tex": "0.080563"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.080563 - 0.080563 = 0, 0.080563 + 0.080563 ≈ 0.16113",
+            "tex": "0.080563 - 0.080563 = 0,\\; 0.080563 + 0.080563 \\approx 0.16113"
+          }
+        ]
+      }
+    },
+    {
+      "line": "meandiff(52, 10, 100, 48, 12, 64)",
+      "result": {
+        "typed": "\\operatorname{meandiff}\\left(52, 10, 100, 48, 12, 64\\right)",
+        "text": "[0.466625, 7.53338]",
+        "tex": "\\left[0.466625, 7.53338\\right]",
+        "steps": [
+          {
+            "say": "The difference of the two means.",
+            "text": "52 - 48 = 4",
+            "tex": "52 - 48 = 4"
+          },
+          {
+            "say": "The standard errors of both groups.",
+            "text": "10/sqrt(100) = 1, 12/sqrt(64) = 1.5",
+            "tex": "\\frac{10}{\\sqrt{100}} = 1,\\; \\frac{12}{\\sqrt{64}} = 1.5"
+          },
+          {
+            "say": "The variances of two independent samples add, so the errors add like the sides of a right triangle.",
+            "text": "sqrt(1^2 + 1.5^2) ≈ 1.8028",
+            "tex": "\\sqrt{1^{2} + 1.5^{2}} \\approx 1.8028"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*1.8028 ≈ 3.5334",
+            "tex": "1.96 \\cdot 1.8028 \\approx 3.5334"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "4 - 3.5334 ≈ 0.46662, 4 + 3.5334 ≈ 7.5334",
+            "tex": "4 - 3.5334 \\approx 0.46662,\\; 4 + 3.5334 \\approx 7.5334"
+          }
+        ],
+        "note": "0 is outside, so chance alone hardly explains the difference."
+      }
+    },
+    {
+      "line": "propdiff(120, 200, 90, 200)",
+      "result": {
+        "typed": "\\operatorname{propdiff}\\left(120, 200, 90, 200\\right)",
+        "text": "[0.0532345, 0.246765]",
+        "tex": "\\left[0.0532345, 0.246765\\right]",
+        "steps": [
+          {
+            "say": "The difference of the two shares.",
+            "text": "120/200 - 90/200 = 0.15",
+            "tex": "\\frac{120}{200} - \\frac{90}{200} = 0.15"
+          },
+          {
+            "say": "The standard errors of both groups.",
+            "text": "0.034641, 0.035178",
+            "tex": "0.034641,\\; 0.035178"
+          },
+          {
+            "say": "The variances of two independent samples add, so the errors add like the sides of a right triangle.",
+            "text": "sqrt(0.034641^2 + 0.035178^2) ≈ 0.049371",
+            "tex": "\\sqrt{0.034641^{2} + 0.035178^{2}} \\approx 0.049371"
+          },
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "Multiply them. That's the margin of error.",
+            "text": "1.96*0.049371 ≈ 0.096765",
+            "tex": "1.96 \\cdot 0.049371 \\approx 0.096765"
+          },
+          {
+            "say": "Go that far to both sides.",
+            "text": "0.15 - 0.096765 ≈ 0.053235, 0.15 + 0.096765 ≈ 0.24677",
+            "tex": "0.15 - 0.096765 \\approx 0.053235,\\; 0.15 + 0.096765 \\approx 0.24677"
+          }
+        ],
+        "note": "0 is outside, so chance alone hardly explains the difference."
+      }
+    },
+    {
+      "line": "propdiff(120, 200, 90)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "propdiff got 3 values.",
+        "hint": "Write propdiff(hits, n, hits, n, level), for example propdiff(120, 200, 90, 180)."
+      }
+    },
+    {
+      "line": "meansize(1, 4)",
+      "result": {
+        "typed": "\\operatorname{meansize}\\left(1, 4\\right)",
+        "text": "62",
+        "tex": "62",
+        "steps": [
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "How many values make the margin of error this small?",
+            "text": "(1.96*4/1)^2 ≈ 61.463",
+            "tex": "\\left(\\frac{1.96 \\cdot 4}{1}\\right)^{2} \\approx 61.463"
+          },
+          {
+            "say": "Round up, so that it's enough.",
+            "text": "62",
+            "tex": "62"
+          }
+        ]
+      }
+    },
+    {
+      "line": "meansize(0, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The margin of error must be above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "propsize(0.03)",
+      "result": {
+        "typed": "\\operatorname{propsize}\\left(0.03\\right)",
+        "text": "1068",
+        "tex": "1068",
+        "steps": [
+          {
+            "say": "The middle 95% of a bell curve go this many standard errors to each side.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "How many people make the margin of error this small?",
+            "text": "1.96^2*0.5*0.5/0.03^2 ≈ 1067.1",
+            "tex": "\\frac{1.96^{2} \\cdot 0.5 \\cdot 0.5}{0.03^{2}} \\approx 1067.1"
+          },
+          {
+            "say": "Round up, so that it's enough.",
+            "text": "1068",
+            "tex": "1068"
+          }
+        ],
+        "note": "This is for the hardest case, a share of one half. If you know that the share is far from that, put it at the end."
+      }
+    },
+    {
+      "line": "propsize(0.03, 0.99, 0.1)",
+      "result": {
+        "typed": "\\operatorname{propsize}\\left(0.03, 0.99, 0.1\\right)",
+        "text": "664",
+        "tex": "664",
+        "steps": [
+          {
+            "say": "The middle 99% of a bell curve go this many standard errors to each side.",
+            "text": "2.5758",
+            "tex": "2.5758"
+          },
+          {
+            "say": "How many people make the margin of error this small?",
+            "text": "2.5758^2*0.1*0.9/0.03^2 ≈ 663.49",
+            "tex": "\\frac{2.5758^{2} \\cdot 0.1 \\cdot 0.9}{0.03^{2}} \\approx 663.49"
+          },
+          {
+            "say": "Round up, so that it's enough.",
+            "text": "664",
+            "tex": "664"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tinv(0.975, 4)",
+      "result": {
+        "typed": "\\operatorname{tinv}\\left(0.975, 4\\right)",
+        "text": "2.776445105",
+        "tex": "2.776445105"
+      }
+    },
+    {
+      "line": "tinv(1, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A probability here must be between 0 and 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "recapture(100, 80, 16)",
+      "result": {
+        "typed": "\\operatorname{recapture}\\left(100, 80, 16\\right)",
+        "text": "500",
+        "tex": "500",
+        "steps": [
+          {
+            "say": "The share of marked ones in the second catch.",
+            "text": "16/80 = 0.2",
+            "tex": "\\frac{16}{80} = 0.2"
+          },
+          {
+            "say": "It should be about the share of marked ones among all of them. So divide the number you marked by it.",
+            "text": "100*80/16 = 500",
+            "tex": "\\frac{100 \\cdot 80}{16} = 500"
+          }
+        ]
+      }
+    },
+    {
+      "line": "recapture(100, 80, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Without a marked one in the second catch, there's nothing to go by. There must be many.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tanks(60, 4)",
+      "result": {
+        "typed": "\\operatorname{tanks}\\left(60, 4\\right)",
+        "text": "74",
+        "tex": "74",
+        "steps": [
+          {
+            "say": "The numbers you've seen leave gaps. How large is a gap on average?",
+            "text": "60/4 - 1 = 14",
+            "tex": "\\frac{60}{4} - 1 = 14"
+          },
+          {
+            "say": "There should be such a gap above the largest one, too.",
+            "text": "60 + 14 = 74",
+            "tex": "60 + 14 = 74"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tanks(3, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The largest number can't be smaller than how many you've seen.",
+        "hint": "You see 4 numbers, and the largest is 60: tanks(60, 4)."
+      }
+    },
+    {
+      "line": "bootstrap([3, 5, 6, 8, 8, 9, 12, 15, 21, 40], 1000, 1)",
+      "result": {
+        "typed": "\\operatorname{bootstrap}\\left(\\left[3, 5, 6, 8, 8, 9, 12, 15, 21, 40\\right], 1000, 1\\right)",
+        "text": "[7.3, 19.5]",
+        "tex": "\\left[7.3, 19.5\\right]",
+        "steps": [
+          {
+            "say": "The mean of your sample.",
+            "text": "12.7",
+            "tex": "12.7"
+          },
+          {
+            "say": "Draw 10 of its values with putting back, and take their mean. Do that 1000 times. The middle 95% of these means are your interval.",
+            "text": "[7.3, 19.5]",
+            "tex": "\\left[7.3, 19.5\\right]"
+          }
+        ],
+        "note": "With another number at the end, you get other luck: bootstrap([1, 2, 5], 1000, 2).",
+        "table": {
+          "head": [
+            "the middle",
+            "from",
+            "to"
+          ],
+          "rows": [
+            [
+              "50%",
+              "10.3",
+              "14.7"
+            ],
+            [
+              "80%",
+              "8.5",
+              "17.3"
+            ],
+            [
+              "90%",
+              "7.7",
+              "18.4"
+            ],
+            [
+              "95%",
+              "7.3",
+              "19.5"
+            ],
+            [
+              "99%",
+              "6.6",
+              "21.7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bootstrap([3], 1000, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs at least 2 values.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "meanerror(s, 9)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a number.",
+        "hint": ""
+      }
     }
   ],
   "answers": [
@@ -58799,6 +59848,211 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: Nets.\nx: 160..180\ny: 0..21\nslider k = 1 (1..50)\nnets 170, 2, 1.96 for 20 from k \"caught\"\nx = 170",
+      "problem": null,
+      "result": {
+        "alt": "Nets.",
+        "title": "",
+        "x": [
+          160.0,
+          180.0
+        ],
+        "y": [
+          0.0,
+          21.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "samples",
+            "name": "nets",
+            "of": [
+              "170",
+              "2",
+              "49/25"
+            ],
+            "count": 20,
+            "luck": "k",
+            "label": "caught"
+          },
+          {
+            "kind": "vertical",
+            "value": "170",
+            "label": ""
+          }
+        ],
+        "sliders": [
+          {
+            "name": "k",
+            "value": 1.0,
+            "min": 1.0,
+            "max": 50.0,
+            "step": 0.49
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: Means.\nx: 160..180\ny: 0..1\nslider n = 16 (4..64)\nmeans 170, 8/sqrt(n) for 1000 from 3",
+      "problem": null,
+      "result": {
+        "alt": "Means.",
+        "title": "",
+        "x": [
+          160.0,
+          180.0
+        ],
+        "y": [
+          0.0,
+          1.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "samples",
+            "name": "means",
+            "of": [
+              "170",
+              "8/sqrt(n)"
+            ],
+            "count": 1000,
+            "luck": "3",
+            "label": ""
+          }
+        ],
+        "sliders": [
+          {
+            "name": "n",
+            "value": 16.0,
+            "min": 4.0,
+            "max": 64.0,
+            "step": 0.6
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: A t curve.\nx: -5..5\ny: 0..0.5\nslider d = 2 (1..40)\nstudent d from -2 to 2 \"middle\"",
+      "problem": null,
+      "result": {
+        "alt": "A t curve.",
+        "title": "",
+        "x": [
+          -5.0,
+          5.0
+        ],
+        "y": [
+          0.0,
+          0.5
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "spread",
+            "name": "student",
+            "of": [
+              "d"
+            ],
+            "part": [
+              "-2",
+              "2"
+            ],
+            "label": "middle"
+          }
+        ],
+        "sliders": [
+          {
+            "name": "d",
+            "value": 2.0,
+            "min": 1.0,
+            "max": 40.0,
+            "step": 0.39
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\nstudent 0",
+      "problem": "line 2: The degrees of freedom must be above 0, and at most 1000.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nstudent 3, 4",
+      "problem": "line 2: student needs the degrees of freedom: student 9.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nmeans 170, 2 for 3 from 1",
+      "problem": "line 2: The number of samples goes from 5 to 2000.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nmeans 170 for 100 from 1",
+      "problem": "line 2: means needs the true mean, the standard error, how many samples, and a number for the luck: means 170, 2 for 200 from 1.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nnets 170, 2 for 20 from 1",
+      "problem": "line 2: nets needs the true mean, the standard error, how many errors to go to each side, how many samples, and a number for the luck: nets 170, 2, 1.96 for 20 from 1.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nnets 170, 0, 2 for 20 from 1",
+      "problem": "line 2: A standard error must be above 0.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nnets 170, 2, 1.96",
+      "problem": "line 2: nets needs the true mean, the standard error, how many errors to go to each side, how many samples, and a number for the luck: nets 170, 2, 1.96 for 20 from 1.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: Hits.\nx: -1..11\ny: 0..0.5\nslider p = 1/2 (0..1)\nbinomial 10, p from 2 to 5 \"part\"\nbell 10p, sqrt(10p*(1 - p))",
       "problem": null,

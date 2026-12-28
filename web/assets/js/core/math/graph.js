@@ -41,6 +41,17 @@ const SPREADS = {
   geometric: [1, 'geometric needs the chance of a hit: geometric 1/6.'],
   poisson: [1, 'poisson needs the mean: poisson 3.'],
   bell: [2, 'bell needs the mean and the standard deviation: bell 100, 15.'],
+  student: [1, 'student needs the degrees of freedom: student 9.'],
+};
+const MAX_FREEDOM = 1000;
+/** Many samples: how many numbers they need, how many samples there can be, and what to say without them. */
+const SAMPLES = {
+  means: [2, 2000, 'means needs the true mean, the standard error, how many samples, and a number for the luck: means 170, 2 for 200 from 1.'],
+  nets: [
+    3,
+    100,
+    'nets needs the true mean, the standard error, how many errors to go to each side, how many samples, and a number for the luck: nets 170, 2, 1.96 for 20 from 1.',
+  ],
 };
 const DASHED = ['segment', 'line', 'ray', 'curve', 'r', 'follow'];
 
@@ -310,7 +321,22 @@ function spread(r, word, rest, label) {
   if ((word === 'binomial' || word === 'geometric') && !isIn(last, 0, 1)) throw wrong('A probability must be from 0 to 1.');
   if (word === 'poisson' && (last === 0 || !isIn(last, 0, MAX_HITS))) throw wrong(`The mean must be above 0, and at most ${MAX_HITS}.`);
   if (word === 'bell' && last !== null && !(last > 0)) throw wrong('A standard deviation must be above 0.');
+  if (word === 'student' && (last === 0 || !isIn(last, 0, MAX_FREEDOM))) {
+    throw wrong(`The degrees of freedom must be above 0, and at most ${MAX_FREEDOM}.`);
+  }
   return { kind: 'spread', name: word, of, part: m ? [r.expr(m[2]), r.expr(m[3])] : null, label };
+}
+
+/** Many samples of a bell curve: their means as bars, or an interval around each of them. */
+function samples(r, word, rest, label) {
+  const m = TRIES.exec(rest);
+  const of = m ? splitTop(m[1]).map((p) => r.expr(p)) : [];
+  const [numbers, most, words] = SAMPLES[word];
+  if (of.length !== numbers) throw wrong(words);
+  const count = r.number(m[2]);
+  if (!Number.isInteger(count) || count < 5 || count > most) throw wrong(`The number of samples goes from 5 to ${most}.`);
+  if (of.slice(1).some((v) => !letters(v).length && evalf(v) <= 0)) throw wrong('A standard error must be above 0.');
+  return { kind: 'samples', name: word, of, count, luck: r.expr(m[3]), label };
 }
 
 function item(r, line) {
@@ -351,6 +377,7 @@ function item(r, line) {
   }
   if (word === 'slopes') return { kind: 'slopes', value: r.expr(rest, ['x', 'y']), label };
   if (Object.hasOwn(SPREADS, word)) return spread(r, word, rest, label);
+  if (Object.hasOwn(SAMPLES, word)) return samples(r, word, rest, label);
   if (word === 'tries') {
     const m = TRIES.exec(rest);
     if (!m) throw wrong('tries needs a chance, how many tries, and a number for the luck: tries 1/6 for 500 from 1.');

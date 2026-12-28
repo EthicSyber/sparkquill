@@ -341,6 +341,25 @@ def t_cdf(t: float, df: float) -> float:
     return 1 - tail if t > 0 else tail
 
 
+def t_inverse(p: float, df: float) -> float:
+    if not 0 < p < 1:
+        raise MathDomainError("A probability here must be between 0 and 1.")
+    if p == 0.5:
+        return 0 * t_cdf(0, df)
+    if p < 0.5:
+        return -t_inverse(1 - p, df)
+    low, high = 0.0, 2.0
+    while t_cdf(high, df) < p and high < 1e12:
+        high *= 2
+    for _ in range(100):
+        mid = (low + high) / 2
+        if t_cdf(mid, df) < p:
+            low = mid
+        else:
+            high = mid
+    return (low + high) / 2
+
+
 def chi2_cdf(x: float, df: float) -> float:
     if not 0 < df < math.inf:
         raise MathDomainError("The degrees of freedom must be a number above 0.")

@@ -21,6 +21,7 @@ from . import chance as pr
 from . import derivatives as de
 from . import diffeq as dq
 from . import distributions as di
+from . import samples as sa
 from . import endless as en
 from . import shape as sh
 from . import integrals as it
@@ -2050,6 +2051,48 @@ def _expected(tool, *more):
     return go
 
 
+SURE = num(19, 20)
+
+
+def t_tinterval(first, second=None, n=None, level=None):
+    if isinstance(first, list):
+        if n is not None:
+            raise MathSyntaxError("For a list, only add how sure you want to be, such as tinterval([4, 6, 11], 0.95).")
+        return Answer(*sa.from_list(_numbers([first]), SURE if second is None else _expr(second)))
+    if second is None or n is None:
+        raise MathSyntaxError("This needs the mean, the standard deviation and how many values there are, such as tinterval(52, 6, 9), or a list.")
+    return Answer(*sa.from_sample(_expr(first), _expr(second), _int(n), SURE if level is None else _expr(level)))
+
+
+def t_zinterval(mean, sd, n, level=SURE):
+    return Answer(*sa.known_spread(_expr(mean), _expr(sd), _int(n), _expr(level)))
+
+
+def _of_hits(tool):
+    """A tool for hits in a sample, and how sure to be."""
+    return lambda hits, n, level=SURE: Answer(*tool(_int(hits), _int(n), _expr(level)))
+
+
+def t_meandiff(m1, sd1, n1, m2, sd2, n2, level=SURE):
+    return Answer(*sa.mean_gap(_expr(m1), _expr(sd1), _int(n1), _expr(m2), _expr(sd2), _int(n2), _expr(level)))
+
+
+def t_propdiff(h1, n1, h2, n2, level=SURE):
+    return Answer(*sa.share_gap(_int(h1), _int(n1), _int(h2), _int(n2), _expr(level)))
+
+
+def t_meansize(margin, sd, level=SURE):
+    return Answer(*sa.size_for_mean(_expr(margin), _expr(sd), _expr(level)))
+
+
+def t_propsize(margin, level=SURE, p=HALF):
+    return Answer(*sa.size_for_share(_expr(margin), _expr(level), _expr(p)))
+
+
+def t_bootstrap(vs, runs=None, seed=None):
+    return Answer(*sa.bootstrap(_numbers([vs]), 1000 if runs is None else _int(runs), 1 if seed is None else _int(seed)))
+
+
 def t_dice(count, sides=None):
     return Answer(*pr.dice(_int(count), 6 if sides is None else _int(sides)))
 
@@ -2501,6 +2544,20 @@ TOOLS = (
     _t(6, "normbetween(low, high, mean, sd)", "The chance of a value from low to high in a normal distribution.", "normbetween(85, 115, 100, 15)", t_normbetween, 2, 4),
     _t(6, "norminv(p, mean, sd)", "The value with chance p below it.", "norminv(0.975)", t_norminv, 1, 3),
     _t(6, "tcdf(t, df)", "The chance of at most t in Student's t distribution.", "tcdf(2, 10)", t_tcdf, 2),
+    _t(6, "tinv(p, df)", "The value with chance p below it in Student's t distribution.", "tinv(0.975, 10)", lambda p, df: Answer(*sa.t_value(_expr(p), _expr(df))), 2),
+    _t(6, "meanerror(sd, n)", "The standard error: how far the mean of n values usually is from the true mean.", "meanerror(12, 36)", _first(sa.mean_error), 2),
+    _t(6, "properror(p, n)", "The standard error of a share in a sample of n.", "properror(0.5, 400)", _first(sa.share_error), 2),
+    _t(6, "zinterval(mean, sd, n, level)", "An interval for the true mean, if you know the standard deviation of everybody.", "zinterval(52, 6, 36, 0.95)", t_zinterval, 3, 4),
+    _t(6, "tinterval(mean, sd, n, level)", "An interval for the true mean from a sample, or from a list.", "tinterval(52, 6, 9, 0.95)", t_tinterval, 1, 4),
+    _t(6, "propinterval(hits, n, level)", "An interval for the true share, from the hits in a sample.", "propinterval(540, 1000)", _of_hits(sa.for_share), 2, 3),
+    _t(6, "wilson(hits, n, level)", "An interval for a share that also works for few hits, or none.", "wilson(0, 20)", _of_hits(sa.wilson), 2, 3),
+    _t(6, "meandiff(mean, sd, n, mean, sd, n, level)", "An interval for the difference of two true means.", "meandiff(83, 12, 40, 78, 10, 50)", t_meandiff, 6, 7),
+    _t(6, "propdiff(hits, n, hits, n, level)", "An interval for the difference of two true shares.", "propdiff(120, 200, 90, 180)", t_propdiff, 4, 5),
+    _t(6, "meansize(margin, sd, level)", "How many values you need for a mean with this margin of error.", "meansize(2, 15)", t_meansize, 2, 3),
+    _t(6, "propsize(margin, level, p)", "How many people to ask for a share with this margin of error.", "propsize(0.03)", t_propsize, 1, 3),
+    _t(6, "recapture(marked, caught, again)", "How many animals there are, from marking some and catching some again.", "recapture(50, 40, 8)", lambda a, b, c: Answer(*sa.recapture(_int(a), _int(b), _int(c))), 3),
+    _t(6, "tanks(largest, count)", "How many numbered things there are, from the largest number you've seen.", "tanks(60, 4)", lambda m, k: Answer(*sa.tanks(_int(m), _int(k))), 2),
+    _t(6, "bootstrap([a, b, ...], runs, luck)", "Draw new samples from your sample, and see how much their means jump.", "bootstrap([3, 5, 8, 12, 14], 1000)", t_bootstrap, 1, 3),
     _t(6, "chisqcdf(x, df)", "The chance of at most x in a chi-squared distribution.", "chisqcdf(3.84, 1)", t_chi2cdf, 2),
     _t(7, "isprime(n)", "Whether n is prime.", "isprime(2^31 - 1)", t_isprime, 1),
     _t(7, "primefactors(n)", "The primes a number is made of.", "primefactors(5040)", t_primefactors, 1),

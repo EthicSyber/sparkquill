@@ -8,7 +8,7 @@
 import { MathError } from '../core/errors.js';
 import { compileReal, evalf, mul, num } from '../core/math/expr.js';
 import { parseGraph } from '../core/math/graph.js';
-import { heights, shareOf } from '../core/math/spread.js';
+import { CURVES, caught, heights, sampleMeans, shareOf } from '../core/math/spread.js';
 import { onlyThese } from '../core/math/algebra.js';
 import { createRng } from '../core/random.js';
 import { h, mount } from './dom.js';
@@ -687,7 +687,7 @@ class Drawing {
     const [low, high] = item.part ? this.of(item.part) : [-Infinity, Infinity];
     if (!allFinite(numbers) || Number.isNaN(low) || Number.isNaN(high)) return;
     const height = heights(item.name, numbers);
-    if (item.name === 'bell') {
+    if (CURVES.includes(item.name)) {
       const [from, to] = [Math.max(low, scale.x[0]), Math.min(high, scale.x[1])];
       if (item.part && from < to) {
         const top = sample(scale, height, from, to).flat();
@@ -702,6 +702,39 @@ class Drawing {
       if (!(y > 0)) continue;
       const bar = path(scale, [[k - 0.5, 0], [k - 0.5, y], [k + 0.5, y], [k + 0.5, 0]]); // prettier-ignore
       if (k >= low - 1e-9 && k <= high + 1e-9) this.fill(item, `${bar}Z`);
+      this.stroke(item, bar);
+    }
+  }
+
+  /** The means of many samples: as bars whose area is 1 together, or each with its interval. */
+  samples(item) {
+    const { scale } = this;
+    const [mean, error, width] = this.of(item.of);
+    const luck = item.luck(this.env);
+    if (!allFinite(mean, error, luck) || !(error > 0)) return;
+    const means = sampleMeans(mean, error, item.count, luck);
+    if (item.name === 'nets') {
+      const missed = { series: (item.series + 2) % SERIES };
+      for (const [i, m] of means.entries()) {
+        const hit = Math.abs(m - mean) <= width * error;
+        const net = path(scale, [[m - width * error, i + 1], [m + width * error, i + 1]]); // prettier-ignore
+        this.stroke(hit ? item : missed, net, hit ? undefined : 'graph__line graph__line--mark');
+        this.back.append(
+          s('circle', { class: `graph__end viz-c${(hit ? item : missed).series}`, cx: scale.px(m).toFixed(2), cy: scale.py(i + 1).toFixed(2), r: 2.5 }),
+        );
+      }
+      return;
+    }
+    const wide = error / 3;
+    const counts = new Map();
+    for (const m of means) {
+      const k = Math.round((m - mean) / wide);
+      counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+    for (const [k, count] of counts) {
+      const [low, high, y] = [mean + (k - 0.5) * wide, mean + (k + 0.5) * wide, count / item.count / wide];
+      const bar = path(scale, [[low, 0], [low, y], [high, y], [high, 0]]); // prettier-ignore
+      this.fill(item, `${bar}Z`);
       this.stroke(item, bar);
     }
   }
@@ -796,8 +829,13 @@ export function graphView(text) {
   const id = `graph-${(made += 1)}`;
   const drags = items.filter((i) => i.kind === 'drag');
   const shows = items
-    .filter((i) => i.kind === 'show' || (i.kind === 'spread' && i.part && i.label))
-    .map((i) => (i.kind === 'show' ? i : { label: i.label, value: (env) => shareOf(i.name, ...[i.of, i.part].map((fs) => fs.map((f) => f(env)))) }));
+    .filter((i) => i.kind === 'show' || (i.kind === 'spread' && i.part && i.label) || (i.name === 'nets' && i.label))
+    .map((i) => {
+      const numbers = (env, fs) => fs.map((f) => f(env));
+      if (i.kind === 'spread') return { label: i.label, value: (env) => shareOf(i.name, numbers(env, i.of), numbers(env, i.part)) };
+      if (i.kind === 'samples') return { label: i.label, value: (env) => caught(numbers(env, i.of), i.count, i.luck(env)) };
+      return i;
+    });
   const start = () => ({
     sliders: Object.fromEntries(graph.sliders.map((v) => [v.name, v.value])),
     places: Object.fromEntries(drags.map((d) => [d.name, d.at.map((f) => f({}))])),

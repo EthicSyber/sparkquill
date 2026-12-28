@@ -71,6 +71,7 @@ TOPICS = (
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
+    Topic("samples", "Endless samples", "Estimates from samples, standard errors, confidence intervals, two groups, small numbers and hidden sizes.", "math"),
 )
 
 
@@ -5091,6 +5092,208 @@ def _dis_half(rng: Rng) -> Made:
     return _in_parts(f"You use a bell curve for the number of hits, with half steps. Where does the area {'begin' if up else 'end'}?", f"\\text{{{ask} {k} hits}}", right, 2, [2 * k, 2 * k + 1, 2 * k - 1, 2 * k + 3, 2 * k - 3], why)
 
 
+#: A share p and how many people, where the standard error is whole. The share and the error count hundredths.
+_CLEAN_SHARES = ((50, 100, 5), (50, 625, 2), (50, 2500, 1), (20, 100, 4), (80, 100, 4), (20, 400, 2), (80, 400, 2), (20, 1600, 1), (80, 1600, 1),
+                 (10, 100, 3), (90, 100, 3), (10, 225, 2), (90, 225, 2), (10, 900, 1), (90, 900, 1), (36, 64, 6), (64, 64, 6), (36, 144, 4), (64, 144, 4), (36, 256, 3), (64, 256, 3), (36, 576, 2), (64, 576, 2))
+#: The rule of thumb: how many people, and the margin in tenths of a percentage point.
+_THUMBS = ((100, 100), (400, 50), (625, 40), (1600, 25), (2500, 20), (10000, 10))
+#: The root of how many values there are, and t for 95%, in thousandths.
+_SMALL_T = ((2, 3182), (3, 2306), (4, 2131), (5, 2064))
+#: Two short sides of a right triangle, and the long one.
+_RIGHT_SIDES = ((3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 6, 10), (4, 3, 5), (9, 12, 15), (12, 5, 13), (8, 15, 17))
+
+
+def _thousandths(n: int) -> str:
+    """2.776, 0.05 or 4, from 2776, 50 or 4000."""
+    whole, rest = divmod(n, 1000)
+    digits = f"{rest:03}".rstrip("0")
+    return f"{whole}{f'.{digits}' if digits else ''}"
+
+
+def _in_hundredths(ask: str, tex: str, right: int, wrong: list[int], why: str) -> Made:
+    """A question whose answer has two decimals. The numbers count hundredths."""
+    return _math(ask, tex, _hundredths(right), _hundredths(right), [_hundredths(w) for w in _without(wrong, right)], why)
+
+
+def _sam_scale(rng: Rng) -> Made:
+    n, k, times = rng.int(4, 20) * 10, rng.int(5, 35), rng.int(5, 60)
+    people, right = n * times, k * times
+    why = f"The share in the sample is {_f(_over(k, n))}. Take the same share of all: {_f(f'{_over(k, n)} {DOT} {people} = {right}')}."
+    tex = _said(_of(n, "homes asked"), _of(k, "with a garden"))
+    return _whole(f"A town has {people} homes. You ask some of them by lot. About how many homes in the town have a garden?", tex, right, _without([k * n, people - right, people // k, right + times, right - times], right), why)
+
+
+def _sam_strata(rng: Rng) -> Made:
+    a, b, k = rng.int(2, 9), rng.int(2, 9), rng.int(3, 12)
+    size = rng.pick((10, 20, 50))
+    n, right = (a + b) * k, a * k
+    why = f"The first group is {_f(_over(a * size, (a + b) * size))} of everybody, so it gets the same share of the sample: {_f(f'{_over(a * size, (a + b) * size)} {DOT} {n} = {right}')}."
+    return _whole(f"Two groups have these sizes. You want a stratified sample of {n}. How many come from the first group?", _said(str(a * size), str(b * size)), right, _without([b * k, n // 2, n - a, a * size // 10], right), why)
+
+
+def _sam_weight(rng: Rng) -> Made:
+    w, p = rng.pick((1, 2, 3, 4, 6, 7, 8, 9)), rng.int(1, 9)
+    q = rng.pick([v for v in range(1, 10) if v != p])
+    right = w * p + (10 - w) * q
+    said = f"{_parts(w, 10)} {DOT} {p * 10} + {_parts(10 - w, 10)} {DOT} {q * 10} = {right}"
+    return _whole(f"{w * 10}% of a town are under 60, and {100 - w * 10}% are older. In a poll, this many percent of each group say yes. How many percent of the whole town is that?", _said(f"\\text{{under 60: }} {p * 10}", f"\\text{{older: }} {q * 10}"),
+                  right, _without([5 * (p + q), (10 - w) * p + w * q, 10 * p, 10 * q], right), f"Weight each group by its true share: {_f(said)}.")
+
+
+def _sam_means(rng: Rng) -> Made:
+    a, b, c, m = rng.int(1, 9), rng.int(1, 9), rng.int(1, 9), rng.int(7, 12)
+    last = 4 * m - a - b - c
+    values = [a, b, c, last]
+    why = f"The mean of a sample is right on average, so it's the mean of the population: {_f(f'{4 * m} : 4 = {m}')}."
+    return _whole("These four numbers are the whole population. You draw two of them, and take their mean. What's the mean of all the means that you can get?", ", ".join(map(str, values)), m, _without([2 * m, 4 * m, max(values), min(values), m // 2], m), why)
+
+
+def _sam_error(rng: Rng) -> Made:
+    root, right = rng.int(2, 12), rng.int(1, 9)
+    n, sd = root * root, root * right
+    below = f"\\sqrt{{{n}}}"
+    steps = f"{_tall(str(sd), below)} = {_over(sd, root)} = {right}"
+    why = f"Divide by the root of how many values there are: {_f(steps)}."
+    return _whole("What's the standard error of the mean?", _said(f"\\sigma = {sd}", f"n = {n}"), right, _without([sd, root, sd * root, right * 2, root + right], right), why)
+
+
+def _sam_values(rng: Rng) -> Made:
+    root, error = rng.int(2, 12), rng.int(1, 6)
+    sd, right = root * error, root * root
+    why = f"The root of the number has to be {_f(f'{sd} : {error} = {root}')}, so you need {_f(f'{root}^2 = {right}')} values."
+    return _whole("How many values do you need for this standard error of the mean?", _said(f"\\sigma = {sd}", f"SE = {error}"), right, _without([root, sd * error, sd, 2 * root, sd * sd], right), why)
+
+
+def _sam_factor(rng: Rng) -> Made:
+    n, k = rng.int(2, 40) * 10, rng.pick((2, 3, 4, 5, 10))
+    margin, right = k * rng.int(1, 4), n * k * k
+    why = f"The margin should be {k} times as small. The root of the number needs a factor of {k}, so the number needs {_f(f'{k}^2 = {k * k}')}: {_f(f'{k * k} {DOT} {n} = {right}')}."
+    return _whole(f"With this many values, the margin of error is {margin}. How many values do you need for the margin {margin // k}?", _of(n, "values"), right, _without([n * k, n * k * 2, n + k * k, n * k * k * k], right), why)
+
+
+def _sam_share(rng: Rng) -> Made:
+    p, n, right = rng.pick(_CLEAN_SHARES)
+    said = f"\\sqrt{{{_tall(f'{_hundredths(p)} {DOT} {_hundredths(100 - p)}', str(n))}}} = {_hundredths(right)}"
+    return _in_hundredths("What's the standard error of the share?", _said(f"p = {_hundredths(p)}", f"n = {n}"), right, [right * 2, right + 1, right * 10, right + 3, p // 10, right * 5], f"Multiply the chances of yes and no, divide by how many you ask, and take the root: {_f(said)}.")
+
+
+def _sam_margin(rng: Rng) -> Made:
+    root, error = rng.int(2, 10), rng.int(1, 6)
+    n, sd, right = root * root, root * error, 196 * error
+    near = [100 * error, 196 * sd, 98 * error, 392 * error, 165 * error, right + 100]
+    return _in_hundredths("How large is the margin of error for the mean, with 95%? Use 1.96.", _said(f"\\sigma = {sd}", f"n = {n}"), right, near,
+                 f"The standard error is {_f(f'{sd} : {root} = {error}')}, and the margin is {_f(f'1.96 {DOT} {error} = {_hundredths(right)}')}.")
+
+
+def _sam_end(rng: Rng) -> Made:
+    m, error, low = rng.int(30, 200), rng.int(1, 5), rng.int(0, 1) == 1
+    right = 100 * m - 196 * error if low else 100 * m + 196 * error
+    near = [200 * m - right, 100 * m - 100 * error, 100 * m + 100 * error, 100 * m - 196, 100 * m + 196, 100 * m]
+    sign = "-" if low else "+"
+    return _in_hundredths(f"Where does the 95% interval for the mean {'begin' if low else 'end'}? Use 1.96.", _said(f"\\bar{{x}} = {m}", f"SE = {error}"), right, near,
+                 f"Go {'down' if low else 'up'} by the margin of error: {_f(f'{m} {sign} 1.96 {DOT} {error} = {_hundredths(right)}')}.")
+
+
+def _sam_middle(rng: Rng) -> Made:
+    a, wide, mean = rng.int(10, 150), rng.int(3, 24), rng.int(0, 1) == 1
+    b = a + wide
+    right = a + b if mean else wide
+    half = _f(f"{_tall(f'{a} + {b}' if mean else f'{b} - {a}', '2')} = {_parts(right, 2)}")
+    why = f"The mean is in the middle: {half}." if mean else f"The margin goes from the middle to an end, so it's half of the whole width: {half}."
+    ask = "What's the mean of the sample" if mean else "How large is the margin of error"
+    return _in_parts(f"This is a 95% interval. {ask}?", f"{a} < \\mu < {b}", right, 2, [2 * wide, 2 * a, 2 * b, a + b if not mean else wide], why)
+
+
+def _sam_thumb(rng: Rng) -> Made:
+    (n, margin), back = rng.pick(_THUMBS), rng.int(0, 1) == 1
+    points, share, root = _parts(margin, 10), _thousandths(margin), math.isqrt(n)
+    if back:
+        square = f"{share}^2"
+        tex = f"{points} \\text{{ percentage points}}"
+        why = f"Turn the rule of thumb around: {_f(f'{_over(1, square)} = {n}')}."
+        return _whole("You want this margin of error for a share. How many people does the rule of thumb say?", tex, n, _without([root, n * 2, n // 2, n * 4, n // 4], n), why)
+    why = f"The rule of thumb is 1 divided by the root of how many you ask: {_f(f'{_over(1, root)} = {share}')}, and that's {points} percentage points."
+    return _in_parts("What margin of error does the rule of thumb give for a share? Answer in percentage points.", _of(n, "people"), margin, 10, [margin * 2, margin // 2, root, margin + 10, margin * 3], why)
+
+
+def _sam_need(rng: Rng) -> Made:
+    margin, half = rng.int(1, 5), rng.int(2, 10)
+    sd, root = margin * half, 2 * half
+    right = root * root
+    said = f"({_tall(f'2 {DOT} {sd}', str(margin))})^2 = {root}^2 = {right}"
+    return _whole("How many values do you need for this margin of error, with about 95%? Use 2 instead of 1.96.", _said(f"\\sigma = {sd}", f"E = {margin}"), right, _without([root, half * half, half, 2 * sd * margin, 2 * right], right), f"Twice the standard deviation, divided by the margin, and then the square: {_f(said)}.")
+
+
+def _sam_miss(rng: Rng) -> Made:
+    level, tens = rng.pick((80, 90, 95, 99)), rng.int(1, 9)
+    n = tens * 100
+    right = (100 - level) * tens
+    why = f"{level}% of them catch it, so {100 - level}% miss: {_f(f'{_hundredths(100 - level)} {DOT} {n} = {right}')}."
+    return _whole(f"{n} labs each publish one interval at this level. About how many of the intervals miss the truth?", f"{level}\\%", right, _without([n - right, 100 - level, right * 2, tens, 5 * tens], right), why)
+
+
+def _sam_small(rng: Rng) -> Made:
+    (root, t), error = rng.pick(_SMALL_T), rng.int(1, 6)
+    n, s, right = root * root, root * error, t * error
+    near = _without([1960 * error, t * s, t, right + 1000, 1000 * error, t * s // n], right)
+    return _math(f"For {n - 1} degrees of freedom and 95%, t is {_thousandths(t)}. How large is the margin of error of the mean?", _said(f"s = {s}", f"n = {n}"), _thousandths(right), _thousandths(right), [_thousandths(v) for v in near],
+                 f"The standard error is {_f(f'{s} : {root} = {error}')}, and the margin is {_f(f'{_thousandths(t)} {DOT} {error} = {_thousandths(right)}')}.")
+
+
+def _sam_gap(rng: Rng) -> Made:
+    a, b, right = rng.pick(_RIGHT_SIDES)
+    steps = f"\\sqrt{{{a}^2 + {b}^2}} = \\sqrt{{{right * right}}} = {right}"
+    why = f"The variances add: {_f(steps)}."
+    return _whole("The means of two groups have these standard errors. What's the standard error of the difference?", _said(f"SE_1 = {a}", f"SE_2 = {b}"), right, _without([a + b, abs(a - b), right * right, max(a, b)], right), why)
+
+
+def _sam_apart(rng: Rng) -> Made:
+    (a, b, error), m, gap = rng.pick(_RIGHT_SIDES[:5]), rng.int(40, 90), rng.int(5, 40)
+    right = gap - 2 * error
+    zero = "0 is inside, and it could be luck" if right <= 0 else "0 is outside"
+    root = f"\\sqrt{{{a}^2 + {b}^2}} = {error}"
+    why = f"The error of the difference is {_f(root)}. Go two of them down: {_f(f'{gap} - 2 {DOT} {error} = {right}')}. The interval ends at {gap + 2 * error}, so {zero}."
+    return _whole(f"Two groups have the means {m + gap} and {m}, with these standard errors. Where does the interval for the difference begin? Go two standard errors to each side.", _said(f"SE_1 = {a}", f"SE_2 = {b}"), right,
+                  _without([gap - error, gap - 2 * (a + b), gap + 2 * error, gap, gap - a - b], right), why)
+
+
+def _sam_three(rng: Rng) -> Made:
+    n = rng.pick((10, 12, 15, 20, 24, 30, 50, 60, 75, 90, 100, 120, 150, 200, 300, 500, 600, 1000, 1500))
+    why = f"The rule of three: divide 3 by the number of tries. That's {_f(_over(3, n))}.{_reduced(3, n)}"
+    return _chance_is("Something never happened in this many tries. How large can its chance be, with 95% confidence? Use the rule of three.", _of(n, "tries"), 3, n, [(1, n), (5, n), (3, 100), (1, 3 * n), (2, n)], why)
+
+
+def _sam_two(rng: Rng) -> Made:
+    n = rng.int(3, 20)
+    k = rng.int(0, n)
+    total = _f(f"{_tall(f'{k} + 2', f'{n} + 4')} = {_over(k + 2, n + 4)}")
+    why = f"Act as if there had been two more hits and two more misses: {total}.{_reduced(k + 2, n + 4)}"
+    return _chance_is("The sample is small. Add two hits and two misses. What's the share then?", _said(_of(k, "hits"), _of(n, "tries")), k + 2, n + 4, [(k + 2, n + 2), (k, n) if 0 < k < n else (1, n + 1), (k + 1, n + 4), (k + 1, n + 2), (k + 2, n + 5)], why)
+
+
+def _sam_fish(rng: Rng) -> Made:
+    marked, again, q = rng.int(3, 20) * 10, rng.int(3, 12), rng.int(2, 9)
+    caught, right = again * q, marked * q
+    steps = f"{_tall(f'{marked} {DOT} {caught}', str(again))} = {right}"
+    why = f"Marked fish times the second catch, divided by the marked ones in it: {_f(steps)}."
+    return _whole(f"You mark {marked} fish in a lake. This is what you catch later. About how many fish are there?", _said(_of(caught, "fish"), _of(again, "of them marked")), right, _without([marked + caught - again, marked + caught, marked * again, caught * again, right + marked], right), why)
+
+
+def _sam_tanks(rng: Rng) -> Made:
+    k, gap = rng.int(2, 9), rng.int(4, 30)
+    top = k * gap
+    right = top + gap - 1
+    why = f"Add the usual gap to the largest number: {_f(f'{top} + {_over(top, k)} - 1 = {right}')}."
+    return _whole(f"Things are numbered 1, 2, 3 and so on. You've seen {k} of them, and this is the largest number. How many are there, about?", str(top), right, _without([top, right + 1, 2 * top - 1, top + k - 1, top + k], right), why)
+
+
+def _sam_cut(rng: Rng) -> Made:
+    runs, level = rng.int(1, 10) * 1000, rng.pick((80, 90, 95, 98))
+    right = runs * (100 - level) // 200
+    why = f"{100 - level}% are outside, half of them at each end: {_f(f'{_thousandths((100 - level) * 5)} {DOT} {runs} = {right}')}."
+    return _whole(f"For a bootstrap, you put these means in order. You want the middle {level}%. How many do you cut off at each end?", _of(runs, "means"), right, _without([2 * right, 100 - level, runs * level // 100, right // 2, right * 10], right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -5710,6 +5913,28 @@ KINDS: dict[str, Kind] = {
     "dis-total": Kind("distributions", "Bell curves", "intermediate", _dis_total),
     "dis-load": Kind("distributions", "Bell curves", "intermediate", _dis_load),
     "dis-half": Kind("distributions", "Bell curves", "intermediate", _dis_half),
+    "sam-scale": Kind("samples", "Drawing samples", "entry", _sam_scale),
+    "sam-strata": Kind("samples", "Drawing samples", "entry", _sam_strata),
+    "sam-weight": Kind("samples", "Drawing samples", "intermediate", _sam_weight),
+    "sam-means": Kind("samples", "Drawing samples", "entry", _sam_means),
+    "sam-error": Kind("samples", "Standard errors", "entry", _sam_error),
+    "sam-values": Kind("samples", "Standard errors", "intermediate", _sam_values),
+    "sam-factor": Kind("samples", "Standard errors", "entry", _sam_factor),
+    "sam-share": Kind("samples", "Standard errors", "intermediate", _sam_share),
+    "sam-margin": Kind("samples", "Nets for the truth", "intermediate", _sam_margin),
+    "sam-end": Kind("samples", "Nets for the truth", "intermediate", _sam_end),
+    "sam-middle": Kind("samples", "Nets for the truth", "entry", _sam_middle),
+    "sam-thumb": Kind("samples", "Nets for the truth", "entry", _sam_thumb),
+    "sam-need": Kind("samples", "Nets for the truth", "intermediate", _sam_need),
+    "sam-miss": Kind("samples", "Nets for the truth", "entry", _sam_miss),
+    "sam-small": Kind("samples", "Nets for the truth", "intermediate", _sam_small),
+    "sam-gap": Kind("samples", "Two groups and small numbers", "intermediate", _sam_gap),
+    "sam-apart": Kind("samples", "Two groups and small numbers", "intermediate", _sam_apart),
+    "sam-three": Kind("samples", "Two groups and small numbers", "entry", _sam_three),
+    "sam-two": Kind("samples", "Two groups and small numbers", "entry", _sam_two),
+    "sam-fish": Kind("samples", "Hidden numbers", "entry", _sam_fish),
+    "sam-tanks": Kind("samples", "Hidden numbers", "entry", _sam_tanks),
+    "sam-cut": Kind("samples", "Hidden numbers", "intermediate", _sam_cut),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

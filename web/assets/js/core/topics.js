@@ -65,4 +65,9 @@ export const TOPICS = Object.freeze([
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },
+  {
+    id: 'samples',
+    title: 'Endless samples',
+    about: 'Estimates from samples, standard errors, confidence intervals, two groups, small numbers and hidden sizes.',
+  },
 ]);

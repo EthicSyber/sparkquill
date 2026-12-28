@@ -22,6 +22,7 @@ import * as li from './limits.js';
 import * as mx from './matrix.js';
 import * as me from './measures.js';
 import * as nt from './numbers.js';
+import * as sa from './samples.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
 import * as sp from './space.js';
@@ -1686,6 +1687,26 @@ const expectedTool =
 /** A whole number that is only used for counting. A very large one stays large. */
 const whole = (v) => Number(int(v));
 
+/** How sure an interval is, if nobody says so. */
+const SURE = num(19, 20);
+
+/** A tool for hits in a sample, and how sure to be. */
+const ofHits =
+  (tool) =>
+  (hits, n, level = SURE) =>
+    explained(tool(whole(hits), whole(n), expression(level)));
+
+function intervalOf(first, second, n, level = SURE) {
+  if (Array.isArray(first)) {
+    if (n !== undefined) throw new MathSyntaxError('For a list, only add how sure you want to be, such as tinterval([4, 6, 11], 0.95).');
+    return explained(sa.fromList(numbers([first]), expression(second ?? SURE)));
+  }
+  if (second === undefined || n === undefined) {
+    throw new MathSyntaxError('This needs the mean, the standard deviation and how many values there are, such as tinterval(52, 6, 9), or a list.');
+  }
+  return explained(sa.fromSample(expression(first), expression(second), whole(n), expression(level)));
+}
+
 /** A tool for a chance or a mean, and a number to count to. */
 const firstTool = (tool) => (p, k) => explained(tool(expression(p), whole(k)));
 
@@ -2075,6 +2096,21 @@ const RUN = {
   normbetween: (low, high, m = ZERO, sd = ONE) => explained(di.between(...[low, high, m, sd].map((v) => expression(v)))),
   norminv: (p, m = ZERO, sd = ONE) => explained(di.valueAt(...[p, m, sd].map((v) => expression(v)))),
   tcdf: (t, df) => nt.tCdf(float(t), float(df)),
+  tinv: (p, df) => explained(sa.tValue(expression(p), expression(df))),
+  meanerror: firstTool(sa.meanError),
+  properror: firstTool(sa.shareError),
+  zinterval: (m, sd, n, level = SURE) => explained(sa.knownSpread(expression(m), expression(sd), whole(n), expression(level))),
+  tinterval: intervalOf,
+  propinterval: ofHits(sa.forShare),
+  wilson: ofHits(sa.wilson),
+  meandiff: (m, sd, n, m2, sd2, n2, level = SURE) =>
+    explained(sa.meanGap(expression(m), expression(sd), whole(n), expression(m2), expression(sd2), whole(n2), expression(level))),
+  propdiff: (h, n, h2, n2, level = SURE) => explained(sa.shareGap(...[h, n, h2, n2].map((v) => whole(v)), expression(level))),
+  meansize: (margin, sd, level = SURE) => explained(sa.sizeForMean(expression(margin), expression(sd), expression(level))),
+  propsize: (margin, level = SURE, p = HALF) => explained(sa.sizeForShare(expression(margin), expression(level), expression(p))),
+  recapture: (...three) => explained(sa.recapture(...three.map((v) => whole(v)))),
+  tanks: (...two) => explained(sa.tanks(...two.map((v) => whole(v)))),
+  bootstrap: (vs, runs, seed) => explained(sa.bootstrap(numbers([vs]), runs ? whole(runs) : 1000, seed ? whole(seed) : 1)),
   chisqcdf: (x, df) => nt.chi2Cdf(float(x), float(df)),
   isprime: (n) => nt.isPrime(int(n)),
   primefactors: primeFactors,

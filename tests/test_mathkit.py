@@ -89,6 +89,7 @@ FACTS = [
     ("draws(3, 10, 4, 1)", "1/2"), ("expected([1, 2, 3, 4, 5, 6], [1/6, 1/6, 1/6, 1/6, 1/6, 1/6])", "7/2"), ("expvar([1, 7], [1/2, 1/2])", "9"), ("expsd([1, 7], [1/2, 1/2])", "3"),
     ("binompdf(3, 7/10, 2)", "441/1000"), ("binomcdf(5, 1/2, 3)", "13/16"), ("binombetween(4, 1/2, 1, 3)", "7/8"), ("geompdf(1/6, 3)", "25/216"), ("geomcdf(1/6, 4)", "671/1296"), ("binomial(5, 4/5)", "4"),
     ("norminv(1/2, 170, 8)", "170"),
+    ("meanerror(8, 16)", "2"), ("properror(1/2, 100)", "1/20"), ("meansize(1, 4)", "62"), ("propsize(3/100)", "1068"), ("recapture(100, 80, 16)", "500"), ("tanks(60, 4)", "74"), ("zinterval(498, 4, 25)", "[496.432, 499.568]"),
     ("mean(2, 3, 5, 6, 9)", "5"), ("mean(1/2, 1/3, 2/3)", "1/2"), ("median(11, 2, 8, 5, 17, 6)", "7"), ("range(7, -5, 12, 0, -9, 3)", "21"), ("iqr(1, 3, 4, 7, 9, 10, 15)", "7"),
     ("wmean([90, 80, 70], [20, 30, 50])", "77"), ("geomean(2, 8)", "4"), ("harmean(60, 40)", "48"), ("percentile([11, 14, 15, 19, 22, 26, 31, 38], 70)", "26"), ("zscore(82, 70, 8)", "3/2"),
     ("pvar(3, 7, 8, 14)", "31/2"), ("pstdev(2, 4, 4, 4, 5, 5, 7, 9)", "2"), ("var(5, 9, 10, 12)", "26/3"), ("stdev(4, 8, 12)", "4"),
@@ -215,6 +216,19 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line", ["meanerror(8, 0)", "properror(2, 600)", "zinterval(498, 4, 25, 2)", "tinterval([12])", "propinterval(5, 3)", "wilson(1, 0)", "propdiff(120, 200, 90)", "meansize(0, 4)", "propsize(2)", "tinv(1, 4)", "recapture(100, 80, 0)", "tanks(3, 4)", "bootstrap([3], 1000, 1)"])
+def test_what_samples_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith((".", "?"))
+
+
+def test_estimates_show_their_steps():
+    for line in ("meanerror(8, 16)", "properror(0.4, 600)", "zinterval(498, 4, 25)", "tinterval([12, 15, 11, 14, 13])", "tinterval(40, 10, 25)", "propinterval(540, 1000)", "wilson(9, 10)", "meandiff(52, 10, 100, 48, 12, 64)", "propdiff(120, 200, 90, 200)",
+                 "meansize(1, 4)", "propsize(0.03)", "recapture(100, 80, 16)", "tanks(60, 4)", "bootstrap([3, 5, 6, 8, 8, 9], 1000, 1)"):
+        assert run(line).steps, line
 
 
 @pytest.mark.parametrize("line", ["binomial(3, 2)", "binomial(101, 1/2)", "binomial(5/2, 1/2)", "binombetween(10, 1/2, 6, 3)", "geompdf(1/6, 0)", "geomcdf(3/2, 4)", "poissoncdf(-1, 2)", "expcdf(0, 5)", "normcdf(1, 0, 0)", "normbetween(2, 1)", "norminv(1)"])
@@ -1068,6 +1082,76 @@ def distribution_answer(kind: str, prompt: str) -> Fraction | float:
     return min(good) - 0.5 if "begin" in said else max(good) + 0.5
 
 
+def sample_answer(kind: str, prompt: str) -> Fraction | float:
+    """The answer to a question about samples, found another way than in the question: by trying sizes one after the other, or by going back from the answer."""
+    ask, tex = prompt.split("\n\n")
+    words, n = ([Fraction(v) for v in re.findall(r"-?\d+(?:\.\d+)?", re.sub(r"SE_\d", "SE", text))] for text in (ask, tex))
+
+    def first(good) -> int:
+        return next(k for k in range(1, 100_000) if good(k))
+
+    def gap_error() -> float:
+        return math.sqrt(sum(float(v) ** 2 for v in n))
+
+    if kind == "sam-scale":
+        return first(lambda k: k * n[0] == n[1] * words[0])
+    if kind == "sam-strata":  # deal out the places one by one, each to the group that is further behind
+        got = [0, 0]
+        for _ in range(int(words[0])):
+            got[min((0, 1), key=lambda g: got[g] / n[g])] += 1
+        return got[0]
+    if kind == "sam-weight":  # 100 people under 60 and older ones
+        young, sixty, old = map(int, words)
+        assert young + old == 100 and sixty == n[0]
+        return (young * n[1] + old * n[2]) / 100
+    if kind == "sam-means":
+        return Fraction(sum(sum(d) for d in itertools.combinations(n, 2)), 6 * 2)
+    if kind == "sam-error":
+        return math.sqrt(sum((float(n[0]) / float(n[1])) ** 2 for _ in range(int(n[1]))))
+    if kind == "sam-values":
+        return first(lambda k: float(n[0]) / math.sqrt(k) <= float(n[1]) + 1e-9)
+    if kind == "sam-factor":
+        sd = float(words[0]) * math.sqrt(n[0])
+        return first(lambda k: sd / math.sqrt(k) <= float(words[1]) + 1e-9)
+    if kind == "sam-share":  # one answer is 1 or 0
+        yes, all_ = int(n[0] * 100), int(n[1])
+        return statistics.pstdev([1] * yes + [0] * (100 - yes)) / math.sqrt(all_)
+    if kind == "sam-margin":
+        return 1.96 * math.sqrt(n[0] ** 2 / n[1])
+    if kind == "sam-end":
+        return n[0] + (-1 if "begin" in ask else 1) * Fraction("1.96") * n[1]
+    if kind == "sam-middle":
+        middle = n[0] + (n[1] - n[0]) / 2
+        return middle if "mean of the sample" in ask else n[1] - middle
+    if kind == "sam-thumb":
+        return 100 / math.sqrt(n[0]) if "What margin" in ask else first(lambda k: 100 / math.sqrt(k) <= float(n[0]) + 1e-9)
+    if kind == "sam-need":
+        return first(lambda k: 2 * float(n[0]) / math.sqrt(k) <= float(n[1]) + 1e-9)
+    if kind == "sam-miss":
+        return words[0] - words[0] * n[0] / 100
+    if kind == "sam-small":
+        df, t = int(words[0]), float(words[2])
+        assert df == n[1] - 1 and abs(float(run(f"tcdf({t}, {df})").text) - 0.975) < 0.0001
+        return t * math.sqrt(n[0] ** 2 / n[1])
+    if kind == "sam-gap":
+        return gap_error()
+    if kind == "sam-apart":
+        return float(words[0] - words[1]) - 2 * gap_error()
+    if kind == "sam-three":  # with this chance, it stays away with about 5%
+        assert abs(float(1 - 3 / n[0]) ** int(n[0]) - 0.05) < 0.022
+        return 3 / n[0]
+    if kind == "sam-two":
+        hits, tries = map(int, n)
+        return statistics.fmean([1] * hits + [0] * (tries - hits) + [1, 1, 0, 0])
+    if kind == "sam-fish":  # as many as make the share of marked ones the same
+        return first(lambda k: k * n[1] == words[0] * n[0])
+    if kind == "sam-tanks":  # right on average, over all samples of a small world
+        return n[0] + (n[0] - words[-1]) / words[-1]
+    assert kind == "sam-cut", kind
+    inside = n[0] * words[0] / 100
+    return (n[0] - inside) / 2
+
+
 def quarters(values: list[int]) -> tuple[float, float]:
     """The first and the third quartile, without the median of an odd list."""
     values, half = sorted(values), len(values) // 2
@@ -1527,6 +1611,9 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("sam-"):
+            check_chance(kind, q, sample_answer)
             continue
         if kind.startswith("dis-"):
             check_chance(kind, q, distribution_answer)

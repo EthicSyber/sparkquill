@@ -1247,6 +1247,9 @@ dice(2) | dice(1, 20) | dice(3) | dice(0) | birthday(23) | birthday(1200, 100000
 binomial(5, 0.8) | binomial(3, 1/2) | binomial(101, 1/2) | binomial(3, 2) | binompdf(5, 0.8, 3) | binompdf(4, 1/3, 5) | binomcdf(10, 0.25, 4) | binomcdf(10, 1/2, 9) | binombetween(10, 0.25, 5, 10) | binombetween(100, 0.5, 40, 60) | binombetween(10, 1/2, 6, 3)
 geompdf(1/6, 3) | geompdf(1/6, 0) | geomcdf(1/6, 4) | geomcdf(0, 4) | poissonpdf(3, 8) | poissonpdf(-1, 2) | poissoncdf(3, 2) | poissoncdf(1.8, 0) | expcdf(10, 5) | expcdf(0, 5) | expcdf(10, -1)
 normcdf(1.25) | normcdf(180, 170, 8) | normcdf(180, 170, 0) | normbetween(-1, 1) | normbetween(162, 178, 170, 8) | normbetween(2, 1) | norminv(0.95) | norminv(0.95, 170, 8) | norminv(1/2, 170, 8) | norminv(1, 0, 1)
+meanerror(8, 16) | meanerror(8, 0) | properror(0.4, 600) | properror(2, 600) | zinterval(498, 4, 25) | zinterval(498, 4, 25, 0.99) | zinterval(498, 4, 25, 2) | tinterval([12, 15, 11, 14, 13]) | tinterval([12]) | tinterval(40, 10, 25) | tinterval(40, 10, 25, 0.9)
+propinterval(540, 1000) | propinterval(5, 3) | wilson(9, 10) | wilson(0, 20) | meandiff(52, 10, 100, 48, 12, 64) | propdiff(120, 200, 90, 200) | propdiff(120, 200, 90) | meansize(1, 4) | meansize(0, 4) | propsize(0.03) | propsize(0.03, 0.99, 0.1)
+tinv(0.975, 4) | tinv(1, 4) | recapture(100, 80, 16) | recapture(100, 80, 0) | tanks(60, 4) | tanks(3, 4) | bootstrap([3, 5, 6, 8, 8, 9, 12, 15, 21, 40], 1000, 1) | bootstrap([3], 1000, 1) | meanerror(s, 9)
 """
 
 #: (typed, right, form, tolerance)
@@ -1315,6 +1318,8 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: Nets.\nx: 160..180\ny: 0..21\nslider k = 1 (1..50)\nnets 170, 2, 1.96 for 20 from k \"caught\"\nx = 170", "alt: Means.\nx: 160..180\ny: 0..1\nslider n = 16 (4..64)\nmeans 170, 8/sqrt(n) for 1000 from 3", "alt: A t curve.\nx: -5..5\ny: 0..0.5\nslider d = 2 (1..40)\nstudent d from -2 to 2 \"middle\"",
+    "alt: x\nstudent 0", "alt: x\nstudent 3, 4", "alt: x\nmeans 170, 2 for 3 from 1", "alt: x\nmeans 170 for 100 from 1", "alt: x\nnets 170, 2 for 20 from 1", "alt: x\nnets 170, 0, 2 for 20 from 1", "alt: x\nnets 170, 2, 1.96",
     "alt: Hits.\nx: -1..11\ny: 0..0.5\nslider p = 1/2 (0..1)\nbinomial 10, p from 2 to 5 \"part\"\nbell 10p, sqrt(10p*(1 - p))", "alt: Waits.\nx: 0..20\ny: 0..0.5\ndrag A = (3, 0) step 1\ngeometric 1/6 from 1 to A_x \"by then\"", "alt: Events.\nx: 0..9\ny: 0..1\npoisson 3",
     "alt: x\nbinomial 10", "alt: x\nbell 0, 1 from 2", "alt: x\npoisson 3, 4", "alt: x\ngeometric 1/6 from a to b",
     "alt: A long run.\nx: 0..500\ny: 0..0.5\nslider k = 1 (1..20 step 1)\ntries 1/6 for 500 from k \"share\"", "alt: x\ntries 2 for 500 from 1", "alt: x\ntries 1/2 for 3 from 1", "alt: x\ntries 1/2",
