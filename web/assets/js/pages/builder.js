@@ -53,6 +53,7 @@ const FORM_LABEL = {
   split: 'Taken apart',
   joined: 'One function',
   general: 'With + C',
+  inside: 'With every not in front of a letter',
 };
 const LANGUAGE_LABEL = {
   'cisco-ios': 'Cisco IOS',

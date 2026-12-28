@@ -21,6 +21,7 @@ import * as dq from './diffeq.js';
 import * as en from './endless.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
+import * as lo from './logic.js';
 import * as mc from './machines.js';
 import * as mx from './matrix.js';
 import * as me from './measures.js';
@@ -153,7 +154,6 @@ export function tree(v) {
   throw new MathSyntaxError("That value can't be written as math.");
 }
 
-const LOGIC = ['and', 'or', 'not', 'imp', 'iff'];
 const isTool = (t) => t[0] === 'call' && Object.hasOwn(RUN, t[1]);
 
 /** The value of a tree, with every tool in it worked out. */
@@ -167,7 +167,7 @@ function valueOf(t) {
     if (t[1].includes(' ')) return t; // a chain such as 1 < x <= 3, for solve
     return new Rel(t[1], numberOf(t[2]), numberOf(t[3]));
   }
-  if (kind === 'word' || LOGIC.includes(kind)) return t;
+  if (kind === 'word' || lo.LOGIC.includes(kind)) return t;
   if (isTool(t)) {
     const v = call(t).value;
     return typeof v === 'bigint' || typeof v === 'number' ? fromTree(tree(v)) : v;
@@ -1770,54 +1770,38 @@ function continued(x) {
 
 // --- logic: a tree whose letters are true or false --------------------------
 
-const LOGIC_HINT = 'Logic uses letters with and, or, not, -> and <->.';
-
-function namesIn(t) {
-  if (t[0] === 'sym') return [t[1]];
-  if (t[0] === 'word' && (t[1] === 'true' || t[1] === 'false')) return [];
-  if (!LOGIC.includes(t[0])) throw new MathSyntaxError(LOGIC_HINT);
-  return t.slice(1).flatMap(namesIn);
+/** Whether a statement about numbers is true, with logic, equations and tools in it. */
+function isSo(t) {
+  const [kind, ...parts] = t;
+  if (lo.LOGIC.includes(kind)) return lo.truth([kind, ...parts.map((x) => (isSo(x) ? lo.TRUE : lo.FALSE))], {});
+  if (kind === 'rel') return isTrue(t);
+  let v = valueOf(t);
+  if (isTree(v) && (same(v, lo.TRUE) || same(v, lo.FALSE))) v = v[1] === 'true';
+  if (typeof v !== 'boolean') throw new MathSyntaxError('This needs a statement that is true or false for each number, such as n^2 >= n.');
+  return v;
 }
 
-function truth(t, env) {
-  if (t[0] === 'sym') return env[t[1]];
-  if (t[0] === 'word') return t[1] === 'true';
-  const vs = t.slice(1).map((x) => truth(x, env));
-  switch (t[0]) {
-    case 'and':
-      return vs.every(Boolean);
-    case 'or':
-      return vs.some(Boolean);
-    case 'not':
-      return !vs[0];
-    case 'imp':
-      return !vs[0] || vs[1];
-    default:
-      return vs[0] === vs[1];
+let tries = 0;
+const TOO_MANY = `At most ${lo.MAX_TRIES} values can be tried.`;
+
+function check(t) {
+  tries += 1;
+  if (tries > lo.MAX_TRIES) throw new MathLimitError(TOO_MANY);
+  return isSo(t);
+}
+
+/** Whether a statement is true for every value, or for one of them. */
+function withEach(kind, t, by, ...where) {
+  if (by[0] !== 'sym') throw new MathSyntaxError('This needs a letter, such as n.');
+  let values;
+  if (where.length === 1) values = setOf(valueOf(where[0])).items;
+  else {
+    const [a, b] = where.map((w) => int(valueOf(w)));
+    if (b - a >= BigInt(lo.MAX_TRIES)) throw new MathLimitError(TOO_MANY);
+    values = Array.from({ length: Math.max(0, Number(b - a) + 1) }, (_, k) => num(a + BigInt(k)));
   }
-}
-
-function cases(...ts) {
-  const names = [...new Set(ts.flatMap(namesIn))].sort();
-  if (names.length > 6) throw new MathLimitError('A truth table can have at most 6 letters.');
-  const line = (k) => Object.fromEntries(names.map((n, i) => [n, !((k >> (names.length - 1 - i)) & 1)]));
-  return [names, Array.from({ length: 2 ** names.length }, (_, k) => line(k))];
-}
-
-function truthTable(t) {
-  const [names, envs] = cases(t);
-  const ends = envs.map((env) => truth(t, env));
-  let note = '';
-  if (ends.every(Boolean)) note = 'It is always true (a tautology).';
-  else if (!ends.some(Boolean)) note = 'It is never true (a contradiction).';
-  const mark = (v) => (v ? 'T' : 'F');
-  const rows = envs.map((env, i) => [...names.map((n) => mark(env[n])), mark(ends[i])]);
-  return new Answer(t, { note, table: { head: [...names, toText(t)], rows } });
-}
-
-function equivalent(a, b) {
-  const [, envs] = cases(a, b);
-  return envs.every((env) => truth(a, env) === truth(b, env));
+  if (!values.every(isExpr)) throw new MathSyntaxError('This needs numbers to try.');
+  return explained(lo.each(kind, by[1], values, (v) => put(t, by, treeOf(v)), check));
 }
 
 // --- sets -------------------------------------------------------------------
@@ -2197,8 +2181,17 @@ const RUN = {
   crt: remainders,
   totient: (n) => nt.totient(int(n)),
   fibonacci: (n) => nt.fibonacci(int(n)),
-  truth: truthTable,
-  equiv: equivalent,
+  truth: (p) => explained(lo.tableOf(p)),
+  equiv: (p, q) => explained(lo.equiv(p, q)),
+  negate: (p) => explained(lo.negate(p)),
+  follows: (premises, end) => explained(lo.follows(premises[0] === 'group' ? premises.slice(3) : [premises], end)),
+  satisfy: (...ts) => explained(lo.satisfy(...ts)),
+  minimize: (p) => explained(lo.minimize(p)),
+  dnf: (p) => explained(lo.dnf(p)),
+  cnf: (p) => explained(lo.cnf(p)),
+  forall: (...args) => withEach('forall', ...args),
+  exists: (...args) => withEach('exists', ...args),
+  induction: (term, k, start, formula) => explained(lo.induction(expression(term), letter(k), int(start), expression(formula))),
   union: (...sets) => SetOf.of(sets.flatMap((s) => setOf(s).items)),
   intersect,
   difference: (a, b) => {
@@ -2225,7 +2218,9 @@ export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name))
 
 /** The tools that read an equation with y' in it. */
 const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests'];
-const TAKES_TREES = new Set(['truth', 'equiv', 'domain', 'asymptotes', ...EQUATIONS]);
+/** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
+const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists'];
+const TAKES_TREES = new Set([...LOGIC_TOOLS, 'domain', 'asymptotes', ...EQUATIONS]);
 
 function call(t) {
   const [, name, ...args] = t;
@@ -2294,7 +2289,7 @@ function work(t) {
     const rel = valueOf(t);
     return letters(rel.left).length || letters(rel.right).length ? solveTool(rel) : new Answer(compared(rel));
   }
-  if (LOGIC.includes(kind)) return truthTable(t);
+  if (lo.LOGIC.includes(kind)) return explained(lo.tableOf(t));
   if (kind === 'pm') return new Answer([['neg', t[2]], t[2]].map((side) => simplify(numberOf(['add', t[1], side]))));
   const v = valueOf(t);
   const endless = isExpr(v) && (has(v, '#inf') ? v.key !== '#inf' && v.key !== al.NEG_INF.key : isNum(v) && constants(t).includes('inf'));
@@ -2417,5 +2412,6 @@ export function run(text) {
   const found = withFunctions(text);
   if (found) return workWithFunctions(found);
   const t = parse(text, NAMES, { lists: LISTS });
+  tries = 0;
   return result(t, work(t));
 }

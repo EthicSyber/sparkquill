@@ -1285,11 +1285,22 @@ use([[3, 2], [2, 1], [1, 3]], [4, 5]) | use([[a, 1/2], [0, b]], [2, x]) | use([[
 turn(60°) | turn(pi/2) | turn(a) | turn(-45°, x) | turn(90°, y) | turn(90°, z) | turn(90°, w) | turn([1, 2]) | shadow([2, 1]) | shadow([1, 2, 2]) | shadow([a, 1]) | shadow([0, 0]) | mirror([2, 1]) | mirror([0, 3]) | mirror([1, 1, 1]) | mirror([0, 0]) | mirror([1, sqrt(3)]) | shift([5, -2]) | shift([1, 2, 3]) | shift([a]) | shift(3)
 shift([2, 1])*turn(90°, z)*shift([-2, -1]) | lu([[2, 1, 1], [4, 3, 3], [8, 7, 9]]) | lu([[0, 1], [1, 0]]) | lu([[0, 2, 1], [1, 1, 0], [2, 2, 5]]) | lu([[1, 2], [2, 4]]) | lu([[0, 0], [0, 3]]) | lu([[1/2, 3], [1, a]]) | lu([[1, 2, 3], [4, 5, 6]]) | lu([[a, 1], [1, 2]]) | lu([[5]])
 det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]]) | det([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) | det([[1, 2, 3, 4], [2, 4, 6, 8], [0, 1, 0, 1], [1, 1, 1, 1]]) | det([[a, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, a]])
+truth(p and q -> p) | truth((p -> q) and not r) | truth(p and not p) | truth(p) | equiv(p -> q, q -> p) | equiv(p -> q, not q -> not p) | equiv(p, e) | p -> (q -> r)
+negate(p and q -> (r or not s)) | negate(x > 3 and y = 2) | negate(p <-> q) | negate((p or q) or r) | negate(true) | negate(1 < x < 3) | negate(p) | negate(2x + 1)
+follows([p -> q, not q], not p) | follows([p -> q, q], p) | follows([p, not p], q) | follows(p, p or q) | satisfy(a <-> not b, b <-> a and b) | satisfy(a <-> (b <-> not a))
+satisfy(p, not p) | satisfy(p or not p) | satisfy(p or q, q or r, not q) | minimize(p and q or p and not q or not p and q) | minimize((a or b) and (a or c) and (b or c)) | minimize(a <-> b)
+minimize(a or not a) | minimize(a and b and c and d or a and not b and c and d) | minimize(a and b and c and d and f) | dnf(p <-> q) | dnf(p and not p) | cnf(p <-> q) | cnf(p or not p) | cnf(p and q) | dnf(p -> q and r)
+forall(isprime(n^2 + n + 41), n, 0, 50) | exists(n^2 = 2n + 15, n, 0, 10) | forall(exists(x + y = 5, y, 0, 5), x, 0, 5) | exists(forall(x*y = 0, y, 0, 5), x, 0, 5) | forall(x^2 >= x, x, {0, 1/2, 2})
+forall(0 <= n < 5 -> n^2 < 20, n, -3, 30) | exists(n > 3, n, 5, 1) | forall(n > 3, n, 5, 1) | forall(n + 1, n, 1, 2) | forall(n > 0, n, 1, 9999) | forall(forall(m >= 0, m, 0, 99), n, 0, 99) | exists(isprime(n) and mod(n, 4) = 3, n, 1, 30) | forall(n > 0, 3, 1, 2)
+induction(2k - 1, k, 1, n^2) | induction(k, k, 1, n^2) | induction(k*k!, k, 1, (n + 1)! - 1) | induction(2^k, k, 0, 2^(n + 1) - 1) | induction(k^2, k, 1, n^2) | induction(1/(k(k + 1)), k, 1, n/(n + 1)) | induction(k^3, k, 1, n^2(n + 1)^2/4)
+induction(k, k, 1, k^2) | induction(k, k, 3, n(n + 1)/2) | satisfy(a or b, c or d, f or g, h) | truth(e and p) | exists(x > 1, x, 1/2, 3) | truth(p or false) | negate(p and True) | true + 1 | p true | 2true | satisfy(p <-> true) | truth(not false)
 """
 
 #: (typed, right, form, tolerance)
 MATH_ANSWERS = [
     ("1/(5(1 - x^2/5))", "1/(5 - x^2)"),
+    *((a, "not p or not q", f) for f in ("any", "inside") for a in ("not q or not p", "not (p and q)", "p -> not q", "not p and not q", "true", "p", "P and Q -> r", "x = 2", "3", "¬p ∨ ¬q", "not (not (not p or not q))")),
+    ("p", "p and p"), ("not p", "p -> false"), ("q or p", "p or q"), ("p or q", "p or q", "inside"), ("not p -> q", "p or q", "inside"), ("true", "p or not p"), ("no solution", "p and q"),
     *((a, "x^3 + C", "general") for a in ("x^3 + c", "x^3 + K", "x^3 + 5 + C", "x^3 - 2C", "x^3", "x^3 + 5", "x^3 + C*x", "3x^2 + C", "C", "x^3 + C + D", "y = x^3 + c", "x = 2", "1/0", "(x^3, C)")),
     *((a, "ln(abs(x)) + C", "general") for a in ("ln|5x| + C", "ln(x) + C", "ln(abs(x))", "2ln(x) + C")),
     ("sin(x)^2 + C", "-cos(x)^2 + C", "general"), ("-cos(2x)/2 + C", "sin(x)^2 + C", "general"), ("a*x^2/2 + C", "a*x^2/2 + C", "general"), ("x^2", "x^2", "general"),

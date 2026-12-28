@@ -2512,6 +2512,87 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "negate",
+    "call": "negate(statement)",
+    "topic": "Logic and sets",
+    "about": "The opposite, with every not as far inside as it goes.",
+    "example": "negate(p and q -> r)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "follows",
+    "call": "follows(premises, conclusion)",
+    "topic": "Logic and sets",
+    "about": "Whether something has to be true if the premises are.",
+    "example": "follows([p -> q, not q], not p)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "satisfy",
+    "call": "satisfy(statement, statement, ...)",
+    "topic": "Logic and sets",
+    "about": "Every way to make the statements true together.",
+    "example": "satisfy(a <-> not b, b <-> a and b)",
+    "least": 1,
+    "most": 20
+  },
+  {
+    "name": "minimize",
+    "call": "minimize(statement)",
+    "topic": "Logic and sets",
+    "about": "The shortest way to write it with and, or and not.",
+    "example": "minimize(p and q or p and not q or not p and q)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "dnf",
+    "call": "dnf(statement)",
+    "topic": "Logic and sets",
+    "about": "One part for each row where it's true, joined with or.",
+    "example": "dnf(p <-> q)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "cnf",
+    "call": "cnf(statement)",
+    "topic": "Logic and sets",
+    "about": "One part for each row where it's false, joined with and.",
+    "example": "cnf(p <-> q)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "forall",
+    "call": "forall(statement, n, from, to)",
+    "topic": "Logic and sets",
+    "about": "Whether it's true for every number in a range or a set, or a counterexample.",
+    "example": "forall(isprime(n^2 + n + 41), n, 0, 50)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "exists",
+    "call": "exists(statement, n, from, to)",
+    "topic": "Logic and sets",
+    "about": "Whether it's true for some number in a range or a set, and for which.",
+    "example": "exists(n^2 = 2n + 15, n, 0, 10)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "induction",
+    "call": "induction(term, k, from, formula)",
+    "topic": "Logic and sets",
+    "about": "Both steps of a proof by induction, for a formula of a sum.",
+    "example": "induction(2k - 1, k, 1, n^2)",
+    "least": 4,
+    "most": 4
+  },
+  {
     "name": "union",
     "call": "union(set, set)",
     "topic": "Logic and sets",

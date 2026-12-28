@@ -27,6 +27,7 @@ from . import endless as en
 from . import hypotheses as hy
 from . import integrals as it
 from . import limits as li
+from . import logic as lo
 from . import machines as mc
 from . import matrix as mx
 from . import measures as me
@@ -179,7 +180,7 @@ def tree(v):
     raise MathSyntaxError("That value can't be written as math.")
 
 
-_LOGIC = ("and", "or", "not", "imp", "iff")
+_LOGIC = lo.LOGIC
 
 
 def value_of(t):
@@ -2283,52 +2284,47 @@ def t_contfrac(x):
 
 # logic: a tree whose letters are true or false
 
-def _names(t) -> set[str]:
-    if t[0] == "sym":
-        return {t[1]}
-    if t[0] == "word" and t[1] in ("true", "false"):
-        return set()
-    if t[0] not in _LOGIC:
-        raise MathSyntaxError("Logic uses letters with and, or, not, -> and <->.")
-    return set().union(*(_names(x) for x in t[1:]))
+def t_follows(premises, end):
+    return Answer(*lo.follows(list(premises[3:]) if premises[0] == "group" else [premises], end))
 
 
-def _truth(t, env: dict[str, bool]) -> bool:
+def _statement(t) -> bool:
+    """Whether a statement about numbers is true, with logic, equations and tools in it."""
     kind = t[0]
-    if kind == "sym":
-        return env[t[1]]
-    if kind == "word":
-        return t[1] == "true"
-    vs = [_truth(x, env) for x in t[1:]]
-    return {"and": all(vs), "or": any(vs), "not": not vs[0], "imp": not vs[0] or vs[-1], "iff": vs[0] == vs[-1]}[kind]
+    if kind in _LOGIC:
+        vs = [_statement(x) for x in t[1:]]
+        return lo.truth((kind, *(lo.TRUE if v else lo.FALSE for v in vs)), {})
+    if kind == "rel":
+        return _holds(t)
+    v = value_of(t)
+    v = v[1] == "true" if v in (lo.TRUE, lo.FALSE) else v
+    if not isinstance(v, bool):
+        raise MathSyntaxError("This needs a statement that is true or false for each number, such as n^2 >= n.")
+    return v
 
 
-def _logic(v):
-    t = tree_of(v) if isinstance(v, Expr) else v
-    if not isinstance(t, tuple):
-        raise MathSyntaxError("Logic uses letters with and, or, not, -> and <->.")
-    return t
+_TRIES = [0]
 
 
-def _cases(*ts):
-    names = sorted(set().union(*(_names(t) for t in ts)))
-    if len(names) > 6:
-        raise MathLimitError("A truth table can have at most 6 letters.")
-    return names, [{n: not (k >> (len(names) - 1 - i)) & 1 for i, n in enumerate(names)} for k in range(2 ** len(names))]
+def _each(kind: str, t, letter, *where):
+    if letter[0] != "sym":
+        raise MathSyntaxError("This needs a letter, such as n.")
+    if len(where) == 1:
+        values = list(_set(value_of(where[0])).items)
+    else:
+        a, b = (_int(value_of(w)) for w in where)
+        if b - a >= lo.MAX_TRIES:
+            raise MathLimitError(f"At most {lo.MAX_TRIES} values can be tried.")
+        values = [num(k) for k in range(a, b + 1)]
 
-
-def t_truth(p):
-    t = _logic(p)
-    names, cases = _cases(t)
-    ends = [_truth(t, env) for env in cases]
-    note = "It is always true (a tautology)." if all(ends) else "It is never true (a contradiction)." if not any(ends) else ""
-    return Answer(t, note=note, table={"head": [*names, to_text(t)], "rows": [[*("T" if env[n] else "F" for n in names), "T" if v else "F"] for env, v in zip(cases, ends)]})
-
-
-def t_equiv(p, q):
-    a, b = _logic(p), _logic(q)
-    _, cases = _cases(a, b)
-    return all(_truth(a, env) == _truth(b, env) for env in cases)
+    def check(put_in) -> bool:
+        _TRIES[0] += 1
+        if _TRIES[0] > lo.MAX_TRIES:
+            raise MathLimitError(f"At most {lo.MAX_TRIES} values can be tried.")
+        return _statement(put_in)
+    if any(not isinstance(v, Expr) for v in values):
+        raise MathSyntaxError("This needs numbers to try.")
+    return Answer(*lo.each(kind, letter[1], values, lambda v: _put(t, letter, tree_of(v)), check))
 
 
 def _key(v) -> str:
@@ -2719,8 +2715,17 @@ TOOLS = (
     _t(7, "crt(remainders, moduli)", "The number with these remainders (Chinese remainder theorem).", "crt([2, 3, 2], [3, 5, 7])", t_crt, 2),
     _t(7, "totient(n)", "How many numbers below n share no factor with it.", "totient(36)", t_totient, 1),
     _t(7, "fibonacci(n)", "The nth Fibonacci number.", "fibonacci(50)", t_fibonacci, 1),
-    _t(8, "truth(statement)", "A truth table.", "truth(p and q -> p)", t_truth, 1),
-    _t(8, "equiv(statement, statement)", "Whether two statements always agree.", "equiv(not (p and q), not p or not q)", t_equiv, 2),
+    _t(8, "truth(statement)", "A truth table.", "truth(p and q -> p)", lambda p: Answer(*lo.table_of(p)), 1),
+    _t(8, "equiv(statement, statement)", "Whether two statements always agree.", "equiv(not (p and q), not p or not q)", lambda p, q: Answer(*lo.equiv(p, q)), 2),
+    _t(8, "negate(statement)", "The opposite, with every not as far inside as it goes.", "negate(p and q -> r)", lambda p: Answer(*lo.negate(p)), 1),
+    _t(8, "follows(premises, conclusion)", "Whether something has to be true if the premises are.", "follows([p -> q, not q], not p)", t_follows, 2),
+    _t(8, "satisfy(statement, statement, ...)", "Every way to make the statements true together.", "satisfy(a <-> not b, b <-> a and b)", lambda *ts: Answer(*lo.satisfy(*ts)), 1, 20),
+    _t(8, "minimize(statement)", "The shortest way to write it with and, or and not.", "minimize(p and q or p and not q or not p and q)", lambda p: Answer(*lo.minimize(p)), 1),
+    _t(8, "dnf(statement)", "One part for each row where it's true, joined with or.", "dnf(p <-> q)", lambda p: Answer(*lo.dnf(p)), 1),
+    _t(8, "cnf(statement)", "One part for each row where it's false, joined with and.", "cnf(p <-> q)", lambda p: Answer(*lo.cnf(p)), 1),
+    _t(8, "forall(statement, n, from, to)", "Whether it's true for every number in a range or a set, or a counterexample.", "forall(isprime(n^2 + n + 41), n, 0, 50)", lambda *a: _each("forall", *a), 3, 4),
+    _t(8, "exists(statement, n, from, to)", "Whether it's true for some number in a range or a set, and for which.", "exists(n^2 = 2n + 15, n, 0, 10)", lambda *a: _each("exists", *a), 3, 4),
+    _t(8, "induction(term, k, from, formula)", "Both steps of a proof by induction, for a formula of a sum.", "induction(2k - 1, k, 1, n^2)", lambda e, k, a, f: Answer(*lo.induction(_expr(e), _letter(k), _int(a), _expr(f))), 4),
     _t(8, "union(set, set)", "Everything in any of them.", "union({1, 2}, {2, 3})", t_union, 1, 20),
     _t(8, "intersect(set, set)", "Only what is in all of them.", "intersect({1, 2}, {2, 3})", t_intersect, 1, 20),
     _t(8, "difference(set, set)", "What is in the first and not in the second.", "difference({1, 2}, {2, 3})", t_difference, 2),
@@ -2742,6 +2747,10 @@ LISTS = frozenset(t.name for t in TOOLS if t.most > 1)
 EQUATIONS = ("dsolve", "issolution", "euler", "rests")
 
 
+#: The tools that read a statement, with letters that are true or false or with a letter to try numbers for.
+LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists")
+
+
 def _call(t) -> Answer:
     tool = BY_NAME[t[1]]
     count = len(t) - 2
@@ -2749,7 +2758,7 @@ def _call(t) -> Answer:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
     if tool.name not in EQUATIONS and dq.has_marks(t):
         raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
-    if tool.name in ("truth", "equiv", "domain", "asymptotes", *EQUATIONS):
+    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS):
         out = tool.run(*t[2:])
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])
@@ -2901,6 +2910,7 @@ def run(text: str) -> Result:
     if isinstance(text, str) and (found := _with_functions(text)):
         return found
     t = parse(text, NAMES, lists=LISTS)
+    _TRIES[0] = 0
     a = _work(t)
     return Result(t, a.value, a.steps, a.note, a.table)
 
@@ -2925,7 +2935,7 @@ def _work(t) -> Answer:
         else:
             a = Answer(_compare(rel))
     elif kind in _LOGIC:
-        a = t_truth(t)
+        a = Answer(*lo.table_of(t))
     elif kind == "pm":
         a = Answer([simplify(_number(("add", t[1], ("neg", t[2])))), simplify(_number(("add", t[1], t[2])))])
     else:

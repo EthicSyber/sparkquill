@@ -108893,164 +108893,4608 @@
       "explanation": "The eigenvalues are 7 and 3, and together that's 10: $`\\frac{7}{10}`$ is 70%."
     },
     {
-      "id": "angle-letter-t-9e387b59",
+      "id": "log-rows-t-9e387b59",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 86) + (4x + 4) = 180`$",
+      "prompt": "A truth table for $`\\neg r \\lor (p \\to q)`$ has 8 rows. In how many of them is the statement true?",
       "shell": "answer>",
       "accept": [
-        "x = 18"
+        "7"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 6 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 7 of the 8 rows."
     },
     {
-      "id": "angle-letter-t-3c6ff50a",
+      "id": "log-rows-t-3c6ff50a",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 6 = 5x - 33`$",
+      "prompt": "A truth table for $`\\neg r \\lor (\\neg p \\lor \\neg q)`$ has 8 rows. In how many of them is the statement true?",
       "shell": "answer>",
       "accept": [
-        "x = 13"
+        "7"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`6 = 3x - 33`$. Add $`33`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 6 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 7 of the 8 rows."
     },
     {
-      "id": "angle-letter-t-daa76ebb",
+      "id": "log-rows-t-daa76ebb",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 16 = 6x - 28`$",
+      "prompt": "A truth table for $`r \\lor (\\neg p \\land \\neg q)`$ has 8 rows. In how many of them is the statement true?",
       "shell": "answer>",
       "accept": [
-        "x = 11"
+        "5"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`16 = 4x - 28`$. Add $`28`$ to both sides: $`44 = 4x`$. So $`x = 11`$."
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 2 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 5 of the 8 rows."
     },
     {
-      "id": "angle-letter-t-78dee86c",
+      "id": "log-rows-t-78dee86c",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 8 = 6x - 36`$",
+      "prompt": "A truth table for $`(p \\lor q) \\land \\neg r`$ has 8 rows. In how many of them is the statement true?",
       "shell": "answer>",
       "accept": [
-        "x = 22"
+        "3"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`8 = 2x - 36`$. Add $`36`$ to both sides: $`44 = 2x`$. So $`x = 22`$."
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 6 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 3 of the 8 rows."
     },
     {
-      "id": "angle-letter-c-9e387b59",
+      "id": "log-rows-c-9e387b59",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 86) + (4x + 4) = 180`$",
+      "prompt": "A truth table for $`\\neg r \\lor (p \\to q)`$ has 8 rows. In how many of them is the statement true?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 20`$"
+          "text": "$`8`$"
         },
         {
           "id": "B",
-          "text": "$`x = 18`$"
+          "text": "$`7`$"
         },
         {
           "id": "C",
-          "text": "$`x = 19`$"
+          "text": "$`4`$"
         },
         {
           "id": "D",
-          "text": "$`x = 22`$"
+          "text": "$`6`$"
         }
       ],
       "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 6 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 7 of the 8 rows."
     },
     {
-      "id": "angle-letter-c-3c6ff50a",
+      "id": "log-rows-c-3c6ff50a",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 6 = 5x - 33`$",
+      "prompt": "A truth table for $`\\neg r \\lor (\\neg p \\lor \\neg q)`$ has 8 rows. In how many of them is the statement true?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 19`$"
+          "text": "$`7`$"
         },
         {
           "id": "B",
-          "text": "$`x = 13`$"
+          "text": "$`4`$"
         },
         {
           "id": "C",
-          "text": "$`x = 14`$"
+          "text": "$`6`$"
         },
         {
           "id": "D",
-          "text": "$`x = \\frac{207}{7}`$"
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 6 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 7 of the 8 rows."
+    },
+    {
+      "id": "log-rows-c-daa76ebb",
+      "type": "multiple-choice",
+      "prompt": "A truth table for $`r \\lor (\\neg p \\land \\neg q)`$ has 8 rows. In how many of them is the statement true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 2 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 5 of the 8 rows."
+    },
+    {
+      "id": "log-rows-c-78dee86c",
+      "type": "multiple-choice",
+      "prompt": "A truth table for $`(p \\lor q) \\land \\neg r`$ has 8 rows. In how many of them is the statement true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "The bracket is true in 6 of the 8 rows, and $`r`$ is true in every second one. Together, that gives 3 of the 8 rows."
+    },
+    {
+      "id": "log-size-t-9e387bba",
+      "type": "command",
+      "prompt": "A statement has 7 different letters. How many rows does its truth table have?",
+      "shell": "answer>",
+      "accept": [
+        "128"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{7} = 128`$."
+    },
+    {
+      "id": "log-size-t-3c6ff56b",
+      "type": "command",
+      "prompt": "A statement has 9 different letters. How many rows does its truth table have?",
+      "shell": "answer>",
+      "accept": [
+        "512"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{9} = 512`$."
+    },
+    {
+      "id": "log-size-t-daa76f1c",
+      "type": "command",
+      "prompt": "A statement has 8 different letters. How many rows does its truth table have?",
+      "shell": "answer>",
+      "accept": [
+        "256"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{8} = 256`$."
+    },
+    {
+      "id": "log-size-t-78dee8cd",
+      "type": "command",
+      "prompt": "A statement has 3 different letters. How many rows does its truth table have?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{3} = 8`$."
+    },
+    {
+      "id": "log-size-c-9e387bba",
+      "type": "multiple-choice",
+      "prompt": "A statement has 7 different letters. How many rows does its truth table have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`256`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`128`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{7} = 128`$."
+    },
+    {
+      "id": "log-size-c-3c6ff56b",
+      "type": "multiple-choice",
+      "prompt": "A statement has 9 different letters. How many rows does its truth table have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`81`$"
+        },
+        {
+          "id": "B",
+          "text": "$`512`$"
+        },
+        {
+          "id": "C",
+          "text": "$`256`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1024`$"
         }
       ],
       "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`6 = 3x - 33`$. Add $`33`$ to both sides: $`39 = 3x`$. So $`x = 13`$."
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{9} = 512`$."
     },
     {
-      "id": "angle-letter-c-daa76ebb",
+      "id": "log-size-c-daa76f1c",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 16 = 6x - 28`$",
+      "prompt": "A statement has 8 different letters. How many rows does its truth table have?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 24`$"
+          "text": "$`16`$"
         },
         {
           "id": "B",
-          "text": "$`x = 11`$"
+          "text": "$`128`$"
         },
         {
           "id": "C",
-          "text": "$`x = 27`$"
+          "text": "$`256`$"
         },
         {
           "id": "D",
-          "text": "$`x = 13`$"
+          "text": "$`512`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{8} = 256`$."
+    },
+    {
+      "id": "log-size-c-78dee8cd",
+      "type": "multiple-choice",
+      "prompt": "A statement has 3 different letters. How many rows does its truth table have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Each letter doubles the number of cases: $`2^{3} = 8`$."
+    },
+    {
+      "id": "log-which-c-9e387c1b",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ is false, $`q`$ is true and $`r`$ is true. Which statement is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`q \\to \\neg r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`q \\land p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\lor r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`q \\leftrightarrow p`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "An \"and\" needs both parts, an \"or\" needs one. An arrow is only false from true to false, and a double arrow is true if both sides agree."
+    },
+    {
+      "id": "log-which-c-3c6ff5cc",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ is false, $`q`$ is true and $`r`$ is true. Which statement is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg q \\leftrightarrow r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg q \\land r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\leftrightarrow q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg q \\lor r`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "An \"and\" needs both parts, an \"or\" needs one. An arrow is only false from true to false, and a double arrow is true if both sides agree."
+    },
+    {
+      "id": "log-which-c-daa76f7d",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ is true, $`q`$ is true and $`r`$ is false. Which statement is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`q \\land \\neg r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r \\leftrightarrow q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`q \\leftrightarrow \\neg p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg p \\land q`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "An \"and\" needs both parts, an \"or\" needs one. An arrow is only false from true to false, and a double arrow is true if both sides agree."
+    },
+    {
+      "id": "log-which-c-78dee92e",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ is true, $`q`$ is true and $`r`$ is false. Which statement is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r \\lor \\neg q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg q \\to r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg p \\leftrightarrow q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\to r`$"
         }
       ],
       "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`16 = 4x - 28`$. Add $`28`$ to both sides: $`44 = 4x`$. So $`x = 11`$."
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "An \"and\" needs both parts, an \"or\" needs one. An arrow is only false from true to false, and a double arrow is true if both sides agree."
     },
     {
-      "id": "angle-letter-c-78dee86c",
+      "id": "log-column-t-9e387c7c",
+      "type": "command",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column F, T, T, F. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "not p <-> q"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-column-t-3c6ff62d",
+      "type": "command",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column T, F, T, T. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "p -> q"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-column-t-daa76fde",
+      "type": "command",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column T, F, F, T. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "p <-> q"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-column-t-78dee98f",
+      "type": "command",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column F, F, T, F. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "not p and q"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-column-c-9e387c7c",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 8 = 6x - 36`$",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column F, T, T, F. Which one?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 22`$"
+          "text": "$`\\neg p \\to \\neg q`$"
         },
         {
           "id": "B",
-          "text": "$`x = -14`$"
+          "text": "$`\\neg p \\land \\neg q`$"
         },
         {
           "id": "C",
-          "text": "$`x = \\frac{104}{5}`$"
+          "text": "$`\\neg p \\lor \\neg q`$"
         },
         {
           "id": "D",
-          "text": "$`x = 30`$"
+          "text": "$`\\neg p \\leftrightarrow q`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-column-c-3c6ff62d",
+      "type": "multiple-choice",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column T, F, T, T. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\to \\neg q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg p \\land q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\land q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\to q`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-column-c-daa76fde",
+      "type": "multiple-choice",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column T, F, F, T. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\lor q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p \\leftrightarrow q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\to \\neg q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\land q`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-column-c-78dee98f",
+      "type": "multiple-choice",
+      "prompt": "The rows of a truth table are TT, TF, FT and FF for $`p`$ and $`q`$. A statement has the column F, F, T, F. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\to q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg p \\land q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg p \\lor \\neg q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg p \\land \\neg q`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Go through the four rows and compare. One row that differs is enough to rule a statement out."
+    },
+    {
+      "id": "log-binary-t-9e387cdd",
+      "type": "command",
+      "prompt": "What's $`1100 + 101`$ in binary?",
+      "shell": "answer>",
+      "accept": [
+        "10001"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 12 + 5 = 17."
+    },
+    {
+      "id": "log-binary-t-3c6ff68e",
+      "type": "command",
+      "prompt": "What's $`11001 + 10011`$ in binary?",
+      "shell": "answer>",
+      "accept": [
+        "101100"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 25 + 19 = 44."
+    },
+    {
+      "id": "log-binary-t-daa7703f",
+      "type": "command",
+      "prompt": "What's $`1010 + 10011`$ in binary?",
+      "shell": "answer>",
+      "accept": [
+        "11101"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 10 + 19 = 29."
+    },
+    {
+      "id": "log-binary-t-78dee9f0",
+      "type": "command",
+      "prompt": "What's $`1101 + 10011`$ in binary?",
+      "shell": "answer>",
+      "accept": [
+        "100000"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 13 + 19 = 32."
+    },
+    {
+      "id": "log-binary-c-9e387cdd",
+      "type": "multiple-choice",
+      "prompt": "What's $`1100 + 101`$ in binary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10010`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1001`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10001`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 12 + 5 = 17."
+    },
+    {
+      "id": "log-binary-c-3c6ff68e",
+      "type": "multiple-choice",
+      "prompt": "What's $`11001 + 10011`$ in binary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`101100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`101101`$"
+        },
+        {
+          "id": "C",
+          "text": "$`110000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`101110`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 25 + 19 = 44."
+    },
+    {
+      "id": "log-binary-c-daa7703f",
+      "type": "multiple-choice",
+      "prompt": "What's $`1010 + 10011`$ in binary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100001`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11101`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11001`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11011`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 10 + 19 = 29."
+    },
+    {
+      "id": "log-binary-c-78dee9f0",
+      "type": "multiple-choice",
+      "prompt": "What's $`1101 + 10011`$ in binary?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100100`$"
+        },
+        {
+          "id": "C",
+          "text": "$`100010`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11110`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Statements and tables",
+      "difficulty": "entry",
+      "explanation": "Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's 13 + 19 = 32."
+    },
+    {
+      "id": "log-island-c-9e387d3e",
+      "type": "multiple-choice",
+      "prompt": "Knights always tell the truth, and knaves always lie. Gina says: \"Exactly one of us is a knight.\" Hugo says: \"We are both knaves.\" What are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gina is a knave, and Hugo is a knave."
+        },
+        {
+          "id": "B",
+          "text": "Gina is a knight, and Hugo is a knave."
+        },
+        {
+          "id": "C",
+          "text": "Gina is a knight, and Hugo is a knight."
+        },
+        {
+          "id": "D",
+          "text": "Gina is a knave, and Hugo is a knight."
+        }
+      ],
+      "answer": "B",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Try all four cases. What a knight says has to be true, and what a knave says has to be false. Only one case fits both sentences."
+    },
+    {
+      "id": "log-island-c-3c6ff6ef",
+      "type": "multiple-choice",
+      "prompt": "Knights always tell the truth, and knaves always lie. Gina says: \"Exactly one of us is a knight.\" Hugo says: \"The other one is a knight.\" What are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gina is a knight, and Hugo is a knave."
+        },
+        {
+          "id": "B",
+          "text": "Gina is a knave, and Hugo is a knave."
+        },
+        {
+          "id": "C",
+          "text": "Gina is a knave, and Hugo is a knight."
+        },
+        {
+          "id": "D",
+          "text": "Gina is a knight, and Hugo is a knight."
+        }
+      ],
+      "answer": "B",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Try all four cases. What a knight says has to be true, and what a knave says has to be false. Only one case fits both sentences."
+    },
+    {
+      "id": "log-island-c-daa770a0",
+      "type": "multiple-choice",
+      "prompt": "Knights always tell the truth, and knaves always lie. Gina says: \"The other one is a knave.\" Hugo says: \"Exactly one of us is a knight.\" What are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gina is a knight, and Hugo is a knight."
+        },
+        {
+          "id": "B",
+          "text": "Gina is a knight, and Hugo is a knave."
+        },
+        {
+          "id": "C",
+          "text": "Gina is a knave, and Hugo is a knight."
+        },
+        {
+          "id": "D",
+          "text": "Gina is a knave, and Hugo is a knave."
+        }
+      ],
+      "answer": "C",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Try all four cases. What a knight says has to be true, and what a knave says has to be false. Only one case fits both sentences."
+    },
+    {
+      "id": "log-island-c-78deea51",
+      "type": "multiple-choice",
+      "prompt": "Knights always tell the truth, and knaves always lie. Gina says: \"Exactly one of us is a knight.\" Hugo says: \"We are of the same kind.\" What are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gina is a knave, and Hugo is a knight."
+        },
+        {
+          "id": "B",
+          "text": "Gina is a knight, and Hugo is a knight."
+        },
+        {
+          "id": "C",
+          "text": "Gina is a knight, and Hugo is a knave."
+        },
+        {
+          "id": "D",
+          "text": "Gina is a knave, and Hugo is a knave."
+        }
+      ],
+      "answer": "C",
+      "category": "Statements and tables",
+      "difficulty": "intermediate",
+      "explanation": "Try all four cases. What a knight says has to be true, and what a knave says has to be false. Only one case fits both sentences."
+    },
+    {
+      "id": "log-fits-t-9e387d9f",
+      "type": "command",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`p \\leftrightarrow q`$ and $`\\neg q \\to r`$ true?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 4 cases, and the second one in 6. They share 3."
+    },
+    {
+      "id": "log-fits-t-3c6ff750",
+      "type": "command",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`p \\to \\neg q`$ and $`\\neg q \\to r`$ true?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 6 cases, and the second one in 6. They share 4."
+    },
+    {
+      "id": "log-fits-t-daa77101",
+      "type": "command",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`\\neg p \\land q`$ and $`q \\lor \\neg r`$ true?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 2 cases, and the second one in 6. They share 2."
+    },
+    {
+      "id": "log-fits-t-78deeab2",
+      "type": "command",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`p \\land q`$ and $`\\neg q \\to \\neg r`$ true?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 2 cases, and the second one in 6. They share 2."
+    },
+    {
+      "id": "log-fits-c-9e387d9f",
+      "type": "multiple-choice",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`p \\leftrightarrow q`$ and $`\\neg q \\to r`$ true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 4 cases, and the second one in 6. They share 3."
+    },
+    {
+      "id": "log-fits-c-3c6ff750",
+      "type": "multiple-choice",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`p \\to \\neg q`$ and $`\\neg q \\to r`$ true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 6 cases, and the second one in 6. They share 4."
+    },
+    {
+      "id": "log-fits-c-daa77101",
+      "type": "multiple-choice",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`\\neg p \\land q`$ and $`q \\lor \\neg r`$ true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 2 cases, and the second one in 6. They share 2."
+    },
+    {
+      "id": "log-fits-c-78deeab2",
+      "type": "multiple-choice",
+      "prompt": "How many of the 8 cases for $`p`$, $`q`$ and $`r`$ make both $`p \\land q`$ and $`\\neg q \\to \\neg r`$ true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Statements and tables",
+      "difficulty": "advanced",
+      "explanation": "The first one is true in 2 cases, and the second one in 6. They share 2."
+    },
+    {
+      "id": "log-negate-t-9e387e00",
+      "type": "command",
+      "prompt": "Write $`\\neg(p \\land (\\neg q \\lor r))`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "not p or (q and not r)"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-negate-t-3c6ff7b1",
+      "type": "command",
+      "prompt": "Write $`\\neg(\\neg q \\to (\\neg r \\lor p))`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "not q and (r and not p)"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-negate-t-daa77162",
+      "type": "command",
+      "prompt": "Write $`\\neg(r \\land \\neg p)`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "not r or p"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-negate-t-78deeb13",
+      "type": "command",
+      "prompt": "Write $`\\neg(\\neg r \\lor p)`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "r and not p"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-negate-c-9e387e00",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\neg(p \\land (\\neg q \\lor r))`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg p \\lor (q \\land \\neg r)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg p \\lor (\\neg q \\land r)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg p \\lor (q \\lor \\neg r)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg p \\land (q \\lor \\neg r)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-negate-c-3c6ff7b1",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\neg(\\neg q \\to (\\neg r \\lor p))`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg q \\land (r \\land \\neg p)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`q \\land (r \\land \\neg p)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg q \\to (r \\land \\neg p)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg q \\land (r \\lor \\neg p)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-negate-c-daa77162",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\neg(r \\land \\neg p)`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg r \\land p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r \\lor \\neg p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg r \\lor p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg r \\lor \\neg p`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-negate-c-78deeb13",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\neg(\\neg r \\lor p)`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r \\lor \\neg p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r \\land p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg r \\land p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r \\land \\neg p`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't."
+    },
+    {
+      "id": "log-outside-t-9e387e61",
+      "type": "command",
+      "prompt": "What's the opposite of $`3 < n \\le 10`$?",
+      "shell": "answer>",
+      "accept": [
+        "n <= 3 or n > 10"
+      ],
+      "match": "math",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`3`$ and $`10`$ change sides."
+    },
+    {
+      "id": "log-outside-t-3c6ff812",
+      "type": "command",
+      "prompt": "What's the opposite of $`-3 \\le y \\le 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "y < -3 or y > 1"
+      ],
+      "match": "math",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`-3`$ and $`1`$ change sides."
+    },
+    {
+      "id": "log-outside-t-daa771c3",
+      "type": "command",
+      "prompt": "What's the opposite of $`-3 < n < 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "n <= -3 or n >= 1"
+      ],
+      "match": "math",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`-3`$ and $`1`$ change sides."
+    },
+    {
+      "id": "log-outside-t-78deeb74",
+      "type": "command",
+      "prompt": "What's the opposite of $`-3 \\le n \\le 0`$?",
+      "shell": "answer>",
+      "accept": [
+        "n < -3 or n > 0"
+      ],
+      "match": "math",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`-3`$ and $`0`$ change sides."
+    },
+    {
+      "id": "log-outside-c-9e387e61",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`3 < n \\le 10`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n \\le 3 \\text{ or } n > 10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n \\le 3 \\text{ or } n \\ge 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`n < 3 \\text{ or } n > 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10 < n \\le 3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`3`$ and $`10`$ change sides."
+    },
+    {
+      "id": "log-outside-c-3c6ff812",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`-3 \\le y \\le 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y \\le -3 \\text{ or } y \\ge 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`y < -3 \\text{ or } y > 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 < y < -3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y < -3 \\text{ or } y \\ge 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`-3`$ and $`1`$ change sides."
+    },
+    {
+      "id": "log-outside-c-daa771c3",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`-3 < n < 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n < -3 \\text{ or } n > 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n < -3 \\text{ or } n \\ge 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`n \\le -3 \\text{ or } n \\ge 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 \\le n \\le -3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`-3`$ and $`1`$ change sides."
+    },
+    {
+      "id": "log-outside-c-78deeb74",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`-3 \\le n \\le 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n \\le -3 \\text{ or } n \\ge 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n < -3 \\text{ or } n \\ge 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0 < n < -3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n < -3 \\text{ or } n > 0`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: $`-3`$ and $`0`$ change sides."
+    },
+    {
+      "id": "log-arrow-t-9e387ec2",
+      "type": "command",
+      "prompt": "Write $`q \\to r`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "not q or r"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-arrow-t-3c6ff873",
+      "type": "command",
+      "prompt": "Write $`\\neg p \\to r`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "p or r"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-arrow-t-daa77224",
+      "type": "command",
+      "prompt": "Write $`q \\to p`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "not q or p"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-arrow-t-78deebd5",
+      "type": "command",
+      "prompt": "Write $`\\neg q \\to r`$ without an arrow, and with \"not\" only in front of single letters.",
+      "shell": "answer>",
+      "accept": [
+        "q or r"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-arrow-c-9e387ec2",
+      "type": "multiple-choice",
+      "prompt": "Write $`q \\to r`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg q \\land r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`q \\lor \\neg r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg q \\lor r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`q \\lor r`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-arrow-c-3c6ff873",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\neg p \\to r`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg p \\lor r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p \\land r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg p \\land \\neg r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\lor r`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-arrow-c-daa77224",
+      "type": "multiple-choice",
+      "prompt": "Write $`q \\to p`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg q \\lor p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`q \\lor p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`q \\land \\neg p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`q \\lor \\neg p`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-arrow-c-78deebd5",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\neg q \\to r`$ without an arrow, and with \"not\" only in front of single letters.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg q \\lor r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`q \\land r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`q \\lor r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg q \\lor \\neg r`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The arrow is kept if the first part is false or the second one is true."
+    },
+    {
+      "id": "log-relative-c-9e387f23",
+      "type": "multiple-choice",
+      "prompt": "What's the contrapositive of $`\\neg p \\to q`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg p \\to \\neg q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg q \\to p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`q \\to \\neg p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\to \\neg q`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "Swap both ends and turn them over. It means the same as the arrow itself."
+    },
+    {
+      "id": "log-relative-c-3c6ff8d4",
+      "type": "multiple-choice",
+      "prompt": "What's the inverse of $`p \\to r`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\to \\neg r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg p \\to \\neg r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg r \\to \\neg p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r \\to p`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The inverse keeps the order and turns both ends over."
+    },
+    {
+      "id": "log-relative-c-daa77285",
+      "type": "multiple-choice",
+      "prompt": "What's the converse of $`q \\to r`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r \\to q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`q \\to \\neg r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg q \\to \\neg r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg r \\to \\neg q`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The converse only swaps both ends."
+    },
+    {
+      "id": "log-relative-c-78deec36",
+      "type": "multiple-choice",
+      "prompt": "What's the contrapositive of $`\\neg q \\to r`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`q \\to \\neg r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg r \\to q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg q \\to \\neg r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r \\to \\neg q`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "Swap both ends and turn them over. It means the same as the arrow itself."
+    },
+    {
+      "id": "log-short-c-9e387f84",
+      "type": "multiple-choice",
+      "prompt": "What's the shortest way to write $`(p \\to r) \\land p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\land r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg p \\lor r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\lor r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\land \\neg r`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "If the first letter is true, the arrow leads to the second one."
+    },
+    {
+      "id": "log-short-c-3c6ff935",
+      "type": "multiple-choice",
+      "prompt": "What's the shortest way to write $`(p \\to r) \\land p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\land r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg p \\lor r`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "If the first letter is true, the arrow leads to the second one."
+    },
+    {
+      "id": "log-short-c-daa772e6",
+      "type": "multiple-choice",
+      "prompt": "What's the shortest way to write $`(p \\to r) \\land p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\land r`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p \\lor r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "If the first letter is true, the arrow leads to the second one."
+    },
+    {
+      "id": "log-short-c-78deec97",
+      "type": "multiple-choice",
+      "prompt": "What's the shortest way to write $`q \\land (\\neg q \\lor p)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`q \\land p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`q \\lor p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg p`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Same meaning and arguments",
+      "difficulty": "intermediate",
+      "explanation": "The first part is true, so the bracket needs its second letter."
+    },
+    {
+      "id": "log-argument-c-9e387fe5",
+      "type": "multiple-choice",
+      "prompt": "You know that $`\\neg p \\to q`$ and $`q \\to \\neg r`$ are true. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`q \\to \\neg p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg p \\to \\neg r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`q`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The two arrows make a chain."
+    },
+    {
+      "id": "log-argument-c-3c6ff996",
+      "type": "multiple-choice",
+      "prompt": "You know that $`q \\lor r`$, $`q \\to \\neg p`$ and $`p`$ are true. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r \\to q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "The end is false, so the first part of the arrow is false, too. Then only one of the two is left."
+    },
+    {
+      "id": "log-argument-c-daa77347",
+      "type": "multiple-choice",
+      "prompt": "You know that $`p \\to \\neg q`$, $`\\neg q \\to \\neg r`$ and $`r`$ are true. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\land \\neg r`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg r`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "Go through the chain backwards: the end is false, so everything before it is false."
+    },
+    {
+      "id": "log-argument-c-78deecf8",
+      "type": "multiple-choice",
+      "prompt": "You know that $`r \\lor q`$ and $`\\neg r`$ are true. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`q \\to r`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Same meaning and arguments",
+      "difficulty": "entry",
+      "explanation": "One of the two has to be true, and only one is left."
+    },
+    {
+      "id": "log-example-t-9e388046",
+      "type": "command",
+      "prompt": "There is a positive whole number with $`n^2 = 2n + 8`$. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`4^2 = 16`$, and the right side is 16, too."
+    },
+    {
+      "id": "log-example-t-3c6ff9f7",
+      "type": "command",
+      "prompt": "There is a positive whole number with $`n^2 = 7n + 8`$. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`8^2 = 64`$, and the right side is 64, too."
+    },
+    {
+      "id": "log-example-t-daa773a8",
+      "type": "command",
+      "prompt": "There is a positive whole number with $`n^2 = 6n + 72`$. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`12^2 = 144`$, and the right side is 144, too."
+    },
+    {
+      "id": "log-example-t-78deed59",
+      "type": "command",
+      "prompt": "There is a positive whole number with $`n^2 = 3n + 10`$. Which one?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`5^2 = 25`$, and the right side is 25, too."
+    },
+    {
+      "id": "log-example-c-9e388046",
+      "type": "multiple-choice",
+      "prompt": "There is a positive whole number with $`n^2 = 2n + 8`$. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`4^2 = 16`$, and the right side is 16, too."
+    },
+    {
+      "id": "log-example-c-3c6ff9f7",
+      "type": "multiple-choice",
+      "prompt": "There is a positive whole number with $`n^2 = 7n + 8`$. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`8^2 = 64`$, and the right side is 64, too."
+    },
+    {
+      "id": "log-example-c-daa773a8",
+      "type": "multiple-choice",
+      "prompt": "There is a positive whole number with $`n^2 = 6n + 72`$. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "A",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`12^2 = 144`$, and the right side is 144, too."
+    },
+    {
+      "id": "log-example-c-78deed59",
+      "type": "multiple-choice",
+      "prompt": "There is a positive whole number with $`n^2 = 3n + 10`$. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "One example is enough: $`5^2 = 25`$, and the right side is 25, too."
+    },
+    {
+      "id": "log-break-t-9e3880a7",
+      "type": "command",
+      "prompt": "Somebody claims: $`n^2 < 11n + 23`$ for all positive whole numbers. What's the smallest counterexample?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 13, the left side is 169 and the right side is 166. For 12, it's still fine: 144 and 155."
+    },
+    {
+      "id": "log-break-t-3c6ffa58",
+      "type": "command",
+      "prompt": "Somebody claims: $`n^2 < 3n + 11`$ for all positive whole numbers. What's the smallest counterexample?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 6, the left side is 36 and the right side is 29. For 5, it's still fine: 25 and 26."
+    },
+    {
+      "id": "log-break-t-daa77409",
+      "type": "command",
+      "prompt": "Somebody claims: $`n^2 < 6n + 13`$ for all positive whole numbers. What's the smallest counterexample?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 8, the left side is 64 and the right side is 61. For 7, it's still fine: 49 and 55."
+    },
+    {
+      "id": "log-break-t-78deedba",
+      "type": "command",
+      "prompt": "Somebody claims: $`n^2 < 3n + 3`$ for all positive whole numbers. What's the smallest counterexample?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 4, the left side is 16 and the right side is 15. For 3, it's still fine: 9 and 12."
+    },
+    {
+      "id": "log-break-c-9e3880a7",
+      "type": "multiple-choice",
+      "prompt": "Somebody claims: $`n^2 < 11n + 23`$ for all positive whole numbers. What's the smallest counterexample?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "A",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 13, the left side is 169 and the right side is 166. For 12, it's still fine: 144 and 155."
+    },
+    {
+      "id": "log-break-c-3c6ffa58",
+      "type": "multiple-choice",
+      "prompt": "Somebody claims: $`n^2 < 3n + 11`$ for all positive whole numbers. What's the smallest counterexample?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 6, the left side is 36 and the right side is 29. For 5, it's still fine: 25 and 26."
+    },
+    {
+      "id": "log-break-c-daa77409",
+      "type": "multiple-choice",
+      "prompt": "Somebody claims: $`n^2 < 6n + 13`$ for all positive whole numbers. What's the smallest counterexample?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 8, the left side is 64 and the right side is 61. For 7, it's still fine: 49 and 55."
+    },
+    {
+      "id": "log-break-c-78deedba",
+      "type": "multiple-choice",
+      "prompt": "Somebody claims: $`n^2 < 3n + 3`$ for all positive whole numbers. What's the smallest counterexample?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "For 4, the left side is 16 and the right side is 15. For 3, it's still fine: 9 and 12."
+    },
+    {
+      "id": "log-turn-c-9e388108",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`\\forall x \\, \\exists y: x^2 + y > 5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\forall x \\, \\forall y: x^2 + y \\le 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\forall x \\, \\exists y: x^2 + y \\le 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\exists x \\, \\forall y: x^2 + y \\le 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\exists x \\, \\exists y: x^2 + y \\le 5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "Turn over each of the two signs in front, and then the sentence at the end."
+    },
+    {
+      "id": "log-turn-c-3c6ffab9",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`\\exists x \\, \\exists y: xy = 8`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\exists x \\, \\forall y: xy \\ne 8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\exists x \\, \\exists y: xy \\ne 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\forall x \\, \\forall y: xy \\ne 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\forall x \\, \\forall y: xy = 8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "Turn over each of the two signs in front, and then the sentence at the end."
+    },
+    {
+      "id": "log-turn-c-daa7746a",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`\\forall x \\, \\exists y: 2x - y < 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\forall x \\, \\exists y: 2x - y \\ge 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\exists x \\, \\forall y: 2x - y \\ge 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\exists x \\, \\exists y: 2x - y \\ge 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\forall x \\, \\forall y: 2x - y \\ge 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "Turn over each of the two signs in front, and then the sentence at the end."
+    },
+    {
+      "id": "log-turn-c-78deee1b",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of $`\\forall x \\, \\exists y: x + y < 9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\exists x \\, \\exists y: x + y \\ge 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\exists x \\, \\forall y: x + y \\ge 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\forall x \\, \\forall y: x + y \\ge 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\exists x \\, \\forall y: x + y < 9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "Turn over each of the two signs in front, and then the sentence at the end."
+    },
+    {
+      "id": "log-inside-t-9e388169",
+      "type": "command",
+      "prompt": "Let $`n = 2k + 1`$. Then $`3n^2 - n + 1 = 2 \\cdot (\\ldots) + 1`$. What's in the brackets?",
+      "shell": "answer>",
+      "accept": [
+        "6k^2 + 5k + 1"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`12k^2 + 10k + 3`$. Then take out 2. So the number is always odd."
+    },
+    {
+      "id": "log-inside-t-3c6ffb1a",
+      "type": "command",
+      "prompt": "Let $`n = 2k + 1`$. Then $`3n^2 - 4n = 2 \\cdot (\\ldots) + 1`$. What's in the brackets?",
+      "shell": "answer>",
+      "accept": [
+        "6k^2 + 2k - 1"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`12k^2 + 4k - 1`$. Then take out 2. So the number is always odd."
+    },
+    {
+      "id": "log-inside-t-daa774cb",
+      "type": "command",
+      "prompt": "Let $`n = 2k + 1`$. Then $`n^2 - 3n + 1 = 2 \\cdot (\\ldots) + 1`$. What's in the brackets?",
+      "shell": "answer>",
+      "accept": [
+        "2k^2 - k - 1"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`4k^2 - 2k - 1`$. Then take out 2. So the number is always odd."
+    },
+    {
+      "id": "log-inside-t-78deee7c",
+      "type": "command",
+      "prompt": "Let $`n = 2k + 1`$. Then $`3n^2 - 3n = 2 \\cdot (\\ldots)`$. What's in the brackets?",
+      "shell": "answer>",
+      "accept": [
+        "6k^2 + 3k"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`12k^2 + 6k`$. Then take out 2. So the number is always even."
+    },
+    {
+      "id": "log-inside-c-9e388169",
+      "type": "multiple-choice",
+      "prompt": "Let $`n = 2k + 1`$. Then $`3n^2 - n + 1 = 2 \\cdot (\\ldots) + 1`$. What's in the brackets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6k^2 + 5k`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6k^2 + 6k + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12k^2 + 10k + 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6k^2 + 5k + 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`12k^2 + 10k + 3`$. Then take out 2. So the number is always odd."
+    },
+    {
+      "id": "log-inside-c-3c6ffb1a",
+      "type": "multiple-choice",
+      "prompt": "Let $`n = 2k + 1`$. Then $`3n^2 - 4n = 2 \\cdot (\\ldots) + 1`$. What's in the brackets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6k^2 + 2k`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6k^2 + 2k - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6k^2 + 3k - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3k^2 + 2k - 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`12k^2 + 4k - 1`$. Then take out 2. So the number is always odd."
+    },
+    {
+      "id": "log-inside-c-daa774cb",
+      "type": "multiple-choice",
+      "prompt": "Let $`n = 2k + 1`$. Then $`n^2 - 3n + 1 = 2 \\cdot (\\ldots) + 1`$. What's in the brackets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2k^2 - k - 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2k^2 - k - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2k^2 - 4k - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2k^2 - k`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`4k^2 - 2k - 1`$. Then take out 2. So the number is always odd."
+    },
+    {
+      "id": "log-inside-c-78deee7c",
+      "type": "multiple-choice",
+      "prompt": "Let $`n = 2k + 1`$. Then $`3n^2 - 3n = 2 \\cdot (\\ldots)`$. What's in the brackets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6k^2 + 3k`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3k^2 + 3k`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6k^2 + 4k`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12k^2 + 6k`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Put it in and multiply out: $`12k^2 + 6k`$. Then take out 2. So the number is always even."
+    },
+    {
+      "id": "log-remainder-t-9e3881ca",
+      "type": "command",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 8. Which rest does $`n^2 + n + 1`$ leave?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`7`$. Dividing by 8 leaves 7."
+    },
+    {
+      "id": "log-remainder-t-3c6ffb7b",
+      "type": "command",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 3. Which rest does $`n^2 + 2n`$ leave?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`8`$. Dividing by 3 leaves 2."
+    },
+    {
+      "id": "log-remainder-t-daa7752c",
+      "type": "command",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 3. Which rest does $`n^2 - n + 9`$ leave?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`11`$. Dividing by 3 leaves 2."
+    },
+    {
+      "id": "log-remainder-t-78deeedd",
+      "type": "command",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 9. Which rest does $`n^2 - 2n + 1`$ leave?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`1`$. Dividing by 9 leaves 1."
+    },
+    {
+      "id": "log-remainder-c-9e3881ca",
+      "type": "multiple-choice",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 8. Which rest does $`n^2 + n + 1`$ leave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`7`$. Dividing by 8 leaves 7."
+    },
+    {
+      "id": "log-remainder-c-3c6ffb7b",
+      "type": "multiple-choice",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 3. Which rest does $`n^2 + 2n`$ leave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`8`$. Dividing by 3 leaves 2."
+    },
+    {
+      "id": "log-remainder-c-daa7752c",
+      "type": "multiple-choice",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 3. Which rest does $`n^2 - n + 9`$ leave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`11`$. Dividing by 3 leaves 2."
+    },
+    {
+      "id": "log-remainder-c-78deeedd",
+      "type": "multiple-choice",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 9. Which rest does $`n^2 - 2n + 1`$ leave?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "Only the rest counts, so put in 2: $`1`$. Dividing by 9 leaves 1."
+    },
+    {
+      "id": "log-socks-t-9e38822b",
+      "type": "command",
+      "prompt": "You want to be sure of 6 students with the same one of 9 grades. What's the smallest number that is always enough?",
+      "shell": "answer>",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 45, each of the 9 grades could have only 5. One more, and that's impossible."
+    },
+    {
+      "id": "log-socks-t-3c6ffbdc",
+      "type": "command",
+      "prompt": "You want to be sure of 4 letters in the same one of 6 mailboxes. What's the smallest number that is always enough?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 18, each of the 6 mailboxes could have only 3. One more, and that's impossible."
+    },
+    {
+      "id": "log-socks-t-daa7758d",
+      "type": "command",
+      "prompt": "You want to be sure of 3 cards of the same one of 4 suits. What's the smallest number that is always enough?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 8, each of the 4 suits could have only 2. One more, and that's impossible."
+    },
+    {
+      "id": "log-socks-t-78deef3e",
+      "type": "command",
+      "prompt": "You want to be sure of 4 socks of the same color, from a drawer with 5 colors. What's the smallest number that is always enough?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 15, each of the 5 colors could have only 3. One more, and that's impossible."
+    },
+    {
+      "id": "log-socks-c-9e38822b",
+      "type": "multiple-choice",
+      "prompt": "You want to be sure of 6 students with the same one of 9 grades. What's the smallest number that is always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`55`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 45, each of the 9 grades could have only 5. One more, and that's impossible."
+    },
+    {
+      "id": "log-socks-c-3c6ffbdc",
+      "type": "multiple-choice",
+      "prompt": "You want to be sure of 4 letters in the same one of 6 mailboxes. What's the smallest number that is always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 18, each of the 6 mailboxes could have only 3. One more, and that's impossible."
+    },
+    {
+      "id": "log-socks-c-daa7758d",
+      "type": "multiple-choice",
+      "prompt": "You want to be sure of 3 cards of the same one of 4 suits. What's the smallest number that is always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 8, each of the 4 suits could have only 2. One more, and that's impossible."
+    },
+    {
+      "id": "log-socks-c-78deef3e",
+      "type": "multiple-choice",
+      "prompt": "You want to be sure of 4 socks of the same color, from a drawer with 5 colors. What's the smallest number that is always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 15, each of the 5 colors could have only 3. One more, and that's impossible."
+    },
+    {
+      "id": "log-partners-t-9e38828c",
+      "type": "command",
+      "prompt": "How many different whole numbers from 1 to 36 do you have to take until two of them have the sum 37 for sure?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 18 pairs $`(1, 36)`$, $`(2, 35)`$ and so on. With 19 numbers, two are in the same box."
+    },
+    {
+      "id": "log-partners-t-3c6ffc3d",
+      "type": "command",
+      "prompt": "How many different whole numbers from 1 to 36 do you have to take until two of them have the sum 37 for sure?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 18 pairs $`(1, 36)`$, $`(2, 35)`$ and so on. With 19 numbers, two are in the same box."
+    },
+    {
+      "id": "log-partners-t-daa775ee",
+      "type": "command",
+      "prompt": "How many different whole numbers from 1 to 48 do you have to take until two of them have the sum 49 for sure?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 24 pairs $`(1, 48)`$, $`(2, 47)`$ and so on. With 25 numbers, two are in the same box."
+    },
+    {
+      "id": "log-partners-t-78deef9f",
+      "type": "command",
+      "prompt": "How many different whole numbers from 1 to 24 do you have to take until two of them have the sum 25 for sure?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 12 pairs $`(1, 24)`$, $`(2, 23)`$ and so on. With 13 numbers, two are in the same box."
+    },
+    {
+      "id": "log-partners-c-9e38828c",
+      "type": "multiple-choice",
+      "prompt": "How many different whole numbers from 1 to 36 do you have to take until two of them have the sum 37 for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 18 pairs $`(1, 36)`$, $`(2, 35)`$ and so on. With 19 numbers, two are in the same box."
+    },
+    {
+      "id": "log-partners-c-3c6ffc3d",
+      "type": "multiple-choice",
+      "prompt": "How many different whole numbers from 1 to 36 do you have to take until two of them have the sum 37 for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 18 pairs $`(1, 36)`$, $`(2, 35)`$ and so on. With 19 numbers, two are in the same box."
+    },
+    {
+      "id": "log-partners-c-daa775ee",
+      "type": "multiple-choice",
+      "prompt": "How many different whole numbers from 1 to 48 do you have to take until two of them have the sum 49 for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 24 pairs $`(1, 48)`$, $`(2, 47)`$ and so on. With 25 numbers, two are in the same box."
+    },
+    {
+      "id": "log-partners-c-78deef9f",
+      "type": "multiple-choice",
+      "prompt": "How many different whole numbers from 1 to 24 do you have to take until two of them have the sum 25 for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 12 pairs $`(1, 24)`$, $`(2, 23)`$ and so on. With 13 numbers, two are in the same box."
+    },
+    {
+      "id": "log-odds-t-9e3882ed",
+      "type": "command",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 35`$?",
+      "shell": "answer>",
+      "accept": [
+        "324"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 18 odd numbers, and their sum is $`18^2`$."
+    },
+    {
+      "id": "log-odds-t-3c6ffc9e",
+      "type": "command",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 19`$?",
+      "shell": "answer>",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 10 odd numbers, and their sum is $`10^2`$."
+    },
+    {
+      "id": "log-odds-t-daa7764f",
+      "type": "command",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 53`$?",
+      "shell": "answer>",
+      "accept": [
+        "729"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 27 odd numbers, and their sum is $`27^2`$."
+    },
+    {
+      "id": "log-odds-t-78def000",
+      "type": "command",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 25`$?",
+      "shell": "answer>",
+      "accept": [
+        "169"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 13 odd numbers, and their sum is $`13^2`$."
+    },
+    {
+      "id": "log-odds-c-9e3882ed",
+      "type": "multiple-choice",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 35`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`289`$"
+        },
+        {
+          "id": "B",
+          "text": "$`342`$"
+        },
+        {
+          "id": "C",
+          "text": "$`361`$"
+        },
+        {
+          "id": "D",
+          "text": "$`324`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 18 odd numbers, and their sum is $`18^2`$."
+    },
+    {
+      "id": "log-odds-c-3c6ffc9e",
+      "type": "multiple-choice",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 19`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`190`$"
+        },
+        {
+          "id": "B",
+          "text": "$`110`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 10 odd numbers, and their sum is $`10^2`$."
+    },
+    {
+      "id": "log-odds-c-daa7764f",
+      "type": "multiple-choice",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 53`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`729`$"
+        },
+        {
+          "id": "B",
+          "text": "$`784`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1431`$"
+        },
+        {
+          "id": "D",
+          "text": "$`756`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 27 odd numbers, and their sum is $`27^2`$."
+    },
+    {
+      "id": "log-odds-c-78def000",
+      "type": "multiple-choice",
+      "prompt": "What's $`1 + 3 + 5 + \\ldots + 25`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`144`$"
+        },
+        {
+          "id": "B",
+          "text": "$`169`$"
+        },
+        {
+          "id": "C",
+          "text": "$`196`$"
+        },
+        {
+          "id": "D",
+          "text": "$`182`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "These are the first 13 odd numbers, and their sum is $`13^2`$."
+    },
+    {
+      "id": "log-gauss-t-9e38834e",
+      "type": "command",
+      "prompt": "What's $`2 + 4 + 6 + \\ldots + 68`$?",
+      "shell": "answer>",
+      "accept": [
+        "1190"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot \\frac{34 \\cdot 35}{2} = 1190`$."
+    },
+    {
+      "id": "log-gauss-t-3c6ffcff",
+      "type": "command",
+      "prompt": "What's $`3 + 6 + 9 + \\ldots + 117`$?",
+      "shell": "answer>",
+      "accept": [
+        "2340"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot \\frac{39 \\cdot 40}{2} = 2340`$."
+    },
+    {
+      "id": "log-gauss-t-daa776b0",
+      "type": "command",
+      "prompt": "What's $`2 + 4 + 6 + \\ldots + 70`$?",
+      "shell": "answer>",
+      "accept": [
+        "1260"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot \\frac{35 \\cdot 36}{2} = 1260`$."
+    },
+    {
+      "id": "log-gauss-t-78def061",
+      "type": "command",
+      "prompt": "What's $`3 + 6 + 9 + \\ldots + 99`$?",
+      "shell": "answer>",
+      "accept": [
+        "1683"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot \\frac{33 \\cdot 34}{2} = 1683`$."
+    },
+    {
+      "id": "log-gauss-c-9e38834e",
+      "type": "multiple-choice",
+      "prompt": "What's $`2 + 4 + 6 + \\ldots + 68`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1190`$"
+        },
+        {
+          "id": "B",
+          "text": "$`595`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2312`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1122`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot \\frac{34 \\cdot 35}{2} = 1190`$."
+    },
+    {
+      "id": "log-gauss-c-3c6ffcff",
+      "type": "multiple-choice",
+      "prompt": "What's $`3 + 6 + 9 + \\ldots + 117`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2340`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4680`$"
+        },
+        {
+          "id": "C",
+          "text": "$`780`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4563`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot \\frac{39 \\cdot 40}{2} = 2340`$."
+    },
+    {
+      "id": "log-gauss-c-daa776b0",
+      "type": "multiple-choice",
+      "prompt": "What's $`2 + 4 + 6 + \\ldots + 70`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2450`$"
+        },
+        {
+          "id": "B",
+          "text": "$`666`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1260`$"
+        },
+        {
+          "id": "D",
+          "text": "$`630`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot \\frac{35 \\cdot 36}{2} = 1260`$."
+    },
+    {
+      "id": "log-gauss-c-78def061",
+      "type": "multiple-choice",
+      "prompt": "What's $`3 + 6 + 9 + \\ldots + 99`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`595`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3366`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1683`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3267`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot \\frac{33 \\cdot 34}{2} = 1683`$."
+    },
+    {
+      "id": "log-next-t-9e3883af",
+      "type": "command",
+      "prompt": "You prove a formula for $`9 + 15 + 21 + \\ldots + (6n + 3)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "6n + 9"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`6n + 3`$: $`6(n + 1) + 3`$."
+    },
+    {
+      "id": "log-next-t-3c6ffd60",
+      "type": "command",
+      "prompt": "You prove a formula for $`11 + 19 + 27 + \\ldots + (8n + 3)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "8n + 11"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`8n + 3`$: $`8(n + 1) + 3`$."
+    },
+    {
+      "id": "log-next-t-daa77711",
+      "type": "command",
+      "prompt": "You prove a formula for $`7 + 10 + 13 + \\ldots + (3n + 4)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "3n + 7"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`3n + 4`$: $`3(n + 1) + 4`$."
+    },
+    {
+      "id": "log-next-t-78def0c2",
+      "type": "command",
+      "prompt": "You prove a formula for $`6 + 11 + 16 + \\ldots + (5n + 1)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "5n + 6"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`5n + 1`$: $`5(n + 1) + 1`$."
+    },
+    {
+      "id": "log-next-c-9e3883af",
+      "type": "multiple-choice",
+      "prompt": "You prove a formula for $`9 + 15 + 21 + \\ldots + (6n + 3)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7n + 3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6n + 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6n + 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n + 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`6n + 3`$: $`6(n + 1) + 3`$."
+    },
+    {
+      "id": "log-next-c-3c6ffd60",
+      "type": "multiple-choice",
+      "prompt": "You prove a formula for $`11 + 19 + 27 + \\ldots + (8n + 3)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8n + 11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8n + 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8n + 19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n + 1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`8n + 3`$: $`8(n + 1) + 3`$."
+    },
+    {
+      "id": "log-next-c-daa77711",
+      "type": "multiple-choice",
+      "prompt": "You prove a formula for $`7 + 10 + 13 + \\ldots + (3n + 4)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3n + 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3n + 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3n + 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3n + 10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`3n + 4`$: $`3(n + 1) + 4`$."
+    },
+    {
+      "id": "log-next-c-78def0c2",
+      "type": "multiple-choice",
+      "prompt": "You prove a formula for $`6 + 11 + 16 + \\ldots + (5n + 1)`$ by induction. What do you add on both sides to get from $`n`$ to $`n + 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5n + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5n + 11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5n + 6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The next term. Put $`n + 1`$ into $`5n + 1`$: $`5(n + 1) + 1`$."
+    },
+    {
+      "id": "log-closed-t-9e388410",
+      "type": "command",
+      "prompt": "Which formula gives $`13 + 21 + 29 + \\ldots + (8n + 5)`$ for every $`n`$ from 1 on?",
+      "shell": "answer>",
+      "accept": [
+        "4n^2 + 9n"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 13, and for 2 it gives 34. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-closed-t-3c6ffdc1",
+      "type": "command",
+      "prompt": "Which formula gives $`11 + 21 + 31 + \\ldots + (10n + 1)`$ for every $`n`$ from 1 on?",
+      "shell": "answer>",
+      "accept": [
+        "5n^2 + 6n"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 11, and for 2 it gives 32. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-closed-t-daa77772",
+      "type": "command",
+      "prompt": "Which formula gives $`9 + 13 + 17 + \\ldots + (4n + 5)`$ for every $`n`$ from 1 on?",
+      "shell": "answer>",
+      "accept": [
+        "2n^2 + 7n"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 9, and for 2 it gives 22. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-closed-t-78def123",
+      "type": "command",
+      "prompt": "Which formula gives $`1 + 3 + 5 + \\ldots + (2n - 1)`$ for every $`n`$ from 1 on?",
+      "shell": "answer>",
+      "accept": [
+        "n^2"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 1, and for 2 it gives 4. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-closed-c-9e388410",
+      "type": "multiple-choice",
+      "prompt": "Which formula gives $`13 + 21 + 29 + \\ldots + (8n + 5)`$ for every $`n`$ from 1 on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4n^2 + 9n + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5n^2 + 8n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8n^2 + 5n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4n^2 + 9n`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 13, and for 2 it gives 34. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-closed-c-3c6ffdc1",
+      "type": "multiple-choice",
+      "prompt": "Which formula gives $`11 + 21 + 31 + \\ldots + (10n + 1)`$ for every $`n`$ from 1 on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5n^2 + n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5n^2 - 6n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5n^2 + 6n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10n^2 + n`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 11, and for 2 it gives 32. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-closed-c-daa77772",
+      "type": "multiple-choice",
+      "prompt": "Which formula gives $`9 + 13 + 17 + \\ldots + (4n + 5)`$ for every $`n`$ from 1 on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3n^2 + 6n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2n^2 - 7n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2n^2 + 7n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4n^2 + 5n`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 9, and for 2 it gives 22. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-closed-c-78def123",
+      "type": "multiple-choice",
+      "prompt": "Which formula gives $`1 + 3 + 5 + \\ldots + (2n - 1)`$ for every $`n`$ from 1 on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n^2 + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2n^2 - n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`n^2 + n - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n^2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "For 1 it gives 1, and for 2 it gives 4. And from $`n`$ to $`n + 1`$ it grows by exactly the next term."
+    },
+    {
+      "id": "log-stamps-t-9e388471",
+      "type": "command",
+      "prompt": "You have 3-cent and 5-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 8 on, there are 3 amounts in a row that work, and adding 3-cent stamps gives all the others."
+    },
+    {
+      "id": "log-stamps-t-3c6ffe22",
+      "type": "command",
+      "prompt": "You have 5-cent and 6-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 20 on, there are 5 amounts in a row that work, and adding 5-cent stamps gives all the others."
+    },
+    {
+      "id": "log-stamps-t-daa777d3",
+      "type": "command",
+      "prompt": "You have 4-cent and 9-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 24 on, there are 4 amounts in a row that work, and adding 4-cent stamps gives all the others."
+    },
+    {
+      "id": "log-stamps-t-78def184",
+      "type": "command",
+      "prompt": "You have 2-cent and 11-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 10 on, there are 2 amounts in a row that work, and adding 2-cent stamps gives all the others."
+    },
+    {
+      "id": "log-stamps-c-9e388471",
+      "type": "multiple-choice",
+      "prompt": "You have 3-cent and 5-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 8 on, there are 3 amounts in a row that work, and adding 3-cent stamps gives all the others."
+    },
+    {
+      "id": "log-stamps-c-3c6ffe22",
+      "type": "multiple-choice",
+      "prompt": "You have 5-cent and 6-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 20 on, there are 5 amounts in a row that work, and adding 5-cent stamps gives all the others."
+    },
+    {
+      "id": "log-stamps-c-daa777d3",
+      "type": "multiple-choice",
+      "prompt": "You have 4-cent and 9-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 24 on, there are 4 amounts in a row that work, and adding 4-cent stamps gives all the others."
+    },
+    {
+      "id": "log-stamps-c-78def184",
+      "type": "multiple-choice",
+      "prompt": "You have 2-cent and 11-cent stamps. What's the largest amount in cents that you can't pay with them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "From 10 on, there are 2 amounts in a row that work, and adding 2-cent stamps gives all the others."
+    },
+    {
+      "id": "log-tiles-t-9e3884d2",
+      "type": "command",
+      "prompt": "A board has 16 × 16 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "shell": "answer>",
+      "accept": [
+        "85"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`16^2 - 1 = 255`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-tiles-t-3c6ffe83",
+      "type": "command",
+      "prompt": "A board has 4 × 4 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`4^2 - 1 = 15`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-tiles-t-daa77834",
+      "type": "command",
+      "prompt": "A board has 8 × 8 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`8^2 - 1 = 63`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-tiles-t-78def1e5",
+      "type": "command",
+      "prompt": "A board has 64 × 64 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "shell": "answer>",
+      "accept": [
+        "1365"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`64^2 - 1 = 4095`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-tiles-c-9e3884d2",
+      "type": "multiple-choice",
+      "prompt": "A board has 16 × 16 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`86`$"
+        },
+        {
+          "id": "B",
+          "text": "$`255`$"
+        },
+        {
+          "id": "C",
+          "text": "$`85`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`16^2 - 1 = 255`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-tiles-c-3c6ffe83",
+      "type": "multiple-choice",
+      "prompt": "A board has 4 × 4 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`4^2 - 1 = 15`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-tiles-c-daa77834",
+      "type": "multiple-choice",
+      "prompt": "A board has 8 × 8 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`8^2 - 1 = 63`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-tiles-c-78def1e5",
+      "type": "multiple-choice",
+      "prompt": "A board has 64 × 64 squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1024`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1365`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1366`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1364`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "$`64^2 - 1 = 4095`$ squares are left, and each tile covers 3."
+    },
+    {
+      "id": "log-breaks-t-9e388533",
+      "type": "command",
+      "prompt": "You break a bar of chocolate with 5 × 4 pieces, always one part along a line. How many breaks until all the pieces are single?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each break makes one part more. You start with 1 part and end with 20."
+    },
+    {
+      "id": "log-breaks-t-3c6ffee4",
+      "type": "command",
+      "prompt": "49 players are in a tournament. Whoever loses a game is out. How many games are played until one is left?",
+      "shell": "answer>",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each game throws out exactly one player, and 48 have to go."
+    },
+    {
+      "id": "log-breaks-t-daa77895",
+      "type": "command",
+      "prompt": "You break a bar of chocolate with 4 × 6 pieces, always one part along a line. How many breaks until all the pieces are single?",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each break makes one part more. You start with 1 part and end with 24."
+    },
+    {
+      "id": "log-breaks-t-78def246",
+      "type": "command",
+      "prompt": "You break a bar of chocolate with 4 × 8 pieces, always one part along a line. How many breaks until all the pieces are single?",
+      "shell": "answer>",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each break makes one part more. You start with 1 part and end with 32."
+    },
+    {
+      "id": "log-breaks-c-9e388533",
+      "type": "multiple-choice",
+      "prompt": "You break a bar of chocolate with 5 × 4 pieces, always one part along a line. How many breaks until all the pieces are single?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each break makes one part more. You start with 1 part and end with 20."
+    },
+    {
+      "id": "log-breaks-c-3c6ffee4",
+      "type": "multiple-choice",
+      "prompt": "49 players are in a tournament. Whoever loses a game is out. How many games are played until one is left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48`$"
+        },
+        {
+          "id": "D",
+          "text": "$`98`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each game throws out exactly one player, and 48 have to go."
+    },
+    {
+      "id": "log-breaks-c-daa77895",
+      "type": "multiple-choice",
+      "prompt": "You break a bar of chocolate with 4 × 6 pieces, always one part along a line. How many breaks until all the pieces are single?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each break makes one part more. You start with 1 part and end with 24."
+    },
+    {
+      "id": "log-breaks-c-78def246",
+      "type": "multiple-choice",
+      "prompt": "You break a bar of chocolate with 4 × 8 pieces, always one part along a line. How many breaks until all the pieces are single?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`33`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "Each break makes one part more. You start with 1 part and end with 32."
+    },
+    {
+      "id": "log-subtract-t-9e388594",
+      "type": "command",
+      "prompt": "Start with $`(18, 8)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-subtract-t-3c6fff45",
+      "type": "command",
+      "prompt": "Start with $`(35, 15)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-subtract-t-daa778f6",
+      "type": "command",
+      "prompt": "Start with $`(70, 21)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-subtract-t-78def2a7",
+      "type": "command",
+      "prompt": "Start with $`(72, 32)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-subtract-c-9e388594",
+      "type": "multiple-choice",
+      "prompt": "Start with $`(18, 8)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-subtract-c-3c6fff45",
+      "type": "multiple-choice",
+      "prompt": "Start with $`(35, 15)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-subtract-c-daa778f6",
+      "type": "multiple-choice",
+      "prompt": "Start with $`(70, 21)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-subtract-c-78def2a7",
+      "type": "multiple-choice",
+      "prompt": "Start with $`(72, 32)`$. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "entry",
+      "explanation": "The common divisors never change, so it stops at the largest one."
+    },
+    {
+      "id": "log-reach-c-9e3885f5",
+      "type": "multiple-choice",
+      "prompt": "You start at 7. Each move adds 8 or takes 8 away. Which of these numbers can you reach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`118`$"
+        },
+        {
+          "id": "B",
+          "text": "$`112`$"
+        },
+        {
+          "id": "C",
+          "text": "$`102`$"
+        },
+        {
+          "id": "D",
+          "text": "$`103`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The rest after dividing by 8 never changes. It's 7, and only 103 has the same one."
+    },
+    {
+      "id": "log-reach-c-3c6fffa6",
+      "type": "multiple-choice",
+      "prompt": "You start at 2. Each move adds 5 or takes 5 away. Which of these numbers can you reach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`79`$"
+        },
+        {
+          "id": "B",
+          "text": "$`77`$"
+        },
+        {
+          "id": "C",
+          "text": "$`76`$"
+        },
+        {
+          "id": "D",
+          "text": "$`78`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The rest after dividing by 5 never changes. It's 2, and only 77 has the same one."
+    },
+    {
+      "id": "log-reach-c-daa77957",
+      "type": "multiple-choice",
+      "prompt": "You start at 3. Each move adds 8 or takes 8 away. Which of these numbers can you reach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`43`$"
+        },
+        {
+          "id": "B",
+          "text": "$`58`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The rest after dividing by 8 never changes. It's 3, and only 43 has the same one."
+    },
+    {
+      "id": "log-reach-c-78def308",
+      "type": "multiple-choice",
+      "prompt": "You start at 4. Each move adds 7 or takes 7 away. Which of these numbers can you reach?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`88`$"
+        },
+        {
+          "id": "D",
+          "text": "$`89`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "intermediate",
+      "explanation": "The rest after dividing by 7 never changes. It's 4, and only 88 has the same one."
+    },
+    {
+      "id": "log-wipe-t-9e388656",
+      "type": "command",
+      "prompt": "The numbers from 1 to 14 are on a board. In each move, you wipe out two of them and write down their sum. Which number is left at the end?",
+      "shell": "answer>",
+      "accept": [
+        "105"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 105 at the start. There are 13 moves, and none of them changes the sum."
+    },
+    {
+      "id": "log-wipe-t-3c700007",
+      "type": "command",
+      "prompt": "The numbers from 1 to 13 are on a board. In each move, you wipe out two of them and write down their sum minus 1. Which number is left at the end?",
+      "shell": "answer>",
+      "accept": [
+        "79"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 91 at the start. There are 12 moves, and each one makes the sum smaller by 1."
+    },
+    {
+      "id": "log-wipe-t-daa779b8",
+      "type": "command",
+      "prompt": "The numbers from 1 to 11 are on a board. In each move, you wipe out two of them and write down their sum minus 1. Which number is left at the end?",
+      "shell": "answer>",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 66 at the start. There are 10 moves, and each one makes the sum smaller by 1."
+    },
+    {
+      "id": "log-wipe-t-78def369",
+      "type": "command",
+      "prompt": "The numbers from 1 to 9 are on a board. In each move, you wipe out two of them and write down their sum. Which number is left at the end?",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 45 at the start. There are 8 moves, and none of them changes the sum."
+    },
+    {
+      "id": "log-wipe-c-9e388656",
+      "type": "multiple-choice",
+      "prompt": "The numbers from 1 to 14 are on a board. In each move, you wipe out two of them and write down their sum. Which number is left at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`106`$"
+        },
+        {
+          "id": "B",
+          "text": "$`104`$"
+        },
+        {
+          "id": "C",
+          "text": "$`105`$"
+        },
+        {
+          "id": "D",
+          "text": "$`196`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 105 at the start. There are 13 moves, and none of them changes the sum."
+    },
+    {
+      "id": "log-wipe-c-3c700007",
+      "type": "multiple-choice",
+      "prompt": "The numbers from 1 to 13 are on a board. In each move, you wipe out two of them and write down their sum minus 1. Which number is left at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`79`$"
+        },
+        {
+          "id": "B",
+          "text": "$`169`$"
+        },
+        {
+          "id": "C",
+          "text": "$`103`$"
+        },
+        {
+          "id": "D",
+          "text": "$`78`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 91 at the start. There are 12 moves, and each one makes the sum smaller by 1."
+    },
+    {
+      "id": "log-wipe-c-daa779b8",
+      "type": "multiple-choice",
+      "prompt": "The numbers from 1 to 11 are on a board. In each move, you wipe out two of them and write down their sum minus 1. Which number is left at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`76`$"
+        },
+        {
+          "id": "B",
+          "text": "$`121`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`57`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 66 at the start. There are 10 moves, and each one makes the sum smaller by 1."
+    },
+    {
+      "id": "log-wipe-c-78def369",
+      "type": "multiple-choice",
+      "prompt": "The numbers from 1 to 9 are on a board. In each move, you wipe out two of them and write down their sum. Which number is left at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`44`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Induction and invariants",
+      "difficulty": "advanced",
+      "explanation": "The sum of all the numbers is 45 at the start. There are 8 moves, and none of them changes the sum."
+    },
+    {
+      "id": "angle-letter-t-9e3886b7",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 15"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-t-3c700068",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 19 = 6x - 9`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 14"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`19 = 2x - 9`$. Add $`9`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
+    },
+    {
+      "id": "angle-letter-t-daa77a19",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 6x - 95`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 25"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 4x - 95`$. Add $`95`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-t-78def3ca",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 138) + (2x + 6) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 12"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-c-9e3886b7",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 60`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`8 = 2x - 36`$. Add $`36`$ to both sides: $`44 = 2x`$. So $`x = 22`$."
+      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-c-3c700068",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 19 = 6x - 9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 33`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`19 = 2x - 9`$. Add $`9`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
+    },
+    {
+      "id": "angle-letter-c-daa77a19",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 6x - 95`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{135}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = -\\frac{45}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 26`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 4x - 95`$. Add $`95`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+    },
+    {
+      "id": "angle-letter-c-78def3ca",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 138) + (2x + 6) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 60`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
     }
   ],
   "runs": [

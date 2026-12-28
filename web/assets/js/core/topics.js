@@ -106,4 +106,10 @@ export const TOPICS = Object.freeze([
     about:
       'Directions that a matrix only stretches, powers and sequences, steady states, turns and springs, bowls and saddles, singular values and the widest direction.',
   },
+  {
+    id: 'logic',
+    title: 'Endless logic',
+    about:
+      'Truth tables, statements that mean the same, knights and knaves, valid arguments, for all and there is, proofs, induction, and things that never change.',
+  },
 ]);

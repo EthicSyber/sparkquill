@@ -14,7 +14,7 @@ test('a lesson unlocks its achievement, and the track and the page show it', asy
   await page.locator('.achievement-award').getByRole('link', { name: 'All achievements' }).click();
   await expect(page.locator('.achievement-total')).toContainText(`1 of ${total} unlocked`);
   await expect(page.locator('.achievement-award')).toHaveCount(0); // only once
-  await page.getByLabel('Show').selectOption('unlocked');
+  await page.getByRole('combobox', { name: /^Show/ }).selectOption('unlocked');
   await expect(page.locator('.achievement-set .achievement')).toHaveCount(1);
   await page.locator('.achievement-set').getByRole('link', { name: 'K2: The stolen account' }).click();
   await expect(page).toHaveURL(/k02-the-stolen-account/);

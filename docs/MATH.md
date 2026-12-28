@@ -85,8 +85,11 @@ When the point of the question is how the answer is written, add `form`:
 | `split` | taken apart. For logarithms, `ln(x^2*y)` isn't finished, and `2ln(x) + ln(y)` is. For sines and cosines, `sin(x)^2` isn't finished, and `(1 - cos(2x))/2` is. For fractions, `(5x - 1)/(x^2 - 1)` isn't finished, and `2/(x - 1) + 3/(x + 1)` is |
 | `joined` | a single logarithm, or a single function of an angle with a number in front: `3sin(2x)`, not `6sin(x)*cos(x)` |
 | `general` | every antiderivative at once, with `+ C`. `x^2 + 3` is told that `+ C` is missing, and any letter works for the constant. `ln(5x) + k` counts as `ln(x) + C`, because both have the same slope |
+| `inside` | a statement of logic without arrows, and with "not" only right in front of a letter. `not (p and q)` isn't finished, and `not p or not q` is |
 
 Somebody who types the right value in the wrong form is told so and can go on from there. In an exam it counts as wrong. For rounded answers, `"tolerance": 0.01` accepts a number that is at most that far off.
+
+An answer can also be a statement of logic, such as `p and not q -> r`. It's compared by its truth table, so `q or p` counts for `p or q`.
 
 What people can type: `3/4`, `1 1/2`, `0.75`, `x^2` or `x²`, `sqrt(2)` or `√2`, `pi`, `2x`, `4.2x10^-4`, `|x|`, `sin(x)`, `<=`, `or`, `no solution`. The page shows how the text is read while they type. Something that can't be read as math doesn't count as an answer: they get a note and another try.
 
@@ -311,6 +314,10 @@ If a system has no exact answer, `leastsquares([[1, 0], [0, 1], [1, 1]], [10, 20
 `eigen([[2, 1], [1, 2]])` finds the directions that a matrix only stretches, and by how much. `diagonalize([[1, 1], [-2, 4]])` writes it as `P·D·P^-1`, and `spectral([[6, 2], [2, 3]])` does that for a symmetric matrix with directions at right angles. `matpower([[0, 2], [1, 1]], n)` is a formula for any number of steps, `steady([[0.9, 0.2], [0.1, 0.8]])` finds where shares settle down, and `powermethod([[4, 1], [2, 3]], [1, 0], 10)` finds the largest eigenvalue by multiplying. `dsystem([[-2, 1], [1, -2]], [10, 0])` solves linked differential equations from this start, and `quadform(5x^2 + 4x*y + 2y^2)` says whether a surface is a bowl, a dome or a saddle.
 
 `svd([[3, 0], [4, 5]])` takes apart any matrix, also one that isn't square. `lowrank([[3, 0], [4, 5]], 1)` finds the best matrix of rank 1 and says how much it keeps, and `pca([1, 1], [2, 3], [3, 2], [4, 4])` finds the widest direction of some points.
+
+`p -> (q or r)` gives a truth table with a column for each part. Letters stand for statements, and `and`, `or`, `not`, `->` and `<->` join them. `equiv(p -> q, not q -> not p)` compares two of them, `negate(p and (q -> r))` moves "not" inside step by step, and `follows([p -> q, not q], not p)` tests an argument: the premises in square brackets, and the conclusion after them. `satisfy(a <-> not b, b <-> a and b)` finds every case that makes all the statements true, `minimize` finds the shortest form with and, or and not, and `dnf` and `cnf` write a statement in its normal forms.
+
+`forall(isprime(n^2 + n + 41), n, 0, 50)` tries a statement with every number from 0 to 50 and names the counterexamples, and `exists(n^2 = 2n + 15, n, 0, 10)` looks for an example. One can stand inside the other, and a set works, too: `forall(x^2 >= x, x, {0, 1/2, 2})`. `induction(2k - 1, k, 1, n^2)` does both steps of a proof by induction for a sum: the terms, their letter, where it starts, and the formula.
 
 `summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 

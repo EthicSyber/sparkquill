@@ -9955,6 +9955,457 @@ function eigWidest(rng) {
   return length(ask, right, without([100 - right, 50, top, right + 5, right - 5], right), why);
 }
 
+/** The words of logic: how they look in a formula, and how you type them. */
+const LOGIC_SIGNS = { and: ['\\land', 'and'], or: ['\\lor', 'or'], to: ['\\to', '->'], same: ['\\leftrightarrow', '<->'] };
+const LOGIC_ROWS = Array.from({ length: 8 }, (_, k) => ({ p: k < 4, q: k % 4 < 2, r: k % 2 < 1 }));
+const TWO_ROWS = LOGIC_ROWS.filter((row) => row.r);
+const isLetter = (t) => typeof t === 'string';
+const notThis = (t) => ['not', t];
+
+/** A statement such as `['and', 'p', ['not', 'q']]` as TeX, or as you type it. */
+function logicText(t, typed = false) {
+  if (isLetter(t)) return t;
+  const parts = t.slice(1).map((x) => (Object.hasOwn(LOGIC_SIGNS, x[0]) ? `(${logicText(x, typed)})` : logicText(x, typed)));
+  if (t[0] !== 'not') return parts.join(` ${LOGIC_SIGNS[t[0]][Number(typed)]} `);
+  const single = isLetter(t[1]);
+  return (typed ? 'not ' : single ? '\\neg ' : '\\neg') + (single ? t[1] : `(${logicText(t[1], typed)})`);
+}
+
+function holds(t, row) {
+  if (isLetter(t)) return row[t];
+  const [a, b] = t.slice(1).map((x) => holds(x, row));
+  return { not: !a, and: a && b, or: a || b, to: !a || b, same: a === b }[t[0]];
+}
+
+const truths = (t) => LOGIC_ROWS.map((row) => holds(t, row));
+const meansSame = (a, b) => sameRow(truths(a), truths(b));
+const howOften = (t) => truths(t).filter(Boolean).length;
+const opposed = (t) => (t[0] === 'not' ? t[1] : notThis(t));
+const maybeNot = (rng, letter) => (rng.int(0, 2) === 0 ? notThis(letter) : letter);
+const lettersOf = (rng, sets) => [...rng.pick(sets)].map((x) => maybeNot(rng, x));
+const inLogic = (t) => f(logicText(t));
+
+/** A question whose answer is a statement. Only wrong choices that don't mean the same are kept. */
+function statement(prompt, right, wrong, why, form = '') {
+  const near = wrong.filter((w) => !meansSame(w, right)).map(inLogic);
+  return { prompt, right: inLogic(right), accept: [logicText(right, true)], match: 'math', wrong: near, why, ...(form && { form }) };
+}
+
+function logRows(rng) {
+  const ops = ['and', 'or', 'and', 'or', 'to'];
+  const [p, q, r] = [...'pqr'].map((x) => maybeNot(rng, x));
+  const inner = [rng.pick(ops), p, q];
+  const t = rng.int(0, 1) ? [rng.pick(ops), r, inner] : [rng.pick(ops), inner, r];
+  const right = howOften(t);
+  const why = `The bracket is true in ${howOften(inner)} of the 8 rows, and ${f('r')} is true in every second one. Together, that gives ${right} of the 8 rows.`;
+  const ask = `A truth table for ${inLogic(t)} has 8 rows. In how many of them is the statement true?`;
+  return length(ask, right, without([8 - right, right + 1, right - 1, 4], right), why);
+}
+
+function logSize(rng) {
+  const n = rng.int(3, 10);
+  const why = `Each letter doubles the number of cases: ${f(`2^{${n}} = ${2 ** n}`)}.`;
+  const near = without([2 * n, n * n, 2 ** (n - 1), 2 ** (n + 1)], 2 ** n);
+  return length(`A statement has ${n} different letters. How many rows does its truth table have?`, 2 ** n, near, why);
+}
+
+function logWhich(rng) {
+  const row = rng.pick(LOGIC_ROWS);
+  const [good, bad] = [[], []];
+  while (!good.length || bad.length < 3) {
+    const [a, b] = rng.pick(['pq', 'qr', 'pr', 'qp', 'rq']);
+    const t = [rng.pick(['and', 'or', 'to', 'same']), maybeNot(rng, a), maybeNot(rng, b)];
+    const where = holds(t, row) ? good : bad;
+    if (!where.some((x) => logicText(x) === logicText(t))) where.push(t);
+  }
+  const said = [...'pqr'].map((x) => `${f(x)} is ${row[x] ? 'true' : 'false'}`);
+  return {
+    prompt: `${said[0]}, ${said[1]} and ${said[2]}. Which statement is true?`,
+    right: inLogic(good[0]),
+    wrong: bad.slice(0, 3).map(inLogic),
+    why: 'An "and" needs both parts, an "or" needs one. An arrow is only false from true to false, and a double arrow is true if both sides agree.',
+  };
+}
+
+function logColumn(rng) {
+  const [a, b] = [maybeNot(rng, 'p'), maybeNot(rng, 'q')];
+  const right = [rng.pick(['and', 'or', 'to', 'same']), a, b];
+  const shown = TWO_ROWS.map((row) => (holds(right, row) ? 'T' : 'F')).join(', ');
+  const wrong = ['and', 'or', 'to'].flatMap((op) => [
+    [op, a, b],
+    [op, opposed(a), b],
+    [op, a, opposed(b)],
+  ]);
+  const ask = `The rows of a truth table are TT, TF, FT and FF for ${f('p')} and ${f('q')}. A statement has the column ${shown}. Which one?`;
+  return statement(ask, right, rng.shuffled(wrong), 'Go through the four rows and compare. One row that differs is enough to rule a statement out.');
+}
+
+const binary = (n) => n.toString(2);
+
+function logBinary(rng) {
+  const [a, b] = [rng.int(5, 31), rng.int(5, 31)];
+  const right = a + b;
+  const why = `Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's ${a} + ${b} = ${right}.`;
+  const near = without([a | b, a ^ b, right + 1, right - 1, right + 2, right + 4], right);
+  const prompt = `What's ${f(`${binary(a)} + ${binary(b)}`)} in binary?`;
+  return { prompt, right: f(binary(right)), accept: [binary(right)], match: 'math', wrong: near.map((w) => f(binary(w))), why };
+}
+
+/** What somebody on the island can say about themselves (a) and the other one (b), who are knights if true. */
+const ISLAND_WORDS = [
+  ['We are both knaves.', (a, b) => !a && !b],
+  ['At least one of us is a knave.', (a, b) => !a || !b],
+  ['We are of the same kind.', (a, b) => a === b],
+  ['We are of different kinds.', (a, b) => a !== b],
+  ['Exactly one of us is a knight.', (a, b) => a !== b],
+  ['The other one is a knave.', (a, b) => !b],
+  ['The other one is a knight.', (a, b) => b],
+  ["I'm a knave, or the other one is a knight.", (a, b) => !a || b],
+  ["I'm a knight, and the other one is a knave.", (a, b) => a && !b],
+];
+// prettier-ignore
+const ISLANDERS = [['Ada', 'Ben'], ['Cleo', 'Dan'], ['Emma', 'Finn'], ['Gina', 'Hugo'], ['Mia', 'Noah']];
+
+function logIsland(rng) {
+  const [one, two] = rng.pick(ISLANDERS);
+  const pairs = TWO_ROWS.map((row) => [row.p, row.q]);
+  const kindOf = (isKnight) => (isKnight ? 'knight' : 'knave');
+  const words = ([a, b]) => `${one} is a ${kindOf(a)}, and ${two} is a ${kindOf(b)}.`;
+  for (;;) {
+    const [[first, says], [second, answers]] = [rng.pick(ISLAND_WORDS), rng.pick(ISLAND_WORDS)];
+    const fits = pairs.filter(([a, b]) => a === says(a, b) && b === answers(b, a));
+    if (fits.length === 1) {
+      return {
+        prompt: `Knights always tell the truth, and knaves always lie. ${one} says: "${first}" ${two} says: "${second}" What are they?`,
+        right: words(fits[0]),
+        wrong: pairs.filter((pair) => pair !== fits[0]).map(words),
+        why: 'Try all four cases. What a knight says has to be true, and what a knave says has to be false. Only one case fits both sentences.',
+      };
+    }
+  }
+}
+
+function logFits(rng) {
+  const ops = ['and', 'or', 'to', 'same'];
+  let [one, two, right] = [null, null, 0];
+  while (!right) {
+    one = [rng.pick(ops), maybeNot(rng, 'p'), maybeNot(rng, 'q')];
+    two = [rng.pick(ops), maybeNot(rng, 'q'), maybeNot(rng, 'r')];
+    right = howOften(['and', one, two]);
+  }
+  const ask = `How many of the 8 cases for ${f('p')}, ${f('q')} and ${f('r')} make both ${inLogic(one)} and ${inLogic(two)} true?`;
+  const why = `The first one is true in ${howOften(one)} cases, and the second one in ${howOften(two)}. They share ${right}.`;
+  return length(ask, right, without([right + 1, right - 1, 8 - right, howOften(one), howOften(two)], right), why);
+}
+
+function logNegate(rng) {
+  const [a, b, c] = lettersOf(rng, ['pqr', 'qrp', 'rpq']);
+  const [na, nb, nc] = [a, b, c].map(opposed);
+  // prettier-ignore
+  const [t, right, wrong] = rng.pick([
+    [['and', a, b], ['or', na, nb], [['and', na, nb], ['or', a, b], ['or', na, b]]],
+    [['or', a, b], ['and', na, nb], [['or', na, nb], ['and', a, b], ['and', na, b]]],
+    [['to', a, b], ['and', a, nb], [['to', a, nb], ['and', na, nb], ['or', na, b]]],
+    [['and', a, ['or', b, c]], ['or', na, ['and', nb, nc]], [['and', na, ['or', nb, nc]], ['or', na, ['or', nb, nc]], ['or', na, ['and', b, c]]]],
+    [['or', a, ['and', b, c]], ['and', na, ['or', nb, nc]], [['or', na, ['and', nb, nc]], ['and', na, ['and', nb, nc]], ['and', na, ['or', b, c]]]],
+    [['to', a, ['or', b, c]], ['and', a, ['and', nb, nc]], [['and', a, ['or', nb, nc]], ['to', a, ['and', nb, nc]], ['and', na, ['and', nb, nc]]]],
+  ]);
+  const ask = `Write ${inLogic(notThis(t))} without an arrow, and with "not" only in front of single letters.`;
+  const why = '"Not" turns every part around and swaps "and" with "or". An arrow is false only if its first part is true and the second one isn\'t.';
+  return statement(ask, right, wrong, why, 'inside');
+}
+
+function logOutside(rng) {
+  const [x, low] = [rng.pick([...'xyn']), rng.int(-5, 4)];
+  const [high, one, two] = [low + rng.int(2, 7), rng.int(0, 1), rng.int(0, 1)];
+  const sign = ['<', '\\le'];
+  const parts = (a, b) => `${x} ${sign[a]} ${low}${OR}${x} ${['>', '\\ge'][b]} ${high}`;
+  const wrong = [parts(one, two), parts(one, 1 - two), parts(1 - one, two), `${high} ${sign[1 - two]} ${x} ${sign[1 - one]} ${low}`];
+  const ends = `${f(low)} and ${f(high)} change sides`;
+  return {
+    prompt: `What's the opposite of ${f(`${low} ${sign[one]} ${x} ${sign[two]} ${high}`)}?`,
+    right: f(parts(1 - one, 1 - two)),
+    accept: [`${x} ${['<', '<='][1 - one]} ${low} or ${x} ${['>', '>='][1 - two]} ${high}`],
+    match: 'math',
+    wrong: wrong.map(f),
+    why: `The double inequality is an "and", so its opposite is an "or". And an end that counted before doesn't count now: ${ends}.`,
+  };
+}
+
+const TWO_LETTERS = ['pq', 'qp', 'pr', 'qr'];
+
+function logArrow(rng) {
+  const [a, b] = lettersOf(rng, TWO_LETTERS);
+  const [na, nb] = [opposed(a), opposed(b)];
+  const ask = `Write ${inLogic(['to', a, b])} without an arrow, and with "not" only in front of single letters.`;
+  // prettier-ignore
+  const near = [['or', a, nb], ['and', na, b], ['or', a, b], ['and', a, nb]];
+  return statement(ask, ['or', na, b], near, 'The arrow is kept if the first part is false or the second one is true.', 'inside');
+}
+
+const RELATIVE_WHY = {
+  converse: 'The converse only swaps both ends.',
+  inverse: 'The inverse keeps the order and turns both ends over.',
+  contrapositive: 'Swap both ends and turn them over. It means the same as the arrow itself.',
+};
+
+function logRelative(rng) {
+  const [a, b] = lettersOf(rng, TWO_LETTERS);
+  const [na, nb] = [opposed(a), opposed(b)];
+  const forms = { converse: ['to', b, a], inverse: ['to', na, nb], contrapositive: ['to', nb, na] };
+  const name = rng.pick(['contrapositive', 'contrapositive', 'converse', 'inverse']);
+  const others = Object.keys(forms).filter((n) => n !== name);
+  const wrong = [...others.map((n) => forms[n]), ['to', a, nb]].map(inLogic);
+  return { prompt: `What's the ${name} of ${inLogic(['to', a, b])}?`, right: inLogic(forms[name]), wrong, why: RELATIVE_WHY[name] };
+}
+
+function logShort(rng) {
+  const [a, b] = lettersOf(rng, ['pq', 'qp', 'pr', 'rq']);
+  const [na, nb] = [opposed(a), opposed(b)];
+  const [both, either] = [
+    ['and', a, b],
+    ['or', a, b],
+  ];
+  // prettier-ignore
+  const [t, right, why] = rng.pick([
+    [['or', both, ['and', a, nb]], a, "The two brackets differ only in one letter, so it doesn't matter."],
+    [['and', either, ['or', a, nb]], a, 'If this letter were false, both parts of the other one would have to be true at once.'],
+    [['and', a, either], a, 'If the first part is true, the bracket is true anyway.'],
+    [['or', a, both], a, 'The bracket is only true if the first part is, so it adds nothing.'],
+    [['or', a, ['and', na, b]], either, 'If the first part is false, only the second letter in the bracket counts.'],
+    [['and', a, ['or', na, b]], both, 'The first part is true, so the bracket needs its second letter.'],
+    [['and', ['to', a, b], a], both, 'If the first letter is true, the arrow leads to the second one.'],
+  ]);
+  const pool = [a, b, both, either, ['or', na, b], ['and', a, nb], nb].filter((x) => !meansSame(x, right));
+  const wrong = rng.shuffled(pool).slice(0, 3).map(inLogic);
+  return { prompt: `What's the shortest way to write ${inLogic(t)}?`, right: inLogic(right), wrong, why };
+}
+
+function logArgument(rng) {
+  const [a, b, c] = lettersOf(rng, ['pqr', 'qrp', 'rqp']);
+  const [na, nb, nc] = [a, b, c].map(opposed);
+  const [ab, bc, ac] = [
+    ['to', a, b],
+    ['to', b, c],
+    ['to', a, c],
+  ];
+  // prettier-ignore
+  const [known, right, why] = rng.pick([
+    [[ab, a], b, 'The first part of the arrow is true, so the second one is, too.'],
+    [[ab, nb], na, "If the first part were true, the second one would be, too. But it isn't."],
+    [[['or', a, b], na], b, 'One of the two has to be true, and only one is left.'],
+    [[ab, bc, a], c, 'The arrows make a chain, and its first part is true.'],
+    [[ab, bc, nc], na, 'Go through the chain backwards: the end is false, so everything before it is false.'],
+    [[ab, bc], ac, 'The two arrows make a chain.'],
+    [[['or', a, b], ac, bc], c, 'One of the two is true, and both lead to the same end.'],
+    [[['or', a, b], ac, nc], b, 'The end is false, so the first part of the arrow is false, too. Then only one of the two is left.'],
+  ]);
+  const left = LOGIC_ROWS.filter((row) => known.every((k) => holds(k, row)));
+  const names = known.map(inLogic);
+  const openEnds = [a, na, b, nb, c, nc, ['to', c, a], ['to', b, a], ['and', a, c]].filter(
+    (t) => !left.every((row) => holds(t, row)) && !names.includes(inLogic(t)),
+  );
+  const wrong = rng.shuffled(openEnds).slice(0, 3).map(inLogic);
+  const prompt = `You know that ${names.slice(0, -1).join(', ')} and ${names.at(-1)} are true. What follows?`;
+  return { prompt, right: inLogic(right), wrong, why };
+}
+
+function logExample(rng) {
+  const r = rng.int(3, 15);
+  const s = rng.int(1, r - 1);
+  const ask = `There is a positive whole number with ${f(`n^2 = ${poly([r - s, r * s], 'n')}`)}. Which one?`;
+  const why = `One example is enough: ${f(`${r}^2 = ${r * r}`)}, and the right side is ${r * r}, too.`;
+  return length(ask, r, without([s, r - s, r * s, r + 1, r - 1], r), why);
+}
+
+function logBreak(rng) {
+  let [a, b, right] = [0, 0, 0];
+  while (right <= 2) {
+    [a, b] = [rng.int(2, 11), rng.int(1, 25)];
+    right = 1;
+    while (right * right < a * right + b) right += 1;
+  }
+  const before = right - 1;
+  const fine = `For ${before}, it's still fine: ${before * before} and ${a * before + b}.`;
+  const why = `For ${right}, the left side is ${right * right} and the right side is ${a * right + b}. ${fine}`;
+  const ask = `Somebody claims: ${f(`n^2 < ${poly([a, b], 'n')}`)} for all positive whole numbers. What's the smallest counterexample?`;
+  return length(ask, right, without([right - 1, right + 1, a, a + b, b], right), why);
+}
+
+function logTurn(rng) {
+  const words = ['\\forall', '\\exists'];
+  const [one, two] = [rng.int(0, 1), rng.int(0, 1)];
+  // prettier-ignore
+  const [sign, turned] = rng.pick([['<', '\\ge'], ['>', '\\le'], ['=', '\\ne'], ['\\le', '>'], ['\\ge', '<'], ['\\ne', '=']]);
+  const [left, k] = [rng.pick(['x + y', 'xy', 'x - y', 'x^2 + y', '2x - y']), rng.int(0, 9)];
+  const line = (p, q, s) => f(`${words[p]} x \\, ${words[q]} y: ${left} ${s} ${k}`);
+  return {
+    prompt: `What's the opposite of ${line(one, two, sign)}?`,
+    right: line(1 - one, 1 - two, turned),
+    wrong: [line(one, two, turned), line(1 - one, 1 - two, sign), line(1 - one, two, turned), line(one, 1 - two, turned)],
+    why: 'Turn over each of the two signs in front, and then the sentence at the end.',
+  };
+}
+
+/** A question whose answer is a polynomial in one letter. */
+function formula(prompt, right, wrong, letter, why) {
+  const text = poly(right, letter);
+  return { prompt, right: f(text), accept: [text], match: 'math', wrong: withoutRows(wrong, right).map((w) => f(poly(w, letter))), why };
+}
+
+function logInside(rng) {
+  const isOdd = rng.int(0, 2) > 0;
+  const [a, b, c] = [rng.int(1, 3), nonzero(rng, -5, 5), rng.int(0, 5)];
+  const whole = isOdd ? [4 * a, 4 * a + 2 * b, a + b + c] : [4 * a, 2 * b, c];
+  const left = mod(whole[2], 2);
+  const [p, q, r] = [whole[0], whole[1], whole[2] - left].map((v) => v / 2 + 0);
+  // prettier-ignore
+  const near = [[p, q, r + 1], whole, [p, q + b, r], [a, q, r], [p, q + 1, r], [p, q, r - 1]];
+  const line = f(`${poly([a, b, c], 'n')} = 2 ${DOT} (\\ldots)${left ? ' + 1' : ''}`);
+  const ask = `Let ${f(isOdd ? 'n = 2k + 1' : 'n = 2k')}. Then ${line}. What's in the brackets?`;
+  const why = `Put it in and multiply out: ${f(poly(whole, 'k'))}. Then take out 2. So the number is always ${left ? 'odd' : 'even'}.`;
+  return formula(ask, [p, q, r], near, 'k', why);
+}
+
+function logRemainder(rng) {
+  const m = rng.int(3, 9);
+  const [r, a, b] = [rng.int(1, m - 1), nonzero(rng, -4, 6), rng.int(0, 9)];
+  const value = r * r + a * r + b;
+  const right = mod(value, m);
+  const ask = `${f('n')} leaves the rest ${r} when you divide it by ${m}. Which rest does ${f(poly([1, a, b], 'n'))} leave?`;
+  const near = [r, (right + 1) % m, (right + 2) % m, (r * r) % m, (right + m - 1) % m];
+  return length(ask, right, without(near, right), `Only the rest counts, so put in ${r}: ${f(value)}. Dividing by ${m} leaves ${right}.`);
+}
+
+function logSocks(rng) {
+  const [what, box] = rng.pick([
+    [(n) => `socks of the same color, from a drawer with ${n} colors`, 'colors'],
+    [(n) => `people with their birthday in the same one of ${n} months`, 'months'],
+    [(n) => `students with the same one of ${n} grades`, 'grades'],
+    [(n) => `cards of the same one of ${n} suits`, 'suits'],
+    [(n) => `letters in the same one of ${n} mailboxes`, 'mailboxes'],
+  ]);
+  const boxes = { months: 12, suits: 4 }[box] ?? rng.int(3, 9);
+  const k = rng.int(2, 6);
+  const most = boxes * (k - 1);
+  const ask = `You want to be sure of ${k} ${what(boxes)}. What's the smallest number that is always enough?`;
+  const why = `With ${most}, each of the ${boxes} ${box} could have only ${k - 1}. One more, and that's impossible.`;
+  return length(ask, most + 1, without([boxes * k, most, boxes + 1, boxes * k + 1, boxes + k], most + 1), why);
+}
+
+function logPartners(rng) {
+  const n = rng.int(4, 25);
+  const ask = `How many different whole numbers from 1 to ${2 * n} do you have to take until two of them have the sum ${2 * n + 1} for sure?`;
+  const pairs = `${f(`(1, ${2 * n})`)}, ${f(`(2, ${2 * n - 1})`)} and so on`;
+  const why = `The boxes are the ${n} pairs ${pairs}. With ${n + 1} numbers, two are in the same box.`;
+  return length(ask, n + 1, without([n, 2 * n, n + 2, 2 * n - 1, 3], n + 1), why);
+}
+
+function logOdds(rng) {
+  const n = rng.int(6, 30);
+  const near = without([n * (n + 1), (n + 1) ** 2, (n - 1) ** 2, (n * (n + 1)) / 2, (2 * n - 1) * n], n * n);
+  const why = `These are the first ${n} odd numbers, and their sum is ${f(`${n}^2`)}.`;
+  return length(`What's ${f(`1 + 3 + 5 + \\ldots + ${2 * n - 1}`)}?`, n * n, near, why);
+}
+
+function logGauss(rng) {
+  const [k, n] = [rng.pick([1, 1, 2, 3, 5]), rng.int(8, 40)];
+  const whole = (n * (n + 1)) / 2;
+  const near = without([k * n * (n + 1), k * n * n, (k * n * (n - 1)) / 2, whole, whole + n + 1], k * whole);
+  const why = `${f(`${k === 1 ? '' : `${k} ${DOT} `}\\frac{${n} ${DOT} ${n + 1}}{2} = ${k * whole}`)}.`;
+  return length(`What's ${f(`${k} + ${2 * k} + ${3 * k} + \\ldots + ${k * n}`)}?`, k * whole, near, why);
+}
+
+const longSum = (a, b) => f(`${a + b} + ${2 * a + b} + ${3 * a + b} + \\ldots + (${poly([a, b], 'n')})`);
+
+function logNext(rng) {
+  const a = rng.int(2, 9);
+  const start = rng.int(-4, 5);
+  const b = a + start < 0 ? -start : start;
+  const steps = `to get from ${f('n')} to ${f('n + 1')}`;
+  const ask = `You prove a formula for ${longSum(a, b)} by induction. What do you add on both sides ${steps}?`;
+  const why = `The next term. Put ${f('n + 1')} into ${f(poly([a, b], 'n'))}: ${f(`${a}(n + 1)${b ? ` ${signedTail(b)}` : ''}`)}.`;
+  // prettier-ignore
+  return formula(ask, [a, a + b], [[a, b], [a, b + 1], [1, 1], [a, 2 * a + b], [a + 1, b]], 'n', why);
+}
+
+function logClosed(rng) {
+  const [half, b] = [rng.int(1, 5), rng.int(-1, 5)];
+  const a = 2 * half;
+  const ask = `Which formula gives ${longSum(a, b)} for every ${f('n')} from 1 on?`;
+  const grows = `And from ${f('n')} to ${f('n + 1')} it grows by exactly the next term.`;
+  const why = `For 1 it gives ${a + b}, and for 2 it gives ${3 * a + 2 * b}. ${grows}`;
+  // prettier-ignore
+  const near = [[half, half, b], [a, b, 0], [half, b, 0], [half, half + b, 1], [half, -half - b, 0], [half + 1, half + b - 1, 0]];
+  return formula(ask, [half, half + b, 0], near, 'n', why);
+}
+
+function logStamps(rng) {
+  // prettier-ignore
+  const [a, b] = rng.pick([[3, 5], [3, 7], [3, 8], [3, 10], [3, 11], [4, 5], [4, 7], [4, 9], [4, 11], [5, 6], [5, 7], [5, 8], [5, 9], [6, 7], [2, 9], [2, 11], [6, 11], [7, 8]]);
+  const right = a * b - a - b;
+  const ask = `You have ${a}-cent and ${b}-cent stamps. What's the largest amount in cents that you can't pay with them?`;
+  const why = `From ${right + 1} on, there are ${a} amounts in a row that work, and adding ${a}-cent stamps gives all the others.`;
+  return length(ask, right, without([a * b, a + b, right + 1, a * b - a, right - 1], right), why);
+}
+
+function logTiles(rng) {
+  const n = rng.int(2, 6);
+  const [side, squares] = [2 ** n, 4 ** n];
+  const right = (squares - 1) / 3;
+  const start = `A board has ${side} × ${side} squares, and one of them is missing.`;
+  const ask = `${start} You cover the rest with L-shaped tiles of three squares. How many do you need?`;
+  const near = without([squares - 1, right + 1, squares / 4, side, right - 1], right);
+  return length(ask, right, near, `${f(`${side}^2 - 1 = ${squares - 1}`)} squares are left, and each tile covers 3.`);
+}
+
+function logBreaks(rng) {
+  if (rng.int(0, 1)) {
+    const n = rng.int(9, 90);
+    const ask = `${n} players are in a tournament. Whoever loses a game is out. How many games are played until one is left?`;
+    const why = `Each game throws out exactly one player, and ${n - 1} have to go.`;
+    return length(ask, n - 1, without([n, Math.floor(n / 2), n + 1, 2 * n], n - 1), why);
+  }
+  const [a, b] = [rng.int(3, 9), rng.int(4, 12)];
+  const [all, start] = [a * b, `You break a bar of chocolate with ${a} × ${b} pieces, always one part along a line.`];
+  const ask = `${start} How many breaks until all the pieces are single?`;
+  const why = `Each break makes one part more. You start with 1 part and end with ${all}.`;
+  return length(ask, all - 1, without([all, a + b, a + b - 2, (a - 1) * (b - 1), all + 1], all - 1), why);
+}
+
+function logSubtract(rng) {
+  const k = rng.int(1, 9);
+  // prettier-ignore
+  const [a, b] = rng.pick([[5, 3], [7, 4], [8, 5], [9, 4], [7, 3], [11, 4], [9, 7], [10, 3], [8, 3], [13, 5]]);
+  const step = 'In each step, take the smaller number away from the larger one, until both are the same.';
+  const ask = `Start with ${f(`(${a * k}, ${b * k})`)}. ${step} Which number is that?`;
+  const near = without([k + 1, a * k - b * k, b * k, 2 * k, 1], k);
+  return length(ask, k, near, 'The common divisors never change, so it stops at the largest one.');
+}
+
+function logReach(rng) {
+  const [m, start] = [rng.int(3, 9), rng.int(1, 9)];
+  const right = start + m * rng.int(5, 15);
+  const wrong = [right + 1, right - 1, right + m + 1, right + 2 * m - 1, right + 2];
+  return {
+    prompt: `You start at ${start}. Each move adds ${m} or takes ${m} away. Which of these numbers can you reach?`,
+    right: f(right),
+    wrong: wrong.filter((w) => (w - start) % m).map(f),
+    why: `The rest after dividing by ${m} never changes. It's ${start % m}, and only ${right} has the same one.`,
+  };
+}
+
+function logWipe(rng) {
+  const [n, d] = [rng.int(5, 20), rng.pick([0, 0, 1, -1])];
+  const [whole, moves] = [(n * (n + 1)) / 2, n - 1];
+  const right = whole + d * moves;
+  const how = ['their sum minus 1', 'their sum', 'their sum plus 1'][d + 1];
+  const change = d ? `each one makes the sum ${d > 0 ? 'larger' : 'smaller'} by 1` : 'none of them changes the sum';
+  const why = `The sum of all the numbers is ${whole} at the start. There are ${moves} moves, and ${change}.`;
+  const start = `The numbers from 1 to ${n} are on a board. In each move, you wipe out two of them and write down ${how}.`;
+  return length(`${start} Which number is left at the end?`, right, without([whole, right + 1, right - 1, whole - d * moves, n * n], right), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -10888,6 +11339,36 @@ export const KINDS = Object.freeze({
   'eig-piece': kind('eigenvalues', 'Singular values and data', 'entry', eigPiece),
   'eig-covariance': kind('eigenvalues', 'Singular values and data', 'advanced', eigCovariance),
   'eig-widest': kind('eigenvalues', 'Singular values and data', 'intermediate', eigWidest),
+  'log-rows': kind('logic', 'Statements and tables', 'intermediate', logRows),
+  'log-size': kind('logic', 'Statements and tables', 'entry', logSize),
+  'log-which': kind('logic', 'Statements and tables', 'entry', logWhich, false),
+  'log-column': kind('logic', 'Statements and tables', 'intermediate', logColumn),
+  'log-binary': kind('logic', 'Statements and tables', 'entry', logBinary),
+  'log-island': kind('logic', 'Statements and tables', 'intermediate', logIsland, false),
+  'log-fits': kind('logic', 'Statements and tables', 'advanced', logFits),
+  'log-negate': kind('logic', 'Same meaning and arguments', 'intermediate', logNegate),
+  'log-outside': kind('logic', 'Same meaning and arguments', 'entry', logOutside),
+  'log-arrow': kind('logic', 'Same meaning and arguments', 'entry', logArrow),
+  'log-relative': kind('logic', 'Same meaning and arguments', 'entry', logRelative, false),
+  'log-short': kind('logic', 'Same meaning and arguments', 'intermediate', logShort, false),
+  'log-argument': kind('logic', 'Same meaning and arguments', 'entry', logArgument, false),
+  'log-example': kind('logic', 'For all, there is', 'entry', logExample),
+  'log-break': kind('logic', 'For all, there is', 'intermediate', logBreak),
+  'log-turn': kind('logic', 'For all, there is', 'intermediate', logTurn, false),
+  'log-inside': kind('logic', 'Proofs', 'intermediate', logInside),
+  'log-remainder': kind('logic', 'Proofs', 'intermediate', logRemainder),
+  'log-socks': kind('logic', 'Proofs', 'entry', logSocks),
+  'log-partners': kind('logic', 'Proofs', 'intermediate', logPartners),
+  'log-odds': kind('logic', 'Induction and invariants', 'entry', logOdds),
+  'log-gauss': kind('logic', 'Induction and invariants', 'entry', logGauss),
+  'log-next': kind('logic', 'Induction and invariants', 'intermediate', logNext),
+  'log-closed': kind('logic', 'Induction and invariants', 'advanced', logClosed),
+  'log-stamps': kind('logic', 'Induction and invariants', 'intermediate', logStamps),
+  'log-tiles': kind('logic', 'Induction and invariants', 'entry', logTiles),
+  'log-breaks': kind('logic', 'Induction and invariants', 'entry', logBreaks),
+  'log-subtract': kind('logic', 'Induction and invariants', 'entry', logSubtract),
+  'log-reach': kind('logic', 'Induction and invariants', 'intermediate', logReach, false),
+  'log-wipe': kind('logic', 'Induction and invariants', 'advanced', logWipe),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

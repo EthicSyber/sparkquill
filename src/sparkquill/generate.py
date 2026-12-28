@@ -79,6 +79,7 @@ TOPICS = (
     Topic("spaces-and-bases", "Endless spaces and bases", "What a matrix loses and reaches, bases, dimensions, your own directions, polynomials as vectors, magic squares and codes.", "math"),
     Topic("lengths-and-right-angles", "Endless lengths and right angles", "Nearest points and shadows, straight bases, machines that keep lengths, least squares, projections, mirrors, waves and pictures.", "math"),
     Topic("eigenvalues", "Endless eigenvalues", "Directions that a matrix only stretches, powers and sequences, steady states, turns and springs, bowls and saddles, singular values and the widest direction.", "math"),
+    Topic("logic", "Endless logic", "Truth tables, statements that mean the same, knights and knaves, valid arguments, for all and there is, proofs, induction, and things that never change.", "math"),
 )
 
 
@@ -7408,6 +7409,364 @@ def _eig_widest(rng: Rng) -> Made:
     return _length(ask, right, _without((100 - right, 50, top, right + 5, right - 5), right), why)
 
 
+#: The words of logic: how they look in a formula, and how you type them.
+LOGIC_SIGNS = {"and": ("\\land", "and"), "or": ("\\lor", "or"), "to": ("\\to", "->"), "same": ("\\leftrightarrow", "<->")}
+LOGIC_ROWS = tuple({"p": p, "q": q, "r": r} for p in (True, False) for q in (True, False) for r in (True, False))
+TWO_ROWS = LOGIC_ROWS[::2]
+
+
+def _logic_text(t, typed: bool = False) -> str:
+    """A statement such as ``("and", "p", ("not", "q"))`` as TeX, or as you type it."""
+    if isinstance(t, str):
+        return t
+    if t[0] == "not":
+        inner = _logic_text(t[1], typed)
+        return ("not " if typed else "\\neg " if isinstance(t[1], str) else "\\neg") + (inner if isinstance(t[1], str) else f"({inner})")
+    return f" {LOGIC_SIGNS[t[0]][typed]} ".join(f"({_logic_text(x, typed)})" if x[0] in LOGIC_SIGNS else _logic_text(x, typed) for x in t[1:])
+
+
+def _holds(t, row: dict) -> bool:
+    if isinstance(t, str):
+        return row[t]
+    if t[0] == "not":
+        return not _holds(t[1], row)
+    a, b = _holds(t[1], row), _holds(t[2], row)
+    return {"and": a and b, "or": a or b, "to": not a or b, "same": a == b}[t[0]]
+
+
+def _truths(t) -> list[bool]:
+    return [_holds(t, row) for row in LOGIC_ROWS]
+
+
+def _opposed(t):
+    return t[1] if t[0] == "not" else ("not", t)
+
+
+def _maybe_not(rng: Rng, letter: str):
+    return ("not", letter) if rng.int(0, 2) == 0 else letter
+
+
+def _statement(ask: str, right, wrong: list, why: str, form: str = "") -> Made:
+    """A question whose answer is a statement. Only wrong choices that don't mean the same are kept."""
+    wrong = [w for w in wrong if _truths(w) != _truths(right)]
+    made = {"prompt": ask, "right": _f(_logic_text(right)), "accept": [_logic_text(right, True)], "match": "math", "wrong": [_f(_logic_text(w)) for w in wrong], "why": why}
+    return {**made, "form": form} if form else made
+
+
+def _log_rows(rng: Rng) -> Made:
+    ops = ("and", "or", "and", "or", "to")
+    p, q, r = (_maybe_not(rng, x) for x in "pqr")
+    inner = (rng.pick(ops), p, q)
+    t = (rng.pick(ops), r, inner) if rng.int(0, 1) else (rng.pick(ops), inner, r)
+    right = sum(_truths(t))
+    why = f"The bracket is true in {2 * sum(_holds(inner, row) for row in TWO_ROWS)} of the 8 rows, and {_f('r')} is true in every second one. Together, that gives {right} of the 8 rows."
+    return _length(f"A truth table for {_f(_logic_text(t))} has 8 rows. In how many of them is the statement true?", right, _without((8 - right, right + 1, right - 1, 4), right), why)
+
+
+def _log_size(rng: Rng) -> Made:
+    n = rng.int(3, 10)
+    return _length(f"A statement has {n} different letters. How many rows does its truth table have?", 2 ** n, _without((2 * n, n * n, 2 ** (n - 1), 2 ** (n + 1)), 2 ** n), f"Each letter doubles the number of cases: {_f(f'2^{{{n}}} = {2 ** n}')}.")
+
+
+def _log_which(rng: Rng) -> Made:
+    row = rng.pick(LOGIC_ROWS)
+    good, bad = [], []
+    while not good or len(bad) < 3:
+        a, b = rng.pick(("pq", "qr", "pr", "qp", "rq"))
+        t = (rng.pick(("and", "or", "to", "same")), _maybe_not(rng, a), _maybe_not(rng, b))
+        where = good if _holds(t, row) else bad
+        if t not in where:
+            where.append(t)
+    said = [f"{_f(x)} is {'true' if row[x] else 'false'}" for x in "pqr"]
+    return {"prompt": f"{said[0]}, {said[1]} and {said[2]}. Which statement is true?", "right": _f(_logic_text(good[0])), "wrong": [_f(_logic_text(t)) for t in bad[:3]],
+            "why": "An \"and\" needs both parts, an \"or\" needs one. An arrow is only false from true to false, and a double arrow is true if both sides agree."}
+
+
+def _log_column(rng: Rng) -> Made:
+    a, b = _maybe_not(rng, "p"), _maybe_not(rng, "q")
+    right = (rng.pick(("and", "or", "to", "same")), a, b)
+    shown = ", ".join("T" if _holds(right, row) else "F" for row in TWO_ROWS)
+    wrong = [(op, x, y) for op in ("and", "or", "to") for x, y in ((a, b), (_opposed(a), b), (a, _opposed(b)))]
+    ask = f"The rows of a truth table are TT, TF, FT and FF for {_f('p')} and {_f('q')}. A statement has the column {shown}. Which one?"
+    return _statement(ask, right, rng.shuffled(wrong), "Go through the four rows and compare. One row that differs is enough to rule a statement out.")
+
+
+def _log_binary(rng: Rng) -> Made:
+    a, b = rng.int(5, 31), rng.int(5, 31)
+    right = a + b
+    why = f"Add from the right, and carry a 1 whenever two of the three digits are 1. As a check, that's {a} + {b} = {right}."
+    return {"prompt": f"What's {_f(f'{a:b} + {b:b}')} in binary?", "right": _f(f"{right:b}"), "accept": [f"{right:b}"], "match": "math",
+            "wrong": [_f(f"{w:b}") for w in _without((a | b, a ^ b, right + 1, right - 1, right + 2, right + 4), right)], "why": why}
+
+
+#: What somebody on the island can say about themselves (a) and the other one (b), who are knights if true.
+ISLAND_WORDS = (
+    ("We are both knaves.", lambda a, b: not a and not b),
+    ("At least one of us is a knave.", lambda a, b: not a or not b),
+    ("We are of the same kind.", lambda a, b: a == b),
+    ("We are of different kinds.", lambda a, b: a != b),
+    ("Exactly one of us is a knight.", lambda a, b: a != b),
+    ("The other one is a knave.", lambda a, b: not b),
+    ("The other one is a knight.", lambda a, b: b),
+    ("I'm a knave, or the other one is a knight.", lambda a, b: not a or b),
+    ("I'm a knight, and the other one is a knave.", lambda a, b: a and not b),
+)
+ISLANDERS = (("Ada", "Ben"), ("Cleo", "Dan"), ("Emma", "Finn"), ("Gina", "Hugo"), ("Mia", "Noah"))
+
+
+def _log_island(rng: Rng) -> Made:
+    one, two = rng.pick(ISLANDERS)
+    pairs = [(row["p"], row["q"]) for row in TWO_ROWS]
+    while True:
+        (first, says), (second, answers) = rng.pick(ISLAND_WORDS), rng.pick(ISLAND_WORDS)
+        fits = [(a, b) for a, b in pairs if a == says(a, b) and b == answers(b, a)]
+        if len(fits) == 1:
+            break
+    words = lambda pair: f"{one} is a {'knight' if pair[0] else 'knave'}, and {two} is a {'knight' if pair[1] else 'knave'}."  # noqa: E731
+    return {"prompt": f"Knights always tell the truth, and knaves always lie. {one} says: \"{first}\" {two} says: \"{second}\" What are they?", "right": words(fits[0]),
+            "wrong": [words(pair) for pair in pairs if pair != fits[0]], "why": "Try all four cases. What a knight says has to be true, and what a knave says has to be false. Only one case fits both sentences."}
+
+
+def _log_fits(rng: Rng) -> Made:
+    ops = ("and", "or", "to", "same")
+    while True:
+        one = (rng.pick(ops), _maybe_not(rng, "p"), _maybe_not(rng, "q"))
+        two = (rng.pick(ops), _maybe_not(rng, "q"), _maybe_not(rng, "r"))
+        right = sum(a and b for a, b in zip(_truths(one), _truths(two)))
+        if right:
+            break
+    ask = f"How many of the 8 cases for {_f('p')}, {_f('q')} and {_f('r')} make both {_f(_logic_text(one))} and {_f(_logic_text(two))} true?"
+    return _length(ask, right, _without((right + 1, right - 1, 8 - right, sum(_truths(one)), sum(_truths(two))), right), f"The first one is true in {sum(_truths(one))} cases, and the second one in {sum(_truths(two))}. They share {right}.")
+
+
+def _log_negate(rng: Rng) -> Made:
+    a, b, c = (_maybe_not(rng, x) for x in rng.pick(("pqr", "qrp", "rpq")))
+    na, nb, nc = _opposed(a), _opposed(b), _opposed(c)
+    t, right, wrong = rng.pick((
+        (("and", a, b), ("or", na, nb), [("and", na, nb), ("or", a, b), ("or", na, b)]),
+        (("or", a, b), ("and", na, nb), [("or", na, nb), ("and", a, b), ("and", na, b)]),
+        (("to", a, b), ("and", a, nb), [("to", a, nb), ("and", na, nb), ("or", na, b)]),
+        (("and", a, ("or", b, c)), ("or", na, ("and", nb, nc)), [("and", na, ("or", nb, nc)), ("or", na, ("or", nb, nc)), ("or", na, ("and", b, c))]),
+        (("or", a, ("and", b, c)), ("and", na, ("or", nb, nc)), [("or", na, ("and", nb, nc)), ("and", na, ("and", nb, nc)), ("and", na, ("or", b, c))]),
+        (("to", a, ("or", b, c)), ("and", a, ("and", nb, nc)), [("and", a, ("or", nb, nc)), ("to", a, ("and", nb, nc)), ("and", na, ("and", nb, nc))]),
+    ))
+    return _statement(f"Write {_f(_logic_text(('not', t)))} without an arrow, and with \"not\" only in front of single letters.", right, wrong,
+                      "\"Not\" turns every part around and swaps \"and\" with \"or\". An arrow is false only if its first part is true and the second one isn't.", "inside")
+
+
+def _log_outside(rng: Rng) -> Made:
+    x, low = rng.pick("xyn"), rng.int(-5, 4)
+    high, one, two = low + rng.int(2, 7), rng.int(0, 1), rng.int(0, 1)
+    sign, typed = ("<", "\\le"), ("<", "<=")
+    ask = f"{low} {sign[one]} {x} {sign[two]} {high}"
+    parts = lambda s, a, b, word: f"{x} {s[a]} {low}{word}{x} {s[b].replace('<', '>').replace('le', 'ge')} {high}"  # noqa: E731
+    wrong = [parts(sign, one, two, OR), parts(sign, one, 1 - two, OR), parts(sign, 1 - one, two, OR), f"{high} {sign[1 - two]} {x} {sign[1 - one]} {low}"]
+    return {"prompt": f"What's the opposite of {_f(ask)}?", "right": _f(parts(sign, 1 - one, 1 - two, OR)), "accept": [parts(typed, 1 - one, 1 - two, " or ")], "match": "math",
+            "wrong": [_f(w) for w in wrong], "why": f"The double inequality is an \"and\", so its opposite is an \"or\". And an end that counted before doesn't count now: {_f(low)} and {_f(high)} change sides."}
+
+
+def _log_arrow(rng: Rng) -> Made:
+    a, b = (_maybe_not(rng, x) for x in rng.pick(("pq", "qp", "pr", "qr")))
+    right = ("or", _opposed(a), b)
+    return _statement(f"Write {_f(_logic_text(('to', a, b)))} without an arrow, and with \"not\" only in front of single letters.", right, [("or", a, _opposed(b)), ("and", _opposed(a), b), ("or", a, b), ("and", a, _opposed(b))],
+                      "The arrow is kept if the first part is false or the second one is true.", "inside")
+
+
+def _log_relative(rng: Rng) -> Made:
+    a, b = (_maybe_not(rng, x) for x in rng.pick(("pq", "qp", "pr", "qr")))
+    forms = {"converse": ("to", b, a), "inverse": ("to", _opposed(a), _opposed(b)), "contrapositive": ("to", _opposed(b), _opposed(a))}
+    name = rng.pick(("contrapositive", "contrapositive", "converse", "inverse"))
+    why = {"converse": "The converse only swaps both ends.", "inverse": "The inverse keeps the order and turns both ends over.", "contrapositive": "Swap both ends and turn them over. It means the same as the arrow itself."}[name]
+    others = [t for n, t in forms.items() if n != name] + [("to", a, _opposed(b))]
+    return {"prompt": f"What's the {name} of {_f(_logic_text(('to', a, b)))}?", "right": _f(_logic_text(forms[name])), "wrong": [_f(_logic_text(t)) for t in others], "why": why}
+
+
+def _log_short(rng: Rng) -> Made:
+    a, b = (_maybe_not(rng, x) for x in rng.pick(("pq", "qp", "pr", "rq")))
+    na, nb = _opposed(a), _opposed(b)
+    t, right, why = rng.pick((
+        (("or", ("and", a, b), ("and", a, nb)), a, "The two brackets differ only in one letter, so it doesn't matter."),
+        (("and", ("or", a, b), ("or", a, nb)), a, "If this letter were false, both parts of the other one would have to be true at once."),
+        (("and", a, ("or", a, b)), a, "If the first part is true, the bracket is true anyway."),
+        (("or", a, ("and", a, b)), a, "The bracket is only true if the first part is, so it adds nothing."),
+        (("or", a, ("and", na, b)), ("or", a, b), "If the first part is false, only the second letter in the bracket counts."),
+        (("and", a, ("or", na, b)), ("and", a, b), "The first part is true, so the bracket needs its second letter."),
+        (("and", ("to", a, b), a), ("and", a, b), "If the first letter is true, the arrow leads to the second one."),
+    ))
+    pool = [t for t in (a, b, ("and", a, b), ("or", a, b), ("or", na, b), ("and", a, nb), nb) if _truths(t) != _truths(right)]
+    return {"prompt": f"What's the shortest way to write {_f(_logic_text(t))}?", "right": _f(_logic_text(right)), "wrong": [_f(_logic_text(w)) for w in rng.shuffled(pool)[:3]], "why": why}
+
+
+def _log_argument(rng: Rng) -> Made:
+    a, b, c = (_maybe_not(rng, x) for x in rng.pick(("pqr", "qrp", "rqp")))
+    na, nb, nc = _opposed(a), _opposed(b), _opposed(c)
+    known, right, why = rng.pick((
+        ([("to", a, b), a], b, "The first part of the arrow is true, so the second one is, too."),
+        ([("to", a, b), nb], na, "If the first part were true, the second one would be, too. But it isn't."),
+        ([("or", a, b), na], b, "One of the two has to be true, and only one is left."),
+        ([("to", a, b), ("to", b, c), a], c, "The arrows make a chain, and its first part is true."),
+        ([("to", a, b), ("to", b, c), nc], na, "Go through the chain backwards: the end is false, so everything before it is false."),
+        ([("to", a, b), ("to", b, c)], ("to", a, c), "The two arrows make a chain."),
+        ([("or", a, b), ("to", a, c), ("to", b, c)], c, "One of the two is true, and both lead to the same end."),
+        ([("or", a, b), ("to", a, c), nc], b, "The end is false, so the first part of the arrow is false, too. Then only one of the two is left."),
+    ))
+    left = [row for row in LOGIC_ROWS if all(_holds(k, row) for k in known)]
+    open_ends = [t for t in (a, na, b, nb, c, nc, ("to", c, a), ("to", b, a), ("and", a, c)) if not all(_holds(t, row) for row in left) and t not in known]
+    names = [_f(_logic_text(k)) for k in known]
+    return {"prompt": f"You know that {', '.join(names[:-1])} and {names[-1]} are true. What follows?", "right": _f(_logic_text(right)), "wrong": [_f(_logic_text(t)) for t in rng.shuffled(open_ends)[:3]], "why": why}
+
+
+def _log_example(rng: Rng) -> Made:
+    r = rng.int(3, 15)
+    s = rng.int(1, r - 1)
+    right_side = _poly(r - s, r * s, letter="n")
+    return _length(f"There is a positive whole number with {_f(f'n^2 = {right_side}')}. Which one?", r, _without((s, r - s, r * s, r + 1, r - 1), r), f"One example is enough: {_f(f'{r}^2 = {r * r}')}, and the right side is {r * r}, too.")
+
+
+def _log_break(rng: Rng) -> Made:
+    while True:
+        a, b = rng.int(2, 11), rng.int(1, 25)
+        right = next(n for n in range(1, 40) if n * n >= a * n + b)
+        if right > 2:
+            break
+    side = _poly(a, b, letter="n")
+    why = f"For {right}, the left side is {right * right} and the right side is {a * right + b}. For {right - 1}, it's still fine: {(right - 1) ** 2} and {a * (right - 1) + b}."
+    return _length(f"Somebody claims: {_f(f'n^2 < {side}')} for all positive whole numbers. What's the smallest counterexample?", right, _without((right - 1, right + 1, a, a + b, b), right), why)
+
+
+def _log_turn(rng: Rng) -> Made:
+    words = ("\\forall", "\\exists")
+    signs = (("<", "\\ge"), (">", "\\le"), ("=", "\\ne"), ("\\le", ">"), ("\\ge", "<"), ("\\ne", "="))
+    one, two = rng.int(0, 1), rng.int(0, 1)
+    sign, turned = rng.pick(signs)
+    left, k = rng.pick(("x + y", "xy", "x - y", "x^2 + y", "2x - y")), rng.int(0, 9)
+    line = lambda p, q, s: _f(f"{words[p]} x \\, {words[q]} y: {left} {s} {k}")  # noqa: E731
+    return {"prompt": f"What's the opposite of {line(one, two, sign)}?", "right": line(1 - one, 1 - two, turned),
+            "wrong": [line(one, two, turned), line(1 - one, 1 - two, sign), line(1 - one, two, turned), line(one, 1 - two, turned)], "why": "Turn over each of the two signs in front, and then the sentence at the end."}
+
+
+def _log_inside(rng: Rng) -> Made:
+    odd = rng.int(0, 2) > 0
+    a, b, c = rng.int(1, 3), _nonzero(rng, -5, 5), rng.int(0, 5)
+    whole = (4 * a, 4 * a + 2 * b, a + b + c) if odd else (4 * a, 2 * b, c)
+    left = whole[2] % 2
+    half = lambda p: tuple(v // 2 for v in p)  # noqa: E731
+    right = half((whole[0], whole[1], whole[2] - left))
+    n, shown = "2k + 1" if odd else "2k", _poly(a, b, c, letter="n")
+    tail = " + 1" if left else ""
+    wrong = [(right[0], right[1], right[2] + 1), whole, (right[0], half(whole)[1] + b, right[2]), (a, right[1], right[2]), (right[0], right[1] + 1, right[2]), (right[0], right[1], right[2] - 1)]
+    return {"prompt": f"Let {_f(f'n = {n}')}. Then {_f(f'{shown} = 2 {DOT} (…){tail}')}. What's in the brackets?".replace("…", "\\ldots"), "right": _f(_poly(*right, letter="k")), "accept": [_poly(*right, letter="k")], "match": "math",
+            "wrong": [_f(_poly(*w, letter="k")) for w in dict.fromkeys(wrong) if w != right], "why": f"Put it in and multiply out: {_f(_poly(*whole, letter='k'))}. Then take out 2. So the number is always {'odd' if left else 'even'}."}
+
+
+def _log_remainder(rng: Rng) -> Made:
+    m = rng.int(3, 9)
+    r, a, b = rng.int(1, m - 1), _nonzero(rng, -4, 6), rng.int(0, 9)
+    value = r * r + a * r + b
+    right = value % m
+    ask = f"{_f('n')} leaves the rest {r} when you divide it by {m}. Which rest does {_f(_poly(1, a, b, letter='n'))} leave?"
+    return _length(ask, right, _without((r, (right + 1) % m, (right + 2) % m, (r * r) % m, (right + m - 1) % m), right), f"Only the rest counts, so put in {r}: {_f(f'{value}')}. Dividing by {m} leaves {right}.")
+
+
+def _log_socks(rng: Rng) -> Made:
+    what, box = rng.pick((("socks of the same color, from a drawer with {} colors", "colors"), ("people with their birthday in the same one of {} months", "months"), ("students with the same one of {} grades", "grades"),
+                          ("cards of the same one of {} suits", "suits"), ("letters in the same one of {} mailboxes", "mailboxes")))
+    boxes = {"months": 12, "suits": 4}.get(box) or rng.int(3, 9)
+    k = rng.int(2, 6)
+    right = boxes * (k - 1) + 1
+    ask = f"You want to be sure of {k} {what.format(boxes)}. What's the smallest number that is always enough?"
+    return _length(ask, right, _without((boxes * k, boxes * (k - 1), boxes + 1, boxes * k + 1, boxes + k), right), f"With {boxes * (k - 1)}, each of the {boxes} {box} could have only {k - 1}. One more, and that's impossible.")
+
+
+def _log_partners(rng: Rng) -> Made:
+    n = rng.int(4, 25)
+    ask = f"How many different whole numbers from 1 to {2 * n} do you have to take until two of them have the sum {2 * n + 1} for sure?"
+    return _length(ask, n + 1, _without((n, 2 * n, n + 2, 2 * n - 1, 3), n + 1), f"The boxes are the {n} pairs {_f(f'(1, {2 * n})')}, {_f(f'(2, {2 * n - 1})')} and so on. With {n + 1} numbers, two are in the same box.")
+
+
+def _log_odds(rng: Rng) -> Made:
+    n = rng.int(6, 30)
+    return _length(f"What's {_f(f'1 + 3 + 5 + {chr(92)}ldots + {2 * n - 1}')}?", n * n, _without((n * (n + 1), (n + 1) ** 2, (n - 1) ** 2, n * (n + 1) // 2, (2 * n - 1) * n), n * n), f"These are the first {n} odd numbers, and their sum is {_f(f'{n}^2')}.")
+
+
+def _log_gauss(rng: Rng) -> Made:
+    k, n = rng.pick((1, 1, 2, 3, 5)), rng.int(8, 40)
+    whole = n * (n + 1) // 2
+    ask = f"What's {_f(f'{k} + {2 * k} + {3 * k} + {chr(92)}ldots + {k * n}')}?"
+    front, half = "" if k == 1 else f"{k} {DOT} ", f"{FRAC}{{{n} {DOT} {n + 1}}}{{2}}"
+    return _length(ask, k * whole, _without((k * n * (n + 1), k * n * n, k * n * (n - 1) // 2, whole, whole + n + 1), k * whole), f"{_f(f'{front}{half} = {k * whole}')}.")
+
+
+def _log_next(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(-4, 5)
+    b = -b if a + b < 0 else b
+    terms = [a * k + b for k in (1, 2, 3)]
+    last = _poly(a, b, letter="n")
+    ask = f"You prove a formula for {_f(f'{terms[0]} + {terms[1]} + {terms[2]} + {chr(92)}ldots + ({last})')} by induction. What do you add on both sides to get from {_f('n')} to {_f('n + 1')}?"
+    right = (a, a + b)
+    wrong = [(a, b), (a, b + 1), (1, 1), (a, 2 * a + b), (a + 1, b)]
+    return {"prompt": ask, "right": _f(_poly(*right, letter="n")), "accept": [_poly(*right, letter="n")], "match": "math", "wrong": [_f(_poly(*w, letter="n")) for w in dict.fromkeys(wrong) if w != right],
+            "why": f"The next term. Put {_f('n + 1')} into {_f(last)}: {_f(f'{a}(n + 1) {_signed_tail(b)}' if b else f'{a}(n + 1)')}."}
+
+
+def _log_closed(rng: Rng) -> Made:
+    half, b = rng.int(1, 5), rng.int(-1, 5)
+    a = 2 * half
+    terms, right = [a * k + b for k in (1, 2, 3)], (half, half + b, 0)
+    wrong = [(half, half, b), (a, b, 0), (half, b, 0), (half, half + b, 1), (half, -half - b, 0), (half + 1, half + b - 1, 0)]
+    last = _poly(a, b, letter="n")
+    ask = f"Which formula gives {_f(f'{terms[0]} + {terms[1]} + {terms[2]} + {chr(92)}ldots + ({last})')} for every {_f('n')} from 1 on?"
+    return {"prompt": ask, "right": _f(_poly(*right, letter="n")), "accept": [_poly(*right, letter="n")], "match": "math", "wrong": [_f(_poly(*w, letter="n")) for w in dict.fromkeys(wrong) if w != right],
+            "why": f"For 1 it gives {terms[0]}, and for 2 it gives {terms[0] + terms[1]}. And from {_f('n')} to {_f('n + 1')} it grows by exactly the next term."}
+
+
+def _log_stamps(rng: Rng) -> Made:
+    a, b = rng.pick(((3, 5), (3, 7), (3, 8), (3, 10), (3, 11), (4, 5), (4, 7), (4, 9), (4, 11), (5, 6), (5, 7), (5, 8), (5, 9), (6, 7), (2, 9), (2, 11), (6, 11), (7, 8)))
+    right = a * b - a - b
+    why = f"From {right + 1} on, there are {a} amounts in a row that work, and adding {a}-cent stamps gives all the others."
+    return _length(f"You have {a}-cent and {b}-cent stamps. What's the largest amount in cents that you can't pay with them?", right, _without((a * b, a + b, right + 1, a * b - a, right - 1), right), why)
+
+
+def _log_tiles(rng: Rng) -> Made:
+    n = rng.int(2, 6)
+    side, right = 2 ** n, (4 ** n - 1) // 3
+    ask = f"A board has {side} × {side} squares, and one of them is missing. You cover the rest with L-shaped tiles of three squares. How many do you need?"
+    return _length(ask, right, _without((4 ** n - 1, 4 ** n // 3 + 1, 4 ** (n - 1), side, right - 1), right), f"{_f(f'{side}^2 - 1 = {4 ** n - 1}')} squares are left, and each tile covers 3.")
+
+
+def _log_breaks(rng: Rng) -> Made:
+    if rng.int(0, 1):
+        n = rng.int(9, 90)
+        return _length(f"{n} players are in a tournament. Whoever loses a game is out. How many games are played until one is left?", n - 1, _without((n, n // 2, n + 1, 2 * n), n - 1), f"Each game throws out exactly one player, and {n - 1} have to go.")
+    a, b = rng.int(3, 9), rng.int(4, 12)
+    ask = f"You break a bar of chocolate with {a} × {b} pieces, always one part along a line. How many breaks until all the pieces are single?"
+    return _length(ask, a * b - 1, _without((a * b, a + b, a + b - 2, (a - 1) * (b - 1), a * b + 1), a * b - 1), f"Each break makes one part more. You start with 1 part and end with {a * b}.")
+
+
+def _log_subtract(rng: Rng) -> Made:
+    k = rng.int(1, 9)
+    a, b = rng.pick(((5, 3), (7, 4), (8, 5), (9, 4), (7, 3), (11, 4), (9, 7), (10, 3), (8, 3), (13, 5)))
+    ask = f"Start with {_f(f'({a * k}, {b * k})')}. In each step, take the smaller number away from the larger one, until both are the same. Which number is that?"
+    return _length(ask, k, _without((k + 1, a * k - b * k, b * k, 2 * k, 1), k), "The common divisors never change, so it stops at the largest one.")
+
+
+def _log_reach(rng: Rng) -> Made:
+    m, start = rng.int(3, 9), rng.int(1, 9)
+    right = start + m * rng.int(5, 15)
+    wrong = [right + 1, right - 1, right + m + 1, right + 2 * m - 1, right + 2 if m > 2 else right + 1]
+    return {"prompt": f"You start at {start}. Each move adds {m} or takes {m} away. Which of these numbers can you reach?", "right": _f(right), "wrong": [_f(w) for w in wrong if (w - start) % m],
+            "why": f"The rest after dividing by {m} never changes. It's {start % m}, and only {right} has the same one."}
+
+
+def _log_wipe(rng: Rng) -> Made:
+    n, d = rng.int(5, 20), rng.pick((0, 0, 1, -1))
+    whole = n * (n + 1) // 2
+    right = whole + d * (n - 1)
+    how = {0: "their sum", 1: "their sum plus 1", -1: "their sum minus 1"}[d]
+    why = f"The sum of all the numbers is {whole} at the start. There are {n - 1} moves, " + ("and none of them changes the sum." if d == 0 else f"and each one makes the sum {'larger' if d > 0 else 'smaller'} by 1.")
+    return _length(f"The numbers from 1 to {n} are on a board. In each move, you wipe out two of them and write down {how}. Which number is left at the end?", right, _without((whole, right + 1, right - 1, whole - d * (n - 1), n * n), right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -8257,6 +8616,36 @@ KINDS: dict[str, Kind] = {
     "eig-piece": Kind("eigenvalues", "Singular values and data", "entry", _eig_piece),
     "eig-covariance": Kind("eigenvalues", "Singular values and data", "advanced", _eig_covariance),
     "eig-widest": Kind("eigenvalues", "Singular values and data", "intermediate", _eig_widest),
+    "log-rows": Kind("logic", "Statements and tables", "intermediate", _log_rows),
+    "log-size": Kind("logic", "Statements and tables", "entry", _log_size),
+    "log-which": Kind("logic", "Statements and tables", "entry", _log_which, typed=False),
+    "log-column": Kind("logic", "Statements and tables", "intermediate", _log_column),
+    "log-binary": Kind("logic", "Statements and tables", "entry", _log_binary),
+    "log-island": Kind("logic", "Statements and tables", "intermediate", _log_island, typed=False),
+    "log-fits": Kind("logic", "Statements and tables", "advanced", _log_fits),
+    "log-negate": Kind("logic", "Same meaning and arguments", "intermediate", _log_negate),
+    "log-outside": Kind("logic", "Same meaning and arguments", "entry", _log_outside),
+    "log-arrow": Kind("logic", "Same meaning and arguments", "entry", _log_arrow),
+    "log-relative": Kind("logic", "Same meaning and arguments", "entry", _log_relative, typed=False),
+    "log-short": Kind("logic", "Same meaning and arguments", "intermediate", _log_short, typed=False),
+    "log-argument": Kind("logic", "Same meaning and arguments", "entry", _log_argument, typed=False),
+    "log-example": Kind("logic", "For all, there is", "entry", _log_example),
+    "log-break": Kind("logic", "For all, there is", "intermediate", _log_break),
+    "log-turn": Kind("logic", "For all, there is", "intermediate", _log_turn, typed=False),
+    "log-inside": Kind("logic", "Proofs", "intermediate", _log_inside),
+    "log-remainder": Kind("logic", "Proofs", "intermediate", _log_remainder),
+    "log-socks": Kind("logic", "Proofs", "entry", _log_socks),
+    "log-partners": Kind("logic", "Proofs", "intermediate", _log_partners),
+    "log-odds": Kind("logic", "Induction and invariants", "entry", _log_odds),
+    "log-gauss": Kind("logic", "Induction and invariants", "entry", _log_gauss),
+    "log-next": Kind("logic", "Induction and invariants", "intermediate", _log_next),
+    "log-closed": Kind("logic", "Induction and invariants", "advanced", _log_closed),
+    "log-stamps": Kind("logic", "Induction and invariants", "intermediate", _log_stamps),
+    "log-tiles": Kind("logic", "Induction and invariants", "entry", _log_tiles),
+    "log-breaks": Kind("logic", "Induction and invariants", "entry", _log_breaks),
+    "log-subtract": Kind("logic", "Induction and invariants", "entry", _log_subtract),
+    "log-reach": Kind("logic", "Induction and invariants", "intermediate", _log_reach, typed=False),
+    "log-wipe": Kind("logic", "Induction and invariants", "advanced", _log_wipe),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

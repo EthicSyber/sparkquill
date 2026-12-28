@@ -3,6 +3,7 @@ import cmath
 import itertools
 import json
 import math
+import random
 import re
 import statistics
 import time
@@ -1969,6 +1970,206 @@ def check_eigen(kind: str, q: dict, asked: dict) -> None:
     check_span(kind, q, asked, eigen_answer)
 
 
+def test_the_logic_tools_agree_with_plain_truth_tables():
+    """Random statements, worked out again by ``texlogic``, which knows nothing about the tools."""
+    from .texlogic import column, holds, rows, typed
+    pick = random.Random(66)
+    column_of = {"true": [True] * 16, "false": [False] * 16, "no solution": [False] * 16}
+
+    def some(depth: int) -> str:
+        if not depth:
+            return pick.choice(["p", "q", "r", "s", "not p", "not q"])
+        sign = pick.choice(["and", "or", "->", "<->", "not"])
+        return f"not ({some(depth - 1)})" if sign == "not" else f"({some(depth - 1)}) {sign} ({some(depth - 1)})"
+
+    def full(text: str) -> list[bool]:
+        return column_of.get(text) or column(typed(text), "pqrs")
+    for _ in range(60):
+        a, b, c = some(2), some(2), some(1)
+        first, second = full(a), full(b)
+        assert full(run(f"negate({a})").text) == [not v for v in first], a
+        for tool in ("minimize", "dnf", "cnf", "truth"):
+            assert full(run(f"{tool}({a})").text) == first, (tool, a)
+        assert len(run(f"minimize({a})").text) <= len(run(f"dnf({a})").text)
+        assert full(run(f"satisfy({a}, {b})").text) == [x and y for x, y in zip(first, second)], (a, b)
+        assert run(f"equiv({a}, {b})").text == str(first == second).lower(), (a, b)
+        left = [row for row in rows("pqrs") if holds(typed(a), row) and holds(typed(b), row)]
+        assert run(f"follows([{a}, {b}], {c})").text == str(all(holds(typed(c), row) for row in left)).lower(), (a, b, c)
+
+
+@pytest.mark.parametrize("line,note", [("truth(p and not p)", "It is never true (a contradiction)."), ("truth(p or not p)", "It is always true (a tautology)."), ("truth(p -> q)", "It is true in 3 of 4 rows."),
+                                       ("equiv(p -> q, q -> p)", "They differ if p is true and q is false."), ("follows([p, not p], q)", "The premises are never true together, so anything follows from them."),
+                                       ("forall(n^2 > n, n, 0, 9)", "It's false for n = 0 and 1. One counterexample is enough."), ("forall(n^2 >= n, n, 0, 9)", "It's true for all 10 values. To know it for all numbers, you'd need a proof."),
+                                       ("exists(n^2 = 7, n, 0, 9)", "It's false for all 10 values."), ("forall(n > 3, n, 5, 1)", "There is nothing to try, so no number breaks it."),
+                                       ("induction(k^2, k, 1, n^2)", "It fails for n = 2: the sum is 5, and the formula gives 4."), ("satisfy(p and not p)", "No row makes it true.")])
+def test_logic_tools_say_what_it_means(line, note):
+    assert run(line).to_dict()["note"] == note
+
+
+def test_a_truth_table_has_a_column_for_each_part():
+    table = run("not p and (p or q)").to_dict()["table"]
+    assert table["head"] == ["p", "q", "not p", "p or q", "not p and (p or q)"] and table["rows"][2] == ["F", "T", "T", "T", "T"]
+
+
+@pytest.mark.parametrize("term,start,formula,works", [("2k - 1", 1, "n^2", True), ("k", 1, "n(n + 1)/2", True), ("k^3", 1, "(n(n + 1)/2)^2", True), ("k*k!", 1, "(n + 1)! - 1", True), ("2^k", 0, "2^(n + 1) - 1", True), ("k", 1, "n^2", False), ("k^2", 1, "n(n + 1)(2n + 1)/5", False)])
+def test_induction_agrees_with_adding(term, start, formula, works):
+    from .texmath import value
+    tex = lambda t: t.replace("*", r"\cdot ").replace("^(n + 1)", "^{n + 1}").replace(")/2", r") \cdot 0.5").replace(")/5", r") \cdot 0.2")  # noqa: E731
+    sums = itertools.accumulate(value(tex(term), {"k": k}) for k in range(start, start + 6))
+    assert all(abs(s - value(tex(formula), {"n": n})) < 1e-9 for n, s in zip(range(start, 99), sums)) == works
+    assert run(f"induction({term}, k, {start}, {formula})").text == str(works).lower()
+
+
+@pytest.mark.parametrize("line,word", [("equiv(p, e)", "take other ones"), ("negate(2x + 1)", "needs a statement"), ("minimize(p and q and r and s and a)", "at most 4 letters"), ("forall(n + 1, n, 1, 2)", "true or false for each number"),
+                                       ("forall(n > 0, n, 1, 9999)", "At most 5000"), ("forall(n > 0, 3, 1, 2)", "needs a letter"), ("induction(k, k, 1, k^2)", "one letter for the last number")])
+def test_logic_tools_say_what_went_wrong(line, word):
+    with pytest.raises(MathError, match=word):
+        run(line)
+
+
+def check_logic(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about logic, checked with truth tables from ``texlogic``, by trying, or by playing the game that is asked about."""
+    from . import texlogic as tl
+    from .texmath import value
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    parts = re.findall(r"\$`(.+?)`\$", prompt)
+    n = [int(v) for v in re.findall(r"\d+", prompt)]
+    letters, right = "pqr", choices[q["answer"]]
+    column = lambda tex: tl.column(tex, letters)  # noqa: E731
+
+    def only(good) -> None:
+        assert [k for k, tex in choices.items() if good(tex)] == [q["answer"]], (q, right)
+
+    def number(answer: int, base: int = 10) -> None:
+        only(lambda tex: int(tex, base) == answer)
+        assert asked and int(asked["accept"][0], base) == answer, (asked, answer)
+
+    def statement(good) -> None:
+        only(lambda tex: column(tex) == good)
+        if asked and "accept" in asked:
+            assert column(tl.typed(asked["accept"][0])) == good, asked
+
+    def formula(letter: str, good) -> None:
+        only(lambda tex: all(value(tex, {letter: k}) == good(k) for k in range(1, 8)))
+        assert asked and all(value(asked["accept"][0], {letter: k}) == good(k) for k in range(1, 8)), asked
+
+    if kind == "log-rows":
+        number(sum(column(parts[0])))
+    elif kind == "log-size":
+        number(sum(1 for _ in itertools.product("TF", repeat=n[0])))
+    elif kind == "log-which":
+        row = {x: said == "true" for x, said in re.findall(r"\$`(\w)`\$ is (true|false)", prompt)}
+        only(lambda tex: tl.holds(tex, row))
+    elif kind == "log-column":
+        shown = [x == "T" for x in re.search(r"column ((?:[TF], ){3}[TF])", prompt)[1].split(", ")]
+        only(lambda tex: tl.column(tex, "pq") == shown)
+        assert asked and tl.column(tl.typed(asked["accept"][0]), "pq") == shown
+    elif kind == "log-binary":
+        number(sum(int(x, 2) for x in parts[0].split(" + ")), 2)
+    elif kind == "log-island":
+        knights = {"both knaves": lambda a, b: a + b == 0, "At least one of us is a knave": lambda a, b: a + b < 2, "same kind": lambda a, b: a + b != 1, "different kinds": lambda a, b: a + b == 1, "Exactly one": lambda a, b: a + b == 1,
+                   "\"The other one is a knave": lambda a, b: b == 0, "\"The other one is a knight": lambda a, b: b == 1, "I'm a knave, or": lambda a, b: a <= b, "I'm a knight, and": lambda a, b: a > b}
+        one, two = (next(rule for words, rule in knights.items() if words in said) for said in re.findall(r"says: (\"[^\"]+)", prompt))
+        fits = [(a, b) for a in (0, 1) for b in (0, 1) if one(a, b) == a and two(b, a) == b]
+        assert len(fits) == 1
+        only(lambda text: tuple(int(x == "knight") for x in re.findall(r"knight|knave", text)) == fits[0])
+    elif kind == "log-fits":
+        number(sum(a and b for a, b in zip(column(parts[3]), column(parts[4]))))
+    elif kind in ("log-negate", "log-arrow"):
+        statement(column(parts[0]))
+        assert not re.search(r"\\to|\\neg\s*\(|\\neg\s*\\neg", right) and asked["form"] == "inside"
+    elif kind == "log-outside":
+        letter = next(x for x in "xyn" if x in parts[0])
+        plain = lambda tex: re.sub(r"\\text\{ or \}", "or", tex).replace(r"\le", "<=").replace(r"\ge", ">=")  # noqa: E731
+        good = lambda tex: all(eval(plain(tex), {letter: x / 2}) != eval(plain(parts[0]), {letter: x / 2}) for x in range(-40, 41))  # noqa: E731
+        only(good)
+        assert good(asked["accept"][0])
+    elif kind == "log-relative":
+        start, end = parts[0].split(r" \to ")
+        turned = lambda x: x.removeprefix(r"\neg ") if x[0] == "\\" else rf"\neg {x}"  # noqa: E731
+        only(lambda tex: tex == {"converse": rf"{end} \to {start}", "inverse": rf"{turned(start)} \to {turned(end)}", "contrapositive": rf"{turned(end)} \to {turned(start)}"}[prompt.split()[2]])
+        assert tl.same(right, parts[0]) == ("contrapositive" in prompt)
+    elif kind == "log-short":
+        statement(column(parts[0]))
+        assert len(tl.tokens(right)) < len(tl.tokens(parts[0]))
+    elif kind == "log-argument":
+        left = [row for row in tl.rows(letters) if all(tl.holds(p, row) for p in parts)]
+        assert left
+        only(lambda tex: all(tl.holds(tex, row) for row in left))
+    elif kind == "log-example":
+        a, b = parts[0].split("=")
+        found = [k for k in range(1, 400) if value(a, {"n": k}) == value(b, {"n": k})]
+        assert len(found) == 1
+        number(found[0])
+    elif kind == "log-break":
+        a, b = parts[0].split("<")
+        number(next(k for k in range(1, 400) if value(a, {"n": k}) >= value(b, {"n": k})))
+    elif kind == "log-turn":
+        spaces = [range(-3, 4), (0,), (1,), (5,), (0, 1), (-1, 2), (3, 4, 9), range(10), (2, 3), (-2,), (9,), (4, 5), (0, 3), (1, 2, 6), (0, 7), (-9, 0, 9)]
+        do = {"<": lambda a, b: a < b, ">": lambda a, b: a > b, "=": lambda a, b: a == b, r"\le": lambda a, b: a <= b, r"\ge": lambda a, b: a >= b, r"\ne": lambda a, b: a != b}
+
+        def is_so(line: str, space) -> bool:
+            one, two, rest = re.fullmatch(r"\\(forall|exists) x \\, \\(forall|exists) y: (.+)", line).groups()
+            left, sign, k = rest.rsplit(" ", 2)
+            every = {"forall": all, "exists": any}
+            return every[one](every[two](do[sign](value(left, {"x": x, "y": y}), int(k)) for y in space) for x in space)
+        assert all(is_so(right, s) != is_so(parts[0], s) for s in spaces)
+        count = lambda line: re.findall("forall|exists", line)  # noqa: E731
+        only(lambda tex: all(a != b for a, b in zip(count(tex), count(parts[0]))) and tex.rsplit(" ", 2)[1] != parts[0].rsplit(" ", 2)[1])
+    elif kind == "log-inside":
+        whole, tail = parts[1].split("=")[0], int(parts[1].endswith("+ 1"))
+        formula("k", lambda k: (value(whole, {"n": value(parts[0].split("=")[1], {"k": k})}) - tail) / 2)
+    elif kind == "log-remainder":
+        found = {value(parts[1], {"n": n[1] * k + n[0]}) % n[1] for k in range(8)}
+        assert len(found) == 1
+        number(int(found.pop()))
+    elif kind == "log-socks":  # with the worst luck, everything is spread as evenly as possible
+        many, boxes = n[:2]
+        full, taken = [0] * boxes, 0
+        while max(full) < many:
+            full[taken % boxes] += 1
+            taken += 1
+        number(taken)
+    elif kind == "log-partners":
+        taken = []
+        for x in range(1, n[1] + 1):
+            taken += [x] * (n[2] - x not in taken)
+        number(len(taken) + 1)
+    elif kind in ("log-odds", "log-gauss"):
+        a, b, c, last = map(int, re.findall(r"\d+", parts[0]))
+        assert b - a == c - b
+        number(sum(range(a, last + 1, b - a)))
+    elif kind in ("log-next", "log-closed"):
+        first, last = parts[0].split(r"\ldots + ")
+        term = lambda k: value(last, {"n": k})  # noqa: E731
+        assert [int(x) for x in first.split(" + ") if x] == [term(k) for k in (1, 2, 3)]
+        formula("n", (lambda k: term(k + 1)) if kind == "log-next" else lambda k: sum(term(j) for j in range(1, k + 1)))
+    elif kind == "log-stamps":
+        a, b = n
+        number(max(set(range(200)) - {a * x + b * y for x in range(120) for y in range(120)}))
+    elif kind == "log-tiles":
+        tiles = lambda side: 4 * tiles(side // 2) + 1 if side > 1 else 0  # noqa: E731
+        number(tiles(n[0]))
+    elif kind == "log-breaks":
+        split = lambda a, b: 0 if a * b == 1 else 1 + (split(1, b) + split(a - 1, b) if a > 1 else split(1, 1) + split(1, b - 1))  # noqa: E731
+        number(split(1, n[0]) if "tournament" in prompt else split(*n))
+    elif kind == "log-subtract":
+        a, b = n
+        while a != b:
+            a, b = max(a, b) - min(a, b), min(a, b)
+        number(a)
+    elif kind == "log-reach":
+        start, step = n[:2]
+        only(lambda tex: int(tex) in range(start, 1000, step))
+    elif kind == "log-wipe":
+        board, extra = list(range(1, n[1] + 1)), {"plus": 1, "minus": -1}.get((re.search("plus|minus", prompt) or [""])[0], 0)
+        while len(board) > 1:
+            board.append(board.pop(0) + board.pop(-1) + extra)
+        number(board[0])
+    else:
+        raise AssertionError(f"nothing checks {kind} yet")
+
+
 def connection_answer(kind: str, prompt: str) -> Fraction | float:
     """The answer to a question about connections, found another way than in the question: from lists that fit the numbers, or by trying."""
     ask, tex = prompt.split("\n\n")
@@ -2530,6 +2731,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("prp-"):
             check_perpendicular(kind, q, asked)
+            continue
+        if kind.startswith("log-"):
+            check_logic(kind, q, asked)
             continue
         if kind.startswith("eig-"):
             check_eigen(kind, q, asked)

@@ -1,0 +1,824 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "logic-and-proofs",
+  "title": "Logic and proofs",
+  "description": "Statements, truth tables, arrows, De Morgan's rules, knights and knaves, circuits, for all and there is, valid arguments, five ways to prove something, and things that never change. You type every answer, and statements are compared by their truth tables.",
+  "tags": [
+    "discrete-math"
+  ],
+  "questions": [
+    {
+      "id": "say-ten",
+      "type": "command",
+      "prompt": "Is \"9 is a prime number\" a statement? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Statements",
+      "difficulty": "entry",
+      "explanation": "It's false, but it's a statement."
+    },
+    {
+      "id": "say-gap",
+      "type": "command",
+      "prompt": "Is $`x^2 = 9`$ a statement, as long as nobody says what $`x`$ is? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Statements",
+      "difficulty": "entry",
+      "explanation": "It has a gap."
+    },
+    {
+      "id": "say-more",
+      "type": "command",
+      "prompt": "What's the negation of $`x \\ge 7`$?",
+      "accept": [
+        "x < 7"
+      ],
+      "match": "math",
+      "category": "Statements",
+      "difficulty": "entry",
+      "explanation": "It has to cover everything else, and 7 itself doesn't belong to it."
+    },
+    {
+      "id": "say-twice",
+      "type": "command",
+      "prompt": "$`p`$ is true. How many of these are true: $`\\neg p`$, $`\\neg(\\neg p)`$, $`\\neg(\\neg(\\neg p))`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Statements",
+      "difficulty": "entry",
+      "explanation": "Two nots cancel each other."
+    },
+    {
+      "id": "table-four",
+      "type": "command",
+      "prompt": "How many rows does the truth table of a statement with 6 letters have?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "entry",
+      "explanation": "$`2^6`$"
+    },
+    {
+      "id": "table-and",
+      "type": "command",
+      "prompt": "In how many of 16 rows is $`p \\land q \\land r \\land s`$ true?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "entry",
+      "explanation": "All four have to be true."
+    },
+    {
+      "id": "table-or",
+      "type": "command",
+      "prompt": "In how many of 16 rows is $`p \\lor q \\lor r \\lor s`$ true?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "entry",
+      "explanation": "Only the row without any true letter is out."
+    },
+    {
+      "id": "table-mixed",
+      "type": "command",
+      "prompt": "In how many of 8 rows is $`p \\land (q \\lor r)`$ true?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "intermediate",
+      "explanation": "$`p`$ is true in 4 rows, and in one of them $`q`$ and $`r`$ are both false."
+    },
+    {
+      "id": "table-no-brackets",
+      "type": "command",
+      "prompt": "In how many of 8 rows is $`p \\lor q \\land r`$ true?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "intermediate",
+      "explanation": "$`p`$ is true in 4 rows. Then there's one more with $`q`$ and $`r`$."
+    },
+    {
+      "id": "table-xor",
+      "type": "command",
+      "prompt": "In how many of 8 rows is $`p \\oplus q \\oplus r`$ true?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "intermediate",
+      "explanation": "It's true if an odd number of the letters is true."
+    },
+    {
+      "id": "table-read",
+      "type": "command",
+      "prompt": "A statement with $`p`$ and $`q`$ is true only in the row where $`p`$ is false and $`q`$ is true. Which one is it? Type it with and, or, not.",
+      "accept": [
+        "not p and q"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "intermediate",
+      "explanation": "Describe the row with \"and\"."
+    },
+    {
+      "id": "table-out",
+      "type": "command",
+      "prompt": "A statement with $`p`$ and $`q`$ is false only in the row where both are false. Write it with one \"or\".",
+      "accept": [
+        "p or q"
+      ],
+      "match": "math",
+      "category": "And, or, not",
+      "difficulty": "advanced",
+      "explanation": "At least one has to be true."
+    },
+    {
+      "id": "arrow-rows",
+      "type": "command",
+      "prompt": "In how many of the 4 rows is $`p \\to q`$ true?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "If, then",
+      "difficulty": "entry",
+      "explanation": "It's only false from true to false."
+    },
+    {
+      "id": "arrow-contra",
+      "type": "command",
+      "prompt": "What's the contrapositive of $`p \\to \\neg q`$? Type $`->`$ for the arrow.",
+      "accept": [
+        "q -> not p"
+      ],
+      "match": "math",
+      "category": "If, then",
+      "difficulty": "entry",
+      "explanation": "Swap both ends and turn them over."
+    },
+    {
+      "id": "arrow-converse",
+      "type": "command",
+      "prompt": "What's the converse of $`\\neg p \\to q`$? Type $`->`$ for the arrow.",
+      "accept": [
+        "q -> not p"
+      ],
+      "match": "math",
+      "category": "If, then",
+      "difficulty": "entry",
+      "explanation": "Swap both ends."
+    },
+    {
+      "id": "arrow-inverse",
+      "type": "command",
+      "prompt": "What's the inverse of $`p \\to \\neg q`$? Type $`->`$ for the arrow.",
+      "accept": [
+        "not p -> q"
+      ],
+      "match": "math",
+      "category": "If, then",
+      "difficulty": "intermediate",
+      "explanation": "Turn both ends over and keep the order."
+    },
+    {
+      "id": "arrow-only-if",
+      "type": "command",
+      "prompt": "Write \"$`p`$ only if $`q`$\" with an arrow. Type $`->`$.",
+      "accept": [
+        "p -> q"
+      ],
+      "match": "math",
+      "category": "If, then",
+      "difficulty": "intermediate",
+      "explanation": "Without $`q`$, there's no $`p`$."
+    },
+    {
+      "id": "arrow-necessary",
+      "type": "command",
+      "prompt": "Write \"$`p`$ is necessary for $`q`$\" with an arrow. Type $`->`$.",
+      "accept": [
+        "q -> p"
+      ],
+      "match": "math",
+      "category": "If, then",
+      "difficulty": "intermediate",
+      "explanation": "If $`q`$ is true, $`p`$ can't be missing."
+    },
+    {
+      "id": "arrow-chain",
+      "type": "command",
+      "prompt": "In how many of 8 rows is $`(p \\to q) \\land (q \\to r)`$ true?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "If, then",
+      "difficulty": "intermediate",
+      "explanation": "Once a letter is true, all the ones after it are true. So the change comes at one of 4 places."
+    },
+    {
+      "id": "same-and",
+      "type": "command",
+      "prompt": "Write $`\\neg(p \\land \\neg q)`$ without a \"not\" in front of a bracket.",
+      "accept": [
+        "not p or q"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning",
+      "difficulty": "entry",
+      "explanation": "\"And\" becomes \"or\"."
+    },
+    {
+      "id": "same-or",
+      "type": "command",
+      "prompt": "Write $`\\neg(\\neg p \\lor q)`$ without a \"not\" in front of a bracket.",
+      "accept": [
+        "p and not q"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning",
+      "difficulty": "entry",
+      "explanation": "\"Or\" becomes \"and\"."
+    },
+    {
+      "id": "same-arrow",
+      "type": "command",
+      "prompt": "Write $`\\neg p \\to \\neg q`$ without an arrow. Type it with and, or, not.",
+      "accept": [
+        "p or not q"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning",
+      "difficulty": "entry",
+      "explanation": "The first part is false, or the second one is true."
+    },
+    {
+      "id": "same-broken",
+      "type": "command",
+      "prompt": "Write $`\\neg(\\neg p \\to q)`$ without an arrow, and with \"not\" only in front of letters.",
+      "accept": [
+        "not p and not q"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning",
+      "difficulty": "intermediate",
+      "explanation": "The first part is true, and the second one isn't."
+    },
+    {
+      "id": "same-long",
+      "type": "command",
+      "prompt": "Write $`\\neg(p \\land (q \\to r))`$ without an arrow, and with \"not\" only in front of letters.",
+      "accept": [
+        "not p or (q and not r)"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Same meaning",
+      "difficulty": "advanced",
+      "explanation": "$`\\neg p \\lor \\neg(q \\to r)`$, and an arrow breaks if $`q`$ is true and $`r`$ is false."
+    },
+    {
+      "id": "same-short",
+      "type": "command",
+      "prompt": "What's the shortest way to write $`(p \\lor q) \\land (p \\lor \\neg q)`$?",
+      "accept": [
+        "p"
+      ],
+      "match": "math",
+      "category": "Same meaning",
+      "difficulty": "intermediate",
+      "explanation": "$`q`$ doesn't matter."
+    },
+    {
+      "id": "same-between",
+      "type": "command",
+      "prompt": "What's the opposite of $`-1 \\le x \\le 4`$?",
+      "accept": [
+        "x < -1 or x > 4"
+      ],
+      "match": "math",
+      "category": "Same meaning",
+      "difficulty": "entry",
+      "explanation": "The \"and\" becomes an \"or\", and the ends don't count any more."
+    },
+    {
+      "id": "same-outside",
+      "type": "command",
+      "prompt": "What's the opposite of $`x < 2`$ or $`x > 9`$?",
+      "accept": [
+        "2 <= x <= 9"
+      ],
+      "match": "math",
+      "category": "Same meaning",
+      "difficulty": "intermediate",
+      "explanation": "Neither of the two, so $`x \\ge 2`$ and $`x \\le 9`$."
+    },
+    {
+      "id": "knight-formula",
+      "type": "command",
+      "prompt": "$`a`$ means \"Ada is a knight\", and $`b`$ means \"Ben is a knight\". Ada says: \"Ben is a knave.\" Write this as a statement. Type $`<->`$ for the double arrow.",
+      "accept": [
+        "a <-> not b"
+      ],
+      "match": "math",
+      "category": "Knights and knaves",
+      "difficulty": "entry",
+      "explanation": "She's a knight exactly if what she says is true."
+    },
+    {
+      "id": "knight-two",
+      "type": "command",
+      "prompt": "Ada says: \"Ben is a knave.\" Ben says: \"We are both knaves.\" How many knights are there?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Knights and knaves",
+      "difficulty": "intermediate",
+      "explanation": "No knight can say Ben's sentence, so Ben is a knave. Then Ada tells the truth."
+    },
+    {
+      "id": "knight-three",
+      "type": "command",
+      "prompt": "Ada says: \"Ben and Cleo are both knaves.\" Ben says: \"Ada is a knave.\" Cleo says: \"Ben is a knave.\" How many knights are there?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Knights and knaves",
+      "difficulty": "advanced",
+      "explanation": "If Ada were a knight, Cleo would be a knave, but Cleo's sentence would be true. So Ada is a knave, Ben is a knight, and Cleo is a knave."
+    },
+    {
+      "id": "knight-nothing",
+      "type": "command",
+      "prompt": "Ada says: \"I'm a knight.\" How many cases fit, if there's only Ada?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Knights and knaves",
+      "difficulty": "intermediate",
+      "explanation": "Knights and knaves can both say that, so you learn nothing."
+    },
+    {
+      "id": "wire-add",
+      "type": "command",
+      "prompt": "What's $`1101 + 111`$ in binary?",
+      "accept": [
+        "10100"
+      ],
+      "match": "math",
+      "category": "Logic in wires",
+      "difficulty": "entry",
+      "explanation": "13 + 7 = 20"
+    },
+    {
+      "id": "wire-carry",
+      "type": "command",
+      "prompt": "An adder gets the digits $`a = 1`$, $`b = 0`$ and the carry $`c = 1`$. Which digit does it write down?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Logic in wires",
+      "difficulty": "entry",
+      "explanation": "The sum is 10 in binary, so it writes 0 and carries 1."
+    },
+    {
+      "id": "wire-equal",
+      "type": "command",
+      "prompt": "A light should be on if both switches $`a`$ and $`b`$ are in different positions. Write it with and, or, not.",
+      "accept": [
+        "a and not b or not a and b"
+      ],
+      "match": "math",
+      "form": "inside",
+      "category": "Logic in wires",
+      "difficulty": "intermediate",
+      "explanation": "Describe the two rows and join them with \"or\"."
+    },
+    {
+      "id": "wire-merge",
+      "type": "command",
+      "prompt": "Make this as short as possible: $`(a \\land b \\land \\neg c) \\lor (a \\land \\neg b \\land \\neg c)`$",
+      "accept": [
+        "a and not c"
+      ],
+      "match": "math",
+      "category": "Logic in wires",
+      "difficulty": "intermediate",
+      "explanation": "Both rows differ only in $`b`$."
+    },
+    {
+      "id": "wire-tables",
+      "type": "command",
+      "prompt": "How many different columns can a truth table with 2 letters have?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Logic in wires",
+      "difficulty": "advanced",
+      "explanation": "Each of the 4 rows is T or F, so it's $`2^4`$."
+    },
+    {
+      "id": "all-break",
+      "type": "command",
+      "prompt": "\"$`n^2 + n + 11`$ is prime for all whole numbers $`n \\ge 0`$.\" What's the smallest counterexample?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "$`100 + 10 + 11 = 121 = 11 \\cdot 11`$"
+    },
+    {
+      "id": "all-find",
+      "type": "command",
+      "prompt": "There is a positive whole number with $`n^2 = n + 72`$. Which one?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "entry",
+      "explanation": "$`81 = 9 + 72`$"
+    },
+    {
+      "id": "all-square",
+      "type": "command",
+      "prompt": "\"$`2^n \\ge n^2`$ for all whole numbers $`n \\ge 0`$.\" What's the only counterexample?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "$`8 < 9`$"
+    },
+    {
+      "id": "all-order",
+      "type": "command",
+      "prompt": "The letters stand for real numbers. Is $`\\exists y \\, \\forall x: x + y = x`$ true? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "Take $`y = 0`$."
+    },
+    {
+      "id": "all-order-back",
+      "type": "command",
+      "prompt": "The letters stand for real numbers. Is $`\\exists y \\, \\forall x: y > x`$ true? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "There's no number that is larger than all."
+    },
+    {
+      "id": "all-empty",
+      "type": "command",
+      "prompt": "\"All even prime numbers above 5 end in 1.\" Is that true? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "For all, there is",
+      "difficulty": "intermediate",
+      "explanation": "There are none, so nothing can break it."
+    },
+    {
+      "id": "so-ponens",
+      "type": "command",
+      "prompt": "$`p \\to q`$ and $`\\neg q`$. Does $`\\neg p`$ follow? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Arguments",
+      "difficulty": "entry",
+      "explanation": "If $`p`$ were true, $`q`$ would be, too."
+    },
+    {
+      "id": "so-back",
+      "type": "command",
+      "prompt": "$`p \\to q`$ and $`q`$. Does $`p`$ follow? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Arguments",
+      "difficulty": "entry",
+      "explanation": "$`q`$ can be true for another reason."
+    },
+    {
+      "id": "so-either",
+      "type": "command",
+      "prompt": "$`p \\lor q`$ and $`p`$. Does $`\\neg q`$ follow? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Arguments",
+      "difficulty": "intermediate",
+      "explanation": "Both can be true."
+    },
+    {
+      "id": "so-chain",
+      "type": "command",
+      "prompt": "$`p \\to \\neg q`$ and $`r \\to q`$. Which arrow leads from $`p`$ to $`r`$? Type $`->`$.",
+      "accept": [
+        "p -> not r"
+      ],
+      "match": "math",
+      "category": "Arguments",
+      "difficulty": "intermediate",
+      "explanation": "Turn the second arrow around: $`\\neg q \\to \\neg r`$. Then the two make a chain."
+    },
+    {
+      "id": "proof-odd",
+      "type": "command",
+      "prompt": "$`n = 2k + 1`$. Then $`n^2 - 1 = 4 \\cdot (\\ldots)`$. What's in the brackets?",
+      "accept": [
+        "k^2 + k"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "$`4k^2 + 4k + 1 - 1`$"
+    },
+    {
+      "id": "proof-three",
+      "type": "command",
+      "prompt": "$`n`$ leaves the rest 2 when you divide it by 3, so $`n = 3k + 2`$. Then $`n^2 - 1 = 3 \\cdot (\\ldots)`$. What's in the brackets?",
+      "accept": [
+        "3k^2 + 4k + 1"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "$`9k^2 + 12k + 4 - 1`$"
+    },
+    {
+      "id": "proof-row",
+      "type": "command",
+      "prompt": "Five whole numbers in a row start with $`n`$. Their sum is $`5 \\cdot (\\ldots)`$. What's in the brackets?",
+      "accept": [
+        "n + 2"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "It's five times the middle one."
+    },
+    {
+      "id": "proof-pigeons",
+      "type": "command",
+      "prompt": "How many cards do you have to take from a deck with 4 suits to be sure of three cards of the same suit?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "entry",
+      "explanation": "With 8, there could be two of each suit."
+    },
+    {
+      "id": "proof-week",
+      "type": "command",
+      "prompt": "30 people are in a room. How many of them have their birthday on the same day of the week, at least? Give the largest number that is certain.",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "With only 4 on each day, there would be at most 28 people."
+    },
+    {
+      "id": "proof-pairs",
+      "type": "command",
+      "prompt": "How many different numbers from 1 to 30 do you have to take until two of them have the difference 15 for sure?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "The boxes are the 15 pairs $`(1, 16)`$, $`(2, 17)`$ and so on."
+    },
+    {
+      "id": "proof-euclid",
+      "type": "command",
+      "prompt": "What's the smallest prime factor of $`2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 17 + 1`$?",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "$`510511 = 19 \\cdot 97 \\cdot 277`$, and none of them was on the list."
+    },
+    {
+      "id": "proof-rest",
+      "type": "command",
+      "prompt": "$`n`$ leaves the rest 3 when you divide it by 8. What rest does $`n^2`$ leave?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Proofs",
+      "difficulty": "intermediate",
+      "explanation": "$`9 = 8 + 1`$"
+    },
+    {
+      "id": "fall-odd",
+      "type": "command",
+      "prompt": "What do the first 25 odd numbers add up to?",
+      "accept": [
+        "625"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "entry",
+      "explanation": "$`25^2`$"
+    },
+    {
+      "id": "fall-sum",
+      "type": "command",
+      "prompt": "What's $`1 + 2 + 3 + \\ldots + 200`$?",
+      "accept": [
+        "20100"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{200 \\cdot 201}{2}`$"
+    },
+    {
+      "id": "fall-next",
+      "type": "command",
+      "prompt": "You prove a formula for $`2 + 5 + 8 + \\ldots + (3n - 1)`$. What do you add in the induction step?",
+      "accept": [
+        "3n + 2"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "intermediate",
+      "explanation": "Put $`n + 1`$ into $`3n - 1`$."
+    },
+    {
+      "id": "fall-formula",
+      "type": "command",
+      "prompt": "What's $`2 + 5 + 8 + \\ldots + (3n - 1)`$ as a formula with $`n`$?",
+      "accept": [
+        "n(3n + 1)/2"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "advanced",
+      "explanation": "$`3 \\cdot \\frac{n(n + 1)}{2} - n`$"
+    },
+    {
+      "id": "fall-powers",
+      "type": "command",
+      "prompt": "What's $`1 + 3 + 9 + \\ldots + 3^n`$ as a formula with $`n`$?",
+      "accept": [
+        "(3^(n + 1) - 1)/2"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "intermediate",
+      "explanation": "For $`n = 1`$ it's 4, and for $`n = 2`$ it's 13."
+    },
+    {
+      "id": "fall-stamps",
+      "type": "command",
+      "prompt": "You have 4-cent and 7-cent stamps. What's the largest amount that you can't pay?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "intermediate",
+      "explanation": "18, 19, 20 and 21 all work, and from there on you add 4."
+    },
+    {
+      "id": "fall-start",
+      "type": "command",
+      "prompt": "$`n! > 3^n`$ is right from some whole number on. Which one is it?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "intermediate",
+      "explanation": "$`5040 > 2187`$, but $`720 < 729`$."
+    },
+    {
+      "id": "fall-tiles",
+      "type": "command",
+      "prompt": "How many L-shaped tiles of three squares cover a board of 16 × 16 with one square missing?",
+      "accept": [
+        "85"
+      ],
+      "match": "math",
+      "category": "Induction",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{256 - 1}{3}`$"
+    },
+    {
+      "id": "keep-breaks",
+      "type": "command",
+      "prompt": "A bar of chocolate has 5 × 8 pieces. How many breaks until all are single?",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "Invariants",
+      "difficulty": "entry",
+      "explanation": "Each break makes one part more, from 1 to 40."
+    },
+    {
+      "id": "keep-knockout",
+      "type": "command",
+      "prompt": "128 players are in a tournament. Whoever loses is out. How many games are played?",
+      "accept": [
+        "127"
+      ],
+      "match": "math",
+      "category": "Invariants",
+      "difficulty": "entry",
+      "explanation": "Each game throws out one player."
+    },
+    {
+      "id": "keep-cups",
+      "type": "command",
+      "prompt": "Five cups stand upside down. In each move, you turn over exactly two. Can all of them stand upright? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Invariants",
+      "difficulty": "intermediate",
+      "explanation": "The number of upright cups stays even."
+    },
+    {
+      "id": "keep-reach",
+      "type": "command",
+      "prompt": "You start at 4. Each move adds 9 or takes 9 away. Can you reach 1000? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Invariants",
+      "difficulty": "intermediate",
+      "explanation": "4 leaves the rest 4, and 1000 leaves the rest 1."
+    },
+    {
+      "id": "keep-euclid",
+      "type": "command",
+      "prompt": "Start with $`(84, 30)`$. Take the smaller number away from the larger one, until both are the same. Which number is that?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Invariants",
+      "difficulty": "entry",
+      "explanation": "It's their greatest common divisor."
+    },
+    {
+      "id": "keep-product",
+      "type": "command",
+      "prompt": "The numbers 1, 2 and 3 are on a board. In each move, you wipe out two numbers $`a`$ and $`b`$, and write down $`ab + a + b`$. What's left at the end?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Invariants",
+      "difficulty": "advanced",
+      "explanation": "$`(a + 1)(b + 1)`$ is $`ab + a + b + 1`$. So add 1 to each number and multiply: this product never changes. It's $`2 \\cdot 3 \\cdot 4 = 24`$, so 23 is left."
+    }
+  ]
+}

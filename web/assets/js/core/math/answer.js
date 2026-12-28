@@ -29,6 +29,7 @@ import {
   treeOf,
   walk,
 } from './expr.js';
+import { LOGIC, isInside, isLogic, sameStatement } from './logic.js';
 import { parse, same } from './syntax.js';
 import { INVERSE } from './trig.js';
 
@@ -535,6 +536,7 @@ export function inForm(t, form) {
   if (form === 'split') return isSplit(t) && (['group', 'seq', 'or'].includes(t[0]) || isApart(t));
   if (form === 'joined') return isJoined(t);
   if (form === 'general') return terms(t).some((x) => same(x, ['sym', 'C']));
+  if (form === 'inside') return isInside(t);
   return form !== 'factored' || isFactored(t);
 }
 
@@ -562,6 +564,11 @@ function general(got, want) {
   return letters(diff(a, extra[0])).length ? 'wrong' : 'right';
 }
 
+const hasLogic = (t) => LOGIC.includes(t[0]) && (t[0] !== 'or' || t.slice(1).some(hasLogic));
+
+/** Whether two answers are compared as statements that are true or false. `a or b` alone is a choice of two values. */
+const isStatement = (got, want) => isLogic(got) && isLogic(want) && (hasLogic(got) || hasLogic(want));
+
 /** `right`, `form` or `wrong`. Throws a MathSyntaxError when `typed` can't be read. */
 export function checkAnswer(typed, accepted, form = 'any', tolerance = 0) {
   const want = parse(unnamed(accepted));
@@ -569,6 +576,10 @@ export function checkAnswer(typed, accepted, form = 'any', tolerance = 0) {
   if (!hasCapital(want)) got = lower(got);
   try {
     if (form === 'general') return general(got, want);
+    if (isStatement(got, want)) {
+      if (!sameStatement(got, want)) return 'wrong';
+      return inForm(got, form) ? 'right' : 'form';
+    }
     if (!matches(read(got), read(want), tolerance)) return 'wrong';
     return inForm(got, form) ? 'right' : 'form';
   } catch (err) {
@@ -603,13 +614,14 @@ const NOT_YET = {
   split: 'can still be taken apart',
   joined: 'is not written as one function',
   general: 'needs + C',
+  inside: 'has a not in front of a bracket, or an arrow',
 };
 
 /** Why an accepted answer can't be used in a question, or null. The same words in Python and JavaScript. */
 export function answerProblem(accepted, form = 'any') {
   try {
     const t = parse(unnamed(accepted));
-    read(t);
+    if (!(hasLogic(t) && isLogic(t))) read(t);
     return inForm(t, form) ? null : NOT_YET[form];
   } catch (err) {
     onlyThese(err, MathError);

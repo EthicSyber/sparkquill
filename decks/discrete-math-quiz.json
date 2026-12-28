@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "discrete-math-quiz",
+  "title": "Discrete math and number theory: lesson quiz",
+  "description": "One short quiz per written lesson of the Discrete math and number theory from the ground up track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "discrete-math"
+  ],
+  "questions": [
+    {
+      "id": "dm00-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these is a statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Is 10 a prime number?"
+        },
+        {
+          "id": "B",
+          "text": "10 is a prime number."
+        },
+        {
+          "id": "C",
+          "text": "Please count to 10."
+        },
+        {
+          "id": "D",
+          "text": "$`x > 10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM0: True or false",
+      "explanation": "It's false, and that's fine. The others are a question, a request, and a sentence with a gap."
+    },
+    {
+      "id": "dm00-q2",
+      "type": "multiple-choice",
+      "prompt": "How does $`x > 3`$ become a statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You say which number $`x`$ is, or for which $`x`$ it's meant"
+        },
+        {
+          "id": "B",
+          "text": "You find out that it's true for most numbers"
+        },
+        {
+          "id": "C",
+          "text": "You turn it into an equation with $`x = 3`$"
+        },
+        {
+          "id": "D",
+          "text": "You write it as a question"
+        }
+      ],
+      "answer": "A",
+      "category": "DM0: True or false",
+      "explanation": "As long as $`x`$ has no value, it's neither true nor false."
+    },
+    {
+      "id": "dm00-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the negation of \"All the lights are on\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the lights are off"
+        },
+        {
+          "id": "B",
+          "text": "Most of the lights are off"
+        },
+        {
+          "id": "C",
+          "text": "At least one light is off"
+        },
+        {
+          "id": "D",
+          "text": "No light can be switched on"
+        }
+      ],
+      "answer": "C",
+      "category": "DM0: True or false",
+      "explanation": "The negation covers everything else, so one dark light is enough."
+    },
+    {
+      "id": "dm00-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is \"The cat is white\" not the negation of \"The cat is black\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cats can't be seen in the dark"
+        },
+        {
+          "id": "B",
+          "text": "Both are true for some cat"
+        },
+        {
+          "id": "C",
+          "text": "A gray cat makes both of them false"
+        },
+        {
+          "id": "D",
+          "text": "A negation has to contain a number"
+        }
+      ],
+      "answer": "C",
+      "category": "DM0: True or false",
+      "explanation": "Of a statement and its negation, exactly one is true."
+    },
+    {
+      "id": "dm01-q1",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ and $`q`$ are both true. What about $`p \\lor q`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's false, because \"or\" means exactly one"
+        },
+        {
+          "id": "B",
+          "text": "It's true, because \"or\" needs at least one"
+        },
+        {
+          "id": "C",
+          "text": "It depends on which one comes first"
+        },
+        {
+          "id": "D",
+          "text": "It's neither true nor false"
+        }
+      ],
+      "answer": "B",
+      "category": "DM1: And, or, not",
+      "explanation": "If you mean only one of them, that's the exclusive or."
+    },
+    {
+      "id": "dm01-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does each new letter double a truth table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each letter needs a row for its name"
+        },
+        {
+          "id": "B",
+          "text": "You have to write each row twice to check it"
+        },
+        {
+          "id": "C",
+          "text": "It can be true or false in every case you already have"
+        },
+        {
+          "id": "D",
+          "text": "The table needs one more column on both sides"
+        }
+      ],
+      "answer": "C",
+      "category": "DM1: And, or, not",
+      "explanation": "With $`n`$ letters, there are $`2^n`$ rows."
+    },
+    {
+      "id": "dm01-q3",
+      "type": "multiple-choice",
+      "prompt": "What's a tautology?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A statement that is true in every row"
+        },
+        {
+          "id": "B",
+          "text": "A statement that is false in every row"
+        },
+        {
+          "id": "C",
+          "text": "A statement that says the opposite of another one"
+        },
+        {
+          "id": "D",
+          "text": "A statement with only one letter"
+        }
+      ],
+      "answer": "A",
+      "category": "DM1: And, or, not",
+      "explanation": "Such as $`p \\lor \\neg p`$. It's always true, so it tells you nothing."
+    },
+    {
+      "id": "dm01-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\neg p \\lor q \\land r`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\neg(p \\lor (q \\land r))`$"
+        },
+        {
+          "id": "B",
+          "text": "$`((\\neg p) \\lor q) \\land r`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\neg((p \\lor q) \\land r)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(\\neg p) \\lor (q \\land r)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM1: And, or, not",
+      "explanation": "First \"not\", then \"and\", then \"or\"."
+    },
+    {
+      "id": "dm02-q1",
+      "type": "multiple-choice",
+      "prompt": "When is $`p \\to q`$ false?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whenever $`p`$ is false"
+        },
+        {
+          "id": "B",
+          "text": "Whenever $`q`$ is false"
+        },
+        {
+          "id": "C",
+          "text": "Only if both are false"
+        },
+        {
+          "id": "D",
+          "text": "Only if $`p`$ is true and $`q`$ is false"
+        }
+      ],
+      "answer": "D",
+      "category": "DM2: If, then",
+      "explanation": "That's the one way to break the promise."
+    },
+    {
+      "id": "dm02-q2",
+      "type": "multiple-choice",
+      "prompt": "\"If 2 is odd, then I'm a teapot.\" What about this sentence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's true, because 2 isn't odd"
+        },
+        {
+          "id": "B",
+          "text": "It's false, because you're no teapot"
+        },
+        {
+          "id": "C",
+          "text": "It isn't a statement"
+        },
+        {
+          "id": "D",
+          "text": "Nobody can know"
+        }
+      ],
+      "answer": "A",
+      "category": "DM2: If, then",
+      "explanation": "If the first part is false, the promise was never tested."
+    },
+    {
+      "id": "dm02-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one means the same as $`p \\to q`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The contrapositive, $`\\neg q \\to \\neg p`$"
+        },
+        {
+          "id": "B",
+          "text": "The converse, $`q \\to p`$"
+        },
+        {
+          "id": "C",
+          "text": "The inverse, $`\\neg p \\to \\neg q`$"
+        },
+        {
+          "id": "D",
+          "text": "All three of them"
+        }
+      ],
+      "answer": "A",
+      "category": "DM2: If, then",
+      "explanation": "The converse and the inverse mean the same as each other, but not the same as the arrow."
+    },
+    {
+      "id": "dm02-q4",
+      "type": "multiple-choice",
+      "prompt": "What does \"$`p`$ is necessary for $`q`$\" say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p \\to q`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p \\leftrightarrow q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`q \\to p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\land q`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM2: If, then",
+      "explanation": "Without $`p`$, there's no $`q`$. So if $`q`$ is true, $`p`$ has to be, too."
+    },
+    {
+      "id": "dm03-q1",
+      "type": "multiple-choice",
+      "prompt": "When are two statements equivalent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They use the same letters"
+        },
+        {
+          "id": "B",
+          "text": "They're both true in the first row"
+        },
+        {
+          "id": "C",
+          "text": "They have the same number of signs"
+        },
+        {
+          "id": "D",
+          "text": "They agree in every row of the table"
+        }
+      ],
+      "answer": "D",
+      "category": "DM3: Same meaning, other words",
+      "explanation": "Then one can replace the other everywhere."
+    },
+    {
+      "id": "dm03-q2",
+      "type": "multiple-choice",
+      "prompt": "What does \"not\" do on its way into a bracket?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns every part around and swaps \"and\" with \"or\""
+        },
+        {
+          "id": "B",
+          "text": "It turns only the first part around"
+        },
+        {
+          "id": "C",
+          "text": "It turns every part around and leaves \"and\" as it is"
+        },
+        {
+          "id": "D",
+          "text": "It disappears as soon as it's inside"
+        }
+      ],
+      "answer": "A",
+      "category": "DM3: Same meaning, other words",
+      "explanation": "Those are De Morgan's rules."
+    },
+    {
+      "id": "dm03-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of \"If it rains, we stay home\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it doesn't rain, we don't stay home"
+        },
+        {
+          "id": "B",
+          "text": "If it rains, we don't stay home"
+        },
+        {
+          "id": "C",
+          "text": "It rains, and we don't stay home"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't rain, and we stay home"
+        }
+      ],
+      "answer": "C",
+      "category": "DM3: Same meaning, other words",
+      "explanation": "To break a promise, the first part has to be true and the second one false."
+    },
+    {
+      "id": "dm03-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`p \\land (p \\lor q)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`q`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p \\land q`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p \\lor q`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM3: Same meaning, other words",
+      "explanation": "If $`p`$ is true, the bracket is true as well, so it adds nothing."
+    },
+    {
+      "id": "dm04-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you write \"Ada says $`S`$\", if $`a`$ means that she's a knight?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a \\to S`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a \\land S`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a \\leftrightarrow S`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\neg a \\lor \\neg S`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM4: Who tells the truth?",
+      "explanation": "A knight's sentence is true, and a knave's sentence is false. So both always agree."
+    },
+    {
+      "id": "dm04-q2",
+      "type": "multiple-choice",
+      "prompt": "Who on the island can say \"I'm a knave\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody"
+        },
+        {
+          "id": "B",
+          "text": "Only knights"
+        },
+        {
+          "id": "C",
+          "text": "Only knaves"
+        },
+        {
+          "id": "D",
+          "text": "Everybody"
+        }
+      ],
+      "answer": "A",
+      "category": "DM4: Who tells the truth?",
+      "explanation": "A knight would lie, and a knave would tell the truth."
+    },
+    {
+      "id": "dm04-q3",
+      "type": "multiple-choice",
+      "prompt": "A puzzle has two rows that fit. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can't find out which of the two is right"
+        },
+        {
+          "id": "B",
+          "text": "There's a mistake in the table"
+        },
+        {
+          "id": "C",
+          "text": "Everybody is lying"
+        },
+        {
+          "id": "D",
+          "text": "The puzzle has no solution"
+        }
+      ],
+      "answer": "A",
+      "category": "DM4: Who tells the truth?",
+      "explanation": "The sentences don't say enough."
+    },
+    {
+      "id": "dm04-q4",
+      "type": "multiple-choice",
+      "prompt": "What does \"satisfiable\" mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At least one row is true"
+        },
+        {
+          "id": "B",
+          "text": "All of the rows are true"
+        },
+        {
+          "id": "C",
+          "text": "Exactly one row is true"
+        },
+        {
+          "id": "D",
+          "text": "None of the rows is true"
+        }
+      ],
+      "answer": "A",
+      "category": "DM4: Who tells the truth?",
+      "explanation": "Finding such a row is the question behind timetables, train plans and sudokus."
+    },
+    {
+      "id": "dm05-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get a statement from any truth table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Describe each true row with \"or\", and join them with \"not\""
+        },
+        {
+          "id": "B",
+          "text": "Describe each true row with \"and\", and join them with \"or\""
+        },
+        {
+          "id": "C",
+          "text": "Count the true rows and write an arrow for each one"
+        },
+        {
+          "id": "D",
+          "text": "Take the letters of the last row"
+        }
+      ],
+      "answer": "B",
+      "category": "DM5: Logic in wires",
+      "explanation": "That's the disjunctive normal form."
+    },
+    {
+      "id": "dm05-q2",
+      "type": "multiple-choice",
+      "prompt": "Which gates add two binary digits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "AND for the carry, and XOR for the digit"
+        },
+        {
+          "id": "B",
+          "text": "OR for the carry, and AND for the digit"
+        },
+        {
+          "id": "C",
+          "text": "NAND for both of them"
+        },
+        {
+          "id": "D",
+          "text": "XOR for the carry, and OR for the digit"
+        }
+      ],
+      "answer": "A",
+      "category": "DM5: Logic in wires",
+      "explanation": "Only $`1 + 1`$ has a carry, and there the digit is 0."
+    },
+    {
+      "id": "dm05-q3",
+      "type": "multiple-choice",
+      "prompt": "Two true rows differ only in $`c`$. What can you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Leave out both rows"
+        },
+        {
+          "id": "B",
+          "text": "Leave out $`c`$, and use one bracket for both"
+        },
+        {
+          "id": "C",
+          "text": "Build one more gate for $`c`$"
+        },
+        {
+          "id": "D",
+          "text": "Turn $`c`$ around in both rows"
+        }
+      ],
+      "answer": "B",
+      "category": "DM5: Logic in wires",
+      "explanation": "The statement is true there whatever $`c`$ is."
+    },
+    {
+      "id": "dm05-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a factory like NAND gates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They need no power at all"
+        },
+        {
+          "id": "B",
+          "text": "They're the only gates with two inputs"
+        },
+        {
+          "id": "C",
+          "text": "You can build everything from them alone"
+        },
+        {
+          "id": "D",
+          "text": "They can store numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "DM5: Logic in wires",
+      "explanation": "With them, you get \"not\", and then \"and\" and \"or\"."
+    },
+    {
+      "id": "dm06-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you need to show that \"for all\" is false?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One counterexample"
+        },
+        {
+          "id": "B",
+          "text": "A proof for every number"
+        },
+        {
+          "id": "C",
+          "text": "More than half of the numbers"
+        },
+        {
+          "id": "D",
+          "text": "An example where it's true"
+        }
+      ],
+      "answer": "A",
+      "category": "DM6: For all, there is",
+      "explanation": "One is enough, and it doesn't matter how you found it."
+    },
+    {
+      "id": "dm06-q2",
+      "type": "multiple-choice",
+      "prompt": "A claim is true for the first million numbers. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing about the next number"
+        },
+        {
+          "id": "B",
+          "text": "It's true for all numbers"
+        },
+        {
+          "id": "C",
+          "text": "It's true for nearly all numbers"
+        },
+        {
+          "id": "D",
+          "text": "It can only fail for negative numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "DM6: For all, there is",
+      "explanation": "Only a proof covers infinitely many numbers."
+    },
+    {
+      "id": "dm06-q3",
+      "type": "multiple-choice",
+      "prompt": "\"All my elephants are pink\", and I have no elephants. What about this sentence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's true, because nobody can show a counterexample"
+        },
+        {
+          "id": "B",
+          "text": "It's false, because no elephant is pink"
+        },
+        {
+          "id": "C",
+          "text": "It's neither true nor false"
+        },
+        {
+          "id": "D",
+          "text": "It's true only if I buy a pink one"
+        }
+      ],
+      "answer": "A",
+      "category": "DM6: For all, there is",
+      "explanation": "\"For all\" goes with an arrow, and an arrow with a false first part is true."
+    },
+    {
+      "id": "dm06-q4",
+      "type": "multiple-choice",
+      "prompt": "Which word goes with \"there is\": \"and\" or an arrow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An arrow: if it's a bird, then it can't fly"
+        },
+        {
+          "id": "B",
+          "text": "Both mean the same"
+        },
+        {
+          "id": "C",
+          "text": "\"And\": there is a bird, and it can't fly"
+        },
+        {
+          "id": "D",
+          "text": "Neither of them"
+        }
+      ],
+      "answer": "C",
+      "category": "DM6: For all, there is",
+      "explanation": "With an arrow, every stone would be an example."
+    },
+    {
+      "id": "dm07-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\neg(\\forall x: P(x))`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\forall x: \\neg P(x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\neg(\\exists x: P(x))`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\exists x: \\neg P(x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\exists x: P(x)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM7: Turn it around",
+      "explanation": "Not everybody does it, so there's somebody who doesn't."
+    },
+    {
+      "id": "dm07-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\forall x \\, \\exists y: y > x`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a number that is larger than all"
+        },
+        {
+          "id": "B",
+          "text": "All numbers are larger than some number"
+        },
+        {
+          "id": "C",
+          "text": "For each number, there's a larger one"
+        },
+        {
+          "id": "D",
+          "text": "Every number is larger than itself"
+        }
+      ],
+      "answer": "C",
+      "category": "DM7: Turn it around",
+      "explanation": "Here, $`y`$ may depend on $`x`$."
+    },
+    {
+      "id": "dm07-q3",
+      "type": "multiple-choice",
+      "prompt": "You read $`\\exists y \\, \\forall x`$ as a game. Who moves first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You do, and your $`y`$ has to work for every answer"
+        },
+        {
+          "id": "B",
+          "text": "Your opponent does, and then you may answer"
+        },
+        {
+          "id": "C",
+          "text": "Both at the same time"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter for the game"
+        }
+      ],
+      "answer": "A",
+      "category": "DM7: Turn it around",
+      "explanation": "\"There is\" is your move, and \"for all\" is the one of your opponent."
+    },
+    {
+      "id": "dm07-q4",
+      "type": "multiple-choice",
+      "prompt": "When may you swap two of these signs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "If both are the same"
+        },
+        {
+          "id": "C",
+          "text": "If they're different"
+        },
+        {
+          "id": "D",
+          "text": "Never"
+        }
+      ],
+      "answer": "B",
+      "category": "DM7: Turn it around",
+      "explanation": "$`\\forall x \\, \\forall y`$ and $`\\forall y \\, \\forall x`$ say the same."
+    },
+    {
+      "id": "dm08-q1",
+      "type": "multiple-choice",
+      "prompt": "When is an argument valid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its conclusion is true"
+        },
+        {
+          "id": "B",
+          "text": "All of its premises are true"
+        },
+        {
+          "id": "C",
+          "text": "There's no case with true premises and a false conclusion"
+        },
+        {
+          "id": "D",
+          "text": "Most of its readers believe it"
+        }
+      ],
+      "answer": "C",
+      "category": "DM8: What follows",
+      "explanation": "Validity is only about the steps."
+    },
+    {
+      "id": "dm08-q2",
+      "type": "multiple-choice",
+      "prompt": "\"If it rains, the street is wet. The street is wet. So it rains.\" What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first sentence is false"
+        },
+        {
+          "id": "B",
+          "text": "There's one premise too many"
+        },
+        {
+          "id": "C",
+          "text": "The arrow is read backwards"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it's valid"
+        }
+      ],
+      "answer": "C",
+      "category": "DM8: What follows",
+      "explanation": "Somebody may have washed a car."
+    },
+    {
+      "id": "dm08-q3",
+      "type": "multiple-choice",
+      "prompt": "What makes a valid argument sound?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its conclusion is surprising"
+        },
+        {
+          "id": "B",
+          "text": "It has at least three steps"
+        },
+        {
+          "id": "C",
+          "text": "It uses no arrows"
+        },
+        {
+          "id": "D",
+          "text": "Its premises are true"
+        }
+      ],
+      "answer": "D",
+      "category": "DM8: What follows",
+      "explanation": "Only then you know that the conclusion is true."
+    },
+    {
+      "id": "dm08-q4",
+      "type": "multiple-choice",
+      "prompt": "The premises of an argument contradict each other. What follows from them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everything"
+        },
+        {
+          "id": "B",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "C",
+          "text": "Only the first premise"
+        },
+        {
+          "id": "D",
+          "text": "Only their negations"
+        }
+      ],
+      "answer": "A",
+      "category": "DM8: What follows",
+      "explanation": "There's no case where all of them are true, so nothing can be a counterexample."
+    },
+    {
+      "id": "dm09-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you write \"$`n`$ is odd\" as a formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n = 2k`$ for some whole number $`k`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n = k + 1`$ for some whole number $`k`$"
+        },
+        {
+          "id": "C",
+          "text": "$`n = 3k`$ for some whole number $`k`$"
+        },
+        {
+          "id": "D",
+          "text": "$`n = 2k + 1`$ for some whole number $`k`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM9: Show it directly",
+      "explanation": "With a formula, you can calculate."
+    },
+    {
+      "id": "dm09-q2",
+      "type": "multiple-choice",
+      "prompt": "You take two odd numbers for a proof. Why do they need different letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise the sum would be odd"
+        },
+        {
+          "id": "B",
+          "text": "Because each letter may be used only once in math"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise they'd be the same number"
+        },
+        {
+          "id": "D",
+          "text": "So that the proof gets longer"
+        }
+      ],
+      "answer": "C",
+      "category": "DM9: Show it directly",
+      "explanation": "With $`2k + 1`$ twice, you'd only prove it for $`3 + 3`$ and $`5 + 5`$."
+    },
+    {
+      "id": "dm09-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`a \\mid b`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a`$ divided by $`b`$ is a whole number"
+        },
+        {
+          "id": "B",
+          "text": "$`a`$ and $`b`$ have no common factor"
+        },
+        {
+          "id": "C",
+          "text": "$`b`$ is $`a`$ times a whole number"
+        },
+        {
+          "id": "D",
+          "text": "$`a`$ is smaller than $`b`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM9: Show it directly",
+      "explanation": "For example, $`3 \\mid 12`$."
+    },
+    {
+      "id": "dm09-q4",
+      "type": "multiple-choice",
+      "prompt": "Why shouldn't a proof start with what you want to show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The reader would know the end too early"
+        },
+        {
+          "id": "B",
+          "text": "You can get something true from something false"
+        },
+        {
+          "id": "C",
+          "text": "It's not polite"
+        },
+        {
+          "id": "D",
+          "text": "The last line has to be the longest"
+        }
+      ],
+      "answer": "B",
+      "category": "DM9: Show it directly",
+      "explanation": "From $`1 = -1`$ you get $`1 = 1`$ by squaring."
+    },
+    {
+      "id": "dm10-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you prove $`p \\to q`$ by contraposition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Assume $`q`$ and show $`p`$"
+        },
+        {
+          "id": "B",
+          "text": "Assume $`\\neg p`$ and show $`\\neg q`$"
+        },
+        {
+          "id": "C",
+          "text": "Assume $`p`$ and show $`\\neg q`$"
+        },
+        {
+          "id": "D",
+          "text": "Assume $`\\neg q`$ and show $`\\neg p`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM10: From the other side",
+      "explanation": "$`\\neg q \\to \\neg p`$ means the same as $`p \\to q`$."
+    },
+    {
+      "id": "dm10-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is \"If $`n^2`$ is even, then $`n`$ is even\" easier from the back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n = 2k + 1`$ gives you something to put in"
+        },
+        {
+          "id": "B",
+          "text": "$`n^2`$ is always larger than $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "There are more odd numbers than even ones"
+        },
+        {
+          "id": "D",
+          "text": "A square can't be even"
+        }
+      ],
+      "answer": "A",
+      "category": "DM10: From the other side",
+      "explanation": "From $`n^2 = 2k`$, you'd have to take a root, and that says nothing about even or odd."
+    },
+    {
+      "id": "dm10-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the pigeonhole principle say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With more boxes than pigeons, some box has at least two"
+        },
+        {
+          "id": "B",
+          "text": "Every box has exactly one pigeon"
+        },
+        {
+          "id": "C",
+          "text": "With more pigeons than boxes, some box has at least two"
+        },
+        {
+          "id": "D",
+          "text": "With two pigeons, there are always two boxes"
+        }
+      ],
+      "answer": "C",
+      "category": "DM10: From the other side",
+      "explanation": "If no box had two, there would be at most as many pigeons as boxes."
+    },
+    {
+      "id": "dm10-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you prove \"if and only if\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With one proof and one example"
+        },
+        {
+          "id": "B",
+          "text": "With two proofs, one for each direction"
+        },
+        {
+          "id": "C",
+          "text": "With one proof by contraposition"
+        },
+        {
+          "id": "D",
+          "text": "By trying both sides with many numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "DM10: From the other side",
+      "explanation": "The contrapositive of one direction isn't the other direction."
+    },
+    {
+      "id": "dm11-q1",
+      "type": "multiple-choice",
+      "prompt": "How does a proof by contradiction start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You suppose what you want to prove"
+        },
+        {
+          "id": "B",
+          "text": "You look for a counterexample"
+        },
+        {
+          "id": "C",
+          "text": "You suppose the opposite of what you want to prove"
+        },
+        {
+          "id": "D",
+          "text": "You try the first few numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "DM11: Suppose it's false",
+      "explanation": "If that leads to something impossible, the opposite must be false."
+    },
+    {
+      "id": "dm11-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the contradiction in the proof about $`\\sqrt{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fraction turns out to be negative"
+        },
+        {
+          "id": "B",
+          "text": "Both numbers are even, but nothing was left to cancel"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{2}`$ turns out to be a whole number"
+        },
+        {
+          "id": "D",
+          "text": "The two numbers turn out to be equal"
+        }
+      ],
+      "answer": "B",
+      "category": "DM11: Suppose it's false",
+      "explanation": "At the beginning, the fraction was canceled as far as possible."
+    },
+    {
+      "id": "dm11-q3",
+      "type": "multiple-choice",
+      "prompt": "Euclid multiplies all the primes on his list and adds 1. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the result is always prime"
+        },
+        {
+          "id": "B",
+          "text": "So that the result is always even"
+        },
+        {
+          "id": "C",
+          "text": "So that the list gets longer by one"
+        },
+        {
+          "id": "D",
+          "text": "So that each prime on the list leaves the rest 1"
+        }
+      ],
+      "answer": "D",
+      "category": "DM11: Suppose it's false",
+      "explanation": "The result has a prime factor, and it can't be on the list."
+    },
+    {
+      "id": "dm11-q4",
+      "type": "multiple-choice",
+      "prompt": "Is $`p_1 p_2 \\cdots p_n + 1`$ always prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, but its prime factors aren't on the list"
+        },
+        {
+          "id": "B",
+          "text": "Yes, that's what the proof shows"
+        },
+        {
+          "id": "C",
+          "text": "No, it's always even"
+        },
+        {
+          "id": "D",
+          "text": "Yes, if the list has at least six primes"
+        }
+      ],
+      "answer": "A",
+      "category": "DM11: Suppose it's false",
+      "explanation": "$`30031 = 59 \\cdot 509`$, and the list ended at 13."
+    },
+    {
+      "id": "dm12-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the two rules for a proof by cases?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use two cases, and make them equally long"
+        },
+        {
+          "id": "B",
+          "text": "Start with the hardest case, and skip the easy ones"
+        },
+        {
+          "id": "C",
+          "text": "Prove each case, and cover everything"
+        },
+        {
+          "id": "D",
+          "text": "Prove one case, and say that the others are similar"
+        }
+      ],
+      "answer": "C",
+      "category": "DM12: Case by case",
+      "explanation": "The forgotten case is often 0."
+    },
+    {
+      "id": "dm12-q2",
+      "type": "multiple-choice",
+      "prompt": "Which rests can a square leave after dividing by 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, 1 and 2"
+        },
+        {
+          "id": "B",
+          "text": "Only 0"
+        },
+        {
+          "id": "C",
+          "text": "1 and 2"
+        },
+        {
+          "id": "D",
+          "text": "0 and 1"
+        }
+      ],
+      "answer": "D",
+      "category": "DM12: Case by case",
+      "explanation": "Try $`3k`$, $`3k + 1`$ and $`3k + 2`$. That covers all whole numbers."
+    },
+    {
+      "id": "dm12-q3",
+      "type": "multiple-choice",
+      "prompt": "You're given a claim, and you don't know if it's true. What's a good first step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Try small and strange numbers"
+        },
+        {
+          "id": "B",
+          "text": "Write down the last line of the proof"
+        },
+        {
+          "id": "C",
+          "text": "Believe it, because it's in a book"
+        },
+        {
+          "id": "D",
+          "text": "Ask how long the proof is"
+        }
+      ],
+      "answer": "A",
+      "category": "DM12: Case by case",
+      "explanation": "Either you find a counterexample, or you see why it always works."
+    },
+    {
+      "id": "dm12-q4",
+      "type": "multiple-choice",
+      "prompt": "Which numbers should you try first to break a claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only large even numbers"
+        },
+        {
+          "id": "B",
+          "text": "Only prime numbers above 10"
+        },
+        {
+          "id": "C",
+          "text": "The numbers from the example"
+        },
+        {
+          "id": "D",
+          "text": "0, 1, negative numbers and fractions"
+        }
+      ],
+      "answer": "D",
+      "category": "DM12: Case by case",
+      "explanation": "Claims often forget the special ones."
+    },
+    {
+      "id": "dm13-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the two steps of an induction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first case and the last case are right"
+        },
+        {
+          "id": "B",
+          "text": "The first 10 cases are right, and there's no counterexample"
+        },
+        {
+          "id": "C",
+          "text": "The first case is right, and each case leads to the next"
+        },
+        {
+          "id": "D",
+          "text": "The claim is right, and its opposite is wrong"
+        }
+      ],
+      "answer": "C",
+      "category": "DM13: Dominoes",
+      "explanation": "The first domino falls, and each one knocks over the next."
+    },
+    {
+      "id": "dm13-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you suppose in the induction step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That it's right for all $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "That it's right for some $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "That it's right for $`n + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "That it's wrong for $`n = 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM13: Dominoes",
+      "explanation": "Then you show it for $`n + 1`$."
+    },
+    {
+      "id": "dm13-q3",
+      "type": "multiple-choice",
+      "prompt": "Induction shows a formula for the sum of the first $`n`$ odd numbers. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n(n + 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`n^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2n - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2^n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM13: Dominoes",
+      "explanation": "Each new odd number is an L-shaped strip around the square."
+    },
+    {
+      "id": "dm13-q4",
+      "type": "multiple-choice",
+      "prompt": "You show the step, but not the first case. What have you proved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It for all numbers from 2 on"
+        },
+        {
+          "id": "B",
+          "text": "It for all large numbers"
+        },
+        {
+          "id": "C",
+          "text": "Nothing about any number"
+        },
+        {
+          "id": "D",
+          "text": "It for at least one number"
+        }
+      ],
+      "answer": "C",
+      "category": "DM13: Dominoes",
+      "explanation": "Even $`n + 1 = n`$ has a fine step. But no domino falls."
+    },
+    {
+      "id": "dm14-q1",
+      "type": "multiple-choice",
+      "prompt": "What may you use in the step of a strong induction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the case just before"
+        },
+        {
+          "id": "B",
+          "text": "Only the first case"
+        },
+        {
+          "id": "C",
+          "text": "All the smaller cases"
+        },
+        {
+          "id": "D",
+          "text": "All the larger cases"
+        }
+      ],
+      "answer": "C",
+      "category": "DM14: More dominoes",
+      "explanation": "Sometimes you have to look back more than one step."
+    },
+    {
+      "id": "dm14-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the proof about 3-cent and 5-cent stamps need three base cases?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are three kinds of stamps"
+        },
+        {
+          "id": "B",
+          "text": "The sum of the digits is 3"
+        },
+        {
+          "id": "C",
+          "text": "The step looks back by 3"
+        },
+        {
+          "id": "D",
+          "text": "Each amount needs three stamps"
+        }
+      ],
+      "answer": "C",
+      "category": "DM14: More dominoes",
+      "explanation": "From 8, 9 and 10, you reach all the others by adding 3."
+    },
+    {
+      "id": "dm14-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the proof about the horses break?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the case with one horse"
+        },
+        {
+          "id": "B",
+          "text": "From 1000 horses to 1001"
+        },
+        {
+          "id": "C",
+          "text": "From one horse to two"
+        },
+        {
+          "id": "D",
+          "text": "Nowhere, all horses have the same color"
+        }
+      ],
+      "answer": "C",
+      "category": "DM14: More dominoes",
+      "explanation": "The two groups have nobody in common."
+    },
+    {
+      "id": "dm14-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you cover a board of 8 × 8 with one square missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put one L-tile in the middle, and cover four smaller boards"
+        },
+        {
+          "id": "B",
+          "text": "Lay the tiles in rows from the left"
+        },
+        {
+          "id": "C",
+          "text": "Start at the missing square and go around it"
+        },
+        {
+          "id": "D",
+          "text": "It's impossible for this size"
+        }
+      ],
+      "answer": "A",
+      "category": "DM14: More dominoes",
+      "explanation": "With the tile in the middle, each quarter has one square less."
+    },
+    {
+      "id": "dm15-q1",
+      "type": "multiple-choice",
+      "prompt": "What's an invariant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number that gets larger with each move"
+        },
+        {
+          "id": "B",
+          "text": "Something that no move can change"
+        },
+        {
+          "id": "C",
+          "text": "The last position of a game"
+        },
+        {
+          "id": "D",
+          "text": "A move that you can't take back"
+        }
+      ],
+      "answer": "B",
+      "category": "DM15: What never changes",
+      "explanation": "If it's different at the start and at the goal, you can't get there."
+    },
+    {
+      "id": "dm15-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't dominoes cover a chessboard without two opposite corners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of squares left is odd"
+        },
+        {
+          "id": "B",
+          "text": "Both corners have the same color"
+        },
+        {
+          "id": "C",
+          "text": "A domino can't lie next to a corner"
+        },
+        {
+          "id": "D",
+          "text": "31 dominoes are too many to lay"
+        }
+      ],
+      "answer": "B",
+      "category": "DM15: What never changes",
+      "explanation": "Each domino covers one square of each color, but 32 and 30 are left."
+    },
+    {
+      "id": "dm15-q3",
+      "type": "multiple-choice",
+      "prompt": "The invariant is the same at the start and at the goal. What does that prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a way"
+        },
+        {
+          "id": "B",
+          "text": "Nothing: there may be a way or not"
+        },
+        {
+          "id": "C",
+          "text": "There's no way"
+        },
+        {
+          "id": "D",
+          "text": "There's exactly one way"
+        }
+      ],
+      "answer": "B",
+      "category": "DM15: What never changes",
+      "explanation": "An invariant can only show that something is impossible."
+    },
+    {
+      "id": "dm15-q4",
+      "type": "multiple-choice",
+      "prompt": "What shows that a process has to end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number that never changes"
+        },
+        {
+          "id": "B",
+          "text": "A move that you can repeat"
+        },
+        {
+          "id": "C",
+          "text": "A whole number that gets smaller each time and stays positive"
+        },
+        {
+          "id": "D",
+          "text": "A start with two equal numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "DM15: What never changes",
+      "explanation": "A row of such numbers can't go down forever."
+    }
+  ]
+}

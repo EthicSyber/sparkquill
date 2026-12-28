@@ -9,6 +9,7 @@ says ``right``, ``form`` (the right value, not written the way the question asks
 * equations: ``y = 2x + 1`` and ``2x - y = -1``
 * inequalities and intervals: ``x > 3``, ``3 < x`` and ``(3, inf)``
 * points ``(2, 3)``, matrices ``[[1, 2], [3, 4]]`` and sets ``{1, 2}``
+* statements of logic: ``not p or not q`` and ``not (p and q)``
 * answers in words: ``no solution``, ``all real numbers``, ``undefined``, ``true`` and ``false``
 """
 from __future__ import annotations
@@ -22,11 +23,12 @@ from .algebra import NEG_INF, _size, as_fraction, coefficients, factor_poly, mer
 from .calculus import diff
 from .expr import (INF, PI, Expr, div, evalf, expand, from_tree, has, is_int, is_num, letters, neg, num, same_value, split_coef,
                    sub, sym, tree_of, walk)
+from .logic import LOGIC, is_inside, is_logic, same_statement
 from .syntax import parse
 from .trig import INVERSE
 
 #: How an answer has to be written: any way, or in one of these forms.
-FORMS = ("any", "simplest", "expanded", "factored", "scientific", "split", "joined", "general")
+FORMS = ("any", "simplest", "expanded", "factored", "scientific", "split", "joined", "general", "inside")
 
 
 def _lone(t) -> str | None:
@@ -550,6 +552,15 @@ def _is_longer(t) -> bool:
     return _size(short) < _size(e) or _waves(tree_of(short)) < _waves(t)
 
 
+def _is_statement(got, want) -> bool:
+    """Whether two answers are compared as statements that are true or false. ``a or b`` alone is a choice of two values."""
+    return is_logic(got) and is_logic(want) and any(_has_logic(t) for t in (got, want))
+
+
+def _has_logic(t) -> bool:
+    return t[0] in LOGIC and (t[0] != "or" or any(_has_logic(x) for x in t[1:]))
+
+
 def in_form(t, form: str) -> bool:
     """Whether a tree is written in ``form`` (one of :data:`FORMS`)."""
     if form == "simplest":
@@ -566,6 +577,8 @@ def in_form(t, form: str) -> bool:
         return _is_joined(t)
     if form == "general":
         return ("sym", "C") in _terms(t)
+    if form == "inside":
+        return is_inside(t)
     return True
 
 
@@ -615,6 +628,8 @@ def check_answer(typed: str, accepted: str, form: str = "any", tolerance: float 
     try:
         if form == "general":
             return _general(got, want)
+        if _is_statement(got, want):
+            return ("right" if in_form(got, form) else "form") if same_statement(got, want) else "wrong"
         if not _same(_read(got), _read(want), tolerance):
             return "wrong"
         return "right" if in_form(got, form) else "form"
@@ -645,10 +660,12 @@ def answer_problem(accepted: str, form: str = "any") -> str | None:
     """Why an accepted answer can't be used in a question, or None. The same words in Python and JavaScript."""
     try:
         t = parse(_NAMED.sub("", accepted))
-        _read(t)
+        if not (_has_logic(t) and is_logic(t)):
+            _read(t)
         if form != "any" and not in_form(t, form):
             return {"simplest": "is not in its simplest form", "expanded": "is not multiplied out", "factored": "is not fully factored",
-                    "scientific": "is not in scientific notation", "split": "can still be taken apart", "joined": "is not written as one function", "general": "needs + C"}[form]
+                    "scientific": "is not in scientific notation", "split": "can still be taken apart", "joined": "is not written as one function", "general": "needs + C",
+                    "inside": "has a not in front of a bracket, or an arrow"}[form]
     except MathError as err:
         return "can't be read as math: " + err.message
     return None

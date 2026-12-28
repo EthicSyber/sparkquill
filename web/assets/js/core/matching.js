@@ -23,7 +23,7 @@ export const MATH_MODE = 'math';
 /** The modes of a typed question: those above and `math`. */
 export const QUESTION_MODES = Object.freeze([...MATCH_MODES, MATH_MODE]);
 /** How a `math` answer has to be written: any way, or in one of these forms. */
-export const FORMS = Object.freeze(['any', 'simplest', 'expanded', 'factored', 'scientific', 'split', 'joined', 'general']);
+export const FORMS = Object.freeze(['any', 'simplest', 'expanded', 'factored', 'scientific', 'split', 'joined', 'general', 'inside']);
 export const DEFAULT_MODE = 'command';
 export const CASE_SENSITIVE_DEFAULT = Object.freeze({ command: false, abbrev: false, code: true, exact: true, regex: false, math: false });
 export const MAX_INPUT = 1000;
@@ -138,6 +138,7 @@ export const FORM_NOTES = Object.freeze({
   split: 'That is equal to the answer, but it can still be taken apart.',
   joined: 'That is equal to the answer, but it is not written as one function yet.',
   general: 'That is one answer, but there are more, and one letter covers them all: + C.',
+  inside: 'That means the same. Now write it without arrows, and with not only right in front of a letter.',
 });
 
 /** `right`, `form` or `wrong` for a `math` answer. Throws a MathError when `typed` can't be read. */

@@ -7,7 +7,8 @@
     "scientific",
     "split",
     "joined",
-    "general"
+    "general",
+    "inside"
   ],
   "run": [
     {
@@ -8150,25 +8151,30 @@
           "head": [
             "p",
             "q",
+            "p and q",
             "p and q -> p"
           ],
           "rows": [
             [
               "T",
               "T",
+              "T",
               "T"
             ],
             [
               "T",
+              "F",
               "F",
               "T"
             ],
             [
               "F",
               "T",
+              "F",
               "T"
             ],
             [
+              "F",
               "F",
               "F",
               "T"
@@ -8182,7 +8188,346 @@
       "result": {
         "typed": "\\operatorname{equiv}\\left(\\neg \\left(p \\land q\\right), \\neg p \\lor \\neg q\\right)",
         "text": "true",
-        "tex": "\\text{true}"
+        "tex": "\\text{true}",
+        "note": "They agree in every row.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "not (p and q)",
+            "not p or not q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "negate(p and q -> r)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(p \\land q \\to r\\right)",
+        "text": "p and q and not r",
+        "tex": "p \\land q \\land \\neg r",
+        "steps": [
+          {
+            "say": "An arrow is false in one case only: the first part is true, and the second one isn't.",
+            "text": "p and q and not r",
+            "tex": "p \\land q \\land \\neg r"
+          }
+        ]
+      }
+    },
+    {
+      "line": "follows([p -> q, not q], not p)",
+      "result": {
+        "typed": "\\operatorname{follows}\\left(\\left[p \\to q, \\neg q\\right], \\neg p\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "All the premises are true in one row."
+          },
+          {
+            "say": "The conclusion is true there, too."
+          }
+        ],
+        "note": "So it always follows, whatever the letters mean.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p -> q",
+            "not q",
+            "not p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "satisfy(a <-> not b, b <-> a and b)",
+      "result": {
+        "typed": "\\operatorname{satisfy}\\left(a \\leftrightarrow \\neg b, b \\leftrightarrow a \\land b\\right)",
+        "text": "a and not b",
+        "tex": "a \\land \\neg b",
+        "note": "Only one row makes all of them true.",
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a <-> not b",
+            "b <-> a and b"
+          ],
+          "rows": [
+            [
+              "T",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "minimize(p and q or p and not q or not p and q)",
+      "result": {
+        "typed": "\\operatorname{minimize}\\left(p \\land q \\lor p \\land \\neg q \\lor \\neg p \\land q\\right)",
+        "text": "p or q",
+        "tex": "p \\lor q",
+        "steps": [
+          {
+            "say": "Describe each row where it's true.",
+            "text": "p and q or p and not q or not p and q",
+            "tex": "p \\land q \\lor p \\land \\neg q \\lor \\neg p \\land q"
+          },
+          {
+            "say": "If two groups differ in one letter only, this letter doesn't matter there. Keep as few groups as you need for all the rows.",
+            "text": "p or q",
+            "tex": "p \\lor q"
+          }
+        ],
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p and q or p and not q or not p and q",
+            "p or q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dnf(p <-> q)",
+      "result": {
+        "typed": "\\operatorname{dnf}\\left(p \\leftrightarrow q\\right)",
+        "text": "p and q or not p and not q",
+        "tex": "p \\land q \\lor \\neg p \\land \\neg q",
+        "steps": [
+          {
+            "say": "It's true in 2 rows of its truth table."
+          },
+          {
+            "say": "Describe each of these rows with and, and join them with or.",
+            "text": "p and q or not p and not q",
+            "tex": "p \\land q \\lor \\neg p \\land \\neg q"
+          }
+        ],
+        "note": "This is the disjunctive normal form.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p <-> q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cnf(p <-> q)",
+      "result": {
+        "typed": "\\operatorname{cnf}\\left(p \\leftrightarrow q\\right)",
+        "text": "(not p or q) and (p or not q)",
+        "tex": "\\left(\\neg p \\lor q\\right) \\land \\left(p \\lor \\neg q\\right)",
+        "steps": [
+          {
+            "say": "It's false in 2 rows of its truth table."
+          },
+          {
+            "say": "Rule out each of these rows: at least one letter has to be different. Join them with and.",
+            "text": "(not p or q) and (p or not q)",
+            "tex": "\\left(\\neg p \\lor q\\right) \\land \\left(p \\lor \\neg q\\right)"
+          }
+        ],
+        "note": "This is the conjunctive normal form.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p <-> q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "forall(isprime(n^2 + n + 41), n, 0, 50)",
+      "result": {
+        "typed": "\\operatorname{forall}\\left(\\operatorname{isprime}\\left(n^{2} + n + 41\\right), n, 0, 50\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Put in n = 40.",
+            "text": "isprime(40^2 + 40 + 41)",
+            "tex": "\\operatorname{isprime}\\left(40^{2} + 40 + 41\\right)"
+          }
+        ],
+        "note": "It's false for n = 40, 41, 44 and more. One counterexample is enough."
+      }
+    },
+    {
+      "line": "exists(n^2 = 2n + 15, n, 0, 10)",
+      "result": {
+        "typed": "\\operatorname{exists}\\left(n^{2} = 2n + 15, n, 0, 10\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Put in n = 5.",
+            "text": "5^2 = 2*5 + 15",
+            "tex": "5^{2} = 2 \\cdot 5 + 15"
+          }
+        ],
+        "note": "It's true for n = 5. One example is enough."
+      }
+    },
+    {
+      "line": "induction(2k - 1, k, 1, n^2)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(2k - 1, k, 1, n^{2}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "The first step: for n = 1, the formula gives this.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "n^2 + (2(n + 1) - 1)",
+            "tex": "n^{2} + \\left(2 \\left(n + 1\\right) - 1\\right)"
+          },
+          {
+            "say": "That's exactly what the formula says for n + 1.",
+            "text": "(n + 1)^2",
+            "tex": "\\left(n + 1\\right)^{2}"
+          }
+        ],
+        "note": "Each number passes it on to the next one, so the formula is right for all of them from 1 on."
       }
     },
     {
@@ -11247,6 +11592,7 @@
         "typed": "p \\to q",
         "text": "p -> q",
         "tex": "p \\to q",
+        "note": "It is true in 3 of 4 rows.",
         "table": {
           "head": [
             "p",
@@ -67273,6 +67619,1890 @@
         "text": "a^2 - 1",
         "tex": "a^{2} - 1"
       }
+    },
+    {
+      "line": "truth(p and q -> p)",
+      "result": {
+        "typed": "\\operatorname{truth}\\left(p \\land q \\to p\\right)",
+        "text": "p and q -> p",
+        "tex": "p \\land q \\to p",
+        "note": "It is always true (a tautology).",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p and q",
+            "p and q -> p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "truth((p -> q) and not r)",
+      "result": {
+        "typed": "\\operatorname{truth}\\left(\\left(p \\to q\\right) \\land \\neg r\\right)",
+        "text": "(p -> q) and not r",
+        "tex": "\\left(p \\to q\\right) \\land \\neg r",
+        "note": "It is true in 3 of 8 rows.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "r",
+            "p -> q",
+            "not r",
+            "(p -> q) and not r"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "T",
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "T",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "truth(p and not p)",
+      "result": {
+        "typed": "\\operatorname{truth}\\left(p \\land \\neg p\\right)",
+        "text": "p and not p",
+        "tex": "p \\land \\neg p",
+        "note": "It is never true (a contradiction).",
+        "table": {
+          "head": [
+            "p",
+            "not p",
+            "p and not p"
+          ],
+          "rows": [
+            [
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "truth(p)",
+      "result": {
+        "typed": "\\operatorname{truth}\\left(p\\right)",
+        "text": "p",
+        "tex": "p",
+        "note": "It is true in 1 of 2 rows.",
+        "table": {
+          "head": [
+            "p",
+            "p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "equiv(p -> q, q -> p)",
+      "result": {
+        "typed": "\\operatorname{equiv}\\left(p \\to q, q \\to p\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "note": "They differ if p is true and q is false.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p -> q",
+            "q -> p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "equiv(p -> q, not q -> not p)",
+      "result": {
+        "typed": "\\operatorname{equiv}\\left(p \\to q, \\neg q \\to \\neg p\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "They agree in every row.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p -> q",
+            "not q -> not p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "equiv(p, e)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Logic uses letters with and, or, not, -> and <->.",
+        "hint": "The letters e and i are numbers in math, so take other ones."
+      }
+    },
+    {
+      "line": "p -> (q -> r)",
+      "result": {
+        "typed": "p \\to \\left(q \\to r\\right)",
+        "text": "p -> (q -> r)",
+        "tex": "p \\to \\left(q \\to r\\right)",
+        "note": "It is true in 7 of 8 rows.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "r",
+            "q -> r",
+            "p -> (q -> r)"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "negate(p and q -> (r or not s))",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(p \\land q \\to r \\lor \\neg s\\right)",
+        "text": "p and q and not r and s",
+        "tex": "p \\land q \\land \\neg r \\land s",
+        "steps": [
+          {
+            "say": "An arrow is false in one case only: the first part is true, and the second one isn't.",
+            "text": "p and q and not (r or not s)",
+            "tex": "p \\land q \\land \\neg \\left(r \\lor \\neg s\\right)"
+          },
+          {
+            "say": "Not even one of them: all are false. So or becomes and.",
+            "text": "p and q and not r and not not s",
+            "tex": "p \\land q \\land \\neg r \\land \\neg \\neg s"
+          },
+          {
+            "say": "Two nots cancel each other.",
+            "text": "p and q and not r and s",
+            "tex": "p \\land q \\land \\neg r \\land s"
+          }
+        ]
+      }
+    },
+    {
+      "line": "negate(x > 3 and y = 2)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(x > 3 \\land y = 2\\right)",
+        "text": "x <= 3 or y != 2",
+        "tex": "x \\le 3 \\text{ or } y \\ne 2",
+        "steps": [
+          {
+            "say": "Not all of them: at least one is false. So and becomes or.",
+            "text": "not x > 3 or not y = 2",
+            "tex": "\\neg x > 3 \\lor \\neg y = 2"
+          },
+          {
+            "say": "Turn the sign around. An equals sign changes sides, too.",
+            "text": "x <= 3 or not y = 2",
+            "tex": "x \\le 3 \\text{ or } \\neg y = 2"
+          },
+          {
+            "say": "Turn the sign around. An equals sign changes sides, too.",
+            "text": "x <= 3 or y != 2",
+            "tex": "x \\le 3 \\text{ or } y \\ne 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "negate(p <-> q)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(p \\leftrightarrow q\\right)",
+        "text": "p <-> not q",
+        "tex": "p \\leftrightarrow \\neg q",
+        "steps": [
+          {
+            "say": "They don't agree, so one agrees with the opposite of the other.",
+            "text": "p <-> not q",
+            "tex": "p \\leftrightarrow \\neg q"
+          }
+        ]
+      }
+    },
+    {
+      "line": "negate((p or q) or r)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(\\left(p \\lor q\\right) \\lor r\\right)",
+        "text": "not p and not q and not r",
+        "tex": "\\neg p \\land \\neg q \\land \\neg r",
+        "steps": [
+          {
+            "say": "Not even one of them: all are false. So or becomes and.",
+            "text": "not (p or q) and not r",
+            "tex": "\\neg \\left(p \\lor q\\right) \\land \\neg r"
+          },
+          {
+            "say": "Not even one of them: all are false. So or becomes and.",
+            "text": "not p and not q and not r",
+            "tex": "\\neg p \\land \\neg q \\land \\neg r"
+          }
+        ]
+      }
+    },
+    {
+      "line": "negate(true)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(\\text{true}\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "The opposite of true is false.",
+            "text": "false",
+            "tex": "\\text{false}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "negate(1 < x < 3)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(1 < x < 3\\right)",
+        "text": "not 1 < x < 3",
+        "tex": "\\neg 1 < x < 3"
+      }
+    },
+    {
+      "line": "negate(p)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(p\\right)",
+        "text": "not p",
+        "tex": "\\neg p"
+      }
+    },
+    {
+      "line": "negate(2x + 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a statement, such as p -> q or x > 3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "follows([p -> q, not q], not p)",
+      "result": {
+        "typed": "\\operatorname{follows}\\left(\\left[p \\to q, \\neg q\\right], \\neg p\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "All the premises are true in one row."
+          },
+          {
+            "say": "The conclusion is true there, too."
+          }
+        ],
+        "note": "So it always follows, whatever the letters mean.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p -> q",
+            "not q",
+            "not p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "follows([p -> q, q], p)",
+      "result": {
+        "typed": "\\operatorname{follows}\\left(\\left[p \\to q, q\\right], p\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "All the premises are true in 2 rows."
+          },
+          {
+            "say": "In one of them, the conclusion is false: p is false and q is true."
+          }
+        ],
+        "note": "So it doesn't follow. This row is a counterexample.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p -> q",
+            "q",
+            "p"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "follows([p, not p], q)",
+      "result": {
+        "typed": "\\operatorname{follows}\\left(\\left[p, \\neg p\\right], q\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "The premises are never true together, so anything follows from them.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p",
+            "not p",
+            "q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "T",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "follows(p, p or q)",
+      "result": {
+        "typed": "\\operatorname{follows}\\left(p, p \\lor q\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "The premise is true in 2 rows."
+          },
+          {
+            "say": "The conclusion is true there, too."
+          }
+        ],
+        "note": "So it always follows, whatever the letters mean.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p",
+            "p or q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "satisfy(a <-> not b, b <-> a and b)",
+      "result": {
+        "typed": "\\operatorname{satisfy}\\left(a \\leftrightarrow \\neg b, b \\leftrightarrow a \\land b\\right)",
+        "text": "a and not b",
+        "tex": "a \\land \\neg b",
+        "note": "Only one row makes all of them true.",
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a <-> not b",
+            "b <-> a and b"
+          ],
+          "rows": [
+            [
+              "T",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "satisfy(a <-> (b <-> not a))",
+      "result": {
+        "typed": "\\operatorname{satisfy}\\left(a \\leftrightarrow \\left(b \\leftrightarrow \\neg a\\right)\\right)",
+        "text": "a and not b or not a and not b",
+        "tex": "a \\land \\neg b \\lor \\neg a \\land \\neg b",
+        "note": "2 of 4 rows make it true.",
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a <-> (b <-> not a)"
+          ],
+          "rows": [
+            [
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "satisfy(p, not p)",
+      "result": {
+        "typed": "\\operatorname{satisfy}\\left(p, \\neg p\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "note": "No row makes all of them true."
+      }
+    },
+    {
+      "line": "satisfy(p or not p)",
+      "result": {
+        "typed": "\\operatorname{satisfy}\\left(p \\lor \\neg p\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "Every row makes it true."
+      }
+    },
+    {
+      "line": "satisfy(p or q, q or r, not q)",
+      "result": {
+        "typed": "\\operatorname{satisfy}\\left(p \\lor q, q \\lor r, \\neg q\\right)",
+        "text": "p and not q and r",
+        "tex": "p \\land \\neg q \\land r",
+        "note": "Only one row makes all of them true.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "r",
+            "p or q",
+            "q or r",
+            "not q"
+          ],
+          "rows": [
+            [
+              "T",
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "minimize(p and q or p and not q or not p and q)",
+      "result": {
+        "typed": "\\operatorname{minimize}\\left(p \\land q \\lor p \\land \\neg q \\lor \\neg p \\land q\\right)",
+        "text": "p or q",
+        "tex": "p \\lor q",
+        "steps": [
+          {
+            "say": "Describe each row where it's true.",
+            "text": "p and q or p and not q or not p and q",
+            "tex": "p \\land q \\lor p \\land \\neg q \\lor \\neg p \\land q"
+          },
+          {
+            "say": "If two groups differ in one letter only, this letter doesn't matter there. Keep as few groups as you need for all the rows.",
+            "text": "p or q",
+            "tex": "p \\lor q"
+          }
+        ],
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p and q or p and not q or not p and q",
+            "p or q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "minimize((a or b) and (a or c) and (b or c))",
+      "result": {
+        "typed": "\\operatorname{minimize}\\left(\\left(a \\lor b\\right) \\land \\left(a \\lor c\\right) \\land \\left(b \\lor c\\right)\\right)",
+        "text": "a and b or a and c or b and c",
+        "tex": "a \\land b \\lor a \\land c \\lor b \\land c",
+        "steps": [
+          {
+            "say": "Describe each row where it's true.",
+            "text": "a and b and c or a and b and not c or a and not b and c or not a and b and c",
+            "tex": "a \\land b \\land c \\lor a \\land b \\land \\neg c \\lor a \\land \\neg b \\land c \\lor \\neg a \\land b \\land c"
+          },
+          {
+            "say": "If two groups differ in one letter only, this letter doesn't matter there. Keep as few groups as you need for all the rows.",
+            "text": "a and b or a and c or b and c",
+            "tex": "a \\land b \\lor a \\land c \\lor b \\land c"
+          }
+        ],
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "c",
+            "(a or b) and (a or c) and (b or c)",
+            "a and b or a and c or b and c"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "T",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "minimize(a <-> b)",
+      "result": {
+        "typed": "\\operatorname{minimize}\\left(a \\leftrightarrow b\\right)",
+        "text": "a and b or not a and not b",
+        "tex": "a \\land b \\lor \\neg a \\land \\neg b",
+        "steps": [
+          {
+            "say": "Describe each row where it's true.",
+            "text": "a and b or not a and not b",
+            "tex": "a \\land b \\lor \\neg a \\land \\neg b"
+          },
+          {
+            "say": "If two groups differ in one letter only, this letter doesn't matter there. Keep as few groups as you need for all the rows.",
+            "text": "a and b or not a and not b",
+            "tex": "a \\land b \\lor \\neg a \\land \\neg b"
+          }
+        ],
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a <-> b",
+            "a and b or not a and not b"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "minimize(a or not a)",
+      "result": {
+        "typed": "\\operatorname{minimize}\\left(a \\lor \\neg a\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "It is always true."
+      }
+    },
+    {
+      "line": "minimize(a and b and c and d or a and not b and c and d)",
+      "result": {
+        "typed": "\\operatorname{minimize}\\left(a \\land b \\land c \\land d \\lor a \\land \\neg b \\land c \\land d\\right)",
+        "text": "a and c and d",
+        "tex": "a \\land c \\land d",
+        "steps": [
+          {
+            "say": "Describe each row where it's true.",
+            "text": "a and b and c and d or a and not b and c and d",
+            "tex": "a \\land b \\land c \\land d \\lor a \\land \\neg b \\land c \\land d"
+          },
+          {
+            "say": "If two groups differ in one letter only, this letter doesn't matter there. Keep as few groups as you need for all the rows.",
+            "text": "a and c and d",
+            "tex": "a \\land c \\land d"
+          }
+        ],
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "a and b and c and d or a and not b and c and d",
+            "a and c and d"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "T",
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "T",
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "T",
+              "F",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "F",
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "minimize(a and b and c and d and f)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This can have at most 4 letters.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "dnf(p <-> q)",
+      "result": {
+        "typed": "\\operatorname{dnf}\\left(p \\leftrightarrow q\\right)",
+        "text": "p and q or not p and not q",
+        "tex": "p \\land q \\lor \\neg p \\land \\neg q",
+        "steps": [
+          {
+            "say": "It's true in 2 rows of its truth table."
+          },
+          {
+            "say": "Describe each of these rows with and, and join them with or.",
+            "text": "p and q or not p and not q",
+            "tex": "p \\land q \\lor \\neg p \\land \\neg q"
+          }
+        ],
+        "note": "This is the disjunctive normal form.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p <-> q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dnf(p and not p)",
+      "result": {
+        "typed": "\\operatorname{dnf}\\left(p \\land \\neg p\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "note": "It is never true."
+      }
+    },
+    {
+      "line": "cnf(p <-> q)",
+      "result": {
+        "typed": "\\operatorname{cnf}\\left(p \\leftrightarrow q\\right)",
+        "text": "(not p or q) and (p or not q)",
+        "tex": "\\left(\\neg p \\lor q\\right) \\land \\left(p \\lor \\neg q\\right)",
+        "steps": [
+          {
+            "say": "It's false in 2 rows of its truth table."
+          },
+          {
+            "say": "Rule out each of these rows: at least one letter has to be different. Join them with and.",
+            "text": "(not p or q) and (p or not q)",
+            "tex": "\\left(\\neg p \\lor q\\right) \\land \\left(p \\lor \\neg q\\right)"
+          }
+        ],
+        "note": "This is the conjunctive normal form.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p <-> q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cnf(p or not p)",
+      "result": {
+        "typed": "\\operatorname{cnf}\\left(p \\lor \\neg p\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "It is always true."
+      }
+    },
+    {
+      "line": "cnf(p and q)",
+      "result": {
+        "typed": "\\operatorname{cnf}\\left(p \\land q\\right)",
+        "text": "(not p or q) and (p or not q) and (p or q)",
+        "tex": "\\left(\\neg p \\lor q\\right) \\land \\left(p \\lor \\neg q\\right) \\land \\left(p \\lor q\\right)",
+        "steps": [
+          {
+            "say": "It's false in 3 rows of its truth table."
+          },
+          {
+            "say": "Rule out each of these rows: at least one letter has to be different. Join them with and.",
+            "text": "(not p or q) and (p or not q) and (p or q)",
+            "tex": "\\left(\\neg p \\lor q\\right) \\land \\left(p \\lor \\neg q\\right) \\land \\left(p \\lor q\\right)"
+          }
+        ],
+        "note": "This is the conjunctive normal form.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "p and q"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "F",
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dnf(p -> q and r)",
+      "result": {
+        "typed": "\\operatorname{dnf}\\left(p \\to q \\land r\\right)",
+        "text": "p and q and r or not p and q and r or not p and q and not r or not p and not q and r or not p and not q and not r",
+        "tex": "p \\land q \\land r \\lor \\neg p \\land q \\land r \\lor \\neg p \\land q \\land \\neg r \\lor \\neg p \\land \\neg q \\land r \\lor \\neg p \\land \\neg q \\land \\neg r",
+        "steps": [
+          {
+            "say": "It's true in 5 rows of its truth table."
+          },
+          {
+            "say": "Describe each of these rows with and, and join them with or.",
+            "text": "p and q and r or not p and q and r or not p and q and not r or not p and not q and r or not p and not q and not r",
+            "tex": "p \\land q \\land r \\lor \\neg p \\land q \\land r \\lor \\neg p \\land q \\land \\neg r \\lor \\neg p \\land \\neg q \\land r \\lor \\neg p \\land \\neg q \\land \\neg r"
+          }
+        ],
+        "note": "This is the disjunctive normal form.",
+        "table": {
+          "head": [
+            "p",
+            "q",
+            "r",
+            "p -> q and r"
+          ],
+          "rows": [
+            [
+              "T",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "T",
+              "T",
+              "F",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "T",
+              "F"
+            ],
+            [
+              "T",
+              "F",
+              "F",
+              "F"
+            ],
+            [
+              "F",
+              "T",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "T",
+              "F",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F",
+              "F",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "forall(isprime(n^2 + n + 41), n, 0, 50)",
+      "result": {
+        "typed": "\\operatorname{forall}\\left(\\operatorname{isprime}\\left(n^{2} + n + 41\\right), n, 0, 50\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Put in n = 40.",
+            "text": "isprime(40^2 + 40 + 41)",
+            "tex": "\\operatorname{isprime}\\left(40^{2} + 40 + 41\\right)"
+          }
+        ],
+        "note": "It's false for n = 40, 41, 44 and more. One counterexample is enough."
+      }
+    },
+    {
+      "line": "exists(n^2 = 2n + 15, n, 0, 10)",
+      "result": {
+        "typed": "\\operatorname{exists}\\left(n^{2} = 2n + 15, n, 0, 10\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Put in n = 5.",
+            "text": "5^2 = 2*5 + 15",
+            "tex": "5^{2} = 2 \\cdot 5 + 15"
+          }
+        ],
+        "note": "It's true for n = 5. One example is enough."
+      }
+    },
+    {
+      "line": "forall(exists(x + y = 5, y, 0, 5), x, 0, 5)",
+      "result": {
+        "typed": "\\operatorname{forall}\\left(\\operatorname{exists}\\left(x + y = 5, y, 0, 5\\right), x, 0, 5\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "It's true for all 6 values. To know it for all numbers, you'd need a proof."
+      }
+    },
+    {
+      "line": "exists(forall(x*y = 0, y, 0, 5), x, 0, 5)",
+      "result": {
+        "typed": "\\operatorname{exists}\\left(\\operatorname{forall}\\left(x y = 0, y, 0, 5\\right), x, 0, 5\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Put in x = 0.",
+            "text": "forall(0y = 0, y, 0, 5)",
+            "tex": "\\operatorname{forall}\\left(0y = 0, y, 0, 5\\right)"
+          }
+        ],
+        "note": "It's true for x = 0. One example is enough."
+      }
+    },
+    {
+      "line": "forall(x^2 >= x, x, {0, 1/2, 2})",
+      "result": {
+        "typed": "\\operatorname{forall}\\left(x^{2} \\ge x, x, \\left\\{0, \\frac{1}{2}, 2\\right\\}\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Put in x = 1/2.",
+            "text": "(1/2)^2 >= 1/2",
+            "tex": "\\left(\\frac{1}{2}\\right)^{2} \\ge \\frac{1}{2}"
+          }
+        ],
+        "note": "It's false for x = 1/2. One counterexample is enough."
+      }
+    },
+    {
+      "line": "forall(0 <= n < 5 -> n^2 < 20, n, -3, 30)",
+      "result": {
+        "typed": "\\operatorname{forall}\\left(0 \\le n < 5 \\to n^{2} < 20, n, -3, 30\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "It's true for all 34 values. To know it for all numbers, you'd need a proof."
+      }
+    },
+    {
+      "line": "exists(n > 3, n, 5, 1)",
+      "result": {
+        "typed": "\\operatorname{exists}\\left(n > 3, n, 5, 1\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "note": "There is nothing to try, so no number makes it true."
+      }
+    },
+    {
+      "line": "forall(n > 3, n, 5, 1)",
+      "result": {
+        "typed": "\\operatorname{forall}\\left(n > 3, n, 5, 1\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "note": "There is nothing to try, so no number breaks it."
+      }
+    },
+    {
+      "line": "forall(n + 1, n, 1, 2)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a statement that is true or false for each number, such as n^2 >= n.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "forall(n > 0, n, 1, 9999)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "At most 5000 values can be tried.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "forall(forall(m >= 0, m, 0, 99), n, 0, 99)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "At most 5000 values can be tried.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "exists(isprime(n) and mod(n, 4) = 3, n, 1, 30)",
+      "result": {
+        "typed": "\\operatorname{exists}\\left(\\operatorname{isprime}\\left(n\\right) \\land \\operatorname{mod}\\left(n, 4\\right) = 3, n, 1, 30\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Put in n = 3.",
+            "text": "isprime(3) and mod(3, 4) = 3",
+            "tex": "\\operatorname{isprime}\\left(3\\right) \\land \\operatorname{mod}\\left(3, 4\\right) = 3"
+          }
+        ],
+        "note": "It's true for n = 3, 7, 11 and more. One example is enough."
+      }
+    },
+    {
+      "line": "forall(n > 0, 3, 1, 2)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a letter, such as n.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "induction(2k - 1, k, 1, n^2)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(2k - 1, k, 1, n^{2}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "The first step: for n = 1, the formula gives this.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "n^2 + (2(n + 1) - 1)",
+            "tex": "n^{2} + \\left(2 \\left(n + 1\\right) - 1\\right)"
+          },
+          {
+            "say": "That's exactly what the formula says for n + 1.",
+            "text": "(n + 1)^2",
+            "tex": "\\left(n + 1\\right)^{2}"
+          }
+        ],
+        "note": "Each number passes it on to the next one, so the formula is right for all of them from 1 on."
+      }
+    },
+    {
+      "line": "induction(k, k, 1, n^2)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(k, k, 1, n^{2}\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "The first step: for n = 1, the formula gives this.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "n^2 + (n + 1)",
+            "tex": "n^{2} + \\left(n + 1\\right)"
+          },
+          {
+            "say": "But for n + 1, the formula says this, and it isn't the same.",
+            "text": "(n + 1)^2",
+            "tex": "\\left(n + 1\\right)^{2}"
+          }
+        ],
+        "note": "It fails for n = 2: the sum is 3, and the formula gives 4."
+      }
+    },
+    {
+      "line": "induction(k*k!, k, 1, (n + 1)! - 1)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(k k!, k, 1, \\left(n + 1\\right)! - 1\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "The first step: for n = 1, the formula gives this.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "((n + 1)! - 1) + (n + 1)(n + 1)!",
+            "tex": "\\left(\\left(n + 1\\right)! - 1\\right) + \\left(n + 1\\right) \\left(n + 1\\right)!"
+          },
+          {
+            "say": "That's exactly what the formula says for n + 1.",
+            "text": "(n + 2)! - 1",
+            "tex": "\\left(n + 2\\right)! - 1"
+          }
+        ],
+        "note": "Each number passes it on to the next one, so the formula is right for all of them from 1 on."
+      }
+    },
+    {
+      "line": "induction(2^k, k, 0, 2^(n + 1) - 1)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(2^{k}, k, 0, 2^{n + 1} - 1\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "The first step: for n = 0, the formula gives this.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "(2^(n + 1) - 1) + 2^(n + 1)",
+            "tex": "\\left(2^{n + 1} - 1\\right) + 2^{n + 1}"
+          },
+          {
+            "say": "That's exactly what the formula says for n + 1.",
+            "text": "2^(n + 2) - 1",
+            "tex": "2^{n + 2} - 1"
+          }
+        ],
+        "note": "Each number passes it on to the next one, so the formula is right for all of them from 0 on."
+      }
+    },
+    {
+      "line": "induction(k^2, k, 1, n^2)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(k^{2}, k, 1, n^{2}\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "The first step: for n = 1, the formula gives this.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "n^2 + (n + 1)^2",
+            "tex": "n^{2} + \\left(n + 1\\right)^{2}"
+          },
+          {
+            "say": "But for n + 1, the formula says this, and it isn't the same.",
+            "text": "(n + 1)^2",
+            "tex": "\\left(n + 1\\right)^{2}"
+          }
+        ],
+        "note": "It fails for n = 2: the sum is 5, and the formula gives 4."
+      }
+    },
+    {
+      "line": "induction(1/(k(k + 1)), k, 1, n/(n + 1))",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(\\frac{1}{k \\left(k + 1\\right)}, k, 1, \\frac{n}{n + 1}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "The first step: for n = 1, the formula gives this.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "n/(n + 1) + 1/((n + 1)(n + 2))",
+            "tex": "\\frac{n}{n + 1} + \\frac{1}{\\left(n + 1\\right) \\left(n + 2\\right)}"
+          },
+          {
+            "say": "That's exactly what the formula says for n + 1.",
+            "text": "(n + 1)/(n + 2)",
+            "tex": "\\frac{n + 1}{n + 2}"
+          }
+        ],
+        "note": "Each number passes it on to the next one, so the formula is right for all of them from 1 on."
+      }
+    },
+    {
+      "line": "induction(k^3, k, 1, n^2(n + 1)^2/4)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(k^{3}, k, 1, \\frac{n^{2} \\left(n + 1\\right)^{2}}{4}\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "The first step: for n = 1, the formula gives this.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "That's the first term, so it's right there. Now suppose that the formula is right for some number, and add the next term.",
+            "text": "n^2*(n + 1)^2/4 + (n + 1)^3",
+            "tex": "\\frac{n^{2} \\left(n + 1\\right)^{2}}{4} + \\left(n + 1\\right)^{3}"
+          },
+          {
+            "say": "That's exactly what the formula says for n + 1.",
+            "text": "(n + 1)^2*(n + 2)^2/4",
+            "tex": "\\frac{\\left(n + 1\\right)^{2} \\left(n + 2\\right)^{2}}{4}"
+          }
+        ],
+        "note": "Each number passes it on to the next one, so the formula is right for all of them from 1 on."
+      }
+    },
+    {
+      "line": "induction(k, k, 1, k^2)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The formula needs one letter for the last number, and the terms another one that counts.",
+        "hint": "An example: induction(2k - 1, k, 1, n^2)."
+      }
+    },
+    {
+      "line": "induction(k, k, 3, n(n + 1)/2)",
+      "result": {
+        "typed": "\\operatorname{induction}\\left(k, k, 3, \\frac{n \\left(n + 1\\right)}{2}\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "The first step: for n = 3, the formula gives this.",
+            "text": "6",
+            "tex": "6"
+          }
+        ],
+        "note": "But the sum starts with 3, so the formula is wrong from the beginning."
+      }
+    },
+    {
+      "line": "satisfy(a or b, c or d, f or g, h)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "A truth table can have at most 6 letters.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "truth(e and p)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Logic uses letters with and, or, not, -> and <->.",
+        "hint": "The letters e and i are numbers in math, so take other ones."
+      }
+    },
+    {
+      "line": "exists(x > 1, x, 1/2, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "truth(p or false)",
+      "result": {
+        "typed": "\\operatorname{truth}\\left(p \\lor \\text{false}\\right)",
+        "text": "p or false",
+        "tex": "p \\lor \\text{false}",
+        "note": "It is true in 1 of 2 rows.",
+        "table": {
+          "head": [
+            "p",
+            "p or false"
+          ],
+          "rows": [
+            [
+              "T",
+              "T"
+            ],
+            [
+              "F",
+              "F"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "negate(p and True)",
+      "result": {
+        "typed": "\\operatorname{negate}\\left(p \\land \\text{true}\\right)",
+        "text": "not p or false",
+        "tex": "\\neg p \\lor \\text{false}",
+        "steps": [
+          {
+            "say": "Not all of them: at least one is false. So and becomes or.",
+            "text": "not p or not true",
+            "tex": "\\neg p \\lor \\neg \\text{true}"
+          },
+          {
+            "say": "The opposite of true is false.",
+            "text": "not p or false",
+            "tex": "\\neg p \\lor \\text{false}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "true + 1",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "A word can't be used as a number here.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "p true",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\"true\" is not expected there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "2true",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\"true\" is not expected there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "satisfy(p <-> true)",
+      "result": {
+        "typed": "\\operatorname{satisfy}\\left(p \\leftrightarrow \\text{true}\\right)",
+        "text": "p",
+        "tex": "p",
+        "note": "Only one row makes it true.",
+        "table": {
+          "head": [
+            "p",
+            "p <-> true"
+          ],
+          "rows": [
+            [
+              "T",
+              "T"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "truth(not false)",
+      "result": {
+        "typed": "\\operatorname{truth}\\left(\\neg \\text{false}\\right)",
+        "text": "not false",
+        "tex": "\\neg \\text{false}",
+        "note": "It is always true (a tautology).",
+        "table": {
+          "head": [
+            "not false"
+          ],
+          "rows": [
+            [
+              "T"
+            ]
+          ]
+        }
+      }
     }
   ],
   "answers": [
@@ -67282,6 +69512,249 @@
         "1/(5 - x^2)"
       ],
       "result": "right"
+    },
+    {
+      "call": [
+        "not q or not p",
+        "not p or not q",
+        "any"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not (p and q)",
+        "not p or not q",
+        "any"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "p -> not q",
+        "not p or not q",
+        "any"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not p and not q",
+        "not p or not q",
+        "any"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "true",
+        "not p or not q",
+        "any"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "p",
+        "not p or not q",
+        "any"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "P and Q -> r",
+        "not p or not q",
+        "any"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x = 2",
+        "not p or not q",
+        "any"
+      ],
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "That can't be used as a number here.",
+        "hint": ""
+      }
+    },
+    {
+      "call": [
+        "3",
+        "not p or not q",
+        "any"
+      ],
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "That can't be used as a number here.",
+        "hint": ""
+      }
+    },
+    {
+      "call": [
+        "¬p ∨ ¬q",
+        "not p or not q",
+        "any"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not (not (not p or not q))",
+        "not p or not q",
+        "any"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not q or not p",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not (p and q)",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "p -> not q",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "not p and not q",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "true",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "p",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "P and Q -> r",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "wrong"
+    },
+    {
+      "call": [
+        "x = 2",
+        "not p or not q",
+        "inside"
+      ],
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "That can't be used as a number here.",
+        "hint": ""
+      }
+    },
+    {
+      "call": [
+        "3",
+        "not p or not q",
+        "inside"
+      ],
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "That can't be used as a number here.",
+        "hint": ""
+      }
+    },
+    {
+      "call": [
+        "¬p ∨ ¬q",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not (not (not p or not q))",
+        "not p or not q",
+        "inside"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "p",
+        "p and p"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not p",
+        "p -> false"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "q or p",
+        "p or q"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "p or q",
+        "p or q",
+        "inside"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "not p -> q",
+        "p or q",
+        "inside"
+      ],
+      "result": "form"
+    },
+    {
+      "call": [
+        "true",
+        "p or not p"
+      ],
+      "result": "right"
+    },
+    {
+      "call": [
+        "no solution",
+        "p and q"
+      ],
+      "result": "wrong"
     },
     {
       "call": [

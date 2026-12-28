@@ -168,6 +168,9 @@ class _Parser:
         return None
 
     def _word(self, word: str, sub: str, pos: int, space: bool) -> None:
+        if not sub and word.lower() in ("true", "false"):
+            self.toks.append(("word", word.lower(), pos, space))
+            return
         after = self.text[pos:].lstrip(" ")[len(word) + len(sub):].lstrip(" ")
         called = after[:1] == "("
         whole = self._name(word, called) if not sub else None
@@ -411,7 +414,7 @@ class _Parser:
                 self.at += 3
                 return ("mixed", text, nxt[0][1], nxt[2][1])
             return ("num", text)
-        if kind in ("sym", "const"):
+        if kind in ("sym", "const", "word"):
             self.take()
             return (kind, text)
         if kind == "fn":
@@ -563,7 +566,7 @@ def to_text(t) -> str:
     if kind in ("and", "or"):
         return f" {kind} ".join(_wrap(x, _LEVEL[kind] + 1) for x in t[1:])
     if kind in ("imp", "iff"):
-        return f"{_wrap(t[1], 2)} {'->' if kind == 'imp' else '<->'} {_wrap(t[2], 1)}"
+        return f"{_wrap(t[1], 2)} {'->' if kind == 'imp' else '<->'} {_wrap(t[2], 2)}"
     if kind == "group":
         return t[1] + ", ".join(to_text(x) for x in t[3:]) + t[2]
     if kind == "seq":
@@ -693,7 +696,7 @@ def to_tex(t) -> str:
     if kind in ("and", "or"):
         return (r" \land " if kind == "and" else r" \lor ").join(_tex_wrap(x, _LEVEL[kind] + 1) for x in t[1:])
     if kind in ("imp", "iff"):
-        return rf"{_tex_wrap(t[1], 2)} {chr(92)}{'to' if kind == 'imp' else 'leftrightarrow'} {_tex_wrap(t[2], 1)}"
+        return rf"{_tex_wrap(t[1], 2)} {chr(92)}{'to' if kind == 'imp' else 'leftrightarrow'} {_tex_wrap(t[2], 2)}"
     if kind == "group":
         rows = t[3:]
         if t[1] == "[" and t[2] == "]" and rows and all(r[0] == "group" and r[1] == "[" and len(r) == len(rows[0]) for r in rows):

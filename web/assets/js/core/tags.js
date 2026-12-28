@@ -60,6 +60,7 @@ export const TAGS = Object.freeze({
   calculus: { group: 'area', label: 'Calculus', family: 'math' },
   statistics: { group: 'area', label: 'Statistics', family: 'math' },
   'linear-algebra': { group: 'area', label: 'Linear algebra', family: 'math' },
+  'discrete-math': { group: 'area', label: 'Discrete math', family: 'math' },
   'cisco-ios': { group: 'system', label: 'Cisco IOS' },
   linux: { group: 'system', label: 'Linux' },
   windows: { group: 'system', label: 'Windows' },

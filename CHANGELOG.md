@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.66.0] - 2026-12-28
+
+### Added
+
+- **Discrete math and number theory from the ground up**, a new track, with unit 1: logic and proofs. 16 lessons, DM0 to DM15: true or false, and, or, not, if and then, same meaning in other words, who tells the truth, logic in wires, for all and there is, turn it around, what follows, show it directly, from the other side, suppose it's false, case by case, dominoes, more dominoes, and what never changes.
+- **Logic and proofs**, a deck of 68 questions with typed answers, the discrete math lesson quiz with 64 questions, and 17 achievements.
+- **Endless logic**: thirty kinds of questions with new content on every run, on the site and with `sparkquill generate logic`.
+- **New math tools for logic**: `negate` turns a statement around step by step, `follows` tests an argument and shows a counterexample, `satisfy` finds the cases that fit, `minimize`, `dnf` and `cnf` write a statement in its shortest and in its normal forms, `forall` and `exists` try a statement with many numbers, and `induction` does both steps of a proof for a sum.
+- **Typed answers can be statements** such as `not p or q`. They're compared by their truth tables, and the form `inside` asks for a statement without arrows and with every "not" in front of a letter.
+
+### Changed
+
+- A truth table has a column for each part of the statement, and says in how many rows it's true. `equiv` names a case where two statements differ. `true` and `false` can be parts of a statement.
+- A statement with two arrows is always shown with brackets.
+
 ## [2.65.0] - 2026-12-28
 
 ### Added
@@ -2997,7 +3012,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.65.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.66.0...HEAD
+[2.66.0]: https://github.com/EthicSyber/sparkquill/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/EthicSyber/sparkquill/compare/v2.64.0...v2.65.0
 [2.64.0]: https://github.com/EthicSyber/sparkquill/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/EthicSyber/sparkquill/compare/v2.62.0...v2.63.0

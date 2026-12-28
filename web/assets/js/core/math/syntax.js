@@ -170,6 +170,10 @@ class Parser {
   }
 
   word(word, sub, pos, space) {
+    if (!sub && ['true', 'false'].includes(word.toLowerCase())) {
+      this.toks.push(['word', word.toLowerCase(), pos, space]);
+      return;
+    }
     const after = this.text
       .slice(pos)
       .replace(/^ +/, '')
@@ -437,7 +441,7 @@ class Parser {
       }
       return ['num', text];
     }
-    if (kind === 'sym' || kind === 'const') {
+    if (kind === 'sym' || kind === 'const' || kind === 'word') {
       this.take();
       return [kind, text];
     }
@@ -593,7 +597,7 @@ export function toText(t) {
       return rest.map((x) => wrap(x, LEVEL[kind] + 1)).join(` ${kind} `);
     case 'imp':
     case 'iff':
-      return `${wrap(a, 2)} ${kind === 'imp' ? '->' : '<->'} ${wrap(b, 1)}`;
+      return `${wrap(a, 2)} ${kind === 'imp' ? '->' : '<->'} ${wrap(b, 2)}`;
     case 'group':
       return a + t.slice(3).map(toText).join(', ') + b;
     case 'seq':
@@ -721,7 +725,7 @@ export function toTex(t) {
       return rest.map((x) => texWrap(x, LEVEL[kind] + 1)).join(kind === 'and' ? ' \\land ' : ' \\lor ');
     case 'imp':
     case 'iff':
-      return `${texWrap(a, 2)} \\${kind === 'imp' ? 'to' : 'leftrightarrow'} ${texWrap(b, 1)}`;
+      return `${texWrap(a, 2)} \\${kind === 'imp' ? 'to' : 'leftrightarrow'} ${texWrap(b, 2)}`;
     case 'group': {
       const rows = t.slice(3);
       if (a === '[' && b === ']' && rows.length && rows.every((r) => r[0] === 'group' && r[1] === '[' && r.length === rows[0].length)) {

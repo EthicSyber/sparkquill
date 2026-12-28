@@ -336,7 +336,12 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Linear algebra, unit 3: spaces and bases** (v2.63.0): 16 lessons, from subspaces to a code that heals, a deck with typed answers, endless practice, and eight new math tools
 - ✅ **Linear algebra, unit 4: lengths and right angles** (v2.64.0): 16 lessons, from coordinates by dot products to finding your place with satellites, a deck with typed answers, endless practice, and nine new math tools
 - ✅ **Linear algebra, unit 5: eigenvalues** (v2.65.0): 16 lessons, from directions that don't turn to the singular value decomposition and the widest direction of your data, a deck with typed answers, endless practice, and ten new math tools. The track is complete
-- ⬜ **Discrete math and number theory**
+- ✅ **Discrete math, unit 1: logic and proofs** (v2.66.0): 16 lessons, from true and false to five ways to prove something, a deck with typed statements, endless practice, and nine new math tools
+- ⬜ **Discrete math, unit 2**: sets, functions and relations
+- ⬜ **Discrete math, unit 3**: counting
+- ⬜ **Discrete math, unit 4**: graphs and networks
+- ⬜ **Discrete math, unit 5**: whole numbers and primes
+- ⬜ **Discrete math, unit 6**: the math behind encryption
 - ⬜ **Beyond**: real analysis, abstract algebra, topology and numerical methods
 - 💭 A site of its own for mathematics, built on SparkQuill
 

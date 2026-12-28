@@ -53,7 +53,7 @@ def test_the_real_academy_loads_cleanly():
     academy = report.academy
     assert [t.id for t in academy.tracks] == ["csharp-guide", "pocket-quest", "sentinel", "aspnet", "cinderdeep", "csharp-tools", "csharp-full-scale", "javascript", "html-css", "javascript-full-scale", "web-templates",
                                                 "python-projects", "python-full-scale", "django", "rust-tools", "rust-full-scale", "c-foundations", "c-full-scale", "cpp-foundations", "cpp-full-scale", "java-foundations", "java-full-scale", "sql-foundations", "sql-full-scale",
-                                                "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers", "algebra", "geometry", "algebra-2", "trigonometry", "precalculus", "calculus", "statistics", "linear-algebra"]
+                                                "nosql-foundations", "nosql-full-scale", "kql-hunting", "kql-full-scale", "databases-full-scale", "linux-foundations", "linux-full-scale", "assembly", "compilers", "algebra", "geometry", "algebra-2", "trigonometry", "precalculus", "calculus", "statistics", "linear-algebra", "discrete-math"]
     assert len(academy.docs) == 5 and len(academy.reference) >= 49
     assert [s.id for s in academy.shelves][:8] == ["reference", "web-reference", "python-reference", "rust-reference",
                                                  "c-reference", "sql-reference", "nosql-reference", "kql-reference"]
@@ -130,6 +130,8 @@ def test_the_real_academy_loads_cleanly():
     assert statistics.school == "Mathematics" and statistics.written == len(statistics.lessons) >= 96 and statistics.decks == ["describing-data", "chance", "distributions", "samples-and-estimates", "tests", "connections"]
     linear = next(t for t in academy.tracks if t.id == "linear-algebra")
     assert linear.school == "Mathematics" and linear.written == len(linear.lessons) >= 80 and linear.decks == ["vectors-and-combinations", "matrices-as-machines", "spaces-and-bases", "lengths-and-right-angles", "eigenvalues"]
+    discrete = next(t for t in academy.tracks if t.id == "discrete-math")
+    assert discrete.school == "Mathematics" and discrete.written == len(discrete.lessons) >= 16 and discrete.decks == ["logic-and-proofs"]
     calculus = next(t for t in academy.tracks if t.id == "calculus")
     assert calculus.school == "Mathematics" and calculus.written == len(calculus.lessons) >= 92 and calculus.decks == ["derivatives", "derivatives-at-work", "integrals", "integrals-at-work", "series", "differential-equations"]
     algebra_2 = next(t for t in academy.tracks if t.id == "algebra-2")
