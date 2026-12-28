@@ -1250,6 +1250,9 @@ normcdf(1.25) | normcdf(180, 170, 8) | normcdf(180, 170, 0) | normbetween(-1, 1)
 meanerror(8, 16) | meanerror(8, 0) | properror(0.4, 600) | properror(2, 600) | zinterval(498, 4, 25) | zinterval(498, 4, 25, 0.99) | zinterval(498, 4, 25, 2) | tinterval([12, 15, 11, 14, 13]) | tinterval([12]) | tinterval(40, 10, 25) | tinterval(40, 10, 25, 0.9)
 propinterval(540, 1000) | propinterval(5, 3) | wilson(9, 10) | wilson(0, 20) | meandiff(52, 10, 100, 48, 12, 64) | propdiff(120, 200, 90, 200) | propdiff(120, 200, 90) | meansize(1, 4) | meansize(0, 4) | propsize(0.03) | propsize(0.03, 0.99, 0.1)
 tinv(0.975, 4) | tinv(1, 4) | recapture(100, 80, 16) | recapture(100, 80, 0) | tanks(60, 4) | tanks(3, 4) | bootstrap([3, 5, 6, 8, 8, 9, 12, 15, 21, 40], 1000, 1) | bootstrap([3], 1000, 1) | meanerror(s, 9)
+binomtest(16, 20, 1/2) | binomtest(7, 20, 1/6) | binomtest(3, 2, 1/2) | proptest(170, 200, 0.9) | proptest(120, 200, 90, 180) | proptest(5, 4, 1/2) | ztest(496, 500, 12, 36) | ztest(54, 8, 100, 50, 8, 100) | ztest(1, 2, 0, 4)
+ttest([12, 15, 11, 14, 13], 11) | ttest([3, 1, 4, 2, 5]) | ttest([12, 15, 14, 17], [9, 11, 12, 10]) | ttest(52, 50, 5, 16) | ttest([1, 1, 1], 2) | fisher(7, 3, 2, 8) | fisher(0, 0, 3, 4) | shuffle([5, 9, 8], [4, 6, 2]) | shuffle([1, 5, 9, 8, 7, 3, 2, 6], [4, 6, 2, 1, 1, 3, 5, 2], 300, 7)
+chisqfit([8, 12, 9, 11, 6, 14]) | chisqfit([315, 108, 101, 32], [9, 3, 3, 1]) | chisqfit([3]) | chisqtable([[30, 20], [15, 35]]) | chisqtable([[1, 2]]) | testpower(2, 6, 36) | testpower(2, 6, 36, 0.01) | testsize(2, 6, 0.8) | testsize(2, 6, 2) | chisqinv(0.95, 3) | chisqinv(1, 3) | binomtest(k, 5, 1/2)
 """
 
 #: (typed, right, form, tolerance)
@@ -1318,6 +1321,7 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: Chi-squared.\nx: -1..20\ny: 0..0.5\nslider n = 3 (1..10)\nchisquare n from 7.81 to 60 \"right\"", "alt: x\nchisquare 0", "alt: x\nchisquare 3, 4",
     "alt: Nets.\nx: 160..180\ny: 0..21\nslider k = 1 (1..50)\nnets 170, 2, 1.96 for 20 from k \"caught\"\nx = 170", "alt: Means.\nx: 160..180\ny: 0..1\nslider n = 16 (4..64)\nmeans 170, 8/sqrt(n) for 1000 from 3", "alt: A t curve.\nx: -5..5\ny: 0..0.5\nslider d = 2 (1..40)\nstudent d from -2 to 2 \"middle\"",
     "alt: x\nstudent 0", "alt: x\nstudent 3, 4", "alt: x\nmeans 170, 2 for 3 from 1", "alt: x\nmeans 170 for 100 from 1", "alt: x\nnets 170, 2 for 20 from 1", "alt: x\nnets 170, 0, 2 for 20 from 1", "alt: x\nnets 170, 2, 1.96",
     "alt: Hits.\nx: -1..11\ny: 0..0.5\nslider p = 1/2 (0..1)\nbinomial 10, p from 2 to 5 \"part\"\nbell 10p, sqrt(10p*(1 - p))", "alt: Waits.\nx: 0..20\ny: 0..0.5\ndrag A = (3, 0) step 1\ngeometric 1/6 from 1 to A_x \"by then\"", "alt: Events.\nx: 0..9\ny: 0..1\npoisson 3",

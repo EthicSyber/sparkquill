@@ -5475,7 +5475,7 @@
           {
             "say": "Act as if you had asked z² = 3.8415 more people, and half of them were hits. That's the middle.",
             "text": "(0 + 1.9207)/(20 + 3.8415) ≈ 0.080563",
-            "tex": "\\frac{\\left(0 + 1.9207\\right)}{\\left(20 + 3.8415\\right)} \\approx 0.080563"
+            "tex": "\\frac{0 + 1.9207}{20 + 3.8415} \\approx 0.080563"
           },
           {
             "say": "The margin of error, with the formula of Wilson.",
@@ -5724,6 +5724,489 @@
         "typed": "\\operatorname{chisqcdf}\\left(3.84, 1\\right)",
         "text": "0.9499564788",
         "tex": "0.9499564788"
+      }
+    },
+    {
+      "line": "chisqinv(0.95, 3)",
+      "result": {
+        "typed": "\\operatorname{chisqinv}\\left(0.95, 3\\right)",
+        "text": "7.814727903",
+        "tex": "7.814727903"
+      }
+    },
+    {
+      "line": "binomtest(16, 20, 1/2)",
+      "result": {
+        "typed": "\\operatorname{binomtest}\\left(16, 20, \\frac{1}{2}\\right)",
+        "text": "0.011818",
+        "tex": "0.011818",
+        "steps": [
+          {
+            "say": "With only luck, you expect this many hits.",
+            "text": "20*0.5 = 10",
+            "tex": "20 \\cdot 0.5 = 10"
+          },
+          {
+            "say": "How likely are 16 or more hits then?",
+            "text": "0.005909",
+            "tex": "0.005909"
+          },
+          {
+            "say": "Add everything on the other side that's just as unlikely, or even less likely.",
+            "text": "0.011818",
+            "tex": "0.011818"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.005909"
+            ],
+            [
+              "less",
+              "0.998712"
+            ],
+            [
+              "different",
+              "0.011818"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "proptest(560, 1000, 1/2)",
+      "result": {
+        "typed": "\\operatorname{proptest}\\left(560, 1000, \\frac{1}{2}\\right)",
+        "text": "0.000148",
+        "tex": "0.000148",
+        "steps": [
+          {
+            "say": "The share in the sample.",
+            "text": "560/1000 = 0.56",
+            "tex": "\\frac{560}{1000} = 0.56"
+          },
+          {
+            "say": "The standard error, if the claim is right.",
+            "text": "sqrt(0.5(1 - 0.5)/1000) ≈ 0.015811",
+            "tex": "\\sqrt{\\frac{0.5 \\left(1 - 0.5\\right)}{1000}} \\approx 0.015811"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(0.56 - 0.5)/0.015811 ≈ 3.7947",
+            "tex": "\\frac{0.56 - 0.5}{0.015811} \\approx 3.7947"
+          },
+          {
+            "say": "How much of a bell curve is at least that far out, on both sides together?",
+            "text": "2*0.000074 ≈ 0.000148",
+            "tex": "2 \\cdot 0.000074 \\approx 0.000148"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.000074"
+            ],
+            [
+              "less",
+              "0.999926"
+            ],
+            [
+              "different",
+              "0.000148"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ztest(52, 50, 6, 36)",
+      "result": {
+        "typed": "\\operatorname{ztest}\\left(52, 50, 6, 36\\right)",
+        "text": "0.0455",
+        "tex": "0.0455",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "6/sqrt(36) = 1",
+            "tex": "\\frac{6}{\\sqrt{36}} = 1"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(52 - 50)/1 = 2",
+            "tex": "\\frac{52 - 50}{1} = 2"
+          },
+          {
+            "say": "How much of a bell curve is at least that far out, on both sides together?",
+            "text": "2*0.02275 ≈ 0.0455",
+            "tex": "2 \\cdot 0.02275 \\approx 0.0455"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.02275"
+            ],
+            [
+              "less",
+              "0.97725"
+            ],
+            [
+              "different",
+              "0.0455"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ttest([12, 15, 11, 14, 13], 11)",
+      "result": {
+        "typed": "\\operatorname{ttest}\\left(\\left[12, 15, 11, 14, 13\\right], 11\\right)",
+        "text": "0.047421",
+        "tex": "0.047421",
+        "steps": [
+          {
+            "say": "The mean of the sample.",
+            "text": "13",
+            "tex": "13"
+          },
+          {
+            "say": "Its standard deviation. For a sample, you divide by one less than the number of values.",
+            "text": "1.5811",
+            "tex": "1.5811"
+          },
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "1.5811/sqrt(5) ≈ 0.70711",
+            "tex": "\\frac{1.5811}{\\sqrt{5}} \\approx 0.70711"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(13 - 11)/0.70711 ≈ 2.8284",
+            "tex": "\\frac{13 - 11}{0.70711} \\approx 2.8284"
+          },
+          {
+            "say": "How much of the t curve with 4 degrees of freedom is at least that far out, on both sides together?",
+            "text": "2*0.02371 ≈ 0.047421",
+            "tex": "2 \\cdot 0.02371 \\approx 0.047421"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.02371"
+            ],
+            [
+              "less",
+              "0.97629"
+            ],
+            [
+              "different",
+              "0.047421"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fisher(7, 3, 2, 8)",
+      "result": {
+        "typed": "\\operatorname{fisher}\\left(7, 3, 2, 8\\right)",
+        "text": "293/4199",
+        "tex": "\\frac{293}{4199}",
+        "decimal": "0.06977851869",
+        "steps": [
+          {
+            "say": "Shuffle all 20 results, and give 10 of them to the first group. In how many ways can you do that?",
+            "text": "comb(20, 10) = 184756",
+            "tex": "\\operatorname{comb}\\left(20, 10\\right) = 184756"
+          },
+          {
+            "say": "In how many of them does the first group get exactly 7 hits?",
+            "text": "comb(9, 7)*comb(11, 3) = 5940",
+            "tex": "\\operatorname{comb}\\left(9, 7\\right) \\operatorname{comb}\\left(11, 3\\right) = 5940"
+          },
+          {
+            "say": "Count every way that's as rare as this one, or rarer, and divide by all the ways.",
+            "text": "0.069779",
+            "tex": "0.069779"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.034889"
+            ],
+            [
+              "less",
+              "0.997261"
+            ],
+            [
+              "different",
+              "0.069779"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "shuffle([12, 15, 14, 17], [9, 11, 12, 10])",
+      "result": {
+        "typed": "\\operatorname{shuffle}\\left(\\left[12, 15, 14, 17\\right], \\left[9, 11, 12, 10\\right]\\right)",
+        "text": "2/35",
+        "tex": "\\frac{2}{35}",
+        "decimal": "0.05714285714",
+        "steps": [
+          {
+            "say": "The difference of the two means.",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "There are 70 ways to deal out the values to groups of 4 and 4. How often are the means at least that far apart?",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Divide by all of them.",
+            "text": "4/70 ≈ 0.057143",
+            "tex": "\\frac{4}{70} \\approx 0.057143"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.028571"
+            ],
+            [
+              "less",
+              "1"
+            ],
+            [
+              "different",
+              "0.057143"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chisqfit([8, 12, 9, 11, 6, 14])",
+      "result": {
+        "typed": "\\operatorname{chisqfit}\\left(\\left[8, 12, 9, 11, 6, 14\\right]\\right)",
+        "text": "0.520995",
+        "tex": "0.520995",
+        "steps": [
+          {
+            "say": "All together.",
+            "text": "60",
+            "tex": "60"
+          },
+          {
+            "say": "What you'd expect of each kind.",
+            "text": "10",
+            "tex": "10"
+          },
+          {
+            "say": "For each field, take the distance, square it, and divide by the expected number. Add all of these.",
+            "text": "0.4 + 0.4 + 0.1 + 0.1 + 1.6 + 1.6 = 4.2",
+            "tex": "0.4 + 0.4 + 0.1 + 0.1 + 1.6 + 1.6 = 4.2"
+          },
+          {
+            "say": "How much of the chi-squared curve with 5 degrees of freedom is to the right of that?",
+            "text": "0.52099",
+            "tex": "0.52099"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "counted",
+            "expected",
+            "share of chi-squared"
+          ],
+          "rows": [
+            [
+              "8",
+              "10",
+              "0.4"
+            ],
+            [
+              "12",
+              "10",
+              "0.4"
+            ],
+            [
+              "9",
+              "10",
+              "0.1"
+            ],
+            [
+              "11",
+              "10",
+              "0.1"
+            ],
+            [
+              "6",
+              "10",
+              "1.6"
+            ],
+            [
+              "14",
+              "10",
+              "1.6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chisqtable([[30, 20], [15, 35]])",
+      "result": {
+        "typed": "\\operatorname{chisqtable}\\left(\\begin{bmatrix}30 & 20 \\\\ 15 & 35\\end{bmatrix}\\right)",
+        "text": "0.002569",
+        "tex": "0.002569",
+        "steps": [
+          {
+            "say": "If the rows and columns have nothing to do with each other, you expect in each field: its row, times its column, divided by all. For the first field, that's",
+            "text": "50*45/100 = 22.5",
+            "tex": "\\frac{50 \\cdot 45}{100} = 22.5"
+          },
+          {
+            "say": "The degrees of freedom: one less than the rows, times one less than the columns.",
+            "text": "(2 - 1)(2 - 1) = 1",
+            "tex": "\\left(2 - 1\\right) \\left(2 - 1\\right) = 1"
+          },
+          {
+            "say": "For each field, take the distance, square it, and divide by the expected number. Add all of these.",
+            "text": "2.5 + 2.0455 + 2.5 + 2.0455 ≈ 9.0909",
+            "tex": "2.5 + 2.0455 + 2.5 + 2.0455 \\approx 9.0909"
+          },
+          {
+            "say": "How much of the chi-squared curve with 1 degree of freedom is to the right of that?",
+            "text": "0.002569",
+            "tex": "0.002569"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "expected",
+            "column 1",
+            "column 2"
+          ],
+          "rows": [
+            [
+              "row 1",
+              "22.5",
+              "27.5"
+            ],
+            [
+              "row 2",
+              "22.5",
+              "27.5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "testpower(2, 6, 36)",
+      "result": {
+        "typed": "\\operatorname{testpower}\\left(2, 6, 36\\right)",
+        "text": "0.516005",
+        "tex": "0.516005",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "6/sqrt(36) = 1",
+            "tex": "\\frac{6}{\\sqrt{36}} = 1"
+          },
+          {
+            "say": "With a line at 5%, a result counts if it's this many standard errors away.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "How many standard errors is the real difference?",
+            "text": "2/1 = 2",
+            "tex": "\\frac{2}{1} = 2"
+          },
+          {
+            "say": "How much of a bell curve around it is beyond the line?",
+            "text": "0.51601",
+            "tex": "0.51601"
+          }
+        ],
+        "note": "So a test like this misses the difference with the chance 0.484."
+      }
+    },
+    {
+      "line": "testsize(2, 6, 0.8)",
+      "result": {
+        "typed": "\\operatorname{testsize}\\left(2, 6, 0.8\\right)",
+        "text": "71",
+        "tex": "71",
+        "steps": [
+          {
+            "say": "With a line at 5%, a result counts if it's this many standard errors away.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "To get beyond it in 80% of all cases, the real difference has to be this many standard errors further out.",
+            "text": "0.84162",
+            "tex": "0.84162"
+          },
+          {
+            "say": "How many values make the standard error small enough?",
+            "text": "((1.96 + 0.84162)*6/2)^2 ≈ 70.64",
+            "tex": "\\left(\\frac{\\left(1.96 + 0.84162\\right) \\cdot 6}{2}\\right)^{2} \\approx 70.64"
+          },
+          {
+            "say": "Round up, so that it's enough.",
+            "text": "71",
+            "tex": "71"
+          }
+        ],
+        "note": "This is for one group against a fixed number. To compare two groups, each of them needs twice as many."
       }
     },
     {
@@ -57465,7 +57948,7 @@
           {
             "say": "The mean of the sample.",
             "text": "(12 + 15 + 11 + 14 + 13)/5 = 13",
-            "tex": "\\frac{\\left(12 + 15 + 11 + 14 + 13\\right)}{5} = 13"
+            "tex": "\\frac{12 + 15 + 11 + 14 + 13}{5} = 13"
           },
           {
             "say": "Its standard deviation. For a sample, you divide by one less than the number of values.",
@@ -57621,7 +58104,7 @@
           {
             "say": "Act as if you had asked z² = 3.8415 more people, and half of them were hits. That's the middle.",
             "text": "(9 + 1.9207)/(10 + 3.8415) ≈ 0.78899",
-            "tex": "\\frac{\\left(9 + 1.9207\\right)}{\\left(10 + 3.8415\\right)} \\approx 0.78899"
+            "tex": "\\frac{9 + 1.9207}{10 + 3.8415} \\approx 0.78899"
           },
           {
             "say": "The margin of error, with the formula of Wilson.",
@@ -57651,7 +58134,7 @@
           {
             "say": "Act as if you had asked z² = 3.8415 more people, and half of them were hits. That's the middle.",
             "text": "(0 + 1.9207)/(20 + 3.8415) ≈ 0.080563",
-            "tex": "\\frac{\\left(0 + 1.9207\\right)}{\\left(20 + 3.8415\\right)} \\approx 0.080563"
+            "tex": "\\frac{0 + 1.9207}{20 + 3.8415} \\approx 0.080563"
           },
           {
             "say": "The margin of error, with the formula of Wilson.",
@@ -57981,6 +58464,1018 @@
         "error": "SQ_MATH_DOMAIN",
         "message": "This needs a number.",
         "hint": ""
+      }
+    },
+    {
+      "line": "binomtest(16, 20, 1/2)",
+      "result": {
+        "typed": "\\operatorname{binomtest}\\left(16, 20, \\frac{1}{2}\\right)",
+        "text": "0.011818",
+        "tex": "0.011818",
+        "steps": [
+          {
+            "say": "With only luck, you expect this many hits.",
+            "text": "20*0.5 = 10",
+            "tex": "20 \\cdot 0.5 = 10"
+          },
+          {
+            "say": "How likely are 16 or more hits then?",
+            "text": "0.005909",
+            "tex": "0.005909"
+          },
+          {
+            "say": "Add everything on the other side that's just as unlikely, or even less likely.",
+            "text": "0.011818",
+            "tex": "0.011818"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.005909"
+            ],
+            [
+              "less",
+              "0.998712"
+            ],
+            [
+              "different",
+              "0.011818"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binomtest(7, 20, 1/6)",
+      "result": {
+        "typed": "\\operatorname{binomtest}\\left(7, 20, \\frac{1}{6}\\right)",
+        "text": "0.037135",
+        "tex": "0.037135",
+        "steps": [
+          {
+            "say": "With only luck, you expect this many hits.",
+            "text": "20(1/6) = 10/3",
+            "tex": "20 \\cdot \\frac{1}{6} = \\frac{10}{3}"
+          },
+          {
+            "say": "How likely are 7 or more hits then?",
+            "text": "0.037135",
+            "tex": "0.037135"
+          },
+          {
+            "say": "Add everything on the other side that's just as unlikely, or even less likely.",
+            "text": "0.037135",
+            "tex": "0.037135"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.037135"
+            ],
+            [
+              "less",
+              "0.988747"
+            ],
+            [
+              "different",
+              "0.037135"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binomtest(3, 2, 1/2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The number of hits goes from 0 to the size of the sample.",
+        "hint": "540 of 1000 people say yes: propinterval(540, 1000)."
+      }
+    },
+    {
+      "line": "proptest(170, 200, 0.9)",
+      "result": {
+        "typed": "\\operatorname{proptest}\\left(170, 200, 0.9\\right)",
+        "text": "0.018422",
+        "tex": "0.018422",
+        "steps": [
+          {
+            "say": "The share in the sample.",
+            "text": "170/200 = 0.85",
+            "tex": "\\frac{170}{200} = 0.85"
+          },
+          {
+            "say": "The standard error, if the claim is right.",
+            "text": "sqrt(0.9(1 - 0.9)/200) ≈ 0.021213",
+            "tex": "\\sqrt{\\frac{0.9 \\left(1 - 0.9\\right)}{200}} \\approx 0.021213"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(0.85 - 0.9)/0.021213 ≈ -2.357",
+            "tex": "\\frac{0.85 - 0.9}{0.021213} \\approx -2.357"
+          },
+          {
+            "say": "How much of a bell curve is at least that far out, on both sides together?",
+            "text": "2*0.009211 ≈ 0.018422",
+            "tex": "2 \\cdot 0.009211 \\approx 0.018422"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.990789"
+            ],
+            [
+              "less",
+              "0.009211"
+            ],
+            [
+              "different",
+              "0.018422"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "proptest(120, 200, 90, 180)",
+      "result": {
+        "typed": "\\operatorname{proptest}\\left(120, 200, 90, 180\\right)",
+        "text": "0.050285",
+        "tex": "0.050285",
+        "steps": [
+          {
+            "say": "The shares of both groups.",
+            "text": "120/200 = 0.6, 90/180 = 0.5",
+            "tex": "\\frac{120}{200} = 0.6,\\; \\frac{90}{180} = 0.5"
+          },
+          {
+            "say": "If there's no difference, both groups are one large group with this share.",
+            "text": "210/380 ≈ 0.55263",
+            "tex": "\\frac{210}{380} \\approx 0.55263"
+          },
+          {
+            "say": "The standard error of the difference, with that share.",
+            "text": "sqrt(0.55263(1 - 0.55263)(1/200 + 1/180)) ≈ 0.051085",
+            "tex": "\\sqrt{0.55263 \\left(1 - 0.55263\\right) \\left(\\frac{1}{200} + \\frac{1}{180}\\right)} \\approx 0.051085"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(0.6 - 0.5)/0.051085 ≈ 1.9575",
+            "tex": "\\frac{0.6 - 0.5}{0.051085} \\approx 1.9575"
+          },
+          {
+            "say": "How much of a bell curve is at least that far out, on both sides together?",
+            "text": "2*0.025142 ≈ 0.050285",
+            "tex": "2 \\cdot 0.025142 \\approx 0.050285"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.025142"
+            ],
+            [
+              "less",
+              "0.974858"
+            ],
+            [
+              "different",
+              "0.050285"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "proptest(5, 4, 1/2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The number of hits goes from 0 to the size of the sample.",
+        "hint": "540 of 1000 people say yes: propinterval(540, 1000)."
+      }
+    },
+    {
+      "line": "ztest(496, 500, 12, 36)",
+      "result": {
+        "typed": "\\operatorname{ztest}\\left(496, 500, 12, 36\\right)",
+        "text": "0.0455",
+        "tex": "0.0455",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "12/sqrt(36) = 2",
+            "tex": "\\frac{12}{\\sqrt{36}} = 2"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(496 - 500)/2 = -2",
+            "tex": "\\frac{496 - 500}{2} = -2"
+          },
+          {
+            "say": "How much of a bell curve is at least that far out, on both sides together?",
+            "text": "2*0.02275 ≈ 0.0455",
+            "tex": "2 \\cdot 0.02275 \\approx 0.0455"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.97725"
+            ],
+            [
+              "less",
+              "0.02275"
+            ],
+            [
+              "different",
+              "0.0455"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ztest(54, 8, 100, 50, 8, 100)",
+      "result": {
+        "typed": "\\operatorname{ztest}\\left(54, 8, 100, 50, 8, 100\\right)",
+        "text": "0.000407",
+        "tex": "0.000407",
+        "steps": [
+          {
+            "say": "The standard errors of both groups.",
+            "text": "8/sqrt(100) = 0.8, 8/sqrt(100) = 0.8",
+            "tex": "\\frac{8}{\\sqrt{100}} = 0.8,\\; \\frac{8}{\\sqrt{100}} = 0.8"
+          },
+          {
+            "say": "The variances of two independent samples add, so the errors add like the sides of a right triangle.",
+            "text": "sqrt(0.8^2 + 0.8^2) ≈ 1.1314",
+            "tex": "\\sqrt{0.8^{2} + 0.8^{2}} \\approx 1.1314"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(54 - 50)/1.1314 ≈ 3.5355",
+            "tex": "\\frac{54 - 50}{1.1314} \\approx 3.5355"
+          },
+          {
+            "say": "How much of a bell curve is at least that far out, on both sides together?",
+            "text": "2*0.000203 ≈ 0.000407",
+            "tex": "2 \\cdot 0.000203 \\approx 0.000407"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.000203"
+            ],
+            [
+              "less",
+              "0.999797"
+            ],
+            [
+              "different",
+              "0.000407"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ztest(1, 2, 0, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A standard deviation must be above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "ttest([12, 15, 11, 14, 13], 11)",
+      "result": {
+        "typed": "\\operatorname{ttest}\\left(\\left[12, 15, 11, 14, 13\\right], 11\\right)",
+        "text": "0.047421",
+        "tex": "0.047421",
+        "steps": [
+          {
+            "say": "The mean of the sample.",
+            "text": "13",
+            "tex": "13"
+          },
+          {
+            "say": "Its standard deviation. For a sample, you divide by one less than the number of values.",
+            "text": "1.5811",
+            "tex": "1.5811"
+          },
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "1.5811/sqrt(5) ≈ 0.70711",
+            "tex": "\\frac{1.5811}{\\sqrt{5}} \\approx 0.70711"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(13 - 11)/0.70711 ≈ 2.8284",
+            "tex": "\\frac{13 - 11}{0.70711} \\approx 2.8284"
+          },
+          {
+            "say": "How much of the t curve with 4 degrees of freedom is at least that far out, on both sides together?",
+            "text": "2*0.02371 ≈ 0.047421",
+            "tex": "2 \\cdot 0.02371 \\approx 0.047421"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.02371"
+            ],
+            [
+              "less",
+              "0.97629"
+            ],
+            [
+              "different",
+              "0.047421"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ttest([3, 1, 4, 2, 5])",
+      "result": {
+        "typed": "\\operatorname{ttest}\\left(\\left[3, 1, 4, 2, 5\\right]\\right)",
+        "text": "0.013236",
+        "tex": "0.013236",
+        "steps": [
+          {
+            "say": "The mean of the sample.",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Its standard deviation. For a sample, you divide by one less than the number of values.",
+            "text": "1.5811",
+            "tex": "1.5811"
+          },
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "1.5811/sqrt(5) ≈ 0.70711",
+            "tex": "\\frac{1.5811}{\\sqrt{5}} \\approx 0.70711"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(3 - 0)/0.70711 ≈ 4.2426",
+            "tex": "\\frac{3 - 0}{0.70711} \\approx 4.2426"
+          },
+          {
+            "say": "How much of the t curve with 4 degrees of freedom is at least that far out, on both sides together?",
+            "text": "2*0.006618 ≈ 0.013236",
+            "tex": "2 \\cdot 0.006618 \\approx 0.013236"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.006618"
+            ],
+            [
+              "less",
+              "0.993382"
+            ],
+            [
+              "different",
+              "0.013236"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ttest([12, 15, 14, 17], [9, 11, 12, 10])",
+      "result": {
+        "typed": "\\operatorname{ttest}\\left(\\left[12, 15, 14, 17\\right], \\left[9, 11, 12, 10\\right]\\right)",
+        "text": "0.02223",
+        "tex": "0.02223",
+        "steps": [
+          {
+            "say": "The means of both groups.",
+            "text": "14.5, 10.5",
+            "tex": "14.5,\\; 10.5"
+          },
+          {
+            "say": "The standard errors of both groups.",
+            "text": "1.0408, 0.6455",
+            "tex": "1.0408,\\; 0.6455"
+          },
+          {
+            "say": "The variances of two independent samples add, so the errors add like the sides of a right triangle.",
+            "text": "sqrt(1.0408^2 + 0.6455^2) ≈ 1.2247",
+            "tex": "\\sqrt{1.0408^{2} + 0.6455^{2}} \\approx 1.2247"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(14.5 - 10.5)/1.2247 ≈ 3.266",
+            "tex": "\\frac{14.5 - 10.5}{1.2247} \\approx 3.266"
+          },
+          {
+            "say": "How much of the t curve with 5.0103 degrees of freedom is at least that far out, on both sides together?",
+            "text": "2*0.011115 ≈ 0.02223",
+            "tex": "2 \\cdot 0.011115 \\approx 0.02223"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare. The degrees of freedom come from a formula by Welch, so they needn't be whole.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.011115"
+            ],
+            [
+              "less",
+              "0.988885"
+            ],
+            [
+              "different",
+              "0.02223"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ttest(52, 50, 5, 16)",
+      "result": {
+        "typed": "\\operatorname{ttest}\\left(52, 50, 5, 16\\right)",
+        "text": "0.130445",
+        "tex": "0.130445",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "5/sqrt(16) = 1.25",
+            "tex": "\\frac{5}{\\sqrt{16}} = 1.25"
+          },
+          {
+            "say": "How many standard errors is that away?",
+            "text": "(52 - 50)/1.25 = 1.6",
+            "tex": "\\frac{52 - 50}{1.25} = 1.6"
+          },
+          {
+            "say": "How much of the t curve with 15 degrees of freedom is at least that far out, on both sides together?",
+            "text": "2*0.065223 ≈ 0.13045",
+            "tex": "2 \\cdot 0.065223 \\approx 0.13045"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.065223"
+            ],
+            [
+              "less",
+              "0.934777"
+            ],
+            [
+              "different",
+              "0.130445"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ttest([1, 1, 1], 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "All values are the same, so there's no spread to go by.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fisher(7, 3, 2, 8)",
+      "result": {
+        "typed": "\\operatorname{fisher}\\left(7, 3, 2, 8\\right)",
+        "text": "293/4199",
+        "tex": "\\frac{293}{4199}",
+        "decimal": "0.06977851869",
+        "steps": [
+          {
+            "say": "Shuffle all 20 results, and give 10 of them to the first group. In how many ways can you do that?",
+            "text": "comb(20, 10) = 184756",
+            "tex": "\\operatorname{comb}\\left(20, 10\\right) = 184756"
+          },
+          {
+            "say": "In how many of them does the first group get exactly 7 hits?",
+            "text": "comb(9, 7)*comb(11, 3) = 5940",
+            "tex": "\\operatorname{comb}\\left(9, 7\\right) \\operatorname{comb}\\left(11, 3\\right) = 5940"
+          },
+          {
+            "say": "Count every way that's as rare as this one, or rarer, and divide by all the ways.",
+            "text": "0.069779",
+            "tex": "0.069779"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.034889"
+            ],
+            [
+              "less",
+              "0.997261"
+            ],
+            [
+              "different",
+              "0.069779"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fisher(0, 0, 3, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs the hits and misses of two groups, and nobody can be counted less than 0 times.",
+        "hint": "3 of 4 against 1 of 4: fisher(3, 1, 1, 3)."
+      }
+    },
+    {
+      "line": "shuffle([5, 9, 8], [4, 6, 2])",
+      "result": {
+        "typed": "\\operatorname{shuffle}\\left(\\left[5, 9, 8\\right], \\left[4, 6, 2\\right]\\right)",
+        "text": "1/5",
+        "tex": "\\frac{1}{5}",
+        "decimal": "0.2",
+        "steps": [
+          {
+            "say": "The difference of the two means.",
+            "text": "3.3333",
+            "tex": "3.3333"
+          },
+          {
+            "say": "There are 20 ways to deal out the values to groups of 3 and 3. How often are the means at least that far apart?",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Divide by all of them.",
+            "text": "4/20 = 0.2",
+            "tex": "\\frac{4}{20} = 0.2"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.1"
+            ],
+            [
+              "less",
+              "0.95"
+            ],
+            [
+              "different",
+              "0.2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "shuffle([1, 5, 9, 8, 7, 3, 2, 6], [4, 6, 2, 1, 1, 3, 5, 2], 300, 7)",
+      "result": {
+        "typed": "\\operatorname{shuffle}\\left(\\left[1, 5, 9, 8, 7, 3, 2, 6\\right], \\left[4, 6, 2, 1, 1, 3, 5, 2\\right], 300, 7\\right)",
+        "text": "11/100",
+        "tex": "\\frac{11}{100}",
+        "decimal": "0.11",
+        "steps": [
+          {
+            "say": "The difference of the two means.",
+            "text": "2.125",
+            "tex": "2.125"
+          },
+          {
+            "say": "Shuffle all the values, and deal them out to groups of 8 and 8. Do that 300 times. How often are the means at least that far apart?",
+            "text": "33",
+            "tex": "33"
+          },
+          {
+            "say": "Divide by all of them.",
+            "text": "33/300 = 0.11",
+            "tex": "\\frac{33}{300} = 0.11"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck. With another number at the end, you get other luck.",
+        "table": {
+          "head": [
+            "Is it really",
+            "p-value"
+          ],
+          "rows": [
+            [
+              "more",
+              "0.05"
+            ],
+            [
+              "less",
+              "0.963333"
+            ],
+            [
+              "different",
+              "0.11"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chisqfit([8, 12, 9, 11, 6, 14])",
+      "result": {
+        "typed": "\\operatorname{chisqfit}\\left(\\left[8, 12, 9, 11, 6, 14\\right]\\right)",
+        "text": "0.520995",
+        "tex": "0.520995",
+        "steps": [
+          {
+            "say": "All together.",
+            "text": "60",
+            "tex": "60"
+          },
+          {
+            "say": "What you'd expect of each kind.",
+            "text": "10",
+            "tex": "10"
+          },
+          {
+            "say": "For each field, take the distance, square it, and divide by the expected number. Add all of these.",
+            "text": "0.4 + 0.4 + 0.1 + 0.1 + 1.6 + 1.6 = 4.2",
+            "tex": "0.4 + 0.4 + 0.1 + 0.1 + 1.6 + 1.6 = 4.2"
+          },
+          {
+            "say": "How much of the chi-squared curve with 5 degrees of freedom is to the right of that?",
+            "text": "0.52099",
+            "tex": "0.52099"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "counted",
+            "expected",
+            "share of chi-squared"
+          ],
+          "rows": [
+            [
+              "8",
+              "10",
+              "0.4"
+            ],
+            [
+              "12",
+              "10",
+              "0.4"
+            ],
+            [
+              "9",
+              "10",
+              "0.1"
+            ],
+            [
+              "11",
+              "10",
+              "0.1"
+            ],
+            [
+              "6",
+              "10",
+              "1.6"
+            ],
+            [
+              "14",
+              "10",
+              "1.6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chisqfit([315, 108, 101, 32], [9, 3, 3, 1])",
+      "result": {
+        "typed": "\\operatorname{chisqfit}\\left(\\left[315, 108, 101, 32\\right], \\left[9, 3, 3, 1\\right]\\right)",
+        "text": "0.925426",
+        "tex": "0.925426",
+        "steps": [
+          {
+            "say": "All together.",
+            "text": "556",
+            "tex": "556"
+          },
+          {
+            "say": "What you'd expect of each kind.",
+            "text": "312.75, 104.25, 104.25, 34.75",
+            "tex": "312.75,\\; 104.25,\\; 104.25,\\; 34.75"
+          },
+          {
+            "say": "For each field, take the distance, square it, and divide by the expected number. Add all of these.",
+            "text": "0.016187 + 0.13489 + 0.10132 + 0.21763 ≈ 0.47002",
+            "tex": "0.016187 + 0.13489 + 0.10132 + 0.21763 \\approx 0.47002"
+          },
+          {
+            "say": "How much of the chi-squared curve with 3 degrees of freedom is to the right of that?",
+            "text": "0.92543",
+            "tex": "0.92543"
+          }
+        ],
+        "note": "That's more than 5%: luck alone can do this. But that's no proof that it was luck.",
+        "table": {
+          "head": [
+            "counted",
+            "expected",
+            "share of chi-squared"
+          ],
+          "rows": [
+            [
+              "315",
+              "312.75",
+              "0.016187"
+            ],
+            [
+              "108",
+              "104.25",
+              "0.13489"
+            ],
+            [
+              "101",
+              "104.25",
+              "0.10132"
+            ],
+            [
+              "32",
+              "34.75",
+              "0.21763"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chisqfit([3])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs from 2 to 60 counts.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "chisqtable([[30, 20], [15, 35]])",
+      "result": {
+        "typed": "\\operatorname{chisqtable}\\left(\\begin{bmatrix}30 & 20 \\\\ 15 & 35\\end{bmatrix}\\right)",
+        "text": "0.002569",
+        "tex": "0.002569",
+        "steps": [
+          {
+            "say": "If the rows and columns have nothing to do with each other, you expect in each field: its row, times its column, divided by all. For the first field, that's",
+            "text": "50*45/100 = 22.5",
+            "tex": "\\frac{50 \\cdot 45}{100} = 22.5"
+          },
+          {
+            "say": "The degrees of freedom: one less than the rows, times one less than the columns.",
+            "text": "(2 - 1)(2 - 1) = 1",
+            "tex": "\\left(2 - 1\\right) \\left(2 - 1\\right) = 1"
+          },
+          {
+            "say": "For each field, take the distance, square it, and divide by the expected number. Add all of these.",
+            "text": "2.5 + 2.0455 + 2.5 + 2.0455 ≈ 9.0909",
+            "tex": "2.5 + 2.0455 + 2.5 + 2.0455 \\approx 9.0909"
+          },
+          {
+            "say": "How much of the chi-squared curve with 1 degree of freedom is to the right of that?",
+            "text": "0.002569",
+            "tex": "0.002569"
+          }
+        ],
+        "note": "That's at most 5%: if it were just luck, a result like this would be rare.",
+        "table": {
+          "head": [
+            "expected",
+            "column 1",
+            "column 2"
+          ],
+          "rows": [
+            [
+              "row 1",
+              "22.5",
+              "27.5"
+            ],
+            [
+              "row 2",
+              "22.5",
+              "27.5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chisqtable([[1, 2]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a table with at least 2 rows and 2 columns.",
+        "hint": "Row by row: chisqtable([[30, 20], [15, 35]])."
+      }
+    },
+    {
+      "line": "testpower(2, 6, 36)",
+      "result": {
+        "typed": "\\operatorname{testpower}\\left(2, 6, 36\\right)",
+        "text": "0.516005",
+        "tex": "0.516005",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "6/sqrt(36) = 1",
+            "tex": "\\frac{6}{\\sqrt{36}} = 1"
+          },
+          {
+            "say": "With a line at 5%, a result counts if it's this many standard errors away.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "How many standard errors is the real difference?",
+            "text": "2/1 = 2",
+            "tex": "\\frac{2}{1} = 2"
+          },
+          {
+            "say": "How much of a bell curve around it is beyond the line?",
+            "text": "0.51601",
+            "tex": "0.51601"
+          }
+        ],
+        "note": "So a test like this misses the difference with the chance 0.484."
+      }
+    },
+    {
+      "line": "testpower(2, 6, 36, 0.01)",
+      "result": {
+        "typed": "\\operatorname{testpower}\\left(2, 6, 36, 0.01\\right)",
+        "text": "0.282368",
+        "tex": "0.282368",
+        "steps": [
+          {
+            "say": "The standard error: the standard deviation divided by the root of how many values there are.",
+            "text": "6/sqrt(36) = 1",
+            "tex": "\\frac{6}{\\sqrt{36}} = 1"
+          },
+          {
+            "say": "With a line at 1%, a result counts if it's this many standard errors away.",
+            "text": "2.5758",
+            "tex": "2.5758"
+          },
+          {
+            "say": "How many standard errors is the real difference?",
+            "text": "2/1 = 2",
+            "tex": "\\frac{2}{1} = 2"
+          },
+          {
+            "say": "How much of a bell curve around it is beyond the line?",
+            "text": "0.28237",
+            "tex": "0.28237"
+          }
+        ],
+        "note": "So a test like this misses the difference with the chance 0.71763."
+      }
+    },
+    {
+      "line": "testsize(2, 6, 0.8)",
+      "result": {
+        "typed": "\\operatorname{testsize}\\left(2, 6, 0.8\\right)",
+        "text": "71",
+        "tex": "71",
+        "steps": [
+          {
+            "say": "With a line at 5%, a result counts if it's this many standard errors away.",
+            "text": "1.96",
+            "tex": "1.96"
+          },
+          {
+            "say": "To get beyond it in 80% of all cases, the real difference has to be this many standard errors further out.",
+            "text": "0.84162",
+            "tex": "0.84162"
+          },
+          {
+            "say": "How many values make the standard error small enough?",
+            "text": "((1.96 + 0.84162)*6/2)^2 ≈ 70.64",
+            "tex": "\\left(\\frac{\\left(1.96 + 0.84162\\right) \\cdot 6}{2}\\right)^{2} \\approx 70.64"
+          },
+          {
+            "say": "Round up, so that it's enough.",
+            "text": "71",
+            "tex": "71"
+          }
+        ],
+        "note": "This is for one group against a fixed number. To compare two groups, each of them needs twice as many."
+      }
+    },
+    {
+      "line": "testsize(2, 6, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "How sure you want to be to find the difference is a number from 0.5 to 1.",
+        "hint": "For 80%, type 0.8."
+      }
+    },
+    {
+      "line": "chisqinv(0.95, 3)",
+      "result": {
+        "typed": "\\operatorname{chisqinv}\\left(0.95, 3\\right)",
+        "text": "7.814727903",
+        "tex": "7.814727903"
+      }
+    },
+    {
+      "line": "chisqinv(1, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A probability here must be between 0 and 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "binomtest(k, 5, 1/2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a whole number.",
+        "hint": "Only whole numbers work here."
       }
     }
   ],
@@ -59848,6 +61343,70 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: Chi-squared.\nx: -1..20\ny: 0..0.5\nslider n = 3 (1..10)\nchisquare n from 7.81 to 60 \"right\"",
+      "problem": null,
+      "result": {
+        "alt": "Chi-squared.",
+        "title": "",
+        "x": [
+          -1.0,
+          20.0
+        ],
+        "y": [
+          0.0,
+          0.5
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "spread",
+            "name": "chisquare",
+            "of": [
+              "n"
+            ],
+            "part": [
+              "781/100",
+              "60"
+            ],
+            "label": "right"
+          }
+        ],
+        "sliders": [
+          {
+            "name": "n",
+            "value": 3.0,
+            "min": 1.0,
+            "max": 10.0,
+            "step": 0.09
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\nchisquare 0",
+      "problem": "line 2: The degrees of freedom must be above 0, and at most 1000.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nchisquare 3, 4",
+      "problem": "line 2: chisquare needs the degrees of freedom: chisquare 3.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: Nets.\nx: 160..180\ny: 0..21\nslider k = 1 (1..50)\nnets 170, 2, 1.96 for 20 from k \"caught\"\nx = 170",
       "problem": null,

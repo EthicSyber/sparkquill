@@ -72,6 +72,7 @@ TOPICS = (
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
     Topic("samples", "Endless samples", "Estimates from samples, standard errors, confidence intervals, two groups, small numbers and hidden sizes.", "math"),
+    Topic("tests", "Endless tests", "Chances under pure luck, lines and errors, z-scores of tests, degrees of freedom, chi-squared and the size of an effect.", "math"),
 )
 
 
@@ -5294,6 +5295,210 @@ def _sam_cut(rng: Rng) -> Made:
     return _whole(f"For a bootstrap, you put these means in order. You want the middle {level}%. How many do you cut off at each end?", _of(runs, "means"), right, _without([2 * right, 100 - level, runs * level // 100, right // 2, right * 10], right), why)
 
 
+#: A line in percent, and by how many tests you can divide it.
+_LINES = ((5, (2, 5, 10, 25, 50)), (10, (2, 4, 5, 10, 20, 50)), (1, (2, 5, 10)))
+
+
+def _in_thousandths(ask: str, tex: str, right: int, wrong: list[int], why: str) -> Made:
+    """A question whose answer has three decimals. The numbers count thousandths."""
+    return _math(ask, tex, _thousandths(right), _thousandths(right), [_thousandths(w) for w in _without(wrong, right)], why)
+
+
+def _tst_guess(rng: Rng) -> Made:
+    kinds, most = rng.pick(((2, 8), (3, 4), (4, 4), (5, 3), (6, 3)))
+    k = rng.int(2, most)
+    ways = kinds ** k
+    why = f"Each guess is right with the chance {_f(_over(1, kinds))}, and they're independent: {_f(f'({_over(1, kinds)})^{k} = {_over(1, ways)}')}."
+    return _chance_is("Somebody only guesses. How likely is it that all the answers are right?", _said(_of(k, "questions"), _of(kinds, "choices each")), 1, ways, [(1, kinds * k), (k, ways), (1, kinds), (2, ways), (1, 2 * ways)], why)
+
+
+def _tst_most(rng: Rng) -> Made:
+    n = rng.int(4, 10)
+    ways = 2 ** n
+    why = f"One way has {n} heads, and {n} ways have {n - 1}: {_f(_over(n + 1, ways))}.{_reduced(n + 1, ways)}"
+    ask = "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads."
+    return _chance_is(ask, _said(_of(n, "tosses"), _of(n - 1, "heads")), n + 1, ways, [(n, ways), (1, ways), (2 * n + 2, ways), (n - 1, ways), (n - 1, n)], why)
+
+
+def _tst_sign(rng: Rng) -> Made:
+    n = rng.int(4, 12)
+    ways = 2 ** n
+    why = f"If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: {_f(_over(2, ways))}.{_reduced(2, ways)}"
+    ask = "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?"
+    return _chance_is(ask, _of(n, "people"), 2, ways, [(1, ways), (4, ways), (1, n), (2, n), (n, ways)], why)
+
+
+def _tst_deal(rng: Rng) -> Made:
+    a, b = rng.int(2, 5), rng.int(2, 5)
+    ways = math.comb(a + b, a)
+    why = f"There are {_f(f'{_binom(a + b, a)} = {ways}')} ways to deal out the labels, and one of them is this one."
+    ask = "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?"
+    return _chance_is(ask, _said(f"\\text{{A: }} {a}", f"\\text{{B: }} {b}"), 1, ways, [(1, a * b), (1, a + b), (2, ways), (1, 2 ** (a + b)), (a, ways)], why)
+
+
+def _tst_both(rng: Rng) -> Made:
+    one, back = rng.int(2, 99), rng.int(0, 1) == 1
+    near = [4 * one, 1000 - one, 1000 - 2 * one, one + 25]
+    if back:
+        why = f"One side is half of both: {_f(f'{_thousandths(2 * one)} : 2 = {_thousandths(one)}')}."
+        ask = "This is the p-value for both sides of a bell curve. What's the one for the side on which the result lies?"
+        return _in_thousandths(ask, f"p = {_thousandths(2 * one)}", one, [2 * one, *near], why)
+    why = f"The other side is just as large, so take it twice: {_f(f'2 {DOT} {_thousandths(one)} = {_thousandths(2 * one)}')}."
+    ask = "This is the p-value for one side of a bell curve, the one on which the result lies. What's the p-value for both sides?"
+    return _in_thousandths(ask, f"p = {_thousandths(one)}", 2 * one, [one, *near], why)
+
+
+def _tst_alarms(rng: Rng) -> Made:
+    line, n = rng.pick((1, 5, 10)), rng.int(2, 30) * 10
+    right = n * line
+    why = f"Each test sets off a false alarm with the chance {_f(_hundredths(line))}: {_f(f'{n} {DOT} {_hundredths(line)} = {_hundredths(right)}')}."
+    return _in_hundredths("You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?", _said(_of(n, "tests"), f"\\alpha = {_hundredths(line)}"), right, [100 * n - right, 2 * right, 100 * line, 10 * right, right + 100], why)
+
+
+def _tst_share_line(rng: Rng) -> Made:
+    line, parts = rng.pick(_LINES)
+    m = rng.pick(parts)
+    right = 10 * line // m
+    why = f"The Bonferroni correction divides the line by the number of tests: {_f(f'{_hundredths(line)} : {m} = {_thousandths(right)}')}."
+    return _in_thousandths("You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?", _said(f"\\alpha = {_hundredths(line)}", _of(m, "tests")), right, [10 * line, 2 * right, 10 * right, 5 * right, right + 5, 3 * right], why)
+
+
+def _tst_wrong(rng: Rng) -> Made:
+    good, power, line = rng.int(1, 6), rng.int(4, 9) * 10, rng.pick((1, 5, 10))
+    found, alarms = good * power, (10 - good) * line
+    both = found + alarms
+    why = f"They find {_f(f'{good * 100} {DOT} {_hundredths(power)} = {found}')} good ones, and get {_f(f'{1000 - good * 100} {DOT} {_hundredths(line)} = {alarms}')} false alarms. So {_f(_over(alarms, both))} of the discoveries are wrong.{_reduced(alarms, both)}"
+    ask = f"A lab tests 1000 ideas, and {good * 100} of them are good. What share of its discoveries is wrong?"
+    return _chance_is(ask, _said(f"\\text{{power }} {_hundredths(power)}", f"\\alpha = {_hundredths(line)}"), alarms, both, [(line, 100), (found, both), (alarms, 1000), (100 - power, 100), (10 - good, 10)], why)
+
+
+def _tst_miss(rng: Rng) -> Made:
+    power, tens = rng.int(4, 19) * 5, rng.int(1, 9)
+    right = (100 - power) * tens
+    why = f"The power is the chance of finding it, so {_f(f'1 - {_hundredths(power)} = {_hundredths(100 - power)}')} is the chance of a miss: {_f(f'{_hundredths(100 - power)} {DOT} {tens * 100} = {right}')}."
+    return _whole(f"{tens * 100} studies look for the same effect, and it's really there. About how many of them miss it?", f"\\text{{power }} {_hundredths(power)}", right, _without([power * tens, 5 * tens, 100 - power, 2 * right, right // 2], right), why)
+
+
+def _tst_mean(rng: Rng) -> Made:
+    root, error, claim, z = rng.int(2, 10), rng.int(1, 6), rng.int(40, 200), _nonzero(rng, -5, 5)
+    mean, sd = claim + z * error, root * error
+    away = f"{_tall(f'{mean} - {claim}', str(error))} = {z}"
+    why = f"The standard error is {_f(f'{sd} : {root} = {error}')}. So the mean is {_f(away)} of them away."
+    ask = f"The claim is that the mean is {claim}. How many standard errors is the sample away from it? Below the claim, the answer is negative."
+    return _whole(ask, _said(f"\\bar{{x}} = {mean}", f"\\sigma = {sd}", f"n = {root * root}"), z, _without([-z, mean - claim, 2 * z, z + 2, z - 2], z), why)
+
+
+def _tst_share(rng: Rng) -> Made:
+    (p, n, error), z = rng.pick(_CLEAN_SHARES), rng.int(1, 4)
+    z = -z if p > 50 or (p == 50 and rng.int(0, 1) == 1) else z
+    seen = p + z * error
+    below = f"\\sqrt{{{_tall(f'{_hundredths(p)} {DOT} {_hundredths(100 - p)}', str(n))}}} = {_hundredths(error)}"
+    away = f"{_tall(f'{_hundredths(seen)} - {_hundredths(p)}', _hundredths(error))} = {z}"
+    why = f"The claim goes under the root: {_f(below)}. The distance is {_f(away)} of these."
+    ask = f"The claim is that the share is {_hundredths(p)}. How many standard errors is the sample away from it? Below the claim, the answer is negative."
+    return _whole(ask, _said(f"\\hat{{p}} = {_hundredths(seen)}", f"n = {n}"), z, _without([-z, 2 * z, z * error, z + 2, z - 2], z), why)
+
+
+def _tst_pooled(rng: Rng) -> Made:
+    x, y, share, d = rng.int(1, 5), rng.int(1, 5), rng.int(10, 60), rng.int(1, 9)
+    a, b = x * share + d, y * share - d
+    n, m = 100 * x, 100 * y
+    said = f"{_tall(f'{a} + {b}', f'{n} + {m}')} = {_over(a + b, n + m)} = {_hundredths(share)}"
+    why = f"If both groups are really one, put them together: {_f(said)}."
+    ask = "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?"
+    return _in_hundredths(ask, _said(f"{a} \\text{{ of }} {n}", f"{b} \\text{{ of }} {m}"), share, [share + d, share - d, 2 * share, share // 2, share + 10], why)
+
+
+def _tst_two(rng: Rng) -> Made:
+    (a, b, error), z, m = rng.pick(_RIGHT_SIDES), rng.int(1, 5), rng.int(20, 90)
+    gap = z * error
+    root = f"\\sqrt{{{a}^2 + {b}^2}} = {error}"
+    why = f"The error of the difference is {_f(root)}, and {_f(f'{gap} : {error} = {z}')}."
+    ask = f"Two groups have the means {m + gap} and {m}, with these standard errors. How many standard errors is the difference away from 0?"
+    return _whole(ask, _said(f"SE_1 = {a}", f"SE_2 = {b}"), z, _without([gap, z + 2, 2 * z, error, a + b], z), why)
+
+
+def _tst_free(rng: Rng) -> Made:
+    n, which = rng.int(4, 40), rng.int(0, 2)
+    kinds = rng.int(3, 12)
+    if which == 2:
+        why = f"All counts add up to the total, so the last one is fixed: {_f(f'{kinds} - 1 = {kinds - 1}')}."
+        return _whole("You test with chi-squared if these kinds are equally likely. How many degrees of freedom are there?", _said(_of(kinds, "kinds"), _of(kinds * n, "things counted")), kinds - 1, _without([kinds, kinds - 2, kinds * n - 1, n - 1], kinds - 1), why)
+    if which == 1:
+        why = f"Take the difference in each pair first. That's one list with {n} values: {_f(f'{n} - 1 = {n - 1}')}."
+        return _whole("You measure each person before and after. How many degrees of freedom does the paired t-test have?", _of(n, "people"), n - 1, _without([2 * n - 2, 2 * n - 1, n, 2 * n], n - 1), why)
+    why = f"The mean is used up, so there's one less than there are values: {_f(f'{n} - 1 = {n - 1}')}."
+    return _whole("You test the mean of one list against a claim. How many degrees of freedom does the t-test have?", _of(n, "values"), n - 1, _without([n, n - 2, n + 1, 2 * n], n - 1), why)
+
+
+def _tst_pairs(rng: Rng) -> Made:
+    before, changes, mean = [rng.int(20, 60) for _ in range(4)], [rng.int(-2, 6) for _ in range(3)], rng.int(1, 6)
+    changes.append(4 * mean - sum(changes))
+    after = [b + c for b, c in zip(before, changes)]
+    first, last = (", ".join(map(str, vs)) for vs in (before, after))
+    why = f"The changes are {_f(', '.join(map(str, changes)))}. Their mean is {_f(f'{4 * mean} : 4 = {mean}')}."
+    ask = "Four people are measured before and after a course, always in the same order. What's the mean of the changes?"
+    return _whole(ask, _said(f"\\text{{before: }} {first}", f"\\text{{after: }} {last}"), mean, _without([4 * mean, 2 * mean, max(changes), min(changes), -mean], mean), why)
+
+
+def _tst_line(rng: Rng) -> Made:
+    root, error, claim, high = rng.int(2, 10), rng.int(1, 6), rng.int(40, 200), rng.int(0, 1) == 1
+    side, sign = (1, "+") if high else (-1, "-")
+    sd, right = root * error, claim + side * 2 * error
+    why = f"The standard error is {_f(f'{sd} : {root} = {error}')}. Go two of them away from the claim: {_f(f'{claim} {sign} 2 {DOT} {error} = {right}')}."
+    ask = f"The claim is that the mean is {claim}. A result counts if it's 2 standard errors away. Where's the line {'above' if high else 'below'} the claim?"
+    return _whole(ask, _said(f"\\sigma = {sd}", f"n = {root * root}"), right, _without([2 * claim - right, claim + side * 2 * sd, claim + side * error, claim, right + error], right), why)
+
+
+def _tst_fit(rng: Rng) -> Made:
+    each, a, b, four = rng.pick((10, 20, 50)), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), rng.int(0, 1) == 1
+    off = [a, b, -a, -b] if four else [a, b, -a - b]
+    squares = sum(d * d for d in off)
+    right = squares * 100 // each
+    why = f"You expect {each} of each kind. The squares of the distances add up to {squares}, and {_f(f'{squares} : {each} = {_hundredths(right)}')}."
+    return _in_hundredths("All kinds should be equally likely. How large is chi-squared for these counts?", ", ".join(str(each + d) for d in off), right, [2 * right, squares * 100, right // 2, right + 100, sum(map(abs, off)) * 100 // each], why)
+
+
+def _tst_field(rng: Rng) -> Made:
+    everything, i, j = rng.pick((100, 200, 500)), rng.int(2, 9), rng.int(2, 9)
+    row, column, right = 10 * i, everything // 10 * j, i * j
+    why = f"The column has {_f(_over(column, everything))} of all, so the row should have the same share there: {_f(f'{row} {DOT} {_over(column, everything)} = {right}')}."
+    ask = f"A table counts {everything} people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?"
+    return _whole(ask, _said(f"\\text{{row: }} {row}", f"\\text{{column: }} {column}"), right, _without([everything // 4, 2 * right, i + j, abs(row - column), 10 * right, right + 5], right), why)
+
+
+def _tst_table(rng: Rng) -> Made:
+    rows, columns = rng.int(2, 7), rng.int(2, 7)
+    right = (rows - 1) * (columns - 1)
+    why = f"One less than the rows, times one less than the columns: {_f(f'{rows - 1} {DOT} {columns - 1} = {right}')}."
+    return _whole("You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?", _said(_of(rows, "rows"), _of(columns, "columns")), right, _without([rows * columns, rows * columns - 1, rows + columns, rows + columns - 2, right + 2], right), why)
+
+
+def _tst_part(rng: Rng) -> Made:
+    wanted, off = rng.pick((10, 20, 25, 50)), _nonzero(rng, -9, 9)
+    right = off * off * 100 // wanted
+    said = f"{_tall(f'({wanted + off} - {wanted})^2', str(wanted))} = {_over(off * off, wanted)} = {_hundredths(right)}"
+    why = f"Square the distance, and divide by what you expect: {_f(said)}."
+    return _in_hundredths("How much does this group add to chi-squared?", _said(f"O = {wanted + off}", f"E = {wanted}"), right, [abs(off) * 100 // wanted, off * off * 100, abs(off) * 100, 2 * right, right + 50, right + 100], why)
+
+
+def _tst_effect(rng: Rng) -> Made:
+    sd, gap, m, n = rng.pick((5, 10, 20, 25)), rng.int(1, 19), rng.int(40, 90), rng.pick((25, 100, 400))
+    right = gap * 100 // sd
+    why = f"Divide the difference by the standard deviation: {_f(f'{gap} : {sd} = {_hundredths(right)}')}. The number of people doesn't matter."
+    ask = f"Two groups with {n} people each have the means {m + gap} and {m}. How large is the effect as Cohen's d?"
+    return _in_hundredths(ask, f"s = {sd}", right, [gap * 100, 2 * right, right * math.isqrt(n), right // 2, right + 50, right + 100], why)
+
+
+def _tst_size(rng: Rng) -> Made:
+    effect, half = rng.int(1, 6), rng.int(2, 8)
+    sd, root = effect * half, 3 * half
+    right = root * root
+    said = f"({_tall(f'3 {DOT} {sd}', str(effect))})^2 = {root}^2 = {right}"
+    ask = "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?"
+    return _whole(ask, _said(f"\\text{{effect: }} {effect}", f"\\sigma = {sd}"), right, _without([root, half * half, 3 * half * half, 3 * sd * effect, 2 * right], right), f"Three times the standard deviation, divided by the effect, and then the square: {_f(said)}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -5935,6 +6140,28 @@ KINDS: dict[str, Kind] = {
     "sam-fish": Kind("samples", "Hidden numbers", "entry", _sam_fish),
     "sam-tanks": Kind("samples", "Hidden numbers", "entry", _sam_tanks),
     "sam-cut": Kind("samples", "Hidden numbers", "intermediate", _sam_cut),
+    "tst-guess": Kind("tests", "Could it be luck?", "entry", _tst_guess),
+    "tst-most": Kind("tests", "Could it be luck?", "intermediate", _tst_most),
+    "tst-sign": Kind("tests", "Could it be luck?", "intermediate", _tst_sign),
+    "tst-deal": Kind("tests", "Could it be luck?", "intermediate", _tst_deal),
+    "tst-both": Kind("tests", "Could it be luck?", "entry", _tst_both),
+    "tst-alarms": Kind("tests", "Lines and errors", "entry", _tst_alarms),
+    "tst-share-line": Kind("tests", "Lines and errors", "entry", _tst_share_line),
+    "tst-wrong": Kind("tests", "Lines and errors", "intermediate", _tst_wrong),
+    "tst-miss": Kind("tests", "Lines and errors", "entry", _tst_miss),
+    "tst-line": Kind("tests", "Lines and errors", "intermediate", _tst_line),
+    "tst-mean": Kind("tests", "How far off?", "intermediate", _tst_mean),
+    "tst-share": Kind("tests", "How far off?", "intermediate", _tst_share),
+    "tst-pooled": Kind("tests", "How far off?", "entry", _tst_pooled),
+    "tst-two": Kind("tests", "How far off?", "intermediate", _tst_two),
+    "tst-free": Kind("tests", "How far off?", "entry", _tst_free),
+    "tst-pairs": Kind("tests", "How far off?", "entry", _tst_pairs),
+    "tst-fit": Kind("tests", "Counts and tables", "intermediate", _tst_fit),
+    "tst-field": Kind("tests", "Counts and tables", "entry", _tst_field),
+    "tst-table": Kind("tests", "Counts and tables", "entry", _tst_table),
+    "tst-part": Kind("tests", "Counts and tables", "entry", _tst_part),
+    "tst-effect": Kind("tests", "Effects and sizes", "entry", _tst_effect),
+    "tst-size": Kind("tests", "Effects and sizes", "intermediate", _tst_size),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

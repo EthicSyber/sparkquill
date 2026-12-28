@@ -7201,6 +7201,263 @@ function samCut(rng) {
   return whole(ask, countOf(runs, 'means'), right, near, why);
 }
 
+/** A line in percent, and by how many tests you can divide it. */
+// prettier-ignore
+const LINES = [[5, [2, 5, 10, 25, 50]], [10, [2, 4, 5, 10, 20, 50]], [1, [2, 5, 10]]];
+
+/** A question whose answer has three decimals. The numbers count thousandths. */
+const inThousandths = (ask, tex, right, wrong, why) => math(ask, tex, thousandths(right), thousandths(right), without(wrong, right).map(thousandths), why);
+
+function tstGuess(rng) {
+  // prettier-ignore
+  const [kinds, most] = rng.pick([[2, 8], [3, 4], [4, 4], [5, 3], [6, 3]]);
+  const k = rng.int(2, most);
+  const ways = kinds ** k;
+  const one = over(1, kinds);
+  const why = `Each guess is right with the chance ${f(one)}, and they're independent: ${f(`(${one})^${k} = ${over(1, ways)}`)}.`;
+  const ask = 'Somebody only guesses. How likely is it that all the answers are right?';
+  const tex = said(countOf(k, 'questions'), countOf(kinds, 'choices each'));
+  // prettier-ignore
+  const near = [[1, kinds * k], [k, ways], [1, kinds], [2, ways], [1, 2 * ways]];
+  return chanceIs(ask, tex, 1, ways, near, why);
+}
+
+function tstMost(rng) {
+  const n = rng.int(4, 10);
+  const ways = 2 ** n;
+  const why = `One way has ${n} heads, and ${n} ways have ${n - 1}: ${f(over(n + 1, ways))}.${reduced(n + 1, ways)}`;
+  const ask = "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.";
+  // prettier-ignore
+  const near = [[n, ways], [1, ways], [2 * n + 2, ways], [n - 1, ways], [n - 1, n]];
+  return chanceIs(ask, said(countOf(n, 'tosses'), countOf(n - 1, 'heads')), n + 1, ways, near, why);
+}
+
+function tstSign(rng) {
+  const n = rng.int(4, 12);
+  const ways = 2 ** n;
+  const extreme = 'All better or all worse is just as extreme, so there are two ways';
+  const why = `If it's only luck, each one is like a coin toss. ${extreme}: ${f(over(2, ways))}.${reduced(2, ways)}`;
+  const ask = "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?";
+  // prettier-ignore
+  const near = [[1, ways], [4, ways], [1, n], [2, n], [n, ways]];
+  return chanceIs(ask, countOf(n, 'people'), 2, ways, near, why);
+}
+
+function tstDeal(rng) {
+  const [a, b] = [rng.int(2, 5), rng.int(2, 5)];
+  const ways = choose(a + b, a);
+  const why = `There are ${f(`${binom(a + b, a)} = ${ways}`)} ways to deal out the labels, and one of them is this one.`;
+  const ask = 'All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?';
+  // prettier-ignore
+  const near = [[1, a * b], [1, a + b], [2, ways], [1, 2 ** (a + b)], [a, ways]];
+  return chanceIs(ask, said(`\\text{A: } ${a}`, `\\text{B: } ${b}`), 1, ways, near, why);
+}
+
+function tstBoth(rng) {
+  const one = rng.int(2, 99);
+  const isBack = rng.int(0, 1) === 1;
+  const [half, full] = [one, 2 * one].map(thousandths);
+  const near = [4 * one, 1000 - one, 1000 - 2 * one, one + 25];
+  if (isBack) {
+    const why = `One side is half of both: ${f(`${full} : 2 = ${half}`)}.`;
+    const ask = "This is the p-value for both sides of a bell curve. What's the one for the side on which the result lies?";
+    return inThousandths(ask, `p = ${full}`, one, [2 * one, ...near], why);
+  }
+  const why = `The other side is just as large, so take it twice: ${f(`2 ${DOT} ${half} = ${full}`)}.`;
+  const ask = "This is the p-value for one side of a bell curve, the one on which the result lies. What's the p-value for both sides?";
+  return inThousandths(ask, `p = ${half}`, 2 * one, [one, ...near], why);
+}
+
+function tstAlarms(rng) {
+  const [line, n] = [rng.pick([1, 5, 10]), rng.int(2, 30) * 10];
+  const [right, chance] = [n * line, hundredths(line)];
+  const why = `Each test sets off a false alarm with the chance ${f(chance)}: ${f(`${n} ${DOT} ${chance} = ${hundredths(right)}`)}.`;
+  const ask = 'You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?';
+  const near = [100 * n - right, 2 * right, 100 * line, 10 * right, right + 100];
+  return inHundredths(ask, said(countOf(n, 'tests'), `\\alpha = ${chance}`), right, near, why);
+}
+
+function tstShareLine(rng) {
+  const [line, divisors] = rng.pick(LINES);
+  const m = rng.pick(divisors);
+  const right = div(10 * line, m);
+  const why = `The Bonferroni correction divides the line by the number of tests: ${f(`${hundredths(line)} : ${m} = ${thousandths(right)}`)}.`;
+  const ask = "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?";
+  const near = [10 * line, 2 * right, 10 * right, 5 * right, right + 5, 3 * right];
+  return inThousandths(ask, said(`\\alpha = ${hundredths(line)}`, countOf(m, 'tests')), right, near, why);
+}
+
+function tstWrong(rng) {
+  const [good, power, line] = [rng.int(1, 6), rng.int(4, 9) * 10, rng.pick([1, 5, 10])];
+  const [found, alarms] = [good * power, (10 - good) * line];
+  const both = found + alarms;
+  const [hit, alarm] = [`${good * 100} ${DOT} ${hundredths(power)} = ${found}`, `${1000 - good * 100} ${DOT} ${hundredths(line)} = ${alarms}`].map(f);
+  const why = `They find ${hit} good ones, and get ${alarm} false alarms. So ${f(over(alarms, both))} of the discoveries are wrong.${reduced(alarms, both)}`;
+  const ask = `A lab tests 1000 ideas, and ${good * 100} of them are good. What share of its discoveries is wrong?`;
+  const tex = said(`\\text{power } ${hundredths(power)}`, `\\alpha = ${hundredths(line)}`);
+  // prettier-ignore
+  const near = [[line, 100], [found, both], [alarms, 1000], [100 - power, 100], [10 - good, 10]];
+  return chanceIs(ask, tex, alarms, both, near, why);
+}
+
+function tstMiss(rng) {
+  const [power, tens] = [rng.int(4, 19) * 5, rng.int(1, 9)];
+  const [out, n] = [100 - power, tens * 100];
+  const right = out * tens;
+  const [first, last] = [`1 - ${hundredths(power)} = ${hundredths(out)}`, `${hundredths(out)} ${DOT} ${n} = ${right}`].map(f);
+  const why = `The power is the chance of finding it, so ${first} is the chance of a miss: ${last}.`;
+  const ask = `${n} studies look for the same effect, and it's really there. About how many of them miss it?`;
+  const near = without([power * tens, 5 * tens, out, 2 * right, div(right, 2)], right);
+  return whole(ask, `\\text{power } ${hundredths(power)}`, right, near, why);
+}
+
+function tstMean(rng) {
+  const [root, error, claim, z] = [rng.int(2, 10), rng.int(1, 6), rng.int(40, 200), nonzero(rng, -5, 5)];
+  const [mean, sd] = [claim + z * error, root * error];
+  const away = f(`${tall(`${mean} - ${claim}`, error)} = ${z}`);
+  const why = `The standard error is ${f(`${sd} : ${root} = ${error}`)}. So the mean is ${away} of them away.`;
+  const ask = `The claim is that the mean is ${claim}. How many standard errors is the sample away from it? Below the claim, the answer is negative.`;
+  const tex = said(`\\bar{x} = ${mean}`, `\\sigma = ${sd}`, `n = ${root * root}`);
+  return whole(ask, tex, z, without([-z, mean - claim, 2 * z, z + 2, z - 2], z), why);
+}
+
+function tstShare(rng) {
+  const [p, n, error] = rng.pick(CLEAN_SHARES);
+  const steps = rng.int(1, 4);
+  const z = p > 50 || (p === 50 && rng.int(0, 1) === 1) ? -steps : steps;
+  const [claim, rest, seen, se] = [p, 100 - p, p + z * error, error].map(hundredths);
+  const below = f(`\\sqrt{${tall(`${claim} ${DOT} ${rest}`, n)}} = ${se}`);
+  const away = f(`${tall(`${seen} - ${claim}`, se)} = ${z}`);
+  const why = `The claim goes under the root: ${below}. The distance is ${away} of these.`;
+  const ask = `The claim is that the share is ${claim}. How many standard errors is the sample away from it? Below the claim, the answer is negative.`;
+  return whole(ask, said(`\\hat{p} = ${seen}`, `n = ${n}`), z, without([-z, 2 * z, z * error, z + 2, z - 2], z), why);
+}
+
+function tstPooled(rng) {
+  const [x, y, share, d] = [rng.int(1, 5), rng.int(1, 5), rng.int(10, 60), rng.int(1, 9)];
+  const [a, b, n, m] = [x * share + d, y * share - d, 100 * x, 100 * y];
+  const sum = f(`${tall(`${a} + ${b}`, `${n} + ${m}`)} = ${over(a + b, n + m)} = ${hundredths(share)}`);
+  const why = `If both groups are really one, put them together: ${sum}.`;
+  const ask = "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?";
+  const near = [share + d, share - d, 2 * share, div(share, 2), share + 10];
+  return inHundredths(ask, said(`${a} \\text{ of } ${n}`, `${b} \\text{ of } ${m}`), share, near, why);
+}
+
+function tstTwo(rng) {
+  const [a, b, error] = rng.pick(RIGHT_SIDES);
+  const [z, m] = [rng.int(1, 5), rng.int(20, 90)];
+  const gap = z * error;
+  const why = `The error of the difference is ${f(`\\sqrt{${a}^2 + ${b}^2} = ${error}`)}, and ${f(`${gap} : ${error} = ${z}`)}.`;
+  const ask = `Two groups have the means ${m + gap} and ${m}, with these standard errors. How many standard errors is the difference away from 0?`;
+  return whole(ask, said(`SE_1 = ${a}`, `SE_2 = ${b}`), z, without([gap, z + 2, 2 * z, error, a + b], z), why);
+}
+
+function tstFree(rng) {
+  const [n, which] = [rng.int(4, 40), rng.int(0, 2)];
+  const kinds = rng.int(3, 12);
+  if (which === 2) {
+    const right = kinds - 1;
+    const why = `All counts add up to the total, so the last one is fixed: ${f(`${kinds} - 1 = ${right}`)}.`;
+    const ask = 'You test with chi-squared if these kinds are equally likely. How many degrees of freedom are there?';
+    const near = without([kinds, kinds - 2, kinds * n - 1, n - 1], right);
+    return whole(ask, said(countOf(kinds, 'kinds'), countOf(kinds * n, 'things counted')), right, near, why);
+  }
+  const right = n - 1;
+  if (which === 1) {
+    const why = `Take the difference in each pair first. That's one list with ${n} values: ${f(`${n} - 1 = ${right}`)}.`;
+    const ask = 'You measure each person before and after. How many degrees of freedom does the paired t-test have?';
+    return whole(ask, countOf(n, 'people'), right, without([2 * n - 2, 2 * n - 1, n, 2 * n], right), why);
+  }
+  const why = `The mean is used up, so there's one less than there are values: ${f(`${n} - 1 = ${right}`)}.`;
+  const ask = 'You test the mean of one list against a claim. How many degrees of freedom does the t-test have?';
+  return whole(ask, countOf(n, 'values'), right, without([n, n - 2, n + 1, 2 * n], right), why);
+}
+
+function tstPairs(rng) {
+  const before = Array.from({ length: 4 }, () => rng.int(20, 60));
+  const changes = Array.from({ length: 3 }, () => rng.int(-2, 6));
+  const mean = rng.int(1, 6);
+  changes.push(4 * mean - changes.reduce((a, b) => a + b));
+  const after = before.map((v, i) => v + changes[i]);
+  const why = `The changes are ${f(changes.join(', '))}. Their mean is ${f(`${4 * mean} : 4 = ${mean}`)}.`;
+  const ask = "Four people are measured before and after a course, always in the same order. What's the mean of the changes?";
+  const tex = said(`\\text{before: } ${before.join(', ')}`, `\\text{after: } ${after.join(', ')}`);
+  return whole(ask, tex, mean, without([4 * mean, 2 * mean, Math.max(...changes), Math.min(...changes), -mean], mean), why);
+}
+
+function tstLine(rng) {
+  const [root, error, claim] = [rng.int(2, 10), rng.int(1, 6), rng.int(40, 200)];
+  const isHigh = rng.int(0, 1) === 1;
+  const side = isHigh ? 1 : -1;
+  const [sd, right] = [root * error, claim + side * 2 * error];
+  const steps = f(`${claim} ${isHigh ? '+' : '-'} 2 ${DOT} ${error} = ${right}`);
+  const why = `The standard error is ${f(`${sd} : ${root} = ${error}`)}. Go two of them away from the claim: ${steps}.`;
+  const ask = `The claim is that the mean is ${claim}. A result counts if it's 2 standard errors away. Where's the line ${isHigh ? 'above' : 'below'} the claim?`;
+  const near = without([2 * claim - right, claim + side * 2 * sd, claim + side * error, claim, right + error], right);
+  return whole(ask, said(`\\sigma = ${sd}`, `n = ${root * root}`), right, near, why);
+}
+
+function tstFit(rng) {
+  const [each, a, b] = [rng.pick([10, 20, 50]), nonzero(rng, -4, 4), nonzero(rng, -4, 4)];
+  const off = rng.int(0, 1) === 1 ? [a, b, -a, -b] : [a, b, -a - b];
+  const squares = off.reduce((sum, d) => sum + d * d, 0);
+  const far = off.reduce((sum, d) => sum + abs(d), 0);
+  const right = (squares * 100) / each;
+  const why = `You expect ${each} of each kind. The squares of the distances add up to ${squares}, and ${f(`${squares} : ${each} = ${hundredths(right)}`)}.`;
+  const ask = 'All kinds should be equally likely. How large is chi-squared for these counts?';
+  const near = [2 * right, squares * 100, div(right, 2), right + 100, (far * 100) / each];
+  return inHundredths(ask, off.map((d) => each + d).join(', '), right, near, why);
+}
+
+function tstField(rng) {
+  const [everything, i, j] = [rng.pick([100, 200, 500]), rng.int(2, 9), rng.int(2, 9)];
+  const [row, column, right] = [10 * i, (everything / 10) * j, i * j];
+  const share = over(column, everything);
+  const why = `The column has ${f(share)} of all, so the row should have the same share there: ${f(`${row} ${DOT} ${share} = ${right}`)}.`;
+  const ask = `A table counts ${everything} people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?`;
+  const near = without([everything / 4, 2 * right, i + j, abs(row - column), 10 * right, right + 5], right);
+  return whole(ask, said(`\\text{row: } ${row}`, `\\text{column: } ${column}`), right, near, why);
+}
+
+function tstTable(rng) {
+  const [rows, columns] = [rng.int(2, 7), rng.int(2, 7)];
+  const right = (rows - 1) * (columns - 1);
+  const why = `One less than the rows, times one less than the columns: ${f(`${rows - 1} ${DOT} ${columns - 1} = ${right}`)}.`;
+  const ask = 'You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?';
+  const near = without([rows * columns, rows * columns - 1, rows + columns, rows + columns - 2, right + 2], right);
+  return whole(ask, said(countOf(rows, 'rows'), countOf(columns, 'columns')), right, near, why);
+}
+
+function tstPart(rng) {
+  const [wanted, off] = [rng.pick([10, 20, 25, 50]), nonzero(rng, -9, 9)];
+  const [seen, square, far] = [wanted + off, off * off, abs(off) * 100];
+  const right = (square * 100) / wanted;
+  const steps = f(`${tall(`(${seen} - ${wanted})^2`, wanted)} = ${over(square, wanted)} = ${hundredths(right)}`);
+  const why = `Square the distance, and divide by what you expect: ${steps}.`;
+  const near = [far / wanted, square * 100, far, 2 * right, right + 50, right + 100];
+  return inHundredths('How much does this group add to chi-squared?', said(`O = ${seen}`, `E = ${wanted}`), right, near, why);
+}
+
+function tstEffect(rng) {
+  const [sd, gap, m, n] = [rng.pick([5, 10, 20, 25]), rng.int(1, 19), rng.int(40, 90), rng.pick([25, 100, 400])];
+  const right = (gap * 100) / sd;
+  const why = `Divide the difference by the standard deviation: ${f(`${gap} : ${sd} = ${hundredths(right)}`)}. The number of people doesn't matter.`;
+  const ask = `Two groups with ${n} people each have the means ${m + gap} and ${m}. How large is the effect as Cohen's d?`;
+  const near = [gap * 100, 2 * right, right * Math.sqrt(n), div(right, 2), right + 50, right + 100];
+  return inHundredths(ask, `s = ${sd}`, right, near, why);
+}
+
+function tstSize(rng) {
+  const [effect, half] = [rng.int(1, 6), rng.int(2, 8)];
+  const [sd, root] = [effect * half, 3 * half];
+  const right = root * root;
+  const steps = f(`(${tall(`3 ${DOT} ${sd}`, effect)})^2 = ${root}^2 = ${right}`);
+  const why = `Three times the standard deviation, divided by the effect, and then the square: ${steps}.`;
+  const ask = 'You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?';
+  const near = without([root, half * half, 3 * half * half, 3 * sd * effect, 2 * right], right);
+  return whole(ask, said(`\\text{effect: } ${effect}`, `\\sigma = ${sd}`), right, near, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -7926,6 +8183,28 @@ export const KINDS = Object.freeze({
   'sam-fish': kind('samples', 'Hidden numbers', 'entry', samFish),
   'sam-tanks': kind('samples', 'Hidden numbers', 'entry', samTanks),
   'sam-cut': kind('samples', 'Hidden numbers', 'intermediate', samCut),
+  'tst-guess': kind('tests', 'Could it be luck?', 'entry', tstGuess),
+  'tst-most': kind('tests', 'Could it be luck?', 'intermediate', tstMost),
+  'tst-sign': kind('tests', 'Could it be luck?', 'intermediate', tstSign),
+  'tst-deal': kind('tests', 'Could it be luck?', 'intermediate', tstDeal),
+  'tst-both': kind('tests', 'Could it be luck?', 'entry', tstBoth),
+  'tst-alarms': kind('tests', 'Lines and errors', 'entry', tstAlarms),
+  'tst-share-line': kind('tests', 'Lines and errors', 'entry', tstShareLine),
+  'tst-wrong': kind('tests', 'Lines and errors', 'intermediate', tstWrong),
+  'tst-miss': kind('tests', 'Lines and errors', 'entry', tstMiss),
+  'tst-line': kind('tests', 'Lines and errors', 'intermediate', tstLine),
+  'tst-mean': kind('tests', 'How far off?', 'intermediate', tstMean),
+  'tst-share': kind('tests', 'How far off?', 'intermediate', tstShare),
+  'tst-pooled': kind('tests', 'How far off?', 'entry', tstPooled),
+  'tst-two': kind('tests', 'How far off?', 'intermediate', tstTwo),
+  'tst-free': kind('tests', 'How far off?', 'entry', tstFree),
+  'tst-pairs': kind('tests', 'How far off?', 'entry', tstPairs),
+  'tst-fit': kind('tests', 'Counts and tables', 'intermediate', tstFit),
+  'tst-field': kind('tests', 'Counts and tables', 'entry', tstField),
+  'tst-table': kind('tests', 'Counts and tables', 'entry', tstTable),
+  'tst-part': kind('tests', 'Counts and tables', 'entry', tstPart),
+  'tst-effect': kind('tests', 'Effects and sizes', 'entry', tstEffect),
+  'tst-size': kind('tests', 'Effects and sizes', 'intermediate', tstSize),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

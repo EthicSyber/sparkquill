@@ -18,17 +18,17 @@ const MAX_RUNS = 5000;
 const MAX_LIST = 200;
 
 const { hypot, max, min, sqrt } = Math;
-const figure = (v) => numberTree(decimal(v, 5));
+export const figure = (v) => numberTree(decimal(v, 5));
 /** `left ≈ 2.1909`, or `left = 2` where nothing had to be cut off. */
-const rounded = (left, v) => ['rel', decimal(v, 5) === decimal(v, 10) ? '=' : '≈', left, figure(v)];
+export const rounded = (left, v) => ['rel', decimal(v, 5) === decimal(v, 10) ? '=' : '≈', left, figure(v)];
 const share = (level) => `${decimal(100 * level, 6)}%`;
-const root = (tree) => ['call', 'sqrt', tree];
-const inside = (tree) => ['group', '(', ')', tree];
-const sideBySide = (...trees) => ['seq', ...trees];
-const squared = (tree) => ['pow', tree, ['num', '2']];
+export const root = (tree) => ['call', 'sqrt', tree];
+export const inside = (tree) => ['group', '(', ')', tree];
+export const sideBySide = (...trees) => ['seq', ...trees];
+export const squared = (tree) => ['pow', tree, ['num', '2']];
 const ends = (low, high) => [low, high].map((v) => Number(decimal(v, 6)));
 
-function checkSize(n, least = 1) {
+export function checkSize(n, least = 1) {
   if (n < least) throw new MathDomainError(least === 1 ? 'A sample needs at least one value.' : `This needs at least ${least} values.`);
   if (n > MAX_SAMPLE) throw new MathLimitError('That number is too large.');
 }
@@ -43,12 +43,12 @@ function sureness(v) {
   return size;
 }
 
-function aboveZero(v, words) {
+export function aboveZero(v, words) {
   needNumbers(v);
   if (evalf(v) <= 0) throw new MathDomainError(words);
 }
 
-const checkSpread = (sd) => aboveZero(sd, 'A standard deviation must be above 0.');
+export const checkSpread = (sd) => aboveZero(sd, 'A standard deviation must be above 0.');
 
 /** How many standard errors an interval of this level goes to each side, on the standard bell curve. */
 function critical(level) {
@@ -75,7 +75,7 @@ export function meanError(sd, n) {
   return [out, [['Divide the standard deviation by the root of how many values there are.', step]], note];
 }
 
-const errorOfShare = (p, n) => sqrt((p * (1 - p)) / n);
+export const errorOfShare = (p, n) => sqrt((p * (1 - p)) / n);
 
 /** How much the share in a sample of n usually misses the true share. */
 export function shareError(p, n) {
@@ -93,7 +93,7 @@ export function shareError(p, n) {
 
 // --- intervals ---------------------------------------------------------------
 
-function errorStep(sd, n) {
+export function errorStep(sd, n) {
   const error = evalf(sd) / sqrt(n);
   const words = 'The standard error: the standard deviation divided by the root of how many values there are.';
   return [error, [words, rounded(['div', treeFor(sd), root(digits(n))], error)]];
@@ -137,7 +137,7 @@ export function fromList(vs, level) {
   const error = evalf(sd) / sqrt(n);
   steps[0] = [steps[0][0], rounded(['div', figure(evalf(sd)), root(digits(n))], error)];
   steps[steps.length - 1] = bothWays(figure(evalf(mean)), evalf(mean), nt.tInverse((1 + sureness(level)) / 2, n - 1) * error);
-  const added = n <= 12 ? ['div', inside(plus(vs.map(treeFor))), digits(n)] : treeFor(mean);
+  const added = n <= 12 ? ['div', plus(vs.map(treeFor)), digits(n)] : treeFor(mean);
   const before = [
     ['The mean of the sample.', near(added, mean, treeFor)],
     ['Its standard deviation. For a sample, you divide by one less than the number of values.', figure(evalf(sd))],
@@ -145,7 +145,7 @@ export function fromList(vs, level) {
   return [out, [...before, ...steps]];
 }
 
-function checkHits(hits, n) {
+export function checkHits(hits, n) {
   checkSize(n);
   if (hits < 0 || hits > n) {
     throw new MathDomainError('The number of hits goes from 0 to the size of the sample.', { hint: '540 of 1000 people say yes: propinterval(540, 1000).' });
@@ -189,7 +189,7 @@ export function wilson(hits, n, level) {
   const center = (hits + more / 2) / (n + more);
   const margin = (z / (n + more)) * sqrt((hits * (n - hits)) / n + more / 4);
   const words = `Act as if you had asked z² = ${decimal(more, 5)} more people, and half of them were hits. That's the middle.`;
-  const middle = ['div', inside(['add', digits(hits), figure(more / 2)]), inside(['add', digits(n), figure(more)])];
+  const middle = ['div', ['add', digits(hits), figure(more / 2)], ['add', digits(n), figure(more)]];
   const steps = [
     first,
     [words, rounded(middle, center)],
@@ -199,7 +199,7 @@ export function wilson(hits, n, level) {
   return [ends(hits === 0 ? 0 : center - margin, hits === n ? 1 : center + margin), steps];
 }
 
-function twoErrors(first, second) {
+export function twoErrors(first, second) {
   const both = hypot(first, second);
   const words = 'The variances of two independent samples add, so the errors add like the sides of a right triangle.';
   return [both, [words, rounded(root(['add', squared(figure(first)), squared(figure(second))]), both)]];

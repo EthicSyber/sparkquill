@@ -6665,6 +6665,1670 @@
       "answer": "D",
       "category": "ST63: Reading a poll",
       "explanation": "Luck cancels. But a mistake that all of them make stays in."
+    },
+    {
+      "id": "st64-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the null hypothesis usually say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The claim is surely right"
+        },
+        {
+          "id": "B",
+          "text": "The data are wrong"
+        },
+        {
+          "id": "C",
+          "text": "The sample is too small"
+        },
+        {
+          "id": "D",
+          "text": "Nothing special is going on"
+        }
+      ],
+      "answer": "D",
+      "category": "ST64: Could it be luck?",
+      "explanation": "It's the boring explanation, and you can calculate with it."
+    },
+    {
+      "id": "st64-q2",
+      "type": "multiple-choice",
+      "prompt": "Why did Fisher use eight cups, and not just one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One cup is too little tea to taste the milk"
+        },
+        {
+          "id": "B",
+          "text": "With one cup, a guess is right half the time"
+        },
+        {
+          "id": "C",
+          "text": "The lady asked for more tea"
+        },
+        {
+          "id": "D",
+          "text": "Eight is a lucky number"
+        }
+      ],
+      "answer": "B",
+      "category": "ST64: Could it be luck?",
+      "explanation": "All four right by luck happens only once in 70 times."
+    },
+    {
+      "id": "st64-q3",
+      "type": "multiple-choice",
+      "prompt": "A result would be very rare under pure luck. What do you conclude?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Luck is impossible"
+        },
+        {
+          "id": "B",
+          "text": "The claim is proved for good"
+        },
+        {
+          "id": "C",
+          "text": "The test was done wrong"
+        },
+        {
+          "id": "D",
+          "text": "Luck is a bad explanation"
+        }
+      ],
+      "answer": "D",
+      "category": "ST64: Could it be luck?",
+      "explanation": "Rare things happen. But you'd rather believe in something else."
+    },
+    {
+      "id": "st64-q4",
+      "type": "multiple-choice",
+      "prompt": "There isn't enough evidence in court. What does the verdict mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Guilt wasn't shown"
+        },
+        {
+          "id": "B",
+          "text": "Innocence was proved"
+        },
+        {
+          "id": "C",
+          "text": "The trial has to start again"
+        },
+        {
+          "id": "D",
+          "text": "Half guilty, half innocent"
+        }
+      ],
+      "answer": "A",
+      "category": "ST64: Could it be luck?",
+      "explanation": "In the same way, a test never proves the null hypothesis."
+    },
+    {
+      "id": "st65-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a p-value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chance that the null hypothesis is true"
+        },
+        {
+          "id": "B",
+          "text": "The chance of a result at least this extreme, if it's luck"
+        },
+        {
+          "id": "C",
+          "text": "The chance that your claim is true, given the result"
+        },
+        {
+          "id": "D",
+          "text": "The share of people who agree with the result"
+        }
+      ],
+      "answer": "B",
+      "category": "ST65: The p-value",
+      "explanation": "It starts with \"if the null hypothesis is true\"."
+    },
+    {
+      "id": "st65-q2",
+      "type": "multiple-choice",
+      "prompt": "You get 16 heads in 20 tosses. Which chances do you add for \"at least as many\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only 16 heads"
+        },
+        {
+          "id": "B",
+          "text": "0 to 16 heads"
+        },
+        {
+          "id": "C",
+          "text": "16, 17, 18, 19 and 20 heads"
+        },
+        {
+          "id": "D",
+          "text": "10 to 16 heads"
+        }
+      ],
+      "answer": "C",
+      "category": "ST65: The p-value",
+      "explanation": "Everything that would have made you just as suspicious, or more."
+    },
+    {
+      "id": "st65-q3",
+      "type": "multiple-choice",
+      "prompt": "The p-value is 0.6. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The null hypothesis is true with 60%"
+        },
+        {
+          "id": "B",
+          "text": "The effect is large"
+        },
+        {
+          "id": "C",
+          "text": "Somebody made a mistake"
+        },
+        {
+          "id": "D",
+          "text": "Luck alone does this often"
+        }
+      ],
+      "answer": "D",
+      "category": "ST65: The p-value",
+      "explanation": "There's no reason to look for another explanation."
+    },
+    {
+      "id": "st65-q4",
+      "type": "multiple-choice",
+      "prompt": "Why don't you use the chance of exactly your result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each single result is rare if there are many"
+        },
+        {
+          "id": "B",
+          "text": "It's much too hard to calculate by hand"
+        },
+        {
+          "id": "C",
+          "text": "It's always 0"
+        },
+        {
+          "id": "D",
+          "text": "It's the same for every result"
+        }
+      ],
+      "answer": "A",
+      "category": "ST65: The p-value",
+      "explanation": "Exactly 500 heads in 1000 tosses have a chance of only 2.5%."
+    },
+    {
+      "id": "st66-q1",
+      "type": "multiple-choice",
+      "prompt": "You want to know if a coin is fair. Which test do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One-sided, for heads"
+        },
+        {
+          "id": "B",
+          "text": "One-sided, for tails"
+        },
+        {
+          "id": "C",
+          "text": "None, coins are always fair"
+        },
+        {
+          "id": "D",
+          "text": "Two-sided"
+        }
+      ],
+      "answer": "D",
+      "category": "ST66: One side or two?",
+      "explanation": "Too few heads would be just as strange as too many."
+    },
+    {
+      "id": "st66-q2",
+      "type": "multiple-choice",
+      "prompt": "The curve is symmetric. How are the two p-values related?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two sides give half as much"
+        },
+        {
+          "id": "B",
+          "text": "They're always the same"
+        },
+        {
+          "id": "C",
+          "text": "They add up to 1"
+        },
+        {
+          "id": "D",
+          "text": "Two sides give twice as much"
+        }
+      ],
+      "answer": "D",
+      "category": "ST66: One side or two?",
+      "explanation": "Both ends are the same size."
+    },
+    {
+      "id": "st66-q3",
+      "type": "multiple-choice",
+      "prompt": "When do you choose the side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After you see the data"
+        },
+        {
+          "id": "B",
+          "text": "As soon as p is below 5%"
+        },
+        {
+          "id": "C",
+          "text": "When you write the report"
+        },
+        {
+          "id": "D",
+          "text": "Before you see the data"
+        }
+      ],
+      "answer": "D",
+      "category": "ST66: One side or two?",
+      "explanation": "If you choose afterwards, you've really looked at both sides."
+    },
+    {
+      "id": "st66-q4",
+      "type": "multiple-choice",
+      "prompt": "Somebody gets p = 0.08, switches to one side, and reports p = 0.04. What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line was moved after the shot"
+        },
+        {
+          "id": "B",
+          "text": "One-sided tests are always wrong"
+        },
+        {
+          "id": "C",
+          "text": "0.08 : 2 isn't 0.04"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, that's how it's done"
+        }
+      ],
+      "answer": "A",
+      "category": "ST66: One side or two?",
+      "explanation": "The question has to come first."
+    },
+    {
+      "id": "st67-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the significance level?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line that you compare the p-value with"
+        },
+        {
+          "id": "B",
+          "text": "The chance that your claim is right after all"
+        },
+        {
+          "id": "C",
+          "text": "The size of the effect"
+        },
+        {
+          "id": "D",
+          "text": "The number of people in the study"
+        }
+      ],
+      "answer": "A",
+      "category": "ST67: Where do you draw the line?",
+      "explanation": "It's written as alpha, and often it's 5%."
+    },
+    {
+      "id": "st67-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does the 5% come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It follows from the bell curve"
+        },
+        {
+          "id": "B",
+          "text": "It's a law of nature"
+        },
+        {
+          "id": "C",
+          "text": "It's a habit since Fisher"
+        },
+        {
+          "id": "D",
+          "text": "Somebody measured it"
+        }
+      ],
+      "answer": "C",
+      "category": "ST67: Where do you draw the line?",
+      "explanation": "He found one in twenty convenient. You may choose another line."
+    },
+    {
+      "id": "st67-q3",
+      "type": "multiple-choice",
+      "prompt": "Two studies get p = 0.049 and p = 0.051. How different are they?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One is right, the other is wrong"
+        },
+        {
+          "id": "B",
+          "text": "One has twice the effect"
+        },
+        {
+          "id": "C",
+          "text": "Hardly at all"
+        },
+        {
+          "id": "D",
+          "text": "One had more people"
+        }
+      ],
+      "answer": "C",
+      "category": "ST67: Where do you draw the line?",
+      "explanation": "Only the verdict differs. That's why you should give the p-value, too."
+    },
+    {
+      "id": "st67-q4",
+      "type": "multiple-choice",
+      "prompt": "How many standard errors is the line for 5%, on both sides of a bell curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "1.96"
+        },
+        {
+          "id": "C",
+          "text": "2.576"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "B",
+      "category": "ST67: Where do you draw the line?",
+      "explanation": "2.5% are left at each end."
+    },
+    {
+      "id": "st68-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a type 1 error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A miss"
+        },
+        {
+          "id": "B",
+          "text": "A false alarm"
+        },
+        {
+          "id": "C",
+          "text": "A wrong calculation"
+        },
+        {
+          "id": "D",
+          "text": "A biased sample"
+        }
+      ],
+      "answer": "B",
+      "category": "ST68: Two ways to be wrong",
+      "explanation": "The test says that something is going on, but nothing is."
+    },
+    {
+      "id": "st68-q2",
+      "type": "multiple-choice",
+      "prompt": "You make the line stricter, with the same data. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fewer of both"
+        },
+        {
+          "id": "B",
+          "text": "More false alarms, fewer misses"
+        },
+        {
+          "id": "C",
+          "text": "Fewer false alarms, more misses"
+        },
+        {
+          "id": "D",
+          "text": "Nothing changes"
+        }
+      ],
+      "answer": "C",
+      "category": "ST68: Two ways to be wrong",
+      "explanation": "Only more data makes both smaller."
+    },
+    {
+      "id": "st68-q3",
+      "type": "multiple-choice",
+      "prompt": "You test at 5%. What are the 5% a share of?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the tests that you do in your life"
+        },
+        {
+          "id": "B",
+          "text": "All the discoveries that you announce"
+        },
+        {
+          "id": "C",
+          "text": "The people in the study"
+        },
+        {
+          "id": "D",
+          "text": "The tests in which nothing is going on"
+        }
+      ],
+      "answer": "D",
+      "category": "ST68: Two ways to be wrong",
+      "explanation": "Among the discoveries, the share of false ones can be much larger."
+    },
+    {
+      "id": "st68-q4",
+      "type": "multiple-choice",
+      "prompt": "Good ideas are rare in a field. What does that mean for its discoveries?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of them are right"
+        },
+        {
+          "id": "B",
+          "text": "They have smaller p-values"
+        },
+        {
+          "id": "C",
+          "text": "Many of them are false alarms"
+        },
+        {
+          "id": "D",
+          "text": "The tests have more power"
+        }
+      ],
+      "answer": "C",
+      "category": "ST68: Two ways to be wrong",
+      "explanation": "Many bad ideas set off many false alarms."
+    },
+    {
+      "id": "st69-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the power of a test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chance of finding an effect that's there"
+        },
+        {
+          "id": "B",
+          "text": "The chance of a false alarm, if nothing is there"
+        },
+        {
+          "id": "C",
+          "text": "The size of the effect"
+        },
+        {
+          "id": "D",
+          "text": "The number of values"
+        }
+      ],
+      "answer": "A",
+      "category": "ST69: How good is your test?",
+      "explanation": "It's 1 minus the chance of a miss."
+    },
+    {
+      "id": "st69-q2",
+      "type": "multiple-choice",
+      "prompt": "What does **not** give you more power?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "More people"
+        },
+        {
+          "id": "B",
+          "text": "A larger effect"
+        },
+        {
+          "id": "C",
+          "text": "Better measuring"
+        },
+        {
+          "id": "D",
+          "text": "A stricter line"
+        }
+      ],
+      "answer": "D",
+      "category": "ST69: How good is your test?",
+      "explanation": "With a stricter line, you find less."
+    },
+    {
+      "id": "st69-q3",
+      "type": "multiple-choice",
+      "prompt": "The effect is half as large as you thought. How many people do you need now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as many"
+        },
+        {
+          "id": "B",
+          "text": "Half as many"
+        },
+        {
+          "id": "C",
+          "text": "Four times as many"
+        },
+        {
+          "id": "D",
+          "text": "The same number"
+        }
+      ],
+      "answer": "C",
+      "category": "ST69: How good is your test?",
+      "explanation": "The standard error has to be half as large, and that costs the square."
+    },
+    {
+      "id": "st69-q4",
+      "type": "multiple-choice",
+      "prompt": "A study with 8 people finds \"no significant effect\". What do you say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It could hardly have found one"
+        },
+        {
+          "id": "B",
+          "text": "So it's proved that there's no effect"
+        },
+        {
+          "id": "C",
+          "text": "So the effect is large"
+        },
+        {
+          "id": "D",
+          "text": "So 8 people were enough"
+        }
+      ],
+      "answer": "A",
+      "category": "ST69: How good is your test?",
+      "explanation": "Ask for the power first."
+    },
+    {
+      "id": "st70-q1",
+      "type": "multiple-choice",
+      "prompt": "The claim is 90%, and your sample says 85%. Which share goes under the root of a test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "85%"
+        },
+        {
+          "id": "B",
+          "text": "90%"
+        },
+        {
+          "id": "C",
+          "text": "87.5%"
+        },
+        {
+          "id": "D",
+          "text": "50%"
+        }
+      ],
+      "answer": "B",
+      "category": "ST70: Testing a share",
+      "explanation": "A test pretends that the claim is true, and works out everything from there."
+    },
+    {
+      "id": "st70-q2",
+      "type": "multiple-choice",
+      "prompt": "54% heads. Is the coin loaded?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because 54% is more than half"
+        },
+        {
+          "id": "B",
+          "text": "It depends on the number of tosses"
+        },
+        {
+          "id": "C",
+          "text": "No, 54% is close to half"
+        },
+        {
+          "id": "D",
+          "text": "Only if it's an old coin"
+        }
+      ],
+      "answer": "B",
+      "category": "ST70: Testing a share",
+      "explanation": "With 100 tosses it's nothing, with 10,000 it's a lot."
+    },
+    {
+      "id": "st70-q3",
+      "type": "multiple-choice",
+      "prompt": "When is the bell curve too rough for a share?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If you expect fewer than 10 hits"
+        },
+        {
+          "id": "B",
+          "text": "If you ask more than 1000 people"
+        },
+        {
+          "id": "C",
+          "text": "If the share is one half"
+        },
+        {
+          "id": "D",
+          "text": "If the claim is wrong"
+        }
+      ],
+      "answer": "A",
+      "category": "ST70: Testing a share",
+      "explanation": "Then count exactly, with the binomial distribution."
+    },
+    {
+      "id": "st70-q4",
+      "type": "multiple-choice",
+      "prompt": "The result is 0.5 standard errors from the claim. What do you think?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The claim is wrong"
+        },
+        {
+          "id": "B",
+          "text": "That's ordinary luck"
+        },
+        {
+          "id": "C",
+          "text": "The sample is biased"
+        },
+        {
+          "id": "D",
+          "text": "The claim is proved"
+        }
+      ],
+      "answer": "B",
+      "category": "ST70: Testing a share",
+      "explanation": "Most samples are at least that far off."
+    },
+    {
+      "id": "st71-q1",
+      "type": "multiple-choice",
+      "prompt": "What's z in a test for the mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The distance from the claim, in standard errors"
+        },
+        {
+          "id": "B",
+          "text": "The distance from the claim, in standard deviations"
+        },
+        {
+          "id": "C",
+          "text": "The mean of the sample"
+        },
+        {
+          "id": "D",
+          "text": "The chance of the claim"
+        }
+      ],
+      "answer": "A",
+      "category": "ST71: Testing a mean",
+      "explanation": "The standard error belongs to the mean, and the standard deviation to single values."
+    },
+    {
+      "id": "st71-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do you take the t curve for five values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Five is an odd number"
+        },
+        {
+          "id": "B",
+          "text": "The mean is unknown"
+        },
+        {
+          "id": "C",
+          "text": "The spread is only a guess, too"
+        },
+        {
+          "id": "D",
+          "text": "The bell curve is out of date"
+        }
+      ],
+      "answer": "C",
+      "category": "ST71: Testing a mean",
+      "explanation": "With few values, the standard deviation of the sample may be far off."
+    },
+    {
+      "id": "st71-q3",
+      "type": "multiple-choice",
+      "prompt": "t is 2.8 with 4 degrees of freedom. With a bell curve in its place, the p-value would be",
+      "choices": [
+        {
+          "id": "A",
+          "text": "much too small"
+        },
+        {
+          "id": "B",
+          "text": "much too large"
+        },
+        {
+          "id": "C",
+          "text": "exactly the same"
+        },
+        {
+          "id": "D",
+          "text": "negative"
+        }
+      ],
+      "answer": "A",
+      "category": "ST71: Testing a mean",
+      "explanation": "0.005 and not 0.047. The t curve has thicker ends."
+    },
+    {
+      "id": "st71-q4",
+      "type": "multiple-choice",
+      "prompt": "You measure the same trip in the same traffic jam five times. Why is that a problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Five values are too many"
+        },
+        {
+          "id": "B",
+          "text": "The mean is always too small"
+        },
+        {
+          "id": "C",
+          "text": "A traffic jam has no mean"
+        },
+        {
+          "id": "D",
+          "text": "The values aren't independent"
+        }
+      ],
+      "answer": "D",
+      "category": "ST71: Testing a mean",
+      "explanation": "It's really only one value."
+    },
+    {
+      "id": "st72-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the null hypothesis say about a red and a blue button?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Red is better than blue"
+        },
+        {
+          "id": "B",
+          "text": "The color makes no difference"
+        },
+        {
+          "id": "C",
+          "text": "Blue is better"
+        },
+        {
+          "id": "D",
+          "text": "Nobody buys anything"
+        }
+      ],
+      "answer": "B",
+      "category": "ST72: Comparing two groups",
+      "explanation": "Then both groups are really one group, with one share."
+    },
+    {
+      "id": "st72-q2",
+      "type": "multiple-choice",
+      "prompt": "Red is significantly better than nothing, blue isn't. So red is better than blue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, that's exactly what the two results mean"
+        },
+        {
+          "id": "B",
+          "text": "Yes, if both groups are large"
+        },
+        {
+          "id": "C",
+          "text": "No, blue is better"
+        },
+        {
+          "id": "D",
+          "text": "No, you'd have to test the difference"
+        }
+      ],
+      "answer": "D",
+      "category": "ST72: Comparing two groups",
+      "explanation": "0.04 and 0.06 are almost the same result."
+    },
+    {
+      "id": "st72-q3",
+      "type": "multiple-choice",
+      "prompt": "Why should chance decide who gets which version?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that both groups have exactly the same size"
+        },
+        {
+          "id": "B",
+          "text": "Because people like surprises"
+        },
+        {
+          "id": "C",
+          "text": "Because it's cheaper"
+        },
+        {
+          "id": "D",
+          "text": "So that the groups are alike in everything else"
+        }
+      ],
+      "answer": "D",
+      "category": "ST72: Comparing two groups",
+      "explanation": "Then a difference can only come from the version, or from luck."
+    },
+    {
+      "id": "st72-q4",
+      "type": "multiple-choice",
+      "prompt": "What's a placebo?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A very strong medicine for emergencies"
+        },
+        {
+          "id": "B",
+          "text": "A group without a doctor"
+        },
+        {
+          "id": "C",
+          "text": "A number in a t-test"
+        },
+        {
+          "id": "D",
+          "text": "A pill without any effect in it"
+        }
+      ],
+      "answer": "D",
+      "category": "ST72: Comparing two groups",
+      "explanation": "So that nobody knows who gets the real one."
+    },
+    {
+      "id": "st73-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you test if the values come in pairs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The differences within the pairs"
+        },
+        {
+          "id": "B",
+          "text": "Both lists, as separate groups"
+        },
+        {
+          "id": "C",
+          "text": "Only the second list"
+        },
+        {
+          "id": "D",
+          "text": "The sum of both lists"
+        }
+      ],
+      "answer": "A",
+      "category": "ST73: Before and after",
+      "explanation": "Everybody is compared with themselves."
+    },
+    {
+      "id": "st73-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a paired test see more?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has twice as many values to work with"
+        },
+        {
+          "id": "B",
+          "text": "It uses a softer line"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't need a null hypothesis"
+        },
+        {
+          "id": "D",
+          "text": "The differences between people drop out"
+        }
+      ],
+      "answer": "D",
+      "category": "ST73: Before and after",
+      "explanation": "The largest source of noise is gone."
+    },
+    {
+      "id": "st73-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the sign test count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many got better, and how many worse"
+        },
+        {
+          "id": "B",
+          "text": "How much everybody changed"
+        },
+        {
+          "id": "C",
+          "text": "How many people there are"
+        },
+        {
+          "id": "D",
+          "text": "The mean of all the changes"
+        }
+      ],
+      "answer": "A",
+      "category": "ST73: Before and after",
+      "explanation": "So wild values can't disturb it."
+    },
+    {
+      "id": "st73-q4",
+      "type": "multiple-choice",
+      "prompt": "The worst students of one test do better in the next one, without any help. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The second test is always the easier one of the two"
+        },
+        {
+          "id": "B",
+          "text": "They're the best students now"
+        },
+        {
+          "id": "C",
+          "text": "After bad luck, something normal follows"
+        },
+        {
+          "id": "D",
+          "text": "Bad results are always mistakes"
+        }
+      ],
+      "answer": "C",
+      "category": "ST73: Before and after",
+      "explanation": "That's regression to the mean."
+    },
+    {
+      "id": "st74-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a permutation test shuffle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The values within one person"
+        },
+        {
+          "id": "B",
+          "text": "The order of the questions"
+        },
+        {
+          "id": "C",
+          "text": "Who belongs to which group"
+        },
+        {
+          "id": "D",
+          "text": "The digits of each number"
+        }
+      ],
+      "answer": "C",
+      "category": "ST74: Shuffle the labels",
+      "explanation": "If the groups don't matter, any way to deal them out is as good as any other."
+    },
+    {
+      "id": "st74-q2",
+      "type": "multiple-choice",
+      "prompt": "4 of 20 ways are at least as extreme as yours. What's the p-value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.2"
+        },
+        {
+          "id": "B",
+          "text": "0.05"
+        },
+        {
+          "id": "C",
+          "text": "0.8"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "A",
+      "category": "ST74: Shuffle the labels",
+      "explanation": "$`\\frac{4}{20}`$"
+    },
+    {
+      "id": "st74-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't three against three ever be significant at 5%?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Three values have no mean"
+        },
+        {
+          "id": "B",
+          "text": "The t curve ends before 5% is reached"
+        },
+        {
+          "id": "C",
+          "text": "2 of 20 ways is the smallest share"
+        },
+        {
+          "id": "D",
+          "text": "Small groups are always equal"
+        }
+      ],
+      "answer": "C",
+      "category": "ST74: Shuffle the labels",
+      "explanation": "So the p-value is at least 0.1."
+    },
+    {
+      "id": "st74-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you need for a permutation test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bell curve"
+        },
+        {
+          "id": "B",
+          "text": "Only the values and the groups"
+        },
+        {
+          "id": "C",
+          "text": "The true standard deviation"
+        },
+        {
+          "id": "D",
+          "text": "At least 30 values"
+        }
+      ],
+      "answer": "B",
+      "category": "ST74: Shuffle the labels",
+      "explanation": "That's what's so nice about it."
+    },
+    {
+      "id": "st75-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does chi-squared divide by the expected number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 too many mean more if you expect 10 than 10,000"
+        },
+        {
+          "id": "B",
+          "text": "So that the result is a whole number"
+        },
+        {
+          "id": "C",
+          "text": "So that negative numbers disappear"
+        },
+        {
+          "id": "D",
+          "text": "So that all the groups are equally large"
+        }
+      ],
+      "answer": "A",
+      "category": "ST75: Does it fit?",
+      "explanation": "The square takes care of the signs, and the division of the scale."
+    },
+    {
+      "id": "st75-q2",
+      "type": "multiple-choice",
+      "prompt": "How many degrees of freedom does a die have in this test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "C",
+      "category": "ST75: Does it fit?",
+      "explanation": "If you know five of the counts, the sixth one is fixed."
+    },
+    {
+      "id": "st75-q3",
+      "type": "multiple-choice",
+      "prompt": "Chi-squared is 0. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The counts are exactly as expected"
+        },
+        {
+          "id": "B",
+          "text": "The counts are all 0"
+        },
+        {
+          "id": "C",
+          "text": "The die is loaded"
+        },
+        {
+          "id": "D",
+          "text": "There were no groups"
+        }
+      ],
+      "answer": "A",
+      "category": "ST75: Does it fit?",
+      "explanation": "The larger it is, the worse the fit."
+    },
+    {
+      "id": "st75-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you put into the formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Counts"
+        },
+        {
+          "id": "B",
+          "text": "Percents"
+        },
+        {
+          "id": "C",
+          "text": "Means"
+        },
+        {
+          "id": "D",
+          "text": "Chances"
+        }
+      ],
+      "answer": "A",
+      "category": "ST75: Does it fit?",
+      "explanation": "14 of 60 says more than 23%."
+    },
+    {
+      "id": "st76-q1",
+      "type": "multiple-choice",
+      "prompt": "If rows and columns are independent, how many do you expect in a field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All, divided by the number of fields"
+        },
+        {
+          "id": "B",
+          "text": "Row total times column total, divided by all"
+        },
+        {
+          "id": "C",
+          "text": "Row total plus column total"
+        },
+        {
+          "id": "D",
+          "text": "The same as in the field next to it"
+        }
+      ],
+      "answer": "B",
+      "category": "ST76: Are they connected?",
+      "explanation": "Every row gets the same share of the column."
+    },
+    {
+      "id": "st76-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a table with 2 rows and 2 columns have 1 degree of freedom?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's one null hypothesis"
+        },
+        {
+          "id": "B",
+          "text": "There's one person per field"
+        },
+        {
+          "id": "C",
+          "text": "Because 2 : 2 = 1"
+        },
+        {
+          "id": "D",
+          "text": "One field fixes the other three"
+        }
+      ],
+      "answer": "D",
+      "category": "ST76: Are they connected?",
+      "explanation": "The totals are given."
+    },
+    {
+      "id": "st76-q3",
+      "type": "multiple-choice",
+      "prompt": "Phones by the bed and bad sleep are connected. What can you say for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The phone causes the bad sleep"
+        },
+        {
+          "id": "B",
+          "text": "Bad sleep causes the phone"
+        },
+        {
+          "id": "C",
+          "text": "Knowing one tells you something about the other"
+        },
+        {
+          "id": "D",
+          "text": "Nobody with a phone sleeps well"
+        }
+      ],
+      "answer": "C",
+      "category": "ST76: Are they connected?",
+      "explanation": "The table can't tell what causes what."
+    },
+    {
+      "id": "st76-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the chi-squared test for a table **not** work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If people can be in several fields"
+        },
+        {
+          "id": "B",
+          "text": "If the table has three rows"
+        },
+        {
+          "id": "C",
+          "text": "If the totals are different"
+        },
+        {
+          "id": "D",
+          "text": "If there are more than 100 people"
+        }
+      ],
+      "answer": "A",
+      "category": "ST76: Are they connected?",
+      "explanation": "Each person belongs in exactly one field."
+    },
+    {
+      "id": "st77-q1",
+      "type": "multiple-choice",
+      "prompt": "20 tests at 5%, and nothing is going on. How likely is at least one false alarm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly 5%"
+        },
+        {
+          "id": "B",
+          "text": "About 64%"
+        },
+        {
+          "id": "C",
+          "text": "About 20%"
+        },
+        {
+          "id": "D",
+          "text": "100%"
+        }
+      ],
+      "answer": "B",
+      "category": "ST77: Many tests, many false alarms",
+      "explanation": "$`1 - 0.95^{20} \\approx 0.64`$"
+    },
+    {
+      "id": "st77-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the Bonferroni correction work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide the p-value by the number of tests"
+        },
+        {
+          "id": "B",
+          "text": "Do only the best test again"
+        },
+        {
+          "id": "C",
+          "text": "Divide the line by the number of tests"
+        },
+        {
+          "id": "D",
+          "text": "Leave out the largest p-value"
+        }
+      ],
+      "answer": "C",
+      "category": "ST77: Many tests, many false alarms",
+      "explanation": "With 20 tests, each one gets 0.25%."
+    },
+    {
+      "id": "st77-q3",
+      "type": "multiple-choice",
+      "prompt": "What's p-hacking?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Breaking into a database"
+        },
+        {
+          "id": "B",
+          "text": "Calculating p-values by hand"
+        },
+        {
+          "id": "C",
+          "text": "Doing a study a second time"
+        },
+        {
+          "id": "D",
+          "text": "Trying things out until p is small"
+        }
+      ],
+      "answer": "D",
+      "category": "ST77: Many tests, many false alarms",
+      "explanation": "Every try is another test, even if nobody hears of it."
+    },
+    {
+      "id": "st77-q4",
+      "type": "multiple-choice",
+      "prompt": "You found something surprising in your data. How do you test it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the same data again"
+        },
+        {
+          "id": "B",
+          "text": "With a stricter line on the same data"
+        },
+        {
+          "id": "C",
+          "text": "With new data"
+        },
+        {
+          "id": "D",
+          "text": "You don't have to, you've seen it"
+        }
+      ],
+      "answer": "C",
+      "category": "ST77: Many tests, many false alarms",
+      "explanation": "The old data gave you the idea, so of course it fits there."
+    },
+    {
+      "id": "st78-q1",
+      "type": "multiple-choice",
+      "prompt": "p is 0.0001. What does that tell you about the size of the effect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing by itself"
+        },
+        {
+          "id": "B",
+          "text": "It's very large"
+        },
+        {
+          "id": "C",
+          "text": "It's very small"
+        },
+        {
+          "id": "D",
+          "text": "It's 0.0001"
+        }
+      ],
+      "answer": "A",
+      "category": "ST78: Significant or important?",
+      "explanation": "A tiny effect in a huge sample gives you a tiny p-value, too."
+    },
+    {
+      "id": "st78-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Cohen's d compare the difference with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of people"
+        },
+        {
+          "id": "B",
+          "text": "The p-value"
+        },
+        {
+          "id": "C",
+          "text": "The spread of the values"
+        },
+        {
+          "id": "D",
+          "text": "The largest value"
+        }
+      ],
+      "answer": "C",
+      "category": "ST78: Significant or important?",
+      "explanation": "So it doesn't grow with the sample."
+    },
+    {
+      "id": "st78-q3",
+      "type": "multiple-choice",
+      "prompt": "The 95% net for a difference goes from 1 to 7. What does a test at 5% say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Not significant, since 0 is outside"
+        },
+        {
+          "id": "B",
+          "text": "Significant, since 7 is large"
+        },
+        {
+          "id": "C",
+          "text": "You can't know"
+        },
+        {
+          "id": "D",
+          "text": "Significant, since 0 is outside"
+        }
+      ],
+      "answer": "D",
+      "category": "ST78: Significant or important?",
+      "explanation": "The net and the test are two sides of the same thing."
+    },
+    {
+      "id": "st78-q4",
+      "type": "multiple-choice",
+      "prompt": "Which net tells you the most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From -20 to 30"
+        },
+        {
+          "id": "B",
+          "text": "From -0.1 to 0.1"
+        },
+        {
+          "id": "C",
+          "text": "From 2 to 30"
+        },
+        {
+          "id": "D",
+          "text": "From -5 to 90"
+        }
+      ],
+      "answer": "B",
+      "category": "ST78: Significant or important?",
+      "explanation": "If there's an effect, it's tiny. \"Not significant\" can be a good answer."
+    },
+    {
+      "id": "st79-q1",
+      "type": "multiple-choice",
+      "prompt": "You ask 100 men and 100 women about their favorite of three colors. Which test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A t-test for two groups"
+        },
+        {
+          "id": "B",
+          "text": "A sign test"
+        },
+        {
+          "id": "C",
+          "text": "A test for one share"
+        },
+        {
+          "id": "D",
+          "text": "A chi-squared table"
+        }
+      ],
+      "answer": "D",
+      "category": "ST79: From the question to the verdict",
+      "explanation": "Several kinds, and two groups"
+    },
+    {
+      "id": "st79-q2",
+      "type": "multiple-choice",
+      "prompt": "You measure the weight of 30 dogs before and after a diet. Which test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A t-test of the differences"
+        },
+        {
+          "id": "B",
+          "text": "A t-test for two groups"
+        },
+        {
+          "id": "C",
+          "text": "A chi-squared fit"
+        },
+        {
+          "id": "D",
+          "text": "A test for two shares"
+        }
+      ],
+      "answer": "A",
+      "category": "ST79: From the question to the verdict",
+      "explanation": "The values come in pairs."
+    },
+    {
+      "id": "st79-q3",
+      "type": "multiple-choice",
+      "prompt": "What do all tests have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They all need a bell curve"
+        },
+        {
+          "id": "B",
+          "text": "They all need two groups"
+        },
+        {
+          "id": "C",
+          "text": "They prove that a claim is true"
+        },
+        {
+          "id": "D",
+          "text": "They ask if luck goes that far"
+        }
+      ],
+      "answer": "D",
+      "category": "ST79: From the question to the verdict",
+      "explanation": "How far is what you see from what you'd expect?"
+    },
+    {
+      "id": "st79-q4",
+      "type": "multiple-choice",
+      "prompt": "What should a good verdict contain, besides the p-value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The name of the best test"
+        },
+        {
+          "id": "B",
+          "text": "The word \"proved\""
+        },
+        {
+          "id": "C",
+          "text": "Only \"significant\" or not"
+        },
+        {
+          "id": "D",
+          "text": "How large the effect is, with a net"
+        }
+      ],
+      "answer": "D",
+      "category": "ST79: From the question to the verdict",
+      "explanation": "Then your readers can decide if it matters."
     }
   ]
 }

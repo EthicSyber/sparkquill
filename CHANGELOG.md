@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.59.0] - 2026-12-28
+
+### Added
+
+- **Statistics and probability, unit 5: tests**, with 16 lessons, ST64 to ST79: could it be luck, the p-value, one side or two, where to draw the line, false alarms and misses, the power of a test, testing a share and a mean, comparing two groups, before and after, shuffling the labels, chi-squared for counts and for tables, many tests at once, significant or important, and which test you need.
+- **Tests**, a deck of 62 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless tests**: twenty-two kinds of questions with new numbers on every run, on the site and with `sparkquill generate tests`.
+- **New math tools for tests**, all with steps and with the p-values for each side: `binomtest` and `proptest` for shares, `ztest` and `ttest` for means and two groups, `fisher` and `shuffle` for dealing out the labels again, `chisqfit` and `chisqtable` for counts, `testpower` and `testsize` for planning a study, and `chisqinv` for the chi-squared distribution.
+- **The chi-squared curve in graphs**: `chisquare 3 from 7.81 to 60`. The math page draws it for `chisqcdf` and `chisqinv`, and the bars that count for `binomtest`.
+
+### Changed
+
+- Sums above a fraction bar no longer have brackets around them in the steps of `tinterval` and `wilson`.
+
 ## [2.58.0] - 2026-12-28
 
 ### Added
@@ -2892,7 +2906,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.58.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.59.0...HEAD
+[2.59.0]: https://github.com/EthicSyber/sparkquill/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/EthicSyber/sparkquill/compare/v2.57.0...v2.58.0
 [2.57.0]: https://github.com/EthicSyber/sparkquill/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/EthicSyber/sparkquill/compare/v2.55.0...v2.56.0

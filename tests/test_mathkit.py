@@ -89,6 +89,7 @@ FACTS = [
     ("draws(3, 10, 4, 1)", "1/2"), ("expected([1, 2, 3, 4, 5, 6], [1/6, 1/6, 1/6, 1/6, 1/6, 1/6])", "7/2"), ("expvar([1, 7], [1/2, 1/2])", "9"), ("expsd([1, 7], [1/2, 1/2])", "3"),
     ("binompdf(3, 7/10, 2)", "441/1000"), ("binomcdf(5, 1/2, 3)", "13/16"), ("binombetween(4, 1/2, 1, 3)", "7/8"), ("geompdf(1/6, 3)", "25/216"), ("geomcdf(1/6, 4)", "671/1296"), ("binomial(5, 4/5)", "4"),
     ("norminv(1/2, 170, 8)", "170"),
+    ("binomtest(16, 20, 1/2)", "0.011818"), ("ztest(496, 500, 12, 36)", "0.0455"), ("fisher(4, 0, 0, 4)", "1/35"), ("shuffle([5, 9, 8], [4, 6, 2])", "1/5"), ("chisqtable([[30, 20], [15, 35]])", "0.002569"), ("testsize(2, 6, 0.8)", "71"),
     ("meanerror(8, 16)", "2"), ("properror(1/2, 100)", "1/20"), ("meansize(1, 4)", "62"), ("propsize(3/100)", "1068"), ("recapture(100, 80, 16)", "500"), ("tanks(60, 4)", "74"), ("zinterval(498, 4, 25)", "[496.432, 499.568]"),
     ("mean(2, 3, 5, 6, 9)", "5"), ("mean(1/2, 1/3, 2/3)", "1/2"), ("median(11, 2, 8, 5, 17, 6)", "7"), ("range(7, -5, 12, 0, -9, 3)", "21"), ("iqr(1, 3, 4, 7, 9, 10, 15)", "7"),
     ("wmean([90, 80, 70], [20, 30, 50])", "77"), ("geomean(2, 8)", "4"), ("harmean(60, 40)", "48"), ("percentile([11, 14, 15, 19, 22, 26, 31, 38], 70)", "26"), ("zscore(82, 70, 8)", "3/2"),
@@ -216,6 +217,23 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line", ["binomtest(3, 2, 1/2)", "binomtest(3, 5, 1)", "proptest(5, 4, 1/2)", "proptest(1, 2, 3, 2)", "ztest(1, 2, 0, 4)", "ttest([1])", "ttest([1, 1, 1], 2)", "ttest([1, 1], [2, 2])", "fisher(-1, 2, 3, 4)", "fisher(0, 0, 3, 4)", "shuffle([1, 2], [3, 4], 5)",
+                                  "chisqfit([3])", "chisqfit([1.5, 2])", "chisqfit([3, 4], [1, 0])", "chisqtable([[1, 2]])", "chisqtable([[0, 2], [0, 3]])", "testpower(0, 1, 2)", "testsize(2, 6, 2)", "chisqinv(1, 3)"])
+def test_what_tests_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith((".", "?"))
+
+
+def test_tests_show_their_steps_and_every_side():
+    for line in ("binomtest(16, 20, 1/2)", "proptest(170, 200, 0.9)", "proptest(120, 200, 90, 180)", "ztest(496, 500, 12, 36)", "ztest(54, 8, 100, 50, 8, 100)", "ttest([12, 15, 11, 14, 13], 11)", "ttest([12, 15, 14, 17], [9, 11, 12, 10])", "ttest(52, 50, 5, 16)", "fisher(7, 3, 2, 8)", "shuffle([5, 9, 8], [4, 6, 2])"):
+        found = run(line)
+        sides = {row[0]: float(row[1]) for row in found.table["rows"]}
+        assert found.steps and set(sides) == {"more", "less", "different"} and min(sides["more"], sides["less"]) <= sides["different"] + 1e-6 and sides["more"] + sides["less"] >= 1 - 1e-5, line
+    for line in ("chisqfit([8, 12, 9, 11, 6, 14])", "chisqtable([[30, 20], [15, 35]])", "testpower(2, 6, 36)", "testsize(2, 6, 0.8)"):
+        assert run(line).steps, line
 
 
 @pytest.mark.parametrize("line", ["meanerror(8, 0)", "properror(2, 600)", "zinterval(498, 4, 25, 2)", "tinterval([12])", "propinterval(5, 3)", "wilson(1, 0)", "propdiff(120, 200, 90)", "meansize(0, 4)", "propsize(2)", "tinv(1, 4)", "recapture(100, 80, 0)", "tanks(3, 4)", "bootstrap([3], 1000, 1)"])
@@ -1152,6 +1170,76 @@ def sample_answer(kind: str, prompt: str) -> Fraction | float:
     return (n[0] - inside) / 2
 
 
+def hypothesis_answer(kind: str, prompt: str) -> Fraction | float:
+    """The answer to a question about tests, found another way than in the question: by listing all ways, by adding up single people, or by trying numbers one after the other."""
+    ask, tex = prompt.split("\n\n")
+    words, n = ([Fraction(v) for v in re.findall(r"-?\d+(?:\.\d+)?", re.sub(r"SE_\d", "SE", text))] for text in (ask, tex))
+
+    def share(kinds: int, tries: int, good) -> Fraction:
+        """Each try has as many results as there are kinds, and 0 is a hit."""
+        results = [*itertools.product(range(kinds), repeat=tries)]
+        return Fraction(sum(good(r.count(0)) for r in results), len(results))
+
+    def left_over(values) -> int:
+        """How many of these numbers you may choose freely, if their total is fixed."""
+        return len(range(1, int(values)))
+
+    if kind == "tst-guess":
+        return share(int(n[1]), int(n[0]), lambda hits: hits == n[0])
+    if kind == "tst-most":
+        return share(2, int(n[0]), lambda hits: hits >= n[1])
+    if kind == "tst-sign":
+        return share(2, int(n[0]), lambda hits: hits in (0, n[0]))
+    if kind == "tst-deal":
+        everybody = range(int(sum(n)))
+        ways = [*itertools.combinations(everybody, int(n[0]))]
+        return Fraction(sum(min(w) >= n[1] for w in ways), len(ways))
+    if kind == "tst-both":  # over the bell curve itself
+        bell, p = statistics.NormalDist(), float(n[0])
+        z = bell.inv_cdf(p if "for one side" in ask else p / 2)
+        return round(bell.cdf(z) + (1 - bell.cdf(-z) if "for one side" in ask else 0), 9)
+    if kind == "tst-alarms":
+        return sum(n[1] for _ in range(int(n[0])))
+    if kind == "tst-share-line":
+        return next(Fraction(k, 1000) for k in range(1, 1000) if Fraction(k, 1000) * n[1] == n[0])
+    if kind == "tst-wrong":
+        ideas = [True] * int(words[1]) + [False] * int(words[0] - words[1])
+        found = sum(n[0] for good in ideas if good)
+        alarms = sum(n[1] for good in ideas if not good)
+        return alarms / (found + alarms)
+    if kind == "tst-miss":
+        return words[0] - words[0] * n[0]
+    if kind == "tst-mean":
+        return float(n[0] - words[0]) / math.sqrt(sum((n[1] / n[2]) ** 2 for _ in range(int(n[2]))))
+    if kind == "tst-share":  # the spread of single people, 1 for yes and 0 for no
+        yes = int(words[0] * 100)
+        return float(n[0] - words[0]) * math.sqrt(n[1]) / statistics.pstdev([1] * yes + [0] * (100 - yes))
+    if kind == "tst-pooled":
+        return Fraction(sum(int(hits) for hits in n[::2]), sum(map(int, n[1::2])))
+    if kind == "tst-two":
+        return float(words[0] - words[1]) / math.hypot(*n)
+    if kind == "tst-free":
+        return left_over(n[0])
+    if kind == "tst-pairs":
+        return statistics.fmean(n[4:]) - statistics.fmean(n[:4])
+    if kind == "tst-line":
+        side = 1 if "above" in ask else -1
+        return next(m for m in itertools.count(int(words[0]), side) if abs(m - words[0]) >= 2 * math.sqrt(n[0] ** 2 / n[1]) - 1e-9)
+    if kind == "tst-fit":  # multiplied out: the squares of the counts, divided by what you expect, less all of them
+        wanted = Fraction(sum(n), len(n))
+        return sum(v * v for v in n) / wanted - sum(n)
+    if kind == "tst-field":  # every row gets the same share of the column
+        return n[0] * n[1] / words[0]
+    if kind == "tst-table":
+        return left_over(n[0]) * left_over(n[1])
+    if kind == "tst-part":
+        return n[0] ** 2 / n[1] - 2 * n[0] + n[1]
+    if kind == "tst-effect":
+        return (words[1] - words[2]) / n[0]
+    assert kind == "tst-size", kind
+    return next(k for k in range(1, 100_000) if n[0] * n[0] * k >= 9 * n[1] * n[1])
+
+
 def quarters(values: list[int]) -> tuple[float, float]:
     """The first and the third quartile, without the median of an odd list."""
     values, half = sorted(values), len(values) // 2
@@ -1611,6 +1699,9 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("tst-"):
+            check_chance(kind, q, hypothesis_answer)
             continue
         if kind.startswith("sam-"):
             check_chance(kind, q, sample_answer)

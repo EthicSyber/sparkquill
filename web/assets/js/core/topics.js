@@ -70,4 +70,9 @@ export const TOPICS = Object.freeze([
     title: 'Endless samples',
     about: 'Estimates from samples, standard errors, confidence intervals, two groups, small numbers and hidden sizes.',
   },
+  {
+    id: 'tests',
+    title: 'Endless tests',
+    about: 'Chances under pure luck, lines and errors, z-scores of tests, degrees of freedom, chi-squared and the size of an effect.',
+  },
 ]);

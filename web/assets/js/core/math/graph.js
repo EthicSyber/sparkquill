@@ -42,6 +42,7 @@ const SPREADS = {
   poisson: [1, 'poisson needs the mean: poisson 3.'],
   bell: [2, 'bell needs the mean and the standard deviation: bell 100, 15.'],
   student: [1, 'student needs the degrees of freedom: student 9.'],
+  chisquare: [1, 'chisquare needs the degrees of freedom: chisquare 3.'],
 };
 const MAX_FREEDOM = 1000;
 /** Many samples: how many numbers they need, how many samples there can be, and what to say without them. */
@@ -321,7 +322,7 @@ function spread(r, word, rest, label) {
   if ((word === 'binomial' || word === 'geometric') && !isIn(last, 0, 1)) throw wrong('A probability must be from 0 to 1.');
   if (word === 'poisson' && (last === 0 || !isIn(last, 0, MAX_HITS))) throw wrong(`The mean must be above 0, and at most ${MAX_HITS}.`);
   if (word === 'bell' && last !== null && !(last > 0)) throw wrong('A standard deviation must be above 0.');
-  if (word === 'student' && (last === 0 || !isIn(last, 0, MAX_FREEDOM))) {
+  if ((word === 'student' || word === 'chisquare') && (last === 0 || !isIn(last, 0, MAX_FREEDOM))) {
     throw wrong(`The degrees of freedom must be above 0, and at most ${MAX_FREEDOM}.`);
   }
   return { kind: 'spread', name: word, of, part: m ? [r.expr(m[2]), r.expr(m[3])] : null, label };

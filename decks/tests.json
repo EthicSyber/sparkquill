@@ -1,0 +1,764 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "tests",
+  "title": "Tests",
+  "description": "Could it be just luck? p-values, false alarms and misses, power, tests for shares and means, pairs, shuffled labels, chi-squared, and how large an effect is. You type every answer, and it's compared as math.",
+  "tags": [
+    "statistics"
+  ],
+  "questions": [
+    {
+      "id": "luck-cups",
+      "type": "command",
+      "prompt": "A lady finds the 5 cups with milk first among 10 cups, 5 of each kind. What's the chance of that by pure guessing?",
+      "accept": [
+        "1/252"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "One way out of $`\\binom{10}{5} = 252`$"
+    },
+    {
+      "id": "luck-row",
+      "type": "command",
+      "prompt": "Somebody predicts 7 coin tosses in a row. What's the chance of that by pure guessing?",
+      "accept": [
+        "1/128"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "$`\\left(\\frac{1}{2}\\right)^7`$"
+    },
+    {
+      "id": "luck-quiz",
+      "type": "command",
+      "prompt": "A quiz has 3 questions with 4 choices each. What's the chance that a guesser gets at least 2 right?",
+      "accept": [
+        "5/32"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot \\frac{1}{16} \\cdot \\frac{3}{4} + \\frac{1}{64} = \\frac{10}{64}`$"
+    },
+    {
+      "id": "luck-three-of-four",
+      "type": "command",
+      "prompt": "8 cups, 4 of each kind. A guesser picks 4 as \"milk first\". What's the chance that exactly 3 of them are right?",
+      "accept": [
+        "8/35"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{\\binom{4}{3} \\cdot \\binom{4}{1}}{\\binom{8}{4}} = \\frac{16}{70}`$"
+    },
+    {
+      "id": "p-ten",
+      "type": "command",
+      "prompt": "A coin shows heads 9 times in 10 tosses. What's the chance of 9 heads or more with a fair coin?",
+      "accept": [
+        "11/1024"
+      ],
+      "match": "math",
+      "category": "p-values",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{10 + 1}{1024}`$"
+    },
+    {
+      "id": "p-ten-both",
+      "type": "command",
+      "prompt": "A coin shows heads 9 times in 10 tosses. What's the p-value for both sides?",
+      "accept": [
+        "11/512"
+      ],
+      "match": "math",
+      "category": "p-values",
+      "difficulty": "intermediate",
+      "explanation": "9 or 10 heads, or 9 or 10 tails: $`\\frac{22}{1024}`$"
+    },
+    {
+      "id": "p-seven",
+      "type": "command",
+      "prompt": "A coin shows heads 7 times in 8 tosses. What's the p-value for both sides?",
+      "accept": [
+        "9/128"
+      ],
+      "match": "math",
+      "category": "p-values",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot \\frac{8 + 1}{256}`$"
+    },
+    {
+      "id": "p-twelve",
+      "type": "command",
+      "prompt": "A coin shows heads 14 times in 20 tosses. What's the chance of 14 heads or more with a fair coin? The math tools help. Round to three decimals.",
+      "accept": [
+        "0.058"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "p-values",
+      "difficulty": "intermediate",
+      "explanation": "Add the chances of 14 to 20 heads: 1 - binomcdf(20, 1/2, 13)"
+    },
+    {
+      "id": "p-half",
+      "type": "command",
+      "prompt": "The p-value for both sides of a bell curve is 0.034. What's the one for the side of the result?",
+      "accept": [
+        "0.017"
+      ],
+      "match": "math",
+      "category": "p-values",
+      "difficulty": "entry",
+      "explanation": "$`0.034 : 2`$"
+    },
+    {
+      "id": "p-other",
+      "type": "command",
+      "prompt": "A bell-shaped test gives 0.02 for \"it's more\". What does it give for \"it's less\"?",
+      "accept": [
+        "0.98"
+      ],
+      "match": "math",
+      "category": "p-values",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - 0.02`$"
+    },
+    {
+      "id": "p-people",
+      "type": "command",
+      "prompt": "The p-value of a result is 0.004. If 5000 people do the same with a fair coin, about how many get a result at least that extreme?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "p-values",
+      "difficulty": "entry",
+      "explanation": "$`0.004 \\cdot 5000`$"
+    },
+    {
+      "id": "line-heads",
+      "type": "command",
+      "prompt": "You toss a coin 10 times, and test both sides at 5%. From how many heads on do you say \"too many\"?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "advanced",
+      "explanation": "For 8 heads the p-value is 0.109, and for 9 it's 0.021."
+    },
+    {
+      "id": "line-above",
+      "type": "command",
+      "prompt": "The claim is a mean of 120, and the standard error is 5. From which mean on is a result above the claim significant at 5%, two-sided? Use 1.96.",
+      "accept": [
+        "129.8"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "$`120 + 1.96 \\cdot 5`$"
+    },
+    {
+      "id": "err-type",
+      "type": "command",
+      "prompt": "A test for an illness says \"ill\", but the person is healthy. Which type of error is that? Answer 1 or 2.",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "A false alarm is a type 1 error."
+    },
+    {
+      "id": "err-type-two",
+      "type": "command",
+      "prompt": "A detector stays silent although there's gas in the room. Which type of error is that? Answer 1 or 2.",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "A miss is a type 2 error."
+    },
+    {
+      "id": "err-alarms",
+      "type": "command",
+      "prompt": "You test 300 useless ideas at 1%. How many false alarms do you expect?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "$`300 \\cdot 0.01`$"
+    },
+    {
+      "id": "err-false",
+      "type": "command",
+      "prompt": "Of 1000 ideas, 200 are good. The power is 0.9, and the line is at 5%. How many discoveries are there in all?",
+      "accept": [
+        "220"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "$`200 \\cdot 0.9 + 800 \\cdot 0.05 = 180 + 40`$"
+    },
+    {
+      "id": "err-false-share",
+      "type": "command",
+      "prompt": "A lab announces 220 discoveries, and 40 of them are false alarms. What share of its discoveries is wrong?",
+      "accept": [
+        "2/11"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{40}{220}`$"
+    },
+    {
+      "id": "err-rare",
+      "type": "command",
+      "prompt": "Only 1 of 100 ideas is good. The power is 0.8, and the line is at 5%. What share of the discoveries is right?",
+      "accept": [
+        "16/115"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "advanced",
+      "explanation": "Of 100 ideas: $`\\frac{0.8}{0.8 + 4.95}`$, about 14%"
+    },
+    {
+      "id": "power-miss",
+      "type": "command",
+      "prompt": "The power of a test is 0.85. What's the chance of a type 2 error, if the effect is there?",
+      "accept": [
+        "0.15"
+      ],
+      "match": "math",
+      "category": "Power",
+      "difficulty": "entry",
+      "explanation": "$`1 - 0.85`$"
+    },
+    {
+      "id": "power-find",
+      "type": "command",
+      "prompt": "The effect is 3 standard errors, and the line is at 1.96. What's the power? A table or the math tools help. Round to three decimals.",
+      "accept": [
+        "0.851"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Power",
+      "difficulty": "intermediate",
+      "explanation": "The part of a bell curve to the right of $`1.96 - 3 = -1.04`$"
+    },
+    {
+      "id": "power-errors",
+      "type": "command",
+      "prompt": "The effect is 4, the standard deviation is 20, and there are 100 values. How many standard errors is the effect?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Power",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`\\frac{20}{\\sqrt{100}} = 2`$."
+    },
+    {
+      "id": "power-size",
+      "type": "command",
+      "prompt": "The effect is 3, and the standard deviation is 10. How many values do you need for a power of 80%, with a line at 5%, two-sided?",
+      "accept": [
+        "88"
+      ],
+      "match": "math",
+      "category": "Power",
+      "difficulty": "advanced",
+      "explanation": "$`\\left(\\frac{2.8 \\cdot 10}{3}\\right)^2 \\approx 87.1`$, and you always round up."
+    },
+    {
+      "id": "power-half",
+      "type": "command",
+      "prompt": "You need 50 values to find an effect. How many do you need for an effect that's half as large?",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Power",
+      "difficulty": "entry",
+      "explanation": "$`2^2 \\cdot 50`$"
+    },
+    {
+      "id": "share-error",
+      "type": "command",
+      "prompt": "The claim is a share of 0.2, and you ask 400 people. What's the standard error under the claim?",
+      "accept": [
+        "0.02"
+      ],
+      "match": "math",
+      "category": "Testing a share",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{\\frac{0.2 \\cdot 0.8}{400}}`$"
+    },
+    {
+      "id": "share-z",
+      "type": "command",
+      "prompt": "The claim is a share of 0.2. In a sample of 400, it's 0.25. How many standard errors is that away?",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "Testing a share",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.25 - 0.2}{0.02}`$"
+    },
+    {
+      "id": "share-p",
+      "type": "command",
+      "prompt": "A coin shows heads 58 times in 100 tosses. What's the two-sided p-value with the bell curve? Round to two decimals.",
+      "accept": [
+        "0.11"
+      ],
+      "match": "math",
+      "tolerance": 0.0101,
+      "category": "Testing a share",
+      "difficulty": "intermediate",
+      "explanation": "$`z = \\frac{0.58 - 0.5}{0.05} = 1.6`$, and a bell curve has 0.055 beyond that on each side."
+    },
+    {
+      "id": "share-empty",
+      "type": "command",
+      "prompt": "A game promises a prize in 1 of 5 boxes. What's the chance of 3 boxes without a prize?",
+      "accept": [
+        "64/125"
+      ],
+      "match": "math",
+      "category": "Testing a share",
+      "difficulty": "advanced",
+      "explanation": "$`\\left(\\frac{4}{5}\\right)^3`$"
+    },
+    {
+      "id": "share-need",
+      "type": "command",
+      "prompt": "You see 52% heads. How many tosses do you need for this to be 4 standard errors from one half?",
+      "accept": [
+        "10000"
+      ],
+      "match": "math",
+      "category": "Testing a share",
+      "difficulty": "advanced",
+      "explanation": "0.02 has to be 4 standard errors, so one is 0.005: $`\\left(\\frac{0.5}{0.005}\\right)^2`$"
+    },
+    {
+      "id": "mean-z",
+      "type": "command",
+      "prompt": "The claim is 250, the standard deviation is known to be 15, and 25 values have the mean 244. How many standard errors is that away from the claim? Below it, the answer is negative.",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Testing a mean",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{244 - 250}{15 : \\sqrt{25}}`$"
+    },
+    {
+      "id": "mean-t",
+      "type": "command",
+      "prompt": "The values are 4, 6 and 8. The claim is a mean of 3. What's t, squared?",
+      "accept": [
+        "6.75"
+      ],
+      "match": "math",
+      "category": "Testing a mean",
+      "difficulty": "intermediate",
+      "explanation": "The mean is 6, and the standard error is $`\\frac{2}{\\sqrt{3}}`$. So $`t^2 = \\frac{9}{4/3}`$."
+    },
+    {
+      "id": "mean-df",
+      "type": "command",
+      "prompt": "A t-test for the mean of one list has 24 degrees of freedom. How many values does the list have?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Testing a mean",
+      "difficulty": "entry",
+      "explanation": "$`n - 1 = 24`$"
+    },
+    {
+      "id": "mean-bell",
+      "type": "command",
+      "prompt": "A result is 2.5 standard errors away. What's the two-sided p-value on a bell curve? A table or the math tools help. Round to three decimals.",
+      "accept": [
+        "0.012"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Testing a mean",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 0.0062`$"
+    },
+    {
+      "id": "mean-list",
+      "type": "command",
+      "prompt": "Test the list 5, 7, 6, 9 and 8 against the claim that the mean is 5. What's the two-sided p-value? Round to three decimals.",
+      "accept": [
+        "0.047"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Testing a mean",
+      "difficulty": "advanced",
+      "explanation": "$`t = \\frac{7 - 5}{\\sqrt{2.5 : 5}} \\approx 2.83`$, with 4 degrees of freedom"
+    },
+    {
+      "id": "two-pooled",
+      "type": "command",
+      "prompt": "In one group 30 of 200 say yes, in the other one 60 of 300. What's the pooled share?",
+      "accept": [
+        "0.18"
+      ],
+      "match": "math",
+      "category": "Two groups and pairs",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{30 + 60}{200 + 300}`$"
+    },
+    {
+      "id": "two-error",
+      "type": "command",
+      "prompt": "The means of two groups have the standard errors 1.5 and 2. What's the standard error of the difference?",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "Two groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{1.5^2 + 2^2}`$"
+    },
+    {
+      "id": "two-z",
+      "type": "command",
+      "prompt": "Two groups have the means 48 and 40, with the standard errors 1.5 and 2. How many standard errors is the difference?",
+      "accept": [
+        "3.2"
+      ],
+      "match": "math",
+      "category": "Two groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{8}{2.5}`$"
+    },
+    {
+      "id": "two-shares",
+      "type": "command",
+      "prompt": "In one group 45 of 100 say yes, in the other one 30 of 100. What's the two-sided p-value with the pooled share? Round to three decimals.",
+      "accept": [
+        "0.028"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Two groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "The pooled share is 0.375, the standard error 0.0685, and $`z \\approx 2.19`$."
+    },
+    {
+      "id": "pair-mean",
+      "type": "command",
+      "prompt": "Before: 12, 15, 9. After: 14, 15, 13. What's the mean of the changes?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Two groups and pairs",
+      "difficulty": "entry",
+      "explanation": "The changes are 2, 0 and 4."
+    },
+    {
+      "id": "pair-df",
+      "type": "command",
+      "prompt": "18 people are measured before and after. How many degrees of freedom does the paired t-test have?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Two groups and pairs",
+      "difficulty": "entry",
+      "explanation": "One list of 18 differences"
+    },
+    {
+      "id": "pair-sign",
+      "type": "command",
+      "prompt": "Seven people try two pens, and all seven like the new one better. What's the two-sided p-value of the sign test?",
+      "accept": [
+        "1/64"
+      ],
+      "match": "math",
+      "category": "Two groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2}{2^7}`$"
+    },
+    {
+      "id": "pair-sign-one",
+      "type": "command",
+      "prompt": "Eight people try two pens, and seven like the new one better. What's the two-sided p-value of the sign test?",
+      "accept": [
+        "9/128"
+      ],
+      "match": "math",
+      "category": "Two groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "$`2 \\cdot \\frac{1 + 8}{2^8}`$"
+    },
+    {
+      "id": "shuffle-ways",
+      "type": "command",
+      "prompt": "In how many ways can you deal out 7 values to a group of 3 and a group of 4?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Shuffling labels",
+      "difficulty": "entry",
+      "explanation": "$`\\binom{7}{3}`$"
+    },
+    {
+      "id": "shuffle-small",
+      "type": "command",
+      "prompt": "Group A has 1, 2 and 3, and group B has 7, 8 and 9. What's the two-sided p-value of the permutation test?",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "category": "Shuffling labels",
+      "difficulty": "intermediate",
+      "explanation": "2 of the 20 ways are that extreme."
+    },
+    {
+      "id": "shuffle-pairs",
+      "type": "command",
+      "prompt": "Group A has 9 and 8, and group B has 7, 2 and 1. What's the p-value if you count only the ways in which A has a sum at least as large?",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "category": "Shuffling labels",
+      "difficulty": "intermediate",
+      "explanation": "One of the $`\\binom{5}{2} = 10`$ ways"
+    },
+    {
+      "id": "shuffle-five",
+      "type": "command",
+      "prompt": "What's the smallest possible two-sided p-value for five against five?",
+      "accept": [
+        "1/126"
+      ],
+      "match": "math",
+      "category": "Shuffling labels",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{2}{\\binom{10}{5}}`$"
+    },
+    {
+      "id": "shuffle-many",
+      "type": "command",
+      "prompt": "A computer shuffles 5000 times, and 35 differences are at least as large as yours. What's the p-value?",
+      "accept": [
+        "0.007"
+      ],
+      "match": "math",
+      "category": "Shuffling labels",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{35}{5000}`$"
+    },
+    {
+      "id": "chi-coin",
+      "type": "command",
+      "prompt": "A coin shows 40 heads and 60 tails. How large is chi-squared for a fair coin?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Chi-squared",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{100}{50} + \\frac{100}{50}`$"
+    },
+    {
+      "id": "chi-three",
+      "type": "command",
+      "prompt": "Three kinds should be equally likely, and you count 25, 30 and 35. How large is chi-squared?",
+      "accept": [
+        "5/3"
+      ],
+      "match": "math",
+      "category": "Chi-squared",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{25}{30} + \\frac{0}{30} + \\frac{25}{30}`$"
+    },
+    {
+      "id": "chi-ratio",
+      "type": "command",
+      "prompt": "The ratio should be 3 : 1, and you count 70 and 30. How large is chi-squared?",
+      "accept": [
+        "4/3"
+      ],
+      "match": "math",
+      "category": "Chi-squared",
+      "difficulty": "intermediate",
+      "explanation": "You expect 75 and 25: $`\\frac{25}{75} + \\frac{25}{25}`$"
+    },
+    {
+      "id": "chi-df",
+      "type": "command",
+      "prompt": "You test if the seven days of the week are equally likely. How many degrees of freedom are there?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Chi-squared",
+      "difficulty": "entry",
+      "explanation": "$`7 - 1`$"
+    },
+    {
+      "id": "chi-field",
+      "type": "command",
+      "prompt": "A table counts 80 people. A row has 20 of them, and a column has 32. How many do you expect in the field where they meet, if there's no connection?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Chi-squared",
+      "difficulty": "entry",
+      "explanation": "$`20 \\cdot \\frac{32}{80}`$"
+    },
+    {
+      "id": "chi-table-df",
+      "type": "command",
+      "prompt": "How many degrees of freedom does a table with 5 rows and 3 columns have?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Chi-squared",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 2`$"
+    },
+    {
+      "id": "chi-table",
+      "type": "command",
+      "prompt": "A table has the rows 30, 10 and 20, 20. How large is chi-squared?",
+      "accept": [
+        "16/3"
+      ],
+      "match": "math",
+      "category": "Chi-squared",
+      "difficulty": "advanced",
+      "explanation": "You expect 25 and 15 in each row: $`2 \\cdot \\left(\\frac{25}{25} + \\frac{25}{15}\\right)`$"
+    },
+    {
+      "id": "chi-line",
+      "type": "command",
+      "prompt": "Chi-squared is 4 with 1 degree of freedom. What's the p-value? The math tools help. Round to three decimals.",
+      "accept": [
+        "0.046"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Chi-squared",
+      "difficulty": "advanced",
+      "explanation": "It's $`z^2`$ for $`z = 2`$, so it's the bell curve beyond 2 on both sides."
+    },
+    {
+      "id": "many-line",
+      "type": "command",
+      "prompt": "You do 25 tests and use the Bonferroni correction for 5%. Where's the line for each test?",
+      "accept": [
+        "0.002"
+      ],
+      "match": "math",
+      "category": "Many tests and real effects",
+      "difficulty": "entry",
+      "explanation": "$`0.05 : 25`$"
+    },
+    {
+      "id": "many-two",
+      "type": "command",
+      "prompt": "What's the chance of at least one false alarm in 2 tests at 10%?",
+      "accept": [
+        "0.19"
+      ],
+      "match": "math",
+      "category": "Many tests and real effects",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - 0.9^2`$"
+    },
+    {
+      "id": "many-five",
+      "type": "command",
+      "prompt": "What's the chance of at least one false alarm in 5 tests at 5%? Round to three decimals.",
+      "accept": [
+        "0.226"
+      ],
+      "match": "math",
+      "tolerance": 0.00101,
+      "category": "Many tests and real effects",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - 0.95^5`$"
+    },
+    {
+      "id": "effect-d",
+      "type": "command",
+      "prompt": "Two groups have the means 105 and 99, and the standard deviation is 15. How large is Cohen's d?",
+      "accept": [
+        "0.4"
+      ],
+      "match": "math",
+      "category": "Many tests and real effects",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6}{15}`$"
+    },
+    {
+      "id": "effect-back",
+      "type": "command",
+      "prompt": "Cohen's d is 0.5, and the standard deviation is 12. How large is the difference of the means?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Many tests and real effects",
+      "difficulty": "intermediate",
+      "explanation": "$`0.5 \\cdot 12`$"
+    },
+    {
+      "id": "effect-net",
+      "type": "command",
+      "prompt": "A difference is 5, and its standard error is 2. Where does the 95% interval begin? Use 1.96.",
+      "accept": [
+        "1.08"
+      ],
+      "match": "math",
+      "category": "Many tests and real effects",
+      "difficulty": "intermediate",
+      "explanation": "$`5 - 1.96 \\cdot 2`$. That's above 0, so the difference is significant at 5%."
+    },
+    {
+      "id": "effect-groups",
+      "type": "command",
+      "prompt": "You look for d = 0.4 with two groups and a power of 80%. How many people do you need in each group? Use the rule of thumb with 16.",
+      "accept": [
+        "100"
+      ],
+      "match": "math",
+      "category": "Many tests and real effects",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{16}{0.4^2}`$"
+    }
+  ]
+}

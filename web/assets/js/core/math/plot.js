@@ -5,7 +5,7 @@ import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js
 import { onlyThese } from './algebra.js';
 import { sumsOf } from './chance.js';
 import { graphProblem } from './graph.js';
-import { normalInverse, tInverse } from './numbers.js';
+import { chi2Inverse, normalInverse, tInverse } from './numbers.js';
 import { heights as heightsOf } from './spread.js';
 import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
@@ -26,12 +26,16 @@ const OF_SPREADS = {
   binompdf: ([n, p, k]) => ['binomial', [n, p], [k, k]],
   binomcdf: ([n, p, k]) => ['binomial', [n, p], [0, k]],
   binombetween: ([n, p, low, high]) => ['binomial', [n, p], [low, high]],
+  // the hits of the test, and everything further out on their side
+  binomtest: ([hits, n, p]) => ['binomial', [n, p], hits < n * p ? [0, hits] : [hits, n]],
   geompdf: ([p, k]) => ['geometric', [p], [k, k]],
   geomcdf: ([p, k]) => ['geometric', [p], [1, k]],
   poissonpdf: ([m, k]) => ['poisson', [m], [k, k]],
   poissoncdf: ([m, k]) => ['poisson', [m], [0, k]],
   normcdf: ([x, m = 0, sd = 1]) => ['bell', [m, sd], [Math.min(x, m - 4 * sd), x]],
   normbetween: ([low, high, m = 0, sd = 1]) => ['bell', [m, sd], [low, high]],
+  chisqcdf: ([x, df]) => ['chisquare', [df], [0, x]],
+  chisqinv: ([p, df]) => ['chisquare', [df], [0, chi2Inverse(p, df)]],
   tcdf: ([t, df]) => ['student', [df], [Math.min(t, -8), t]],
   tinv: ([p, df]) => ['student', [df], [-60, tInverse(p, df)]],
   norminv: ([p, m = 0, sd = 1]) => ['bell', [m, sd], [m - 4 * sd, m + sd * normalInverse(p)]],
@@ -196,6 +200,12 @@ function spreadOf(t) {
   const about = part ? ' The part that counts is filled.' : '';
   const tail = part ? ` from ${part[0]} to ${part[1]}` : '';
   const line = `${word} ${of.join(', ')}${tail}`;
+  if (word === 'chisquare') {
+    const df = of[0];
+    const far = Math.ceil(Math.max(df + 4 * Math.sqrt(2 * df), 1.3 * part[1]));
+    const top = df <= 2 ? 0.55 : 1.15 * height(df - 2);
+    return ['alt: A chi-squared curve. The part that counts is filled.', `x: ${-0.04 * far}..${far}`, `y: ${-0.09 * top}..${top}`, line].join('\n');
+  }
   if (word === 'student') {
     const far = Math.max(4, Math.min(12, 1.3 * Math.abs(part[1])));
     return [

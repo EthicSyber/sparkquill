@@ -1846,6 +1846,105 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "chisqinv",
+    "call": "chisqinv(p, df)",
+    "topic": "Statistics and probability",
+    "about": "The value with chance p below it in a chi-squared distribution.",
+    "example": "chisqinv(0.95, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "binomtest",
+    "call": "binomtest(hits, n, p)",
+    "topic": "Statistics and probability",
+    "about": "Could this many hits be just luck, if each try has the chance p? All chances are added up.",
+    "example": "binomtest(16, 20, 1/2)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "proptest",
+    "call": "proptest(hits, n, p)",
+    "topic": "Statistics and probability",
+    "about": "The same for many tries, or for two groups: proptest(120, 200, 90, 180).",
+    "example": "proptest(560, 1000, 1/2)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "ztest",
+    "call": "ztest(mean, claim, sd, n)",
+    "topic": "Statistics and probability",
+    "about": "Could this mean be luck, if the true one is the claim? Or two groups: ztest(83, 12, 40, 78, 10, 50).",
+    "example": "ztest(52, 50, 6, 36)",
+    "least": 4,
+    "most": 6
+  },
+  {
+    "name": "ttest",
+    "call": "ttest([a, b, ...], claim)",
+    "topic": "Statistics and probability",
+    "about": "The same with the spread of the sample. It also takes two lists, or ttest(mean, claim, sd, n).",
+    "example": "ttest([12, 15, 11, 14, 13], 11)",
+    "least": 1,
+    "most": 4
+  },
+  {
+    "name": "fisher",
+    "call": "fisher(a, b, c, d)",
+    "topic": "Statistics and probability",
+    "about": "Hits and misses in two small groups: every way to deal out the hits is counted.",
+    "example": "fisher(7, 3, 2, 8)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "shuffle",
+    "call": "shuffle([a, b, ...], [c, d, ...], runs, luck)",
+    "topic": "Statistics and probability",
+    "about": "Shuffle the values of two groups, and see how often their means are as far apart as in real life.",
+    "example": "shuffle([12, 15, 14, 17], [9, 11, 12, 10])",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "chisqfit",
+    "call": "chisqfit([a, b, ...], [shares])",
+    "topic": "Statistics and probability",
+    "about": "Do these counts fit to the shares that somebody claims? Without shares, all should be alike.",
+    "example": "chisqfit([8, 12, 9, 11, 6, 14])",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "chisqtable",
+    "call": "chisqtable([[a, b], [c, d]])",
+    "topic": "Statistics and probability",
+    "about": "Do the rows of a table of counts have anything to do with its columns?",
+    "example": "chisqtable([[30, 20], [15, 35]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "testpower",
+    "call": "testpower(gap, sd, n, line)",
+    "topic": "Statistics and probability",
+    "about": "How likely a test finds a real difference of this size.",
+    "example": "testpower(2, 6, 36)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "testsize",
+    "call": "testsize(gap, sd, power, line)",
+    "topic": "Statistics and probability",
+    "about": "How many values a test needs to find a real difference of this size.",
+    "example": "testsize(2, 6, 0.8)",
+    "least": 2,
+    "most": 4
+  },
+  {
     "name": "isprime",
     "call": "isprime(n)",
     "topic": "Number theory",

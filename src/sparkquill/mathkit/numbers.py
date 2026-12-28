@@ -364,3 +364,18 @@ def chi2_cdf(x: float, df: float) -> float:
     if not 0 < df < math.inf:
         raise MathDomainError("The degrees of freedom must be a number above 0.")
     return gamma_lower(df / 2, x / 2)
+
+
+def chi2_inverse(p: float, df: float) -> float:
+    if not 0 < p < 1:
+        raise MathDomainError("A probability here must be between 0 and 1.")
+    low, high = 0.0, 1.0
+    while chi2_cdf(high, df) < p and high < 1e12:
+        high *= 2
+    for _ in range(100):
+        mid = (low + high) / 2
+        if chi2_cdf(mid, df) < p:
+            low = mid
+        else:
+            high = mid
+    return (low + high) / 2

@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``student 9`` draws the t curve. ``means 170, 2 for 200 from k`` draws the means of 200 samples as bars, and ``nets 170, 2, 1.96 for 20 from k`` an interval around each of 20 means. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``binomial 10, 1/2`` draws the chance of each number of hits as bars, ``bell 100, 15`` a bell curve, and ``from 85 to 115`` at the end fills only that part. ``student 9`` draws the t curve, and ``chisquare 3`` the chi-squared one. ``means 170, 2 for 200 from k`` draws the means of 200 samples as bars, and ``nets 170, 2, 1.96 for 20 from k`` an interval around each of 20 means. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -47,7 +47,7 @@ _FROM = re.compile(r"^(.+)[ ]+from[ ]+(.+)$")
 _TRIES = re.compile(r"^(.+?)[ ]+for[ ]+(.+?)[ ]+from[ ]+(.+)$")
 MAX_TRIES = 5000
 _PART = re.compile(r"^(.+?)[ ]+from[ ]+(.+?)[ ]+to[ ]+(.+)$")
-_SPREADS = {"binomial": 2, "geometric": 1, "poisson": 1, "bell": 2, "student": 1}   # distributions, and how many numbers they need
+_SPREADS = {"binomial": 2, "geometric": 1, "poisson": 1, "bell": 2, "student": 1, "chisquare": 1}   # distributions, and how many numbers they need
 MAX_HITS = 200
 MAX_FREEDOM = 1000
 _SAMPLES = {"means": 2, "nets": 3}   # many samples, and how many numbers they need
@@ -242,7 +242,8 @@ def _spread(r: _Reader, word: str, rest: str, label: str) -> dict[str, Any]:
     if len(of) != _SPREADS[word]:
         raise MathSyntaxError({"binomial": "binomial needs the number of tries and the chance: binomial 10, 1/2.", "geometric": "geometric needs the chance of a hit: geometric 1/6.",
                                "poisson": "poisson needs the mean: poisson 3.", "bell": "bell needs the mean and the standard deviation: bell 100, 15.",
-                               "student": "student needs the degrees of freedom: student 9."}[word])
+                               "student": "student needs the degrees of freedom: student 9.",
+                               "chisquare": "chisquare needs the degrees of freedom: chisquare 3."}[word])
     first, last = (None if letters(v) else evalf(v) for v in (of[0], of[-1]))
     if word == "binomial" and first is not None and (first != math.floor(first) or not 1 <= first <= MAX_HITS):
         raise MathSyntaxError(f"The number of tries goes from 1 to {MAX_HITS}.")
@@ -252,7 +253,7 @@ def _spread(r: _Reader, word: str, rest: str, label: str) -> dict[str, Any]:
         raise MathSyntaxError(f"The mean must be above 0, and at most {MAX_HITS}.")
     if word == "bell" and last is not None and not last > 0:
         raise MathSyntaxError("A standard deviation must be above 0.")
-    if word == "student" and last is not None and not 0 < last <= MAX_FREEDOM:
+    if word in ("student", "chisquare") and last is not None and not 0 < last <= MAX_FREEDOM:
         raise MathSyntaxError(f"The degrees of freedom must be above 0, and at most {MAX_FREEDOM}.")
     return {"kind": "spread", "name": word, "of": of, "part": [r.expr(m.group(2)), r.expr(m.group(3))] if m else None, "label": label}
 

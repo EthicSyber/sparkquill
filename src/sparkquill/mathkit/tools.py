@@ -21,6 +21,7 @@ from . import chance as pr
 from . import derivatives as de
 from . import diffeq as dq
 from . import distributions as di
+from . import hypotheses as hy
 from . import samples as sa
 from . import endless as en
 from . import shape as sh
@@ -2093,6 +2094,54 @@ def t_bootstrap(vs, runs=None, seed=None):
     return Answer(*sa.bootstrap(_numbers([vs]), 1000 if runs is None else _int(runs), 1 if seed is None else _int(seed)))
 
 
+def t_proptest(hits, n, third, fourth=None):
+    """One share against a claim, or two shares against each other."""
+    if fourth is None:
+        return Answer(*hy.one_share(_int(hits), _int(n), _expr(third)))
+    return Answer(*hy.two_shares(_int(hits), _int(n), _int(third), _int(fourth)))
+
+
+def t_ttest(first, second=None, sd=None, n=None):
+    if isinstance(first, list):
+        if sd is not None:
+            raise MathSyntaxError("For a list, only add what the mean should be, or a second list.")
+        if isinstance(second, list):
+            return Answer(*hy.two_lists(_numbers([first]), _numbers([second])))
+        return Answer(*hy.from_list(_numbers([first]), ZERO if second is None else _expr(second)))
+    if sd is None or n is None:
+        raise MathSyntaxError("This needs the mean, what it should be, the standard deviation and how many values there are, such as ttest(52, 50, 6, 9), or a list.")
+    return Answer(*hy.from_sample(_expr(first), _expr(second), _expr(sd), _int(n)))
+
+
+def t_ztest(first, second, third, n, sd2=None, n2=None):
+    """One mean against a claim, or two means against each other."""
+    if sd2 is None:
+        return Answer(*hy.known_spread(_expr(first), _expr(second), _expr(third), _int(n)))
+    if n2 is None:
+        raise MathSyntaxError("For two groups, this needs the mean, the standard deviation and the number of values of both, such as ztest(83, 12, 40, 78, 10, 50).")
+    return Answer(*hy.two_means(_expr(first), _expr(second), _int(third), _expr(n), _expr(sd2), _int(n2)))
+
+
+def t_shuffle(first, second, runs=None, seed=None):
+    return Answer(*hy.shuffle(_numbers([first]), _numbers([second]), 1000 if runs is None else _int(runs), 1 if seed is None else _int(seed)))
+
+
+def t_chisqfit(seen, shares=None):
+    return Answer(*hy.fits(_numbers([seen]), None if shares is None else _numbers([shares])))
+
+
+def t_chisqtable(m):
+    return Answer(*hy.connected([_numbers([row]) for row in mx.check(m)]))
+
+
+def t_testpower(gap, sd, n, alpha=num(1, 20)):
+    return Answer(*hy.power_of(_expr(gap), _expr(sd), _int(n), _expr(alpha)))
+
+
+def t_testsize(gap, sd, power_=num(4, 5), alpha=num(1, 20)):
+    return Answer(*hy.size_for(_expr(gap), _expr(sd), _expr(power_), _expr(alpha)))
+
+
 def t_dice(count, sides=None):
     return Answer(*pr.dice(_int(count), 6 if sides is None else _int(sides)))
 
@@ -2559,6 +2608,17 @@ TOOLS = (
     _t(6, "tanks(largest, count)", "How many numbered things there are, from the largest number you've seen.", "tanks(60, 4)", lambda m, k: Answer(*sa.tanks(_int(m), _int(k))), 2),
     _t(6, "bootstrap([a, b, ...], runs, luck)", "Draw new samples from your sample, and see how much their means jump.", "bootstrap([3, 5, 8, 12, 14], 1000)", t_bootstrap, 1, 3),
     _t(6, "chisqcdf(x, df)", "The chance of at most x in a chi-squared distribution.", "chisqcdf(3.84, 1)", t_chi2cdf, 2),
+    _t(6, "chisqinv(p, df)", "The value with chance p below it in a chi-squared distribution.", "chisqinv(0.95, 3)", lambda p, df: Answer(*hy.chi_value(_expr(p), _expr(df))), 2),
+    _t(6, "binomtest(hits, n, p)", "Could this many hits be just luck, if each try has the chance p? All chances are added up.", "binomtest(16, 20, 1/2)", lambda h, n, p: Answer(*hy.exact_hits(_int(h), _int(n), _expr(p))), 3),
+    _t(6, "proptest(hits, n, p)", "The same for many tries, or for two groups: proptest(120, 200, 90, 180).", "proptest(560, 1000, 1/2)", t_proptest, 3, 4),
+    _t(6, "ztest(mean, claim, sd, n)", "Could this mean be luck, if the true one is the claim? Or two groups: ztest(83, 12, 40, 78, 10, 50).", "ztest(52, 50, 6, 36)", t_ztest, 4, 6),
+    _t(6, "ttest([a, b, ...], claim)", "The same with the spread of the sample. It also takes two lists, or ttest(mean, claim, sd, n).", "ttest([12, 15, 11, 14, 13], 11)", t_ttest, 1, 4),
+    _t(6, "fisher(a, b, c, d)", "Hits and misses in two small groups: every way to deal out the hits is counted.", "fisher(7, 3, 2, 8)", lambda *v: Answer(*hy.fisher(*map(_int, v))), 4),
+    _t(6, "shuffle([a, b, ...], [c, d, ...], runs, luck)", "Shuffle the values of two groups, and see how often their means are as far apart as in real life.", "shuffle([12, 15, 14, 17], [9, 11, 12, 10])", t_shuffle, 2, 4),
+    _t(6, "chisqfit([a, b, ...], [shares])", "Do these counts fit to the shares that somebody claims? Without shares, all should be alike.", "chisqfit([8, 12, 9, 11, 6, 14])", t_chisqfit, 1, 2),
+    _t(6, "chisqtable([[a, b], [c, d]])", "Do the rows of a table of counts have anything to do with its columns?", "chisqtable([[30, 20], [15, 35]])", t_chisqtable, 1),
+    _t(6, "testpower(gap, sd, n, line)", "How likely a test finds a real difference of this size.", "testpower(2, 6, 36)", t_testpower, 3, 4),
+    _t(6, "testsize(gap, sd, power, line)", "How many values a test needs to find a real difference of this size.", "testsize(2, 6, 0.8)", t_testsize, 2, 4),
     _t(7, "isprime(n)", "Whether n is prime.", "isprime(2^31 - 1)", t_isprime, 1),
     _t(7, "primefactors(n)", "The primes a number is made of.", "primefactors(5040)", t_primefactors, 1),
     _t(7, "primes(from, to)", "The primes in a range.", "primes(10, 50)", t_primes, 1, 2),

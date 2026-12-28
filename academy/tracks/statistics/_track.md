@@ -4,7 +4,7 @@ summary: "What do many different answers say together, and what can you know abo
 project: late buses, fair dice, and how sure you can be
 school: Mathematics
 order: 106
-decks: [describing-data, chance, distributions, samples-and-estimates]
+decks: [describing-data, chance, distributions, samples-and-estimates, tests]
 quiz: statistics-quiz
 tags: [statistics]
 ---
@@ -25,9 +25,9 @@ All people, classes and companies in the examples are invented, unless a lesson 
 
 Do the practice problems on paper, or with a calculator. The lists are short on purpose. Once you've found a standard deviation by hand three times, let a machine do it.
 
-The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. For distributions, there are `binomial`, `poissonpdf`, `normcdf`, `norminv` and others. For samples, there are `zinterval`, `tinterval`, `propinterval`, `propsize` and more. Press "Draw the graph" for a dot plot with its box plot, a histogram, the bars of two dice, or a bell curve.
+The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. For distributions, there are `binomial`, `poissonpdf`, `normcdf`, `norminv` and others. For samples, there are `zinterval`, `tinterval`, `propinterval`, `propsize` and more. For tests, there are `binomtest`, `proptest`, `ttest`, `chisqtable` and others. Press "Draw the graph" for a dot plot with its box plot, a histogram, the bars of two dice, or a bell curve.
 
-After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless chance](/decks/generate:chance), [Endless distributions](/decks/generate:distributions) and [Endless samples](/decks/generate:samples) have new numbers on every run. In the [Describing data](/decks/describing-data), [Chance](/decks/chance), [Distributions](/decks/distributions) and [Samples and estimates](/decks/samples-and-estimates) decks you type your answers.
+After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless chance](/decks/generate:chance), [Endless distributions](/decks/generate:distributions), [Endless samples](/decks/generate:samples) and [Endless tests](/decks/generate:tests) have new numbers on every run. In the [Describing data](/decks/describing-data), [Chance](/decks/chance), [Distributions](/decks/distributions), [Samples and estimates](/decks/samples-and-estimates) and [Tests](/decks/tests) decks you type your answers.
 
 ## The path
 
@@ -115,6 +115,27 @@ After each lesson, take its quiz. [Endless data](/decks/generate:data), [Endless
 | ST62 | Let your sample play the population |
 | ST63 | A lead has twice the margin |
 
+### Unit 5: Tests
+
+| Lesson | The new idea |
+|---|---|
+| ST64 | Ask how often luck alone would do that |
+| ST65 | Count everything that's at least as extreme, and say it with "if" |
+| ST66 | Choose the side before you see the data |
+| ST67 | Draw the line first |
+| ST68 | A false alarm isn't a miss |
+| ST69 | A weak test finds nothing, even if there's something |
+| ST70 | The claim goes under the root |
+| ST71 | Count the distance in standard errors |
+| ST72 | Test the difference, and let chance deal out the groups |
+| ST73 | Compare everybody with themselves |
+| ST74 | If the groups don't matter, deal them out again |
+| ST75 | One number for all the counts |
+| ST76 | Without a connection, every row gets the same share |
+| ST77 | If you look often enough, luck finds something |
+| ST78 | The p-value doesn't say how large it is |
+| ST79 | Every test asks if luck goes that far |
+
 ### What comes next
 
-Unit 5 is about tests: could that be just luck? After that comes how two things are connected.
+Unit 6 is about two things that you measure at the same time: how does one of them follow the other?

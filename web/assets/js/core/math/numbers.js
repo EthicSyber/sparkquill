@@ -322,3 +322,15 @@ export function chi2Cdf(x, df) {
   freedom(df);
   return gammaLower(df / 2, x / 2);
 }
+
+export function chi2Inverse(p, df) {
+  if (!(p > 0 && p < 1)) throw new MathDomainError('A probability here must be between 0 and 1.');
+  let [low, high] = [0, 1];
+  while (chi2Cdf(high, df) < p && high < 1e12) high *= 2;
+  for (let k = 0; k < 100; k += 1) {
+    const mid = (low + high) / 2;
+    if (chi2Cdf(mid, df) < p) low = mid;
+    else high = mid;
+  }
+  return (low + high) / 2;
+}

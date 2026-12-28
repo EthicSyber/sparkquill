@@ -158,7 +158,7 @@ def from_list(vs: list[Expr], level: Expr) -> tuple:
     out, steps, note, table = from_sample(mean, sd, len(vs), level)
     steps[0] = (steps[0][0], _rounded(("div", _figure(evalf(sd)), _root(_whole(len(vs)))), evalf(sd) / math.sqrt(len(vs))))
     steps[-1] = _both_ways(_figure(evalf(mean)), evalf(mean), nt.t_inverse((1 + _level(level)) / 2, len(vs) - 1) * evalf(sd) / math.sqrt(len(vs)))
-    return out, [("The mean of the sample.", _near(("div", _inside(_plus([_tree(v) for v in vs])), _whole(len(vs))) if len(vs) <= 12 else _tree(mean), mean, _tree)), ("Its standard deviation. For a sample, you divide by one less than the number of values.", _figure(evalf(sd))), *steps], note, table
+    return out, [("The mean of the sample.", _near(("div", _plus([_tree(v) for v in vs]), _whole(len(vs))) if len(vs) <= 12 else _tree(mean), mean, _tree)), ("Its standard deviation. For a sample, you divide by one less than the number of values.", _figure(evalf(sd))), *steps], note, table
 
 
 def _hits(hits: int, n: int) -> None:
@@ -190,7 +190,7 @@ def wilson(hits: int, n: int, level: Expr) -> tuple:
     center = (hits + more / 2) / (n + more)
     margin = z / (n + more) * math.sqrt(hits * (n - hits) / n + more / 4)
     low, high = (0.0 if hits == 0 else center - margin), (1.0 if hits == n else center + margin)
-    return _ends(low, high), [first, (f"Act as if you had asked z² = {decimal(more, 5)} more people, and half of them were hits. That's the middle.", _rounded(("div", _inside(("add", _whole(hits), _figure(more / 2))), _inside(("add", _whole(n), _figure(more)))), center)),
+    return _ends(low, high), [first, (f"Act as if you had asked z² = {decimal(more, 5)} more people, and half of them were hits. That's the middle.", _rounded(("div", ("add", _whole(hits), _figure(more / 2)), ("add", _whole(n), _figure(more))), center)),
                               ("The margin of error, with the formula of Wilson.", _figure(margin)), _both_ways(_figure(center), center, margin)], "", None
 
 

@@ -75593,9 +75593,3575 @@
       "explanation": "5% are outside, half of them at each end: $`0.025 \\cdot 3000 = 75`$."
     },
     {
-      "id": "angle-letter-t-9e382c89",
+      "id": "tst-guess-t-9e382c89",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 78) + (4x + 2) = 180`$",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`3 \\text{ questions}, \\quad 5 \\text{ choices each}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{5}`$, and they're independent: $`(\\frac{1}{5})^3 = \\frac{1}{125}`$."
+    },
+    {
+      "id": "tst-guess-t-3c6fa63a",
+      "type": "command",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`2 \\text{ questions}, \\quad 6 \\text{ choices each}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/36"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{6}`$, and they're independent: $`(\\frac{1}{6})^2 = \\frac{1}{36}`$."
+    },
+    {
+      "id": "tst-guess-t-daa71feb",
+      "type": "command",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`3 \\text{ questions}, \\quad 5 \\text{ choices each}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{5}`$, and they're independent: $`(\\frac{1}{5})^3 = \\frac{1}{125}`$."
+    },
+    {
+      "id": "tst-guess-t-78de999c",
+      "type": "command",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`5 \\text{ questions}, \\quad 2 \\text{ choices each}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/32"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{2}`$, and they're independent: $`(\\frac{1}{2})^5 = \\frac{1}{32}`$."
+    },
+    {
+      "id": "tst-guess-c-9e382c89",
+      "type": "multiple-choice",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`3 \\text{ questions}, \\quad 5 \\text{ choices each}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{125}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{250}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{125}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{5}`$, and they're independent: $`(\\frac{1}{5})^3 = \\frac{1}{125}`$."
+    },
+    {
+      "id": "tst-guess-c-3c6fa63a",
+      "type": "multiple-choice",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`2 \\text{ questions}, \\quad 6 \\text{ choices each}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{36}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{6}`$, and they're independent: $`(\\frac{1}{6})^2 = \\frac{1}{36}`$."
+    },
+    {
+      "id": "tst-guess-c-daa71feb",
+      "type": "multiple-choice",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`3 \\text{ questions}, \\quad 5 \\text{ choices each}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{125}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{125}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{5}`$, and they're independent: $`(\\frac{1}{5})^3 = \\frac{1}{125}`$."
+    },
+    {
+      "id": "tst-guess-c-78de999c",
+      "type": "multiple-choice",
+      "prompt": "Somebody only guesses. How likely is it that all the answers are right?\n\n$`5 \\text{ questions}, \\quad 2 \\text{ choices each}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{32}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{32}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "Each guess is right with the chance $`\\frac{1}{2}`$, and they're independent: $`(\\frac{1}{2})^5 = \\frac{1}{32}`$."
+    },
+    {
+      "id": "tst-most-t-9e382cea",
+      "type": "command",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`8 \\text{ tosses}, \\quad 7 \\text{ heads}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/256"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 8 heads, and 8 ways have 7: $`\\frac{9}{256}`$."
+    },
+    {
+      "id": "tst-most-t-3c6fa69b",
+      "type": "command",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`6 \\text{ tosses}, \\quad 5 \\text{ heads}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 6 heads, and 6 ways have 5: $`\\frac{7}{64}`$."
+    },
+    {
+      "id": "tst-most-t-daa7204c",
+      "type": "command",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`6 \\text{ tosses}, \\quad 5 \\text{ heads}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 6 heads, and 6 ways have 5: $`\\frac{7}{64}`$."
+    },
+    {
+      "id": "tst-most-t-78de99fd",
+      "type": "command",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`9 \\text{ tosses}, \\quad 8 \\text{ heads}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/256"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 9 heads, and 9 ways have 8: $`\\frac{10}{512}`$. In simplest form that is $`\\frac{5}{256}`$."
+    },
+    {
+      "id": "tst-most-c-9e382cea",
+      "type": "multiple-choice",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`8 \\text{ tosses}, \\quad 7 \\text{ heads}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{256}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{256}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{128}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 8 heads, and 8 ways have 7: $`\\frac{9}{256}`$."
+    },
+    {
+      "id": "tst-most-c-3c6fa69b",
+      "type": "multiple-choice",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`6 \\text{ tosses}, \\quad 5 \\text{ heads}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{32}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{64}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 6 heads, and 6 ways have 5: $`\\frac{7}{64}`$."
+    },
+    {
+      "id": "tst-most-c-daa7204c",
+      "type": "multiple-choice",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`6 \\text{ tosses}, \\quad 5 \\text{ heads}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{64}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 6 heads, and 6 ways have 5: $`\\frac{7}{64}`$."
+    },
+    {
+      "id": "tst-most-c-78de99fd",
+      "type": "multiple-choice",
+      "prompt": "You toss a fair coin. What's the p-value for this result or an even better one? Count only the side with many heads.\n\n$`9 \\text{ tosses}, \\quad 8 \\text{ heads}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{512}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{256}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{512}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "One way has 9 heads, and 9 ways have 8: $`\\frac{10}{512}`$. In simplest form that is $`\\frac{5}{256}`$."
+    },
+    {
+      "id": "tst-sign-t-9e382d4b",
+      "type": "command",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`12 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2048"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{4096}`$. In simplest form that is $`\\frac{1}{2048}`$."
+    },
+    {
+      "id": "tst-sign-t-3c6fa6fc",
+      "type": "command",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`7 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{128}`$. In simplest form that is $`\\frac{1}{64}`$."
+    },
+    {
+      "id": "tst-sign-t-daa720ad",
+      "type": "command",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`7 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{128}`$. In simplest form that is $`\\frac{1}{64}`$."
+    },
+    {
+      "id": "tst-sign-t-78de9a5e",
+      "type": "command",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`9 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/256"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{512}`$. In simplest form that is $`\\frac{1}{256}`$."
+    },
+    {
+      "id": "tst-sign-c-9e382d4b",
+      "type": "multiple-choice",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`12 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2048}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{4096}`$. In simplest form that is $`\\frac{1}{2048}`$."
+    },
+    {
+      "id": "tst-sign-c-3c6fa6fc",
+      "type": "multiple-choice",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`7 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{64}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{128}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{128}`$. In simplest form that is $`\\frac{1}{64}`$."
+    },
+    {
+      "id": "tst-sign-c-daa720ad",
+      "type": "multiple-choice",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`7 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{64}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{128}`$. In simplest form that is $`\\frac{1}{64}`$."
+    },
+    {
+      "id": "tst-sign-c-78de9a5e",
+      "type": "multiple-choice",
+      "prompt": "All of these people say that the new version is better. What's the p-value of the sign test, for both sides?\n\n$`9 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{512}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{256}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "If it's only luck, each one is like a coin toss. All better or all worse is just as extreme, so there are two ways: $`\\frac{2}{512}`$. In simplest form that is $`\\frac{1}{256}`$."
+    },
+    {
+      "id": "tst-deal-t-9e382dac",
+      "type": "command",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 3, \\quad \\text{B: } 2`$",
+      "shell": "answer>",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{5}{3} = 10`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-deal-t-3c6fa75d",
+      "type": "command",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 5, \\quad \\text{B: } 3`$",
+      "shell": "answer>",
+      "accept": [
+        "1/56"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{8}{5} = 56`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-deal-t-daa7210e",
+      "type": "command",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 4, \\quad \\text{B: } 3`$",
+      "shell": "answer>",
+      "accept": [
+        "1/35"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{7}{4} = 35`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-deal-t-78de9abf",
+      "type": "command",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 4, \\quad \\text{B: } 2`$",
+      "shell": "answer>",
+      "accept": [
+        "1/15"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{6}{4} = 15`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-deal-c-9e382dac",
+      "type": "multiple-choice",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 3, \\quad \\text{B: } 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{32}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{5}{3} = 10`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-deal-c-3c6fa75d",
+      "type": "multiple-choice",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 5, \\quad \\text{B: } 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{28}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{15}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{56}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{8}{5} = 56`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-deal-c-daa7210e",
+      "type": "multiple-choice",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 4, \\quad \\text{B: } 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{35}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{7}{4} = 35`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-deal-c-78de9abf",
+      "type": "multiple-choice",
+      "prompt": "All values in group A are larger than those in group B. You shuffle the labels. How likely is it that A gets all of the largest values again?\n\n$`\\text{A: } 4, \\quad \\text{B: } 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{15}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{15}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "intermediate",
+      "explanation": "There are $`\\binom{6}{4} = 15`$ ways to deal out the labels, and one of them is this one."
+    },
+    {
+      "id": "tst-both-t-9e382e0d",
+      "type": "command",
+      "prompt": "This is the p-value for both sides of a bell curve. What's the one for the side on which the result lies?\n\n$`p = 0.196`$",
+      "shell": "answer>",
+      "accept": [
+        "0.098"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "One side is half of both: $`0.196 : 2 = 0.098`$."
+    },
+    {
+      "id": "tst-both-t-3c6fa7be",
+      "type": "command",
+      "prompt": "This is the p-value for one side of a bell curve, the one on which the result lies. What's the p-value for both sides?\n\n$`p = 0.065`$",
+      "shell": "answer>",
+      "accept": [
+        "0.13"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "The other side is just as large, so take it twice: $`2 \\cdot 0.065 = 0.13`$."
+    },
+    {
+      "id": "tst-both-t-daa7216f",
+      "type": "command",
+      "prompt": "This is the p-value for one side of a bell curve, the one on which the result lies. What's the p-value for both sides?\n\n$`p = 0.026`$",
+      "shell": "answer>",
+      "accept": [
+        "0.052"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "The other side is just as large, so take it twice: $`2 \\cdot 0.026 = 0.052`$."
+    },
+    {
+      "id": "tst-both-t-78de9b20",
+      "type": "command",
+      "prompt": "This is the p-value for both sides of a bell curve. What's the one for the side on which the result lies?\n\n$`p = 0.196`$",
+      "shell": "answer>",
+      "accept": [
+        "0.098"
+      ],
+      "match": "math",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "One side is half of both: $`0.196 : 2 = 0.098`$."
+    },
+    {
+      "id": "tst-both-c-9e382e0d",
+      "type": "multiple-choice",
+      "prompt": "This is the p-value for both sides of a bell curve. What's the one for the side on which the result lies?\n\n$`p = 0.196`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.902`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.098`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.804`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.196`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "One side is half of both: $`0.196 : 2 = 0.098`$."
+    },
+    {
+      "id": "tst-both-c-3c6fa7be",
+      "type": "multiple-choice",
+      "prompt": "This is the p-value for one side of a bell curve, the one on which the result lies. What's the p-value for both sides?\n\n$`p = 0.065`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.09`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.935`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.13`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "The other side is just as large, so take it twice: $`2 \\cdot 0.065 = 0.13`$."
+    },
+    {
+      "id": "tst-both-c-daa7216f",
+      "type": "multiple-choice",
+      "prompt": "This is the p-value for one side of a bell curve, the one on which the result lies. What's the p-value for both sides?\n\n$`p = 0.026`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.052`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.026`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.948`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.104`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "The other side is just as large, so take it twice: $`2 \\cdot 0.026 = 0.052`$."
+    },
+    {
+      "id": "tst-both-c-78de9b20",
+      "type": "multiple-choice",
+      "prompt": "This is the p-value for both sides of a bell curve. What's the one for the side on which the result lies?\n\n$`p = 0.196`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.392`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.902`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.098`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.804`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Could it be luck?",
+      "difficulty": "entry",
+      "explanation": "One side is half of both: $`0.196 : 2 = 0.098`$."
+    },
+    {
+      "id": "tst-alarms-t-9e382e6e",
+      "type": "command",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`280 \\text{ tests}, \\quad \\alpha = 0.05`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.05`$: $`280 \\cdot 0.05 = 14`$."
+    },
+    {
+      "id": "tst-alarms-t-3c6fa81f",
+      "type": "command",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`180 \\text{ tests}, \\quad \\alpha = 0.01`$",
+      "shell": "answer>",
+      "accept": [
+        "1.8"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.01`$: $`180 \\cdot 0.01 = 1.8`$."
+    },
+    {
+      "id": "tst-alarms-t-daa721d0",
+      "type": "command",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`160 \\text{ tests}, \\quad \\alpha = 0.01`$",
+      "shell": "answer>",
+      "accept": [
+        "1.6"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.01`$: $`160 \\cdot 0.01 = 1.6`$."
+    },
+    {
+      "id": "tst-alarms-t-78de9b81",
+      "type": "command",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`270 \\text{ tests}, \\quad \\alpha = 0.01`$",
+      "shell": "answer>",
+      "accept": [
+        "2.7"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.01`$: $`270 \\cdot 0.01 = 2.7`$."
+    },
+    {
+      "id": "tst-alarms-c-9e382e6e",
+      "type": "multiple-choice",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`280 \\text{ tests}, \\quad \\alpha = 0.05`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`140`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.05`$: $`280 \\cdot 0.05 = 14`$."
+    },
+    {
+      "id": "tst-alarms-c-3c6fa81f",
+      "type": "multiple-choice",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`180 \\text{ tests}, \\quad \\alpha = 0.01`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`178.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.01`$: $`180 \\cdot 0.01 = 1.8`$."
+    },
+    {
+      "id": "tst-alarms-c-daa721d0",
+      "type": "multiple-choice",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`160 \\text{ tests}, \\quad \\alpha = 0.01`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.01`$: $`160 \\cdot 0.01 = 1.6`$."
+    },
+    {
+      "id": "tst-alarms-c-78de9b81",
+      "type": "multiple-choice",
+      "prompt": "You do this many tests, and nothing is going on in any of them. How many false alarms do you expect?\n\n$`270 \\text{ tests}, \\quad \\alpha = 0.01`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "Each test sets off a false alarm with the chance $`0.01`$: $`270 \\cdot 0.01 = 2.7`$."
+    },
+    {
+      "id": "tst-share-line-t-9e382ecf",
+      "type": "command",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.1, \\quad 4 \\text{ tests}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.025"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.1 : 4 = 0.025`$."
+    },
+    {
+      "id": "tst-share-line-t-3c6fa880",
+      "type": "command",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.05, \\quad 5 \\text{ tests}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.01"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.05 : 5 = 0.01`$."
+    },
+    {
+      "id": "tst-share-line-t-daa72231",
+      "type": "command",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.05, \\quad 25 \\text{ tests}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.002"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.05 : 25 = 0.002`$."
+    },
+    {
+      "id": "tst-share-line-t-78de9be2",
+      "type": "command",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.01, \\quad 2 \\text{ tests}`$",
+      "shell": "answer>",
+      "accept": [
+        "0.005"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.01 : 2 = 0.005`$."
+    },
+    {
+      "id": "tst-share-line-c-9e382ecf",
+      "type": "multiple-choice",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.1, \\quad 4 \\text{ tests}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.125`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.025`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.075`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.25`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.1 : 4 = 0.025`$."
+    },
+    {
+      "id": "tst-share-line-c-3c6fa880",
+      "type": "multiple-choice",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.05, \\quad 5 \\text{ tests}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.01`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.02`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.03`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.05 : 5 = 0.01`$."
+    },
+    {
+      "id": "tst-share-line-c-daa72231",
+      "type": "multiple-choice",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.05, \\quad 25 \\text{ tests}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.002`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.01`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.006`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.004`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.05 : 25 = 0.002`$."
+    },
+    {
+      "id": "tst-share-line-c-78de9be2",
+      "type": "multiple-choice",
+      "prompt": "You do several tests, and want the chance of even one false alarm below this. Where's the line for each test?\n\n$`\\alpha = 0.01, \\quad 2 \\text{ tests}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.05`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.025`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.005`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.015`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The Bonferroni correction divides the line by the number of tests: $`0.01 : 2 = 0.005`$."
+    },
+    {
+      "id": "tst-wrong-t-9e382f30",
+      "type": "command",
+      "prompt": "A lab tests 1000 ideas, and 500 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.7, \\quad \\alpha = 0.05`$",
+      "shell": "answer>",
+      "accept": [
+        "1/15"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`500 \\cdot 0.7 = 350`$ good ones, and get $`500 \\cdot 0.05 = 25`$ false alarms. So $`\\frac{25}{375}`$ of the discoveries are wrong. In simplest form that is $`\\frac{1}{15}`$."
+    },
+    {
+      "id": "tst-wrong-t-3c6fa8e1",
+      "type": "command",
+      "prompt": "A lab tests 1000 ideas, and 100 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.7, \\quad \\alpha = 0.05`$",
+      "shell": "answer>",
+      "accept": [
+        "9/23"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`100 \\cdot 0.7 = 70`$ good ones, and get $`900 \\cdot 0.05 = 45`$ false alarms. So $`\\frac{45}{115}`$ of the discoveries are wrong. In simplest form that is $`\\frac{9}{23}`$."
+    },
+    {
+      "id": "tst-wrong-t-daa72292",
+      "type": "command",
+      "prompt": "A lab tests 1000 ideas, and 600 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.9, \\quad \\alpha = 0.01`$",
+      "shell": "answer>",
+      "accept": [
+        "1/136"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`600 \\cdot 0.9 = 540`$ good ones, and get $`400 \\cdot 0.01 = 4`$ false alarms. So $`\\frac{4}{544}`$ of the discoveries are wrong. In simplest form that is $`\\frac{1}{136}`$."
+    },
+    {
+      "id": "tst-wrong-t-78de9c43",
+      "type": "command",
+      "prompt": "A lab tests 1000 ideas, and 400 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.7, \\quad \\alpha = 0.05`$",
+      "shell": "answer>",
+      "accept": [
+        "3/31"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`400 \\cdot 0.7 = 280`$ good ones, and get $`600 \\cdot 0.05 = 30`$ false alarms. So $`\\frac{30}{310}`$ of the discoveries are wrong. In simplest form that is $`\\frac{3}{31}`$."
+    },
+    {
+      "id": "tst-wrong-c-9e382f30",
+      "type": "multiple-choice",
+      "prompt": "A lab tests 1000 ideas, and 500 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.7, \\quad \\alpha = 0.05`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{26}{375}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{125}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`500 \\cdot 0.7 = 350`$ good ones, and get $`500 \\cdot 0.05 = 25`$ false alarms. So $`\\frac{25}{375}`$ of the discoveries are wrong. In simplest form that is $`\\frac{1}{15}`$."
+    },
+    {
+      "id": "tst-wrong-c-3c6fa8e1",
+      "type": "multiple-choice",
+      "prompt": "A lab tests 1000 ideas, and 100 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.7, \\quad \\alpha = 0.05`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{200}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{23}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`100 \\cdot 0.7 = 70`$ good ones, and get $`900 \\cdot 0.05 = 45`$ false alarms. So $`\\frac{45}{115}`$ of the discoveries are wrong. In simplest form that is $`\\frac{9}{23}`$."
+    },
+    {
+      "id": "tst-wrong-c-daa72292",
+      "type": "multiple-choice",
+      "prompt": "A lab tests 1000 ideas, and 600 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.9, \\quad \\alpha = 0.01`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{136}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{250}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{544}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{100}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`600 \\cdot 0.9 = 540`$ good ones, and get $`400 \\cdot 0.01 = 4`$ false alarms. So $`\\frac{4}{544}`$ of the discoveries are wrong. In simplest form that is $`\\frac{1}{136}`$."
+    },
+    {
+      "id": "tst-wrong-c-78de9c43",
+      "type": "multiple-choice",
+      "prompt": "A lab tests 1000 ideas, and 400 of them are good. What share of its discoveries is wrong?\n\n$`\\text{power } 0.7, \\quad \\alpha = 0.05`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{14}{155}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{31}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{28}{31}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{20}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "They find $`400 \\cdot 0.7 = 280`$ good ones, and get $`600 \\cdot 0.05 = 30`$ false alarms. So $`\\frac{30}{310}`$ of the discoveries are wrong. In simplest form that is $`\\frac{3}{31}`$."
+    },
+    {
+      "id": "tst-miss-t-9e382f91",
+      "type": "command",
+      "prompt": "500 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.75`$",
+      "shell": "answer>",
+      "accept": [
+        "125"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.75 = 0.25`$ is the chance of a miss: $`0.25 \\cdot 500 = 125`$."
+    },
+    {
+      "id": "tst-miss-t-3c6fa942",
+      "type": "command",
+      "prompt": "800 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.75`$",
+      "shell": "answer>",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.75 = 0.25`$ is the chance of a miss: $`0.25 \\cdot 800 = 200`$."
+    },
+    {
+      "id": "tst-miss-t-daa722f3",
+      "type": "command",
+      "prompt": "600 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.3`$",
+      "shell": "answer>",
+      "accept": [
+        "420"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.3 = 0.7`$ is the chance of a miss: $`0.7 \\cdot 600 = 420`$."
+    },
+    {
+      "id": "tst-miss-t-78de9ca4",
+      "type": "command",
+      "prompt": "400 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.4`$",
+      "shell": "answer>",
+      "accept": [
+        "240"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.4 = 0.6`$ is the chance of a miss: $`0.6 \\cdot 400 = 240`$."
+    },
+    {
+      "id": "tst-miss-c-9e382f91",
+      "type": "multiple-choice",
+      "prompt": "500 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.75`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`125`$"
+        },
+        {
+          "id": "B",
+          "text": "$`62`$"
+        },
+        {
+          "id": "C",
+          "text": "$`135`$"
+        },
+        {
+          "id": "D",
+          "text": "$`126`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.75 = 0.25`$ is the chance of a miss: $`0.25 \\cdot 500 = 125`$."
+    },
+    {
+      "id": "tst-miss-c-3c6fa942",
+      "type": "multiple-choice",
+      "prompt": "800 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.75`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`210`$"
+        },
+        {
+          "id": "B",
+          "text": "$`199`$"
+        },
+        {
+          "id": "C",
+          "text": "$`100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`200`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.75 = 0.25`$ is the chance of a miss: $`0.25 \\cdot 800 = 200`$."
+    },
+    {
+      "id": "tst-miss-c-daa722f3",
+      "type": "multiple-choice",
+      "prompt": "600 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`420`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`840`$"
+        },
+        {
+          "id": "D",
+          "text": "$`210`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.3 = 0.7`$ is the chance of a miss: $`0.7 \\cdot 600 = 420`$."
+    },
+    {
+      "id": "tst-miss-c-78de9ca4",
+      "type": "multiple-choice",
+      "prompt": "400 studies look for the same effect, and it's really there. About how many of them miss it?\n\n$`\\text{power } 0.4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`250`$"
+        },
+        {
+          "id": "B",
+          "text": "$`240`$"
+        },
+        {
+          "id": "C",
+          "text": "$`480`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lines and errors",
+      "difficulty": "entry",
+      "explanation": "The power is the chance of finding it, so $`1 - 0.4 = 0.6`$ is the chance of a miss: $`0.6 \\cdot 400 = 240`$."
+    },
+    {
+      "id": "tst-line-t-9e382ff2",
+      "type": "command",
+      "prompt": "The claim is that the mean is 96. A result counts if it's 2 standard errors away. Where's the line below the claim?\n\n$`\\sigma = 2, \\quad n = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "94"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`2 : 2 = 1`$. Go two of them away from the claim: $`96 - 2 \\cdot 1 = 94`$."
+    },
+    {
+      "id": "tst-line-t-3c6fa9a3",
+      "type": "command",
+      "prompt": "The claim is that the mean is 186. A result counts if it's 2 standard errors away. Where's the line above the claim?\n\n$`\\sigma = 36, \\quad n = 81`$",
+      "shell": "answer>",
+      "accept": [
+        "194"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`36 : 9 = 4`$. Go two of them away from the claim: $`186 + 2 \\cdot 4 = 194`$."
+    },
+    {
+      "id": "tst-line-t-daa72354",
+      "type": "command",
+      "prompt": "The claim is that the mean is 174. A result counts if it's 2 standard errors away. Where's the line below the claim?\n\n$`\\sigma = 36, \\quad n = 36`$",
+      "shell": "answer>",
+      "accept": [
+        "162"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`36 : 6 = 6`$. Go two of them away from the claim: $`174 - 2 \\cdot 6 = 162`$."
+    },
+    {
+      "id": "tst-line-t-78de9d05",
+      "type": "command",
+      "prompt": "The claim is that the mean is 123. A result counts if it's 2 standard errors away. Where's the line below the claim?\n\n$`\\sigma = 35, \\quad n = 49`$",
+      "shell": "answer>",
+      "accept": [
+        "113"
+      ],
+      "match": "math",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`35 : 7 = 5`$. Go two of them away from the claim: $`123 - 2 \\cdot 5 = 113`$."
+    },
+    {
+      "id": "tst-line-c-9e382ff2",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 96. A result counts if it's 2 standard errors away. Where's the line below the claim?\n\n$`\\sigma = 2, \\quad n = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`93`$"
+        },
+        {
+          "id": "B",
+          "text": "$`95`$"
+        },
+        {
+          "id": "C",
+          "text": "$`96`$"
+        },
+        {
+          "id": "D",
+          "text": "$`94`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`2 : 2 = 1`$. Go two of them away from the claim: $`96 - 2 \\cdot 1 = 94`$."
+    },
+    {
+      "id": "tst-line-c-3c6fa9a3",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 186. A result counts if it's 2 standard errors away. Where's the line above the claim?\n\n$`\\sigma = 36, \\quad n = 81`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`194`$"
+        },
+        {
+          "id": "B",
+          "text": "$`195`$"
+        },
+        {
+          "id": "C",
+          "text": "$`258`$"
+        },
+        {
+          "id": "D",
+          "text": "$`190`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`36 : 9 = 4`$. Go two of them away from the claim: $`186 + 2 \\cdot 4 = 194`$."
+    },
+    {
+      "id": "tst-line-c-daa72354",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 174. A result counts if it's 2 standard errors away. Where's the line below the claim?\n\n$`\\sigma = 36, \\quad n = 36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`172`$"
+        },
+        {
+          "id": "B",
+          "text": "$`174`$"
+        },
+        {
+          "id": "C",
+          "text": "$`102`$"
+        },
+        {
+          "id": "D",
+          "text": "$`162`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`36 : 6 = 6`$. Go two of them away from the claim: $`174 - 2 \\cdot 6 = 162`$."
+    },
+    {
+      "id": "tst-line-c-78de9d05",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 123. A result counts if it's 2 standard errors away. Where's the line below the claim?\n\n$`\\sigma = 35, \\quad n = 49`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`112`$"
+        },
+        {
+          "id": "B",
+          "text": "$`118`$"
+        },
+        {
+          "id": "C",
+          "text": "$`113`$"
+        },
+        {
+          "id": "D",
+          "text": "$`114`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lines and errors",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`35 : 7 = 5`$. Go two of them away from the claim: $`123 - 2 \\cdot 5 = 113`$."
+    },
+    {
+      "id": "tst-mean-t-9e383053",
+      "type": "command",
+      "prompt": "The claim is that the mean is 51. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 46, \\quad \\sigma = 45, \\quad n = 81`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`45 : 9 = 5`$. So the mean is $`\\frac{46 - 51}{5} = -1`$ of them away."
+    },
+    {
+      "id": "tst-mean-t-3c6faa04",
+      "type": "command",
+      "prompt": "The claim is that the mean is 84. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 87, \\quad \\sigma = 15, \\quad n = 25`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`15 : 5 = 3`$. So the mean is $`\\frac{87 - 84}{3} = 1`$ of them away."
+    },
+    {
+      "id": "tst-mean-t-daa723b5",
+      "type": "command",
+      "prompt": "The claim is that the mean is 136. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 140, \\quad \\sigma = 4, \\quad n = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`4 : 2 = 2`$. So the mean is $`\\frac{140 - 136}{2} = 2`$ of them away."
+    },
+    {
+      "id": "tst-mean-t-78de9d66",
+      "type": "command",
+      "prompt": "The claim is that the mean is 181. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 187, \\quad \\sigma = 8, \\quad n = 16`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`8 : 4 = 2`$. So the mean is $`\\frac{187 - 181}{2} = 3`$ of them away."
+    },
+    {
+      "id": "tst-mean-c-9e383053",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 51. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 46, \\quad \\sigma = 45, \\quad n = 81`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`45 : 9 = 5`$. So the mean is $`\\frac{46 - 51}{5} = -1`$ of them away."
+    },
+    {
+      "id": "tst-mean-c-3c6faa04",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 84. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 87, \\quad \\sigma = 15, \\quad n = 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`15 : 5 = 3`$. So the mean is $`\\frac{87 - 84}{3} = 1`$ of them away."
+    },
+    {
+      "id": "tst-mean-c-daa723b5",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 136. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 140, \\quad \\sigma = 4, \\quad n = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`4 : 2 = 2`$. So the mean is $`\\frac{140 - 136}{2} = 2`$ of them away."
+    },
+    {
+      "id": "tst-mean-c-78de9d66",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the mean is 181. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\bar{x} = 187, \\quad \\sigma = 8, \\quad n = 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The standard error is $`8 : 4 = 2`$. So the mean is $`\\frac{187 - 181}{2} = 3`$ of them away."
+    },
+    {
+      "id": "tst-share-t-9e3830b4",
+      "type": "command",
+      "prompt": "The claim is that the share is 0.2. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.28, \\quad n = 100`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.2 \\cdot 0.8}{100}} = 0.04`$. The distance is $`\\frac{0.28 - 0.2}{0.04} = 2`$ of these."
+    },
+    {
+      "id": "tst-share-t-3c6faa65",
+      "type": "command",
+      "prompt": "The claim is that the share is 0.64. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.6, \\quad n = 144`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.64 \\cdot 0.36}{144}} = 0.04`$. The distance is $`\\frac{0.6 - 0.64}{0.04} = -1`$ of these."
+    },
+    {
+      "id": "tst-share-t-daa72416",
+      "type": "command",
+      "prompt": "The claim is that the share is 0.36. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.48, \\quad n = 256`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.36 \\cdot 0.64}{256}} = 0.03`$. The distance is $`\\frac{0.48 - 0.36}{0.03} = 4`$ of these."
+    },
+    {
+      "id": "tst-share-t-78de9dc7",
+      "type": "command",
+      "prompt": "The claim is that the share is 0.64. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.48, \\quad n = 144`$",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.64 \\cdot 0.36}{144}} = 0.04`$. The distance is $`\\frac{0.48 - 0.64}{0.04} = -4`$ of these."
+    },
+    {
+      "id": "tst-share-c-9e3830b4",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the share is 0.2. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.28, \\quad n = 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.2 \\cdot 0.8}{100}} = 0.04`$. The distance is $`\\frac{0.28 - 0.2}{0.04} = 2`$ of these."
+    },
+    {
+      "id": "tst-share-c-3c6faa65",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the share is 0.64. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.6, \\quad n = 144`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.64 \\cdot 0.36}{144}} = 0.04`$. The distance is $`\\frac{0.6 - 0.64}{0.04} = -1`$ of these."
+    },
+    {
+      "id": "tst-share-c-daa72416",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the share is 0.36. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.48, \\quad n = 256`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.36 \\cdot 0.64}{256}} = 0.03`$. The distance is $`\\frac{0.48 - 0.36}{0.03} = 4`$ of these."
+    },
+    {
+      "id": "tst-share-c-78de9dc7",
+      "type": "multiple-choice",
+      "prompt": "The claim is that the share is 0.64. How many standard errors is the sample away from it? Below the claim, the answer is negative.\n\n$`\\hat{p} = 0.48, \\quad n = 144`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The claim goes under the root: $`\\sqrt{\\frac{0.64 \\cdot 0.36}{144}} = 0.04`$. The distance is $`\\frac{0.48 - 0.64}{0.04} = -4`$ of these."
+    },
+    {
+      "id": "tst-pooled-t-9e383115",
+      "type": "command",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`41 \\text{ of } 100, \\quad 181 \\text{ of } 500`$",
+      "shell": "answer>",
+      "accept": [
+        "0.37"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{41 + 181}{100 + 500} = \\frac{222}{600} = 0.37`$."
+    },
+    {
+      "id": "tst-pooled-t-3c6faac6",
+      "type": "command",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`166 \\text{ of } 300, \\quad 212 \\text{ of } 400`$",
+      "shell": "answer>",
+      "accept": [
+        "0.54"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{166 + 212}{300 + 400} = \\frac{378}{700} = 0.54`$."
+    },
+    {
+      "id": "tst-pooled-t-daa72477",
+      "type": "command",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`105 \\text{ of } 200, \\quad 150 \\text{ of } 300`$",
+      "shell": "answer>",
+      "accept": [
+        "0.51"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{105 + 150}{200 + 300} = \\frac{255}{500} = 0.51`$."
+    },
+    {
+      "id": "tst-pooled-t-78de9e28",
+      "type": "command",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`58 \\text{ of } 100, \\quad 52 \\text{ of } 100`$",
+      "shell": "answer>",
+      "accept": [
+        "0.55"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{58 + 52}{100 + 100} = \\frac{110}{200} = 0.55`$."
+    },
+    {
+      "id": "tst-pooled-c-9e383115",
+      "type": "multiple-choice",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`41 \\text{ of } 100, \\quad 181 \\text{ of } 500`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.74`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{41 + 181}{100 + 500} = \\frac{222}{600} = 0.37`$."
+    },
+    {
+      "id": "tst-pooled-c-3c6faac6",
+      "type": "multiple-choice",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`166 \\text{ of } 300, \\quad 212 \\text{ of } 400`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.08`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.27`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{166 + 212}{300 + 400} = \\frac{378}{700} = 0.54`$."
+    },
+    {
+      "id": "tst-pooled-c-daa72477",
+      "type": "multiple-choice",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`105 \\text{ of } 200, \\quad 150 \\text{ of } 300`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.02`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.61`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.51`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{105 + 150}{200 + 300} = \\frac{255}{500} = 0.51`$."
+    },
+    {
+      "id": "tst-pooled-c-78de9e28",
+      "type": "multiple-choice",
+      "prompt": "Two groups have these hits. The null hypothesis says that they're the same. What's the pooled share?\n\n$`58 \\text{ of } 100, \\quad 52 \\text{ of } 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.52`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.58`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.55`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "If both groups are really one, put them together: $`\\frac{58 + 52}{100 + 100} = \\frac{110}{200} = 0.55`$."
+    },
+    {
+      "id": "tst-two-t-9e383176",
+      "type": "command",
+      "prompt": "Two groups have the means 61 and 46, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 3, \\quad SE_2 = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{3^2 + 4^2} = 5`$, and $`15 : 5 = 3`$."
+    },
+    {
+      "id": "tst-two-t-3c6fab27",
+      "type": "command",
+      "prompt": "Two groups have the means 116 and 90, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 12, \\quad SE_2 = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{12^2 + 5^2} = 13`$, and $`26 : 13 = 2`$."
+    },
+    {
+      "id": "tst-two-t-daa724d8",
+      "type": "command",
+      "prompt": "Two groups have the means 99 and 59, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 8, \\quad SE_2 = 6`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{8^2 + 6^2} = 10`$, and $`40 : 10 = 4`$."
+    },
+    {
+      "id": "tst-two-t-78de9e89",
+      "type": "command",
+      "prompt": "Two groups have the means 105 and 55, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 6, \\quad SE_2 = 8`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{6^2 + 8^2} = 10`$, and $`50 : 10 = 5`$."
+    },
+    {
+      "id": "tst-two-c-9e383176",
+      "type": "multiple-choice",
+      "prompt": "Two groups have the means 61 and 46, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 3, \\quad SE_2 = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{3^2 + 4^2} = 5`$, and $`15 : 5 = 3`$."
+    },
+    {
+      "id": "tst-two-c-3c6fab27",
+      "type": "multiple-choice",
+      "prompt": "Two groups have the means 116 and 90, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 12, \\quad SE_2 = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{12^2 + 5^2} = 13`$, and $`26 : 13 = 2`$."
+    },
+    {
+      "id": "tst-two-c-daa724d8",
+      "type": "multiple-choice",
+      "prompt": "Two groups have the means 99 and 59, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 8, \\quad SE_2 = 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{8^2 + 6^2} = 10`$, and $`40 : 10 = 4`$."
+    },
+    {
+      "id": "tst-two-c-78de9e89",
+      "type": "multiple-choice",
+      "prompt": "Two groups have the means 105 and 55, with these standard errors. How many standard errors is the difference away from 0?\n\n$`SE_1 = 6, \\quad SE_2 = 8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "The error of the difference is $`\\sqrt{6^2 + 8^2} = 10`$, and $`50 : 10 = 5`$."
+    },
+    {
+      "id": "tst-free-t-9e3831d7",
+      "type": "command",
+      "prompt": "You test with chi-squared if these kinds are equally likely. How many degrees of freedom are there?\n\n$`5 \\text{ kinds}, \\quad 125 \\text{ things counted}`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "All counts add up to the total, so the last one is fixed: $`5 - 1 = 4`$."
+    },
+    {
+      "id": "tst-free-t-3c6fab88",
+      "type": "command",
+      "prompt": "You test with chi-squared if these kinds are equally likely. How many degrees of freedom are there?\n\n$`7 \\text{ kinds}, \\quad 28 \\text{ things counted}`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "All counts add up to the total, so the last one is fixed: $`7 - 1 = 6`$."
+    },
+    {
+      "id": "tst-free-t-daa72539",
+      "type": "command",
+      "prompt": "You measure each person before and after. How many degrees of freedom does the paired t-test have?\n\n$`11 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "Take the difference in each pair first. That's one list with 11 values: $`11 - 1 = 10`$."
+    },
+    {
+      "id": "tst-free-t-78de9eea",
+      "type": "command",
+      "prompt": "You test the mean of one list against a claim. How many degrees of freedom does the t-test have?\n\n$`17 \\text{ values}`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The mean is used up, so there's one less than there are values: $`17 - 1 = 16`$."
+    },
+    {
+      "id": "tst-free-c-9e3831d7",
+      "type": "multiple-choice",
+      "prompt": "You test with chi-squared if these kinds are equally likely. How many degrees of freedom are there?\n\n$`5 \\text{ kinds}, \\quad 125 \\text{ things counted}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`124`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "All counts add up to the total, so the last one is fixed: $`5 - 1 = 4`$."
+    },
+    {
+      "id": "tst-free-c-3c6fab88",
+      "type": "multiple-choice",
+      "prompt": "You test with chi-squared if these kinds are equally likely. How many degrees of freedom are there?\n\n$`7 \\text{ kinds}, \\quad 28 \\text{ things counted}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "All counts add up to the total, so the last one is fixed: $`7 - 1 = 6`$."
+    },
+    {
+      "id": "tst-free-c-daa72539",
+      "type": "multiple-choice",
+      "prompt": "You measure each person before and after. How many degrees of freedom does the paired t-test have?\n\n$`11 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "Take the difference in each pair first. That's one list with 11 values: $`11 - 1 = 10`$."
+    },
+    {
+      "id": "tst-free-c-78de9eea",
+      "type": "multiple-choice",
+      "prompt": "You test the mean of one list against a claim. How many degrees of freedom does the t-test have?\n\n$`17 \\text{ values}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The mean is used up, so there's one less than there are values: $`17 - 1 = 16`$."
+    },
+    {
+      "id": "tst-pairs-t-9e383238",
+      "type": "command",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 47, 52, 34, 28, \\quad \\text{after: } 47, 50, 32, 48`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`0, -2, -2, 20`$. Their mean is $`16 : 4 = 4`$."
+    },
+    {
+      "id": "tst-pairs-t-3c6fabe9",
+      "type": "command",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 42, 23, 37, 40, \\quad \\text{after: } 45, 23, 37, 57`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`3, 0, 0, 17`$. Their mean is $`20 : 4 = 5`$."
+    },
+    {
+      "id": "tst-pairs-t-daa7259a",
+      "type": "command",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 56, 27, 26, 26, \\quad \\text{after: } 61, 30, 28, 36`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`5, 3, 2, 10`$. Their mean is $`20 : 4 = 5`$."
+    },
+    {
+      "id": "tst-pairs-t-78de9f4b",
+      "type": "command",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 46, 24, 38, 24, \\quad \\text{after: } 51, 27, 40, 26`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`5, 3, 2, 2`$. Their mean is $`12 : 4 = 3`$."
+    },
+    {
+      "id": "tst-pairs-c-9e383238",
+      "type": "multiple-choice",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 47, 52, 34, 28, \\quad \\text{after: } 47, 50, 32, 48`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`0, -2, -2, 20`$. Their mean is $`16 : 4 = 4`$."
+    },
+    {
+      "id": "tst-pairs-c-3c6fabe9",
+      "type": "multiple-choice",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 42, 23, 37, 40, \\quad \\text{after: } 45, 23, 37, 57`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`3, 0, 0, 17`$. Their mean is $`20 : 4 = 5`$."
+    },
+    {
+      "id": "tst-pairs-c-daa7259a",
+      "type": "multiple-choice",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 56, 27, 26, 26, \\quad \\text{after: } 61, 30, 28, 36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`5, 3, 2, 10`$. Their mean is $`20 : 4 = 5`$."
+    },
+    {
+      "id": "tst-pairs-c-78de9f4b",
+      "type": "multiple-choice",
+      "prompt": "Four people are measured before and after a course, always in the same order. What's the mean of the changes?\n\n$`\\text{before: } 46, 24, 38, 24, \\quad \\text{after: } 51, 27, 40, 26`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "The changes are $`5, 3, 2, 2`$. Their mean is $`12 : 4 = 3`$."
+    },
+    {
+      "id": "tst-fit-t-9e383299",
+      "type": "command",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`23, 19, 18`$",
+      "shell": "answer>",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 20 of each kind. The squares of the distances add up to 14, and $`14 : 20 = 0.7`$."
+    },
+    {
+      "id": "tst-fit-t-3c6fac4a",
+      "type": "command",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`51, 48, 49, 52`$",
+      "shell": "answer>",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 50 of each kind. The squares of the distances add up to 10, and $`10 : 50 = 0.2`$."
+    },
+    {
+      "id": "tst-fit-t-daa725fb",
+      "type": "command",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`9, 11, 10`$",
+      "shell": "answer>",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 10 of each kind. The squares of the distances add up to 2, and $`2 : 10 = 0.2`$."
+    },
+    {
+      "id": "tst-fit-t-78de9fac",
+      "type": "command",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`52, 53, 48, 47`$",
+      "shell": "answer>",
+      "accept": [
+        "0.52"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 50 of each kind. The squares of the distances add up to 26, and $`26 : 50 = 0.52`$."
+    },
+    {
+      "id": "tst-fit-c-9e383299",
+      "type": "multiple-choice",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`23, 19, 18`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 20 of each kind. The squares of the distances add up to 14, and $`14 : 20 = 0.7`$."
+    },
+    {
+      "id": "tst-fit-c-3c6fac4a",
+      "type": "multiple-choice",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`51, 48, 49, 52`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 50 of each kind. The squares of the distances add up to 10, and $`10 : 50 = 0.2`$."
+    },
+    {
+      "id": "tst-fit-c-daa725fb",
+      "type": "multiple-choice",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`9, 11, 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 10 of each kind. The squares of the distances add up to 2, and $`2 : 10 = 0.2`$."
+    },
+    {
+      "id": "tst-fit-c-78de9fac",
+      "type": "multiple-choice",
+      "prompt": "All kinds should be equally likely. How large is chi-squared for these counts?\n\n$`52, 53, 48, 47`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.04`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.52`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counts and tables",
+      "difficulty": "intermediate",
+      "explanation": "You expect 50 of each kind. The squares of the distances add up to 26, and $`26 : 50 = 0.52`$."
+    },
+    {
+      "id": "tst-field-t-9e3832fa",
+      "type": "command",
+      "prompt": "A table counts 500 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 50, \\quad \\text{column: } 100`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{100}{500}`$ of all, so the row should have the same share there: $`50 \\cdot \\frac{100}{500} = 10`$."
+    },
+    {
+      "id": "tst-field-t-3c6facab",
+      "type": "command",
+      "prompt": "A table counts 500 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 50, \\quad \\text{column: } 400`$",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{400}{500}`$ of all, so the row should have the same share there: $`50 \\cdot \\frac{400}{500} = 40`$."
+    },
+    {
+      "id": "tst-field-t-daa7265c",
+      "type": "command",
+      "prompt": "A table counts 100 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 80, \\quad \\text{column: } 20`$",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{20}{100}`$ of all, so the row should have the same share there: $`80 \\cdot \\frac{20}{100} = 16`$."
+    },
+    {
+      "id": "tst-field-t-78dea00d",
+      "type": "command",
+      "prompt": "A table counts 200 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 90, \\quad \\text{column: } 180`$",
+      "shell": "answer>",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{180}{200}`$ of all, so the row should have the same share there: $`90 \\cdot \\frac{180}{200} = 81`$."
+    },
+    {
+      "id": "tst-field-c-9e3832fa",
+      "type": "multiple-choice",
+      "prompt": "A table counts 500 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 50, \\quad \\text{column: } 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`125`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{100}{500}`$ of all, so the row should have the same share there: $`50 \\cdot \\frac{100}{500} = 10`$."
+    },
+    {
+      "id": "tst-field-c-3c6facab",
+      "type": "multiple-choice",
+      "prompt": "A table counts 500 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 50, \\quad \\text{column: } 400`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`125`$"
+        },
+        {
+          "id": "D",
+          "text": "$`350`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{400}{500}`$ of all, so the row should have the same share there: $`50 \\cdot \\frac{400}{500} = 40`$."
+    },
+    {
+      "id": "tst-field-c-daa7265c",
+      "type": "multiple-choice",
+      "prompt": "A table counts 100 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 80, \\quad \\text{column: } 20`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`160`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{20}{100}`$ of all, so the row should have the same share there: $`80 \\cdot \\frac{20}{100} = 16`$."
+    },
+    {
+      "id": "tst-field-c-78dea00d",
+      "type": "multiple-choice",
+      "prompt": "A table counts 200 people. If the rows and columns have nothing to do with each other, how many do you expect in the field with these totals?\n\n$`\\text{row: } 90, \\quad \\text{column: } 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`91`$"
+        },
+        {
+          "id": "B",
+          "text": "$`162`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`90`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "The column has $`\\frac{180}{200}`$ of all, so the row should have the same share there: $`90 \\cdot \\frac{180}{200} = 81`$."
+    },
+    {
+      "id": "tst-table-t-9e38335b",
+      "type": "command",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`7 \\text{ rows}, \\quad 7 \\text{ columns}`$",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`6 \\cdot 6 = 36`$."
+    },
+    {
+      "id": "tst-table-t-3c6fad0c",
+      "type": "command",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`7 \\text{ rows}, \\quad 5 \\text{ columns}`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`6 \\cdot 4 = 24`$."
+    },
+    {
+      "id": "tst-table-t-daa726bd",
+      "type": "command",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`5 \\text{ rows}, \\quad 7 \\text{ columns}`$",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`4 \\cdot 6 = 24`$."
+    },
+    {
+      "id": "tst-table-t-78dea06e",
+      "type": "command",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`4 \\text{ rows}, \\quad 4 \\text{ columns}`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`3 \\cdot 3 = 9`$."
+    },
+    {
+      "id": "tst-table-c-9e38335b",
+      "type": "multiple-choice",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`7 \\text{ rows}, \\quad 7 \\text{ columns}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`6 \\cdot 6 = 36`$."
+    },
+    {
+      "id": "tst-table-c-3c6fad0c",
+      "type": "multiple-choice",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`7 \\text{ rows}, \\quad 5 \\text{ columns}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`6 \\cdot 4 = 24`$."
+    },
+    {
+      "id": "tst-table-c-daa726bd",
+      "type": "multiple-choice",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`5 \\text{ rows}, \\quad 7 \\text{ columns}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`4 \\cdot 6 = 24`$."
+    },
+    {
+      "id": "tst-table-c-78dea06e",
+      "type": "multiple-choice",
+      "prompt": "You test with chi-squared if the rows and the columns of a table have something to do with each other. How many degrees of freedom are there?\n\n$`4 \\text{ rows}, \\quad 4 \\text{ columns}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "One less than the rows, times one less than the columns: $`3 \\cdot 3 = 9`$."
+    },
+    {
+      "id": "tst-part-t-9e3833bc",
+      "type": "command",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 29, \\quad E = 25`$",
+      "shell": "answer>",
+      "accept": [
+        "0.64"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(29 - 25)^2}{25} = \\frac{16}{25} = 0.64`$."
+    },
+    {
+      "id": "tst-part-t-3c6fad6d",
+      "type": "command",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 5, \\quad E = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(5 - 10)^2}{10} = \\frac{25}{10} = 2.5`$."
+    },
+    {
+      "id": "tst-part-t-daa7271e",
+      "type": "command",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 13, \\quad E = 20`$",
+      "shell": "answer>",
+      "accept": [
+        "2.45"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(13 - 20)^2}{20} = \\frac{49}{20} = 2.45`$."
+    },
+    {
+      "id": "tst-part-t-78dea0cf",
+      "type": "command",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 41, \\quad E = 50`$",
+      "shell": "answer>",
+      "accept": [
+        "1.62"
+      ],
+      "match": "math",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(41 - 50)^2}{50} = \\frac{81}{50} = 1.62`$."
+    },
+    {
+      "id": "tst-part-c-9e3833bc",
+      "type": "multiple-choice",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 29, \\quad E = 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.28`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(29 - 25)^2}{25} = \\frac{16}{25} = 0.64`$."
+    },
+    {
+      "id": "tst-part-c-3c6fad6d",
+      "type": "multiple-choice",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 5, \\quad E = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(5 - 10)^2}{10} = \\frac{25}{10} = 2.5`$."
+    },
+    {
+      "id": "tst-part-c-daa7271e",
+      "type": "multiple-choice",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 13, \\quad E = 20`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.95`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.45`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(13 - 20)^2}{20} = \\frac{49}{20} = 2.45`$."
+    },
+    {
+      "id": "tst-part-c-78dea0cf",
+      "type": "multiple-choice",
+      "prompt": "How much does this group add to chi-squared?\n\n$`O = 41, \\quad E = 50`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.62`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.62`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counts and tables",
+      "difficulty": "entry",
+      "explanation": "Square the distance, and divide by what you expect: $`\\frac{(41 - 50)^2}{50} = \\frac{81}{50} = 1.62`$."
+    },
+    {
+      "id": "tst-effect-t-9e38341d",
+      "type": "command",
+      "prompt": "Two groups with 100 people each have the means 57 and 40. How large is the effect as Cohen's d?\n\n$`s = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "3.4"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`17 : 5 = 3.4`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-effect-t-3c6fadce",
+      "type": "command",
+      "prompt": "Two groups with 100 people each have the means 65 and 46. How large is the effect as Cohen's d?\n\n$`s = 25`$",
+      "shell": "answer>",
+      "accept": [
+        "0.76"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`19 : 25 = 0.76`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-effect-t-daa7277f",
+      "type": "command",
+      "prompt": "Two groups with 25 people each have the means 68 and 51. How large is the effect as Cohen's d?\n\n$`s = 25`$",
+      "shell": "answer>",
+      "accept": [
+        "0.68"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`17 : 25 = 0.68`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-effect-t-78dea130",
+      "type": "command",
+      "prompt": "Two groups with 400 people each have the means 84 and 83. How large is the effect as Cohen's d?\n\n$`s = 10`$",
+      "shell": "answer>",
+      "accept": [
+        "0.1"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`1 : 10 = 0.1`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-effect-c-9e38341d",
+      "type": "multiple-choice",
+      "prompt": "Two groups with 100 people each have the means 57 and 40. How large is the effect as Cohen's d?\n\n$`s = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`17 : 5 = 3.4`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-effect-c-3c6fadce",
+      "type": "multiple-choice",
+      "prompt": "Two groups with 100 people each have the means 65 and 46. How large is the effect as Cohen's d?\n\n$`s = 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.76`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`19 : 25 = 0.76`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-effect-c-daa7277f",
+      "type": "multiple-choice",
+      "prompt": "Two groups with 25 people each have the means 68 and 51. How large is the effect as Cohen's d?\n\n$`s = 25`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.68`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.68`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`17 : 25 = 0.68`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-effect-c-78dea130",
+      "type": "multiple-choice",
+      "prompt": "Two groups with 400 people each have the means 84 and 83. How large is the effect as Cohen's d?\n\n$`s = 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Effects and sizes",
+      "difficulty": "entry",
+      "explanation": "Divide the difference by the standard deviation: $`1 : 10 = 0.1`$. The number of people doesn't matter."
+    },
+    {
+      "id": "tst-size-t-9e38347e",
+      "type": "command",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 1, \\quad \\sigma = 2`$",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 2}{1})^2 = 6^2 = 36`$."
+    },
+    {
+      "id": "tst-size-t-3c6fae2f",
+      "type": "command",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 1, \\quad \\sigma = 5`$",
+      "shell": "answer>",
+      "accept": [
+        "225"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 5}{1})^2 = 15^2 = 225`$."
+    },
+    {
+      "id": "tst-size-t-daa727e0",
+      "type": "command",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 1, \\quad \\sigma = 7`$",
+      "shell": "answer>",
+      "accept": [
+        "441"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 7}{1})^2 = 21^2 = 441`$."
+    },
+    {
+      "id": "tst-size-t-78dea191",
+      "type": "command",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 6, \\quad \\sigma = 18`$",
+      "shell": "answer>",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 18}{6})^2 = 9^2 = 81`$."
+    },
+    {
+      "id": "tst-size-c-9e38347e",
+      "type": "multiple-choice",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 1, \\quad \\sigma = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 2}{1})^2 = 6^2 = 36`$."
+    },
+    {
+      "id": "tst-size-c-3c6fae2f",
+      "type": "multiple-choice",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 1, \\quad \\sigma = 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`235`$"
+        },
+        {
+          "id": "B",
+          "text": "$`224`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`225`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 5}{1})^2 = 15^2 = 225`$."
+    },
+    {
+      "id": "tst-size-c-daa727e0",
+      "type": "multiple-choice",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 1, \\quad \\sigma = 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`441`$"
+        },
+        {
+          "id": "B",
+          "text": "$`440`$"
+        },
+        {
+          "id": "C",
+          "text": "$`147`$"
+        },
+        {
+          "id": "D",
+          "text": "$`442`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 7}{1})^2 = 21^2 = 441`$."
+    },
+    {
+      "id": "tst-size-c-78dea191",
+      "type": "multiple-choice",
+      "prompt": "You plan a study, and the effect should be 3 standard errors away from 0. How many values do you need?\n\n$`\\text{effect: } 6, \\quad \\sigma = 18`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`91`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Effects and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Three times the standard deviation, divided by the effect, and then the square: $`(\\frac{3 \\cdot 18}{6})^2 = 9^2 = 81`$."
+    },
+    {
+      "id": "angle-letter-t-9e3834df",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 5x - 12`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 14"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = x - 12`$. Add $`12`$ to both sides: $`14 = x`$. So $`x = 14`$."
+    },
+    {
+      "id": "angle-letter-t-3c6fae90",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 62) + (4x + 13) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-t-daa72841",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (3x + 16) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 20"
@@ -75603,25 +79169,12 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
+      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-t-3c6fa63a",
+      "id": "angle-letter-t-78dea1f2",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 61) + (3x + 19) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 25"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
-    },
-    {
-      "id": "angle-letter-t-daa71feb",
-      "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 62) + (4x + 8) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 18) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 22"
@@ -75629,79 +79182,39 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 70 = 180`$. Subtract $`70`$ from both sides: $`5x = 110`$. Then divide by $`5`$: $`x = 22`$."
+      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
     },
     {
-      "id": "angle-letter-t-78de999c",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 16 = 4x + 5`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 11"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`16 = x + 5`$. Subtract $`5`$ from both sides: $`11 = x`$. So $`x = 11`$."
-    },
-    {
-      "id": "angle-letter-c-9e382c89",
+      "id": "angle-letter-c-9e3834df",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 78) + (4x + 2) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 5x - 12`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 20`$"
+          "text": "$`x = 16`$"
         },
         {
           "id": "B",
-          "text": "$`x = 21`$"
+          "text": "$`x = -10`$"
         },
         {
           "id": "C",
-          "text": "$`x = 19`$"
+          "text": "$`x = 14`$"
         },
         {
           "id": "D",
-          "text": "$`x = 22`$"
+          "text": "$`x = 15`$"
         }
       ],
-      "answer": "A",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 80 = 180`$. Subtract $`80`$ from both sides: $`5x = 100`$. Then divide by $`5`$: $`x = 20`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = x - 12`$. Add $`12`$ to both sides: $`14 = x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-c-3c6fa63a",
+      "id": "angle-letter-c-3c6fae90",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 61) + (3x + 19) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 25`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 45`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 27`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
-    },
-    {
-      "id": "angle-letter-c-daa71feb",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 62) + (4x + 8) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 62) + (4x + 13) = 180`$",
       "choices": [
         {
           "id": "A",
@@ -75713,44 +79226,71 @@
         },
         {
           "id": "C",
-          "text": "$`x = 4`$"
+          "text": "$`x = 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 23`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 75 = 180`$. Subtract $`75`$ from both sides: $`5x = 105`$. Then divide by $`5`$: $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-daa72841",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 84) + (3x + 16) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 19`$"
         },
         {
           "id": "D",
           "text": "$`x = 22`$"
         }
       ],
-      "answer": "D",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 70 = 180`$. Subtract $`70`$ from both sides: $`5x = 110`$. Then divide by $`5`$: $`x = 22`$."
+      "explanation": "Add like terms: $`4x + 100 = 180`$. Subtract $`100`$ from both sides: $`4x = 80`$. Then divide by $`4`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-c-78de999c",
+      "id": "angle-letter-c-78dea1f2",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 16 = 4x + 5`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 18) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 21`$"
+          "text": "$`x = -8`$"
         },
         {
           "id": "B",
-          "text": "$`x = 11`$"
+          "text": "$`x = 22`$"
         },
         {
           "id": "C",
-          "text": "$`x = 10`$"
+          "text": "$`x = 21`$"
         },
         {
           "id": "D",
-          "text": "$`x = 12`$"
+          "text": "$`x = 24`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`16 = x + 5`$. Subtract $`5`$ from both sides: $`11 = x`$. So $`x = 11`$."
+      "explanation": "Add like terms: $`3x + 114 = 180`$. Subtract $`114`$ from both sides: $`3x = 66`$. Then divide by $`3`$: $`x = 22`$."
     }
   ],
   "runs": [

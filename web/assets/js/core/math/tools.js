@@ -22,6 +22,7 @@ import * as li from './limits.js';
 import * as mx from './matrix.js';
 import * as me from './measures.js';
 import * as nt from './numbers.js';
+import * as hy from './hypotheses.js';
 import * as sa from './samples.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
@@ -1689,6 +1690,36 @@ const whole = (v) => Number(int(v));
 
 /** How sure an interval is, if nobody says so. */
 const SURE = num(19, 20);
+const LINE = num(1, 20);
+
+/** One share against a claim, or two shares against each other. */
+const shareTest = (hits, n, third, fourth) =>
+  explained(fourth === undefined ? hy.oneShare(whole(hits), whole(n), expression(third)) : hy.twoShares(...[hits, n, third, fourth].map((v) => whole(v))));
+
+function tTest(first, second, sd, n) {
+  if (Array.isArray(first)) {
+    if (sd !== undefined) throw new MathSyntaxError('For a list, only add what the mean should be, or a second list.');
+    if (Array.isArray(second)) return explained(hy.twoLists(numbers([first]), numbers([second])));
+    return explained(hy.fromList(numbers([first]), second === undefined ? ZERO : expression(second)));
+  }
+  if (sd === undefined || n === undefined) {
+    throw new MathSyntaxError(
+      'This needs the mean, what it should be, the standard deviation and how many values there are, such as ttest(52, 50, 6, 9), or a list.',
+    );
+  }
+  return explained(hy.fromSample(expression(first), expression(second), expression(sd), whole(n)));
+}
+
+/** One mean against a claim, or two means against each other. */
+function zTest(first, second, third, n, sd2, n2) {
+  if (sd2 === undefined) return explained(hy.knownSpread(expression(first), expression(second), expression(third), whole(n)));
+  if (n2 === undefined) {
+    throw new MathSyntaxError(
+      'For two groups, this needs the mean, the standard deviation and the number of values of both, such as ztest(83, 12, 40, 78, 10, 50).',
+    );
+  }
+  return explained(hy.twoMeans(expression(first), expression(second), whole(third), expression(n), expression(sd2), whole(n2)));
+}
 
 /** A tool for hits in a sample, and how sure to be. */
 const ofHits =
@@ -2112,6 +2143,17 @@ const RUN = {
   tanks: (...two) => explained(sa.tanks(...two.map((v) => whole(v)))),
   bootstrap: (vs, runs, seed) => explained(sa.bootstrap(numbers([vs]), runs ? whole(runs) : 1000, seed ? whole(seed) : 1)),
   chisqcdf: (x, df) => nt.chi2Cdf(float(x), float(df)),
+  chisqinv: (p, df) => explained(hy.chiValue(expression(p), expression(df))),
+  binomtest: (hits, n, p) => explained(hy.exactHits(whole(hits), whole(n), expression(p))),
+  proptest: shareTest,
+  ztest: zTest,
+  ttest: tTest,
+  fisher: (...four) => explained(hy.fisher(...four.map((v) => whole(v)))),
+  shuffle: (a, b, runs, seed) => explained(hy.shuffle(numbers([a]), numbers([b]), runs ? whole(runs) : 1000, seed ? whole(seed) : 1)),
+  chisqfit: (seen, shares) => explained(hy.fits(numbers([seen]), shares && numbers([shares]))),
+  chisqtable: (m) => explained(hy.connected(mx.check(m).map((row) => numbers([row])))),
+  testpower: (gap, sd, n, alpha = LINE) => explained(hy.powerOf(expression(gap), expression(sd), whole(n), expression(alpha))),
+  testsize: (gap, sd, sure = num(4, 5), alpha = LINE) => explained(hy.sizeFor(...[gap, sd, sure, alpha].map((v) => expression(v)))),
   isprime: (n) => nt.isPrime(int(n)),
   primefactors: primeFactors,
   primes: (a, b) => (b ? nt.primes(int(a), int(b)) : nt.primes(2n, int(a))).map((p) => num(p)),
