@@ -88,6 +88,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless differential equations',
     about: 'Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.',
   },
+  {
+    id: 'surfaces-and-slopes',
+    title: 'Endless surfaces and slopes',
+    about: 'Functions of two letters: cuts and level curves, partial derivatives, tangent planes, the gradient, slopes in every direction, and the chain rule.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

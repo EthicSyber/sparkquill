@@ -46,6 +46,7 @@ from . import shape as sh
 from . import space as sp
 from . import spans as sn
 from . import stretches as st
+from . import surfaces as sf
 from . import systems as sy
 from . import triangle as tri
 from . import trig as tr
@@ -1827,6 +1828,76 @@ def t_jacobian(fs, names):
     return [t_grad(f, names) for f in mx.vector(fs)]
 
 
+def _equation(e) -> bool:
+    if isinstance(e, Rel) and e.op != "=":
+        raise MathSyntaxError("This needs an equation or a function, not an inequality.")
+    return isinstance(e, Rel)
+
+
+def _with_sides(found: tuple) -> Answer:
+    (left, right), *more = found
+    return Answer(Rel("=", left, right), *more)
+
+
+def t_partial(e, *names):
+    xs = [_letter(x) for x in names]
+    if not _equation(e):
+        return Answer(*sf.partial(_expr(e), xs))
+    if len(xs) > 1:
+        raise MathSyntaxError("For an equation, give one letter.")
+    return Answer(*sf.partial_of_equation(e.left, e.right, xs[0]))
+
+
+def t_gradient(e, at=None):
+    return Answer(*sf.gradient(_expr(e), None if at is None else _point(at)))
+
+
+def t_slopeto(e, at, way):
+    return Answer(*sf.slope_toward(_expr(e), _point(at), _point(way)))
+
+
+def t_steepest(e, at):
+    return Answer(*sf.steepest(_expr(e), _point(at)))
+
+
+def t_tangentplane(e, at):
+    return _with_sides(sf.tangent_plane_of_equation(e.left, e.right, _point(at)) if _equation(e) else sf.tangent_plane(_expr(e), _point(at)))
+
+
+def t_nearby(e, at, place=None):
+    return Answer(*sf.nearby(_expr(e), _point(at), None if place is None else _point(place)))
+
+
+def t_errorof(e, at, off):
+    return Answer(*sf.error_of(_expr(e), _point(at), _point(off)))
+
+
+def t_hessian(e, at=None):
+    return Answer(*sf.hessian(_expr(e), None if at is None else _point(at)))
+
+
+def t_level(e, height):
+    return _with_sides(sf.level(_expr(e), height if isinstance(height, Expr) else _point(height)))
+
+
+def _rule(e) -> tuple[str, Expr]:
+    if not isinstance(e, Rel) or e.op != "=" or not isinstance(e.left, Expr) or e.left.kind != "s":
+        raise MathSyntaxError("This needs a rule for one letter, such as x = 1.")
+    return e.left.name, _expr(e.right)
+
+
+def t_cut(e, rule):
+    return _with_sides(sf.cut(e.left, e.right, *_rule(rule)) if _equation(e) else sf.cut(_expr(e), None, *_rule(rule)))
+
+
+def t_planelimit(e, at):
+    return Answer(*sf.plane_limit(_expr(e), _point(at)))
+
+
+def t_chain(e, *rules):
+    return Answer(*sf.chain(_expr(e), [_rule(r) for r in rules]))
+
+
 def t_det(m):
     m = mx.check(m, True)
     return Answer(*(mc if len(m) > 3 else sy).determinant(m))
@@ -2735,7 +2806,7 @@ class Tool:
 
 #: Subjects in the order people learn them.
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
-          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption", "Arithmetic")
+          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption", "Arithmetic", "Several variables")
 
 
 def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
@@ -2894,6 +2965,18 @@ TOOLS = (
     _t(4, "ode(slope, start, end, steps)", "The solution of y' = slope from a starting point, as decimals.", "ode(x + y, (0, 1), 1)", t_ode, 3, 4),
     _t(4, "grad(expression, letters)", "The gradient: one derivative for each letter.", "grad(x^2*y, [x, y])", t_grad, 2),
     _t(4, "jacobian(expressions, letters)", "All first derivatives, as a matrix.", "jacobian([x*y, x + y], [x, y])", t_jacobian, 2),
+    _t(14, "partial(expression, letter, ...)", "The derivative for one letter, while the others stay put. More letters take more derivatives, and an equation gives the slope of z.", "partial(x^2*y^3, x)", t_partial, 2, 9),
+    _t(14, "gradient(expression, point)", "The gradient of a function: the arrow that points straight uphill.", "gradient(x^2*y, (1, 3))", t_gradient, 1, 2),
+    _t(14, "slopeto(expression, point, direction)", "The slope of a surface in any direction.", "slopeto(x^2 + x*y, (1, 2), (3, 4))", t_slopeto, 3),
+    _t(14, "steepest(expression, point)", "How steep a surface is at a point, and which way is up.", "steepest(x^2 + x*y, (1, 2))", t_steepest, 2),
+    _t(14, "tangentplane(expression, point)", "The plane that touches a surface: a function of x and y, or an equation with x, y and z.", "tangentplane(x^2 + y^2, (1, 2))", t_tangentplane, 2),
+    _t(14, "nearby(expression, point, place)", "The tangent plane as a stand-in for a function close to a point.", "nearby(sqrt(x^2 + y^2), (3, 4), (3.1, 3.9))", t_nearby, 2, 3),
+    _t(14, "errorof(expression, point, errors)", "How far off a result can be, if the values that go in are a little off.", "errorof(x*y, (30, 20), (0.1, 0.2))", t_errorof, 3),
+    _t(14, "hessian(expression, point)", "All the second derivatives of a function, as a matrix.", "hessian(x^3 + x*y^2, (1, 2))", t_hessian, 1, 2),
+    _t(14, "level(expression, height)", "A level curve: all the points with one value. Instead of the height, you can give a point on the curve.", "level(x^2 + 4y^2, (2, 1))", t_level, 2),
+    _t(14, "cut(surface, letter = value)", "A slice of a surface.", "cut(x^2 - y^2, x = 1)", t_cut, 2),
+    _t(14, "planelimit(expression, point)", "A limit in the plane: many paths, and a proof where one is found.", "planelimit(x*y/(x^2 + y^2), (0, 0))", t_planelimit, 2),
+    _t(14, "chain(expression, rule, ...)", "The chain rule along every way: the letters inside depend on others.", "chain(x^2*y, x = t^2, y = t^3)", t_chain, 2, 7),
     _t(5, "det(matrix)", "The determinant.", "det([[1, 2], [3, 4]])", t_det, 1),
     _t(5, "inv(matrix)", "The inverse.", "inv([[2, 1], [5, 3]])", t_inv, 1),
     _t(5, "matmul(matrix, matrix)", "Two matrices multiplied, entry by entry.", "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])", t_matmul, 2),

@@ -2784,6 +2784,142 @@ def check_fraction(kind: str, q: dict, asked: dict | None) -> None:
         assert Fraction(asked["accept"][0]) == right, prompt
 
 
+def check_surfaces(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about a function of two letters. Slopes are measured with small steps, so nothing is shared with the code that wrote the question."""
+    from .texmath import value
+    prompt, right = q["prompt"], q["answer"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    said = [float(v) for v in re.findall(r"\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    whole = lambda tex: tuple(float(v) for v in tex.strip("()").split(","))  # noqa: E731
+    spots = [(0.7, -1.3, 0.9), (-0.4, 0.8, 1.7), (1.1, 0.3, -0.6)]
+    world = lambda spot: {**dict(zip("xyz", spot)), "t": spot[0], "e": math.e}  # noqa: E731
+    at = lambda tex, *spot: value(tex, world((*spot, 0.0, 0.0)[:3]))  # noqa: E731
+    rule = lines[0].split("=", 1)[-1] if lines else ""
+    near = lambda a, b: abs(a - b) < 1e-3 * (1 + abs(a) + abs(b))  # noqa: E731
+
+    def slope_of(tex: str, i: int, spot: tuple) -> float:
+        step = [v + 1e-4 * (j == i) for j, v in enumerate(spot)], [v - 1e-4 * (j == i) for j, v in enumerate(spot)]
+        return (at(tex, *step[0]) - at(tex, *step[1])) / 2e-4
+
+    def twice(tex: str, i: int, j: int, spot: tuple) -> float:
+        move = lambda k: tuple(v + 1e-3 * k * (n == j) for n, v in enumerate(spot))  # noqa: E731
+        side = lambda s: (at(tex, *(v + 1e-3 * (n == i) for n, v in enumerate(s))) - at(tex, *(v - 1e-3 * (n == i) for n, v in enumerate(s)))) / 2e-3  # noqa: E731
+        return (side(move(1)) - side(move(-1))) / 2e-3
+
+    sides = lambda tex: tex.split("=")  # noqa: E731
+    level = lambda tex: "{} - ({})".format(*sides(tex))  # noqa: E731
+    alike = lambda made, true: all(near(at(made, *s), true(s)) for s in spots)  # noqa: E731
+    slopes = lambda tex, spot: tuple(slope_of(tex, i, spot) for i in range(len(spot)))  # noqa: E731
+    dot = lambda a, b: sum(v * w for v, w in zip(a, b))  # noqa: E731
+
+    def numbers(goal: float):
+        return lambda tex: near(value(tex, {}), goal)
+
+    def places(goal: tuple):
+        return lambda tex: all(near(v, w) for v, w in zip(whole(tex), goal, strict=True))
+
+    def fits():
+        name = kind[4:]
+        if name == "value":
+            return numbers(at(rule, *whole(lines[1][1:])))
+        if name == "middle":
+            grid = [(i, j) for i in range(-13, 14) for j in range(-13, 14)]
+            return places((max if "highest" in prompt else min)(grid, key=lambda p: at(rule, *p)))
+        if name == "cut":
+            p = float(sides(lines[1])[1])
+            return lambda tex: alike(sides(tex)[1], lambda s: at(rule, p, s[1]))
+        if name == "ring":
+            return lambda tex: near(at(rule, float(tex), 0), float(lines[1]))
+        if name == "shape":
+            along, across = twice(rule, 0, 0, (0.0, 0.0)), twice(rule, 1, 1, (0.0, 0.0))
+            bends = {round(math.copysign(1, v)) if abs(v) > 1e-3 else 0 for v in (along, across)}
+            goal = {(1,): "bowl", (-1,): "dome", (-1, 1): "saddle", (0,): "plane", (0, 1): "trough"}[tuple(sorted(bends))]
+            return lambda text: text == f"A {goal}"
+        if name == "path":
+            line = sides(lines[0])[1]
+            return numbers(at(lines[1], 1e-4, at(line, 1e-4)))
+        if name in ("partial", "growth", "wave"):
+            i = "xy".index(lines[1][-1])
+            return lambda tex: alike(tex, lambda s: slope_of(rule, i, s[:2]))
+        if name in ("mixed", "second"):
+            i, j = ("xy".index(c) for c in lines[1][-3:-1])
+            return lambda tex: alike(tex, lambda s: twice(rule, i, j, s[:2]))
+        if name == "slope":
+            return numbers(slope_of(rule, "xy".index(lines[1][2]), whole(lines[1][3:])))
+        if name == "compass":
+            way = {"east": (1, 0), "west": (-1, 0), "north": (0, 1), "south": (0, -1)}[re.search(r"toward the (\w+) at", prompt)[1]]
+            return numbers(dot(slopes(rule, whole(lines[3])), way))
+        if name == "fits":
+            of_x, of_y = sides(lines[0])[1], sides(lines[1])[1]
+            return lambda tex: all(near(slope_of(of_x, 1, s[:2]), slope_of(of_y.replace("k", f"{tex} \\cdot ", 1), 0, s[:2])) for s in spots)
+        if name == "touch":
+            p = whole(lines[1])
+            return lambda tex: near(at(sides(tex)[1], *p), at(rule, *p)) and all(near(*pair) for pair in zip(slopes(sides(tex)[1], p), slopes(rule, p)))
+        if name in ("plane", "nearby"):
+            (p, h), (_, u), (_, v) = re.findall(r"(\([^)]+\)) = (-?\d+)", lines[0])
+            i, j = (b - a for a, b in zip(whole(p), whole(lines[1].lstrip("f"))))
+            return numbers(float(h) + float(u) * i + float(v) * j)
+        if name == "error":
+            a, b, i, j = said
+            return lambda tex: abs(float(tex) - (a * b - (a - i / 1e3) * (b - j / 1e3)) * 1e3) < 0.01
+        if name == "percent":
+            i, j = said
+            return lambda tex: near(((1 + i / 1e6) ** (e := lambda c: int((re.search(rf"{c}(?:\^(\d))?", rule)[1] or 1)))("x") * (1 + j / 1e6) ** e("y") - 1) * 1e6, float(tex))
+        if name == "normal":
+            return places((*slopes(rule, whole(lines[1])), -1))
+        if name == "arrow":
+            down = "down" in prompt
+            return places(tuple(-v if down else v for v in slopes(rule, whole(lines[1]))))
+        if name == "three":
+            return places(slopes(rule, whole(lines[1])))
+        if name in ("steepest", "toward", "climb"):
+            g = slopes(rule, whole(lines[1])) if name == "climb" else whole(lines[0]) if name == "toward" else tuple(float(sides(t)[1]) for t in lines)
+            way = g if name == "steepest" else whole(lines[-1])
+            return numbers(dot(g, way) / math.hypot(*way))
+        if name == "angle":
+            size, angle = said
+            return numbers(size * math.cos(math.radians(angle)))
+        if name == "flat":
+            return lambda tex: max(map(abs, slopes(lines[0], whole(tex)))) < 1e-6
+        if name == "level":
+            return lambda tex: dot(whole(lines[0]), whole(lines[1].replace("n", tex))) == 0
+        if name in ("tangent", "ball"):
+            f, p = level(lines[0]), whole(lines[1])
+
+            def touches(tex: str) -> bool:
+                g, n = slopes(f, p), slopes(level(tex), p)
+                return near(at(level(tex), *p), 0) and all(near(g[i] * n[j], g[j] * n[i]) for i in range(len(p)) for j in range(i))
+            return touches
+        if name == "walk":
+            u, v, i, j = (float(t) for t in re.findall(r"= (-?\d+)", lines[0]))
+            return numbers(u * i + v * j)
+        if name == "time":
+            x, y = sides(lines[1])[1], sides(lines[2])[1]
+            z = lambda t: at(rule, value(x, {"t": t}), value(y, {"t": t}))  # noqa: E731
+            return lambda tex: all(near(value(tex, {"t": t}), (z(t + 1e-4) - z(t - 1e-4)) / 2e-4) for t in (0.6, 1.2, -0.9))
+        if name == "sides":
+            a, b, i, j = (v * s for v, s in zip(said, (1, 1, *(1 if w == "grows" else -1 for w in re.findall("grows|shrinks", prompt)))))
+            return numbers(((a + i * 1e-5) * (b + j * 1e-5) - (a - i * 1e-5) * (b - j * 1e-5)) / 2e-5)
+        if name in ("curve", "implicit"):
+            f = level(lines[0])
+            p = whole(lines[-1])
+            assert near(at(f, *p), 0)
+            moved_, follows = (0, 1) if name == "curve" else ("xy".index(lines[-2][-2]), 2)
+            g = slopes(f, p)
+            return lambda tex: near(value(tex, {}) * g[follows], -g[moved_])
+        assert name == "step"
+        p, size = whole(lines[2]), float(re.search(r"\d\.\d+", lines[1])[0])
+        return places(tuple(v - size * g for v, g in zip(p, slopes(rule, p))))
+
+    ok = fits()
+    assert [c for c, text in choices.items() if ok(text)] == [right], (prompt, choices, right)
+    if asked and "accept" in asked:
+        assert asked["prompt"].split(" Answer as")[0].startswith(prompt.split(" Answer as")[0]), asked["prompt"]
+        for text in (*asked["accept"], *([choices[right]] if "\\" not in choices[right] and "{" not in choices[right] else [])):
+            assert judge(text, asked["accept"], asked.get("form", "any")) == "right", (asked, text)
+
+
 def check_four_operations(kind: str, q: dict, asked: dict | None) -> None:
     """A question about the four operations: a line of numbers is worked out, and for the rest, the numbers are tried one after the other."""
     prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
@@ -3858,6 +3994,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("pct-"):
             check_percent(kind, q, asked)
+            continue
+        if kind.startswith("srf-"):
+            check_surfaces(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

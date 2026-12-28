@@ -334,7 +334,11 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Statistics and probability, unit 4: samples and estimates** (v2.58.0): 16 lessons, from bias to confidence intervals and how to read a poll, a deck with typed answers, endless practice, pictures with many random samples side by side, and fourteen new math tools
 - ✅ **Statistics and probability, unit 5: tests** (v2.59.0): 16 lessons, from a lady tasting tea to choosing the right test, a deck with typed answers, endless practice, the chi-squared curve in graphs, and eleven new math tools
 - ✅ **Statistics and probability, unit 6: connections** (v2.60.0): 16 lessons, from the first scatter plot to forecasts and causes, a deck with typed answers, endless practice, clouds of points with their best line in graphs, and ten new math tools. The track is complete
-- ⬜ **Calculus with several variables**
+- ✅ **Calculus with several variables, unit 1: surfaces and slopes** (v2.77.0): 16 lessons, from the first surface to the steepest way up a mountain, a deck with typed answers, endless practice, surfaces in graphs that you can turn, level curves and fields of arrows, and twelve new math tools
+- ⬜ **Calculus with several variables, unit 2**: peaks and valleys
+- ⬜ **Calculus with several variables, unit 3**: double and triple integrals
+- ⬜ **Calculus with several variables, unit 4**: curves and vector fields
+- ⬜ **Calculus with several variables, unit 5**: flux and the theorems of Green, Stokes and Gauss
 - ✅ **Linear algebra, unit 1: vectors and their combinations** (v2.61.0): 16 lessons, from a list with a meaning to all solutions of a system, a deck with typed answers, endless practice, the grid of two arrows in graphs, and five new math tools
 - ✅ **Linear algebra, unit 2: matrices as machines** (v2.62.0): 16 lessons, from mixing the columns to a neural network that you can check by hand, a deck with typed answers, endless practice, a flag in graphs, and seven new math tools
 - ✅ **Linear algebra, unit 3: spaces and bases** (v2.63.0): 16 lessons, from subspaces to a code that heals, a deck with typed answers, endless practice, and eight new math tools

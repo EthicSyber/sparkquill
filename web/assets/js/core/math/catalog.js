@@ -1360,6 +1360,114 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "partial",
+    "call": "partial(expression, letter, ...)",
+    "topic": "Several variables",
+    "about": "The derivative for one letter, while the others stay put. More letters take more derivatives, and an equation gives the slope of z.",
+    "example": "partial(x^2*y^3, x)",
+    "least": 2,
+    "most": 9
+  },
+  {
+    "name": "gradient",
+    "call": "gradient(expression, point)",
+    "topic": "Several variables",
+    "about": "The gradient of a function: the arrow that points straight uphill.",
+    "example": "gradient(x^2*y, (1, 3))",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "slopeto",
+    "call": "slopeto(expression, point, direction)",
+    "topic": "Several variables",
+    "about": "The slope of a surface in any direction.",
+    "example": "slopeto(x^2 + x*y, (1, 2), (3, 4))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "steepest",
+    "call": "steepest(expression, point)",
+    "topic": "Several variables",
+    "about": "How steep a surface is at a point, and which way is up.",
+    "example": "steepest(x^2 + x*y, (1, 2))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "tangentplane",
+    "call": "tangentplane(expression, point)",
+    "topic": "Several variables",
+    "about": "The plane that touches a surface: a function of x and y, or an equation with x, y and z.",
+    "example": "tangentplane(x^2 + y^2, (1, 2))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "nearby",
+    "call": "nearby(expression, point, place)",
+    "topic": "Several variables",
+    "about": "The tangent plane as a stand-in for a function close to a point.",
+    "example": "nearby(sqrt(x^2 + y^2), (3, 4), (3.1, 3.9))",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "errorof",
+    "call": "errorof(expression, point, errors)",
+    "topic": "Several variables",
+    "about": "How far off a result can be, if the values that go in are a little off.",
+    "example": "errorof(x*y, (30, 20), (0.1, 0.2))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "hessian",
+    "call": "hessian(expression, point)",
+    "topic": "Several variables",
+    "about": "All the second derivatives of a function, as a matrix.",
+    "example": "hessian(x^3 + x*y^2, (1, 2))",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "level",
+    "call": "level(expression, height)",
+    "topic": "Several variables",
+    "about": "A level curve: all the points with one value. Instead of the height, you can give a point on the curve.",
+    "example": "level(x^2 + 4y^2, (2, 1))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cut",
+    "call": "cut(surface, letter = value)",
+    "topic": "Several variables",
+    "about": "A slice of a surface.",
+    "example": "cut(x^2 - y^2, x = 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "planelimit",
+    "call": "planelimit(expression, point)",
+    "topic": "Several variables",
+    "about": "A limit in the plane: many paths, and a proof where one is found.",
+    "example": "planelimit(x*y/(x^2 + y^2), (0, 0))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "chain",
+    "call": "chain(expression, rule, ...)",
+    "topic": "Several variables",
+    "about": "The chain rule along every way: the letters inside depend on others.",
+    "example": "chain(x^2*y, x = t^2, y = t^3)",
+    "least": 2,
+    "most": 7
+  },
+  {
     "name": "det",
     "call": "det(matrix)",
     "topic": "Linear algebra",

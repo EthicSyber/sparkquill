@@ -897,6 +897,22 @@ def attempt(work) -> object:
 
 
 MATH_LINES = """
+partial(x^2*y^3, x) | partial(x^2*y^3, x, y) | partial(x^2+y^2+z^2=9, x) | gradient(x^2*y, (1, 3)) | gradient(x*y*z) | slopeto(x^2 + x*y, (1, 2), (3, 4))
+steepest(x^2 + x*y, (1, 2)) | tangentplane(x^2 + y^2, (1, 2)) | tangentplane(x^2 + y^2+z^2=9, (1, 2,2)) | nearby(sqrt(x^2 + y^2), (3, 4), (3.1, 3.9)) | nearby(x*e^y,(2,0)) | errorof(x*y, (30, 20), (0.1, 0.2))
+hessian(x^3 + x*y^2, (1, 2)) | level(x^2 + 4y^2, (2, 1)) | level(x*y,3) | cut(x^2 - y^2, x = 1) | cut(x^2+y^2+z^2=9,z=1) | cut(x^2 - y^2, y = 2x)
+planelimit(x*y/(x^2 + y^2), (0, 0)) | planelimit(x^2*y/(x^2 + y^2), (0, 0)) | planelimit(x^2*y/(x^4 + y^2), (0, 0)) | planelimit(sin(x^2+y^2)/(x^2 + y^2), (0, 0)) | planelimit(sin(x*y)/(x*y), (0, 0)) | planelimit(x*y/sqrt(x^2 + y^2), (0, 0))
+planelimit(x/sqrt(x^2 + y^2), (0, 0)) | planelimit(1/(x^2 + y^2), (0, 0)) | planelimit((x^2-y^2)/(x-y), (1, 1)) | planelimit(x*y+1, (2, 3)) | planelimit((x-1)*(y-2)/((x-1)^2+(y-2)^2), (1, 2)) | planelimit((x^3+y^3)/(x^2 + y^2), (0, 0))
+planelimit((x^2+y^2)/(sqrt(x^2 + y^2+1)-1), (0, 0)) | planelimit(x^2*y^2/(x^2+y^4), (0, 0)) | planelimit(e^(-1/(x^2+y^2)), (0, 0)) | planelimit(x*sin(1/y), (0, 0)) | planelimit((x^2+3y^2)/(x^2+y^2), (0, 0)) | chain(x^2*y, x = t^2, y = t^3)
+chain(x*y, x = s+t, y = s-t) | chain(x^2+y^2, x = r*cos(t), y=r*sin(t)) | chain(x*y+t, x = cos(t), y=sin(t)) | tangentplane(x^2-y^2, (0,0)) | steepest(5,(1,2)) | gradient(x^2,(1,2,3))
+gradient(ln(x),(0,1)) | cut(x^2,y=1) | hessian(x*y*z) | slopeto(x*y,(1,1),(0,0)) | planelimit(sin(x+y)/(x+y), (0, 0)) | planelimit((x^2+y^2)*ln(x^2+y^2), (0, 0))
+planelimit((1-cos(x*y))/(x*y)^2, (0, 0)) | planelimit(x^5/(x-y)^4, (0, 0)) | planelimit(x^5/(x^2+x*y+y^2)^2, (0, 0)) | planelimit(x^5/(x^2-y^2)^2, (0, 0)) | partial(x*y, x, y, x) | partial(x*y < 2, x)
+partial(x + y = 2, x) | partial(x^2 + z = 1, x, z) | partial(x^2*w, w) | gradient(a*b*c*d) | gradient(a*b, (1, 2)) | gradient(a*b*c, (1, 2))
+gradient(x*y, (a, 2)) | slopeto(x*y, (1, 1), (a, 1)) | slopeto(x*y, (1, 1), (1, -1)) | slopeto(x*y*z, (1, 2, 3), (1, 2, 2)) | steepest(x*y*z, (1, 1, 1)) | tangentplane(x*y, (1, 2, 3))
+tangentplane(x^2 + y^2 = z^2, (0, 0, 0)) | tangentplane(x^2 + y^2 + z^2 = 9, (1, 1, 1)) | tangentplane(x*y*z = 6, (1, 2, 3)) | tangentplane(a*b, (1, 2)) | nearby(x*y*z, (1, 1, 1), (1.1, 0.9, 1)) | errorof(x/y, (10, 4), (0.1, -1))
+errorof(x - y, (3, 3), (0.1, 0.1)) | hessian(x^2 + y^2) | hessian(sqrt(x), (4, 1)) | level(x*y, (0, 0)) | level(x + y + z, (1, 2, 3)) | cut(x^2 + y^2, z = 4)
+cut(x*y, y = a) | cut(x^2 = y^2 + z^2, x = 2) | cut(x*y, 3) | planelimit(x*y/(x^2 + y^2 + z), (0, 0)) | planelimit(floor(x + y), (0, 0)) | planelimit(ln(x*y)/(x*y), (0, 0))
+planelimit((x^4 - y^4)/(x^2 + y^2), (0, 0)) | planelimit(abs(x)*y/(x^2 + y^2), (0, 0)) | chain(x*y, x = t) | chain(x*y, x = 1, y = 2) | chain(x*y, x = t, x = t^2) | chain(x*y, x = y, y = t)
+chain(x^2 + y + z, x = s*t, y = s + t, z = s/t)
 {1,{2},{},(1,2),a} | union(pairs({1},{2}),{(2,3)}) | intersect(powerset({1}),{{1}}) | powerset(powerset({}))
 powerset({1,2,3}) | sameset({1,2,2},{2,1}) | subset({1,5},{1,2}) | subset({1,2},{1,2})
 symdiff({1,2,3},{3,4}) | complement({2,3},{1,2,3,4,5}) | complement({9},{1}) | regions({1,2,3,4},{3,4,5})
@@ -1385,6 +1401,25 @@ MATH_TEX = ["a \\not\\equiv b \\pmod 7", "a \\not = b", "x \\not\\in A", "a \\no
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: saddle\nslider a = 35 (0..360)\nview: a, 25\nx: -3..3\ny: -2.5..2.5\nsurface (x^2 - y^2)/2 for x in -1.6..1.6, y in -1.6..1.6\naxes 2.5\npoint P = (1, 1, 0) \"P\"\nvector P (1, 1, 1)\ncurve (t, 0, t^2/2) for t in -1.6..1.6",
+    "alt: hills\nx: -3..3\ny: -2..2\nlevels x^2 + 2y^2 at 0.5, 1, 2, 4, 6\narrows (2x, 4y)\npoint (1, 1) \"P\"",
+    "alt: saddle levels\nx: -3..3\ny: -2..2\nlevels x*y at -3, -2, -1, 0, 1, 2, 3",
+    "alt: pole\nx: -3..3\ny: -2..2\nlevels x/y at -2, -1, 1, 2",
+    "alt: sphere\nview: 30, 25\nx: -2..2\ny: -1.5..1.5\nsurface (cos(u)*sin(v), sin(u)*sin(v), cos(v)) for u in 0..2pi, v in 0..pi\naxes 1.7",
+    "alt: Turning.\nslider a = 30 (0..360)\nslider h = 1 (0..2)\nview: a, 20, 2\npoint P = (1, 2, h) \"P\"\npoint Q = (0, 0, 0)\nsegment P Q\ndashed segment (1, 2, 0) P\nsurface (x + y)*(x - y) for y in 0..2, x in 0..h\nsurface x*y for x in 0..1, y in 0..x\nshow \"height\" = h",
+    "alt: x\nsurface x*y for x in 0..1, y in 0..1",
+    "alt: x\nview: 30\naxes 3",
+    "alt: x\nview: 30, 20\naxes 1, 2\npoint (1, 2)\ny = x\ndrag A = (1, 2)",
+    "alt: x\nview: 30, 20\nsurface x*y\nsurface (u, v) for u in 0..1, v in 0..1\nsurface x*y for x in 0..1, z in 0..1",
+    "alt: x\npoint A = (1, 2)\nview: 30, 20\naxes 2",
+    "alt: x\nview: 30, 20\npoint A = (1, 2, 3)\npoint B = (0, 0, 0)\nshow \"d\" = dist(A, B)",
+    "alt: x\nview: 30, 20\ncurve (t, t) for t in 0..1\nshow \"p\" = A_x",
+    "alt: x\nlevels x*y",
+    "alt: x\nlevels x*q at 1",
+    "alt: x\narrows x, y",
+    "alt: x\narrows (x, y, z)",
+    "alt: x\nlevels x*y at 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20",
+    "alt: Levels that move.\nslider c = 1 (0..4)\ndrag P = (1, 1)\nlevels x^2 + y^2 at c, P_x^2 + P_y^2 \"here\"\narrows (c*y, -x) \"wind\"",
     "alt: Two sets.\nvenn A and not B \"only A\"\ntext (0, 0) \"3\"", "alt: Three sets.\nx: -9..9\nvenn (A or B) and not C\nvenn C of 3", "alt: Outside.\nvenn not (A or B)", "alt: x\nvenn of 3", "alt: x\nvenn", "alt: x\nvenn D", "alt: x\nvenn C of 2",
     "alt: x\nvenn A and", "alt: x\nvenn 2", "alt: x\nvenn A\nvenn C", "alt: x\nvenn A of 4",
     "alt: A flag.\nx: -6..6\ny: -4..4\nslider a = 1 (-2..2)\ndrag U = (2, 1)\ndashed flag (1, 0) (0, 1)\nflag U (a, 1) \"after\"\nflag (1, 0) (0, 1) at (a, 2) \"moved\"", "alt: x\nflag (1, 2)", "alt: x\nflag (1, 2) (q, 1)", "alt: x\nflag (1, 0) (0, 1) at 3", "alt: x\ndashed lattice (1, 0) (0, 1)",

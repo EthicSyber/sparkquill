@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "multivariable-calculus-quiz",
+  "title": "Calculus with several variables: lesson quiz",
+  "description": "One short quiz per written lesson of the Calculus with several variables track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "multivariable-calculus"
+  ],
+  "questions": [
+    {
+      "id": "mv00-q1",
+      "type": "multiple-choice",
+      "prompt": "What is a function of two letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A rule that gives two numbers for each number"
+        },
+        {
+          "id": "B",
+          "text": "Two functions that are written next to each other"
+        },
+        {
+          "id": "C",
+          "text": "An equation with two solutions"
+        },
+        {
+          "id": "D",
+          "text": "A rule that gives one number for each point of the plane"
+        }
+      ],
+      "answer": "D",
+      "category": "MV0: Two numbers in, one out",
+      "explanation": "Two numbers go in, and one comes out."
+    },
+    {
+      "id": "mv00-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = x - 2y`$. What's $`f(5, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9"
+        },
+        {
+          "id": "B",
+          "text": "-3"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "D",
+      "category": "MV0: Two numbers in, one out",
+      "explanation": "The first number goes in for x and the second one for y: $`5 - 2`$."
+    },
+    {
+      "id": "mv00-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the graph of a function of two letters look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A curve in the plane"
+        },
+        {
+          "id": "B",
+          "text": "Two curves that cross each other"
+        },
+        {
+          "id": "C",
+          "text": "A list of points on a line"
+        },
+        {
+          "id": "D",
+          "text": "A surface in space"
+        }
+      ],
+      "answer": "D",
+      "category": "MV0: Two numbers in, one out",
+      "explanation": "Above each point of the ground, you mark one height."
+    },
+    {
+      "id": "mv00-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the domain of $`\\sqrt{4 - x^2 - y^2}`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A disk with the radius 2"
+        },
+        {
+          "id": "B",
+          "text": "A disk with the radius 4"
+        },
+        {
+          "id": "C",
+          "text": "A square with the side 2"
+        },
+        {
+          "id": "D",
+          "text": "The whole plane without one point"
+        }
+      ],
+      "answer": "A",
+      "category": "MV0: Two numbers in, one out",
+      "explanation": "Below the root, nothing negative is allowed, so $`x^2 + y^2 \\le 4`$."
+    },
+    {
+      "id": "mv01-q1",
+      "type": "multiple-choice",
+      "prompt": "Which formula gives a flat surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = 3xy`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = x^2 + y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = 3x - y + 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = \\sqrt{x + y}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV1: Shapes from formulas",
+      "explanation": "In a plane, x and y are on their own, without powers or products."
+    },
+    {
+      "id": "mv01-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`z = x^2 - y^2`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A saddle"
+        },
+        {
+          "id": "B",
+          "text": "A bowl"
+        },
+        {
+          "id": "C",
+          "text": "A hill"
+        },
+        {
+          "id": "D",
+          "text": "A trough"
+        }
+      ],
+      "answer": "A",
+      "category": "MV1: Shapes from formulas",
+      "explanation": "It opens up along one axis and down along the other one."
+    },
+    {
+      "id": "mv01-q3",
+      "type": "multiple-choice",
+      "prompt": "The letter y is missing in a formula for z. What does that mean for the surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a hole along the y-axis"
+        },
+        {
+          "id": "B",
+          "text": "It runs straight on along the y-axis"
+        },
+        {
+          "id": "C",
+          "text": "It touches the ground only at one point"
+        },
+        {
+          "id": "D",
+          "text": "It's as steep along y as along x"
+        }
+      ],
+      "answer": "B",
+      "category": "MV1: Shapes from formulas",
+      "explanation": "The height doesn't depend on y, so nothing changes in that direction."
+    },
+    {
+      "id": "mv01-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does $`z = (x - 3)^2 + (y + 1)^2`$ have its lowest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Above $`(3, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "Above $`(-3, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "Above $`(3, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "Above $`(0, 0)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV1: Shapes from formulas",
+      "explanation": "There, both squares are 0."
+    },
+    {
+      "id": "mv02-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you cut a surface at $`x = 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You put in 2 for z"
+        },
+        {
+          "id": "B",
+          "text": "You divide the height by 2"
+        },
+        {
+          "id": "C",
+          "text": "You take away 2 from x"
+        },
+        {
+          "id": "D",
+          "text": "You put in 2 for x"
+        }
+      ],
+      "answer": "D",
+      "category": "MV2: Slice it",
+      "explanation": "What's left has only y and z in it, and that's a curve."
+    },
+    {
+      "id": "mv02-q2",
+      "type": "multiple-choice",
+      "prompt": "$`z = x^2 + y^2`$ is cut at $`y = 1`$. What do you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "A straight line"
+        },
+        {
+          "id": "C",
+          "text": "A single point"
+        },
+        {
+          "id": "D",
+          "text": "A parabola"
+        }
+      ],
+      "answer": "D",
+      "category": "MV2: Slice it",
+      "explanation": "The cut is $`z = x^2 + 1`$."
+    },
+    {
+      "id": "mv02-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you get if you cut a sphere at different heights?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Circles that are all equally large"
+        },
+        {
+          "id": "B",
+          "text": "Ellipses that get longer and longer, up to the top"
+        },
+        {
+          "id": "C",
+          "text": "Parabolas that open down"
+        },
+        {
+          "id": "D",
+          "text": "Circles of different sizes"
+        }
+      ],
+      "answer": "D",
+      "category": "MV2: Slice it",
+      "explanation": "The largest one is at the equator, and at the poles there's only a point."
+    },
+    {
+      "id": "mv02-q4",
+      "type": "multiple-choice",
+      "prompt": "$`z = xy`$ is 0 along both axes. Is the surface flat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, two cuts decide everything"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because 0 times 0 is 0"
+        },
+        {
+          "id": "C",
+          "text": "No, along $`y = x`$ it's a parabola"
+        },
+        {
+          "id": "D",
+          "text": "No, along the axes it's a hill"
+        }
+      ],
+      "answer": "C",
+      "category": "MV2: Slice it",
+      "explanation": "Along $`y = x`$, the height is $`x^2`$. A few cuts can mislead you."
+    },
+    {
+      "id": "mv03-q1",
+      "type": "multiple-choice",
+      "prompt": "What do all the points of one level curve have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same slope"
+        },
+        {
+          "id": "B",
+          "text": "The same x"
+        },
+        {
+          "id": "C",
+          "text": "The same height"
+        },
+        {
+          "id": "D",
+          "text": "The same distance from the origin"
+        }
+      ],
+      "answer": "C",
+      "category": "MV3: Maps of mountains",
+      "explanation": "Walk along it, and you go neither up nor down."
+    },
+    {
+      "id": "mv03-q2",
+      "type": "multiple-choice",
+      "prompt": "The lines on a map are very close together at one place. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's very high there"
+        },
+        {
+          "id": "B",
+          "text": "It's steep there"
+        },
+        {
+          "id": "C",
+          "text": "It's a flat plain"
+        },
+        {
+          "id": "D",
+          "text": "There's a lake there"
+        }
+      ],
+      "answer": "B",
+      "category": "MV3: Maps of mountains",
+      "explanation": "The height changes a lot on a short way."
+    },
+    {
+      "id": "mv03-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do level curves for two different heights never meet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're always parallel lines"
+        },
+        {
+          "id": "B",
+          "text": "They always have the same length"
+        },
+        {
+          "id": "C",
+          "text": "The map would get too crowded"
+        },
+        {
+          "id": "D",
+          "text": "A point has only one height"
+        }
+      ],
+      "answer": "D",
+      "category": "MV3: Maps of mountains",
+      "explanation": "Where they met, the ground would have to be at two heights at once."
+    },
+    {
+      "id": "mv03-q4",
+      "type": "multiple-choice",
+      "prompt": "What do the level curves close to a pass look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rings that lie inside each other, down to one point"
+        },
+        {
+          "id": "B",
+          "text": "Lines with the same distance everywhere"
+        },
+        {
+          "id": "C",
+          "text": "Two of them cross, and the others bend around"
+        },
+        {
+          "id": "D",
+          "text": "One spiral that never ends"
+        }
+      ],
+      "answer": "C",
+      "category": "MV3: Maps of mountains",
+      "explanation": "Rings mean a peak or a valley."
+    },
+    {
+      "id": "mv04-q1",
+      "type": "multiple-choice",
+      "prompt": "Along one path, a function goes to 1, and along another one to 2. What's its limit at this point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1.5"
+        },
+        {
+          "id": "B",
+          "text": "The larger one, 2"
+        },
+        {
+          "id": "C",
+          "text": "1 or 2, you can choose"
+        },
+        {
+          "id": "D",
+          "text": "It has none"
+        }
+      ],
+      "answer": "D",
+      "category": "MV4: Every path must agree",
+      "explanation": "Every path has to give the same number."
+    },
+    {
+      "id": "mv04-q2",
+      "type": "multiple-choice",
+      "prompt": "On all straight lines, a function goes to 0. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit is 0 for sure"
+        },
+        {
+          "id": "B",
+          "text": "There's no limit"
+        },
+        {
+          "id": "C",
+          "text": "The function has the value 0 there"
+        },
+        {
+          "id": "D",
+          "text": "If there's a limit, it's 0"
+        }
+      ],
+      "answer": "D",
+      "category": "MV4: Every path must agree",
+      "explanation": "A curved path could still give something else."
+    },
+    {
+      "id": "mv04-q3",
+      "type": "multiple-choice",
+      "prompt": "What makes polar coordinates so useful for limits at the origin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The angle always goes to 0 as well"
+        },
+        {
+          "id": "B",
+          "text": "Only r has to go to 0, on every path"
+        },
+        {
+          "id": "C",
+          "text": "They turn every function into a line"
+        },
+        {
+          "id": "D",
+          "text": "They get rid of all square roots"
+        }
+      ],
+      "answer": "B",
+      "category": "MV4: Every path must agree",
+      "explanation": "If the function is at most a number times r, the direction doesn't matter."
+    },
+    {
+      "id": "mv04-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find the limit of $`x^2 + y`$ for $`(x, y) \\to (1, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Try many paths, and take the average"
+        },
+        {
+          "id": "B",
+          "text": "Divide by x first, and you get 4"
+        },
+        {
+          "id": "C",
+          "text": "You can't, because there are two letters"
+        },
+        {
+          "id": "D",
+          "text": "Put in the numbers, and you get 5"
+        }
+      ],
+      "answer": "D",
+      "category": "MV4: Every path must agree",
+      "explanation": "The function is continuous, so there's nothing to worry about."
+    },
+    {
+      "id": "mv05-q1",
+      "type": "multiple-choice",
+      "prompt": "You look for the derivative of $`x^2 y^5`$ with respect to x. What do you do with $`y^5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes $`5y^4`$"
+        },
+        {
+          "id": "B",
+          "text": "It becomes 0"
+        },
+        {
+          "id": "C",
+          "text": "It becomes 1"
+        },
+        {
+          "id": "D",
+          "text": "It stays as a factor"
+        }
+      ],
+      "answer": "D",
+      "category": "MV5: Only one letter moves",
+      "explanation": "It's a number that stands in front, like 7 in $`7x^2`$."
+    },
+    {
+      "id": "mv05-q2",
+      "type": "multiple-choice",
+      "prompt": "And what's the derivative of $`x^2 + y^5`$ with respect to x?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2x + 5y^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2x + y^5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2xy^5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV5: Only one letter moves",
+      "explanation": "A number that's added disappears."
+    },
+    {
+      "id": "mv05-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`f_y(2, 3)`$ tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How high it is at the point $`(2, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "How steep it is from the origin to $`(2, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "How steep it is at $`(2, 3)`$ along the y-axis"
+        },
+        {
+          "id": "D",
+          "text": "How far the point is from the y-axis"
+        }
+      ],
+      "answer": "C",
+      "category": "MV5: Only one letter moves",
+      "explanation": "x stays at 2 while y moves."
+    },
+    {
+      "id": "mv05-q4",
+      "type": "multiple-choice",
+      "prompt": "The partial derivatives of a result are 500 for a and 3 for b. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "b is much larger than a"
+        },
+        {
+          "id": "B",
+          "text": "You can leave a out of the formula"
+        },
+        {
+          "id": "C",
+          "text": "A small change of a matters much more"
+        },
+        {
+          "id": "D",
+          "text": "The result is 1500"
+        }
+      ],
+      "answer": "C",
+      "category": "MV5: Only one letter moves",
+      "explanation": "They tell you which screw to turn."
+    },
+    {
+      "id": "mv06-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`f_{xy}`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The derivative of the function for the product xy"
+        },
+        {
+          "id": "B",
+          "text": "The slope along x times the slope along y"
+        },
+        {
+          "id": "C",
+          "text": "The derivative for x at the place y"
+        },
+        {
+          "id": "D",
+          "text": "First the derivative for x, then the one for y"
+        }
+      ],
+      "answer": "D",
+      "category": "MV6: Slopes of slopes",
+      "explanation": "Read the letters from left to right."
+    },
+    {
+      "id": "mv06-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Clairaut's theorem say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For smooth functions, $`f_{xx} = f_{yy}`$"
+        },
+        {
+          "id": "B",
+          "text": "Every function has a second derivative"
+        },
+        {
+          "id": "C",
+          "text": "$`f_{xy}`$ is always 0"
+        },
+        {
+          "id": "D",
+          "text": "For smooth functions, $`f_{xy} = f_{yx}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV6: Slopes of slopes",
+      "explanation": "The order of the two derivatives doesn't matter."
+    },
+    {
+      "id": "mv06-q3",
+      "type": "multiple-choice",
+      "prompt": "Somebody claims that $`f_x = y`$ and $`f_y = 2x`$. What's wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Slopes can't have letters in them"
+        },
+        {
+          "id": "B",
+          "text": "The mixed derivatives would be 1 and 2"
+        },
+        {
+          "id": "C",
+          "text": "$`f_x`$ has to have an x in it"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, the function is $`2xy`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV6: Slopes of slopes",
+      "explanation": "They'd have to be equal, so there's no such function."
+    },
+    {
+      "id": "mv06-q4",
+      "type": "multiple-choice",
+      "prompt": "At some place, $`f_{xx}`$ is negative. What does the cut along x look like there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes down to the right"
+        },
+        {
+          "id": "B",
+          "text": "It lies below the ground"
+        },
+        {
+          "id": "C",
+          "text": "It bends down, like a frown"
+        },
+        {
+          "id": "D",
+          "text": "It bends up, like a smile"
+        }
+      ],
+      "answer": "C",
+      "category": "MV6: Slopes of slopes",
+      "explanation": "The sign of the second derivative is about bending, not about slope or height."
+    },
+    {
+      "id": "mv07-q1",
+      "type": "multiple-choice",
+      "prompt": "Which three numbers do you need for the tangent plane at a given point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The three coordinates of the origin"
+        },
+        {
+          "id": "B",
+          "text": "The two slopes and the twist"
+        },
+        {
+          "id": "C",
+          "text": "The height and the two slopes"
+        },
+        {
+          "id": "D",
+          "text": "The heights at three corners"
+        }
+      ],
+      "answer": "C",
+      "category": "MV7: A plane that touches",
+      "explanation": "Start at the height, and add slope times way in both directions."
+    },
+    {
+      "id": "mv07-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the tangent plane at the top of a smooth hill look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stands upright"
+        },
+        {
+          "id": "B",
+          "text": "It's level"
+        },
+        {
+          "id": "C",
+          "text": "It runs through the origin"
+        },
+        {
+          "id": "D",
+          "text": "There's none at a top"
+        }
+      ],
+      "answer": "B",
+      "category": "MV7: A plane that touches",
+      "explanation": "Both slopes are 0 there."
+    },
+    {
+      "id": "mv07-q3",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`z = 5 + 2x(x - 1) + 4(y - 2)`$ a tangent plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number 5 must not be there"
+        },
+        {
+          "id": "B",
+          "text": "The slope still has the letter x in it"
+        },
+        {
+          "id": "C",
+          "text": "The minus signs have to be plus signs"
+        },
+        {
+          "id": "D",
+          "text": "It should have a z on the right side"
+        }
+      ],
+      "answer": "B",
+      "category": "MV7: A plane that touches",
+      "explanation": "Put the point into the slopes first. A plane has only numbers in front of the letters."
+    },
+    {
+      "id": "mv07-q4",
+      "type": "multiple-choice",
+      "prompt": "Which arrow is perpendicular to the surface $`z = f(x, y)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(f_x, f_y, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 1, f)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(x, y, z)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(f_x, f_y, -1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV7: A plane that touches",
+      "explanation": "These are the numbers in front of the letters, once everything is on one side."
+    },
+    {
+      "id": "mv08-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`df = f_x \\, dx + f_y \\, dy`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Small changes add up, each one with its slope"
+        },
+        {
+          "id": "B",
+          "text": "Both steps have to be equally long"
+        },
+        {
+          "id": "C",
+          "text": "The change is always larger than both steps"
+        },
+        {
+          "id": "D",
+          "text": "The slopes add up to 1"
+        }
+      ],
+      "answer": "A",
+      "category": "MV8: Good enough nearby",
+      "explanation": "It's the formula of the tangent plane, for small steps."
+    },
+    {
+      "id": "mv08-q2",
+      "type": "multiple-choice",
+      "prompt": "A length is 1% off and a width is 4% off. How much can the area be off?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 4%"
+        },
+        {
+          "id": "B",
+          "text": "About 2.5%"
+        },
+        {
+          "id": "C",
+          "text": "About 40%"
+        },
+        {
+          "id": "D",
+          "text": "About 5%"
+        }
+      ],
+      "answer": "D",
+      "category": "MV8: Good enough nearby",
+      "explanation": "In a product, the errors in percent add up."
+    },
+    {
+      "id": "mv08-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do you add errors without their signs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Errors can only make a result larger"
+        },
+        {
+          "id": "B",
+          "text": "In the worst case, both go in the same direction"
+        },
+        {
+          "id": "C",
+          "text": "Negative slopes don't exist"
+        },
+        {
+          "id": "D",
+          "text": "Then you don't need the slopes"
+        }
+      ],
+      "answer": "B",
+      "category": "MV8: Good enough nearby",
+      "explanation": "You want to know how bad it can get."
+    },
+    {
+      "id": "mv08-q4",
+      "type": "multiple-choice",
+      "prompt": "When is the tangent plane a poor stand-in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Far away from the point where it touches"
+        },
+        {
+          "id": "B",
+          "text": "Whenever the height is negative"
+        },
+        {
+          "id": "C",
+          "text": "If the two slopes are different"
+        },
+        {
+          "id": "D",
+          "text": "Close to the point where it touches"
+        }
+      ],
+      "answer": "A",
+      "category": "MV8: Good enough nearby",
+      "explanation": "The surface bends away, and the plane doesn't."
+    },
+    {
+      "id": "mv09-q1",
+      "type": "multiple-choice",
+      "prompt": "You zoom in on a point where a function is differentiable. What do you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same shape at every size"
+        },
+        {
+          "id": "B",
+          "text": "Something flatter and flatter"
+        },
+        {
+          "id": "C",
+          "text": "A tip that gets sharper"
+        },
+        {
+          "id": "D",
+          "text": "Two surfaces that cross"
+        }
+      ],
+      "answer": "B",
+      "category": "MV9: Smooth enough",
+      "explanation": "Close enough, the surface can't be told from its tangent plane."
+    },
+    {
+      "id": "mv09-q2",
+      "type": "multiple-choice",
+      "prompt": "Both partial derivatives exist at a point. Is there a tangent plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Not always, they only look in two directions"
+        },
+        {
+          "id": "B",
+          "text": "Yes, two directions are enough to make a plane"
+        },
+        {
+          "id": "C",
+          "text": "No, you need three of them"
+        },
+        {
+          "id": "D",
+          "text": "Yes, but it's always level"
+        }
+      ],
+      "answer": "A",
+      "category": "MV9: Smooth enough",
+      "explanation": "In between, the function can do something completely different."
+    },
+    {
+      "id": "mv09-q3",
+      "type": "multiple-choice",
+      "prompt": "Which test is almost always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The partial derivatives are continuous around the point"
+        },
+        {
+          "id": "B",
+          "text": "The function has a value at the point"
+        },
+        {
+          "id": "C",
+          "text": "The function is 0 along both axes"
+        },
+        {
+          "id": "D",
+          "text": "The two partial derivatives are equal"
+        }
+      ],
+      "answer": "A",
+      "category": "MV9: Smooth enough",
+      "explanation": "Then nothing can hide between the two directions."
+    },
+    {
+      "id": "mv09-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does the cone $`z = \\sqrt{x^2 + y^2}`$ have no tangent plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nowhere"
+        },
+        {
+          "id": "B",
+          "text": "Along the whole x-axis"
+        },
+        {
+          "id": "C",
+          "text": "Only at its tip"
+        },
+        {
+          "id": "D",
+          "text": "On the circle with the radius 1"
+        }
+      ],
+      "answer": "C",
+      "category": "MV9: Smooth enough",
+      "explanation": "Everywhere else, it's smooth."
+    },
+    {
+      "id": "mv10-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the direction of the gradient tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The steepest way up"
+        },
+        {
+          "id": "B",
+          "text": "The way to the highest point"
+        },
+        {
+          "id": "C",
+          "text": "The way along the level curve"
+        },
+        {
+          "id": "D",
+          "text": "The shortest way to the origin"
+        }
+      ],
+      "answer": "A",
+      "category": "MV10: The arrow uphill",
+      "explanation": "It only knows what's steepest right here, and not where the top is."
+    },
+    {
+      "id": "mv10-q2",
+      "type": "multiple-choice",
+      "prompt": "And what does its length tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How high you are at this point"
+        },
+        {
+          "id": "B",
+          "text": "How steep it is that way"
+        },
+        {
+          "id": "C",
+          "text": "How far it is to the top"
+        },
+        {
+          "id": "D",
+          "text": "How large the function is"
+        }
+      ],
+      "answer": "B",
+      "category": "MV10: The arrow uphill",
+      "explanation": "The slope in the direction of the gradient is $`|\\nabla f|`$."
+    },
+    {
+      "id": "mv10-q3",
+      "type": "multiple-choice",
+      "prompt": "Heat flows from warm to cold. Along which arrow?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\nabla T`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(T, T)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\nabla T`$"
+        },
+        {
+          "id": "D",
+          "text": "An arrow perpendicular to $`\\nabla T`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV10: The arrow uphill",
+      "explanation": "The gradient points to where it gets warmer, so heat goes against it."
+    },
+    {
+      "id": "mv10-q4",
+      "type": "multiple-choice",
+      "prompt": "What does it mean if the gradient is $`(0, 0)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ground is level at this point"
+        },
+        {
+          "id": "B",
+          "text": "You stand at the origin"
+        },
+        {
+          "id": "C",
+          "text": "The function is 0 everywhere"
+        },
+        {
+          "id": "D",
+          "text": "There's no function there"
+        }
+      ],
+      "answer": "A",
+      "category": "MV10: The arrow uphill",
+      "explanation": "It can be a peak, the bottom of a valley or a pass."
+    },
+    {
+      "id": "mv11-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the slope in a direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The gradient plus an arrow of length 1"
+        },
+        {
+          "id": "B",
+          "text": "The average of both partial derivatives"
+        },
+        {
+          "id": "C",
+          "text": "The gradient times an arrow of length 1"
+        },
+        {
+          "id": "D",
+          "text": "The length of the gradient times the way"
+        }
+      ],
+      "answer": "C",
+      "category": "MV11: Any direction you like",
+      "explanation": "It's a dot product."
+    },
+    {
+      "id": "mv11-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the arrow need the length 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Longer arrows don't have a direction"
+        },
+        {
+          "id": "B",
+          "text": "The dot product only works for 1"
+        },
+        {
+          "id": "C",
+          "text": "The slope is per unit of way"
+        },
+        {
+          "id": "D",
+          "text": "The gradient has the length 1, too"
+        }
+      ],
+      "answer": "C",
+      "category": "MV11: Any direction you like",
+      "explanation": "With an arrow twice as long, you'd get twice the number, but the ground is the same."
+    },
+    {
+      "id": "mv11-q3",
+      "type": "multiple-choice",
+      "prompt": "In which direction is the slope half as large as the steepest one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45° away from the gradient"
+        },
+        {
+          "id": "B",
+          "text": "30° away from the gradient"
+        },
+        {
+          "id": "C",
+          "text": "90° away from the gradient"
+        },
+        {
+          "id": "D",
+          "text": "60° away from the gradient"
+        }
+      ],
+      "answer": "D",
+      "category": "MV11: Any direction you like",
+      "explanation": "The cosine of 60° is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "mv11-q4",
+      "type": "multiple-choice",
+      "prompt": "The slope toward the north-east is 3. What is it toward the south-west?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "-3"
+        }
+      ],
+      "answer": "D",
+      "category": "MV11: Any direction you like",
+      "explanation": "The opposite direction turns the sign around."
+    },
+    {
+      "id": "mv12-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the angle between the gradient and the level curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "90°"
+        },
+        {
+          "id": "B",
+          "text": "0°"
+        },
+        {
+          "id": "C",
+          "text": "45°"
+        },
+        {
+          "id": "D",
+          "text": "It's different at each point"
+        }
+      ],
+      "answer": "A",
+      "category": "MV12: Square on the level curve",
+      "explanation": "Along the curve, the slope is 0, so the dot product is 0."
+    },
+    {
+      "id": "mv12-q2",
+      "type": "multiple-choice",
+      "prompt": "The gradient of a curve's function at a point is $`(3, 5)`$. How does the tangent there start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5x + 3y = \\ldots`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5x - 3y = \\ldots`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x + 5y = \\ldots`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\frac{3}{5}x + \\ldots`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV12: Square on the level curve",
+      "explanation": "The gradient is perpendicular to the tangent, so its numbers go in front of x and y."
+    },
+    {
+      "id": "mv12-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do you use a function of three letters for a sphere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sphere is one of its level surfaces"
+        },
+        {
+          "id": "B",
+          "text": "A sphere has three axes of symmetry"
+        },
+        {
+          "id": "C",
+          "text": "The formula for its volume has a power of 3"
+        },
+        {
+          "id": "D",
+          "text": "Its graph needs three pictures"
+        }
+      ],
+      "answer": "A",
+      "category": "MV12: Square on the level curve",
+      "explanation": "All the points with $`x^2 + y^2 + z^2 = 9`$ have the same value."
+    },
+    {
+      "id": "mv12-q4",
+      "type": "multiple-choice",
+      "prompt": "Which arrow is perpendicular to a sphere around the origin, at a point P?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The arrow from P straight up"
+        },
+        {
+          "id": "B",
+          "text": "The arrow from P along the equator"
+        },
+        {
+          "id": "C",
+          "text": "None, a sphere is round"
+        },
+        {
+          "id": "D",
+          "text": "The arrow from the origin to P"
+        }
+      ],
+      "answer": "D",
+      "category": "MV12: Square on the level curve",
+      "explanation": "The gradient is twice this arrow."
+    },
+    {
+      "id": "mv13-q1",
+      "type": "multiple-choice",
+      "prompt": "z depends on x and y, and both depend on t. How do you get the derivative for t?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply along each way, then add"
+        },
+        {
+          "id": "B",
+          "text": "Add along each way, then multiply"
+        },
+        {
+          "id": "C",
+          "text": "Take only the shorter way"
+        },
+        {
+          "id": "D",
+          "text": "Multiply all four derivatives"
+        }
+      ],
+      "answer": "A",
+      "category": "MV13: Every way counts",
+      "explanation": "Each way brings its share of the change."
+    },
+    {
+      "id": "mv13-q2",
+      "type": "multiple-choice",
+      "prompt": "The chain rule along a path is a dot product. Of which two arrows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The gradient and the velocity"
+        },
+        {
+          "id": "B",
+          "text": "The position and the velocity"
+        },
+        {
+          "id": "C",
+          "text": "The gradient and the position"
+        },
+        {
+          "id": "D",
+          "text": "The velocity and the acceleration"
+        }
+      ],
+      "answer": "A",
+      "category": "MV13: Every way counts",
+      "explanation": "$`\\frac{dz}{dt} = \\nabla f \\cdot \\vec{v}`$"
+    },
+    {
+      "id": "mv13-q3",
+      "type": "multiple-choice",
+      "prompt": "You walk along a level curve. What's the derivative of your height for the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "Your speed"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "The length of the gradient"
+        }
+      ],
+      "answer": "C",
+      "category": "MV13: Every way counts",
+      "explanation": "The height never changes there."
+    },
+    {
+      "id": "mv13-q4",
+      "type": "multiple-choice",
+      "prompt": "x and y depend on s and t. How many derivatives does z have at the bottom of the tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One, for both of them together"
+        },
+        {
+          "id": "B",
+          "text": "Four, one for each branch"
+        },
+        {
+          "id": "C",
+          "text": "None, because there's no single way"
+        },
+        {
+          "id": "D",
+          "text": "Two, one for s and one for t"
+        }
+      ],
+      "answer": "D",
+      "category": "MV13: Every way counts",
+      "explanation": "Each of the two is a sum over its own ways."
+    },
+    {
+      "id": "mv14-q1",
+      "type": "multiple-choice",
+      "prompt": "An equation ties z to x. Why does the slope have a minus sign?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "z has to push back what x changes"
+        },
+        {
+          "id": "B",
+          "text": "z always gets smaller"
+        },
+        {
+          "id": "C",
+          "text": "The equation is always negative"
+        },
+        {
+          "id": "D",
+          "text": "It's only there for spheres"
+        }
+      ],
+      "answer": "A",
+      "category": "MV14: Tied together",
+      "explanation": "The left side stays 0, so the two changes cancel each other."
+    },
+    {
+      "id": "mv14-q2",
+      "type": "multiple-choice",
+      "prompt": "When does $`-\\frac{F_x}{F_z}`$ not work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`F_x = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "If $`F_z = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "If there are three letters"
+        },
+        {
+          "id": "D",
+          "text": "If you can't solve the equation for z"
+        }
+      ],
+      "answer": "B",
+      "category": "MV14: Tied together",
+      "explanation": "You'd divide by 0. The surface goes straight up there."
+    },
+    {
+      "id": "mv14-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\frac{\\partial p}{\\partial V} \\cdot \\frac{\\partial V}{\\partial T} \\cdot \\frac{\\partial T}{\\partial p}`$ not 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The gas gets lost on the way"
+        },
+        {
+          "id": "B",
+          "text": "In each of them, another letter stands still"
+        },
+        {
+          "id": "C",
+          "text": "The order of the letters is wrong"
+        },
+        {
+          "id": "D",
+          "text": "Partial derivatives are always negative"
+        }
+      ],
+      "answer": "B",
+      "category": "MV14: Tied together",
+      "explanation": "Round letters can't be canceled. The product is $`-1`$."
+    },
+    {
+      "id": "mv14-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you need to find the slope of a curve from its equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The equation, solved for y"
+        },
+        {
+          "id": "B",
+          "text": "At least three points of the curve"
+        },
+        {
+          "id": "C",
+          "text": "Two partial derivatives and one fraction"
+        },
+        {
+          "id": "D",
+          "text": "A second equation with x and y"
+        }
+      ],
+      "answer": "C",
+      "category": "MV14: Tied together",
+      "explanation": "It's $`-\\frac{F_x}{F_y}`$."
+    },
+    {
+      "id": "mv15-q1",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't the gradient always point to the top of the hill?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only knows the ground right where you are"
+        },
+        {
+          "id": "B",
+          "text": "It points to the lowest place instead"
+        },
+        {
+          "id": "C",
+          "text": "It points along the level curve"
+        },
+        {
+          "id": "D",
+          "text": "It's always one step too late"
+        }
+      ],
+      "answer": "A",
+      "category": "MV15: A walk on the mountain",
+      "explanation": "On a round hill it does, but on a long one it doesn't."
+    },
+    {
+      "id": "mv15-q2",
+      "type": "multiple-choice",
+      "prompt": "You need the height of a place close to a point where you know everything. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tangent plane"
+        },
+        {
+          "id": "B",
+          "text": "The level curve"
+        },
+        {
+          "id": "C",
+          "text": "The domain"
+        },
+        {
+          "id": "D",
+          "text": "The mixed derivative"
+        }
+      ],
+      "answer": "A",
+      "category": "MV15: A walk on the mountain",
+      "explanation": "Start at the known height, and add slope times way."
+    },
+    {
+      "id": "mv15-q3",
+      "type": "multiple-choice",
+      "prompt": "What does gradient descent do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It jumps to the lowest point at once"
+        },
+        {
+          "id": "B",
+          "text": "It walks along a level curve"
+        },
+        {
+          "id": "C",
+          "text": "It takes small steps against the gradient"
+        },
+        {
+          "id": "D",
+          "text": "It adds up all the slopes"
+        }
+      ],
+      "answer": "C",
+      "category": "MV15: A walk on the mountain",
+      "explanation": "After each step, it feels for the steepest way down again."
+    },
+    {
+      "id": "mv15-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens if the steps of gradient descent are too large?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You always stop halfway"
+        },
+        {
+          "id": "B",
+          "text": "You can jump across the valley"
+        },
+        {
+          "id": "C",
+          "text": "You arrive exactly at the bottom"
+        },
+        {
+          "id": "D",
+          "text": "You walk along a level curve"
+        }
+      ],
+      "answer": "B",
+      "category": "MV15: A walk on the mountain",
+      "explanation": "You may end up higher than before."
+    }
+  ]
+}

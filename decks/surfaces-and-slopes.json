@@ -1,0 +1,697 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "surfaces-and-slopes",
+  "title": "Surfaces and slopes",
+  "description": "Functions of two and three letters: cuts and level curves, limits, partial derivatives, tangent planes, the gradient, slopes in every direction, and the chain rule. You type every answer.",
+  "tags": [
+    "multivariable-calculus"
+  ],
+  "questions": [
+    {
+      "id": "val-put",
+      "type": "command",
+      "prompt": "$`f(x, y) = x^2 - 3xy`$. What's $`f(2, -1)`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Values and shapes",
+      "difficulty": "entry",
+      "explanation": "$`4 - 3 \\cdot 2 \\cdot (-1) = 4 + 6`$"
+    },
+    {
+      "id": "val-body",
+      "type": "command",
+      "prompt": "The surface of the skin in m² is about $`\\sqrt{\\frac{h \\cdot m}{3600}}`$, with the height in cm and the mass in kg. How much is it for 160 cm and 90 kg?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Values and shapes",
+      "difficulty": "entry",
+      "explanation": "$`160 \\cdot 90 = 14400`$, and a 3600th of it is 4."
+    },
+    {
+      "id": "val-disk",
+      "type": "command",
+      "prompt": "$`f(x, y) = \\sqrt{25 - x^2 - y^2}`$ only works on a disk. What's its radius?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Values and shapes",
+      "difficulty": "entry",
+      "explanation": "Nothing negative is allowed below the root: $`x^2 + y^2 \\le 25`$"
+    },
+    {
+      "id": "val-saddle",
+      "type": "command",
+      "prompt": "What's the name of the surface $`z = x^2 - 4y^2`$? One word.",
+      "accept": [
+        "saddle",
+        "a saddle",
+        "saddle surface"
+      ],
+      "category": "Values and shapes",
+      "difficulty": "entry",
+      "explanation": "It opens up along one axis, and down along the other one."
+    },
+    {
+      "id": "val-lowest",
+      "type": "command",
+      "prompt": "Above which point is the lowest point of $`z = (x - 4)^2 + 3(y + 2)^2`$? Write $`(x, y)`$.",
+      "accept": [
+        "(4, -2)"
+      ],
+      "match": "math",
+      "category": "Values and shapes",
+      "difficulty": "entry",
+      "explanation": "Both squares have to be 0."
+    },
+    {
+      "id": "val-top",
+      "type": "command",
+      "prompt": "How high is the highest point of $`z = 7 - x^2 - y^2 + 2x`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Values and shapes",
+      "difficulty": "intermediate",
+      "explanation": "It's $`8 - (x - 1)^2 - y^2`$."
+    },
+    {
+      "id": "cut-x",
+      "type": "command",
+      "prompt": "You cut $`z = x^2y - y^3`$ at $`x = 3`$. Which curve do you see? Write z = …",
+      "accept": [
+        "z = 9y - y^3"
+      ],
+      "match": "math",
+      "category": "Cuts and level curves",
+      "difficulty": "entry",
+      "explanation": "Put in 3 for $`x`$."
+    },
+    {
+      "id": "cut-line",
+      "type": "command",
+      "prompt": "You walk over $`z = xy`$ along the line $`y = 2x`$. How high are you at $`x`$? Write z = …",
+      "accept": [
+        "z = 2x^2"
+      ],
+      "match": "math",
+      "category": "Cuts and level curves",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`2x`$ for $`y`$."
+    },
+    {
+      "id": "cut-circle",
+      "type": "command",
+      "prompt": "A sphere has the equation $`x^2 + y^2 + z^2 = 100`$. You cut it at $`z = 6`$. What's the radius of the circle?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Cuts and level curves",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 100 - 36`$"
+    },
+    {
+      "id": "map-height",
+      "type": "command",
+      "prompt": "Which height does the level curve of $`f = x^2 + 2y^2`$ through $`(3, 1)`$ have?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Cuts and level curves",
+      "difficulty": "entry",
+      "explanation": "$`9 + 2`$"
+    },
+    {
+      "id": "map-between",
+      "type": "command",
+      "prompt": "On a map, the lines are 20 m of height apart. From the lake to the hut, you cross 7 lines, always uphill. The lake is on a line, and so is the hut, on the 7th one. How many meters higher is the hut?",
+      "accept": [
+        "140"
+      ],
+      "match": "math",
+      "category": "Cuts and level curves",
+      "difficulty": "entry",
+      "explanation": "$`7 \\cdot 20`$"
+    },
+    {
+      "id": "map-pass",
+      "type": "command",
+      "prompt": "At which height do two level curves of $`f = x^2 - y^2 + 5`$ cross?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Cuts and level curves",
+      "difficulty": "intermediate",
+      "explanation": "They cross at the pass, above the origin."
+    },
+    {
+      "id": "lim-put",
+      "type": "command",
+      "prompt": "Which number does $`\\frac{x + y}{x - y}`$ go to for $`(x, y) \\to (3, 1)`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "entry",
+      "explanation": "Nothing is in the way, so put in the numbers."
+    },
+    {
+      "id": "lim-line",
+      "type": "command",
+      "prompt": "Which number does $`\\frac{2xy}{x^2 + y^2}`$ go to if you walk to the origin along $`y = 3x`$?",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6x^2}{10x^2}`$"
+    },
+    {
+      "id": "lim-polar",
+      "type": "command",
+      "prompt": "Which number does $`\\frac{x^3 + y^3}{x^2 + y^2}`$ go to for $`(x, y) \\to (0, 0)`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "intermediate",
+      "explanation": "In polar coordinates, it's $`r(\\cos^3\\theta + \\sin^3\\theta)`$, and $`r`$ goes to 0."
+    },
+    {
+      "id": "lim-inside",
+      "type": "command",
+      "prompt": "Which number does $`\\frac{\\sin(x^2 + y^2)}{x^2 + y^2}`$ go to for $`(x, y) \\to (0, 0)`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Limits",
+      "difficulty": "advanced",
+      "explanation": "With $`u = x^2 + y^2`$, it's $`\\frac{\\sin u}{u}`$."
+    },
+    {
+      "id": "par-one",
+      "type": "command",
+      "prompt": "$`f = x^4y^2`$. What's $`f_x`$?",
+      "accept": [
+        "4x^3y^2"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`y^2`$ is a number in front."
+    },
+    {
+      "id": "par-two",
+      "type": "command",
+      "prompt": "$`f = x^3 - 5y^2 + 7xy`$. What's $`f_y`$?",
+      "accept": [
+        "7x - 10y"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`x^3`$ has no $`y`$ in it, so it disappears."
+    },
+    {
+      "id": "par-exp",
+      "type": "command",
+      "prompt": "$`f = e^{xy}`$. What's $`f_x`$?",
+      "accept": [
+        "y*e^(x*y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The inside gives the factor $`y`$."
+    },
+    {
+      "id": "par-ln",
+      "type": "command",
+      "prompt": "$`f = \\ln(x^2 + 3y)`$. What's $`f_y`$?",
+      "accept": [
+        "3/(x^2 + 3y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "One over the inside, times the derivative of the inside."
+    },
+    {
+      "id": "par-quot",
+      "type": "command",
+      "prompt": "$`f = \\frac{x}{y}`$. What's $`f_y(6, 2)`$?",
+      "accept": [
+        "-3/2"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_y = -\\frac{x}{y^2}`$"
+    },
+    {
+      "id": "par-dist",
+      "type": "command",
+      "prompt": "$`f = \\sqrt{x^2 + y^2}`$. What's $`f_x(3, 4)`$?",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = \\frac{x}{\\sqrt{x^2 + y^2}}`$"
+    },
+    {
+      "id": "par-cone",
+      "type": "command",
+      "prompt": "The volume of a cylinder is $`V = \\pi r^2 h`$. How many times $`\\pi`$ is the slope of $`V`$ for $`h`$ at $`r = 5`$?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`V_h = \\pi r^2`$"
+    },
+    {
+      "id": "par-wind",
+      "type": "command",
+      "prompt": "It's 10 degrees warmer for each 100 km to the south, and it doesn't change from west to east. $`x`$ points to the east and $`y`$ to the north, both in km. What's $`T_y`$, in degrees per km?",
+      "accept": [
+        "-0.1"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "To the north, it gets colder."
+    },
+    {
+      "id": "sec-mixed",
+      "type": "command",
+      "prompt": "$`f = x^3y^2`$. What's $`f_{xy}`$?",
+      "accept": [
+        "6x^2y"
+      ],
+      "match": "math",
+      "category": "Second derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = 3x^2y^2`$, and then the derivative for $`y`$."
+    },
+    {
+      "id": "sec-xx",
+      "type": "command",
+      "prompt": "$`f = x^3y^2 + 5x`$. What's $`f_{xx}`$?",
+      "accept": [
+        "6xy^2"
+      ],
+      "match": "math",
+      "category": "Second derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = 3x^2y^2 + 5`$"
+    },
+    {
+      "id": "sec-same",
+      "type": "command",
+      "prompt": "$`f_x = 6xy + 4y`$ and $`f_y = 3x^2 + kx`$. Which number has to be $`k`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Second derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xy} = 6x + 4`$ and $`f_{yx} = 6x + k`$"
+    },
+    {
+      "id": "sec-wave",
+      "type": "command",
+      "prompt": "$`f = y\\sin x`$. What's $`f_{xx}`$?",
+      "accept": [
+        "-y*sin(x)"
+      ],
+      "match": "math",
+      "category": "Second derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The sine becomes the cosine, and then the negative sine."
+    },
+    {
+      "id": "sec-many",
+      "type": "command",
+      "prompt": "A function has three letters. How many second derivatives does it have if you count $`f_{xy}`$ and $`f_{yx}`$ only once?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Second derivatives",
+      "difficulty": "intermediate",
+      "explanation": "Three pure ones, and three mixed ones."
+    },
+    {
+      "id": "tan-saddle",
+      "type": "command",
+      "prompt": "Which plane touches $`z = x^2 - y^2`$ above $`(2, 1)`$? Write z = …",
+      "accept": [
+        "z = 4x - 2y - 3"
+      ],
+      "match": "math",
+      "category": "Tangent planes",
+      "difficulty": "intermediate",
+      "explanation": "The height is 3, and the slopes are 4 and $`-2`$."
+    },
+    {
+      "id": "tan-given",
+      "type": "command",
+      "prompt": "$`f(0, 0) = 6`$, $`f_x(0, 0) = -2`$ and $`f_y(0, 0) = 5`$. What's the tangent plane above the origin? Write z = …",
+      "accept": [
+        "z = 6 - 2x + 5y"
+      ],
+      "match": "math",
+      "category": "Tangent planes",
+      "difficulty": "entry",
+      "explanation": "Height plus slope times way."
+    },
+    {
+      "id": "tan-top",
+      "type": "command",
+      "prompt": "Which plane touches $`z = 10 - x^2 - y^2`$ at its top? Write z = …",
+      "accept": [
+        "z = 10"
+      ],
+      "match": "math",
+      "category": "Tangent planes",
+      "difficulty": "entry",
+      "explanation": "Both slopes are 0 there."
+    },
+    {
+      "id": "tan-exp",
+      "type": "command",
+      "prompt": "Which plane touches $`z = e^{x + 2y}`$ above the origin? Write z = …",
+      "accept": [
+        "z = 1 + x + 2y"
+      ],
+      "match": "math",
+      "category": "Tangent planes",
+      "difficulty": "intermediate",
+      "explanation": "The height is 1, and the slopes are 1 and 2."
+    },
+    {
+      "id": "near-value",
+      "type": "command",
+      "prompt": "$`f(5, 3) = 20`$, $`f_x(5, 3) = 4`$ and $`f_y(5, 3) = -2`$. About how large is $`f(5.1, 3.2)`$?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Close by",
+      "difficulty": "entry",
+      "explanation": "$`20 + 4 \\cdot 0.1 - 2 \\cdot 0.2 = 20`$. Both changes cancel each other."
+    },
+    {
+      "id": "near-root",
+      "type": "command",
+      "prompt": "Use the tangent plane of $`\\sqrt{x^2 + y^2}`$ at $`(3, 4)`$. About how long is the diagonal of a 3.05 by 4.1 rectangle?",
+      "accept": [
+        "5.11"
+      ],
+      "match": "math",
+      "category": "Close by",
+      "difficulty": "intermediate",
+      "explanation": "$`5 + 0.6 \\cdot 0.05 + 0.8 \\cdot 0.1`$"
+    },
+    {
+      "id": "near-area",
+      "type": "command",
+      "prompt": "A field is 80 m by 50 m, and each side can be off by 0.5 m. By about how many m² can the area be off, at worst?",
+      "accept": [
+        "65"
+      ],
+      "match": "math",
+      "category": "Close by",
+      "difficulty": "intermediate",
+      "explanation": "$`50 \\cdot 0.5 + 80 \\cdot 0.5`$"
+    },
+    {
+      "id": "near-percent",
+      "type": "command",
+      "prompt": "The radius of a cylinder is known to 2%, and its height to 1%. To how many percent do you know the volume, at worst?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Close by",
+      "difficulty": "intermediate",
+      "explanation": "The radius counts twice: $`2 \\cdot 2 + 1`$"
+    },
+    {
+      "id": "grad-at",
+      "type": "command",
+      "prompt": "$`f = x^2y`$. What's the gradient at $`(3, 2)`$?",
+      "accept": [
+        "(12, 9)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`(2xy, x^2)`$"
+    },
+    {
+      "id": "grad-three",
+      "type": "command",
+      "prompt": "$`f = x^2 + yz`$. What's the gradient at $`(1, 4, -2)`$?",
+      "accept": [
+        "(2, -2, 4)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`(2x, z, y)`$"
+    },
+    {
+      "id": "grad-long",
+      "type": "command",
+      "prompt": "How large is the steepest slope of $`f = 5x - 12y`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{25 + 144}`$"
+    },
+    {
+      "id": "grad-cool",
+      "type": "command",
+      "prompt": "The temperature is $`T = x^2 + 4y^2`$. At $`(2, 1)`$, heat flows along $`-\\nabla T`$. Which arrow is that?",
+      "accept": [
+        "(-4, -8)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla T = (2x, 8y) = (4, 8)`$"
+    },
+    {
+      "id": "grad-zero",
+      "type": "command",
+      "prompt": "At which point is the gradient of $`x^2 + xy + y^2 - 3x`$ zero?",
+      "accept": [
+        "(2, -1)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + y = 3`$ and $`x + 2y = 0`$"
+    },
+    {
+      "id": "way-first",
+      "type": "command",
+      "prompt": "The gradient is $`(10, 5)`$. How steep is it in the direction $`(4, 3)`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Any direction",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{40 + 15}{5}`$"
+    },
+    {
+      "id": "way-point",
+      "type": "command",
+      "prompt": "$`f = xy^2`$. How steep is it at $`(1, 2)`$ in the direction $`(3, -4)`$?",
+      "accept": [
+        "-4/5"
+      ],
+      "match": "math",
+      "category": "Any direction",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(4, 4)`$, so it's $`\\frac{12 - 16}{5}`$."
+    },
+    {
+      "id": "way-angle",
+      "type": "command",
+      "prompt": "The gradient is 18 long. How steep is it in a direction that's 60° away from it?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Any direction",
+      "difficulty": "entry",
+      "explanation": "$`18 \\cdot \\cos 60°`$"
+    },
+    {
+      "id": "way-space",
+      "type": "command",
+      "prompt": "$`f = x + y^2 + z^2`$. How steep is it at $`(0, 1, 1)`$ in the direction $`(2, 1, 2)`$?",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "category": "Any direction",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(1, 2, 2)`$, and the direction is 3 long."
+    },
+    {
+      "id": "way-level",
+      "type": "command",
+      "prompt": "The gradient is $`(6, 4)`$. In which direction $`(2, k)`$ does the ground stay level? What's $`k`$?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Any direction",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + 4k = 0`$"
+    },
+    {
+      "id": "lev-ellipse",
+      "type": "command",
+      "prompt": "Which line touches $`x^2 + 3y^2 = 12`$ at $`(3, 1)`$?",
+      "accept": [
+        "x + y = 4"
+      ],
+      "match": "math",
+      "category": "Tangents from the gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(6, 6)`$, so $`(1, 1)`$ is enough."
+    },
+    {
+      "id": "lev-curve",
+      "type": "command",
+      "prompt": "Which line touches $`x^3 + y^3 = 9`$ at $`(1, 2)`$?",
+      "accept": [
+        "x + 4y = 9"
+      ],
+      "match": "math",
+      "category": "Tangents from the gradient",
+      "difficulty": "advanced",
+      "explanation": "The gradient is $`(3, 12)`$, so $`(1, 4)`$ is enough."
+    },
+    {
+      "id": "lev-ball",
+      "type": "command",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 49`$ at $`(2, 3, 6)`$?",
+      "accept": [
+        "2x + 3y + 6z = 49"
+      ],
+      "match": "math",
+      "category": "Tangents from the gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it."
+    },
+    {
+      "id": "lev-bowl",
+      "type": "command",
+      "prompt": "Which plane touches $`x^2 + y^2 - z = 0`$ at $`(1, 1, 2)`$?",
+      "accept": [
+        "2x + 2y - z = 2"
+      ],
+      "match": "math",
+      "category": "Tangents from the gradient",
+      "difficulty": "advanced",
+      "explanation": "The gradient is $`(2x, 2y, -1)`$."
+    },
+    {
+      "id": "chain-walk",
+      "type": "command",
+      "prompt": "$`f_x = 5`$, $`f_y = -3`$, $`x'(t) = 2`$ and $`y'(t) = 4`$. How fast does $`f`$ change?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Chain rule and equations",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 2 - 3 \\cdot 4`$"
+    },
+    {
+      "id": "chain-path",
+      "type": "command",
+      "prompt": "$`z = xy^2`$ with $`x = t`$ and $`y = e^t`$. What's $`\\frac{dz}{dt}`$?",
+      "accept": [
+        "(2t + 1)*e^(2t)"
+      ],
+      "match": "math",
+      "category": "Chain rule and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`e^{2t} \\cdot 1 + 2te^t \\cdot e^t`$"
+    },
+    {
+      "id": "chain-box",
+      "type": "command",
+      "prompt": "A box is 2 m by 3 m by 4 m. Each side grows by 10 cm per hour. By how many m³ per hour does its volume grow right now?",
+      "accept": [
+        "2.6"
+      ],
+      "match": "math",
+      "category": "Chain rule and equations",
+      "difficulty": "advanced",
+      "explanation": "$`(3 \\cdot 4 + 2 \\cdot 4 + 2 \\cdot 3) \\cdot 0.1`$"
+    },
+    {
+      "id": "chain-ways",
+      "type": "command",
+      "prompt": "$`w`$ depends on $`x`$, $`y`$ and $`z`$, and each of these depends on $`s`$ and $`t`$. How many products do you add for $`w_s`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Chain rule and equations",
+      "difficulty": "entry",
+      "explanation": "One way over each of the three letters in the middle."
+    },
+    {
+      "id": "tied-curve",
+      "type": "command",
+      "prompt": "How steep is the curve $`x^2y + y^3 = 10`$ at $`(1, 2)`$?",
+      "accept": [
+        "-4/13"
+      ],
+      "match": "math",
+      "category": "Chain rule and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = 2xy = 4`$ and $`F_y = x^2 + 3y^2 = 13`$"
+    },
+    {
+      "id": "tied-three",
+      "type": "command",
+      "prompt": "$`xy + yz + zx = 11`$. What's $`\\frac{\\partial z}{\\partial x}`$ at $`(1, 2, 3)`$?",
+      "accept": [
+        "-5/3"
+      ],
+      "match": "math",
+      "category": "Chain rule and equations",
+      "difficulty": "advanced",
+      "explanation": "$`-\\frac{y + z}{x + y}`$"
+    }
+  ]
+}

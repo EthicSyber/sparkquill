@@ -166988,9 +166988,5776 @@
       "explanation": "1% of 1000 is 10, so divide 7 by 10."
     },
     {
-      "id": "angle-letter-t-9e3908ae",
+      "id": "srf-value-t-9e3908ae",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 7x - 17`$",
+      "prompt": "$`f(x, y) = -3x^2 + 3xy + 2y`$. What's $`f(-1, 2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$ and $`2`$ for $`y`$: $`-3 - 6 + 4 = -5`$."
+    },
+    {
+      "id": "srf-value-t-3c70825f",
+      "type": "command",
+      "prompt": "$`f(x, y) = x^2 - xy - 3y`$. What's $`f(1, 4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`1`$ in for $`x`$ and $`4`$ for $`y`$: $`1 - 4 - 12 = -15`$."
+    },
+    {
+      "id": "srf-value-t-daa7fc10",
+      "type": "command",
+      "prompt": "$`f(x, y) = 2x^2 - 2xy + 4y`$. What's $`f(-1, -1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$ and $`-1`$ for $`y`$: $`2 - 2 - 4 = -4`$."
+    },
+    {
+      "id": "srf-value-t-78df75c1",
+      "type": "command",
+      "prompt": "$`f(x, y) = 2x^2 + 2xy - 6y`$. What's $`f(-1, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$ and $`-3`$ for $`y`$: $`2 + 6 + 18 = 26`$."
+    },
+    {
+      "id": "srf-value-c-9e3908ae",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^2 + 3xy + 2y`$. What's $`f(-1, 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$ and $`2`$ for $`y`$: $`-3 - 6 + 4 = -5`$."
+    },
+    {
+      "id": "srf-value-c-3c70825f",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = x^2 - xy - 3y`$. What's $`f(1, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`1`$ in for $`x`$ and $`4`$ for $`y`$: $`1 - 4 - 12 = -15`$."
+    },
+    {
+      "id": "srf-value-c-daa7fc10",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 2x^2 - 2xy + 4y`$. What's $`f(-1, -1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$ and $`-1`$ for $`y`$: $`2 - 2 - 4 = -4`$."
+    },
+    {
+      "id": "srf-value-c-78df75c1",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 2x^2 + 2xy - 6y`$. What's $`f(-1, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$ and $`-3`$ for $`y`$: $`2 + 6 + 18 = 26`$."
+    },
+    {
+      "id": "srf-middle-t-9e39090f",
+      "type": "command",
+      "prompt": "Above which point does $`z = (x - 4)^2 + (y + 1)^2 + 2`$ have its lowest point? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(4, -1)"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is 2."
+    },
+    {
+      "id": "srf-middle-t-3c7082c0",
+      "type": "command",
+      "prompt": "Above which point does $`z = (x - 4)^2 + (y + 5)^2 + 7`$ have its lowest point? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(4, -5)"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is 7."
+    },
+    {
+      "id": "srf-middle-t-daa7fc71",
+      "type": "command",
+      "prompt": "Above which point does $`z = (x + 5)^2 + (y + 6)^2 + 3`$ have its lowest point? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-5, -6)"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is 3."
+    },
+    {
+      "id": "srf-middle-t-78df7622",
+      "type": "command",
+      "prompt": "Above which point does $`z = -8 - (x + 3)^2 - (y + 4)^2`$ have its highest point? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, -4)"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is -8."
+    },
+    {
+      "id": "srf-middle-c-9e39090f",
+      "type": "multiple-choice",
+      "prompt": "Above which point does $`z = (x - 4)^2 + (y + 1)^2 + 2`$ have its lowest point? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-1, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, 1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is 2."
+    },
+    {
+      "id": "srf-middle-c-3c7082c0",
+      "type": "multiple-choice",
+      "prompt": "Above which point does $`z = (x - 4)^2 + (y + 5)^2 + 7`$ have its lowest point? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, -5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, -5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 5)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is 7."
+    },
+    {
+      "id": "srf-middle-c-daa7fc71",
+      "type": "multiple-choice",
+      "prompt": "Above which point does $`z = (x + 5)^2 + (y + 6)^2 + 3`$ have its lowest point? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, -6)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is 3."
+    },
+    {
+      "id": "srf-middle-c-78df7622",
+      "type": "multiple-choice",
+      "prompt": "Above which point does $`z = -8 - (x + 3)^2 - (y + 4)^2`$ have its highest point? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, -3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-3, -4)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There, both squares are 0. The height is -8."
+    },
+    {
+      "id": "srf-cut-t-9e390970",
+      "type": "command",
+      "prompt": "You cut $`z = -2x^2 + xy + 3y^2`$ at $`x = -1`$. Which curve do you see?",
+      "shell": "answer>",
+      "accept": [
+        "z = 3y^2 - y - 2"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-cut-t-3c708321",
+      "type": "command",
+      "prompt": "You cut $`z = x^2 - xy - 2y^2`$ at $`x = -3`$. Which curve do you see?",
+      "shell": "answer>",
+      "accept": [
+        "z = -2y^2 + 3y + 9"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-3`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-cut-t-daa7fcd2",
+      "type": "command",
+      "prompt": "You cut $`z = 4x^2 - xy - 4y^2`$ at $`x = -2`$. Which curve do you see?",
+      "shell": "answer>",
+      "accept": [
+        "z = -4y^2 + 2y + 16"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-2`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-cut-t-78df7683",
+      "type": "command",
+      "prompt": "You cut $`z = -4x^2 - xy - 3y^2`$ at $`x = -2`$. Which curve do you see?",
+      "shell": "answer>",
+      "accept": [
+        "z = -3y^2 + 2y - 16"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-2`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-cut-c-9e390970",
+      "type": "multiple-choice",
+      "prompt": "You cut $`z = -2x^2 + xy + 3y^2`$ at $`x = -1`$. Which curve do you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = 3y^2 - y + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = 3y^2 + y - 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = 3y^2 - y - 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = 3y^2 - 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-1`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-cut-c-3c708321",
+      "type": "multiple-choice",
+      "prompt": "You cut $`z = x^2 - xy - 2y^2`$ at $`x = -3`$. Which curve do you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = -2y^2 + 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = -2y^2 - 3y + 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = -2y^2 + 3y - 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = -2y^2 + 3y + 9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-3`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-cut-c-daa7fcd2",
+      "type": "multiple-choice",
+      "prompt": "You cut $`z = 4x^2 - xy - 4y^2`$ at $`x = -2`$. Which curve do you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = -4y^2 + 2y - 16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = -4y^2 + 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = -4y^2 + 2y + 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = -4y^2 - y + 16`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-2`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-cut-c-78df7683",
+      "type": "multiple-choice",
+      "prompt": "You cut $`z = -4x^2 - xy - 3y^2`$ at $`x = -2`$. Which curve do you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = -3y^2 + 2y - 16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = -3y^2 + 2y + 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = -3y^2 - 2y - 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = -3y^2 - 16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "Put $`-2`$ in for $`x`$. Only $`y`$ and $`z`$ are left."
+    },
+    {
+      "id": "srf-ring-t-9e3909d1",
+      "type": "command",
+      "prompt": "The level curve of $`z = x^2 + y^2 + 39`$ at the height $`55`$ is a circle. What's its radius?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 16`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-ring-t-3c708382",
+      "type": "command",
+      "prompt": "The level curve of $`z = x^2 + y^2 + 26`$ at the height $`75`$ is a circle. What's its radius?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 49`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-ring-t-daa7fd33",
+      "type": "command",
+      "prompt": "The level curve of $`z = 27 - x^2 - y^2`$ at the height $`2`$ is a circle. What's its radius?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 25`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-ring-t-78df76e4",
+      "type": "command",
+      "prompt": "The level curve of $`z = 4 - x^2 - y^2`$ at the height $`0`$ is a circle. What's its radius?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 4`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-ring-c-9e3909d1",
+      "type": "multiple-choice",
+      "prompt": "The level curve of $`z = x^2 + y^2 + 39`$ at the height $`55`$ is a circle. What's its radius?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 16`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-ring-c-3c708382",
+      "type": "multiple-choice",
+      "prompt": "The level curve of $`z = x^2 + y^2 + 26`$ at the height $`75`$ is a circle. What's its radius?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`75`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 49`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-ring-c-daa7fd33",
+      "type": "multiple-choice",
+      "prompt": "The level curve of $`z = 27 - x^2 - y^2`$ at the height $`2`$ is a circle. What's its radius?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 25`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-ring-c-78df76e4",
+      "type": "multiple-choice",
+      "prompt": "The level curve of $`z = 4 - x^2 - y^2`$ at the height $`0`$ is a circle. What's its radius?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = 4`$, and that's the square of the radius."
+    },
+    {
+      "id": "srf-shape-c-9e390a32",
+      "type": "multiple-choice",
+      "prompt": "What does the surface $`z = 3x^2 + 5y^2 - 8`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bowl"
+        },
+        {
+          "id": "B",
+          "text": "A plane"
+        },
+        {
+          "id": "C",
+          "text": "A dome"
+        },
+        {
+          "id": "D",
+          "text": "A saddle"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "It opens up along both axes."
+    },
+    {
+      "id": "srf-shape-c-3c7083e3",
+      "type": "multiple-choice",
+      "prompt": "What does the surface $`z = 2x^2 + 3y^2 - 1`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A saddle"
+        },
+        {
+          "id": "B",
+          "text": "A bowl"
+        },
+        {
+          "id": "C",
+          "text": "A dome"
+        },
+        {
+          "id": "D",
+          "text": "A trough"
+        }
+      ],
+      "answer": "B",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "It opens up along both axes."
+    },
+    {
+      "id": "srf-shape-c-daa7fd94",
+      "type": "multiple-choice",
+      "prompt": "What does the surface $`z = -5x + y - 5`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A dome"
+        },
+        {
+          "id": "B",
+          "text": "A plane"
+        },
+        {
+          "id": "C",
+          "text": "A trough"
+        },
+        {
+          "id": "D",
+          "text": "A saddle"
+        }
+      ],
+      "answer": "B",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "There are no powers and no products of the letters."
+    },
+    {
+      "id": "srf-shape-c-78df7745",
+      "type": "multiple-choice",
+      "prompt": "What does the surface $`z = x^2 - 4y^2 - 4`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A saddle"
+        },
+        {
+          "id": "B",
+          "text": "A plane"
+        },
+        {
+          "id": "C",
+          "text": "A trough"
+        },
+        {
+          "id": "D",
+          "text": "A bowl"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading a surface",
+      "difficulty": "entry",
+      "explanation": "It opens up along one axis, and down along the other one."
+    },
+    {
+      "id": "srf-path-t-9e390a93",
+      "type": "command",
+      "prompt": "You walk to the origin along the line $`y = -x`$. Which value does $`\\frac{x^2 - 3y^2}{x^2 + y^2}`$ go to?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = -x`$, and cancel $`x^2`$: $`\\frac{1 - 3}{2}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-path-t-3c708444",
+      "type": "command",
+      "prompt": "You walk to the origin along the line $`y = 3x`$. Which value does $`\\frac{4x^2 + y^2}{x^2 + y^2}`$ go to?",
+      "shell": "answer>",
+      "accept": [
+        "13/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = 3x`$, and cancel $`x^2`$: $`\\frac{4 + 9}{10}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-path-t-daa7fdf5",
+      "type": "command",
+      "prompt": "You walk to the origin along the line $`y = 3x`$. Which value does $`\\frac{-4x^2 + y^2}{x^2 + y^2}`$ go to?",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = 3x`$, and cancel $`x^2`$: $`\\frac{-4 + 9}{10}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-path-t-78df77a6",
+      "type": "command",
+      "prompt": "You walk to the origin along the line $`y = -2x`$. Which value does $`\\frac{-2x^2 - y^2}{x^2 + y^2}`$ go to?",
+      "shell": "answer>",
+      "accept": [
+        "-6/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = -2x`$, and cancel $`x^2`$: $`\\frac{-2 - 4}{5}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-path-c-9e390a93",
+      "type": "multiple-choice",
+      "prompt": "You walk to the origin along the line $`y = -x`$. Which value does $`\\frac{x^2 - 3y^2}{x^2 + y^2}`$ go to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = -x`$, and cancel $`x^2`$: $`\\frac{1 - 3}{2}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-path-c-3c708444",
+      "type": "multiple-choice",
+      "prompt": "You walk to the origin along the line $`y = 3x`$. Which value does $`\\frac{4x^2 + y^2}{x^2 + y^2}`$ go to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = 3x`$, and cancel $`x^2`$: $`\\frac{4 + 9}{10}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-path-c-daa7fdf5",
+      "type": "multiple-choice",
+      "prompt": "You walk to the origin along the line $`y = 3x`$. Which value does $`\\frac{-4x^2 + y^2}{x^2 + y^2}`$ go to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{3}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{13}{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = 3x`$, and cancel $`x^2`$: $`\\frac{-4 + 9}{10}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-path-c-78df77a6",
+      "type": "multiple-choice",
+      "prompt": "You walk to the origin along the line $`y = -2x`$. Which value does $`\\frac{-2x^2 - y^2}{x^2 + y^2}`$ go to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{3}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{6}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Reading a surface",
+      "difficulty": "intermediate",
+      "explanation": "Put in $`y = -2x`$, and cancel $`x^2`$: $`\\frac{-2 - 4}{5}`$. Another line gives another number, so there's no limit at the origin."
+    },
+    {
+      "id": "srf-partial-t-9e390af4",
+      "type": "command",
+      "prompt": "$`f(x, y) = -3x^4y^4 - 2x^2 - 7y^2`$. What's $`f_y`$?",
+      "shell": "answer>",
+      "accept": [
+        "-12x^4y^3 - 14y"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`x`$ stands still, like a number. $`-2x^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-partial-t-3c7084a5",
+      "type": "command",
+      "prompt": "$`f(x, y) = 3x^3y^3 - 6x^2 + 3y^2`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "9x^2y^3 - 12x"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`y`$ stands still, like a number. $`3y^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-partial-t-daa7fe56",
+      "type": "command",
+      "prompt": "$`f(x, y) = -3x^3y^4 - 5x^2 + 6y^2`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "-9x^2y^4 - 10x"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`y`$ stands still, like a number. $`6y^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-partial-t-78df7807",
+      "type": "command",
+      "prompt": "$`f(x, y) = -2x^3y^4 - 7x^2 - 8y^2`$. What's $`f_y`$?",
+      "shell": "answer>",
+      "accept": [
+        "-8x^3y^3 - 16y"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`x`$ stands still, like a number. $`-7x^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-partial-c-9e390af4",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^4y^4 - 2x^2 - 7y^2`$. What's $`f_y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12x^4y^3 - 2x^2 - 14y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12x^4y^3 - 14y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-48x^3y^3 - 14y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12x^3y^4 - 4x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`x`$ stands still, like a number. $`-2x^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-partial-c-3c7084a5",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 3x^3y^3 - 6x^2 + 3y^2`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9x^2y^3 - 12x + 3y^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9x^2y^3 - 12x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9x^3y^2 + 6y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27x^2y^2 - 12x`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`y`$ stands still, like a number. $`3y^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-partial-c-daa7fe56",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^3y^4 - 5x^2 + 6y^2`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-36x^2y^3 - 10x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12x^3y^3 + 12y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9x^2y^4 - 10x + 6y^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9x^2y^4 - 10x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`y`$ stands still, like a number. $`6y^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-partial-c-78df7807",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -2x^3y^4 - 7x^2 - 8y^2`$. What's $`f_y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24x^2y^3 - 16y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6x^2y^4 - 14x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8x^3y^3 - 7x^2 - 16y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8x^3y^3 - 16y`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`x`$ stands still, like a number. $`-7x^2`$ doesn't change, so it disappears."
+    },
+    {
+      "id": "srf-slope-t-9e390b55",
+      "type": "command",
+      "prompt": "$`f(x, y) = -3x^2 - 5xy - y^2`$. What's $`f_x(3, -1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = -6x - 5y`$. Then put in the point."
+    },
+    {
+      "id": "srf-slope-t-3c708506",
+      "type": "command",
+      "prompt": "$`f(x, y) = -2x^2 + 4xy + y^2`$. What's $`f_x(-1, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = -4x + 4y`$. Then put in the point."
+    },
+    {
+      "id": "srf-slope-t-daa7feb7",
+      "type": "command",
+      "prompt": "$`f(x, y) = -3x^2 - 4xy + 4y^2`$. What's $`f_y(2, -2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-24"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_y = -4x + 8y`$. Then put in the point."
+    },
+    {
+      "id": "srf-slope-t-78df7868",
+      "type": "command",
+      "prompt": "$`f(x, y) = -3x^2 + xy + 4y^2`$. What's $`f_x(-3, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = -6x + y`$. Then put in the point."
+    },
+    {
+      "id": "srf-slope-c-9e390b55",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^2 - 5xy - y^2`$. What's $`f_x(3, -1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = -6x - 5y`$. Then put in the point."
+    },
+    {
+      "id": "srf-slope-c-3c708506",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -2x^2 + 4xy + y^2`$. What's $`f_x(-1, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = -4x + 4y`$. Then put in the point."
+    },
+    {
+      "id": "srf-slope-c-daa7feb7",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^2 - 4xy + 4y^2`$. What's $`f_y(2, -2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-28`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_y = -4x + 8y`$. Then put in the point."
+    },
+    {
+      "id": "srf-slope-c-78df7868",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^2 + xy + 4y^2`$. What's $`f_x(-3, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "entry",
+      "explanation": "$`f_x = -6x + y`$. Then put in the point."
+    },
+    {
+      "id": "srf-compass-t-9e390bb6",
+      "type": "command",
+      "prompt": "The height of a hill in meters is $`h = 200 + x^2 + 5y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the north at $`(-2, -1)`$? (Down is negative.)",
+      "shell": "answer>",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_y = -10`$ there."
+    },
+    {
+      "id": "srf-compass-t-3c708567",
+      "type": "command",
+      "prompt": "The height of a hill in meters is $`h = 440 + 5x^2 + 2y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the east at $`(1, 3)`$? (Down is negative.)",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_x = 10`$ there."
+    },
+    {
+      "id": "srf-compass-t-daa7ff18",
+      "type": "command",
+      "prompt": "The height of a hill in meters is $`h = 240 - 3x^2 + 2y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the west at $`(2, 4)`$? (Down is negative.)",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_x = -12`$ there, and toward the west it's the opposite."
+    },
+    {
+      "id": "srf-compass-t-78df78c9",
+      "type": "command",
+      "prompt": "The height of a hill in meters is $`h = 320 + 3x^2 + 4y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the south at $`(4, -3)`$? (Down is negative.)",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_y = -24`$ there, and toward the south it's the opposite."
+    },
+    {
+      "id": "srf-compass-c-9e390bb6",
+      "type": "multiple-choice",
+      "prompt": "The height of a hill in meters is $`h = 200 + x^2 + 5y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the north at $`(-2, -1)`$? (Down is negative.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_y = -10`$ there."
+    },
+    {
+      "id": "srf-compass-c-3c708567",
+      "type": "multiple-choice",
+      "prompt": "The height of a hill in meters is $`h = 440 + 5x^2 + 2y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the east at $`(1, 3)`$? (Down is negative.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_x = 10`$ there."
+    },
+    {
+      "id": "srf-compass-c-daa7ff18",
+      "type": "multiple-choice",
+      "prompt": "The height of a hill in meters is $`h = 240 - 3x^2 + 2y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the west at $`(2, 4)`$? (Down is negative.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_x = -12`$ there, and toward the west it's the opposite."
+    },
+    {
+      "id": "srf-compass-c-78df78c9",
+      "type": "multiple-choice",
+      "prompt": "The height of a hill in meters is $`h = 320 + 3x^2 + 4y^2`$. $`x`$ points to the east and $`y`$ to the north, both in kilometers. How many meters per kilometer does it go up toward the south at $`(4, -3)`$? (Down is negative.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`h_y = -24`$ there, and toward the south it's the opposite."
+    },
+    {
+      "id": "srf-growth-t-9e390c17",
+      "type": "command",
+      "prompt": "$`f(x, y) = 4e^{5x - 4y}`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "20e^(5x - 4y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`5`$."
+    },
+    {
+      "id": "srf-growth-t-3c7085c8",
+      "type": "command",
+      "prompt": "$`f(x, y) = 3e^{6x - 4y}`$. What's $`f_y`$?",
+      "shell": "answer>",
+      "accept": [
+        "-12e^(6x - 4y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`-4`$."
+    },
+    {
+      "id": "srf-growth-t-daa7ff79",
+      "type": "command",
+      "prompt": "$`f(x, y) = 6e^{-x - 3y}`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "-6e^(-x - 3y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`-1`$."
+    },
+    {
+      "id": "srf-growth-t-78df792a",
+      "type": "command",
+      "prompt": "$`f(x, y) = 3e^{-5x + 6y}`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "-15e^(-5x + 6y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`-5`$."
+    },
+    {
+      "id": "srf-growth-c-9e390c17",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 4e^{5x - 4y}`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20e^{5x - 4y}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20e^{5x - 4y}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4e^{5x - 4y}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16e^{5x - 4y}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`5`$."
+    },
+    {
+      "id": "srf-growth-c-3c7085c8",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 3e^{6x - 4y}`$. What's $`f_y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12e^{6x - 4y}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12e^{6x - 4y}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18e^{6x - 4y}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3e^{6x - 4y}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`-4`$."
+    },
+    {
+      "id": "srf-growth-c-daa7ff79",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 6e^{-x - 3y}`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6e^{-x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6e^{-x - 3y}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-18e^{-x - 3y}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6e^{-x - 3y}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`-1`$."
+    },
+    {
+      "id": "srf-growth-c-78df792a",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 3e^{-5x + 6y}`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15e^{-5x + 6y}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-15e^{-5x + 6y}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3e^{-5x + 6y}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18e^{-5x + 6y}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The chain rule: the power stays, and the inside gives the factor $`-5`$."
+    },
+    {
+      "id": "srf-wave-t-9e390c78",
+      "type": "command",
+      "prompt": "$`f(x, y) = \\cos(8x - 4y)`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "-8sin(8x - 4y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`-\\sin(8x - 4y)`$, and the inside gives the factor $`8`$."
+    },
+    {
+      "id": "srf-wave-t-3c708629",
+      "type": "command",
+      "prompt": "$`f(x, y) = \\sin(3x + 6y)`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "3cos(3x + 6y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`\\cos(3x + 6y)`$, and the inside gives the factor $`3`$."
+    },
+    {
+      "id": "srf-wave-t-daa7ffda",
+      "type": "command",
+      "prompt": "$`f(x, y) = \\cos(8x + 7y)`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "-8sin(8x + 7y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`-\\sin(8x + 7y)`$, and the inside gives the factor $`8`$."
+    },
+    {
+      "id": "srf-wave-t-78df798b",
+      "type": "command",
+      "prompt": "$`f(x, y) = \\cos(5x + 2y)`$. What's $`f_x`$?",
+      "shell": "answer>",
+      "accept": [
+        "-5sin(5x + 2y)"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`-\\sin(5x + 2y)`$, and the inside gives the factor $`5`$."
+    },
+    {
+      "id": "srf-wave-c-9e390c78",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = \\cos(8x - 4y)`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\sin(8x - 4y)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\sin(8x - 4y)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8\\sin(8x - 4y)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4\\sin(8x - 4y)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`-\\sin(8x - 4y)`$, and the inside gives the factor $`8`$."
+    },
+    {
+      "id": "srf-wave-c-3c708629",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = \\sin(3x + 6y)`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\cos(3x + 6y)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos(3x + 6y)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3\\cos(3x + 6y)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3\\cos(3x + 6y)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`\\cos(3x + 6y)`$, and the inside gives the factor $`3`$."
+    },
+    {
+      "id": "srf-wave-c-daa7ffda",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = \\cos(8x + 7y)`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7\\sin(8x + 7y)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\sin(8x + 7y)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8\\cos(8x + 7y)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8\\sin(8x + 7y)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`-\\sin(8x + 7y)`$, and the inside gives the factor $`8`$."
+    },
+    {
+      "id": "srf-wave-c-78df798b",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = \\cos(5x + 2y)`$. What's $`f_x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\cos(5x + 2y)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2\\sin(5x + 2y)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\sin(5x + 2y)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5\\sin(5x + 2y)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "The outside gives $`-\\sin(5x + 2y)`$, and the inside gives the factor $`5`$."
+    },
+    {
+      "id": "srf-mixed-t-9e390cd9",
+      "type": "command",
+      "prompt": "$`f(x, y) = -5x^5y^4 - 8x^5 + 8y^4`$. What's $`f_{xy}`$?",
+      "shell": "answer>",
+      "accept": [
+        "-100x^4y^3"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = -25x^4y^4 - 40x^4`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-mixed-t-3c70868a",
+      "type": "command",
+      "prompt": "$`f(x, y) = 4x^2y^5 + 7x^2 + 5y^5`$. What's $`f_{xy}`$?",
+      "shell": "answer>",
+      "accept": [
+        "40xy^4"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 8xy^5 + 14x`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-mixed-t-daa8003b",
+      "type": "command",
+      "prompt": "$`f(x, y) = 4x^3y^3 + 5x^3 + 5y^3`$. What's $`f_{xy}`$?",
+      "shell": "answer>",
+      "accept": [
+        "36x^2y^2"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 12x^2y^3 + 15x^2`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-mixed-t-78df79ec",
+      "type": "command",
+      "prompt": "$`f(x, y) = 4x^4y^4 - 7x^4 - 2y^4`$. What's $`f_{xy}`$?",
+      "shell": "answer>",
+      "accept": [
+        "64x^3y^3"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 16x^3y^4 - 28x^3`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-mixed-c-9e390cd9",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -5x^5y^4 - 8x^5 + 8y^4`$. What's $`f_{xy}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-100x^3y^4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-100x^4y^3 - 40x^4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-100x^4y^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-100x^5y^4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = -25x^4y^4 - 40x^4`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-mixed-c-3c70868a",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 4x^2y^5 + 7x^2 + 5y^5`$. What's $`f_{xy}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40xy^4 + 14x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40xy^4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40x^2y^5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80x^2y^3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 8xy^5 + 14x`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-mixed-c-daa8003b",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 4x^3y^3 + 5x^3 + 5y^3`$. What's $`f_{xy}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36x^3y^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24x^3y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36x^2y^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24xy^3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 12x^2y^3 + 15x^2`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-mixed-c-78df79ec",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 4x^4y^4 - 7x^4 - 2y^4`$. What's $`f_{xy}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48x^4y^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64x^3y^3 - 28x^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64x^3y^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48x^2y^4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 16x^3y^4 - 28x^3`$. Now $`x`$ stands still, and $`y`$ moves."
+    },
+    {
+      "id": "srf-second-t-9e390d3a",
+      "type": "command",
+      "prompt": "$`f(x, y) = 2x^4y^5 - 6xy`$. What's $`f_{yy}`$?",
+      "shell": "answer>",
+      "accept": [
+        "40x^4y^3"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_y = 10x^4y^4 - 6x`$. Take the derivative for $`y`$ once more."
+    },
+    {
+      "id": "srf-second-t-3c7086eb",
+      "type": "command",
+      "prompt": "$`f(x, y) = 2x^3y^5 - xy`$. What's $`f_{xx}`$?",
+      "shell": "answer>",
+      "accept": [
+        "12xy^5"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 6x^2y^5 - y`$. Take the derivative for $`x`$ once more."
+    },
+    {
+      "id": "srf-second-t-daa8009c",
+      "type": "command",
+      "prompt": "$`f(x, y) = 4x^5y^3 - 2xy`$. What's $`f_{xx}`$?",
+      "shell": "answer>",
+      "accept": [
+        "80x^3y^3"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 20x^4y^3 - 2y`$. Take the derivative for $`x`$ once more."
+    },
+    {
+      "id": "srf-second-t-78df7a4d",
+      "type": "command",
+      "prompt": "$`f(x, y) = 4x^3y^5 + 3xy`$. What's $`f_{xx}`$?",
+      "shell": "answer>",
+      "accept": [
+        "24xy^5"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 12x^2y^5 + 3y`$. Take the derivative for $`x`$ once more."
+    },
+    {
+      "id": "srf-second-c-9e390d3a",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 2x^4y^5 - 6xy`$. What's $`f_{yy}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40x^4y^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40x^4y^3 - 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40x^3y^4 - 6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24x^2y^5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_y = 10x^4y^4 - 6x`$. Take the derivative for $`y`$ once more."
+    },
+    {
+      "id": "srf-second-c-3c7086eb",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 2x^3y^5 - xy`$. What's $`f_{xx}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12xy^5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12xy^5 - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30x^2y^4 - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40x^3y^3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 6x^2y^5 - y`$. Take the derivative for $`x`$ once more."
+    },
+    {
+      "id": "srf-second-c-daa8009c",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 4x^5y^3 - 2xy`$. What's $`f_{xx}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24x^5y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60x^4y^2 - 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`80x^3y^3 - 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80x^3y^3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 20x^4y^3 - 2y`$. Take the derivative for $`x`$ once more."
+    },
+    {
+      "id": "srf-second-c-78df7a4d",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 4x^3y^5 + 3xy`$. What's $`f_{xx}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24xy^5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`80x^3y^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24xy^5 + 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12x^2y^5 + 3y`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "intermediate",
+      "explanation": "$`f_x = 12x^2y^5 + 3y`$. Take the derivative for $`x`$ once more."
+    },
+    {
+      "id": "srf-fits-t-9e390d9b",
+      "type": "command",
+      "prompt": "A function has the slopes $`f_x = -20x^4y^3`$ and $`f_y = kx^5y^2`$. Which number is $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = -60x^4y^2`$ and $`f_{yx} = 5kx^4y^2`$."
+    },
+    {
+      "id": "srf-fits-t-3c70874c",
+      "type": "command",
+      "prompt": "A function has the slopes $`f_x = 8xy^3`$ and $`f_y = kx^2y^2`$. Which number is $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = 24xy^2`$ and $`f_{yx} = 2kxy^2`$."
+    },
+    {
+      "id": "srf-fits-t-daa800fd",
+      "type": "command",
+      "prompt": "A function has the slopes $`f_x = -30x^4y^2`$ and $`f_y = kx^5y`$. Which number is $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = -60x^4y`$ and $`f_{yx} = 5kx^4y`$."
+    },
+    {
+      "id": "srf-fits-t-78df7aae",
+      "type": "command",
+      "prompt": "A function has the slopes $`f_x = -12x^3y^2`$ and $`f_y = kx^4y`$. Which number is $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = -24x^3y`$ and $`f_{yx} = 4kx^3y`$."
+    },
+    {
+      "id": "srf-fits-c-9e390d9b",
+      "type": "multiple-choice",
+      "prompt": "A function has the slopes $`f_x = -20x^4y^3`$ and $`f_y = kx^5y^2`$. Which number is $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = -60x^4y^2`$ and $`f_{yx} = 5kx^4y^2`$."
+    },
+    {
+      "id": "srf-fits-c-3c70874c",
+      "type": "multiple-choice",
+      "prompt": "A function has the slopes $`f_x = 8xy^3`$ and $`f_y = kx^2y^2`$. Which number is $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = 24xy^2`$ and $`f_{yx} = 2kxy^2`$."
+    },
+    {
+      "id": "srf-fits-c-daa800fd",
+      "type": "multiple-choice",
+      "prompt": "A function has the slopes $`f_x = -30x^4y^2`$ and $`f_y = kx^5y`$. Which number is $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = -60x^4y`$ and $`f_{yx} = 5kx^4y`$."
+    },
+    {
+      "id": "srf-fits-c-78df7aae",
+      "type": "multiple-choice",
+      "prompt": "A function has the slopes $`f_x = -12x^3y^2`$ and $`f_y = kx^4y`$. Which number is $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Partial derivatives",
+      "difficulty": "advanced",
+      "explanation": "Both orders have to give the same: $`f_{xy} = -24x^3y`$ and $`f_{yx} = 4kx^3y`$."
+    },
+    {
+      "id": "srf-touch-t-9e390dfc",
+      "type": "command",
+      "prompt": "Which plane touches $`z = x^2 + 3y^2`$ above $`(1, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "z = 2x + 6y - 4"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 4, and the slopes are 2 and 6: $`z = 4 + 2(x - 1) + 6(y - 1)`$."
+    },
+    {
+      "id": "srf-touch-t-3c7087ad",
+      "type": "command",
+      "prompt": "Which plane touches $`z = -x^2 + 2y^2`$ above $`(1, -2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "z = -2x - 8y - 7"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 7, and the slopes are -2 and -8: $`z = 7 - 2(x - 1) - 8(y + 2)`$."
+    },
+    {
+      "id": "srf-touch-t-daa8015e",
+      "type": "command",
+      "prompt": "Which plane touches $`z = 3x^2 - 2y^2`$ above $`(3, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "z = 18x + 12y - 9"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 9, and the slopes are 18 and 12: $`z = 9 + 18(x - 3) + 12(y + 3)`$."
+    },
+    {
+      "id": "srf-touch-t-78df7b0f",
+      "type": "command",
+      "prompt": "Which plane touches $`z = x^2 + y^2`$ above $`(2, -2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "z = 4x - 4y - 8"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 8, and the slopes are 4 and -4: $`z = 8 + 4(x - 2) - 4(y + 2)`$."
+    },
+    {
+      "id": "srf-touch-c-9e390dfc",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches $`z = x^2 + 3y^2`$ above $`(1, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = -2x - 6y + 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = 2x + 6y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = -2x + 6y - 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = 2x + 6y - 4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 4, and the slopes are 2 and 6: $`z = 4 + 2(x - 1) + 6(y - 1)`$."
+    },
+    {
+      "id": "srf-touch-c-3c7087ad",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches $`z = -x^2 + 2y^2`$ above $`(1, -2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = 2x + 8y + 7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = -x - 4y`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = -2x - 8y - 7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = -2x - 8y`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 7, and the slopes are -2 and -8: $`z = 7 - 2(x - 1) - 8(y + 2)`$."
+    },
+    {
+      "id": "srf-touch-c-daa8015e",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches $`z = 3x^2 - 2y^2`$ above $`(3, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = -18x + 12y - 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = -18x - 12y + 9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = 18x + 12y - 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = 18x + 12y + 9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 9, and the slopes are 18 and 12: $`z = 9 + 18(x - 3) + 12(y + 3)`$."
+    },
+    {
+      "id": "srf-touch-c-78df7b0f",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches $`z = x^2 + y^2`$ above $`(2, -2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`z = 2x - 2y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`z = 4x - 4y - 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`z = -4x + 4y + 8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`z = -4x - 4y - 8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The height is 8, and the slopes are 4 and -4: $`z = 8 + 4(x - 2) - 4(y + 2)`$."
+    },
+    {
+      "id": "srf-plane-t-9e390e5d",
+      "type": "command",
+      "prompt": "You know $`f(-1, 3) = 0, \\quad f_x(-1, 3) = 4, \\quad f_y(-1, 3) = 4`$. How high is the tangent plane above $`(-4, 4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go -3 in $`x`$ and 1 in $`y`$: $`0 + 4 \\cdot (-3) + 4 \\cdot 1`$."
+    },
+    {
+      "id": "srf-plane-t-3c70880e",
+      "type": "command",
+      "prompt": "You know $`f(0, -1) = 10, \\quad f_x(0, -1) = -4, \\quad f_y(0, -1) = -5`$. How high is the tangent plane above $`(-2, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go -2 in $`x`$ and -2 in $`y`$: $`10 + (-4) \\cdot (-2) + (-5) \\cdot (-2)`$."
+    },
+    {
+      "id": "srf-plane-t-daa801bf",
+      "type": "command",
+      "prompt": "You know $`f(-2, 2) = 14, \\quad f_x(-2, 2) = 1, \\quad f_y(-2, 2) = -2`$. How high is the tangent plane above $`(-5, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go -3 in $`x`$ and -1 in $`y`$: $`14 + 1 \\cdot (-3) + (-2) \\cdot (-1)`$."
+    },
+    {
+      "id": "srf-plane-t-78df7b70",
+      "type": "command",
+      "prompt": "You know $`f(-2, 3) = 18, \\quad f_x(-2, 3) = -5, \\quad f_y(-2, 3) = -1`$. How high is the tangent plane above $`(1, 2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go 3 in $`x`$ and -1 in $`y`$: $`18 + (-5) \\cdot 3 + (-1) \\cdot (-1)`$."
+    },
+    {
+      "id": "srf-plane-c-9e390e5d",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(-1, 3) = 0, \\quad f_x(-1, 3) = 4, \\quad f_y(-1, 3) = 4`$. How high is the tangent plane above $`(-4, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go -3 in $`x`$ and 1 in $`y`$: $`0 + 4 \\cdot (-3) + 4 \\cdot 1`$."
+    },
+    {
+      "id": "srf-plane-c-3c70880e",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(0, -1) = 10, \\quad f_x(0, -1) = -4, \\quad f_y(0, -1) = -5`$. How high is the tangent plane above $`(-2, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go -2 in $`x`$ and -2 in $`y`$: $`10 + (-4) \\cdot (-2) + (-5) \\cdot (-2)`$."
+    },
+    {
+      "id": "srf-plane-c-daa801bf",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(-2, 2) = 14, \\quad f_x(-2, 2) = 1, \\quad f_y(-2, 2) = -2`$. How high is the tangent plane above $`(-5, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go -3 in $`x`$ and -1 in $`y`$: $`14 + 1 \\cdot (-3) + (-2) \\cdot (-1)`$."
+    },
+    {
+      "id": "srf-plane-c-78df7b70",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(-2, 3) = 18, \\quad f_x(-2, 3) = -5, \\quad f_y(-2, 3) = -1`$. How high is the tangent plane above $`(1, 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "entry",
+      "explanation": "Go 3 in $`x`$ and -1 in $`y`$: $`18 + (-5) \\cdot 3 + (-1) \\cdot (-1)`$."
+    },
+    {
+      "id": "srf-nearby-t-9e390ebe",
+      "type": "command",
+      "prompt": "You know $`f(7, 5) = 39, \\quad f_x(7, 5) = -4, \\quad f_y(7, 5) = 4`$. About how large is $`f(6.7, 4.8)`$?",
+      "shell": "answer>",
+      "accept": [
+        "39.4"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`(-4) \\cdot (-0.3) + 4 \\cdot (-0.2) = 0.4`$."
+    },
+    {
+      "id": "srf-nearby-t-3c70886f",
+      "type": "command",
+      "prompt": "You know $`f(8, 6) = 31, \\quad f_x(8, 6) = -4, \\quad f_y(8, 6) = -3`$. About how large is $`f(7.8, 5.7)`$?",
+      "shell": "answer>",
+      "accept": [
+        "32.7"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`(-4) \\cdot (-0.2) + (-3) \\cdot (-0.3) = 1.7`$."
+    },
+    {
+      "id": "srf-nearby-t-daa80220",
+      "type": "command",
+      "prompt": "You know $`f(4, 1) = 38, \\quad f_x(4, 1) = 4, \\quad f_y(4, 1) = -3`$. About how large is $`f(4.1, 1.1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "38.1"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`4 \\cdot 0.1 + (-3) \\cdot 0.1 = 0.1`$."
+    },
+    {
+      "id": "srf-nearby-t-78df7bd1",
+      "type": "command",
+      "prompt": "You know $`f(7, 6) = 35, \\quad f_x(7, 6) = 1, \\quad f_y(7, 6) = -2`$. About how large is $`f(7.2, 5.9)`$?",
+      "shell": "answer>",
+      "accept": [
+        "35.4"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`1 \\cdot 0.2 + (-2) \\cdot (-0.1) = 0.4`$."
+    },
+    {
+      "id": "srf-nearby-c-9e390ebe",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(7, 5) = 39, \\quad f_x(7, 5) = -4, \\quad f_y(7, 5) = 4`$. About how large is $`f(6.7, 4.8)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`39`$"
+        },
+        {
+          "id": "B",
+          "text": "$`39.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`43`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38.6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`(-4) \\cdot (-0.3) + 4 \\cdot (-0.2) = 0.4`$."
+    },
+    {
+      "id": "srf-nearby-c-3c70886f",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(8, 6) = 31, \\quad f_x(8, 6) = -4, \\quad f_y(8, 6) = -3`$. About how large is $`f(7.8, 5.7)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32.7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`(-4) \\cdot (-0.2) + (-3) \\cdot (-0.3) = 1.7`$."
+    },
+    {
+      "id": "srf-nearby-c-daa80220",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(4, 1) = 38, \\quad f_x(4, 1) = 4, \\quad f_y(4, 1) = -3`$. About how large is $`f(4.1, 1.1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`38.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38.1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`4 \\cdot 0.1 + (-3) \\cdot 0.1 = 0.1`$."
+    },
+    {
+      "id": "srf-nearby-c-78df7bd1",
+      "type": "multiple-choice",
+      "prompt": "You know $`f(7, 6) = 35, \\quad f_x(7, 6) = 1, \\quad f_y(7, 6) = -2`$. About how large is $`f(7.2, 5.9)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`34.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`34.9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34.6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "The change is about $`1 \\cdot 0.2 + (-2) \\cdot (-0.1) = 0.4`$."
+    },
+    {
+      "id": "srf-error-t-9e390f1f",
+      "type": "command",
+      "prompt": "A rectangle is 14 cm long and 16 cm wide. The length can be off by 0.5 cm, and the width by 0.1 cm. By about how many cm² can the area be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "9.4"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`16 \\cdot 0.5 + 14 \\cdot 0.1`$."
+    },
+    {
+      "id": "srf-error-t-3c7088d0",
+      "type": "command",
+      "prompt": "A rectangle is 7 cm long and 13 cm wide. The length can be off by 0.4 cm, and the width by 0.5 cm. By about how many cm² can the area be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "8.7"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`13 \\cdot 0.4 + 7 \\cdot 0.5`$."
+    },
+    {
+      "id": "srf-error-t-daa80281",
+      "type": "command",
+      "prompt": "A rectangle is 26 cm long and 28 cm wide. The length can be off by 0.5 cm, and the width by 0.5 cm. By about how many cm² can the area be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`28 \\cdot 0.5 + 26 \\cdot 0.5`$."
+    },
+    {
+      "id": "srf-error-t-78df7c32",
+      "type": "command",
+      "prompt": "A rectangle is 25 cm long and 26 cm wide. The length can be off by 0.4 cm, and the width by 0.4 cm. By about how many cm² can the area be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "20.4"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`26 \\cdot 0.4 + 25 \\cdot 0.4`$."
+    },
+    {
+      "id": "srf-error-c-9e390f1f",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 14 cm long and 16 cm wide. The length can be off by 0.5 cm, and the width by 0.1 cm. By about how many cm² can the area be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`16 \\cdot 0.5 + 14 \\cdot 0.1`$."
+    },
+    {
+      "id": "srf-error-c-3c7088d0",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 7 cm long and 13 cm wide. The length can be off by 0.4 cm, and the width by 0.5 cm. By about how many cm² can the area be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17.4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`13 \\cdot 0.4 + 7 \\cdot 0.5`$."
+    },
+    {
+      "id": "srf-error-c-daa80281",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 26 cm long and 28 cm wide. The length can be off by 0.5 cm, and the width by 0.5 cm. By about how many cm² can the area be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`28 \\cdot 0.5 + 26 \\cdot 0.5`$."
+    },
+    {
+      "id": "srf-error-c-78df7c32",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 25 cm long and 26 cm wide. The length can be off by 0.4 cm, and the width by 0.4 cm. By about how many cm² can the area be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40.8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Slope times error, for both sides: $`26 \\cdot 0.4 + 25 \\cdot 0.4`$."
+    },
+    {
+      "id": "srf-percent-t-9e390f80",
+      "type": "command",
+      "prompt": "$`f = xy^2`$. $`x`$ can be off by 2%, and $`y`$ by 3%. By about how many percent can $`f`$ be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`1 \\cdot 2 + 2 \\cdot 3`$."
+    },
+    {
+      "id": "srf-percent-t-3c708931",
+      "type": "command",
+      "prompt": "$`f = x^2y^3`$. $`x`$ can be off by 4%, and $`y`$ by 3%. By about how many percent can $`f`$ be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`2 \\cdot 4 + 3 \\cdot 3`$."
+    },
+    {
+      "id": "srf-percent-t-daa802e2",
+      "type": "command",
+      "prompt": "$`f = x^2y^2`$. $`x`$ can be off by 2%, and $`y`$ by 1%. By about how many percent can $`f`$ be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`2 \\cdot 2 + 2 \\cdot 1`$."
+    },
+    {
+      "id": "srf-percent-t-78df7c93",
+      "type": "command",
+      "prompt": "$`f = x^4y^2`$. $`x`$ can be off by 5%, and $`y`$ by 5%. By about how many percent can $`f`$ be off, at worst?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`4 \\cdot 5 + 2 \\cdot 5`$."
+    },
+    {
+      "id": "srf-percent-c-9e390f80",
+      "type": "multiple-choice",
+      "prompt": "$`f = xy^2`$. $`x`$ can be off by 2%, and $`y`$ by 3%. By about how many percent can $`f`$ be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`1 \\cdot 2 + 2 \\cdot 3`$."
+    },
+    {
+      "id": "srf-percent-c-3c708931",
+      "type": "multiple-choice",
+      "prompt": "$`f = x^2y^3`$. $`x`$ can be off by 4%, and $`y`$ by 3%. By about how many percent can $`f`$ be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`2 \\cdot 4 + 3 \\cdot 3`$."
+    },
+    {
+      "id": "srf-percent-c-daa802e2",
+      "type": "multiple-choice",
+      "prompt": "$`f = x^2y^2`$. $`x`$ can be off by 2%, and $`y`$ by 1%. By about how many percent can $`f`$ be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`2 \\cdot 2 + 2 \\cdot 1`$."
+    },
+    {
+      "id": "srf-percent-c-78df7c93",
+      "type": "multiple-choice",
+      "prompt": "$`f = x^4y^2`$. $`x`$ can be off by 5%, and $`y`$ by 5%. By about how many percent can $`f`$ be off, at worst?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "In a product, the errors in percent add up, and each one counts as often as its letter: $`4 \\cdot 5 + 2 \\cdot 5`$."
+    },
+    {
+      "id": "srf-normal-t-9e390fe1",
+      "type": "command",
+      "prompt": "An arrow is perpendicular to the surface $`z = -x^2 - 3xy - 2y^2`$ above $`(3, 3)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-15, -21, -1)"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-normal-t-3c708992",
+      "type": "command",
+      "prompt": "An arrow is perpendicular to the surface $`z = x^2 + 2xy + y^2`$ above $`(3, -1)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 4, -1)"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-normal-t-daa80343",
+      "type": "command",
+      "prompt": "An arrow is perpendicular to the surface $`z = x^2 + 2xy - 3y^2`$ above $`(-1, -3)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-8, 16, -1)"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-normal-t-78df7cf4",
+      "type": "command",
+      "prompt": "An arrow is perpendicular to the surface $`z = -2x^2 - 3xy - y^2`$ above $`(-2, -1)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(11, 8, -1)"
+      ],
+      "match": "math",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-normal-c-9e390fe1",
+      "type": "multiple-choice",
+      "prompt": "An arrow is perpendicular to the surface $`z = -x^2 - 3xy - 2y^2`$ above $`(3, 3)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(15, 21, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-15, -21, -54)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-15, -21, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 3, -1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-normal-c-3c708992",
+      "type": "multiple-choice",
+      "prompt": "An arrow is perpendicular to the surface $`z = x^2 + 2xy + y^2`$ above $`(3, -1)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, 4, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, -1, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, -4, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 4, 4)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-normal-c-daa80343",
+      "type": "multiple-choice",
+      "prompt": "An arrow is perpendicular to the surface $`z = x^2 + 2xy - 3y^2`$ above $`(-1, -3)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1, -3, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(16, -8, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, 16, -20)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-8, 16, -1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-normal-c-78df7cf4",
+      "type": "multiple-choice",
+      "prompt": "An arrow is perpendicular to the surface $`z = -2x^2 - 3xy - y^2`$ above $`(-2, -1)`$, and its last number is $`-1`$. Which arrow is it? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(11, 8, -15)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-2, -1, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(11, 8, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-11, -8, -1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Planes and errors",
+      "difficulty": "intermediate",
+      "explanation": "Its first two numbers are the slopes in both directions."
+    },
+    {
+      "id": "srf-arrow-t-9e391042",
+      "type": "command",
+      "prompt": "$`f(x, y) = -3x^2 + xy - 4y^2`$. What's the gradient at $`(-3, -3)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(15, 21)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (-6x + y, x - 8y)`$. Then put in the point."
+    },
+    {
+      "id": "srf-arrow-t-3c7089f3",
+      "type": "command",
+      "prompt": "The height of the ground is $`-x^2 + 2xy - 3y^2`$. At $`(-2, 1)`$, a ball starts to roll the steepest way down. Which arrow is that, as long as the gradient? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, 10)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (-2x + 2y, 2x - 6y)`$. The ball rolls against it."
+    },
+    {
+      "id": "srf-arrow-t-daa803a4",
+      "type": "command",
+      "prompt": "The height of the ground is $`4x^2 - xy - 2y^2`$. At $`(-1, -2)`$, a ball starts to roll the steepest way down. Which arrow is that, as long as the gradient? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(6, -9)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (8x - y, -x - 4y)`$. The ball rolls against it."
+    },
+    {
+      "id": "srf-arrow-t-78df7d55",
+      "type": "command",
+      "prompt": "$`f(x, y) = 4x^2 - 2xy + 4y^2`$. What's the gradient at $`(-2, -3)`$? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-10, -20)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (8x - 2y, -2x + 8y)`$. Then put in the point."
+    },
+    {
+      "id": "srf-arrow-c-9e391042",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^2 + xy - 4y^2`$. What's the gradient at $`(-3, -3)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-15, -21)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(21, 15)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(18, 24)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(15, 21)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (-6x + y, x - 8y)`$. Then put in the point."
+    },
+    {
+      "id": "srf-arrow-c-3c7089f3",
+      "type": "multiple-choice",
+      "prompt": "The height of the ground is $`-x^2 + 2xy - 3y^2`$. At $`(-2, 1)`$, a ball starts to roll the steepest way down. Which arrow is that, as long as the gradient? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-6, 10)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(10, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, -10)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (-2x + 2y, 2x - 6y)`$. The ball rolls against it."
+    },
+    {
+      "id": "srf-arrow-c-daa803a4",
+      "type": "multiple-choice",
+      "prompt": "The height of the ground is $`4x^2 - xy - 2y^2`$. At $`(-1, -2)`$, a ball starts to roll the steepest way down. Which arrow is that, as long as the gradient? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-9, 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, -9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 9)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (8x - y, -x - 4y)`$. The ball rolls against it."
+    },
+    {
+      "id": "srf-arrow-c-78df7d55",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = 4x^2 - 2xy + 4y^2`$. What's the gradient at $`(-2, -3)`$? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-16, -24)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-10, 20)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-20, -10)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-10, -20)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`\\nabla f = (8x - 2y, -2x + 8y)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-t-9e3910a3",
+      "type": "command",
+      "prompt": "$`f(x, y, z) = 2xy + 2y^2z`$. What's the gradient at $`(1, 3, -1)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(6, -10, 18)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (2y, 2x + 4yz, 2y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-t-3c708a54",
+      "type": "command",
+      "prompt": "$`f(x, y, z) = -xy - 4y^2z`$. What's the gradient at $`(-3, -3, -3)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(3, -69, -36)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (-y, -x - 8yz, -4y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-t-daa80405",
+      "type": "command",
+      "prompt": "$`f(x, y, z) = -xy - 2y^2z`$. What's the gradient at $`(3, -1, -2)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(1, -11, -2)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (-y, -x - 4yz, -2y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-t-78df7db6",
+      "type": "command",
+      "prompt": "$`f(x, y, z) = -xy - 2y^2z`$. What's the gradient at $`(2, 3, 2)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, -26, -18)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (-y, -x - 4yz, -2y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-c-9e3910a3",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y, z) = 2xy + 2y^2z`$. What's the gradient at $`(1, 3, -1)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, -6, 18)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(6, -10, 18)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-6, 10, -18)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 2, 18)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (2y, 2x + 4yz, 2y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-c-3c708a54",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y, z) = -xy - 4y^2z`$. What's the gradient at $`(-3, -3, -3)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, 3, -36)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, -69, -36)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, -72, -36)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-3, 69, 36)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (-y, -x - 8yz, -4y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-c-daa80405",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y, z) = -xy - 2y^2z`$. What's the gradient at $`(3, -1, -2)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, -7, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, -8, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, -11, -2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, -3, -2)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (-y, -x - 4yz, -2y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-three-c-78df7db6",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y, z) = -xy - 2y^2z`$. What's the gradient at $`(2, 3, 2)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, -24, -18)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3, -26, -18)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2, -27, -18)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 26, 18)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`\\nabla f = (-y, -x - 4yz, -2y^2)`$. Then put in the point."
+    },
+    {
+      "id": "srf-steepest-t-9e391104",
+      "type": "command",
+      "prompt": "At a point, the slopes are $`f_x = 24`$ and $`f_y = 7`$. How large is the steepest slope there, in any direction?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{576 + 49} = 25`$."
+    },
+    {
+      "id": "srf-steepest-t-3c708ab5",
+      "type": "command",
+      "prompt": "At a point, the slopes are $`f_x = -9`$ and $`f_y = 40`$. How large is the steepest slope there, in any direction?",
+      "shell": "answer>",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{81 + 1600} = 41`$."
+    },
+    {
+      "id": "srf-steepest-t-daa80466",
+      "type": "command",
+      "prompt": "At a point, the slopes are $`f_x = -30`$ and $`f_y = -16`$. How large is the steepest slope there, in any direction?",
+      "shell": "answer>",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{900 + 256} = 34`$."
+    },
+    {
+      "id": "srf-steepest-t-78df7e17",
+      "type": "command",
+      "prompt": "At a point, the slopes are $`f_x = -40`$ and $`f_y = -42`$. How large is the steepest slope there, in any direction?",
+      "shell": "answer>",
+      "accept": [
+        "58"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{1600 + 1764} = 58`$."
+    },
+    {
+      "id": "srf-steepest-c-9e391104",
+      "type": "multiple-choice",
+      "prompt": "At a point, the slopes are $`f_x = 24`$ and $`f_y = 7`$. How large is the steepest slope there, in any direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`625`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{576 + 49} = 25`$."
+    },
+    {
+      "id": "srf-steepest-c-3c708ab5",
+      "type": "multiple-choice",
+      "prompt": "At a point, the slopes are $`f_x = -9`$ and $`f_y = 40`$. How large is the steepest slope there, in any direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1681`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{81 + 1600} = 41`$."
+    },
+    {
+      "id": "srf-steepest-c-daa80466",
+      "type": "multiple-choice",
+      "prompt": "At a point, the slopes are $`f_x = -30`$ and $`f_y = -16`$. How large is the steepest slope there, in any direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`46`$"
+        },
+        {
+          "id": "C",
+          "text": "$`34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1156`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{900 + 256} = 34`$."
+    },
+    {
+      "id": "srf-steepest-c-78df7e17",
+      "type": "multiple-choice",
+      "prompt": "At a point, the slopes are $`f_x = -40`$ and $`f_y = -42`$. How large is the steepest slope there, in any direction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`82`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3364`$"
+        },
+        {
+          "id": "C",
+          "text": "$`58`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "The length of the gradient: $`\\sqrt{1600 + 1764} = 58`$."
+    },
+    {
+      "id": "srf-toward-t-9e391165",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(2, 8)`$. How steep is it there in the direction $`(-8, 15)`$?",
+      "shell": "answer>",
+      "accept": [
+        "104/17"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 17 long, so divide by it: $`\\frac{2 \\cdot (-8) + 8 \\cdot 15}{17}`$."
+    },
+    {
+      "id": "srf-toward-t-3c708b16",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(-8, -9)`$. How steep is it there in the direction $`(-7, -24)`$?",
+      "shell": "answer>",
+      "accept": [
+        "272/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 25 long, so divide by it: $`\\frac{(-8) \\cdot (-7) + (-9) \\cdot (-24)}{25}`$."
+    },
+    {
+      "id": "srf-toward-t-daa804c7",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(2, -2)`$. How steep is it there in the direction $`(21, -20)`$?",
+      "shell": "answer>",
+      "accept": [
+        "82/29"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 29 long, so divide by it: $`\\frac{2 \\cdot 21 + (-2) \\cdot (-20)}{29}`$."
+    },
+    {
+      "id": "srf-toward-t-78df7e78",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(-6, -1)`$. How steep is it there in the direction $`(40, 9)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-249/41"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 41 long, so divide by it: $`\\frac{(-6) \\cdot 40 + (-1) \\cdot 9}{41}`$."
+    },
+    {
+      "id": "srf-toward-c-9e391165",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(2, 8)`$. How steep is it there in the direction $`(-8, 15)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`104`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{104}{17}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 17 long, so divide by it: $`\\frac{2 \\cdot (-8) + 8 \\cdot 15}{17}`$."
+    },
+    {
+      "id": "srf-toward-c-3c708b16",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(-8, -9)`$. How steep is it there in the direction $`(-7, -24)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{272}{625}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{272}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`272`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{32}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 25 long, so divide by it: $`\\frac{(-8) \\cdot (-7) + (-9) \\cdot (-24)}{25}`$."
+    },
+    {
+      "id": "srf-toward-c-daa804c7",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(2, -2)`$. How steep is it there in the direction $`(21, -20)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{82}{29}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{82}{841}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{29}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`82`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 29 long, so divide by it: $`\\frac{2 \\cdot 21 + (-2) \\cdot (-20)}{29}`$."
+    },
+    {
+      "id": "srf-toward-c-78df7e78",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(-6, -1)`$. How steep is it there in the direction $`(40, 9)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{249}{41}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{94}{41}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{249}{1681}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{231}{41}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The direction is 41 long, so divide by it: $`\\frac{(-6) \\cdot 40 + (-1) \\cdot 9}{41}`$."
+    },
+    {
+      "id": "srf-climb-t-9e3911c6",
+      "type": "command",
+      "prompt": "$`f(x, y) = -x^2 + 2y^2`$. How steep is it at $`(1, -3)`$ in the direction $`(12, -5)`$?",
+      "shell": "answer>",
+      "accept": [
+        "36/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-2, -12)`$, and the direction is 13 long: $`\\frac{-24 + 60}{13}`$."
+    },
+    {
+      "id": "srf-climb-t-3c708b77",
+      "type": "command",
+      "prompt": "$`f(x, y) = -3x^2 + 2y^2`$. How steep is it at $`(-3, -2)`$ in the direction $`(-9, 40)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-482/41"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(18, -8)`$, and the direction is 41 long: $`\\frac{-162 - 320}{41}`$."
+    },
+    {
+      "id": "srf-climb-t-daa80528",
+      "type": "command",
+      "prompt": "$`f(x, y) = -x^2 + 2y^2`$. How steep is it at $`(3, -1)`$ in the direction $`(-4, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "36/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-6, -4)`$, and the direction is 5 long: $`\\frac{24 + 12}{5}`$."
+    },
+    {
+      "id": "srf-climb-t-78df7ed9",
+      "type": "command",
+      "prompt": "$`f(x, y) = -2x^2 + 3y^2`$. How steep is it at $`(1, 2)`$ in the direction $`(-8, -15)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-148/17"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-4, 12)`$, and the direction is 17 long: $`\\frac{32 - 180}{17}`$."
+    },
+    {
+      "id": "srf-climb-c-9e3911c6",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -x^2 + 2y^2`$. How steep is it at $`(1, -3)`$ in the direction $`(12, -5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{36}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{36}{13}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{134}{13}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-2, -12)`$, and the direction is 13 long: $`\\frac{-24 + 60}{13}`$."
+    },
+    {
+      "id": "srf-climb-c-3c708b77",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -3x^2 + 2y^2`$. How steep is it at $`(-3, -2)`$ in the direction $`(-9, 40)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-482`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{482}{41}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{792}{41}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{482}{41}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(18, -8)`$, and the direction is 41 long: $`\\frac{-162 - 320}{41}`$."
+    },
+    {
+      "id": "srf-climb-c-daa80528",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -x^2 + 2y^2`$. How steep is it at $`(3, -1)`$ in the direction $`(-4, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{36}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{9}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-6, -4)`$, and the direction is 5 long: $`\\frac{24 + 12}{5}`$."
+    },
+    {
+      "id": "srf-climb-c-78df7ed9",
+      "type": "multiple-choice",
+      "prompt": "$`f(x, y) = -2x^2 + 3y^2`$. How steep is it at $`(1, 2)`$ in the direction $`(-8, -15)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{148}{17}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{36}{17}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-148`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{38}{17}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-4, 12)`$, and the direction is 17 long: $`\\frac{32 - 180}{17}`$."
+    },
+    {
+      "id": "srf-angle-t-9e391227",
+      "type": "command",
+      "prompt": "The gradient is 30 long. How steep is it in a direction that's 120° away from the gradient?",
+      "shell": "answer>",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`30 \\cdot \\cos 120^\\circ`$"
+    },
+    {
+      "id": "srf-angle-t-3c708bd8",
+      "type": "command",
+      "prompt": "The gradient is 38 long. How steep is it in a direction that's 180° away from the gradient?",
+      "shell": "answer>",
+      "accept": [
+        "-38"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`38 \\cdot \\cos 180^\\circ`$"
+    },
+    {
+      "id": "srf-angle-t-daa80589",
+      "type": "command",
+      "prompt": "The gradient is 16 long. How steep is it in a direction that's 90° away from the gradient?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`16 \\cdot \\cos 90^\\circ`$"
+    },
+    {
+      "id": "srf-angle-t-78df7f3a",
+      "type": "command",
+      "prompt": "The gradient is 6 long. How steep is it in a direction that's 90° away from the gradient?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot \\cos 90^\\circ`$"
+    },
+    {
+      "id": "srf-angle-c-9e391227",
+      "type": "multiple-choice",
+      "prompt": "The gradient is 30 long. How steep is it in a direction that's 120° away from the gradient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`30 \\cdot \\cos 120^\\circ`$"
+    },
+    {
+      "id": "srf-angle-c-3c708bd8",
+      "type": "multiple-choice",
+      "prompt": "The gradient is 38 long. How steep is it in a direction that's 180° away from the gradient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-38`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`38 \\cdot \\cos 180^\\circ`$"
+    },
+    {
+      "id": "srf-angle-c-daa80589",
+      "type": "multiple-choice",
+      "prompt": "The gradient is 16 long. How steep is it in a direction that's 90° away from the gradient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`16 \\cdot \\cos 90^\\circ`$"
+    },
+    {
+      "id": "srf-angle-c-78df7f3a",
+      "type": "multiple-choice",
+      "prompt": "The gradient is 6 long. How steep is it in a direction that's 90° away from the gradient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot \\cos 90^\\circ`$"
+    },
+    {
+      "id": "srf-flat-t-9e391288",
+      "type": "command",
+      "prompt": "At which point is the gradient of $`2x^2 - 4y^2 + 8x + 40y - 8`$ zero? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-2, 5)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`4x + 8 = 0`$ and $`-8y + 40 = 0`$"
+    },
+    {
+      "id": "srf-flat-t-3c708c39",
+      "type": "command",
+      "prompt": "At which point is the gradient of $`-3x^2 + 4y^2 - 12x - 40y - 7`$ zero? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-2, 5)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`-6x - 12 = 0`$ and $`8y - 40 = 0`$"
+    },
+    {
+      "id": "srf-flat-t-daa805ea",
+      "type": "command",
+      "prompt": "At which point is the gradient of $`x^2 - 4y^2 + 10x + 40y + 5`$ zero? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-5, 5)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 10 = 0`$ and $`-8y + 40 = 0`$"
+    },
+    {
+      "id": "srf-flat-t-78df7f9b",
+      "type": "command",
+      "prompt": "At which point is the gradient of $`-3x^2 - y^2 + 6x - 4y`$ zero? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(1, -2)"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`-6x + 6 = 0`$ and $`-2y - 4 = 0`$"
+    },
+    {
+      "id": "srf-flat-c-9e391288",
+      "type": "multiple-choice",
+      "prompt": "At which point is the gradient of $`2x^2 - 4y^2 + 8x + 40y - 8`$ zero? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, 10)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, -5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, 5)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`4x + 8 = 0`$ and $`-8y + 40 = 0`$"
+    },
+    {
+      "id": "srf-flat-c-3c708c39",
+      "type": "multiple-choice",
+      "prompt": "At which point is the gradient of $`-3x^2 + 4y^2 - 12x - 40y - 7`$ zero? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, 10)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, -5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, 5)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`-6x - 12 = 0`$ and $`8y - 40 = 0`$"
+    },
+    {
+      "id": "srf-flat-c-daa805ea",
+      "type": "multiple-choice",
+      "prompt": "At which point is the gradient of $`x^2 - 4y^2 + 10x + 40y + 5`$ zero? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, -5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-5, 5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-10, 10)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 10 = 0`$ and $`-8y + 40 = 0`$"
+    },
+    {
+      "id": "srf-flat-c-78df7f9b",
+      "type": "multiple-choice",
+      "prompt": "At which point is the gradient of $`-3x^2 - y^2 + 6x - 4y`$ zero? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1, 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2, -4)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "$`-6x + 6 = 0`$ and $`-2y - 4 = 0`$"
+    },
+    {
+      "id": "srf-level-t-9e3912e9",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(3, -5)`$. In the direction $`(5, n)`$, it stays level. Which number is $`n`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`15 - 5n = 0`$."
+    },
+    {
+      "id": "srf-level-t-3c708c9a",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(-6, 5)`$. In the direction $`(-5, n)`$, it stays level. Which number is $`n`$?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`30 + 5n = 0`$."
+    },
+    {
+      "id": "srf-level-t-daa8064b",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(5, -4)`$. In the direction $`(4, n)`$, it stays level. Which number is $`n`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`20 - 4n = 0`$."
+    },
+    {
+      "id": "srf-level-t-78df7ffc",
+      "type": "command",
+      "prompt": "The gradient at a point is $`(7, 2)`$. In the direction $`(2, n)`$, it stays level. Which number is $`n`$?",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`14 + 2n = 0`$."
+    },
+    {
+      "id": "srf-level-c-9e3912e9",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(3, -5)`$. In the direction $`(5, n)`$, it stays level. Which number is $`n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`15 - 5n = 0`$."
+    },
+    {
+      "id": "srf-level-c-3c708c9a",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(-6, 5)`$. In the direction $`(-5, n)`$, it stays level. Which number is $`n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`30 + 5n = 0`$."
+    },
+    {
+      "id": "srf-level-c-daa8064b",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(5, -4)`$. In the direction $`(4, n)`$, it stays level. Which number is $`n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`20 - 4n = 0`$."
+    },
+    {
+      "id": "srf-level-c-78df7ffc",
+      "type": "multiple-choice",
+      "prompt": "The gradient at a point is $`(7, 2)`$. In the direction $`(2, n)`$, it stays level. Which number is $`n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The dot product has to be 0: $`14 + 2n = 0`$."
+    },
+    {
+      "id": "srf-tangent-t-9e39134a",
+      "type": "command",
+      "prompt": "Which line touches $`2x^2 + 2y^2 = 20`$ at $`(-1, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-2x - 6y = 20"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(-4, -12)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-tangent-t-3c708cfb",
+      "type": "command",
+      "prompt": "Which line touches $`x^2 - 3y^2 = 6`$ at $`(3, -1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "3x + 3y = 6"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(6, 6)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-tangent-t-daa806ac",
+      "type": "command",
+      "prompt": "Which line touches $`x^2 - y^2 = 5`$ at $`(3, -2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "3x + 2y = 5"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(6, 4)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-tangent-t-78df805d",
+      "type": "command",
+      "prompt": "Which line touches $`2x^2 + 2y^2 = 34`$ at $`(4, -1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "8x - 2y = 34"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(16, -4)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-tangent-c-9e39134a",
+      "type": "multiple-choice",
+      "prompt": "Which line touches $`2x^2 + 2y^2 = 20`$ at $`(-1, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2x - 6y = 20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6x - 2y = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2x - 6y = -20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2x + 6y = 20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(-4, -12)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-tangent-c-3c708cfb",
+      "type": "multiple-choice",
+      "prompt": "Which line touches $`x^2 - 3y^2 = 6`$ at $`(3, -1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x + 3y = 12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x + 3y = 6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x + 3y = -6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3x - 3y = 6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(6, 6)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-tangent-c-daa806ac",
+      "type": "multiple-choice",
+      "prompt": "Which line touches $`x^2 - y^2 = 5`$ at $`(3, -2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3x + 2y = 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3x + 2y = 10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3x - 2y = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2x + 3y = 5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(6, 4)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-tangent-c-78df805d",
+      "type": "multiple-choice",
+      "prompt": "Which line touches $`2x^2 + 2y^2 = 34`$ at $`(4, -1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8x - 2y = 68`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8x + 2y = 34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2x + 8y = 34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8x - 2y = 34`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The gradient $`(16, -4)`$ is perpendicular to it, and half of it is enough."
+    },
+    {
+      "id": "srf-ball-t-9e3913ab",
+      "type": "command",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 21`$ at $`(-2, 4, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-2x + 4y + z = 21"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-ball-t-3c708d5c",
+      "type": "command",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 45`$ at $`(5, -4, -2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "5x - 4y - 2z = 45"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-ball-t-daa8070d",
+      "type": "command",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 66`$ at $`(-5, 5, 4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-5x + 5y + 4z = 66"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-ball-t-78df80be",
+      "type": "command",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 42`$ at $`(-4, -1, 5)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-4x - y + 5z = 42"
+      ],
+      "match": "math",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-ball-c-9e3913ab",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 21`$ at $`(-2, 4, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2x + 4y + z = -21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2x + 4y + z = 42`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + y + z = 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2x + 4y + z = 21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-ball-c-3c708d5c",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 45`$ at $`(5, -4, -2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5x - 4y - 2z = 90`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5x - 4y - 2z = 45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5x - 4y + 2z = 45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x + y + z = -1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-ball-c-daa8070d",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 66`$ at $`(-5, 5, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x + y + z = 4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5x + 5y - 4z = 66`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5x + 5y + 4z = 66`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5x + 5y + 4z = -66`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-ball-c-78df80be",
+      "type": "multiple-choice",
+      "prompt": "Which plane touches the sphere $`x^2 + y^2 + z^2 = 42`$ at $`(-4, -1, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x + y + z = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4x - y + 5z = 84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4x - y - 5z = 42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4x - y + 5z = 42`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The gradient",
+      "difficulty": "intermediate",
+      "explanation": "The radius is perpendicular to it, so the numbers of the point go in front of the letters."
+    },
+    {
+      "id": "srf-walk-t-9e39140c",
+      "type": "command",
+      "prompt": "At one moment, $`f_x = -4, \\quad f_y = 1, \\quad x'(t) = 5, \\quad y'(t) = -5`$. How fast does $`f`$ change with $`t`$?",
+      "shell": "answer>",
+      "accept": [
+        "-25"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`(-4) \\cdot 5 + 1 \\cdot (-5)`$."
+    },
+    {
+      "id": "srf-walk-t-3c708dbd",
+      "type": "command",
+      "prompt": "At one moment, $`f_x = -3, \\quad f_y = 7, \\quad x'(t) = 5, \\quad y'(t) = -7`$. How fast does $`f`$ change with $`t`$?",
+      "shell": "answer>",
+      "accept": [
+        "-64"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`(-3) \\cdot 5 + 7 \\cdot (-7)`$."
+    },
+    {
+      "id": "srf-walk-t-daa8076e",
+      "type": "command",
+      "prompt": "At one moment, $`f_x = 4, \\quad f_y = -7, \\quad x'(t) = 2, \\quad y'(t) = 7`$. How fast does $`f`$ change with $`t`$?",
+      "shell": "answer>",
+      "accept": [
+        "-41"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`4 \\cdot 2 + (-7) \\cdot 7`$."
+    },
+    {
+      "id": "srf-walk-t-78df811f",
+      "type": "command",
+      "prompt": "At one moment, $`f_x = 3, \\quad f_y = 3, \\quad x'(t) = 3, \\quad y'(t) = -2`$. How fast does $`f`$ change with $`t`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`3 \\cdot 3 + 3 \\cdot (-2)`$."
+    },
+    {
+      "id": "srf-walk-c-9e39140c",
+      "type": "multiple-choice",
+      "prompt": "At one moment, $`f_x = -4, \\quad f_y = 1, \\quad x'(t) = 5, \\quad y'(t) = -5`$. How fast does $`f`$ change with $`t`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`(-4) \\cdot 5 + 1 \\cdot (-5)`$."
+    },
+    {
+      "id": "srf-walk-c-3c708dbd",
+      "type": "multiple-choice",
+      "prompt": "At one moment, $`f_x = -3, \\quad f_y = 7, \\quad x'(t) = 5, \\quad y'(t) = -7`$. How fast does $`f`$ change with $`t`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-64`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`(-3) \\cdot 5 + 7 \\cdot (-7)`$."
+    },
+    {
+      "id": "srf-walk-c-daa8076e",
+      "type": "multiple-choice",
+      "prompt": "At one moment, $`f_x = 4, \\quad f_y = -7, \\quad x'(t) = 2, \\quad y'(t) = 7`$. How fast does $`f`$ change with $`t`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`4 \\cdot 2 + (-7) \\cdot 7`$."
+    },
+    {
+      "id": "srf-walk-c-78df811f",
+      "type": "multiple-choice",
+      "prompt": "At one moment, $`f_x = 3, \\quad f_y = 3, \\quad x'(t) = 3, \\quad y'(t) = -2`$. How fast does $`f`$ change with $`t`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Paths and equations",
+      "difficulty": "entry",
+      "explanation": "Multiply along each way, and add: $`3 \\cdot 3 + 3 \\cdot (-2)`$."
+    },
+    {
+      "id": "srf-time-t-9e39146d",
+      "type": "command",
+      "prompt": "$`z = -2x^2 - 4y^2`$ with $`x = 4t`$ and $`y = 2t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "shell": "answer>",
+      "accept": [
+        "-64t^3 - 64t"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-4x \\cdot 4 - 8y \\cdot 4t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-time-t-3c708e1e",
+      "type": "command",
+      "prompt": "$`z = -4x^2 - 3y^2`$ with $`x = 2t`$ and $`y = 3t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "shell": "answer>",
+      "accept": [
+        "-108t^3 - 32t"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-8x \\cdot 2 - 6y \\cdot 6t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-time-t-daa807cf",
+      "type": "command",
+      "prompt": "$`z = -x^2 + 4y^2`$ with $`x = 2t`$ and $`y = 2t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "shell": "answer>",
+      "accept": [
+        "64t^3 - 8t"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-2x \\cdot 2 + 8y \\cdot 4t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-time-t-78df8180",
+      "type": "command",
+      "prompt": "$`z = -x^2 - y^2`$ with $`x = 4t`$ and $`y = 3t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "shell": "answer>",
+      "accept": [
+        "-36t^3 - 32t"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-2x \\cdot 4 - 2y \\cdot 6t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-time-c-9e39146d",
+      "type": "multiple-choice",
+      "prompt": "$`z = -2x^2 - 4y^2`$ with $`x = 4t`$ and $`y = 2t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-64t^3 - 64t`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-32t^3 - 16t`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-32t^3 - 64t`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-64t^2 - 64t`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-4x \\cdot 4 - 8y \\cdot 4t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-time-c-3c708e1e",
+      "type": "multiple-choice",
+      "prompt": "$`z = -4x^2 - 3y^2`$ with $`x = 2t`$ and $`y = 3t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-54t^3 - 32t`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-108t^2 - 32t`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-108t^3 - 32t`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-36t^3 - 16t`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-8x \\cdot 2 - 6y \\cdot 6t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-time-c-daa807cf",
+      "type": "multiple-choice",
+      "prompt": "$`z = -x^2 + 4y^2`$ with $`x = 2t`$ and $`y = 2t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64t^2 - 8t`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64t^3 - 8t`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32t^3 - 8t`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32t^3 - 4t`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-2x \\cdot 2 + 8y \\cdot 4t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-time-c-78df8180",
+      "type": "multiple-choice",
+      "prompt": "$`z = -x^2 - y^2`$ with $`x = 4t`$ and $`y = 3t^2`$. What's $`\\frac{dz}{dt}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-36t^3 + 32t`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-36t^3 - 32t`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12t^3 - 8t`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-18t^3 - 32t`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`-2x \\cdot 4 - 2y \\cdot 6t`$, and then put in $`x`$ and $`y`$."
+    },
+    {
+      "id": "srf-sides-t-9e3914ce",
+      "type": "command",
+      "prompt": "A rectangle is 6 cm long and 3 cm wide. Each minute, the length grows by 3 cm, and the width shrinks by 2 cm. How fast does the area change right now, in cm² per minute?",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot 3 + 6 \\cdot (-2)`$"
+    },
+    {
+      "id": "srf-sides-t-3c708e7f",
+      "type": "command",
+      "prompt": "A rectangle is 8 cm long and 16 cm wide. Each minute, the length shrinks by 3 cm, and the width shrinks by 3 cm. How fast does the area change right now, in cm² per minute?",
+      "shell": "answer>",
+      "accept": [
+        "-72"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`16 \\cdot (-3) + 8 \\cdot (-3)`$"
+    },
+    {
+      "id": "srf-sides-t-daa80830",
+      "type": "command",
+      "prompt": "A rectangle is 10 cm long and 18 cm wide. Each minute, the length shrinks by 3 cm, and the width grows by 2 cm. How fast does the area change right now, in cm² per minute?",
+      "shell": "answer>",
+      "accept": [
+        "-34"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`18 \\cdot (-3) + 10 \\cdot 2`$"
+    },
+    {
+      "id": "srf-sides-t-78df81e1",
+      "type": "command",
+      "prompt": "A rectangle is 13 cm long and 20 cm wide. Each minute, the length grows by 1 cm, and the width grows by 2 cm. How fast does the area change right now, in cm² per minute?",
+      "shell": "answer>",
+      "accept": [
+        "46"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`20 \\cdot 1 + 13 \\cdot 2`$"
+    },
+    {
+      "id": "srf-sides-c-9e3914ce",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 6 cm long and 3 cm wide. Each minute, the length grows by 3 cm, and the width shrinks by 2 cm. How fast does the area change right now, in cm² per minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot 3 + 6 \\cdot (-2)`$"
+    },
+    {
+      "id": "srf-sides-c-3c708e7f",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 8 cm long and 16 cm wide. Each minute, the length shrinks by 3 cm, and the width shrinks by 3 cm. How fast does the area change right now, in cm² per minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`16 \\cdot (-3) + 8 \\cdot (-3)`$"
+    },
+    {
+      "id": "srf-sides-c-daa80830",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 10 cm long and 18 cm wide. Each minute, the length shrinks by 3 cm, and the width grows by 2 cm. How fast does the area change right now, in cm² per minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`18 \\cdot (-3) + 10 \\cdot 2`$"
+    },
+    {
+      "id": "srf-sides-c-78df81e1",
+      "type": "multiple-choice",
+      "prompt": "A rectangle is 13 cm long and 20 cm wide. Each minute, the length grows by 1 cm, and the width grows by 2 cm. How fast does the area change right now, in cm² per minute?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`20 \\cdot 1 + 13 \\cdot 2`$"
+    },
+    {
+      "id": "srf-curve-t-9e39152f",
+      "type": "command",
+      "prompt": "How steep is the curve $`3x^2 + 3xy + 3y^2 = 9`$ at $`(-1, -1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = -9`$ and $`F_y = -9`$, so it's $`-\\frac{-9}{-9}`$."
+    },
+    {
+      "id": "srf-curve-t-3c708ee0",
+      "type": "command",
+      "prompt": "How steep is the curve $`x^2 + xy + y^2 = 1`$ at $`(1, -1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = 1`$ and $`F_y = -1`$, so it's $`-\\frac{1}{-1}`$."
+    },
+    {
+      "id": "srf-curve-t-daa80891",
+      "type": "command",
+      "prompt": "How steep is the curve $`4x^2 - 2xy - 4y^2 = -8`$ at $`(2, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-11/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = 22`$ and $`F_y = 20`$, so it's $`-\\frac{22}{20}`$."
+    },
+    {
+      "id": "srf-curve-t-78df8242",
+      "type": "command",
+      "prompt": "How steep is the curve $`x^2 - 4xy - y^2 = 29`$ at $`(-3, 2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "7/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = -14`$ and $`F_y = 8`$, so it's $`-\\frac{-14}{8}`$."
+    },
+    {
+      "id": "srf-curve-c-9e39152f",
+      "type": "multiple-choice",
+      "prompt": "How steep is the curve $`3x^2 + 3xy + 3y^2 = 9`$ at $`(-1, -1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = -9`$ and $`F_y = -9`$, so it's $`-\\frac{-9}{-9}`$."
+    },
+    {
+      "id": "srf-curve-c-3c708ee0",
+      "type": "multiple-choice",
+      "prompt": "How steep is the curve $`x^2 + xy + y^2 = 1`$ at $`(1, -1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = 1`$ and $`F_y = -1`$, so it's $`-\\frac{1}{-1}`$."
+    },
+    {
+      "id": "srf-curve-c-daa80891",
+      "type": "multiple-choice",
+      "prompt": "How steep is the curve $`4x^2 - 2xy - 4y^2 = -8`$ at $`(2, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{11}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{10}{11}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = 22`$ and $`F_y = 20`$, so it's $`-\\frac{22}{20}`$."
+    },
+    {
+      "id": "srf-curve-c-78df8242",
+      "type": "multiple-choice",
+      "prompt": "How steep is the curve $`x^2 - 4xy - y^2 = 29`$ at $`(-3, 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{4}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{7}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "$`F_x = -14`$ and $`F_y = 8`$, so it's $`-\\frac{-14}{8}`$."
+    },
+    {
+      "id": "srf-implicit-t-9e391590",
+      "type": "command",
+      "prompt": "$`3x^2 + 3y^2 + z^2 = 33`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial x}`$ at $`(2, -2, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_x = 12`$ and $`F_z = -6`$, so it's $`-\\frac{12}{-6}`$."
+    },
+    {
+      "id": "srf-implicit-t-3c708f41",
+      "type": "command",
+      "prompt": "$`2x^2 + 4y^2 + 4z^2 = 86`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial y}`$ at $`(3, 1, -4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_y = 8`$ and $`F_z = -32`$, so it's $`-\\frac{8}{-32}`$."
+    },
+    {
+      "id": "srf-implicit-t-daa808f2",
+      "type": "command",
+      "prompt": "$`x^2 + 4y^2 + z^2 = 72`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial x}`$ at $`(-2, 4, -2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_x = -4`$ and $`F_z = -4`$, so it's $`-\\frac{-4}{-4}`$."
+    },
+    {
+      "id": "srf-implicit-t-78df82a3",
+      "type": "command",
+      "prompt": "$`x^2 + 2y^2 + 3z^2 = 54`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial y}`$ at $`(3, -3, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_y = -12`$ and $`F_z = 18`$, so it's $`-\\frac{-12}{18}`$."
+    },
+    {
+      "id": "srf-implicit-c-9e391590",
+      "type": "multiple-choice",
+      "prompt": "$`3x^2 + 3y^2 + z^2 = 33`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial x}`$ at $`(2, -2, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_x = 12`$ and $`F_z = -6`$, so it's $`-\\frac{12}{-6}`$."
+    },
+    {
+      "id": "srf-implicit-c-3c708f41",
+      "type": "multiple-choice",
+      "prompt": "$`2x^2 + 4y^2 + 4z^2 = 86`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial y}`$ at $`(3, 1, -4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_y = 8`$ and $`F_z = -32`$, so it's $`-\\frac{8}{-32}`$."
+    },
+    {
+      "id": "srf-implicit-c-daa808f2",
+      "type": "multiple-choice",
+      "prompt": "$`x^2 + 4y^2 + z^2 = 72`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial x}`$ at $`(-2, 4, -2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_x = -4`$ and $`F_z = -4`$, so it's $`-\\frac{-4}{-4}`$."
+    },
+    {
+      "id": "srf-implicit-c-78df82a3",
+      "type": "multiple-choice",
+      "prompt": "$`x^2 + 2y^2 + 3z^2 = 54`$ ties $`z`$ to $`x`$ and $`y`$. What's $`\\frac{\\partial z}{\\partial y}`$ at $`(3, -3, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Paths and equations",
+      "difficulty": "advanced",
+      "explanation": "$`F_y = -12`$ and $`F_z = 18`$, so it's $`-\\frac{-12}{18}`$."
+    },
+    {
+      "id": "srf-step-t-9e3915f1",
+      "type": "command",
+      "prompt": "You look for the lowest point of $`f = x^2 + 2y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.5 \\cdot \\nabla f`$. Where do you get from $`(-8, 2)`$ with one step? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(0, -2)"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-16, 8)`$, so the step is $`(8, -4)`$."
+    },
+    {
+      "id": "srf-step-t-3c708fa2",
+      "type": "command",
+      "prompt": "You look for the lowest point of $`f = 2x^2 + 2y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.1 \\cdot \\nabla f`$. Where do you get from $`(10, -50)`$ with one step? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(6, -30)"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(40, -200)`$, so the step is $`(-4, 20)`$."
+    },
+    {
+      "id": "srf-step-t-daa80953",
+      "type": "command",
+      "prompt": "You look for the lowest point of $`f = 3x^2 + 3y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.5 \\cdot \\nabla f`$. Where do you get from $`(10, -6)`$ with one step? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-20, 12)"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(60, -36)`$, so the step is $`(-30, 18)`$."
+    },
+    {
+      "id": "srf-step-t-78df8304",
+      "type": "command",
+      "prompt": "You look for the lowest point of $`f = x^2 + 3y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.25 \\cdot \\nabla f`$. Where do you get from $`(16, -20)`$ with one step? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(8, 10)"
+      ],
+      "match": "math",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(32, -120)`$, so the step is $`(-8, 30)`$."
+    },
+    {
+      "id": "srf-step-c-9e3915f1",
+      "type": "multiple-choice",
+      "prompt": "You look for the lowest point of $`f = x^2 + 2y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.5 \\cdot \\nabla f`$. Where do you get from $`(-8, 2)`$ with one step? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-8, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-16, 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, -2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(-16, 8)`$, so the step is $`(8, -4)`$."
+    },
+    {
+      "id": "srf-step-c-3c708fa2",
+      "type": "multiple-choice",
+      "prompt": "You look for the lowest point of $`f = 2x^2 + 2y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.1 \\cdot \\nabla f`$. Where do you get from $`(10, -50)`$ with one step? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(10, -50)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(14, -70)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, -30)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, 20)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(40, -200)`$, so the step is $`(-4, 20)`$."
+    },
+    {
+      "id": "srf-step-c-daa80953",
+      "type": "multiple-choice",
+      "prompt": "You look for the lowest point of $`f = 3x^2 + 3y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.5 \\cdot \\nabla f`$. Where do you get from $`(10, -6)`$ with one step? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-30, 18)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-50, 30)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(40, -24)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-20, 12)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(60, -36)`$, so the step is $`(-30, 18)`$."
+    },
+    {
+      "id": "srf-step-c-78df8304",
+      "type": "multiple-choice",
+      "prompt": "You look for the lowest point of $`f = x^2 + 3y^2`$ with small steps against the gradient: $`(x, y) \\to (x, y) - 0.25 \\cdot \\nabla f`$. Where do you get from $`(16, -20)`$ with one step? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(24, -50)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(8, 10)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, 30)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(16, -20)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Paths and equations",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(32, -120)`$, so the step is $`(-8, 30)`$."
+    },
+    {
+      "id": "angle-letter-t-9e391652",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 129) + (3x + 7) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 11"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 136 = 180`$. Subtract $`136`$ from both sides: $`4x = 44`$. Then divide by $`4`$: $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-t-3c709003",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 87) + (4x + 3) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 18"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
+    },
+    {
+      "id": "angle-letter-t-daa809b4",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 6x - 40`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 3x - 40`$. Add $`40`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-t-78df8365",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 5x`$",
       "shell": "answer>",
       "accept": [
         "x = 10"
@@ -166998,55 +172765,16 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = 3x - 17`$. Add $`17`$ to both sides: $`30 = 3x`$. So $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 2x`$. Add $`0`$ to both sides: $`20 = 2x`$. So $`x = 10`$."
     },
     {
-      "id": "angle-letter-t-3c70825f",
-      "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 98) + (3x + 6) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 19"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
-    },
-    {
-      "id": "angle-letter-t-daa7fc10",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 17 = 4x - 29`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 23"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`17 = 2x - 29`$. Add $`29`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
-    },
-    {
-      "id": "angle-letter-t-78df75c1",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 5x - 20`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 22"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = x - 20`$. Add $`20`$ to both sides: $`22 = x`$. So $`x = 22`$."
-    },
-    {
-      "id": "angle-letter-c-9e3908ae",
+      "id": "angle-letter-c-9e391652",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 13 = 7x - 17`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 129) + (3x + 7) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{184}{11}`$"
+          "text": "$`x = 12`$"
         },
         {
           "id": "B",
@@ -167054,98 +172782,98 @@
         },
         {
           "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`x = 11`$"
         },
         {
           "id": "D",
-          "text": "$`x = -\\frac{4}{3}`$"
+          "text": "$`x = 13`$"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`13 = 3x - 17`$. Add $`17`$ to both sides: $`30 = 3x`$. So $`x = 10`$."
+      "explanation": "Add like terms: $`4x + 136 = 180`$. Subtract $`136`$ from both sides: $`4x = 44`$. Then divide by $`4`$: $`x = 11`$."
     },
     {
-      "id": "angle-letter-c-3c70825f",
+      "id": "angle-letter-c-3c709003",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 98) + (3x + 6) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 87) + (4x + 3) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 19`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = -\\frac{7}{2}`$"
-        },
-        {
-          "id": "C",
           "text": "$`x = 18`$"
         },
         {
-          "id": "D",
+          "id": "B",
           "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 36`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
+      "explanation": "Add like terms: $`5x + 90 = 180`$. Subtract $`90`$ from both sides: $`5x = 90`$. Then divide by $`5`$: $`x = 18`$."
     },
     {
-      "id": "angle-letter-c-daa7fc10",
+      "id": "angle-letter-c-daa809b4",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 17 = 4x - 29`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 6x - 40`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -6`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 32`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 23`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`17 = 2x - 29`$. Add $`29`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
-    },
-    {
-      "id": "angle-letter-c-78df75c1",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 5x - 20`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "B",
           "text": "$`x = 21`$"
         },
         {
+          "id": "B",
+          "text": "$`x = 22`$"
+        },
+        {
           "id": "C",
-          "text": "$`x = -18`$"
+          "text": "$`x = 20`$"
         },
         {
           "id": "D",
-          "text": "$`x = 22`$"
+          "text": "$`x = 19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 3x - 40`$. Add $`40`$ to both sides: $`60 = 3x`$. So $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-78df8365",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 20 = 5x`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 10`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = x - 20`$. Add $`20`$ to both sides: $`22 = x`$. So $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`20 = 2x`$. Add $`0`$ to both sides: $`20 = 2x`$. So $`x = 10`$."
     }
   ],
   "runs": [

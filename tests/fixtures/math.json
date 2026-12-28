@@ -4216,6 +4216,399 @@
       }
     },
     {
+      "line": "partial(x^2*y^3, x)",
+      "result": {
+        "typed": "\\operatorname{partial}\\left(x^{2}y^{3}, x\\right)",
+        "text": "2x*y^3",
+        "tex": "2x y^{3}",
+        "steps": [
+          {
+            "say": "Treat y like a number."
+          },
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "2x*y^3",
+            "tex": "2x y^{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gradient(x^2*y, (1, 3))",
+      "result": {
+        "typed": "\\operatorname{gradient}\\left(x^{2}y, \\left(1, 3\\right)\\right)",
+        "text": "[6, 1]",
+        "tex": "\\left[6, 1\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x*y",
+            "tex": "2x y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x^2",
+            "tex": "x^{2}"
+          },
+          {
+            "say": "Put in the point (1, 3).",
+            "text": "[6, 1]",
+            "tex": "\\left[6, 1\\right]"
+          }
+        ],
+        "note": "The steepest slope there is sqrt(37), in the direction of this arrow."
+      }
+    },
+    {
+      "line": "slopeto(x^2 + x*y, (1, 2), (3, 4))",
+      "result": {
+        "typed": "\\operatorname{slopeto}\\left(x^{2} + x y, \\left(1, 2\\right), \\left(3, 4\\right)\\right)",
+        "text": "16/5",
+        "tex": "\\frac{16}{5}",
+        "decimal": "3.2",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x + y",
+            "tex": "2x + y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[4, 1]",
+            "tex": "\\left[4, 1\\right]"
+          },
+          {
+            "say": "The arrow has the length 5. Divide by it, so that it has the length 1.",
+            "text": "[3/5, 4/5]",
+            "tex": "\\left[\\frac{3}{5}, \\frac{4}{5}\\right]"
+          },
+          {
+            "say": "Multiply the gradient and this arrow: the dot product is the slope.",
+            "text": "16/5",
+            "tex": "\\frac{16}{5}"
+          }
+        ],
+        "note": "That way, it goes up."
+      }
+    },
+    {
+      "line": "steepest(x^2 + x*y, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{steepest}\\left(x^{2} + x y, \\left(1, 2\\right)\\right)",
+        "text": "sqrt(17)",
+        "tex": "\\sqrt{17}",
+        "decimal": "4.123105626",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x + y",
+            "tex": "2x + y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[4, 1]",
+            "tex": "\\left[4, 1\\right]"
+          },
+          {
+            "say": "The steepest slope is the length of the gradient.",
+            "text": "sqrt(17)",
+            "tex": "\\sqrt{17}"
+          }
+        ],
+        "table": {
+          "head": [
+            "way",
+            "direction",
+            "slope"
+          ],
+          "rows": [
+            [
+              "steepest way up",
+              "(4, 1)",
+              "sqrt(17)"
+            ],
+            [
+              "steepest way down",
+              "(-4, -1)",
+              "-sqrt(17)"
+            ],
+            [
+              "level",
+              "(-1, 4)",
+              "0"
+            ],
+            [
+              "level",
+              "(1, -4)",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tangentplane(x^2 + y^2, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{tangentplane}\\left(x^{2} + y^{2}, \\left(1, 2\\right)\\right)",
+        "text": "z = 2x + 4y - 5",
+        "tex": "z = 2x + 4y - 5",
+        "steps": [
+          {
+            "say": "The value at (1, 2) is 5."
+          },
+          {
+            "say": "The derivative with respect to x is 2x, and there it's 2."
+          },
+          {
+            "say": "The derivative with respect to y is 2y, and there it's 4."
+          },
+          {
+            "say": "Start at that value, and add each slope times the way in its direction.",
+            "text": "5 + 2(x - 1) + 4(y - 2)",
+            "tex": "5 + 2 \\left(x - 1\\right) + 4 \\left(y - 2\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "z = 2x + 4y - 5",
+            "tex": "z = 2x + 4y - 5"
+          }
+        ],
+        "note": "The arrow (2, 4, -1) is perpendicular to it."
+      }
+    },
+    {
+      "line": "nearby(sqrt(x^2 + y^2), (3, 4), (3.1, 3.9))",
+      "result": {
+        "typed": "\\operatorname{nearby}\\left(\\sqrt{x^{2} + y^{2}}, \\left(3, 4\\right), \\left(3.1, 3.9\\right)\\right)",
+        "text": "249/50",
+        "tex": "\\frac{249}{50}",
+        "decimal": "4.98",
+        "steps": [
+          {
+            "say": "The value at (3, 4) is 5."
+          },
+          {
+            "say": "The derivative with respect to x is x/sqrt(x^2 + y^2), and there it's 3/5."
+          },
+          {
+            "say": "The derivative with respect to y is y/sqrt(x^2 + y^2), and there it's 4/5."
+          },
+          {
+            "say": "Start at that value, and add each slope times the way in its direction.",
+            "text": "5 + (3/5)(x - 3) + (4/5)(y - 4)",
+            "tex": "5 + \\frac{3}{5} \\left(x - 3\\right) + \\frac{4}{5} \\left(y - 4\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "3x/5 + 4y/5",
+            "tex": "\\frac{3x}{5} + \\frac{4y}{5}"
+          },
+          {
+            "say": "Put in (31/10, 39/10).",
+            "text": "249/50",
+            "tex": "\\frac{249}{50}"
+          }
+        ],
+        "note": "The true value is about 4.981967483, so this is off by 0.00197."
+      }
+    },
+    {
+      "line": "errorof(x*y, (30, 20), (0.1, 0.2))",
+      "result": {
+        "typed": "\\operatorname{errorof}\\left(x y, \\left(30, 20\\right), \\left(0.1, 0.2\\right)\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "The result is 600."
+          },
+          {
+            "say": "The derivative with respect to x is y, and there it's 20. So 1/10 more or less makes a difference of about 2."
+          },
+          {
+            "say": "The derivative with respect to y is x, and there it's 30. So 1/5 more or less makes a difference of about 6."
+          },
+          {
+            "say": "In the worst case, everything goes in the same direction. Add them up.",
+            "text": "8",
+            "tex": "8"
+          }
+        ],
+        "note": "Off by at most about this much, as long as the errors are small. That's about 1.3% of the result.",
+        "table": {
+          "head": [
+            "letter",
+            "slope",
+            "off by",
+            "makes"
+          ],
+          "rows": [
+            [
+              "x",
+              "20",
+              "1/10",
+              "2"
+            ],
+            [
+              "y",
+              "30",
+              "1/5",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "hessian(x^3 + x*y^2, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{hessian}\\left(x^{3} + x y^{2}, \\left(1, 2\\right)\\right)",
+        "text": "[[6, 4], [4, 2]]",
+        "tex": "\\begin{bmatrix}6 & 4 \\\\ 4 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first derivatives:",
+            "text": "[3x^2 + y^2, 2x*y]",
+            "tex": "\\left[3x^{2} + y^{2}, 2x y\\right]"
+          },
+          {
+            "say": "One row for each of them, with its own derivatives:",
+            "text": "[[6x, 2y], [2y, 2x]]",
+            "tex": "\\begin{bmatrix}6x & 2y \\\\ 2y & 2x\\end{bmatrix}"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[[6, 4], [4, 2]]",
+            "tex": "\\begin{bmatrix}6 & 4 \\\\ 4 & 2\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "level(x^2 + 4y^2, (2, 1))",
+      "result": {
+        "typed": "\\operatorname{level}\\left(x^{2} + 4y^{2}, \\left(2, 1\\right)\\right)",
+        "text": "x^2 + 4y^2 = 8",
+        "tex": "x^{2} + 4y^{2} = 8",
+        "steps": [
+          {
+            "say": "The value at (2, 1) is 8."
+          },
+          {
+            "say": "All the points with the same value:",
+            "text": "x^2 + 4y^2 = 8",
+            "tex": "x^{2} + 4y^{2} = 8"
+          }
+        ],
+        "note": "The gradient (4, 8) is perpendicular to it there."
+      }
+    },
+    {
+      "line": "cut(x^2 - y^2, x = 1)",
+      "result": {
+        "typed": "\\operatorname{cut}\\left(x^{2} - y^{2}, x = 1\\right)",
+        "text": "z = 1 - y^2",
+        "tex": "z = 1 - y^{2}",
+        "steps": [
+          {
+            "say": "Put in x = 1.",
+            "text": "z = 1 - y^2",
+            "tex": "z = 1 - y^{2}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "z = 1 - y^2",
+            "tex": "z = 1 - y^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "planelimit(x*y/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x y}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "The result depends on the direction m.",
+            "text": "m/(m^2 + 1)",
+            "tex": "\\frac{m}{m^{2} + 1}"
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "m/(m^2 + 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chain(x^2*y, x = t^2, y = t^3)",
+      "result": {
+        "typed": "\\operatorname{chain}\\left(x^{2}y, x = t^{2}, y = t^{3}\\right)",
+        "text": "7t^6",
+        "tex": "7t^{6}",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x*y",
+            "tex": "2x y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x^2",
+            "tex": "x^{2}"
+          },
+          {
+            "say": "x = t^2, so its derivative with respect to t is 2t."
+          },
+          {
+            "say": "y = t^3, so its derivative with respect to t is 3t^2."
+          },
+          {
+            "say": "Multiply along each way to t, and add the ways.",
+            "text": "2x*y*(2t) + x^2*(3t^2)",
+            "tex": "2x y \\cdot 2t + x^{2} \\cdot 3t^{2}"
+          },
+          {
+            "say": "Put in the rules, so that only t is left.",
+            "text": "7t^6",
+            "tex": "7t^{6}"
+          }
+        ]
+      }
+    },
+    {
       "line": "det([[1, 2], [3, 4]])",
       "result": {
         "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
@@ -11988,6 +12381,3031 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "partial(x^2*y^3, x)",
+      "result": {
+        "typed": "\\operatorname{partial}\\left(x^{2}y^{3}, x\\right)",
+        "text": "2x*y^3",
+        "tex": "2x y^{3}",
+        "steps": [
+          {
+            "say": "Treat y like a number."
+          },
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "2x*y^3",
+            "tex": "2x y^{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "partial(x^2*y^3, x, y)",
+      "result": {
+        "typed": "\\operatorname{partial}\\left(x^{2}y^{3}, x, y\\right)",
+        "text": "6x*y^2",
+        "tex": "6x y^{2}",
+        "steps": [
+          {
+            "say": "The derivative with respect to x. Treat y like a number.",
+            "text": "2x*y^3",
+            "tex": "2x y^{3}"
+          },
+          {
+            "say": "The derivative with respect to y. Treat x like a number.",
+            "text": "6x*y^2",
+            "tex": "6x y^{2}"
+          }
+        ],
+        "note": "In the opposite order, the result is the same."
+      }
+    },
+    {
+      "line": "partial(x^2+y^2+z^2=9, x)",
+      "result": {
+        "typed": "\\operatorname{partial}\\left(x^{2} + y^{2} + z^{2} = 9, x\\right)",
+        "text": "-x/z",
+        "tex": "-\\frac{x}{z}",
+        "steps": [
+          {
+            "say": "Bring everything to one side.",
+            "text": "x^2 + y^2 + z^2 - 9 = 0",
+            "tex": "x^{2} + y^{2} + z^{2} - 9 = 0"
+          },
+          {
+            "say": "The derivative of the left side with respect to x, while z stays put:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The derivative with respect to z:",
+            "text": "2z",
+            "tex": "2z"
+          },
+          {
+            "say": "If the left side stays 0, z has to make up for it: divide, and turn the sign around.",
+            "text": "-x/z",
+            "tex": "-\\frac{x}{z}"
+          }
+        ],
+        "note": "This is the slope of z at a point (x, y, z) of the surface."
+      }
+    },
+    {
+      "line": "gradient(x^2*y, (1, 3))",
+      "result": {
+        "typed": "\\operatorname{gradient}\\left(x^{2}y, \\left(1, 3\\right)\\right)",
+        "text": "[6, 1]",
+        "tex": "\\left[6, 1\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x*y",
+            "tex": "2x y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x^2",
+            "tex": "x^{2}"
+          },
+          {
+            "say": "Put in the point (1, 3).",
+            "text": "[6, 1]",
+            "tex": "\\left[6, 1\\right]"
+          }
+        ],
+        "note": "The steepest slope there is sqrt(37), in the direction of this arrow."
+      }
+    },
+    {
+      "line": "gradient(x*y*z)",
+      "result": {
+        "typed": "\\operatorname{gradient}\\left(x y z\\right)",
+        "text": "[y*z, x*z, x*y]",
+        "tex": "\\left[y z, x z, x y\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "y*z",
+            "tex": "y z"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x*z",
+            "tex": "x z"
+          },
+          {
+            "say": "The derivative with respect to z:",
+            "text": "x*y",
+            "tex": "x y"
+          }
+        ],
+        "note": "It points straight uphill, and its length is the slope in that direction."
+      }
+    },
+    {
+      "line": "slopeto(x^2 + x*y, (1, 2), (3, 4))",
+      "result": {
+        "typed": "\\operatorname{slopeto}\\left(x^{2} + x y, \\left(1, 2\\right), \\left(3, 4\\right)\\right)",
+        "text": "16/5",
+        "tex": "\\frac{16}{5}",
+        "decimal": "3.2",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x + y",
+            "tex": "2x + y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[4, 1]",
+            "tex": "\\left[4, 1\\right]"
+          },
+          {
+            "say": "The arrow has the length 5. Divide by it, so that it has the length 1.",
+            "text": "[3/5, 4/5]",
+            "tex": "\\left[\\frac{3}{5}, \\frac{4}{5}\\right]"
+          },
+          {
+            "say": "Multiply the gradient and this arrow: the dot product is the slope.",
+            "text": "16/5",
+            "tex": "\\frac{16}{5}"
+          }
+        ],
+        "note": "That way, it goes up."
+      }
+    },
+    {
+      "line": "steepest(x^2 + x*y, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{steepest}\\left(x^{2} + x y, \\left(1, 2\\right)\\right)",
+        "text": "sqrt(17)",
+        "tex": "\\sqrt{17}",
+        "decimal": "4.123105626",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x + y",
+            "tex": "2x + y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[4, 1]",
+            "tex": "\\left[4, 1\\right]"
+          },
+          {
+            "say": "The steepest slope is the length of the gradient.",
+            "text": "sqrt(17)",
+            "tex": "\\sqrt{17}"
+          }
+        ],
+        "table": {
+          "head": [
+            "way",
+            "direction",
+            "slope"
+          ],
+          "rows": [
+            [
+              "steepest way up",
+              "(4, 1)",
+              "sqrt(17)"
+            ],
+            [
+              "steepest way down",
+              "(-4, -1)",
+              "-sqrt(17)"
+            ],
+            [
+              "level",
+              "(-1, 4)",
+              "0"
+            ],
+            [
+              "level",
+              "(1, -4)",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tangentplane(x^2 + y^2, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{tangentplane}\\left(x^{2} + y^{2}, \\left(1, 2\\right)\\right)",
+        "text": "z = 2x + 4y - 5",
+        "tex": "z = 2x + 4y - 5",
+        "steps": [
+          {
+            "say": "The value at (1, 2) is 5."
+          },
+          {
+            "say": "The derivative with respect to x is 2x, and there it's 2."
+          },
+          {
+            "say": "The derivative with respect to y is 2y, and there it's 4."
+          },
+          {
+            "say": "Start at that value, and add each slope times the way in its direction.",
+            "text": "5 + 2(x - 1) + 4(y - 2)",
+            "tex": "5 + 2 \\left(x - 1\\right) + 4 \\left(y - 2\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "z = 2x + 4y - 5",
+            "tex": "z = 2x + 4y - 5"
+          }
+        ],
+        "note": "The arrow (2, 4, -1) is perpendicular to it."
+      }
+    },
+    {
+      "line": "tangentplane(x^2 + y^2+z^2=9, (1, 2,2))",
+      "result": {
+        "typed": "\\operatorname{tangentplane}\\left(x^{2} + y^{2} + z^{2} = 9, \\left(1, 2, 2\\right)\\right)",
+        "text": "2x + 4y + 4z = 18",
+        "tex": "2x + 4y + 4z = 18",
+        "steps": [
+          {
+            "say": "The gradient of the left side minus the right side:",
+            "text": "[2x, 2y, 2z]",
+            "tex": "\\left[2x, 2y, 2z\\right]"
+          },
+          {
+            "say": "At (1, 2, 2), this arrow is perpendicular to the surface, and to the plane.",
+            "text": "[2, 4, 4]",
+            "tex": "\\left[2, 4, 4\\right]"
+          },
+          {
+            "say": "Its numbers go in front of x, y and z. Put in the point for the right side.",
+            "text": "2x + 4y + 4z = 18",
+            "tex": "2x + 4y + 4z = 18"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearby(sqrt(x^2 + y^2), (3, 4), (3.1, 3.9))",
+      "result": {
+        "typed": "\\operatorname{nearby}\\left(\\sqrt{x^{2} + y^{2}}, \\left(3, 4\\right), \\left(3.1, 3.9\\right)\\right)",
+        "text": "249/50",
+        "tex": "\\frac{249}{50}",
+        "decimal": "4.98",
+        "steps": [
+          {
+            "say": "The value at (3, 4) is 5."
+          },
+          {
+            "say": "The derivative with respect to x is x/sqrt(x^2 + y^2), and there it's 3/5."
+          },
+          {
+            "say": "The derivative with respect to y is y/sqrt(x^2 + y^2), and there it's 4/5."
+          },
+          {
+            "say": "Start at that value, and add each slope times the way in its direction.",
+            "text": "5 + (3/5)(x - 3) + (4/5)(y - 4)",
+            "tex": "5 + \\frac{3}{5} \\left(x - 3\\right) + \\frac{4}{5} \\left(y - 4\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "3x/5 + 4y/5",
+            "tex": "\\frac{3x}{5} + \\frac{4y}{5}"
+          },
+          {
+            "say": "Put in (31/10, 39/10).",
+            "text": "249/50",
+            "tex": "\\frac{249}{50}"
+          }
+        ],
+        "note": "The true value is about 4.981967483, so this is off by 0.00197."
+      }
+    },
+    {
+      "line": "nearby(x*e^y,(2,0))",
+      "result": {
+        "typed": "\\operatorname{nearby}\\left(x e^{y}, \\left(2, 0\\right)\\right)",
+        "text": "x + 2y",
+        "tex": "x + 2y",
+        "steps": [
+          {
+            "say": "The value at (2, 0) is 2."
+          },
+          {
+            "say": "The derivative with respect to x is e^y, and there it's 1."
+          },
+          {
+            "say": "The derivative with respect to y is x*e^y, and there it's 2."
+          },
+          {
+            "say": "Start at that value, and add each slope times the way in its direction.",
+            "text": "2 + (x - 2) + 2y",
+            "tex": "2 + \\left(x - 2\\right) + 2y"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "x + 2y",
+            "tex": "x + 2y"
+          }
+        ],
+        "note": "A good stand-in for x*e^y as long as the point is close to (2, 0)."
+      }
+    },
+    {
+      "line": "errorof(x*y, (30, 20), (0.1, 0.2))",
+      "result": {
+        "typed": "\\operatorname{errorof}\\left(x y, \\left(30, 20\\right), \\left(0.1, 0.2\\right)\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "The result is 600."
+          },
+          {
+            "say": "The derivative with respect to x is y, and there it's 20. So 1/10 more or less makes a difference of about 2."
+          },
+          {
+            "say": "The derivative with respect to y is x, and there it's 30. So 1/5 more or less makes a difference of about 6."
+          },
+          {
+            "say": "In the worst case, everything goes in the same direction. Add them up.",
+            "text": "8",
+            "tex": "8"
+          }
+        ],
+        "note": "Off by at most about this much, as long as the errors are small. That's about 1.3% of the result.",
+        "table": {
+          "head": [
+            "letter",
+            "slope",
+            "off by",
+            "makes"
+          ],
+          "rows": [
+            [
+              "x",
+              "20",
+              "1/10",
+              "2"
+            ],
+            [
+              "y",
+              "30",
+              "1/5",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "hessian(x^3 + x*y^2, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{hessian}\\left(x^{3} + x y^{2}, \\left(1, 2\\right)\\right)",
+        "text": "[[6, 4], [4, 2]]",
+        "tex": "\\begin{bmatrix}6 & 4 \\\\ 4 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first derivatives:",
+            "text": "[3x^2 + y^2, 2x*y]",
+            "tex": "\\left[3x^{2} + y^{2}, 2x y\\right]"
+          },
+          {
+            "say": "One row for each of them, with its own derivatives:",
+            "text": "[[6x, 2y], [2y, 2x]]",
+            "tex": "\\begin{bmatrix}6x & 2y \\\\ 2y & 2x\\end{bmatrix}"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[[6, 4], [4, 2]]",
+            "tex": "\\begin{bmatrix}6 & 4 \\\\ 4 & 2\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "level(x^2 + 4y^2, (2, 1))",
+      "result": {
+        "typed": "\\operatorname{level}\\left(x^{2} + 4y^{2}, \\left(2, 1\\right)\\right)",
+        "text": "x^2 + 4y^2 = 8",
+        "tex": "x^{2} + 4y^{2} = 8",
+        "steps": [
+          {
+            "say": "The value at (2, 1) is 8."
+          },
+          {
+            "say": "All the points with the same value:",
+            "text": "x^2 + 4y^2 = 8",
+            "tex": "x^{2} + 4y^{2} = 8"
+          }
+        ],
+        "note": "The gradient (4, 8) is perpendicular to it there."
+      }
+    },
+    {
+      "line": "level(x*y,3)",
+      "result": {
+        "typed": "\\operatorname{level}\\left(x y, 3\\right)",
+        "text": "x*y = 3",
+        "tex": "x y = 3",
+        "steps": [
+          {
+            "say": "All the points where the value is 3:",
+            "text": "x*y = 3",
+            "tex": "x y = 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cut(x^2 - y^2, x = 1)",
+      "result": {
+        "typed": "\\operatorname{cut}\\left(x^{2} - y^{2}, x = 1\\right)",
+        "text": "z = 1 - y^2",
+        "tex": "z = 1 - y^{2}",
+        "steps": [
+          {
+            "say": "Put in x = 1.",
+            "text": "z = 1 - y^2",
+            "tex": "z = 1 - y^{2}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "z = 1 - y^2",
+            "tex": "z = 1 - y^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cut(x^2+y^2+z^2=9,z=1)",
+      "result": {
+        "typed": "\\operatorname{cut}\\left(x^{2} + y^{2} + z^{2} = 9, z = 1\\right)",
+        "text": "x^2 + y^2 = 8",
+        "tex": "x^{2} + y^{2} = 8",
+        "steps": [
+          {
+            "say": "Put in z = 1.",
+            "text": "x^2 + y^2 + 1 = 9",
+            "tex": "x^{2} + y^{2} + 1 = 9"
+          },
+          {
+            "say": "The numbers go to the right side.",
+            "text": "x^2 + y^2 = 8",
+            "tex": "x^{2} + y^{2} = 8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cut(x^2 - y^2, y = 2x)",
+      "result": {
+        "typed": "\\operatorname{cut}\\left(x^{2} - y^{2}, y = 2x\\right)",
+        "text": "z = -3x^2",
+        "tex": "z = -3x^{2}",
+        "steps": [
+          {
+            "say": "Put in y = 2x.",
+            "text": "z = -3x^2",
+            "tex": "z = -3x^{2}"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "z = -3x^2",
+            "tex": "z = -3x^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "planelimit(x*y/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x y}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "The result depends on the direction m.",
+            "text": "m/(m^2 + 1)",
+            "tex": "\\frac{m}{m^{2} + 1}"
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "m/(m^2 + 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x^2*y/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{2}y}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one. This is the distance from the limit:",
+            "text": "x^2*y/(x^2 + y^2)",
+            "tex": "\\frac{x^{2}y}{x^{2} + y^{2}}"
+          },
+          {
+            "say": "Write x = r*cos(t) and y = r*sin(t). The top has at least r^3 as a factor, and the bottom r^2, next to something that never gets to 0. So the distance is at most a number times r, and it goes to 0, whatever t is."
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x^2*y/(x^4 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{2}y}{x^{4} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Two paths go to different numbers."
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "1/2"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(sin(x^2+y^2)/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{\\sin\\left(x^{2} + y^{2}\\right)}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 1. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one: x and y only show up together, as u = x^2 + y^2. On every path, u goes to 0, so this is a limit with one letter.",
+            "text": "sin(u)/u",
+            "tex": "\\frac{\\sin\\left(u\\right)}{u}"
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "1"
+            ],
+            [
+              "x = 0",
+              "1"
+            ],
+            [
+              "y = x",
+              "1"
+            ],
+            [
+              "y = -x",
+              "1"
+            ],
+            [
+              "y = x^2",
+              "1"
+            ],
+            [
+              "x = y^2",
+              "1"
+            ],
+            [
+              "y = x^3",
+              "1"
+            ],
+            [
+              "y = x + x^3",
+              "1"
+            ],
+            [
+              "y = x^3 - x",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(sin(x*y)/(x*y), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{\\sin\\left(x y\\right)}{x y}, \\left(0, 0\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 1. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one: x and y only show up together, as u = x*y. On every path, u goes to 0, so this is a limit with one letter.",
+            "text": "sin(u)/u",
+            "tex": "\\frac{\\sin\\left(u\\right)}{u}"
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = x",
+              "1"
+            ],
+            [
+              "y = -x",
+              "1"
+            ],
+            [
+              "y = x^2",
+              "1"
+            ],
+            [
+              "x = y^2",
+              "1"
+            ],
+            [
+              "y = x^3",
+              "1"
+            ],
+            [
+              "y = x + x^3",
+              "1"
+            ],
+            [
+              "y = x^3 - x",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x*y/sqrt(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x y}{\\sqrt{x^{2} + y^{2}}}, \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one. This is the distance from the limit:",
+            "text": "x*y/sqrt(x^2 + y^2)",
+            "tex": "\\frac{x y}{\\sqrt{x^{2} + y^{2}}}"
+          },
+          {
+            "say": "Write x = r*cos(t) and y = r*sin(t). The top has at least r^2 as a factor, and the bottom r, next to something that never gets to 0. So the distance is at most a number times r, and it goes to 0, whatever t is."
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = x",
+              "0"
+            ],
+            [
+              "y = -x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x/sqrt(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x}{\\sqrt{x^{2} + y^{2}}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Two paths go to different numbers."
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0, from x > 0",
+              "1"
+            ],
+            [
+              "y = 0, from x < 0",
+              "-1"
+            ],
+            [
+              "x = 0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(1/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{1}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          }
+        ],
+        "note": "The values grow without end, so they don't get close to a number.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "inf"
+            ],
+            [
+              "x = 0",
+              "inf"
+            ],
+            [
+              "y = x",
+              "inf"
+            ],
+            [
+              "y = -x",
+              "inf"
+            ],
+            [
+              "y = x^2",
+              "inf"
+            ],
+            [
+              "x = y^2",
+              "inf"
+            ],
+            [
+              "y = x^3",
+              "inf"
+            ],
+            [
+              "y = x + x^3",
+              "inf"
+            ],
+            [
+              "y = x^3 - x",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit((x^2-y^2)/(x-y), (1, 1))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{2} - y^{2}}{x - y}, \\left(1, 1\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "At (1, 1) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Move the point to the origin: x is 1 plus a small step, and y is 1 plus a small step.",
+            "text": "x + y + 2",
+            "tex": "x + y + 2"
+          },
+          {
+            "say": "Every one of these paths goes to 2. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one. This is the distance from the limit:",
+            "text": "x + y",
+            "tex": "x + y"
+          },
+          {
+            "say": "Write x = r*cos(t) and y = r*sin(t). The top has at least r as a factor, and the bottom none: it never gets to 0. So the distance is at most a number times r, and it goes to 0, whatever t is."
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "2"
+            ],
+            [
+              "x = 0",
+              "2"
+            ],
+            [
+              "y = m*x",
+              "2"
+            ],
+            [
+              "y = x^2",
+              "2"
+            ],
+            [
+              "x = y^2",
+              "2"
+            ],
+            [
+              "y = x^3",
+              "2"
+            ],
+            [
+              "y = x + x^3",
+              "2"
+            ],
+            [
+              "y = x^3 - x",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x*y+1, (2, 3))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(x y + 1, \\left(2, 3\\right)\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "The function has a value at (2, 3) and doesn't jump there. Put in the numbers.",
+            "text": "7",
+            "tex": "7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "planelimit((x-1)*(y-2)/((x-1)^2+(y-2)^2), (1, 2))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{\\left(x - 1\\right) \\left(y - 2\\right)}{\\left(x - 1\\right)^{2} + \\left(y - 2\\right)^{2}}, \\left(1, 2\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (1, 2) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Move the point to the origin: x is 1 plus a small step, and y is 2 plus a small step.",
+            "text": "x*y/(x^2 + y^2)",
+            "tex": "\\frac{x y}{x^{2} + y^{2}}"
+          },
+          {
+            "say": "The result depends on the direction m.",
+            "text": "m/(m^2 + 1)",
+            "tex": "\\frac{m}{m^{2} + 1}"
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "m/(m^2 + 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit((x^3+y^3)/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{3} + y^{3}}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one. This is the distance from the limit:",
+            "text": "(x^3 + y^3)/(x^2 + y^2)",
+            "tex": "\\frac{x^{3} + y^{3}}{x^{2} + y^{2}}"
+          },
+          {
+            "say": "Write x = r*cos(t) and y = r*sin(t). The top has at least r^3 as a factor, and the bottom r^2, next to something that never gets to 0. So the distance is at most a number times r, and it goes to 0, whatever t is."
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit((x^2+y^2)/(sqrt(x^2 + y^2+1)-1), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{2} + y^{2}}{\\sqrt{x^{2} + y^{2} + 1} - 1}, \\left(0, 0\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 2. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one: x and y only show up together, as u = x^2 + y^2. On every path, u goes to 0, so this is a limit with one letter.",
+            "text": "u/(sqrt(u + 1) - 1)",
+            "tex": "\\frac{u}{\\sqrt{u + 1} - 1}"
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "2"
+            ],
+            [
+              "x = 0",
+              "2"
+            ],
+            [
+              "y = m*x",
+              "2"
+            ],
+            [
+              "y = x^2",
+              "2"
+            ],
+            [
+              "x = y^2",
+              "2"
+            ],
+            [
+              "y = x^3",
+              "2"
+            ],
+            [
+              "y = x + x^3",
+              "2"
+            ],
+            [
+              "y = x^3 - x",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x^2*y^2/(x^2+y^4), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{2}y^{2}}{x^{2} + y^{4}}, \\left(0, 0\\right)\\right)",
+        "text": "probably 0",
+        "tex": "\\text{probably 0}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          }
+        ],
+        "note": "Every path that was tried goes to this number. That's a good sign, but not a proof.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(e^(-1/(x^2+y^2)), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(e^{-\\frac{1}{x^{2} + y^{2}}}, \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one: x and y only show up together, as u = x^2 + y^2. On every path, u goes to 0, so this is a limit with one letter.",
+            "text": "1/e^(1/u)",
+            "tex": "\\frac{1}{e^{\\frac{1}{u}}}"
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = x",
+              "0"
+            ],
+            [
+              "y = -x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x*sin(1/y), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(x \\sin\\left(\\frac{1}{y}\\right), \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one. This is the distance from the limit:",
+            "text": "x*sin(1/y)",
+            "tex": "x \\sin\\left(\\frac{1}{y}\\right)"
+          },
+          {
+            "say": "Write x = r*cos(t) and y = r*sin(t). The top has at least r as a factor, and the bottom none: it never gets to 0. So the distance is at most a number times r, and it goes to 0, whatever t is."
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = x",
+              "0"
+            ],
+            [
+              "y = -x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit((x^2+3y^2)/(x^2+y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{2} + 3y^{2}}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "The result depends on the direction m.",
+            "text": "(3m^2 + 1)/(m^2 + 1)",
+            "tex": "\\frac{3m^{2} + 1}{m^{2} + 1}"
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "1"
+            ],
+            [
+              "x = 0",
+              "3"
+            ],
+            [
+              "y = m*x",
+              "(3m^2 + 1)/(m^2 + 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chain(x^2*y, x = t^2, y = t^3)",
+      "result": {
+        "typed": "\\operatorname{chain}\\left(x^{2}y, x = t^{2}, y = t^{3}\\right)",
+        "text": "7t^6",
+        "tex": "7t^{6}",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x*y",
+            "tex": "2x y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x^2",
+            "tex": "x^{2}"
+          },
+          {
+            "say": "x = t^2, so its derivative with respect to t is 2t."
+          },
+          {
+            "say": "y = t^3, so its derivative with respect to t is 3t^2."
+          },
+          {
+            "say": "Multiply along each way to t, and add the ways.",
+            "text": "2x*y*(2t) + x^2*(3t^2)",
+            "tex": "2x y \\cdot 2t + x^{2} \\cdot 3t^{2}"
+          },
+          {
+            "say": "Put in the rules, so that only t is left.",
+            "text": "7t^6",
+            "tex": "7t^{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "chain(x*y, x = s+t, y = s-t)",
+      "result": {
+        "typed": "\\operatorname{chain}\\left(x y, x = s + t, y = s - t\\right)",
+        "text": "[2s, -2t]",
+        "tex": "\\left[2s, -2t\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "y",
+            "tex": "y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "x = s + t, so its derivative with respect to s is 1."
+          },
+          {
+            "say": "y = s - t, so its derivative with respect to s is 1."
+          },
+          {
+            "say": "Multiply along each way to s, and add the ways.",
+            "text": "y*1 + x*1",
+            "tex": "y \\cdot 1 + x \\cdot 1"
+          },
+          {
+            "say": "Put in the rules.",
+            "text": "2s",
+            "tex": "2s"
+          },
+          {
+            "say": "x = s + t, so its derivative with respect to t is 1."
+          },
+          {
+            "say": "y = s - t, so its derivative with respect to t is -1."
+          },
+          {
+            "say": "Multiply along each way to t, and add the ways.",
+            "text": "y*1 + x*(-1)",
+            "tex": "y \\cdot 1 + x \\left(-1\\right)"
+          },
+          {
+            "say": "Put in the rules.",
+            "text": "-2t",
+            "tex": "-2t"
+          }
+        ],
+        "note": "The derivatives with respect to s and t, in this order."
+      }
+    },
+    {
+      "line": "chain(x^2+y^2, x = r*cos(t), y=r*sin(t))",
+      "result": {
+        "typed": "\\operatorname{chain}\\left(x^{2} + y^{2}, x = r \\cos\\left(t\\right), y = r \\sin\\left(t\\right)\\right)",
+        "text": "[2r, 0]",
+        "tex": "\\left[2r, 0\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "2y",
+            "tex": "2y"
+          },
+          {
+            "say": "x = r*cos(t), so its derivative with respect to r is cos(t)."
+          },
+          {
+            "say": "y = r*sin(t), so its derivative with respect to r is sin(t)."
+          },
+          {
+            "say": "Multiply along each way to r, and add the ways.",
+            "text": "2x*cos(t) + 2y*sin(t)",
+            "tex": "2x \\cos\\left(t\\right) + 2y \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Put in the rules.",
+            "text": "2r",
+            "tex": "2r"
+          },
+          {
+            "say": "x = r*cos(t), so its derivative with respect to t is -r*sin(t)."
+          },
+          {
+            "say": "y = r*sin(t), so its derivative with respect to t is r*cos(t)."
+          },
+          {
+            "say": "Multiply along each way to t, and add the ways.",
+            "text": "2x*(-r*sin(t)) + 2y*(r*cos(t))",
+            "tex": "2x \\left(-r \\sin\\left(t\\right)\\right) + 2y r \\cos\\left(t\\right)"
+          },
+          {
+            "say": "Put in the rules.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "The derivatives with respect to r and t, in this order."
+      }
+    },
+    {
+      "line": "chain(x*y+t, x = cos(t), y=sin(t))",
+      "result": {
+        "typed": "\\operatorname{chain}\\left(x y + t, x = \\cos\\left(t\\right), y = \\sin\\left(t\\right)\\right)",
+        "text": "2cos(t)^2",
+        "tex": "2 \\cos^{2}\\left(t\\right)",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "y",
+            "tex": "y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "x = cos(t), so its derivative with respect to t is -sin(t)."
+          },
+          {
+            "say": "y = sin(t), so its derivative with respect to t is cos(t)."
+          },
+          {
+            "say": "Multiply along each way to t, and add the ways.",
+            "text": "y*(-sin(t)) + x*cos(t) + 1",
+            "tex": "y \\left(-\\sin\\left(t\\right)\\right) + x \\cos\\left(t\\right) + 1"
+          },
+          {
+            "say": "Put in the rules, so that only t is left.",
+            "text": "2cos(t)^2",
+            "tex": "2 \\cos^{2}\\left(t\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangentplane(x^2-y^2, (0,0))",
+      "result": {
+        "typed": "\\operatorname{tangentplane}\\left(x^{2} - y^{2}, \\left(0, 0\\right)\\right)",
+        "text": "z = 0",
+        "tex": "z = 0",
+        "steps": [
+          {
+            "say": "The value at (0, 0) is 0."
+          },
+          {
+            "say": "The derivative with respect to x is 2x, and there it's 0."
+          },
+          {
+            "say": "The derivative with respect to y is -2y, and there it's 0."
+          },
+          {
+            "say": "Start at that value, and add each slope times the way in its direction.",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "z = 0",
+            "tex": "z = 0"
+          }
+        ],
+        "note": "The arrow (0, 0, -1) is perpendicular to it."
+      }
+    },
+    {
+      "line": "steepest(5,(1,2))",
+      "result": {
+        "typed": "\\operatorname{steepest}\\left(5, \\left(1, 2\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[0, 0]",
+            "tex": "\\left[0, 0\\right]"
+          }
+        ],
+        "note": "Every slope is 0, so the surface is level there."
+      }
+    },
+    {
+      "line": "gradient(x^2,(1,2,3))",
+      "result": {
+        "typed": "\\operatorname{gradient}\\left(x^{2}, \\left(1, 2, 3\\right)\\right)",
+        "text": "[2, 0, 0]",
+        "tex": "\\left[2, 0, 0\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "The derivative with respect to z:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Put in the point (1, 2, 3).",
+            "text": "[2, 0, 0]",
+            "tex": "\\left[2, 0, 0\\right]"
+          }
+        ],
+        "note": "The steepest slope there is 2, in the direction of this arrow."
+      }
+    },
+    {
+      "line": "gradient(ln(x),(0,1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The logarithm of 0 is not defined: it needs a number above zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cut(x^2,y=1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no y in this function, so every cut looks the same.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "hessian(x*y*z)",
+      "result": {
+        "typed": "\\operatorname{hessian}\\left(x y z\\right)",
+        "text": "[[0, z, y], [z, 0, x], [y, x, 0]]",
+        "tex": "\\begin{bmatrix}0 & z & y \\\\ z & 0 & x \\\\ y & x & 0\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first derivatives:",
+            "text": "[y*z, x*z, x*y]",
+            "tex": "\\left[y z, x z, x y\\right]"
+          },
+          {
+            "say": "One row for each of them, with its own derivatives:",
+            "text": "[[0, z, y], [z, 0, x], [y, x, 0]]",
+            "tex": "\\begin{bmatrix}0 & z & y \\\\ z & 0 & x \\\\ y & x & 0\\end{bmatrix}"
+          }
+        ],
+        "note": "The matrix is its own mirror image, because the order of the two derivatives doesn't matter."
+      }
+    },
+    {
+      "line": "slopeto(x*y,(1,1),(0,0))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The zero vector has no direction.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "planelimit(sin(x+y)/(x+y), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{\\sin\\left(x + y\\right)}{x + y}, \\left(0, 0\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 1. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one: x and y only show up together, as u = x + y. On every path, u goes to 0, so this is a limit with one letter.",
+            "text": "sin(u)/u",
+            "tex": "\\frac{\\sin\\left(u\\right)}{u}"
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "1"
+            ],
+            [
+              "x = 0",
+              "1"
+            ],
+            [
+              "y = x",
+              "1"
+            ],
+            [
+              "y = x^2",
+              "1"
+            ],
+            [
+              "x = y^2",
+              "1"
+            ],
+            [
+              "y = x^3",
+              "1"
+            ],
+            [
+              "y = x + x^3",
+              "1"
+            ],
+            [
+              "y = x^3 - x",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit((x^2+y^2)*ln(x^2+y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\left(x^{2} + y^{2}\\right) \\ln\\left(x^{2} + y^{2}\\right), \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one: x and y only show up together, as u = x^2 + y^2. On every path, u goes to 0, so this is a limit with one letter.",
+            "text": "u*ln(u)",
+            "tex": "u \\ln\\left(u\\right)"
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = x",
+              "0"
+            ],
+            [
+              "y = -x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit((1-cos(x*y))/(x*y)^2, (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{1 - \\cos\\left(x y\\right)}{\\left(x y\\right)^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 1/2. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one: x and y only show up together, as u = x*y. On every path, u goes to 0, so this is a limit with one letter.",
+            "text": "(1 - cos(u))/u^2",
+            "tex": "\\frac{1 - \\cos\\left(u\\right)}{u^{2}}"
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = x",
+              "1/2"
+            ],
+            [
+              "y = -x",
+              "1/2"
+            ],
+            [
+              "y = x^2",
+              "1/2"
+            ],
+            [
+              "x = y^2",
+              "1/2"
+            ],
+            [
+              "y = x^3",
+              "1/2"
+            ],
+            [
+              "y = x + x^3",
+              "1/2"
+            ],
+            [
+              "y = x^3 - x",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x^5/(x-y)^4, (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{5}}{\\left(x - y\\right)^{4}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Two paths go to different numbers."
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3, from x > 0",
+              "inf"
+            ],
+            [
+              "y = x + x^3, from x < 0",
+              "-inf"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x^5/(x^2+x*y+y^2)^2, (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{5}}{\\left(x^{2} + x y + y^{2}\\right)^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one. This is the distance from the limit:",
+            "text": "x^5/(x^2 + x*y + y^2)^2",
+            "tex": "\\frac{x^{5}}{\\left(x^{2} + x y + y^{2}\\right)^{2}}"
+          },
+          {
+            "say": "Write x = r*cos(t) and y = r*sin(t). The top has at least r^5 as a factor, and the bottom r^4, next to something that never gets to 0. So the distance is at most a number times r, and it goes to 0, whatever t is."
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(x^5/(x^2-y^2)^2, (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{5}}{\\left(x^{2} - y^{2}\\right)^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Two paths go to different numbers."
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3, from x > 0",
+              "inf"
+            ],
+            [
+              "y = x + x^3, from x < 0",
+              "-inf"
+            ],
+            [
+              "y = x^3 - x, from x > 0",
+              "inf"
+            ],
+            [
+              "y = x^3 - x, from x < 0",
+              "-inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "partial(x*y, x, y, x)",
+      "result": {
+        "typed": "\\operatorname{partial}\\left(x y, x, y, x\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The derivative with respect to x. Treat y like a number.",
+            "text": "y",
+            "tex": "y"
+          },
+          {
+            "say": "The derivative with respect to y.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "The derivative with respect to x.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "In the opposite order, the result is the same."
+      }
+    },
+    {
+      "line": "partial(x*y < 2, x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs an equation or a function, not an inequality.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "partial(x + y = 2, x)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This needs an equation with z and the letter of the derivative.",
+        "hint": "An example: partial(x^2 + y^2 + z^2 = 9, x)."
+      }
+    },
+    {
+      "line": "partial(x^2 + z = 1, x, z)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "For an equation, give one letter.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "partial(x^2*w, w)",
+      "result": {
+        "typed": "\\operatorname{partial}\\left(x^{2}w, w\\right)",
+        "text": "x^2",
+        "tex": "x^{2}",
+        "steps": [
+          {
+            "say": "Treat x like a number."
+          },
+          {
+            "say": "The exponent comes to the front, and then it gets 1 smaller.",
+            "text": "x^2",
+            "tex": "x^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gradient(a*b*c*d)",
+      "result": {
+        "typed": "\\operatorname{gradient}\\left(a b c d\\right)",
+        "text": "[b*c*d, a*c*d, a*b*d, a*b*c]",
+        "tex": "\\left[b c d, a c d, a b d, a b c\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to a:",
+            "text": "b*c*d",
+            "tex": "b c d"
+          },
+          {
+            "say": "The derivative with respect to b:",
+            "text": "a*c*d",
+            "tex": "a c d"
+          },
+          {
+            "say": "The derivative with respect to c:",
+            "text": "a*b*d",
+            "tex": "a b d"
+          },
+          {
+            "say": "The derivative with respect to d:",
+            "text": "a*b*c",
+            "tex": "a b c"
+          }
+        ],
+        "note": "It points straight uphill, and its length is the slope in that direction."
+      }
+    },
+    {
+      "line": "gradient(a*b, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{gradient}\\left(a b, \\left(1, 2\\right)\\right)",
+        "text": "[2, 1]",
+        "tex": "\\left[2, 1\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to a:",
+            "text": "b",
+            "tex": "b"
+          },
+          {
+            "say": "The derivative with respect to b:",
+            "text": "a",
+            "tex": "a"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "[2, 1]",
+            "tex": "\\left[2, 1\\right]"
+          }
+        ],
+        "note": "The steepest slope there is sqrt(5), in the direction of this arrow."
+      }
+    },
+    {
+      "line": "gradient(a*b*c, (1, 2))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The function has 3 letters, and the point has 2 coordinates.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "gradient(x*y, (a, 2))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The point needs numbers, not letters.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopeto(x*y, (1, 1), (a, 1))",
+      "result": {
+        "typed": "\\operatorname{slopeto}\\left(x y, \\left(1, 1\\right), \\left(a, 1\\right)\\right)",
+        "text": "(a + 1)/sqrt(a^2 + 1)",
+        "tex": "\\frac{a + 1}{\\sqrt{a^{2} + 1}}",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "y",
+            "tex": "y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Put in the point (1, 1).",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "The arrow has the length sqrt(a^2 + 1). Divide by it, so that it has the length 1.",
+            "text": "[a/sqrt(a^2 + 1), 1/sqrt(a^2 + 1)]",
+            "tex": "\\left[\\frac{a}{\\sqrt{a^{2} + 1}}, \\frac{1}{\\sqrt{a^{2} + 1}}\\right]"
+          },
+          {
+            "say": "Multiply the gradient and this arrow: the dot product is the slope.",
+            "text": "(a + 1)/sqrt(a^2 + 1)",
+            "tex": "\\frac{a + 1}{\\sqrt{a^{2} + 1}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "slopeto(x*y, (1, 1), (1, -1))",
+      "result": {
+        "typed": "\\operatorname{slopeto}\\left(x y, \\left(1, 1\\right), \\left(1, -1\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "y",
+            "tex": "y"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Put in the point (1, 1).",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "The arrow has the length sqrt(2). Divide by it, so that it has the length 1.",
+            "text": "[sqrt(2)/2, -sqrt(2)/2]",
+            "tex": "\\left[\\frac{\\sqrt{2}}{2}, -\\frac{\\sqrt{2}}{2}\\right]"
+          },
+          {
+            "say": "Multiply the gradient and this arrow: the dot product is the slope.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "That way, it stays level at first."
+      }
+    },
+    {
+      "line": "slopeto(x*y*z, (1, 2, 3), (1, 2, 2))",
+      "result": {
+        "typed": "\\operatorname{slopeto}\\left(x y z, \\left(1, 2, 3\\right), \\left(1, 2, 2\\right)\\right)",
+        "text": "16/3",
+        "tex": "\\frac{16}{3}",
+        "decimal": "5.333333333",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "y*z",
+            "tex": "y z"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x*z",
+            "tex": "x z"
+          },
+          {
+            "say": "The derivative with respect to z:",
+            "text": "x*y",
+            "tex": "x y"
+          },
+          {
+            "say": "Put in the point (1, 2, 3).",
+            "text": "[6, 3, 2]",
+            "tex": "\\left[6, 3, 2\\right]"
+          },
+          {
+            "say": "The arrow has the length 3. Divide by it, so that it has the length 1.",
+            "text": "[1/3, 2/3, 2/3]",
+            "tex": "\\left[\\frac{1}{3}, \\frac{2}{3}, \\frac{2}{3}\\right]"
+          },
+          {
+            "say": "Multiply the gradient and this arrow: the dot product is the slope.",
+            "text": "16/3",
+            "tex": "\\frac{16}{3}"
+          }
+        ],
+        "note": "That way, it goes up."
+      }
+    },
+    {
+      "line": "steepest(x*y*z, (1, 1, 1))",
+      "result": {
+        "typed": "\\operatorname{steepest}\\left(x y z, \\left(1, 1, 1\\right)\\right)",
+        "text": "sqrt(3)",
+        "tex": "\\sqrt{3}",
+        "decimal": "1.732050808",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "y*z",
+            "tex": "y z"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "x*z",
+            "tex": "x z"
+          },
+          {
+            "say": "The derivative with respect to z:",
+            "text": "x*y",
+            "tex": "x y"
+          },
+          {
+            "say": "Put in the point (1, 1, 1).",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The steepest slope is the length of the gradient.",
+            "text": "sqrt(3)",
+            "tex": "\\sqrt{3}"
+          }
+        ],
+        "table": {
+          "head": [
+            "way",
+            "direction",
+            "slope"
+          ],
+          "rows": [
+            [
+              "steepest way up",
+              "(1, 1, 1)",
+              "sqrt(3)"
+            ],
+            [
+              "steepest way down",
+              "(-1, -1, -1)",
+              "-sqrt(3)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tangentplane(x*y, (1, 2, 3))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The point needs two coordinates, such as (1, 2).",
+        "hint": "For an equation with x, y and z, the point needs three."
+      }
+    },
+    {
+      "line": "tangentplane(x^2 + y^2 = z^2, (0, 0, 0))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The gradient is zero at (0, 0, 0), so there may be a tip, and no single plane that touches it.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tangentplane(x^2 + y^2 + z^2 = 9, (1, 1, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The point (1, 1, 1) isn't on this surface.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tangentplane(x*y*z = 6, (1, 2, 3))",
+      "result": {
+        "typed": "\\operatorname{tangentplane}\\left(x y z = 6, \\left(1, 2, 3\\right)\\right)",
+        "text": "6x + 3y + 2z = 18",
+        "tex": "6x + 3y + 2z = 18",
+        "steps": [
+          {
+            "say": "The gradient of the left side minus the right side:",
+            "text": "[y*z, x*z, x*y]",
+            "tex": "\\left[y z, x z, x y\\right]"
+          },
+          {
+            "say": "At (1, 2, 3), this arrow is perpendicular to the surface, and to the plane.",
+            "text": "[6, 3, 2]",
+            "tex": "\\left[6, 3, 2\\right]"
+          },
+          {
+            "say": "Its numbers go in front of x, y and z. Put in the point for the right side.",
+            "text": "6x + 3y + 2z = 18",
+            "tex": "6x + 3y + 2z = 18"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangentplane(a*b, (1, 2))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This needs a function of x and y.",
+        "hint": "An example: tangentplane(x^2 + y^2, (1, 2))."
+      }
+    },
+    {
+      "line": "nearby(x*y*z, (1, 1, 1), (1.1, 0.9, 1))",
+      "result": {
+        "typed": "\\operatorname{nearby}\\left(x y z, \\left(1, 1, 1\\right), \\left(1.1, 0.9, 1\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The value at (1, 1, 1) is 1."
+          },
+          {
+            "say": "The derivative with respect to x is y*z, and there it's 1."
+          },
+          {
+            "say": "The derivative with respect to y is x*z, and there it's 1."
+          },
+          {
+            "say": "The derivative with respect to z is x*y, and there it's 1."
+          },
+          {
+            "say": "Start at that value, and add each slope times the way in its direction.",
+            "text": "1 + (x - 1) + (y - 1) + (z - 1)",
+            "tex": "1 + \\left(x - 1\\right) + \\left(y - 1\\right) + \\left(z - 1\\right)"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "x + y + z - 2",
+            "tex": "x + y + z - 2"
+          },
+          {
+            "say": "Put in (11/10, 9/10, 1).",
+            "text": "1",
+            "tex": "1"
+          }
+        ],
+        "note": "The true value is about 0.99, so this is off by 0.01."
+      }
+    },
+    {
+      "line": "errorof(x/y, (10, 4), (0.1, -1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "How far a value can be off is never below zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "errorof(x - y, (3, 3), (0.1, 0.1))",
+      "result": {
+        "typed": "\\operatorname{errorof}\\left(x - y, \\left(3, 3\\right), \\left(0.1, 0.1\\right)\\right)",
+        "text": "1/5",
+        "tex": "\\frac{1}{5}",
+        "decimal": "0.2",
+        "steps": [
+          {
+            "say": "The result is 0."
+          },
+          {
+            "say": "The derivative with respect to x is 1, and there it's 1. So 1/10 more or less makes a difference of about 1/10."
+          },
+          {
+            "say": "The derivative with respect to y is -1, and there it's -1. So 1/10 more or less makes a difference of about 1/10."
+          },
+          {
+            "say": "In the worst case, everything goes in the same direction. Add them up.",
+            "text": "1/5",
+            "tex": "\\frac{1}{5}"
+          }
+        ],
+        "note": "Off by at most about this much, as long as the errors are small.",
+        "table": {
+          "head": [
+            "letter",
+            "slope",
+            "off by",
+            "makes"
+          ],
+          "rows": [
+            [
+              "x",
+              "1",
+              "1/10",
+              "1/10"
+            ],
+            [
+              "y",
+              "-1",
+              "1/10",
+              "1/10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "hessian(x^2 + y^2)",
+      "result": {
+        "typed": "\\operatorname{hessian}\\left(x^{2} + y^{2}\\right)",
+        "text": "[[2, 0], [0, 2]]",
+        "tex": "\\begin{bmatrix}2 & 0 \\\\ 0 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first derivatives:",
+            "text": "[2x, 2y]",
+            "tex": "\\left[2x, 2y\\right]"
+          },
+          {
+            "say": "One row for each of them, with its own derivatives:",
+            "text": "[[2, 0], [0, 2]]",
+            "tex": "\\begin{bmatrix}2 & 0 \\\\ 0 & 2\\end{bmatrix}"
+          }
+        ],
+        "note": "The matrix is its own mirror image, because the order of the two derivatives doesn't matter."
+      }
+    },
+    {
+      "line": "hessian(sqrt(x), (4, 1))",
+      "result": {
+        "typed": "\\operatorname{hessian}\\left(\\sqrt{x}, \\left(4, 1\\right)\\right)",
+        "text": "[[-1/32, 0], [0, 0]]",
+        "tex": "\\begin{bmatrix}-\\frac{1}{32} & 0 \\\\ 0 & 0\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "The first derivatives:",
+            "text": "[1/(2sqrt(x)), 0]",
+            "tex": "\\left[\\frac{1}{2 \\sqrt{x}}, 0\\right]"
+          },
+          {
+            "say": "One row for each of them, with its own derivatives:",
+            "text": "[[-1/(4x*sqrt(x)), 0], [0, 0]]",
+            "tex": "\\begin{bmatrix}-\\frac{1}{4x \\sqrt{x}} & 0 \\\\ 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Put in the point (4, 1).",
+            "text": "[[-1/32, 0], [0, 0]]",
+            "tex": "\\begin{bmatrix}-\\frac{1}{32} & 0 \\\\ 0 & 0\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "level(x*y, (0, 0))",
+      "result": {
+        "typed": "\\operatorname{level}\\left(x y, \\left(0, 0\\right)\\right)",
+        "text": "x*y = 0",
+        "tex": "x y = 0",
+        "steps": [
+          {
+            "say": "The value at (0, 0) is 0."
+          },
+          {
+            "say": "All the points with the same value:",
+            "text": "x*y = 0",
+            "tex": "x y = 0"
+          }
+        ],
+        "note": "The gradient is zero there, so this may be a single point, or a place where the curve crosses itself."
+      }
+    },
+    {
+      "line": "level(x + y + z, (1, 2, 3))",
+      "result": {
+        "typed": "\\operatorname{level}\\left(x + y + z, \\left(1, 2, 3\\right)\\right)",
+        "text": "x + y + z = 6",
+        "tex": "x + y + z = 6",
+        "steps": [
+          {
+            "say": "The value at (1, 2, 3) is 6."
+          },
+          {
+            "say": "All the points with the same value:",
+            "text": "x + y + z = 6",
+            "tex": "x + y + z = 6"
+          }
+        ],
+        "note": "The gradient (1, 1, 1) is perpendicular to it there."
+      }
+    },
+    {
+      "line": "cut(x^2 + y^2, z = 4)",
+      "result": {
+        "typed": "\\operatorname{cut}\\left(x^{2} + y^{2}, z = 4\\right)",
+        "text": "x^2 + y^2 = 4",
+        "tex": "x^{2} + y^{2} = 4",
+        "steps": [
+          {
+            "say": "Where the height is 4:",
+            "text": "x^2 + y^2 = 4",
+            "tex": "x^{2} + y^{2} = 4"
+          }
+        ],
+        "note": "This is a level curve."
+      }
+    },
+    {
+      "line": "cut(x*y, y = a)",
+      "result": {
+        "typed": "\\operatorname{cut}\\left(x y, y = a\\right)",
+        "text": "z = a*x",
+        "tex": "z = a x",
+        "steps": [
+          {
+            "say": "Put in y = a.",
+            "text": "z = a*x",
+            "tex": "z = a x"
+          },
+          {
+            "say": "Tidy up.",
+            "text": "z = a*x",
+            "tex": "z = a x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cut(x^2 = y^2 + z^2, x = 2)",
+      "result": {
+        "typed": "\\operatorname{cut}\\left(x^{2} = y^{2} + z^{2}, x = 2\\right)",
+        "text": "-y^2 - z^2 = -4",
+        "tex": "-y^{2} - z^{2} = -4",
+        "steps": [
+          {
+            "say": "Put in x = 2.",
+            "text": "4 = y^2 + z^2",
+            "tex": "4 = y^{2} + z^{2}"
+          },
+          {
+            "say": "The numbers go to the right side.",
+            "text": "-y^2 - z^2 = -4",
+            "tex": "-y^{2} - z^{2} = -4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cut(x*y, 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a rule for one letter, such as x = 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "planelimit(x*y/(x^2 + y^2 + z), (0, 0))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The function has 3 letters, and the point has 2 coordinates.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "planelimit(floor(x + y), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\left\\lfloor x + y\\right\\rfloor, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Two paths go to different numbers."
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0, from x > 0",
+              "0"
+            ],
+            [
+              "y = 0, from x < 0",
+              "-1"
+            ],
+            [
+              "x = 0, from y > 0",
+              "0"
+            ],
+            [
+              "x = 0, from y < 0",
+              "-1"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(ln(x*y)/(x*y), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{\\ln\\left(x y\\right)}{x y}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          }
+        ],
+        "note": "The values grow without end, so they don't get close to a number.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = x",
+              "-inf"
+            ],
+            [
+              "y = x^2",
+              "-inf"
+            ],
+            [
+              "x = y^2",
+              "-inf"
+            ],
+            [
+              "y = x^3",
+              "-inf"
+            ],
+            [
+              "y = x + x^3",
+              "-inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit((x^4 - y^4)/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{x^{4} - y^{4}}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Every one of these paths goes to 0. That's no proof yet, because there are endlessly many others."
+          },
+          {
+            "say": "Here's one. This is the distance from the limit:",
+            "text": "x^2 - y^2",
+            "tex": "x^{2} - y^{2}"
+          },
+          {
+            "say": "Write x = r*cos(t) and y = r*sin(t). The top has at least r^2 as a factor, and the bottom none: it never gets to 0. So the distance is at most a number times r^2, and it goes to 0, whatever t is."
+          }
+        ],
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = m*x",
+              "0"
+            ],
+            [
+              "y = x^2",
+              "0"
+            ],
+            [
+              "x = y^2",
+              "0"
+            ],
+            [
+              "y = x^3",
+              "0"
+            ],
+            [
+              "y = x + x^3",
+              "0"
+            ],
+            [
+              "y = x^3 - x",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "planelimit(abs(x)*y/(x^2 + y^2), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{planelimit}\\left(\\frac{\\left|x\\right|y}{x^{2} + y^{2}}, \\left(0, 0\\right)\\right)",
+        "text": "no limit",
+        "tex": "\\text{no limit}",
+        "steps": [
+          {
+            "say": "At (0, 0) itself, there is no value. Try different ways to get there."
+          },
+          {
+            "say": "Two paths go to different numbers."
+          }
+        ],
+        "note": "If two paths disagree, there is no limit.",
+        "table": {
+          "head": [
+            "path",
+            "goes to"
+          ],
+          "rows": [
+            [
+              "y = 0",
+              "0"
+            ],
+            [
+              "x = 0",
+              "0"
+            ],
+            [
+              "y = x, from x > 0",
+              "1/2"
+            ],
+            [
+              "y = x, from x < 0",
+              "-1/2"
+            ],
+            [
+              "y = -x, from x > 0",
+              "-1/2"
+            ],
+            [
+              "y = -x, from x < 0",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chain(x*y, x = t)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "There is no rule for \"y\".",
+        "hint": "Add one, such as y = t^2."
+      }
+    },
+    {
+      "line": "chain(x*y, x = 1, y = 2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The rules need a letter that they depend on.",
+        "hint": "An example: chain(x^2*y, x = t^2, y = t^3)."
+      }
+    },
+    {
+      "line": "chain(x*y, x = t, x = t^2)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Every letter can have only one rule.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "chain(x*y, x = y, y = t)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "A letter can't be inside and outside at the same time.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "chain(x^2 + y + z, x = s*t, y = s + t, z = s/t)",
+      "result": {
+        "typed": "\\operatorname{chain}\\left(x^{2} + y + z, x = s t, y = s + t, z = \\frac{s}{t}\\right)",
+        "text": "[2s*t^2 + 1 + 1/t, 2s^2*t + 1 - s/t^2]",
+        "tex": "\\left[2s t^{2} + 1 + \\frac{1}{t}, 2s^{2}t + 1 - \\frac{s}{t^{2}}\\right]",
+        "steps": [
+          {
+            "say": "The derivative with respect to x:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The derivative with respect to y:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "The derivative with respect to z:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "x = s*t, so its derivative with respect to s is t."
+          },
+          {
+            "say": "y = s + t, so its derivative with respect to s is 1."
+          },
+          {
+            "say": "z = s/t, so its derivative with respect to s is 1/t."
+          },
+          {
+            "say": "Multiply along each way to s, and add the ways.",
+            "text": "2x*t + 1*1 + 1(1/t)",
+            "tex": "2x t + 1 \\cdot 1 + 1 \\cdot \\frac{1}{t}"
+          },
+          {
+            "say": "Put in the rules.",
+            "text": "2s*t^2 + 1 + 1/t",
+            "tex": "2s t^{2} + 1 + \\frac{1}{t}"
+          },
+          {
+            "say": "x = s*t, so its derivative with respect to t is s."
+          },
+          {
+            "say": "y = s + t, so its derivative with respect to t is 1."
+          },
+          {
+            "say": "z = s/t, so its derivative with respect to t is -s/t^2."
+          },
+          {
+            "say": "Multiply along each way to t, and add the ways.",
+            "text": "2x*s + 1*1 + 1(-s/t^2)",
+            "tex": "2x s + 1 \\cdot 1 + 1 \\left(-\\frac{s}{t^{2}}\\right)"
+          },
+          {
+            "say": "Put in the rules.",
+            "text": "2s^2*t + 1 - s/t^2",
+            "tex": "2s^{2}t + 1 - \\frac{s}{t^{2}}"
+          }
+        ],
+        "note": "The derivatives with respect to s and t, in this order."
       }
     },
     {
@@ -85276,6 +88694,637 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: saddle\nslider a = 35 (0..360)\nview: a, 25\nx: -3..3\ny: -2.5..2.5\nsurface (x^2 - y^2)/2 for x in -1.6..1.6, y in -1.6..1.6\naxes 2.5\npoint P = (1, 1, 0) \"P\"\nvector P (1, 1, 1)\ncurve (t, 0, t^2/2) for t in -1.6..1.6",
+      "problem": null,
+      "result": {
+        "alt": "saddle",
+        "title": "",
+        "x": [
+          -3.0,
+          3.0
+        ],
+        "y": [
+          -2.5,
+          2.5
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "surface",
+            "letters": [
+              "x",
+              "y"
+            ],
+            "at": [
+              "x",
+              "y",
+              "(x^2 - y^2)/2"
+            ],
+            "span": [
+              "-8/5",
+              "8/5"
+            ],
+            "across": [
+              "-8/5",
+              "8/5"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "axes",
+            "points": [
+              [
+                "-5sin(pi*a/180)/2",
+                "-5sin(5pi/36)*cos(pi*a/180)/2"
+              ],
+              [
+                "5cos(pi*a/180)/2",
+                "-5sin(5pi/36)*sin(pi*a/180)/2"
+              ],
+              [
+                "0",
+                "5cos(5pi/36)/2"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "point",
+            "name": "P",
+            "at": [
+              "cos(pi*a/180) - sin(pi*a/180)",
+              "-sin(5pi/36)(cos(pi*a/180) + sin(pi*a/180))"
+            ],
+            "label": "P"
+          },
+          {
+            "kind": "vector",
+            "points": [
+              [
+                "P_x",
+                "P_y"
+              ],
+              [
+                "cos(pi*a/180) - sin(pi*a/180)",
+                "cos(5pi/36) - sin(5pi/36)(cos(pi*a/180) + sin(pi*a/180))"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "curve",
+            "letter": "t",
+            "at": [
+              "-t*sin(pi*a/180)",
+              "t^2*cos(5pi/36)/2 - t*sin(5pi/36)*cos(pi*a/180)"
+            ],
+            "span": [
+              "-8/5",
+              "8/5"
+            ],
+            "label": ""
+          }
+        ],
+        "view": [
+          "a",
+          "25",
+          "1"
+        ],
+        "sliders": [
+          {
+            "name": "a",
+            "value": 35.0,
+            "min": 0.0,
+            "max": 360.0,
+            "step": 3.6
+          }
+        ],
+        "points": [
+          "P"
+        ]
+      }
+    },
+    {
+      "lines": "alt: hills\nx: -3..3\ny: -2..2\nlevels x^2 + 2y^2 at 0.5, 1, 2, 4, 6\narrows (2x, 4y)\npoint (1, 1) \"P\"",
+      "problem": null,
+      "result": {
+        "alt": "hills",
+        "title": "",
+        "x": [
+          -3.0,
+          3.0
+        ],
+        "y": [
+          -2.0,
+          2.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "levels",
+            "value": "x^2 + 2y^2",
+            "values": [
+              "1/2",
+              "1",
+              "2",
+              "4",
+              "6"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "arrows",
+            "at": [
+              "2x",
+              "4y"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "point",
+            "name": "",
+            "at": [
+              "1",
+              "1"
+            ],
+            "label": "P"
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: saddle levels\nx: -3..3\ny: -2..2\nlevels x*y at -3, -2, -1, 0, 1, 2, 3",
+      "problem": null,
+      "result": {
+        "alt": "saddle levels",
+        "title": "",
+        "x": [
+          -3.0,
+          3.0
+        ],
+        "y": [
+          -2.0,
+          2.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "levels",
+            "value": "x*y",
+            "values": [
+              "-3",
+              "-2",
+              "-1",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "label": ""
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: pole\nx: -3..3\ny: -2..2\nlevels x/y at -2, -1, 1, 2",
+      "problem": null,
+      "result": {
+        "alt": "pole",
+        "title": "",
+        "x": [
+          -3.0,
+          3.0
+        ],
+        "y": [
+          -2.0,
+          2.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "levels",
+            "value": "x/y",
+            "values": [
+              "-2",
+              "-1",
+              "1",
+              "2"
+            ],
+            "label": ""
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: sphere\nview: 30, 25\nx: -2..2\ny: -1.5..1.5\nsurface (cos(u)*sin(v), sin(u)*sin(v), cos(v)) for u in 0..2pi, v in 0..pi\naxes 1.7",
+      "problem": null,
+      "result": {
+        "alt": "sphere",
+        "title": "",
+        "x": [
+          -2.0,
+          2.0
+        ],
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "surface",
+            "letters": [
+              "u",
+              "v"
+            ],
+            "at": [
+              "cos(u)*sin(v)",
+              "sin(u)*sin(v)",
+              "cos(v)"
+            ],
+            "span": [
+              "0",
+              "2pi"
+            ],
+            "across": [
+              "0",
+              "pi"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "axes",
+            "points": [
+              [
+                "-17/20",
+                "-17sqrt(3)*sin(5pi/36)/20"
+              ],
+              [
+                "17sqrt(3)/20",
+                "-17sin(5pi/36)/20"
+              ],
+              [
+                "0",
+                "17cos(5pi/36)/10"
+              ]
+            ],
+            "label": ""
+          }
+        ],
+        "view": [
+          "30",
+          "25",
+          "1"
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: Turning.\nslider a = 30 (0..360)\nslider h = 1 (0..2)\nview: a, 20, 2\npoint P = (1, 2, h) \"P\"\npoint Q = (0, 0, 0)\nsegment P Q\ndashed segment (1, 2, 0) P\nsurface (x + y)*(x - y) for y in 0..2, x in 0..h\nsurface x*y for x in 0..1, y in 0..x\nshow \"height\" = h",
+      "problem": null,
+      "result": {
+        "alt": "Turning.",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": true,
+        "line": false,
+        "bare": true,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "point",
+            "name": "P",
+            "at": [
+              "2cos(pi*a/180) - sin(pi*a/180)",
+              "2h*cos(pi/9) - sin(pi/9)(cos(pi*a/180) + 2sin(pi*a/180))"
+            ],
+            "label": "P"
+          },
+          {
+            "kind": "point",
+            "name": "Q",
+            "at": [
+              "0",
+              "0"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "segment",
+            "points": [
+              [
+                "P_x",
+                "P_y"
+              ],
+              [
+                "Q_x",
+                "Q_y"
+              ]
+            ],
+            "label": ""
+          },
+          {
+            "kind": "segment",
+            "points": [
+              [
+                "2cos(pi*a/180) - sin(pi*a/180)",
+                "-sin(pi/9)(cos(pi*a/180) + 2sin(pi*a/180))"
+              ],
+              [
+                "P_x",
+                "P_y"
+              ]
+            ],
+            "label": "",
+            "dashed": true
+          },
+          {
+            "kind": "surface",
+            "letters": [
+              "y",
+              "x"
+            ],
+            "at": [
+              "x",
+              "y",
+              "(x + y)(x - y)"
+            ],
+            "span": [
+              "0",
+              "2"
+            ],
+            "across": [
+              "0",
+              "h"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "surface",
+            "letters": [
+              "x",
+              "y"
+            ],
+            "at": [
+              "x",
+              "y",
+              "x*y"
+            ],
+            "span": [
+              "0",
+              "1"
+            ],
+            "across": [
+              "0",
+              "x"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "show",
+            "label": "height",
+            "value": "h"
+          }
+        ],
+        "view": [
+          "a",
+          "20",
+          "2"
+        ],
+        "sliders": [
+          {
+            "name": "a",
+            "value": 30.0,
+            "min": 0.0,
+            "max": 360.0,
+            "step": 3.6
+          },
+          {
+            "name": "h",
+            "value": 1.0,
+            "min": 0.0,
+            "max": 2.0,
+            "step": 0.02
+          }
+        ],
+        "points": [
+          "P",
+          "Q"
+        ]
+      }
+    },
+    {
+      "lines": "alt: x\nsurface x*y for x in 0..1, y in 0..1",
+      "problem": "line 2: surface needs a line such as view: 30, 25 above it.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nview: 30\naxes 3",
+      "problem": "line 2: A view needs two angles in degrees, to the side and above: view: 30, 25. A third number stretches the heights.; line 3: axes needs a line such as view: 30, 25 above it.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nview: 30, 20\naxes 1, 2\npoint (1, 2)\ny = x\ndrag A = (1, 2)",
+      "problem": "line 3: axes needs one length, or three of them: axes 3, 3, 5.; line 4: A point in space is a name such as A, or three numbers such as (1, 2, 3).; line 5: \"y\" does not work in a drawing in space.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nview: 30, 20\nsurface x*y\nsurface (u, v) for u in 0..1, v in 0..1\nsurface x*y for x in 0..1, z in 0..1",
+      "problem": "line 3: A surface is written like: surface x^2 - y^2 for x in -2..2, y in -2..2.; line 4: A surface is one function of x and y, or three functions of u and v: surface (cos(u), sin(u), v) for u in 0..2pi, v in 0..3.; line 5: A surface is one function of x and y, or three functions of u and v: surface (cos(u), sin(u), v) for u in 0..2pi, v in 0..3.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\npoint A = (1, 2)\nview: 30, 20\naxes 2",
+      "problem": "line 3: There can be only one view, and it comes before the points.; line 4: axes needs a line such as view: 30, 25 above it.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nview: 30, 20\npoint A = (1, 2, 3)\npoint B = (0, 0, 0)\nshow \"d\" = dist(A, B)",
+      "problem": "line 5: dist doesn't work in a drawing in space.",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nview: 30, 20\ncurve (t, t) for t in 0..1\nshow \"p\" = A_x",
+      "problem": "line 3: A curve is written like: curve (cos(t), sin(t), t) for t in 0..2pi.; line 4: \"A_x\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nlevels x*y",
+      "problem": "line 2: Level curves need a function and its heights: levels x^2 + y^2 at 1, 4, 9.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nlevels x*q at 1",
+      "problem": "line 2: \"q\" is not known here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\narrows x, y",
+      "problem": "line 2: Arrows need two functions of x and y: arrows (y, -x).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\narrows (x, y, z)",
+      "problem": "line 2: Arrows need two functions of x and y: arrows (y, -x).; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\nlevels x*y at 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20",
+      "problem": "line 2: At most 20 numbers fit here.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: Levels that move.\nslider c = 1 (0..4)\ndrag P = (1, 1)\nlevels x^2 + y^2 at c, P_x^2 + P_y^2 \"here\"\narrows (c*y, -x) \"wind\"",
+      "problem": null,
+      "result": {
+        "alt": "Levels that move.",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "drag",
+            "name": "P",
+            "at": [
+              "1",
+              "1"
+            ],
+            "label": ""
+          },
+          {
+            "kind": "levels",
+            "value": "x^2 + y^2",
+            "values": [
+              "c",
+              "P_x^2 + P_y^2"
+            ],
+            "label": "here"
+          },
+          {
+            "kind": "arrows",
+            "at": [
+              "c*y",
+              "-x"
+            ],
+            "label": "wind"
+          }
+        ],
+        "sliders": [
+          {
+            "name": "c",
+            "value": 1.0,
+            "min": 0.0,
+            "max": 4.0,
+            "step": 0.04
+          }
+        ],
+        "points": [
+          "P"
+        ]
+      }
+    },
     {
       "lines": "alt: Two sets.\nvenn A and not B \"only A\"\ntext (0, 0) \"3\"",
       "problem": null,

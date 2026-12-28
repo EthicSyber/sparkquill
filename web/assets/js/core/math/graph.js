@@ -7,6 +7,7 @@ import { GraphError, MathError, MathSyntaxError } from '../errors.js';
 import { onlyThese } from './algebra.js';
 import { Expr, HALF, PI, add, div, evalf, fn, fromTree, letters, mul, neg, num, power, sub, sym } from './expr.js';
 import { FALSE, namesIn, truth } from './logic.js';
+import { Q } from './rational.js';
 import { parse } from './syntax.js';
 
 const MAX_GRAPH = 3000;
@@ -19,6 +20,11 @@ const NAMES = new Set([...HELPERS, ...MEASURES]);
 const CIRCLES = ['A', 'B', 'C'];
 /** What a drawing of 2 or 3 sets shows. */
 const frameOf = (count) => (count === 2 ? { x: [-3.4, 3.4], y: [-2.1, 2.1] } : { x: [-3.4, 3.4], y: [-3, 2.8] });
+const MAX_LEVELS = 20;
+const WALLS = /^(.+?) +for +([a-z]) +in +(.+?)\.\.(.+?), *([a-z]) +in +(.+?)\.\.(.+)$/s;
+/** What a drawing in space can have. */
+// prettier-ignore
+const IN_SPACE = ['slider', 'point', 'segment', 'line', 'ray', 'vector', 'polygon', 'curve', 'text', 'show', 'surface', 'axes', 'dashed', 'hollow'];
 const LISTS = ['dots', 'boxplot', 'histogram', 'bars'];
 const MAX_VALUES = 200;
 const MAX_BARS = 20;
@@ -30,7 +36,7 @@ const FOR = /^(.*?) +for +(?:([a-z]) +in +)?(.+?)\.\.(.+)$/s;
 const POLAR = /^r *= *(.+)$/s;
 const MARK = /^x *(<=|>=|=|<|>) *(.+)$/s;
 const BETWEEN = /^(.+?) *(<=|<) *x *(<=|<) *(.+)$/s;
-const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size', 'grid', 'number line'];
+const KEYS = ['alt', 'title', 'x', 'y', 'xstep', 'ystep', 'size', 'grid', 'view', 'number line'];
 const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12], angle: [3, 3], ray: [2, 2], equal: [2, 2], parallel: [2, 2] };
 /** These can start with how many strokes the mark has. */
 const MARKS = new Set(['angle', 'equal', 'parallel']);
@@ -77,11 +83,12 @@ class Reader {
   constructor() {
     this.points = [];
     this.sliders = [];
+    this.view = null; // the two angles and the height factor of a drawing in space
   }
 
   expr(text, more = []) {
     const e = fromTree(this.plain(parse(text, NAMES, { lists: MEASURES })));
-    const known = new Set([...more, ...this.sliders.map((s) => s.name), ...this.points.flatMap((p) => [`${p}_x`, `${p}_y`])]);
+    const known = new Set([...more, ...this.sliders.map((s) => s.name), ...(this.view ? [] : this.points).flatMap((p) => [`${p}_x`, `${p}_y`])]);
     for (const name of letters(e)) if (!known.has(name)) throw wrong(`"${name}" is not known here.`);
     return e;
   }
@@ -89,6 +96,7 @@ class Reader {
   plain(t) {
     if (t[0] === 'call' && MEASURES.has(t[1])) return ['value', ofList(t[1], t.slice(2).map((a) => fromTree(this.plain(a))))]; // prettier-ignore
     if (t[0] !== 'call' || !HELPERS.has(t[1])) return t.map((x) => (Array.isArray(x) ? this.plain(x) : x));
+    if (this.view) throw wrong(`${t[1]} doesn't work in a drawing in space.`);
     const ps = t.slice(2).map((a) => {
       if (a[0] !== 'sym' || !this.points.includes(a[1])) throw wrong(`${t[1]} needs the names of points.`);
       return [sym(`${a[1]}_x`), sym(`${a[1]}_y`)];
@@ -127,10 +135,30 @@ class Reader {
     }
     if (text.startsWith('(') && text.endsWith(')')) {
       const parts = splitTop(text.slice(1, -1));
-      if (parts.length === 2) return parts.map((p) => this.expr(p));
+      if (parts.length === (this.view ? 3 : 2)) return this.seen(parts.map((p) => this.expr(p)));
     }
+    if (this.view) throw wrong('A point in space is a name such as A, or three numbers such as (1, 2, 3).');
     throw wrong('A point is a name such as A, or two numbers such as (1, 2).');
   }
+
+  /** Where a place is on the page: in space, this depends on where you look from. */
+  seen(place) {
+    if (!this.view) return place;
+    const [x, y, z] = place;
+    const [a, b] = this.view.slice(0, 2).map((v) => mul(v, PI, num(new Q(1n, 180n))));
+    const near = add(mul(x, fn('cos', a)), mul(y, fn('sin', a)));
+    return [sub(mul(y, fn('cos', a)), mul(x, fn('sin', a))), sub(mul(z, this.view[2], fn('cos', b)), mul(near, fn('sin', b)))];
+  }
+}
+
+function viewOf(r, text) {
+  const parts = splitTop(text);
+  if (parts.length !== 2 && parts.length !== 3) {
+    throw wrong('A view needs two angles in degrees, to the side and above: view: 30, 25. A third number stretches the heights.');
+  }
+  if (r.view || r.points.length) throw wrong('There can be only one view, and it comes before the points.');
+  const out = parts.map((p) => r.expr(p));
+  return out.length === 3 ? out : [...out, num(1)];
 }
 
 function measure(name, ps) {
@@ -254,8 +282,10 @@ function formula(r, word, whole, label) {
   if (word === 'curve') {
     const rest = strip(line.slice(5));
     const parts = rest.startsWith('(') ? splitTop(rest.slice(1, -1)) : [];
-    if (parts.length !== 2 || !span || !'tx'.includes(letter)) throw wrong('A curve is written like: curve (cos(t), sin(t)) for t in 0..2pi.');
-    return { kind: 'curve', letter, at: parts.map((p) => r.expr(p, [letter])), span, label };
+    if (parts.length !== (r.view ? 3 : 2) || !span || !'tx'.includes(letter)) {
+      throw wrong(`A curve is written like: curve (cos(t), sin(t)${r.view ? ', t' : ''}) for t in 0..2pi.`);
+    }
+    return { kind: 'curve', letter, at: r.seen(parts.map((p) => r.expr(p, [letter]))), span, label };
   }
   const around = POLAR.exec(line);
   if (around) {
@@ -363,6 +393,30 @@ function cloud(r, word, rest, label) {
   return { kind: word, points, label, ...more };
 }
 
+/** `z = f(x, y)`, or a surface given by three functions of u and v. The second range can use the first letter. */
+function surface(r, rest, label) {
+  const m = WALLS.exec(rest);
+  if (!m) throw wrong('A surface is written like: surface x^2 - y^2 for x in -2..2, y in -2..2.');
+  const [, text, one, low, high, other, bottom, top] = m;
+  const inside = text.startsWith('(') && text.endsWith(')') ? splitTop(text.slice(1, -1)) : [];
+  const parts = inside.length > 1 ? inside : [text]; // a formula can be (x + y)(x - y)
+  const pair = parts.length === 1 ? ['x', 'y'] : ['u', 'v'];
+  if ((parts.length !== 1 && parts.length !== 3) || [one, other].sort().join('') !== pair.join('')) {
+    throw wrong('A surface is one function of x and y, or three functions of u and v: surface (cos(u), sin(u), v) for u in 0..2pi, v in 0..3.');
+  }
+  const at = parts.map((p) => r.expr(p, pair));
+  if (parts.length === 1) at.unshift(sym('x'), sym('y'));
+  const [span, across] = [[low, high].map((p) => r.expr(p)), [bottom, top].map((p) => r.expr(p, [one]))];
+  return { kind: 'surface', letters: [one, other], at, span, across, label };
+}
+
+function axes(r, rest) {
+  const size = splitTop(rest).map((p) => r.expr(p));
+  if (size.length !== 1 && size.length !== 3) throw wrong('axes needs one length, or three of them: axes 3, 3, 5.');
+  const points = [0, 1, 2].map((k) => r.seen([0, 1, 2].map((i) => (i === k ? (size[k] ?? size[0]) : num(0)))));
+  return { kind: 'axes', points, label: '' };
+}
+
 function item(r, line) {
   let label = '';
   const named = LABEL.exec(line);
@@ -379,6 +433,20 @@ function item(r, line) {
   if (word === 'hollow') {
     if (partition(rest, ' ')[0] !== 'point') throw wrong('Only a point can be hollow.');
     return { ...item(r, rest), label, hollow: true };
+  }
+  if (r.view && !IN_SPACE.includes(word)) throw wrong(`"${word}" does not work in a drawing in space.`);
+  if ((word === 'surface' || word === 'axes') && !r.view) throw wrong(`${word} needs a line such as view: 30, 25 above it.`);
+  if (word === 'surface') return surface(r, rest, label);
+  if (word === 'axes') return axes(r, rest);
+  if (word === 'levels') {
+    const m = /^(.+) +at +(.+)$/s.exec(rest);
+    if (!m) throw wrong('Level curves need a function and its heights: levels x^2 + y^2 at 1, 4, 9.');
+    return { kind: 'levels', value: r.expr(m[1], ['x', 'y']), values: r.values(m[2], MAX_LEVELS), label };
+  }
+  if (word === 'arrows') {
+    const parts = rest.startsWith('(') && rest.endsWith(')') ? splitTop(rest.slice(1, -1)) : [];
+    if (parts.length !== 2) throw wrong('Arrows need two functions of x and y: arrows (y, -x).');
+    return { kind: 'arrows', at: parts.map((p) => r.expr(p, ['x', 'y'])), label };
   }
   if (word === 'slider') return slider(r, rest);
   if (word === 'point' || word === 'drag') return pointLine(r, word, rest, label);
@@ -445,7 +513,10 @@ function setting(r, out, key, value) {
     out[key] = value;
   } else if (key === 'number line') Object.assign(out, { x: r.span(value), y: [-1, 1], line: true });
   else if (key === 'x' || key === 'y') out[key] = r.span(value);
-  else if (key === 'size') {
+  else if (key === 'view') {
+    r.view = viewOf(r, value);
+    Object.assign(out, { bare: true, equal: true });
+  } else if (key === 'size') {
     if (value !== 'equal') throw wrong('The only size is equal, for the same scale on both axes.');
     out.equal = true;
   } else if (key === 'grid') {
@@ -510,7 +581,7 @@ export function parseGraph(text) {
   if (!out.items.length) issues.push({ path: 'graph', message: 'has nothing to draw' });
   if (counts.size > 1) issues.push({ path: 'graph', message: 'has two sets in one venn line and three in another: write of 3 after the shorter one' });
   if (issues.length) throw new GraphError("This graph can't be drawn.", issues);
-  return { ...out, sliders: r.sliders, points: r.points };
+  return { ...out, ...(r.view ? { view: r.view } : {}), sliders: r.sliders, points: r.points };
 }
 
 /** Why a graph can't be drawn, or null. The same words in Python and JavaScript. */

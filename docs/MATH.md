@@ -138,6 +138,7 @@ show "Slope" = m
 | `grid: none` | No axes and no grid, for shapes. The scale is equal, and names go on the outer side of the shape |
 | `grid: polar` | Circles around the origin and rays every 30° instead of squares, for polar coordinates. The scale is equal |
 | `xstep: pi/2`, `ystep: 10` | How far the grid lines are apart. `xstep: 1/4` writes fractions below the axis, and `xstep: 0.25` decimals |
+| `view: 35, 25` | A drawing in space, seen from 35° to the side and 25° above. See below |
 
 **Things to move**
 
@@ -178,6 +179,8 @@ show "Slope" = m
 | `gaps 2x + 1 to (1, 2) (2, 6) A "sum"` | A stroke from each point straight up or down to the line. With a label, the sum of the squares of these gaps is shown below the graph |
 | `segment A B`, `line A B`, `vector A B` | Between two points: names, or places such as `(1, 2)` |
 | `lattice (2, 1) (-1, 1)` | The grid that two arrows from the origin make, with a line for each whole step. Parallel arrows make a single line. The arrows can be points to drag |
+| `levels x^2 + 4y^2 at 1, 4, 8` | The level curves of a function of x and y, each with its height |
+| `arrows (2x, 8y)` | A field of arrows, one at each place. Their lengths fit into the grid, and only compare with each other |
 | `flag (2, 1) (-1, 1) "after"` | A small flag on a grid with these two arrows, so you see what a matrix with these columns does with a picture. `flag (1, 0) (0, 1)` is the flag itself, and `dashed` in front draws it dashed. `at (4, 1)` before the label moves it to another place |
 | `venn A and not B` | Two sets as circles in a frame, with the part filled where this is true. With a `C` in it, or with `of 3` at the end, there are three circles. `venn of 2` fills nothing. The size is fixed: A alone is at `(-1.7, 0)` for two sets and at `(-1.6, 1.1)` for three, and `text` puts words there |
 | `polygon A B C` | A shape with 3 to 12 corners |
@@ -189,6 +192,16 @@ show "Slope" = m
 | `circle A 2` | A circle with its middle and its radius |
 | `text (1, 1) "words"` | Words at a place |
 | `show "Area" = area(A, B, C)` | A value below the graph. `dist(A, B)` and `angle(A, B, C)`, in degrees, work too |
+
+**Drawings in space**
+
+A line `view: 35, 25` turns the graph into a drawing in space. It has to come before the points. If you put a slider into it, as in `view: a, 25`, the reader can turn the drawing. A third number changes how tall it is: `view: a, 25, 0.3` is for a mountain that's much higher than it's wide. Now points, segments, arrows, polygons, curves and texts have three coordinates, and there are two more lines:
+
+| Line | What it does |
+|---|---|
+| `surface x^2 - y^2 for x in -2..2, y in -2..2` | The surface z = x^2 - y^2 above a part of the ground. The second range can use the first letter: `y in 0..x` |
+| `surface (cos(u)*sin(v), sin(u)*sin(v), cos(v)) for u in 0..2pi, v in 0..pi` | A surface that's given by three functions of two letters, here a sphere |
+| `axes 3`, `axes 3, 3, 5` | The three axes, all with this length, or each with its own |
 
 A number line, for inequalities:
 
@@ -349,6 +362,8 @@ Below zero, `walk(-3 + 5 - 8)` goes along the number line, one step for each num
 For ratios, `ratio(12, 18)` finds the smallest whole numbers, and `share(60, 2, 3)` shares an amount. You can also type `12 : 18`. `ruleofthree(3, 7.50, 5)` answers "3 cost 7.50, what do 5 cost?", and `tradeoff(4, 6, 3)` "4 people need 6 days, how long do 3 people need?".
 
 For percentages, type `15% of 80`, or use one tool for each question: `percentof(15, 80)` finds the part, `percent(12, 80)` the percentage, and `hundred(15, 12)` the whole. `percentchange(80, 92)` compares with the old number, `afterpercent(80, 20, -20)` does several changes one after the other, and `interest(1000, 3, 5)` shows interest on interest, year by year.
+
+For a function of several letters, `partial(x^2*y^3, x)` lets only x move, and `partial(x^2*y^3, x, y)` takes one derivative after the other. `partial(x^2 + y^2 + z^2 = 9, x)` finds the slope of z from an equation. `gradient(x^2*y, (1, 2))` collects all the slopes, `steepest` shows the steepest way up, down and the level one, and `slopeto(x^2*y, (1, 2), (3, 4))` is the slope in one direction. `tangentplane(x^2 + y^2, (1, 2))` touches a surface, `nearby(x*y, (3, 4), (3.1, 4.2))` uses that plane close by, and `errorof(x*y, (30, 50), (0.1, 0.1))` says how far off a result can be. `hessian` puts the second derivatives into a square. `cut(x^2 - y^2, x = 1)` slices a surface, `level(x^2 + 4y^2, (2, 1))` finds a level curve, `planelimit(x*y/(x^2 + y^2), (0, 0))` tries many paths to a point, and `chain(x^2*y, x = t^2, y = t^3)` multiplies along every way and adds.
 
 `summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 

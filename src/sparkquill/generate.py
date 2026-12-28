@@ -83,6 +83,7 @@ TOPICS = (
     Topic("integration", "Endless integration", "By parts, waves, fractions, areas without end, volumes, lengths, work and balance.", "math"),
     Topic("series", "Endless series", "Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.", "math"),
     Topic("differential-equations", "Endless differential equations", "Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.", "math"),
+    Topic("surfaces-and-slopes", "Endless surfaces and slopes", "Functions of two letters: cuts and level curves, partial derivatives, tangent planes, the gradient, slopes in every direction, and the chain rule.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -11218,6 +11219,371 @@ def _pct_rare(rng: Rng) -> Made:
             "more": [], "why": f"1% of {many} is {many // 100}, so divide {n} by {many // 100}."}
 
 
+NABLA = f"{chr(92)}nabla f"
+SURFACES = ("bowl", "dome", "saddle", "plane", "trough")
+
+
+def _of_two(*terms: tuple, letters: str = "xy") -> str:
+    """``3x^2y - y`` from (3, 2, 1) and (-1, 0, 1): a number and the power of each letter."""
+    out = ""
+    for k, *powers in terms:
+        name = "".join(letter if n == 1 else f"{letter}^{n}" for letter, n in zip(letters, powers) if n)
+        if k:
+            size = "" if abs(k) == 1 and name else str(abs(k))
+            out += ((" - " if k < 0 else " + ") if out else "-" if k < 0 else "") + size + name
+    return out or "0"
+
+
+def _rule_of_two(*terms: tuple) -> str:
+    return _f(f"f(x, y) = {_of_two(*terms)}")
+
+
+def _formula_is(ask: str, right: str, wrong: Iterable[str], why: str, accept: str = "") -> Made:
+    """A question whose answer is a formula, with the formulas of the question in the sentence."""
+    return {"prompt": ask, "right": _f(right), "accept": [accept or right], "match": "math", "wrong": [_f(w) for w in _without(wrong, right)], "why": why}
+
+
+def _signed_decimal(tenths: int) -> str:
+    return f"{'-' if tenths < 0 else ''}{_decimal(abs(tenths), 1)}"
+
+
+def _tenths_is(ask: str, n: int, wrong: Iterable[int], why: str) -> Made:
+    """A question with tenths as its answer, also below zero."""
+    return {"prompt": ask, "right": _f(_signed_decimal(n)), "accept": [_signed_decimal(n)], "match": "math", "wrong": [_f(_signed_decimal(w)) for w in _without(wrong, n)],
+            "more": [_f(_signed_decimal(n + k)) for k in (1, -1, 2, -2, 5)], "why": why}
+
+
+def _part_is(ask: str, n: int, d: int, wrong: Iterable[tuple[int, int]], why: str) -> Made:
+    """A question with a fraction as its answer."""
+    right = _frac(n, d)
+    return {"prompt": ask, "right": _f(right), "accept": [_slash(n, d)], "match": "math", "form": "simplest", "wrong": [_f(w) for w in _without((_frac(*w) for w in wrong if w[1]), right)],
+            "more": [_f(_frac(n + k * d, d)) for k in (1, -1, 2, -2)], "why": why}
+
+
+def _srf_value(rng: Rng) -> Made:
+    a, b, c, p, q = _nonzero(rng, -3, 3), _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -3, 3), _nonzero(rng, -4, 4)
+    right = a * p * p + b * p * q + c * q
+    return _signed_is(f"{_rule_of_two((a, 2, 0), (b, 1, 1), (c, 0, 1))}. What's {_f(f'f({p}, {q})')}?", right, [a * q * q + b * p * q + c * p, -a * p * p + b * p * q + c * q, a * p * p - b * p * q + c * q, a * p * p + c * q],
+                      f"Put {_f(str(p))} in for {_f('x')} and {_f(str(q))} for {_f(Y)}: {_f(f'{a * p * p}{_tail(b * p * q, str())}{_tail(c * q, str())} = {right}')}.")
+
+
+def _srf_middle(rng: Rng) -> Made:
+    p, q, c, down = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), rng.int(0, 1)
+    if p == q:
+        return _srf_middle(rng)
+    squares = f"(x{_tail(-p, str())})^2 {'-' if down else '+'} (y{_tail(-q, str())})^2"
+    tex = f"z = {c} - {squares}" if down else f"z = {squares}{_tail(c, str())}"
+    return _point(f"Above which point does {_f(tex)} have its {'highest' if down else 'lowest'} point?", (p, q), _without([(-p, -q), (q, p), (p, -q), (-p, q)], (p, q)),
+                  f"There, both squares are 0. The height is {c}.")
+
+
+def _srf_cut(rng: Rng) -> Made:
+    a, b, c, p = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3)
+    last = a * p * p
+    return _formula_is(f"You cut {_f(f'z = {_of_two((a, 2, 0), (b, 1, 1), (c, 0, 2))}')} at {_f(f'x = {p}')}. Which curve do you see?", f"z = {_of_two((c, 0, 2), (b * p, 0, 1), (last, 0, 0))}",
+                       [f"z = {_of_two((c, 0, 2), (-b * p, 0, 1), (last, 0, 0))}", f"z = {_of_two((c, 0, 2), (b * p, 0, 1), (-last, 0, 0))}", f"z = {_of_two((c, 0, 2), (b, 0, 1), (last, 0, 0))}" if p != 1 else f"z = {_of_two((c, 0, 2), (b, 0, 1))}", f"z = {_of_two((c, 0, 2), (last, 0, 0))}"],
+                       f"Put {_f(str(p))} in for {_f('x')}. Only {_f(Y)} and {_f('z')} are left.")
+
+
+def _srf_ring(rng: Rng) -> Made:
+    top, r, up = rng.int(2, 40), rng.int(2, 9), rng.int(0, 1)
+    height = top + r * r if up else top - r * r
+    rule = f"x^2 + y^2 + {top}" if up else f"{top} - x^2 - y^2"
+    return _length(f"The level curve of {_f(f'z = {rule}')} at the height {_f(str(height))} is a circle. What's its radius?", r, _without([r * r, 2 * r, abs(height), top], r), f"{_f(f'x^2 + y^2 = {r * r}')}, and that's the square of the radius.")
+
+
+def _srf_shape(rng: Rng) -> Made:
+    kind, a, b, c = rng.pick(SURFACES), rng.int(1, 5), rng.int(1, 5), rng.int(-9, 9)
+    s, x_first = rng.pick((1, -1)), rng.int(0, 1)
+    terms = {"bowl": ((a, 2, 0), (b, 0, 2)), "dome": ((-a, 2, 0), (-b, 0, 2)), "saddle": ((s * a, 2, 0), (-s * b, 0, 2)), "plane": ((s * a, 1, 0), (b, 0, 1)), "trough": ((a, 2, 0) if x_first else (a, 0, 2),)}[kind]
+    why = {"bowl": "It opens up along both axes.", "dome": "It opens down along both axes.", "saddle": "It opens up along one axis, and down along the other one.", "plane": "There are no powers and no products of the letters.",
+           "trough": f"{_f(Y if x_first else 'x')} is missing, so the same parabola runs along that axis."}[kind]
+    return {"prompt": f"What does the surface {_f(f'z = {_of_two(*terms, (c, 0, 0))}')} look like?", "right": f"A {kind}", "wrong": [f"A {k}" for k in SURFACES if k != kind], "why": why}
+
+
+def _srf_path(rng: Rng) -> Made:
+    a, b, m = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -3, 3)
+    if a == b:
+        return _srf_path(rng)
+    line, bottom = f"y = {_lead(m)}x", 1 + m * m
+    top = a + b * m * m
+    return _part_is(f"You walk to the origin along the line {_f(line)}. Which value does {_f(_tall(_of_two((a, 2, 0), (b, 0, 2)), 'x^2 + y^2'))} go to?", top, bottom, [(a, 1), (b, 1), (a + b * m, 1 + m), (a + b, 2), (a - b * m * m, bottom)],
+                    f"Put in {_f(line)}, and cancel {_f('x^2')}: {_f(_tall(f'{a}{_tail(b * m * m, str())}', bottom))}. Another line gives another number, so there's no limit at the origin.")
+
+
+def _srf_partial(rng: Rng) -> Made:
+    a, b, c, n, m, k, by_x = _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(2, 4), rng.int(2, 4), rng.int(2, 4), rng.int(0, 1)
+    rule = ((a, n, m), (b, k, 0), (c, 0, k))
+    of_x, of_y = _of_two((a * n, n - 1, m), (b * k, k - 1, 0)), _of_two((a * m, n, m - 1), (c * k, 0, k - 1))
+    right, other = (of_x, of_y) if by_x else (of_y, of_x)
+    all_in = _of_two((a * n, n - 1, m), (b * k, k - 1, 0), (c, 0, k)) if by_x else _of_two((a * m, n, m - 1), (b, k, 0), (c * k, 0, k - 1))
+    both = _of_two((a * n * m, n - 1, m - 1), (b * k, k - 1, 0)) if by_x else _of_two((a * n * m, n - 1, m - 1), (c * k, 0, k - 1))
+    return _formula_is(f"{_rule_of_two(*rule)}. What's {_f('f_x' if by_x else 'f_y')}?", right, [other, all_in, both], f"{_f(Y if by_x else 'x')} stands still, like a number. {_f(_of_two(rule[2] if by_x else rule[1]))} doesn't change, so it disappears.")
+
+
+def _srf_slope(rng: Rng) -> Made:
+    a, b, c, p, q, by_x = _nonzero(rng, -4, 4), _nonzero(rng, -5, 5), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), rng.int(0, 1)
+    of_x, of_y = 2 * a * p + b * q, b * p + 2 * c * q
+    right, other = (of_x, of_y) if by_x else (of_y, of_x)
+    name, rule = ("f_x", _of_two((2 * a, 1, 0), (b, 0, 1))) if by_x else ("f_y", _of_two((b, 1, 0), (2 * c, 0, 1)))
+    return _signed_is(f"{_rule_of_two((a, 2, 0), (b, 1, 1), (c, 0, 2))}. What's {_f(f'{name}({p}, {q})')}?", right, [other, a * p * p + b * p * q + c * q * q, -right, of_x + of_y], f"{_f(f'{name} = {rule}')}. Then put in the point.")
+
+
+def _srf_compass(rng: Rng) -> Made:
+    a, b, p, q = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)
+    top, way = 10 * rng.int(20, 90), rng.pick(("east", "west", "north", "south"))
+    sign = 1 if way in ("east", "north") else -1
+    along, across = (2 * a * p, 2 * b * q) if way in ("east", "west") else (2 * b * q, 2 * a * p)
+    right = sign * along
+    name = "h_x" if way in ("east", "west") else "h_y"
+    return _signed_is(f"The height of a hill in meters is {_f(f'h = {_of_two((top, 0, 0), (a, 2, 0), (b, 0, 2))}')}. {_f('x')} points to the east and {_f(Y)} to the north, both in kilometers. How many meters per kilometer does it go up toward the {way} at {_f(f'({p}, {q})')}? (Down is negative.)", right,
+                      [-right, across, sign * across, right // 2], f"{_f(f'{name} = {along}')} there" + (f", and toward the {way} it's the opposite." if sign < 0 else "."))
+
+
+def _srf_growth(rng: Rng) -> Made:
+    a, b, k, by_x = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(2, 6), rng.int(0, 1)
+    if a in (b, 1) or b == 1:
+        return _srf_growth(rng)
+    up = _of_two((a, 1, 0), (b, 0, 1))
+    power = f"e^{{{up}}}"
+    d, other = (a, b) if by_x else (b, a)
+    letter = "x" if by_x else "y"
+    return _formula_is(f"{_f(f'f(x, y) = {k}{power}')}. What's {_f(f'f_{letter}')}?", f"{k * d}{power}", [f"{k * other}{power}", f"{k}{power}", f"{k * d}e^{{{_of_two((d, by_x, 1 - by_x))}}}", f"{-k * d}{power}"],
+                       f"The chain rule: the power stays, and the inside gives the factor {_f(str(d))}.", f"{k * d}e^({up})")
+
+
+def _srf_wave(rng: Rng) -> Made:
+    a, b, cosine, by_x = rng.int(2, 9), _nonzero(rng, -9, 9), rng.int(0, 1), rng.int(0, 1)
+    if abs(b) in (1, a):
+        return _srf_wave(rng)
+    inside = _of_two((a, 1, 0), (b, 0, 1))
+    d, other = (a, b) if by_x else (b, a)
+    letter, name, slope = "x" if by_x else "y", "cos" if cosine else "sin", "sin" if cosine else "cos"
+    k = -1 if cosine else 1
+    show = lambda size, wave: f"{_lead(size)}\\{wave}({inside})"  # noqa: E731
+    return _formula_is(f"{_f(f'f(x, y) = {show(1, name)}')}. What's {_f(f'f_{letter}')}?", show(k * d, slope), [show(-k * d, slope), show(k * other, slope), show(k, slope), show(d, name)],
+                       f"The outside gives {_f(show(k, slope))}, and the inside gives the factor {_f(str(d))}.", f"{k * d}{slope}({inside})")
+
+
+def _srf_mixed(rng: Rng) -> Made:
+    a, n, m, b, c = _nonzero(rng, -5, 5), rng.int(2, 5), rng.int(2, 5), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    right = _of_two((a * n * m, n - 1, m - 1))
+    return _formula_is(f"{_rule_of_two((a, n, m), (b, n, 0), (c, 0, m))}. What's {_f('f_{xy}')}?", right, [_of_two((a * n * m, n - 1, m - 1), (b * n, n - 1, 0)), _of_two((a * n * (n - 1), n - 2, m)), _of_two((a * m * (m - 1), n, m - 2)), _of_two((a * n * m, n, m))],
+                       f"{_f(f'f_x = {_of_two((a * n, n - 1, m), (b * n, n - 1, 0))}')}. Now {_f('x')} stands still, and {_f(Y)} moves.")
+
+
+def _srf_second(rng: Rng) -> Made:
+    a, n, m, b, by_x = _nonzero(rng, -5, 5), rng.int(3, 5), rng.int(3, 5), _nonzero(rng, -9, 9), rng.int(0, 1)
+    of_x, of_y, mixed = (a * n * (n - 1), n - 2, m), (a * m * (m - 1), n, m - 2), (a * n * m, n - 1, m - 1)
+    right, other = (of_x, of_y) if by_x else (of_y, of_x)
+    first = _of_two((a * n, n - 1, m), (b, 0, 1)) if by_x else _of_two((a * m, n, m - 1), (b, 1, 0))
+    letter = "x" if by_x else "y"
+    return _formula_is(f"{_rule_of_two((a, n, m), (b, 1, 1))}. What's {_f(f'f_{{{letter}{letter}}}')}?", _of_two(right), [_of_two(other), _of_two(mixed, (b, 0, 0)), first, _of_two(right, (b, 0, 0))],
+                       f"{_f(f'f_{letter} = {first}')}. Take the derivative for {_f(letter)} once more.")
+
+
+def _srf_fits(rng: Rng) -> Made:
+    c, n, m = _nonzero(rng, -6, 6), rng.int(2, 5), rng.int(2, 5)
+    if n == m:
+        return _srf_fits(rng)
+    of_x, k = _of_two((c * n, n - 1, m)), c * m
+    of_y = "k" + _of_two((1, n, m - 1))
+    return _signed_is(f"A function has the slopes {_f(f'f_x = {of_x}')} and {_f(f'f_y = {of_y}')}. Which number is {_f('k')}?", k, [c * n, c * n * m, c, -k],
+                      f"Both orders have to give the same: {_f(f'f_{{xy}} = {_of_two((c * n * m, n - 1, m - 1))}')} and {_f(f'f_{{yx}} = {n}k{_of_two((1, n - 1, m - 1))}')}.")
+
+
+def _srf_touch(rng: Rng) -> Made:
+    a, b, p, q = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    h, u, v = a * p * p + b * q * q, 2 * a * p, 2 * b * q
+    plane = lambda *n: f"z = {_of_two((n[0], 1, 0), (n[1], 0, 1), (n[2], 0, 0))}"  # noqa: E731
+    steps = _tail(u, f"(x{_tail(-p, str())})") + _tail(v, f"(y{_tail(-q, str())})")
+    return _formula_is(f"Which plane touches {_f(f'z = {_of_two((a, 2, 0), (b, 0, 2))}')} above {_f(f'({p}, {q})')}?", plane(u, v, -h), [plane(u, v, h), plane(-u, -v, h), plane(a * p, b * q, 0), plane(u, v, 0), plane(-u, v, -h)],
+                       f"The height is {h}, and the slopes are {u} and {v}: {_f(f'z = {h}{steps}')}.")
+
+
+def _srf_plane(rng: Rng) -> Made:
+    p, q, h, u, v, i, j = rng.int(-4, 4), rng.int(-4, 4), rng.int(-9, 20), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    right = h + u * i + v * j
+    given = _said(f"f({p}, {q}) = {h}", f"f_x({p}, {q}) = {u}", f"f_y({p}, {q}) = {v}")
+    return _signed_is(f"You know {_f(given)}. How high is the tangent plane above {_f(f'({p + i}, {q + j})')}?", right, [h + u * j + v * i, h - u * i - v * j, h + u + v, h + u * (p + i) + v * (q + j)],
+                      f"Go {i} in {_f('x')} and {j} in {_f(Y)}: {_f(f'{h} + {_signed(u)} {DOT} {_signed(i)} + {_signed(v)} {DOT} {_signed(j)}')}.")
+
+
+def _srf_nearby(rng: Rng) -> Made:
+    p, q, h, u, v, i, j = rng.int(1, 9), rng.int(1, 9), rng.int(5, 40), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    change = u * i + v * j
+    if change == 0:
+        return _srf_nearby(rng)
+    right = 10 * h + change
+    step = lambda n: _signed_decimal(n) if n > 0 else f"({_signed_decimal(n)})"  # noqa: E731
+    given = _said(f"f({p}, {q}) = {h}", f"f_x({p}, {q}) = {u}", f"f_y({p}, {q}) = {v}")
+    return _tenths_is(f"You know {_f(given)}. About how large is {_f(f'f({_signed_decimal(10 * p + i)}, {_signed_decimal(10 * q + j)})')}?", right, [10 * h - change, 10 * (h + change), 10 * h + u * j + v * i, 10 * h + u + v],
+                      f"The change is about {_f(f'{_signed(u)} {DOT} {step(i)} + {_signed(v)} {DOT} {step(j)} = {_signed_decimal(change)}')}.")
+
+
+def _srf_error(rng: Rng) -> Made:
+    a, b, i, j = rng.int(4, 30), rng.int(4, 30), rng.int(1, 5), rng.int(1, 5)
+    if a == b:
+        return _srf_error(rng)
+    right = b * i + a * j
+    return _tenths_is(f"A rectangle is {a} cm long and {b} cm wide. The length can be off by {_decimal(i, 1)} cm, and the width by {_decimal(j, 1)} cm. By about how many cm² can the area be off, at worst?", right, [a * i + b * j, i + j, b * i, a * j, 2 * right],
+                      f"Slope times error, for both sides: {_f(f'{b} {DOT} {_decimal(i, 1)} + {a} {DOT} {_decimal(j, 1)}')}.")
+
+
+def _srf_percent(rng: Rng) -> Made:
+    n, m, i, j = rng.int(1, 4), rng.int(1, 3), rng.int(1, 5), rng.int(1, 5)
+    if n == m == 1:
+        return _srf_percent(rng)
+    right = n * i + m * j
+    return _signed_is(f"{_f(f'f = {_of_two((1, n, m))}')}. {_f('x')} can be off by {i}%, and {_f(Y)} by {j}%. By about how many percent can {_f('f')} be off, at worst?", right, [i + j, m * i + n * j, i * j, n * i, (n + m) * (i + j)],
+                      f"In a product, the errors in percent add up, and each one counts as often as its letter: {_f(f'{n} {DOT} {i} + {m} {DOT} {j}')}.")
+
+
+def _srf_normal(rng: Rng) -> Made:
+    a, b, c, p, q = _nonzero(rng, -3, 3), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    u, v, h = 2 * a * p + b * q, b * p + 2 * c * q, a * p * p + b * p * q + c * q * q
+    return _vector(f"An arrow is perpendicular to the surface {_f(f'z = {_of_two((a, 2, 0), (b, 1, 1), (c, 0, 2))}')} above {_f(f'({p}, {q})')}, and its last number is {_f('-1')}. Which arrow is it?", [u, v, -1], _without_rows([[p, q, -1], [v, u, -1], [u, v, h], [-u, -v, -1]], [u, v, -1]),
+                   "Its first two numbers are the slopes in both directions.")
+
+
+def _srf_arrow(rng: Rng) -> Made:
+    a, b, c, p, q, down = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), rng.int(0, 1)
+    u, v = 2 * a * p + b * q, b * p + 2 * c * q
+    if (u, v) == (0, 0):
+        return _srf_arrow(rng)
+    rule = _of_two((a, 2, 0), (b, 1, 1), (c, 0, 2))
+    why = f"{_f(f'{NABLA} = ({_of_two((2 * a, 1, 0), (b, 0, 1))}, {_of_two((b, 1, 0), (2 * c, 0, 1))})')}"
+    if down:
+        return _point(f"The height of the ground is {_f(rule)}. At {_f(f'({p}, {q})')}, a ball starts to roll the steepest way down. Which arrow is that, as long as the gradient?", (-u, -v), _without([(u, v), (-v, -u), (-p, -q), (-u, v)], (-u, -v)), f"{why}. The ball rolls against it.")
+    return _point(f"{_f(f'f(x, y) = {rule}')}. What's the gradient at {_f(f'({p}, {q})')}?", (u, v), _without([(v, u), (-u, -v), (2 * a * p, 2 * c * q), (u, -v)], (u, v)), f"{why}. Then put in the point.")
+
+
+def _srf_three(rng: Rng) -> Made:
+    a, b, p, q, r = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    right = [a * q, a * p + 2 * b * q * r, b * q * q]
+    rule = _of_two((a, 1, 1, 0), (b, 0, 2, 1), letters="xyz")
+    slopes = ", ".join((_of_two((a, 0, 1)), _of_two((a, 1, 0, 0), (2 * b, 0, 1, 1), letters="xyz"), _of_two((b, 0, 2))))
+    return _vector(f"{_f(f'f(x, y, z) = {rule}')}. What's the gradient at {_f(_places((p, q, r)))}?", right, _without_rows([[a * p, a * q + 2 * b * q * r, b * q * q], [a * q, a * p, b * q * q], [a * q, 2 * b * q * r, b * q * q], [-t for t in right]], right),
+                   f"{_f(f'{NABLA} = ({slopes})')}. Then put in the point.")
+
+
+def _srf_steepest(rng: Rng) -> Made:
+    u, v, c = _triple(rng, 60)
+    u, v = u * rng.pick((1, -1)), v * rng.pick((1, -1))
+    return _length(f"At a point, the slopes are {_f(f'f_x = {u}')} and {_f(f'f_y = {v}')}. How large is the steepest slope there, in any direction?", c, _without([abs(u) + abs(v), max(abs(u), abs(v)), abs(u + v), c * c], c), f"The length of the gradient: {_f(f'{ROOT}{{{u * u} + {v * v}}} = {c}')}.")
+
+
+def _srf_toward(rng: Rng) -> Made:
+    u, v = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    a, b, c = _triple(rng, 13)
+    a, b = a * rng.pick((1, -1)), b * rng.pick((1, -1))
+    top = u * a + v * b
+    return _part_is(f"The gradient at a point is {_f(f'({u}, {v})')}. How steep is it there in the direction {_f(f'({a}, {b})')}?", top, c, [(top, 1), (u * b + v * a, c), (u * a - v * b, c), (top, c * c)],
+                    f"The direction is {c} long, so divide by it: {_f(_tall(f'{_signed(u)} {DOT} {_signed(a)} + {_signed(v)} {DOT} {_signed(b)}', c))}.")
+
+
+def _srf_climb(rng: Rng) -> Made:
+    a, b, p, q = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    d, e, c = _triple(rng, 5)
+    d, e = d * rng.pick((1, -1)), e * rng.pick((1, -1))
+    u, v = 2 * a * p, 2 * b * q
+    top = u * d + v * e
+    return _part_is(f"{_rule_of_two((a, 2, 0), (b, 0, 2))}. How steep is it at {_f(f'({p}, {q})')} in the direction {_f(f'({d}, {e})')}?", top, c, [(top, 1), (a * p * p + b * q * q, 1), (p * d + q * e, c), (u * e + v * d, c), (-top, c)],
+                    f"The gradient is {_f(f'({u}, {v})')}, and the direction is {c} long: {_f(_tall(f'{u * d}{_tail(v * e, str())}' if u * d else str(v * e), c))}.")
+
+
+def _srf_angle(rng: Rng) -> Made:
+    size, angle = 2 * rng.int(1, 20), rng.pick((60, 90, 120, 180))
+    right = {60: size // 2, 90: 0, 120: -size // 2, 180: -size}[angle]
+    return _signed_is(f"The gradient is {size} long. How steep is it in a direction that's {angle}° away from the gradient?", right, [size, size // 2, -size // 2, 0, -size], f"{_f(f'{size} {DOT} {chr(92)}cos {angle}^{chr(92)}circ')}")
+
+
+def _srf_flat(rng: Rng) -> Made:
+    a, b, p, q, c = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(-9, 9)
+    if p == q:
+        return _srf_flat(rng)
+    return _point(f"At which point is the gradient of {_f(_of_two((a, 2, 0), (b, 0, 2), (-2 * a * p, 1, 0), (-2 * b * q, 0, 1), (c, 0, 0)))} zero?", (p, q), _without([(-p, -q), (q, p), (2 * p, 2 * q), (0, 0)], (p, q)),
+                  f"{_f(f'{_of_two((2 * a, 1, 0), (-2 * a * p, 0, 0))} = 0')} and {_f(f'{_of_two((2 * b, 0, 1), (-2 * b * q, 0, 0))} = 0')}")
+
+
+def _srf_level(rng: Rng) -> Made:
+    u, v, k = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), _nonzero(rng, -3, 3)
+    a, b = _lowest(u, v)
+    if abs(u) == abs(v):
+        return _srf_level(rng)
+    first, right = b * k, -a * k
+    return _signed_is(f"The gradient at a point is {_f(f'({u}, {v})')}. In the direction {_f(f'({first}, n)')}, it stays level. Which number is {_f('n')}?", right, [-right, u, v, first, -first], f"The dot product has to be 0: {_f(f'{u * first}{_tail(v, chr(110))} = 0')}.")
+
+
+def _srf_tangent(rng: Rng) -> Made:
+    a, b, p, q = rng.int(1, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)
+    c = a * p * p + b * q * q
+    if c == 0:
+        return _srf_tangent(rng)
+    line = lambda u, v, w: f"{_of_two((u, 1, 0), (v, 0, 1))} = {w}"  # noqa: E731
+    return _formula_is(f"Which line touches {_f(f'{_of_two((a, 2, 0), (b, 0, 2))} = {c}')} at {_f(f'({p}, {q})')}?", line(a * p, b * q, c), [line(a * p, b * q, 2 * c), line(b * q, a * p, c), line(a * p, -b * q, c), line(a * p, b * q, -c)],
+                       f"The gradient {_f(f'({2 * a * p}, {2 * b * q})')} is perpendicular to it, and half of it is enough.")
+
+
+def _srf_ball(rng: Rng) -> Made:
+    p, q, r = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    s = p * p + q * q + r * r
+    plane = lambda u, v, w, k: f"{_of_two((u, 1, 0, 0), (v, 0, 1, 0), (w, 0, 0, 1), letters='xyz')} = {k}"  # noqa: E731
+    return _formula_is(f"Which plane touches the sphere {_f(f'x^2 + y^2 + z^2 = {s}')} at {_f(_places((p, q, r)))}?", plane(p, q, r, s), [plane(p, q, r, 2 * s), plane(p, q, -r, s), plane(p, q, r, -s), plane(1, 1, 1, p + q + r) if not p == q == r else plane(1, 1, 1, 0)],
+                       "The radius is perpendicular to it, so the numbers of the point go in front of the letters.")
+
+
+def _srf_walk(rng: Rng) -> Made:
+    u, v, i, j = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+    right = u * i + v * j
+    given = _said(f"f_x = {u}", f"f_y = {v}", f"x'(t) = {i}", f"y'(t) = {j}")
+    return _signed_is(f"At one moment, {_f(given)}. How fast does {_f('f')} change with {_f('t')}?", right, [u * j + v * i, u * i - v * j, u + v + i + j, (u + v) * (i + j)], f"Multiply along each way, and add: {_f(f'{_signed(u)} {DOT} {_signed(i)} + {_signed(v)} {DOT} {_signed(j)}')}.")
+
+
+def _srf_time(rng: Rng) -> Made:
+    a, b, c, d = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), rng.int(2, 4), rng.int(1, 3)
+    first, last = 2 * a * c * c, 4 * b * d * d
+    rule, y = _of_two((a, 2, 0), (b, 0, 2)), f"{_in_front(d)}t^2"
+    show = lambda p, q, n=3: _of_two((q, n), (p, 1), letters="t")  # noqa: E731
+    return _formula_is(f"{_f(f'z = {rule}')} with {_f(f'x = {c}t')} and {_f(f'y = {y}')}. What's {_f(_tall('dz', 'dt'))}?", show(first, last), [show(first, last // 2), show(first // c, last // d if d > 1 else -last), show(-first, last), show(first, last, 2)],
+                       f"{_f(f'{_of_two((2 * a, 1, 0))} {DOT} {c}{_tail(2 * b, Y)} {DOT} {2 * d}t')}, and then put in {_f('x')} and {_f(Y)}.")
+
+
+def _srf_sides(rng: Rng) -> Made:
+    a, b, i, j = rng.int(3, 20), rng.int(3, 20), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    if a == b:
+        return _srf_sides(rng)
+    right = b * i + a * j
+    move = lambda k: f"{'grows' if k > 0 else 'shrinks'} by {abs(k)} cm"  # noqa: E731
+    return _signed_is(f"A rectangle is {a} cm long and {b} cm wide. Each minute, the length {move(i)}, and the width {move(j)}. How fast does the area change right now, in cm² per minute?", right, [a * i + b * j, i * j, b * i - a * j, 2 * (i + j)], f"{_f(f'{b} {DOT} {_signed(i)} + {a} {DOT} {_signed(j)}')}")
+
+
+def _srf_curve(rng: Rng) -> Made:
+    a, b, c, p, q = rng.int(1, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    u, v, k = 2 * a * p + b * q, b * p + 2 * c * q, a * p * p + b * p * q + c * q * q
+    if v == 0:
+        return _srf_curve(rng)
+    return _part_is(f"How steep is the curve {_f(f'{_of_two((a, 2, 0), (b, 1, 1), (c, 0, 2))} = {k}')} at {_f(f'({p}, {q})')}?", -u, v, [(u, v), (-v, u), (v, u), (-p, q), (2 * a * p, 2 * c * q)], f"{_f(f'F_x = {u}')} and {_f(f'F_y = {v}')}, so it's {_f(f'-{_tall(u, v)}')}.")
+
+
+def _srf_implicit(rng: Rng) -> Made:
+    a, b, c, p, q, r, by_x = rng.int(1, 4), rng.int(1, 4), rng.int(1, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), rng.int(0, 1)
+    k = a * p * p + b * q * q + c * r * r
+    top, other, letter = (a * p, b * q, "x") if by_x else (b * q, a * p, "y")
+    rule = _of_two((a, 2, 0, 0), (b, 0, 2, 0), (c, 0, 0, 2), letters="xyz")
+    return _part_is(f"{_f(f'{rule} = {k}')} ties {_f('z')} to {_f('x')} and {_f(Y)}. What's {_f(_tall(f'{chr(92)}partial z', f'{chr(92)}partial {letter}'))} at {_f(_places((p, q, r)))}?", -top, c * r, [(top, c * r), (-c * r, top), (-other, c * r), (-top, r)],
+                    f"{_f(f'F_{letter} = {2 * top}')} and {_f(f'F_z = {2 * c * r}')}, so it's {_f(f'-{_tall(2 * top, 2 * c * r)}')}.")
+
+
+def _srf_step(rng: Rng) -> Made:
+    a, b, part = rng.int(1, 3), rng.int(1, 3), rng.pick((2, 4, 10))
+    p, q = part * _nonzero(rng, -5, 5), part * _nonzero(rng, -5, 5)
+    u, v = 2 * a * p // part, 2 * b * q // part
+    size = {2: "0.5", 4: "0.25", 10: "0.1"}[part]
+    return _point(f"You look for the lowest point of {_f(f'f = {_of_two((a, 2, 0), (b, 0, 2))}')} with small steps against the gradient: {_f(f'(x, y) {chr(92)}to (x, y) - {size} {DOT} {NABLA}')}. Where do you get from {_f(f'({p}, {q})')} with one step?", (p - u, q - v), _without([(p + u, q + v), (u, v), (p - 2 * a * p, q - 2 * b * q), (-u, -v), (p, q)], (p - u, q - v)),
+                  f"The gradient is {_f(f'({2 * a * p}, {2 * b * q})')}, so the step is {_f(f'({-u}, {-v})')}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -12440,6 +12806,42 @@ KINDS: dict[str, Kind] = {
     "pct-rate": Kind("ratios-and-percentages", "Interest and news", "intermediate", _pct_rate),
     "pct-points": Kind("ratios-and-percentages", "Interest and news", "intermediate", _pct_points),
     "pct-rare": Kind("ratios-and-percentages", "Interest and news", "intermediate", _pct_rare),
+    "srf-value": Kind("surfaces-and-slopes", "Reading a surface", "entry", _srf_value),
+    "srf-middle": Kind("surfaces-and-slopes", "Reading a surface", "entry", _srf_middle),
+    "srf-cut": Kind("surfaces-and-slopes", "Reading a surface", "entry", _srf_cut),
+    "srf-ring": Kind("surfaces-and-slopes", "Reading a surface", "entry", _srf_ring),
+    "srf-shape": Kind("surfaces-and-slopes", "Reading a surface", "entry", _srf_shape, typed=False),
+    "srf-path": Kind("surfaces-and-slopes", "Reading a surface", "intermediate", _srf_path),
+    "srf-partial": Kind("surfaces-and-slopes", "Partial derivatives", "entry", _srf_partial),
+    "srf-slope": Kind("surfaces-and-slopes", "Partial derivatives", "entry", _srf_slope),
+    "srf-compass": Kind("surfaces-and-slopes", "Partial derivatives", "intermediate", _srf_compass),
+    "srf-growth": Kind("surfaces-and-slopes", "Partial derivatives", "intermediate", _srf_growth),
+    "srf-wave": Kind("surfaces-and-slopes", "Partial derivatives", "intermediate", _srf_wave),
+    "srf-mixed": Kind("surfaces-and-slopes", "Partial derivatives", "intermediate", _srf_mixed),
+    "srf-second": Kind("surfaces-and-slopes", "Partial derivatives", "intermediate", _srf_second),
+    "srf-fits": Kind("surfaces-and-slopes", "Partial derivatives", "advanced", _srf_fits),
+    "srf-touch": Kind("surfaces-and-slopes", "Planes and errors", "intermediate", _srf_touch),
+    "srf-plane": Kind("surfaces-and-slopes", "Planes and errors", "entry", _srf_plane),
+    "srf-nearby": Kind("surfaces-and-slopes", "Planes and errors", "intermediate", _srf_nearby),
+    "srf-error": Kind("surfaces-and-slopes", "Planes and errors", "intermediate", _srf_error),
+    "srf-percent": Kind("surfaces-and-slopes", "Planes and errors", "intermediate", _srf_percent),
+    "srf-normal": Kind("surfaces-and-slopes", "Planes and errors", "intermediate", _srf_normal),
+    "srf-arrow": Kind("surfaces-and-slopes", "The gradient", "entry", _srf_arrow),
+    "srf-three": Kind("surfaces-and-slopes", "The gradient", "intermediate", _srf_three),
+    "srf-steepest": Kind("surfaces-and-slopes", "The gradient", "entry", _srf_steepest),
+    "srf-toward": Kind("surfaces-and-slopes", "The gradient", "intermediate", _srf_toward),
+    "srf-climb": Kind("surfaces-and-slopes", "The gradient", "intermediate", _srf_climb),
+    "srf-angle": Kind("surfaces-and-slopes", "The gradient", "entry", _srf_angle),
+    "srf-flat": Kind("surfaces-and-slopes", "The gradient", "intermediate", _srf_flat),
+    "srf-level": Kind("surfaces-and-slopes", "The gradient", "intermediate", _srf_level),
+    "srf-tangent": Kind("surfaces-and-slopes", "The gradient", "intermediate", _srf_tangent),
+    "srf-ball": Kind("surfaces-and-slopes", "The gradient", "intermediate", _srf_ball),
+    "srf-walk": Kind("surfaces-and-slopes", "Paths and equations", "entry", _srf_walk),
+    "srf-time": Kind("surfaces-and-slopes", "Paths and equations", "intermediate", _srf_time),
+    "srf-sides": Kind("surfaces-and-slopes", "Paths and equations", "intermediate", _srf_sides),
+    "srf-curve": Kind("surfaces-and-slopes", "Paths and equations", "intermediate", _srf_curve),
+    "srf-implicit": Kind("surfaces-and-slopes", "Paths and equations", "advanced", _srf_implicit),
+    "srf-step": Kind("surfaces-and-slopes", "Paths and equations", "intermediate", _srf_step),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

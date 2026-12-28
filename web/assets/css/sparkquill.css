@@ -1590,6 +1590,48 @@ math .math-cases mtd {
   opacity: 0.65;
 }
 
+.graph__line--level {
+  stroke-width: 2;
+}
+
+.graph__arrows {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 1.5;
+}
+
+.graph__axis--space {
+  fill: none;
+}
+
+/* A surface in space: each piece hides what is behind it, and its shade shows the light. */
+.graph__piece {
+  fill: color-mix(in srgb, var(--series) 26%, var(--well));
+  stroke: color-mix(in srgb, var(--series) 78%, var(--well));
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.graph__piece--2 {
+  fill: color-mix(in srgb, var(--series) 32%, var(--well));
+}
+
+.graph__piece--3 {
+  fill: color-mix(in srgb, var(--series) 38%, var(--well));
+}
+
+.graph__piece--4 {
+  fill: color-mix(in srgb, var(--series) 45%, var(--well));
+}
+
+.graph__piece--5 {
+  fill: color-mix(in srgb, var(--series) 52%, var(--well));
+}
+
+.graph__piece--6 {
+  fill: color-mix(in srgb, var(--series) 60%, var(--well));
+}
+
 .graph__label {
   font: 600 14px var(--font-mono);
   fill: var(--text);

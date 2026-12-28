@@ -39,6 +39,7 @@ import * as se from './series.js';
 import * as sh from './shape.js';
 import * as sn from './spans.js';
 import * as st from './stretches.js';
+import * as sf from './surfaces.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -1411,6 +1412,27 @@ function touching(e, at, across) {
   return new Answer(new Rel('=', ...sides), { steps });
 }
 
+const withSides = ([sides, steps, note, table]) => new Answer(new Rel('=', ...sides), { steps, note, table });
+
+function isEquation(e) {
+  if (e instanceof Rel && e.op !== '=') throw new MathSyntaxError('This needs an equation or a function, not an inequality.');
+  return e instanceof Rel;
+}
+
+function partialTool(e, names) {
+  if (!isEquation(e)) return explained(sf.partial(expression(e), names));
+  if (names.length > 1) throw new MathSyntaxError('For an equation, give one letter.');
+  return explained(sf.partialOfEquation(e.left, e.right, names[0]));
+}
+
+/** A letter and what it stands for, from `x = t^2`. */
+function ruleOf(e) {
+  if (!(e instanceof Rel) || e.op !== '=' || !isExpr(e.left) || e.left.kind !== 's') {
+    throw new MathSyntaxError('This needs a rule for one letter, such as x = 1.');
+  }
+  return [e.left.name, expression(e.right)];
+}
+
 function integrateTool(e, x, a, b) {
   expression(e);
   if (!b && a) [x, a, b] = [null, x, a];
@@ -2338,6 +2360,18 @@ const RUN = {
   ode: odeTool,
   grad: gradient,
   jacobian: (fs, names) => mx.vector(fs).map((f) => gradient(f, names)),
+  partial: (e, ...names) => partialTool(e, names.map(letter)),
+  gradient: (e, at) => explained(sf.gradient(expression(e), at ? mx.vector(at) : null)),
+  slopeto: (e, at, way) => explained(sf.slopeToward(expression(e), mx.vector(at), mx.vector(way))),
+  steepest: (e, at) => explained(sf.steepest(expression(e), mx.vector(at))),
+  tangentplane: (e, at) => withSides(isEquation(e) ? sf.tangentPlaneOfEquation(e.left, e.right, mx.vector(at)) : sf.tangentPlane(expression(e), mx.vector(at))),
+  nearby: (e, at, goal) => explained(sf.nearby(expression(e), mx.vector(at), goal ? mx.vector(goal) : null)),
+  errorof: (e, at, off) => explained(sf.errorOf(expression(e), mx.vector(at), mx.vector(off))),
+  hessian: (e, at) => explained(sf.hessian(expression(e), at ? mx.vector(at) : null)),
+  level: (e, height) => withSides(sf.level(expression(e), isExpr(height) ? height : mx.vector(height))),
+  cut: (e, rule) => withSides(isEquation(e) ? sf.cut(e.left, e.right, ...ruleOf(rule)) : sf.cut(expression(e), null, ...ruleOf(rule))),
+  planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
+  chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),
   inv: invert,
   matmul: (a, b) => explained(sy.matmul(a, b)),

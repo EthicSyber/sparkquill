@@ -15059,6 +15059,466 @@ function pctRare(rng) {
   };
 }
 
+const NABLA = '\\nabla f';
+const SURFACES = ['bowl', 'dome', 'saddle', 'plane', 'trough'];
+
+/** `3x^2y - y` from [3, 2, 1] and [-1, 0, 1]: a number and the power of each letter. */
+function ofLetters(letters, terms) {
+  let out = '';
+  for (const [k, ...powers] of terms) {
+    if (!k) continue;
+    const name = powers.map((n, i) => (n ? (n === 1 ? letters[i] : `${letters[i]}^${n}`) : '')).join('');
+    const start = out ? (k < 0 ? ' - ' : ' + ') : k < 0 ? '-' : '';
+    out += start + (abs(k) === 1 && name ? '' : abs(k)) + name;
+  }
+  return out || '0';
+}
+const ofTwo = (...terms) => ofLetters('xy', terms);
+const ofThree = (...terms) => ofLetters('xyz', terms);
+const ruleOfTwo = (...terms) => f(`f(x, y) = ${ofTwo(...terms)}`);
+
+/** A question whose answer is a formula, with the formulas of the question in the sentence. */
+const formulaIs = (ask, right, wrong, why, accept = right) => ({
+  prompt: ask,
+  right: f(right),
+  accept: [accept],
+  match: 'math',
+  wrong: without(wrong, right).map(f),
+  why,
+});
+
+const signedDecimal = (tenths) => (tenths < 0 ? '-' : '') + decimal(abs(tenths), 1);
+
+/** A question with tenths as its answer, also below zero. */
+const tenthsIs = (ask, n, wrong, why) => ({
+  prompt: ask,
+  right: f(signedDecimal(n)),
+  accept: [signedDecimal(n)],
+  match: 'math',
+  wrong: without(wrong, n).map((w) => f(signedDecimal(w))),
+  more: [1, -1, 2, -2, 5].map((k) => f(signedDecimal(n + k))),
+  why,
+});
+
+/** A question with a fraction as its answer. */
+function partIs(ask, n, d, wrong, why) {
+  const right = frac(n, d);
+  const others = wrong.filter((w) => w[1]).map((w) => frac(...w));
+  return {
+    prompt: ask,
+    right: f(right),
+    accept: [slash(n, d)],
+    match: 'math',
+    form: 'simplest',
+    wrong: without(others, right).map(f),
+    more: [1, -1, 2, -2].map((k) => f(frac(n + k * d, d))),
+    why,
+  };
+}
+const withoutPoint = (points, right) => {
+  const seen = new Set([String(right)]);
+  return points.map((p) => p.map((v) => v + 0)).filter((p) => !seen.has(String(p)) && seen.add(String(p)));
+};
+/** Whole numbers that aren't 0, one for each limit. */
+const nonzeros = (rng, ...limits) => limits.map((n) => nonzero(rng, -n, n));
+const eitherSign = (rng, ...values) => values.map((v) => v * rng.pick([1, -1]));
+
+function srfValue(rng) {
+  const [a, b, c, p, q] = nonzeros(rng, 3, 4, 6, 3, 4);
+  const right = a * p * p + b * p * q + c * q;
+  const wrong = [a * q * q + b * p * q + c * p, -a * p * p + b * p * q + c * q, a * p * p - b * p * q + c * q, a * p * p + c * q];
+  const why = `Put ${f(p)} in for ${f('x')} and ${f(q)} for ${f('y')}: ${f(`${a * p * p}${tailTerm(b * p * q, '')}${tailTerm(c * q, '')} = ${right}`)}.`;
+  return signedIs(`${ruleOfTwo([a, 2, 0], [b, 1, 1], [c, 0, 1])}. What's ${f(`f(${p}, ${q})`)}?`, right, wrong, why);
+}
+
+function srfMiddle(rng) {
+  const [p, q, c] = nonzeros(rng, 6, 6, 9);
+  const down = rng.int(0, 1);
+  if (p === q) return srfMiddle(rng);
+  const squares = `(x${tailTerm(-p, '')})^2 ${down ? '-' : '+'} (y${tailTerm(-q, '')})^2`;
+  const tex = down ? `z = ${c} - ${squares}` : `z = ${squares}${tailTerm(c, '')}`;
+  const wrong = withoutPoint([[-p, -q], [q, p], [p, -q], [-p, q]], [p, q]); // prettier-ignore
+  const ask = `Above which point does ${f(tex)} have its ${down ? 'highest' : 'lowest'} point?`;
+  return point(ask, [p, q], wrong, `There, both squares are 0. The height is ${c}.`);
+}
+
+function srfCut(rng) {
+  const [a, b, c, p] = nonzeros(rng, 4, 4, 4, 3);
+  const last = a * p * p;
+  const curve = (k, end) => `z = ${ofTwo([c, 0, 2], [k, 0, 1], [end, 0, 0])}`;
+  const wrong = [curve(-b * p, last), curve(b * p, -last), curve(b, p !== 1 ? last : 0), curve(0, last)];
+  const ask = `You cut ${f(`z = ${ofTwo([a, 2, 0], [b, 1, 1], [c, 0, 2])}`)} at ${f(`x = ${p}`)}. Which curve do you see?`;
+  return formulaIs(ask, curve(b * p, last), wrong, `Put ${f(p)} in for ${f('x')}. Only ${f('y')} and ${f('z')} are left.`);
+}
+
+function srfRing(rng) {
+  const [top, r, up] = [rng.int(2, 40), rng.int(2, 9), rng.int(0, 1)];
+  const height = up ? top + r * r : top - r * r;
+  const rule = up ? `x^2 + y^2 + ${top}` : `${top} - x^2 - y^2`;
+  const ask = `The level curve of ${f(`z = ${rule}`)} at the height ${f(height)} is a circle. What's its radius?`;
+  return length(ask, r, without([r * r, 2 * r, abs(height), top], r), `${f(`x^2 + y^2 = ${r * r}`)}, and that's the square of the radius.`);
+}
+
+function srfShape(rng) {
+  const [kind, a, b, c] = [rng.pick(SURFACES), rng.int(1, 5), rng.int(1, 5), rng.int(-9, 9)];
+  const [s, xFirst] = [rng.pick([1, -1]), rng.int(0, 1)];
+  // prettier-ignore
+  const [terms, why] = {
+    bowl: [[[a, 2, 0], [b, 0, 2]], 'It opens up along both axes.'],
+    dome: [[[-a, 2, 0], [-b, 0, 2]], 'It opens down along both axes.'],
+    saddle: [[[s * a, 2, 0], [-s * b, 0, 2]], 'It opens up along one axis, and down along the other one.'],
+    plane: [[[s * a, 1, 0], [b, 0, 1]], 'There are no powers and no products of the letters.'],
+    trough: [[xFirst ? [a, 2, 0] : [a, 0, 2]], `${f(xFirst ? 'y' : 'x')} is missing, so the same parabola runs along that axis.`],
+  }[kind];
+  const prompt = `What does the surface ${f(`z = ${ofTwo(...terms, [c, 0, 0])}`)} look like?`;
+  return { prompt, right: `A ${kind}`, wrong: SURFACES.filter((k) => k !== kind).map((k) => `A ${k}`), why };
+}
+
+function srfPath(rng) {
+  const [a, b, m] = nonzeros(rng, 5, 5, 3);
+  if (a === b) return srfPath(rng);
+  const [line, bottom, top] = [`y = ${lead(m)}x`, 1 + m * m, a + b * m * m];
+  const ask = `You walk to the origin along the line ${f(line)}. Which value does ${f(tall(ofTwo([a, 2, 0], [b, 0, 2]), 'x^2 + y^2'))} go to?`;
+  const wrong = [[a, 1], [b, 1], [a + b * m, 1 + m], [a + b, 2], [a - b * m * m, bottom]]; // prettier-ignore
+  const left = f(tall(`${a}${tailTerm(b * m * m, '')}`, bottom));
+  return partIs(
+    ask,
+    top,
+    bottom,
+    wrong,
+    `Put in ${f(line)}, and cancel ${f('x^2')}: ${left}. Another line gives another number, so there's no limit at the origin.`,
+  );
+}
+
+function srfPartial(rng) {
+  const [a, b, c] = nonzeros(rng, 6, 9, 9);
+  const [n, m, k, byX] = [rng.int(2, 4), rng.int(2, 4), rng.int(2, 4), rng.int(0, 1)];
+  const [rule, moved] = [[a, n, m], byX ? [a * n, n - 1, m] : [a * m, n, m - 1]];
+  const [first, last] = [[b, k, 0], [c, 0, k]]; // prettier-ignore
+  const [ofFirst, ofLast] = [[b * k, k - 1, 0], [c * k, 0, k - 1]]; // prettier-ignore
+  const [ofX, ofY] = [ofTwo([a * n, n - 1, m], ofFirst), ofTwo([a * m, n, m - 1], ofLast)];
+  const [right, other, still] = byX ? [ofX, ofY, last] : [ofY, ofX, first];
+  const allIn = byX ? ofTwo(moved, ofFirst, last) : ofTwo(moved, first, ofLast);
+  const both = ofTwo([a * n * m, n - 1, m - 1], byX ? ofFirst : ofLast);
+  const why = `${f(byX ? 'y' : 'x')} stands still, like a number. ${f(ofTwo(still))} doesn't change, so it disappears.`;
+  return formulaIs(`${ruleOfTwo(rule, first, last)}. What's ${f(byX ? 'f_x' : 'f_y')}?`, right, [other, allIn, both], why);
+}
+
+function srfSlope(rng) {
+  const [a, b, c, p, q] = nonzeros(rng, 4, 5, 4, 3, 3);
+  const byX = rng.int(0, 1);
+  const [ofX, ofY] = [2 * a * p + b * q, b * p + 2 * c * q];
+  const [right, other] = byX ? [ofX, ofY] : [ofY, ofX];
+  const [name, rule] = byX ? ['f_x', ofTwo([2 * a, 1, 0], [b, 0, 1])] : ['f_y', ofTwo([b, 1, 0], [2 * c, 0, 1])];
+  const ask = `${ruleOfTwo([a, 2, 0], [b, 1, 1], [c, 0, 2])}. What's ${f(`${name}(${p}, ${q})`)}?`;
+  return signedIs(ask, right, [other, a * p * p + b * p * q + c * q * q, 0 - right, ofX + ofY], `${f(`${name} = ${rule}`)}. Then put in the point.`);
+}
+
+function srfCompass(rng) {
+  const [a, b, p, q] = nonzeros(rng, 5, 5, 4, 4);
+  const [top, way] = [10 * rng.int(20, 90), rng.pick(['east', 'west', 'north', 'south'])];
+  const [flat, sign] = [way === 'east' || way === 'west', way === 'east' || way === 'north' ? 1 : -1];
+  const [along, across] = flat ? [2 * a * p, 2 * b * q] : [2 * b * q, 2 * a * p];
+  const right = sign * along;
+  const ask =
+    `The height of a hill in meters is ${f(`h = ${ofTwo([top, 0, 0], [a, 2, 0], [b, 0, 2])}`)}. ${f('x')} points to the east and ${f('y')} to the north, both in kilometers. ` +
+    `How many meters per kilometer does it go up toward the ${way} at ${f(`(${p}, ${q})`)}? (Down is negative.)`;
+  const why = `${f(`${flat ? 'h_x' : 'h_y'} = ${along}`)} there${sign < 0 ? `, and toward the ${way} it's the opposite.` : '.'}`;
+  return signedIs(ask, right, [-right, across, sign * across, right / 2], why);
+}
+
+function srfGrowth(rng) {
+  const [a, b] = nonzeros(rng, 6, 6);
+  const [k, byX] = [rng.int(2, 6), rng.int(0, 1)];
+  if (a === b || a === 1 || b === 1) return srfGrowth(rng);
+  const up = ofTwo([a, 1, 0], [b, 0, 1]);
+  const power = `e^{${up}}`;
+  const [d, other] = byX ? [a, b] : [b, a];
+  const wrong = [`${k * other}${power}`, `${k}${power}`, `${k * d}e^{${ofTwo([d, byX, 1 - byX])}}`, `${-k * d}${power}`];
+  const ask = `${f(`f(x, y) = ${k}${power}`)}. What's ${f(`f_${byX ? 'x' : 'y'}`)}?`;
+  return formulaIs(ask, `${k * d}${power}`, wrong, `The chain rule: the power stays, and the inside gives the factor ${f(d)}.`, `${k * d}e^(${up})`);
+}
+
+function srfWave(rng) {
+  const [a, b, cosine, byX] = [rng.int(2, 9), nonzero(rng, -9, 9), rng.int(0, 1), rng.int(0, 1)];
+  if (abs(b) === 1 || abs(b) === a) return srfWave(rng);
+  const inside = ofTwo([a, 1, 0], [b, 0, 1]);
+  const [d, other] = byX ? [a, b] : [b, a];
+  const [name, slope, k] = cosine ? ['cos', 'sin', -1] : ['sin', 'cos', 1];
+  const show = (size, wave) => `${lead(size)}\\${wave}(${inside})`;
+  const wrong = [show(-k * d, slope), show(k * other, slope), show(k, slope), show(d, name)];
+  const why = `The outside gives ${f(show(k, slope))}, and the inside gives the factor ${f(d)}.`;
+  return formulaIs(`${f(`f(x, y) = ${show(1, name)}`)}. What's ${f(`f_${byX ? 'x' : 'y'}`)}?`, show(k * d, slope), wrong, why, `${k * d}${slope}(${inside})`);
+}
+
+function srfMixed(rng) {
+  const [a, n, m] = [nonzero(rng, -5, 5), rng.int(2, 5), rng.int(2, 5)];
+  const [b, c] = nonzeros(rng, 9, 9);
+  const mixed = [a * n * m, n - 1, m - 1];
+  const wrong = [ofTwo(mixed, [b * n, n - 1, 0]), ofTwo([a * n * (n - 1), n - 2, m]), ofTwo([a * m * (m - 1), n, m - 2]), ofTwo([a * n * m, n, m])];
+  const why = `${f(`f_x = ${ofTwo([a * n, n - 1, m], [b * n, n - 1, 0])}`)}. Now ${f('x')} stands still, and ${f('y')} moves.`;
+  return formulaIs(`${ruleOfTwo([a, n, m], [b, n, 0], [c, 0, m])}. What's ${f('f_{xy}')}?`, ofTwo(mixed), wrong, why);
+}
+
+function srfSecond(rng) {
+  const [a, n, m, b, byX] = [nonzero(rng, -5, 5), rng.int(3, 5), rng.int(3, 5), nonzero(rng, -9, 9), rng.int(0, 1)];
+  const [ofX, ofY] = [[a * n * (n - 1), n - 2, m], [a * m * (m - 1), n, m - 2]]; // prettier-ignore
+  const [right, other] = byX ? [ofX, ofY] : [ofY, ofX];
+  const first = byX ? ofTwo([a * n, n - 1, m], [b, 0, 1]) : ofTwo([a * m, n, m - 1], [b, 1, 0]);
+  const letter = byX ? 'x' : 'y';
+  const wrong = [ofTwo(other), ofTwo([a * n * m, n - 1, m - 1], [b, 0, 0]), first, ofTwo(right, [b, 0, 0])];
+  const why = `${f(`f_${letter} = ${first}`)}. Take the derivative for ${f(letter)} once more.`;
+  return formulaIs(`${ruleOfTwo([a, n, m], [b, 1, 1])}. What's ${f(`f_{${letter}${letter}}`)}?`, ofTwo(right), wrong, why);
+}
+
+function srfFits(rng) {
+  const [c, n, m] = [nonzero(rng, -6, 6), rng.int(2, 5), rng.int(2, 5)];
+  if (n === m) return srfFits(rng);
+  const k = c * m;
+  const ask = `A function has the slopes ${f(`f_x = ${ofTwo([c * n, n - 1, m])}`)} and ${f(`f_y = k${ofTwo([1, n, m - 1])}`)}. Which number is ${f('k')}?`;
+  const why = `Both orders have to give the same: ${f(`f_{xy} = ${ofTwo([c * n * m, n - 1, m - 1])}`)} and ${f(`f_{yx} = ${n}k${ofTwo([1, n - 1, m - 1])}`)}.`;
+  return signedIs(ask, k, [c * n, c * n * m, c, -k], why);
+}
+
+function srfTouch(rng) {
+  const [a, b, p, q] = nonzeros(rng, 3, 3, 3, 3);
+  const [h, u, v] = [a * p * p + b * q * q, 2 * a * p, 2 * b * q];
+  const plane = (r, s, t) => `z = ${ofTwo([r, 1, 0], [s, 0, 1], [t, 0, 0])}`;
+  const steps = tailTerm(u, `(x${tailTerm(-p, '')})`) + tailTerm(v, `(y${tailTerm(-q, '')})`);
+  const wrong = [plane(u, v, h), plane(-u, -v, h), plane(a * p, b * q, 0), plane(u, v, 0), plane(-u, v, -h)];
+  const ask = `Which plane touches ${f(`z = ${ofTwo([a, 2, 0], [b, 0, 2])}`)} above ${f(`(${p}, ${q})`)}?`;
+  return formulaIs(ask, plane(u, v, -h), wrong, `The height is ${h}, and the slopes are ${u} and ${v}: ${f(`z = ${h}${steps}`)}.`);
+}
+
+const heightAndSlopes = (p, q, h, u, v) => f(said(`f(${p}, ${q}) = ${h}`, `f_x(${p}, ${q}) = ${u}`, `f_y(${p}, ${q}) = ${v}`));
+
+function srfPlane(rng) {
+  const [p, q, h] = [rng.int(-4, 4), rng.int(-4, 4), rng.int(-9, 20)];
+  const [u, v, i, j] = nonzeros(rng, 5, 5, 3, 3);
+  const [us, vs, is, js] = [u, v, i, j].map(inBrackets);
+  const ask = `You know ${heightAndSlopes(p, q, h, u, v)}. How high is the tangent plane above ${f(`(${p + i}, ${q + j})`)}?`;
+  const wrong = [h + u * j + v * i, h - u * i - v * j, h + u + v, h + u * (p + i) + v * (q + j)];
+  return signedIs(ask, h + u * i + v * j, wrong, `Go ${i} in ${f('x')} and ${j} in ${f('y')}: ${f(`${h} + ${us} ${DOT} ${is} + ${vs} ${DOT} ${js}`)}.`);
+}
+
+function srfNearby(rng) {
+  const [p, q, h] = [rng.int(1, 9), rng.int(1, 9), rng.int(5, 40)];
+  const [u, v, i, j] = nonzeros(rng, 5, 5, 3, 3);
+  const change = u * i + v * j;
+  if (!change) return srfNearby(rng);
+  const step = (n) => (n > 0 ? signedDecimal(n) : `(${signedDecimal(n)})`);
+  const ask = `You know ${heightAndSlopes(p, q, h, u, v)}. About how large is ${f(`f(${signedDecimal(10 * p + i)}, ${signedDecimal(10 * q + j)})`)}?`;
+  const wrong = [10 * h - change, 10 * (h + change), 10 * h + u * j + v * i, 10 * h + u + v];
+  const why = `The change is about ${f(`${inBrackets(u)} ${DOT} ${step(i)} + ${inBrackets(v)} ${DOT} ${step(j)} = ${signedDecimal(change)}`)}.`;
+  return tenthsIs(ask, 10 * h + change, wrong, why);
+}
+
+function srfError(rng) {
+  const [a, b, i, j] = [rng.int(4, 30), rng.int(4, 30), rng.int(1, 5), rng.int(1, 5)];
+  if (a === b) return srfError(rng);
+  const right = b * i + a * j;
+  const [first, second] = [decimal(i, 1), decimal(j, 1)];
+  const ask =
+    `A rectangle is ${a} cm long and ${b} cm wide. The length can be off by ${first} cm, and the width by ${second} cm. ` +
+    `By about how many cm² can the area be off, at worst?`;
+  return tenthsIs(
+    ask,
+    right,
+    [a * i + b * j, i + j, b * i, a * j, 2 * right],
+    `Slope times error, for both sides: ${f(`${b} ${DOT} ${first} + ${a} ${DOT} ${second}`)}.`,
+  );
+}
+
+function srfPercent(rng) {
+  const [n, m, i, j] = [rng.int(1, 4), rng.int(1, 3), rng.int(1, 5), rng.int(1, 5)];
+  if (n === 1 && m === 1) return srfPercent(rng);
+  const ask = `${f(`f = ${ofTwo([1, n, m])}`)}. ${f('x')} can be off by ${i}%, and ${f('y')} by ${j}%. By about how many percent can ${f('f')} be off, at worst?`;
+  const why = `In a product, the errors in percent add up, and each one counts as often as its letter: ${f(`${n} ${DOT} ${i} + ${m} ${DOT} ${j}`)}.`;
+  return signedIs(ask, n * i + m * j, [i + j, m * i + n * j, i * j, n * i, (n + m) * (i + j)], why);
+}
+
+function srfNormal(rng) {
+  const [a, b, c, p, q] = nonzeros(rng, 3, 4, 3, 3, 3);
+  const [u, v, h] = [2 * a * p + b * q, b * p + 2 * c * q, a * p * p + b * p * q + c * q * q];
+  const right = [u, v, -1];
+  const wrong = withoutPoint([[p, q, -1], [v, u, -1], [u, v, h], [-u, -v, -1]], right); // prettier-ignore
+  const ask = `An arrow is perpendicular to the surface ${f(`z = ${ofTwo([a, 2, 0], [b, 1, 1], [c, 0, 2])}`)} above ${f(`(${p}, ${q})`)}, and its last number is ${f(-1)}. Which arrow is it?`;
+  return vector(ask, right, wrong, 'Its first two numbers are the slopes in both directions.');
+}
+
+function srfArrow(rng) {
+  const [a, b, c, p, q] = nonzeros(rng, 4, 4, 4, 3, 3);
+  const down = rng.int(0, 1);
+  const [u, v] = [2 * a * p + b * q, b * p + 2 * c * q];
+  if (!u && !v) return srfArrow(rng);
+  const rule = ofTwo([a, 2, 0], [b, 1, 1], [c, 0, 2]);
+  const why = f(`${NABLA} = (${ofTwo([2 * a, 1, 0], [b, 0, 1])}, ${ofTwo([b, 1, 0], [2 * c, 0, 1])})`);
+  if (down) {
+    const right = [0 - u, 0 - v];
+    const ask = `The height of the ground is ${f(rule)}. At ${f(`(${p}, ${q})`)}, a ball starts to roll the steepest way down. Which arrow is that, as long as the gradient?`;
+    return point(ask, right, withoutPoint([[u, v], [-v, -u], [-p, -q], [-u, v]], right), `${why}. The ball rolls against it.`); // prettier-ignore
+  }
+  const wrong = withoutPoint([[v, u], [-u, -v], [2 * a * p, 2 * c * q], [u, -v]], [u, v]); // prettier-ignore
+  return point(`${f(`f(x, y) = ${rule}`)}. What's the gradient at ${f(`(${p}, ${q})`)}?`, [u, v], wrong, `${why}. Then put in the point.`);
+}
+
+function srfThree(rng) {
+  const [a, b, p, q, r] = nonzeros(rng, 4, 4, 3, 3, 3);
+  const right = [a * q, a * p + 2 * b * q * r, b * q * q];
+  const slopes = [ofTwo([a, 0, 1]), ofThree([a, 1, 0, 0], [2 * b, 0, 1, 1]), ofTwo([b, 0, 2])].join(', ');
+  // prettier-ignore
+  const wrong = [[a * p, a * q + 2 * b * q * r, b * q * q], [a * q, a * p, b * q * q], [a * q, 2 * b * q * r, b * q * q], right.map((t) => -t)];
+  const ask = `${f(`f(x, y, z) = ${ofThree([a, 1, 1, 0], [b, 0, 2, 1])}`)}. What's the gradient at ${f(`(${p}, ${q}, ${r})`)}?`;
+  return vector(ask, right, withoutPoint(wrong, right), `${f(`${NABLA} = (${slopes})`)}. Then put in the point.`);
+}
+
+function srfSteepest(rng) {
+  const [s, t, c] = triple(rng, 60);
+  const [u, v] = eitherSign(rng, s, t);
+  const ask = `At a point, the slopes are ${f(`f_x = ${u}`)} and ${f(`f_y = ${v}`)}. How large is the steepest slope there, in any direction?`;
+  const wrong = without([s + t, Math.max(s, t), abs(u + v), c * c], c);
+  return length(ask, c, wrong, `The length of the gradient: ${f(`${ROOT}{${u * u} + ${v * v}} = ${c}`)}.`);
+}
+
+function srfToward(rng) {
+  const [u, v] = nonzeros(rng, 9, 9);
+  const [s, t, c] = triple(rng, 13);
+  const [a, b] = eitherSign(rng, s, t);
+  const [us, vs, as, bs] = [u, v, a, b].map(inBrackets);
+  const top = u * a + v * b;
+  const wrong = [[top, 1], [u * b + v * a, c], [u * a - v * b, c], [top, c * c]]; // prettier-ignore
+  const ask = `The gradient at a point is ${f(`(${u}, ${v})`)}. How steep is it there in the direction ${f(`(${a}, ${b})`)}?`;
+  return partIs(ask, top, c, wrong, `The direction is ${c} long, so divide by it: ${f(tall(`${us} ${DOT} ${as} + ${vs} ${DOT} ${bs}`, c))}.`);
+}
+
+function srfClimb(rng) {
+  const [a, b, p, q] = nonzeros(rng, 3, 3, 3, 3);
+  const [s, t, c] = triple(rng, 5);
+  const [d, e] = eitherSign(rng, s, t);
+  const [u, v] = [2 * a * p, 2 * b * q];
+  const top = u * d + v * e;
+  const wrong = [[top, 1], [a * p * p + b * q * q, 1], [p * d + q * e, c], [u * e + v * d, c], [-top, c]]; // prettier-ignore
+  const ask = `${ruleOfTwo([a, 2, 0], [b, 0, 2])}. How steep is it at ${f(`(${p}, ${q})`)} in the direction ${f(`(${d}, ${e})`)}?`;
+  return partIs(ask, top, c, wrong, `The gradient is ${f(`(${u}, ${v})`)}, and the direction is ${c} long: ${f(tall(`${u * d}${tailTerm(v * e, '')}`, c))}.`);
+}
+
+function srfAngle(rng) {
+  const [half, angle] = [rng.int(1, 20), rng.pick([60, 90, 120, 180])];
+  const size = 2 * half;
+  const right = { 60: half, 90: 0, 120: -half, 180: -size }[angle];
+  const ask = `The gradient is ${size} long. How steep is it in a direction that's ${angle}° away from the gradient?`;
+  return signedIs(ask, right, [size, half, -half, 0, -size], f(`${size} ${DOT} \\cos ${angle}^\\circ`));
+}
+
+function srfFlat(rng) {
+  const [a, b, p, q] = nonzeros(rng, 4, 4, 6, 6);
+  const c = rng.int(-9, 9);
+  if (p === q) return srfFlat(rng);
+  const rule = ofTwo([a, 2, 0], [b, 0, 2], [-2 * a * p, 1, 0], [-2 * b * q, 0, 1], [c, 0, 0]);
+  const why = `${f(`${ofTwo([2 * a, 1, 0], [-2 * a * p, 0, 0])} = 0`)} and ${f(`${ofTwo([2 * b, 0, 1], [-2 * b * q, 0, 0])} = 0`)}`;
+  const wrong = withoutPoint([[-p, -q], [q, p], [2 * p, 2 * q], [0, 0]], [p, q]); // prettier-ignore
+  return point(`At which point is the gradient of ${f(rule)} zero?`, [p, q], wrong, why);
+}
+
+function srfLevel(rng) {
+  const [u, v, k] = nonzeros(rng, 7, 7, 3);
+  const [a, b] = lowest(u, v);
+  if (abs(u) === abs(v)) return srfLevel(rng);
+  const [first, right] = [b * k, -a * k];
+  const ask = `The gradient at a point is ${f(`(${u}, ${v})`)}. In the direction ${f(`(${first}, n)`)}, it stays level. Which number is ${f('n')}?`;
+  return signedIs(ask, right, [-right, u, v, first, -first], `The dot product has to be 0: ${f(`${u * first}${tailTerm(v, 'n')} = 0`)}.`);
+}
+
+function srfTangent(rng) {
+  const a = rng.int(1, 4);
+  const [b, p, q] = nonzeros(rng, 4, 4, 4);
+  const c = a * p * p + b * q * q;
+  if (!c) return srfTangent(rng);
+  const line = (u, v, w) => `${ofTwo([u, 1, 0], [v, 0, 1])} = ${w}`;
+  const wrong = [line(a * p, b * q, 2 * c), line(b * q, a * p, c), line(a * p, -b * q, c), line(a * p, b * q, -c)];
+  const ask = `Which line touches ${f(`${ofTwo([a, 2, 0], [b, 0, 2])} = ${c}`)} at ${f(`(${p}, ${q})`)}?`;
+  return formulaIs(ask, line(a * p, b * q, c), wrong, `The gradient ${f(`(${2 * a * p}, ${2 * b * q})`)} is perpendicular to it, and half of it is enough.`);
+}
+
+function srfBall(rng) {
+  const [p, q, r] = nonzeros(rng, 5, 5, 5);
+  const s = p * p + q * q + r * r;
+  const plane = (u, v, w, k) => `${ofThree([u, 1, 0, 0], [v, 0, 1, 0], [w, 0, 0, 1])} = ${k}`;
+  const same = p === q && q === r;
+  const wrong = [plane(p, q, r, 2 * s), plane(p, q, -r, s), plane(p, q, r, -s), plane(1, 1, 1, same ? 0 : p + q + r)];
+  const ask = `Which plane touches the sphere ${f(`x^2 + y^2 + z^2 = ${s}`)} at ${f(`(${p}, ${q}, ${r})`)}?`;
+  return formulaIs(ask, plane(p, q, r, s), wrong, 'The radius is perpendicular to it, so the numbers of the point go in front of the letters.');
+}
+
+function srfWalk(rng) {
+  const [u, v, i, j] = nonzeros(rng, 7, 7, 7, 7);
+  const [us, vs, is, js] = [u, v, i, j].map(inBrackets);
+  const given = f(said(`f_x = ${u}`, `f_y = ${v}`, `x'(t) = ${i}`, `y'(t) = ${j}`));
+  const why = `Multiply along each way, and add: ${f(`${us} ${DOT} ${is} + ${vs} ${DOT} ${js}`)}.`;
+  return signedIs(
+    `At one moment, ${given}. How fast does ${f('f')} change with ${f('t')}?`,
+    u * i + v * j,
+    [u * j + v * i, u * i - v * j, u + v + i + j, (u + v) * (i + j)],
+    why,
+  );
+}
+
+function srfTime(rng) {
+  const [a, b] = nonzeros(rng, 4, 4);
+  const [c, d] = [rng.int(2, 4), rng.int(1, 3)];
+  const [first, last] = [2 * a * c * c, 4 * b * d * d];
+  const show = (p, q, n = 3) => ofLetters('t', [[q, n], [p, 1]]); // prettier-ignore
+  const wrong = [show(first, last / 2), show(first / c, d > 1 ? last / d : -last), show(-first, last), show(first, last, 2)];
+  const ask = `${f(`z = ${ofTwo([a, 2, 0], [b, 0, 2])}`)} with ${f(`x = ${c}t`)} and ${f(`y = ${inFront(d)}t^2`)}. What's ${f(tall('dz', 'dt'))}?`;
+  const why = `${f(`${ofTwo([2 * a, 1, 0])} ${DOT} ${c}${tailTerm(2 * b, 'y')} ${DOT} ${2 * d}t`)}, and then put in ${f('x')} and ${f('y')}.`;
+  return formulaIs(ask, show(first, last), wrong, why);
+}
+
+function srfSides(rng) {
+  const [a, b] = [rng.int(3, 20), rng.int(3, 20)];
+  const [i, j] = nonzeros(rng, 3, 3);
+  if (a === b) return srfSides(rng);
+  const move = (k) => `${k > 0 ? 'grows' : 'shrinks'} by ${abs(k)} cm`;
+  const ask = `A rectangle is ${a} cm long and ${b} cm wide. Each minute, the length ${move(i)}, and the width ${move(j)}. How fast does the area change right now, in cm² per minute?`;
+  return signedIs(ask, b * i + a * j, [a * i + b * j, i * j, b * i - a * j, 2 * (i + j)], f(`${b} ${DOT} ${inBrackets(i)} + ${a} ${DOT} ${inBrackets(j)}`));
+}
+
+function srfCurve(rng) {
+  const a = rng.int(1, 4);
+  const [b, c, p, q] = nonzeros(rng, 4, 4, 3, 3);
+  const [u, v, k] = [2 * a * p + b * q, b * p + 2 * c * q, a * p * p + b * p * q + c * q * q];
+  if (!v) return srfCurve(rng);
+  const wrong = [[u, v], [-v, u], [v, u], [-p, q], [2 * a * p, 2 * c * q]]; // prettier-ignore
+  const ask = `How steep is the curve ${f(`${ofTwo([a, 2, 0], [b, 1, 1], [c, 0, 2])} = ${k}`)} at ${f(`(${p}, ${q})`)}?`;
+  return partIs(ask, -u, v, wrong, `${f(`F_x = ${u}`)} and ${f(`F_y = ${v}`)}, so it's ${f(`-${tall(u, v)}`)}.`);
+}
+
+function srfImplicit(rng) {
+  const [a, b, c] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)];
+  const [p, q, r] = nonzeros(rng, 4, 4, 4);
+  const byX = rng.int(0, 1);
+  const k = a * p * p + b * q * q + c * r * r;
+  const [top, other, letter] = byX ? [a * p, b * q, 'x'] : [b * q, a * p, 'y'];
+  const slope = f(tall('\\partial z', `\\partial ${letter}`));
+  const rule = f(`${ofThree([a, 2, 0, 0], [b, 0, 2, 0], [c, 0, 0, 2])} = ${k}`);
+  const wrong = [[top, c * r], [-c * r, top], [-other, c * r], [-top, r]]; // prettier-ignore
+  const why = `${f(`F_${letter} = ${2 * top}`)} and ${f(`F_z = ${2 * c * r}`)}, so it's ${f(`-${tall(2 * top, 2 * c * r)}`)}.`;
+  return partIs(`${rule} ties ${f('z')} to ${f('x')} and ${f('y')}. What's ${slope} at ${f(`(${p}, ${q}, ${r})`)}?`, -top, c * r, wrong, why);
+}
+
+function srfStep(rng) {
+  const [a, b, part] = [rng.int(1, 3), rng.int(1, 3), rng.pick([2, 4, 10])];
+  const [p, q] = nonzeros(rng, 5, 5).map((v) => part * v);
+  const [u, v] = [(2 * a * p) / part, (2 * b * q) / part];
+  const size = { 2: '0.5', 4: '0.25', 10: '0.1' }[part];
+  const right = [p - u, q - v];
+  const wrong = withoutPoint([[p + u, q + v], [u, v], [p - 2 * a * p, q - 2 * b * q], [-u, -v], [p, q]], right); // prettier-ignore
+  const ask =
+    `You look for the lowest point of ${f(`f = ${ofTwo([a, 2, 0], [b, 0, 2])}`)} with small steps against the gradient: ` +
+    `${f(`(x, y) \\to (x, y) - ${size} ${DOT} ${NABLA}`)}. Where do you get from ${f(`(${p}, ${q})`)} with one step?`;
+  return point(ask, right, wrong, `The gradient is ${f(`(${2 * a * p}, ${2 * b * q})`)}, so the step is ${f(`(${-u}, ${-v})`)}.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -16365,6 +16825,42 @@ export const KINDS = Object.freeze({
   'pct-rate': kind('ratios-and-percentages', 'Interest and news', 'intermediate', pctRate),
   'pct-points': kind('ratios-and-percentages', 'Interest and news', 'intermediate', pctPoints),
   'pct-rare': kind('ratios-and-percentages', 'Interest and news', 'intermediate', pctRare),
+  'srf-value': kind('surfaces-and-slopes', 'Reading a surface', 'entry', srfValue),
+  'srf-middle': kind('surfaces-and-slopes', 'Reading a surface', 'entry', srfMiddle),
+  'srf-cut': kind('surfaces-and-slopes', 'Reading a surface', 'entry', srfCut),
+  'srf-ring': kind('surfaces-and-slopes', 'Reading a surface', 'entry', srfRing),
+  'srf-shape': kind('surfaces-and-slopes', 'Reading a surface', 'entry', srfShape, false),
+  'srf-path': kind('surfaces-and-slopes', 'Reading a surface', 'intermediate', srfPath),
+  'srf-partial': kind('surfaces-and-slopes', 'Partial derivatives', 'entry', srfPartial),
+  'srf-slope': kind('surfaces-and-slopes', 'Partial derivatives', 'entry', srfSlope),
+  'srf-compass': kind('surfaces-and-slopes', 'Partial derivatives', 'intermediate', srfCompass),
+  'srf-growth': kind('surfaces-and-slopes', 'Partial derivatives', 'intermediate', srfGrowth),
+  'srf-wave': kind('surfaces-and-slopes', 'Partial derivatives', 'intermediate', srfWave),
+  'srf-mixed': kind('surfaces-and-slopes', 'Partial derivatives', 'intermediate', srfMixed),
+  'srf-second': kind('surfaces-and-slopes', 'Partial derivatives', 'intermediate', srfSecond),
+  'srf-fits': kind('surfaces-and-slopes', 'Partial derivatives', 'advanced', srfFits),
+  'srf-touch': kind('surfaces-and-slopes', 'Planes and errors', 'intermediate', srfTouch),
+  'srf-plane': kind('surfaces-and-slopes', 'Planes and errors', 'entry', srfPlane),
+  'srf-nearby': kind('surfaces-and-slopes', 'Planes and errors', 'intermediate', srfNearby),
+  'srf-error': kind('surfaces-and-slopes', 'Planes and errors', 'intermediate', srfError),
+  'srf-percent': kind('surfaces-and-slopes', 'Planes and errors', 'intermediate', srfPercent),
+  'srf-normal': kind('surfaces-and-slopes', 'Planes and errors', 'intermediate', srfNormal),
+  'srf-arrow': kind('surfaces-and-slopes', 'The gradient', 'entry', srfArrow),
+  'srf-three': kind('surfaces-and-slopes', 'The gradient', 'intermediate', srfThree),
+  'srf-steepest': kind('surfaces-and-slopes', 'The gradient', 'entry', srfSteepest),
+  'srf-toward': kind('surfaces-and-slopes', 'The gradient', 'intermediate', srfToward),
+  'srf-climb': kind('surfaces-and-slopes', 'The gradient', 'intermediate', srfClimb),
+  'srf-angle': kind('surfaces-and-slopes', 'The gradient', 'entry', srfAngle),
+  'srf-flat': kind('surfaces-and-slopes', 'The gradient', 'intermediate', srfFlat),
+  'srf-level': kind('surfaces-and-slopes', 'The gradient', 'intermediate', srfLevel),
+  'srf-tangent': kind('surfaces-and-slopes', 'The gradient', 'intermediate', srfTangent),
+  'srf-ball': kind('surfaces-and-slopes', 'The gradient', 'intermediate', srfBall),
+  'srf-walk': kind('surfaces-and-slopes', 'Paths and equations', 'entry', srfWalk),
+  'srf-time': kind('surfaces-and-slopes', 'Paths and equations', 'intermediate', srfTime),
+  'srf-sides': kind('surfaces-and-slopes', 'Paths and equations', 'intermediate', srfSides),
+  'srf-curve': kind('surfaces-and-slopes', 'Paths and equations', 'intermediate', srfCurve),
+  'srf-implicit': kind('surfaces-and-slopes', 'Paths and equations', 'advanced', srfImplicit),
+  'srf-step': kind('surfaces-and-slopes', 'Paths and equations', 'intermediate', srfStep),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

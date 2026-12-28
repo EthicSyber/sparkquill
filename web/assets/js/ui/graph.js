@@ -30,6 +30,12 @@ const FLAG = [
   [1.5, 1.5],
 ];
 const SERIES = 5;
+/** Level curves are looked for in squares of about this many pixels. */
+const NET = 6;
+/** A surface is a net of so many pieces both ways, in so many shades. */
+const PIECES = 26;
+const SHADES = 6;
+const LIGHT = [-0.36, 0.48, 0.8];
 /** Two or three sets as circles of the same size: where the middles are, and where the names go. */
 const CIRCLE = 1.6;
 const VENN = {
@@ -116,9 +122,10 @@ function prepare(graph) {
   let series = 0;
   return graph.items.map((item) => {
     const out = { ...item };
-    for (const key of ['at', 'value', 'span', 'radius', 'points', 'values', 'width', 'chance', 'luck', 'of', 'part']) if (item[key]) out[key] = go(item[key]);
+    for (const key of ['at', 'value', 'span', 'radius', 'points', 'values', 'across', 'width', 'chance', 'luck', 'of', 'part'])
+      if (item[key]) out[key] = go(item[key]);
     if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
-    const isPlain = ['slopes', 'point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
+    const isPlain = ['axes', 'slopes', 'point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
     // In a shape without a grid, all the lines are one color, and only areas and circles have their own.
     const isSide = graph.bare && ['segment', 'line', 'ray', 'vector', 'curve'].includes(item.kind);
     if (graph.bare && !series) series = 1;
@@ -248,7 +255,7 @@ function gapTo(p, [a, b]) {
 
 class Drawing {
   constructor(graph, items, env, scale, id) {
-    Object.assign(this, { graph, items, env, scale, id });
+    Object.assign(this, { graph, items, env, scale, id, view: graph.view });
     this.back = s('g', { 'clip-path': `url(#${id})` });
     this.front = s('g');
   }
@@ -500,6 +507,156 @@ class Drawing {
       }
     }
     this.back.append(s('path', { class: 'graph__slopes', d }));
+  }
+
+  /** An arrow at many places. The longest one is as long as they are apart, and the others are drawn to the same scale. */
+  arrows(item) {
+    const { scale } = this;
+    const [across, up] = [scale.width, scale.height].map((v) => Math.max(6, Math.round(v / 40)));
+    const gap = Math.min(scale.width / across, scale.height / up);
+    const all = [];
+    for (let i = 0; i < across; i += 1) {
+      for (let j = 0; j < up; j += 1) {
+        const [px, py] = [((i + 0.5) * scale.width) / across, ((j + 0.5) * scale.height) / up];
+        const env = { ...this.env, x: scale.fromX(px), y: scale.fromY(py) };
+        const [u, v] = item.at.map((f) => f(env));
+        if (!allFinite(u, v)) continue;
+        all.push([px, py, u * (scale.px(1) - scale.px(0)), v * (scale.py(1) - scale.py(0))]);
+      }
+    }
+    // One place next to a hole doesn't make all the other arrows tiny.
+    const sizes = all.map(([, , dx, dy]) => Math.hypot(dx, dy)).sort((a, b) => a - b);
+    const most = Math.min(sizes.at(-1), 3 * sizes[Math.floor(sizes.length / 2)] || Infinity);
+    let d = '';
+    for (const [px, py, dx, dy] of all) {
+      const size = Math.hypot(dx, dy);
+      if (size < most * 1e-6 || !most) continue;
+      const long = Math.min(1, size / most) * gap * 0.92;
+      const [ux, uy] = [dx / size, dy / size];
+      const [x, y] = [px + (ux * long) / 2, py + (uy * long) / 2];
+      const head = Math.min(7, 3 + long * 0.15);
+      const corner = (side) => `${(x - head * (ux - side * uy * 0.55)).toFixed(1)},${(y - head * (uy + side * ux * 0.55)).toFixed(1)}`;
+      d += `M${(px - (ux * long) / 2).toFixed(1)},${(py - (uy * long) / 2).toFixed(1)}L${x.toFixed(1)},${y.toFixed(1)}M${corner(1)}L${x.toFixed(1)},${y.toFixed(1)}L${corner(-1)}`;
+    }
+    this.stroke(item, d, 'graph__arrows');
+  }
+
+  /** Level curves: where the function has each of these values. Every small square of a net is looked at by itself. */
+  levels(item) {
+    const { scale } = this;
+    const f = (px, py) => item.value({ ...this.env, x: scale.fromX(px), y: scale.fromY(py) });
+    const [across, up] = [scale.width, scale.height].map((v) => Math.ceil(v / NET));
+    const [dx, dy] = [scale.width / across, scale.height / up];
+    const net = Array.from({ length: across + 1 }, (_, i) => Array.from({ length: up + 1 }, (__, j) => f(i * dx, j * dy)));
+    const labels = [];
+    for (const value of item.values) {
+      const goal = value(this.env);
+      if (!Number.isFinite(goal)) continue;
+      const strokes = [];
+      /** Where the edge between two corners meets this height, or null if it only jumps over it. */
+      const meet = ([x1, y1, a], [x2, y2, b]) => {
+        let [low, high, below, above] = [0, 1, a - goal, b - goal];
+        let t = below / (below - above);
+        for (let n = 0; n < 3; n += 1) {
+          const v = f(x1 + t * (x2 - x1), y1 + t * (y2 - y1)) - goal;
+          if (!Number.isFinite(v) || Math.abs(v) > Math.max(Math.abs(a - goal), Math.abs(b - goal)) * 1.01) return null;
+          if (v === 0) break;
+          if (v > 0 === below > 0) [low, below] = [t, v];
+          else [high, above] = [t, v];
+          t = low + ((high - low) * below) / (below - above);
+        }
+        return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+      };
+      for (let i = 0; i < across; i += 1) {
+        for (let j = 0; j < up; j += 1) {
+          const corners = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([k, l]) => [k * dx, l * dy, net[k][l]]); // prettier-ignore
+          if (!corners.every((c) => Number.isFinite(c[2]))) continue;
+          const isUp = corners.map((c) => c[2] >= goal);
+          const cuts = [0, 1, 2, 3].filter((k) => isUp[k] !== isUp[(k + 1) % 4]).map((k) => meet(corners[k], corners[(k + 1) % 4]));
+          if (!cuts.length || cuts.includes(null)) continue;
+          if (cuts.length === 2) strokes.push(cuts);
+          // Two opposite corners are higher: the middle says which of them belong together.
+          else if (f((i + 0.5) * dx, (j + 0.5) * dy) >= goal === isUp[0]) strokes.push([cuts[0], cuts[1]], [cuts[2], cuts[3]]);
+          else strokes.push([cuts[3], cuts[0]], [cuts[1], cuts[2]]);
+        }
+      }
+      if (!strokes.length) continue;
+      this.stroke(item, strokes.map(([a, b]) => `M${a.map((v) => v.toFixed(1))}L${b.map((v) => v.toFixed(1))}`).join(''), 'graph__line graph__line--level');
+      labels.push([item.label || pretty(goal), strokes.map(([a]) => a)]);
+    }
+    this.levelNames(labels);
+  }
+
+  /** The height of each level curve, written on the curve: away from the edge, and away from the others. */
+  levelNames(labels) {
+    const { width, height } = this.scale;
+    this.written ||= [];
+    for (const [text, places] of labels) {
+      const half = 12 + text.length * 4;
+      const inside = places.filter(([x, y]) => x > half && x < width - half && y > 14 && y < height - 12);
+      const room = ([x, y]) => Math.min(90, ...this.written.map(([a, b]) => Math.hypot((x - a) / 1.4, y - b)));
+      // Up and to the right, if there's room for it in several places.
+      const worth = (p) => room(p) + (p[0] / width - p[1] / height) * 12;
+      const best = inside.reduce((a, b) => (a && worth(a) >= worth(b) ? a : b), null);
+      if (!best) continue;
+      this.written.push(best);
+      this.front.append(centered(text, ...best));
+    }
+  }
+
+  /** The three axes of a drawing in space. */
+  axes(item) {
+    item.points.forEach((p, i) => {
+      const end = this.of(p);
+      if (!allFinite(end) || Math.hypot(...end) < 1e-9) return;
+      this.stroke(item, path(this.scale, [[0, 0], end]) + arrowHead(this.scale, [0, 0], end), 'graph__axis graph__axis--space'); // prettier-ignore
+      const [[a, b], [x, y]] = [this.pixels([0, 0]), this.pixels(end)];
+      const size = Math.hypot(x - a, y - b) || 1;
+      this.front.append(centered('xyz'[i], x + ((x - a) / size) * 12, y + ((y - b) / size) * 12));
+    });
+  }
+
+  /** A surface as a net of small pieces, painted from the back to the front, so that the front ones hide the others. */
+  surface(item) {
+    const [side, above, tall] = this.of(this.view);
+    const [low, high] = this.of(item.span);
+    if (!allFinite(side, above, tall, low, high)) return;
+    const [a, b] = [side, above].map((v) => (v * Math.PI) / 180);
+    const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+    const [one, other] = item.letters;
+    /** Where a place of the net is: across the page, up the page, and how near it is. */
+    const seen = (i, j) => {
+      const first = low + ((high - low) * i) / PIECES;
+      const env = { ...this.env, [one]: first };
+      const [from, to] = item.across.map((f) => f(env));
+      env[other] = from + ((to - from) * j) / PIECES;
+      const [x, y, z] = item.at.map((f) => f(env));
+      const flat = x * ca + y * sa;
+      return [y * ca - x * sa, z * tall * cb - flat * sb, flat * cb + z * tall * sb];
+    };
+    const net = Array.from({ length: PIECES + 1 }, (_, i) => Array.from({ length: PIECES + 1 }, (__, j) => seen(i, j)));
+    const pieces = [];
+    for (let i = 0; i < PIECES; i += 1) {
+      for (let j = 0; j < PIECES; j += 1) {
+        const corners = [net[i][j], net[i + 1][j], net[i + 1][j + 1], net[i][j + 1]];
+        if (!allFinite(...corners)) continue;
+        const [u, v] = [[0, 2], [1, 3]].map(([k, l]) => corners[l].map((c, n) => c - corners[k][n])); // prettier-ignore
+        const across = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const size = Math.hypot(...across);
+        if (size < 1e-12) continue;
+        // Light comes from the upper left, over the shoulder. Both sides of a surface can be seen.
+        const face = across[2] < 0 ? -1 : 1;
+        const light = Math.max(0, (face * (LIGHT[0] * across[0] + LIGHT[1] * across[1] + LIGHT[2] * across[2])) / size);
+        pieces.push([corners.reduce((sum, c) => sum + c[2], 0), corners, Math.min(SHADES - 1, Math.floor(light * SHADES))]);
+      }
+    }
+    pieces.sort((p, q) => p[0] - q[0]);
+    const group = s('g', { class: `graph__surface viz-c${item.series}` });
+    for (const [, corners, shade] of pieces) group.append(s('path', { class: `graph__piece graph__piece--${shade + 1}`, d: `${path(this.scale, corners)}Z` }));
+    this.back.append(group);
+    if (!item.label || !pieces.length) return;
+    const top = net.flat().filter((p) => allFinite(p)).reduce((p, q) => (p[1] >= q[1] ? p : q)); // prettier-ignore
+    this.spot(top, item.label);
   }
 
   /** The path along the slopes, both ways from its start: Runge and Kutta's method, in steps of 2 pixels. */
@@ -962,6 +1119,7 @@ class Drawing {
 export function graphView(text) {
   const graph = parseGraph(text);
   const items = prepare(graph);
+  if (graph.view) graph.view = graph.view.map((v) => real(compileReal(v)));
   const id = `graph-${(made += 1)}`;
   const drags = items.filter((i) => i.kind === 'drag');
   const shows = items
