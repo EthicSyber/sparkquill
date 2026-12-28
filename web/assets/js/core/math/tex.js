@@ -27,6 +27,21 @@ const SPACES = { ',': '0.1667em', ':': '0.2222em', ';': '0.2778em', '!': '-0.166
 /** The other script capitals stand in a row in Unicode. */
 const SCRIPT = { B: 'ℬ', E: 'ℰ', F: 'ℱ', H: 'ℋ', I: 'ℐ', L: 'ℒ', M: 'ℳ', R: 'ℛ' };
 const ACCENTS = { vec: '→', hat: '^', bar: '¯', tilde: '~', dot: '˙', ddot: '¨', overline: '¯', underline: '_', overrightarrow: '→', overleftrightarrow: '↔' };
+/** What \not makes of the sign after it. */
+const CROSSED = {
+  '=': '≠',
+  '<': '≮',
+  '>': '≯',
+  '\\equiv': '≢',
+  '\\mid': '∤',
+  '\\in': '∉',
+  '\\subset': '⊄',
+  '\\subseteq': '⊈',
+  '\\sim': '≁',
+  '\\approx': '≉',
+  '\\cong': '≇',
+  '\\parallel': '∦',
+};
 const FENCES = {
   '(': '(',
   ')': ')',
@@ -281,6 +296,11 @@ class Tex {
         if (opened) inner.unshift(mo(opened, { stretchy: 'true' }));
         if (closed) inner.push(mo(closed, { stretchy: 'true', form: 'postfix' }));
         return ['mrow', {}, inner];
+      }
+      case 'not': {
+        const sign1 = own(CROSSED, this.take());
+        if (!sign1) throw fail('\\not needs a sign after it that can be crossed out.', `Use one of ${Object.keys(CROSSED).join(', ')}.`);
+        return mo(sign1);
       }
       case '{':
       case '}':

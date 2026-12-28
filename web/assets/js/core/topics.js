@@ -130,4 +130,9 @@ export const TOPICS = Object.freeze([
     about:
       'Dots and lines with a drawing: degrees, steps, bridges, drawing in one stroke, trees, cheapest nets, shortest ways, colors, pairs, flows, and faces without crossings.',
   },
+  {
+    id: 'whole-numbers',
+    title: 'Endless whole numbers',
+    about: 'Rests, bases, gcd and lcm, whole solutions, primes and divisors, check digits, inverses, two clocks at once, huge powers, Fermat and Euler.',
+  },
 ]);

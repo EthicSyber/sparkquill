@@ -38,7 +38,7 @@ The notation is LaTeX, the part of it you need for school and university math:
 | `\sin x`, `\log_2 8`, `\lim_{x \to 0} f(x)` | $`\sin x`$, $`\log_2 8`$, $`\lim_{x \to 0} f(x)`$ |
 | `\sum_{k=1}^{n} k`, `\int_0^1 x\,dx` | $`\sum_{k=1}^{n} k`$, $`\int_0^1 x\,dx`$ |
 | `\vec{v}`, `\overline{AB}`, `\mathbb{R}`, `\mathcal{P}` | $`\vec{v}`$, $`\overline{AB}`$, $`\mathbb{R}`$, $`\mathcal{P}`$ |
-| `17 \bmod 5`, `a \equiv b \pmod n`, `a \mathrel{R} b` | $`17 \bmod 5`$, $`a \equiv b \pmod n`$, $`a \mathrel{R} b`$ |
+| `17 \bmod 5`, `a \equiv b \pmod n`, `a \not\equiv b`, `a \mathrel{R} b` | $`17 \bmod 5`$, $`a \equiv b \pmod n`$, $`a \not\equiv b`$, $`a \mathrel{R} b`$ |
 | `\in`, `\cup`, `\land`, `\to`, `\iff` | $`\in`$, $`\cup`$, $`\land`$, $`\to`$, $`\iff`$ |
 | `x = 1 \text{ or } x = 2` | $`x = 1 \text{ or } x = 2`$ |
 | `\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}` | $`\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}`$ |
@@ -332,6 +332,8 @@ A relation is a set of pairs. You can type it, or make it out of a statement: `r
 A rule such as $`a_n = 5a_{n-1} - 6a_{n-2}`$ with $`a_0 = 2`$ and $`a_1 = 5`$ is written with two lists: `unroll([5, -6], [2, 5], 8)` follows it to step 8, and `recur([5, -6], [2, 5])` finds the formula $`2^n + 3^n`$. If the rule also adds a number each time, put it at the end: `recur([2], [0], 1)`.
 
 A network is a set of lines: `{(a, b), (b, c), d}` has two lines and one dot on its own, and `(a, b, 7)` is a line with the length 7. `degseq` lists the degrees, `components` the parts, and `bridges` the lines that must not fail. `hops(net, a, e)` finds the way with the fewest steps, `route(net, a, e)` the shortest one, `spantree(net)` the cheapest net, and `onestroke(net)` a walk over every line exactly once. `twoteams`, `colors`, `matching`, `planar`, `roundtrip`, `treecount`, `walks`, `adjmatrix` and `samenet` work the same way. In `maxflow({(s, a, 4), (a, t, 2)}, s, t)`, the lines go in one direction only, and the numbers are limits.
+
+For whole numbers, `gcd(252, 198)` shows every line of Euclid's algorithm, `bezout` goes back through them, and `dioph(5, 8, 71)` finds all whole solutions of $`5x + 8y = 71`$. `isprime`, `primefactors`, `divisors`, `divisorcount` and `divisorsum` take a number apart. On a clock, `powmod(3, 100, 7)` finds the rest of a huge power, `modinv(3, 7)` undoes a multiplication, `congruence(6, 4, 10)` solves $`6x \equiv 4 \pmod{10}`$, `crt([2, 3], [3, 5])` puts two rests together, and `timestable(6)` draws the whole table. `luhn` and `ean` work out the check digit of a card number and a bar code.
 
 `summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 

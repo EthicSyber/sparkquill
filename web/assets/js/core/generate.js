@@ -11850,6 +11850,353 @@ function netRoom(rng) {
   return sure(ask, right, [choose(n, 2), 3 * n, 2 * n - 4, right + 1], `Each face has at least 3 lines around it: ${f(`3 ${DOT} ${n} - 6 = ${right}`)}.`);
 }
 
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const MIDDLE_PRIMES = [7, 11, 13, 17, 19, 23];
+
+/** A question with a whole number from 0 up as its answer. */
+const restIs = (ask, right, wrong, why) =>
+  length(
+    ask,
+    right,
+    without(wrong, right).filter((w) => w >= 0),
+    why,
+  );
+const sameRest = (a, b, n) => `${a} \\equiv ${b} \\pmod{${n}}`;
+const modulo = (a, n) => ((a % n) + n) % n;
+const quotient = (a, n) => Math.floor(a / n);
+
+/** The primes of a number, each with its exponent. */
+function primesOf(n) {
+  const found = [];
+  let left = n;
+  for (let p = 2; left > 1; p += 1) {
+    let k = 0;
+    for (; left % p === 0; k += 1) left /= p;
+    if (k) found.push([p, k]);
+  }
+  return found;
+}
+const inPrimes = (n) =>
+  primesOf(n)
+    .map(([p, k]) => (k === 1 ? p : `${p}^${k}`))
+    .join(` ${DOT} `);
+
+/** The rests of a, a^2, a^3 and so on, until they start again. */
+function cycle(a, n) {
+  const row = [a % n];
+  for (let now = (a * a) % n; now !== row[0]; now = (now * a) % n) row.push(now);
+  return row;
+}
+
+/** Two numbers, the larger one first, neither of them a multiple of the other, and their gcd. */
+function twoWithGcd(rng, low, high, most) {
+  const [g, p, q] = [rng.int(low, high), rng.int(2, most), rng.int(2, most)];
+  if (p === q || gcd(p, q) > 1) return twoWithGcd(rng, low, high, most);
+  return [g * Math.max(p, q), g * Math.min(p, q), g];
+}
+/** The number that undoes multiplying by a, by trying. */
+const undoes = (a, n) => range(1, n - 1).find((x) => (a * x) % n === 1);
+
+function whlRest(rng) {
+  const [n, q] = [rng.int(6, 19), rng.int(4, 30)];
+  const r = rng.int(0, n - 1);
+  const a = q * n + r;
+  return restIs(`What rest does ${a} leave when you divide it by ${n}?`, r, [q, n - r, r + n, a % 10, r + 2, r - 1], f(`${a} = ${q} ${DOT} ${n} + ${r}`));
+}
+
+function whlBelow(rng) {
+  const [n, a] = [rng.int(4, 12), rng.int(5, 70)];
+  if (a % n === 0) return whlBelow(rng);
+  const r = modulo(-a, n);
+  const why = `The rest is never negative, so go down to the next multiple: ${f(`-${a} = -${(a + r) / n} ${DOT} ${n} + ${r}`)}.`;
+  return restIs(`What's ${f(`-${a} \\bmod ${n}`)}?`, r, [a % n, n + r, quotient(a, n), n], why);
+}
+
+function whlDay(rng) {
+  const [d, days] = [rng.int(0, 6), rng.int(20, 400)];
+  const r = days % 7;
+  const [right, ...wrong] = [0, 1, 6, 2, 5].map((i) => WEEK[(d + r + i) % 7]);
+  const later = r ? `So it's ${r} day${r > 1 ? 's' : ''} later in the week.` : "So it's the same day.";
+  const why = `The days repeat every 7, and ${f(`${days} = ${quotient(days, 7)} ${DOT} 7 + ${r}`)}. ${later}`;
+  return { prompt: `Today is ${WEEK[d]}. Which day is it in ${days} days?`, right, wrong, why };
+}
+
+function whlDigit(rng) {
+  const digits = [rng.int(1, 9), rng.int(0, 9), rng.int(0, 9)];
+  const [place, s] = [rng.int(1, 3), total(digits)];
+  if (s % 9 === 0) return whlDigit(rng);
+  const right = modulo(-s, 9);
+  const shown = [...digits.slice(0, place), '?', ...digits.slice(place)].join('');
+  const why = `The other digits add up to ${s}, and the next multiple of 9 is ${s + right}.`;
+  return restIs(
+    `In ${shown}, one digit is missing. Which one is it, if the number is divisible by 9?`,
+    right,
+    [s % 9, right + 1, right - 1, right + 3, 0],
+    why,
+  );
+}
+
+function whlSmaller(rng) {
+  const [n, k] = [rng.int(3, 9), rng.int(2, 6)];
+  const big = n * k;
+  const r = rng.int(n, big - 1);
+  const right = r % n;
+  const q = quotient(r, n);
+  const ask = `A number leaves the rest ${r} when you divide it by ${big}. What rest does it leave for ${n}?`;
+  return restIs(
+    ask,
+    right,
+    [r, q, n - right, k, right + 1],
+    `${big} is a multiple of ${n}, so only the ${r} counts: ${f(`${r} = ${q} ${DOT} ${n} + ${right}`)}.`,
+  );
+}
+
+const digitsIn = (v, b) => [...v.toString(b)].map(Number);
+
+function whlFrom(rng) {
+  const b = rng.pick([2, 2, 2, 3, 5, 6, 7, 8]);
+  const v = b === 2 ? rng.int(17, 100) : rng.int(b * b, Math.min(b ** 3 - 1, 300));
+  const digits = digitsIn(v, b);
+  const places = digits.map((d, i) => d && `${d} ${DOT} ${b ** (digits.length - 1 - i)}`).filter(Boolean);
+  const turned = total(digits.map((d, i) => d * b ** i));
+  const why = `The places are worth 1, ${b}, ${b * b} and so on: ${f(`${places.join(' + ')} = ${v}`)}.`;
+  return restIs(`What's ${f(`${digits.join('')}_${b}`)} in base 10?`, v, [turned, v + b, v - b, v - 1, 2 * v], why);
+}
+
+function whlTo(rng) {
+  const b = rng.pick([2, 2, 2, 3, 4, 5, 8]);
+  const v = b === 2 ? rng.int(9, 63) : rng.int(b * b, Math.min(b ** 3 - 1, 300));
+  const [right, more, less, nextPlace] = [v, v + 1, v - 1, v + b].map((n) => Number(n.toString(b)));
+  const back = digitsIn(v, b).reverse();
+  const why = `Divide by ${b} again and again. The rests are ${back.join(', ')}, and you read them from the last one to the first one.`;
+  return restIs(`Write ${v} in base ${b}.`, right, [Number(back.join('')), more, nextPlace, less], why);
+}
+
+function whlHex(rng) {
+  const v = rng.int(26, 255);
+  const [one, two] = [quotient(v, 16), v % 16];
+  if (one < 10 && two < 10) return whlHex(rng);
+  const named = [...new Set([one, two])].filter((d) => d > 9).map((d) => `${'ABCDEF'[d - 10]} is ${d}`);
+  const why = `${named.join(' and ')}, so it's ${f(`${one} ${DOT} 16 + ${two} = ${v}`)}.`;
+  return restIs(`What's ${f(`\\text{${v.toString(16).toUpperCase()}}_{16}`)} in base 10?`, v, [10 * one + two, 16 * two + one, one + two, v + 16, v - 16], why);
+}
+
+function whlGcd(rng) {
+  const [a, b, g] = twoWithGcd(rng, 2, 15, 12);
+  const rests = [];
+  for (let [one, two] = [a, b]; two; [one, two] = [two, one % two]) rests.push(one % two);
+  const why = `Divide, and go on with the rest. The rests are ${rests.join(', ')}, and the last divisor is ${g}.`;
+  return restIs(`What's ${f(`\\gcd(${a}, ${b})`)}?`, g, [2 * g, 3 * g, a - b, 1, g % 2 === 0 ? g / 2 : g + 2, a / g], why);
+}
+
+function whlLcm(rng) {
+  const [a, b, g] = twoWithGcd(rng, 2, 8, 9);
+  const right = (a * b) / g;
+  const ask = `One lamp blinks every ${a} seconds, and another one every ${b} seconds. Both blink now. After how many seconds do they blink together again?`;
+  return restIs(ask, right, [a * b, a + b, g, 2 * right, right - a], `The gcd is ${g}, so the lcm is ${f(`${overText(`${a} ${DOT} ${b}`, g)} = ${right}`)}.`);
+}
+
+function whlOther(rng) {
+  let [a, b, g] = twoWithGcd(rng, 2, 9, 9);
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  const m = (a * b) / g;
+  const why = `gcd times lcm is the product of both numbers: ${f(`${overText(`${g} ${DOT} ${m}`, a)} = ${b}`)}.`;
+  return restIs(`Two numbers have the gcd ${g} and the lcm ${m}. One of them is ${a}. What's the other one?`, b, [m / a, m / g, b + g, 2 * b, a + g], why);
+}
+
+function whlMix(rng) {
+  const [a, b] = [rng.int(3, 13), rng.int(4, 13)];
+  if (a === b || gcd(a, b) > 1) return whlMix(rng);
+  const x = undoes(a, b);
+  const m = (a * x - 1) / b;
+  const why = `${f(`${a} ${DOT} ${x} = ${a * x} = ${m} ${DOT} ${b} + 1`)}, so ${f(`y = ${-m}`)}.`;
+  return restIs(`${f(`${a}x + ${b}y = 1`)} has solutions in whole numbers. What's the smallest ${f('x')} from 0 up?`, x, [b - x, m, x + b, a - m, x + 1], why);
+}
+
+const listedOr = (values) => (values.length > 1 ? `${values.slice(0, -1).join(', ')} or ${values.at(-1)}` : String(values[0]));
+
+function whlPay(rng) {
+  const [a, b] = [rng.int(2, 7), rng.int(5, 11)];
+  const s = rng.int(30, 110);
+  if (a >= b || gcd(a, b) > 1 || s < a * b) return whlPay(rng);
+  const ways = range(0, quotient(s, b)).filter((y) => (s - b * y) % a === 0);
+  const right = ways.length;
+  const ask = `You have many coins of ${a} and of ${b}. In how many ways can you pay exactly ${s}? You may use only one kind.`;
+  const why = `The number of coins of ${b} can be ${listedOr(ways)}. From one way to the next, ${a} coins of ${b} take the place of ${b} coins of ${a}.`;
+  return restIs(ask, right, [right + 1, right - 1, quotient(s, a + b), quotient(s, b), 0], why);
+}
+
+const isPrime = (n) => n > 1 && range(2, n).every((d) => d * d > n || n % d);
+
+function whlPrime(rng) {
+  const odd = range(49, 249).filter((n) => n % 2 && n % 3 && n % 5);
+  const right = rng.pick(odd.filter(isPrime));
+  const wrong = rng.shuffled(odd.filter((n) => !isPrime(n))).slice(0, 3);
+  const said = wrong.map((n) => f(`${n} = ${inPrimes(n)}`)).join(', ');
+  return { prompt: 'Which of these numbers is a prime?', right: String(right), wrong: wrong.map(String), why: `The others can be split: ${said}.` };
+}
+
+function whlLargest(rng) {
+  const i = rng.int(0, 5);
+  const p = MIDDLE_PRIMES[i];
+  const n = 2 ** rng.int(1, 3) * 3 ** rng.int(0, 2) * p;
+  return restIs(
+    `What's the largest prime that divides ${n}?`,
+    p,
+    [MIDDLE_PRIMES[(i + 1) % 6], 3, MIDDLE_PRIMES[(i + 2) % 6], n / p, 2 * p],
+    f(`${n} = ${inPrimes(n)}`),
+  );
+}
+
+function whlExponent(rng) {
+  const p = rng.pick([2, 2, 3, 5]);
+  const k = rng.int(2, { 2: 6, 3: 4, 5: 3 }[p]);
+  const n = p ** k * rng.pick([1, 7, 11, 13]);
+  return restIs(`You write ${n} as a product of primes. How often is ${p} in it?`, k, [k + 1, k - 1, k + 2, p * k, p], f(`${n} = ${inPrimes(n)}`));
+}
+
+function whlDivisors(rng) {
+  const n = 2 ** rng.int(1, 4) * 3 ** rng.int(0, 2) * rng.pick([1, 5, 7]);
+  const powers = primesOf(n).map(([, k]) => k);
+  const right = product(powers.map((k) => k + 1));
+  const said = powers.map((k) => `(${k} + 1)`).join(` ${DOT} `);
+  const why = `${f(`${n} = ${inPrimes(n)}`)}, so it's ${f(`${said} = ${right}`)}.`;
+  return restIs(`How many positive divisors does ${n} have?`, right, [total(powers), right - 1, right - 2, right + 2, 2 * right], why);
+}
+
+function whlSum(rng) {
+  const n = rng.int(6, 60);
+  if (isPrime(n)) return whlSum(rng);
+  const found = range(1, n).filter((d) => n % d === 0);
+  const right = total(found);
+  const ask = `What do all positive divisors of ${n} add up to, with ${n} itself?`;
+  return restIs(ask, right, [right - n, right - 1, right + n, n + 1, 2 * n], `The divisors are ${found.join(', ')}.`);
+}
+
+function whlSquare(rng) {
+  const [s, k] = [rng.pick([2, 3, 5, 6, 7, 10, 14, 15]), rng.int(2, 6)];
+  const n = s * k * k;
+  const why = `${f(`${n} = ${inPrimes(n)}`)}, and all the exponents have to be even. ${f(`${n} ${DOT} ${s} = ${s * k}^2`)}`;
+  return restIs(`What's the smallest positive number that you can multiply ${n} by to get a square?`, s, [n, k, s * k, 2 * s, s + 2], why);
+}
+
+function whlZeros(rng) {
+  const n = rng.int(10, 140);
+  const [one, two, three] = [5, 25, 125].map((d) => quotient(n, d));
+  const right = one + two + three;
+  let why = `There are more than enough factors 2, so count the fives. ${one} of the numbers up to ${n} are divisible by 5`;
+  if (two) why += `, ${two} of them by 25`;
+  if (three) why += `, and ${three} by 125`;
+  why += two ? '. Each power of 5 brings one more.' : '.';
+  return restIs(`In how many zeros does ${f(`${n}!`)} end?`, right, [one, quotient(n, 10), right + 1, right - 1, right + 2], why);
+}
+
+function whlProduct(rng) {
+  const [a, b, n] = [rng.int(20, 99), rng.int(20, 99), rng.int(5, 13)];
+  const [r, s] = [a % n, b % n];
+  if (r < 2 || s < 2) return whlProduct(rng);
+  const right = (r * s) % n;
+  const why = `The rests of the two numbers are ${r} and ${s}. ${f(`${r} ${DOT} ${s} = ${r * s} = ${quotient(r * s, n)} ${DOT} ${n} + ${right}`)}`;
+  return restIs(`What rest does ${f(`${a} ${DOT} ${b}`)} leave for ${n}?`, right, [(r + s) % n, r * s, n - right, right + 1, right - 1], why);
+}
+
+function around(row, e) {
+  const k = row.length;
+  const r = e % k;
+  const where = r ? `so it's number ${r} in this row` : "so it's the last one in this row";
+  return `The powers leave the rests ${row.join(', ')}, and then it starts again. ${f(`${e} = ${quotient(e, k)} ${DOT} ${k} + ${r}`)}, ${where}.`;
+}
+
+function whlPower(rng) {
+  const [a, n, e] = [rng.int(2, 9), rng.int(5, 13), rng.int(20, 200)];
+  if (gcd(a, n) > 1 || a % n === 1) return whlPower(rng);
+  const row = cycle(a, n);
+  const at = (i) => row[i % row.length];
+  const right = at(e - 1);
+  return restIs(`What rest does ${f(`${a}^{${e}}`)} leave for ${n}?`, right, [at(e), at(e + 1), n - right, at(e - 2), 0, right + 1], around(row, e));
+}
+
+function whlLast(rng) {
+  const [a, e] = [rng.int(2, 19), rng.int(20, 2030)];
+  if ([0, 1, 5, 6].includes(a % 10)) return whlLast(rng);
+  const row = cycle(a, 10);
+  return restIs(`What's the last digit of ${f(`${a}^{${e}}`)}?`, row[(e - 1) % row.length], a % 2 ? [1, 3, 7, 9] : [2, 4, 6, 8], around(row, e));
+}
+
+function whlInverse(rng) {
+  const [n, a] = [rng.int(5, 20), rng.int(2, 19)];
+  if (a >= n || gcd(a, n) > 1) return whlInverse(rng);
+  const x = undoes(a, n);
+  const why = f(`${a} ${DOT} ${x} = ${a * x} = ${quotient(a * x, n)} ${DOT} ${n} + 1`);
+  return restIs(`What's the inverse of ${a} modulo ${n}? Take the one from 1 to ${n - 1}.`, x, [n - x, n - a, a, x + 1, x - 1], why);
+}
+
+function whlSolve(rng) {
+  const [n, a, b] = [rng.int(5, 15), rng.int(2, 12), rng.int(2, 14)];
+  if (a >= n || b >= n || gcd(a, n) > 1) return whlSolve(rng);
+  const undo = undoes(a, n);
+  const x = (undo * b) % n;
+  const why = `The inverse of ${a} is ${undo}, so ${f(`x \\equiv ${undo} ${DOT} ${b} = ${undo * b} = ${quotient(undo * b, n)} ${DOT} ${n} + ${x}`)}.`;
+  return restIs(`${f(sameRest(`${a}x`, b, n))}. What's the smallest ${f('x')} from 0 up?`, x, [undo, (a * b) % n, n - x, x + 1, b], why);
+}
+
+function whlMany(rng) {
+  const [d, m, some] = [rng.int(2, 6), rng.int(2, 6), rng.int(0, 3)];
+  const [k, j] = [rng.int(1, m), rng.int(0, m - 1)];
+  if (gcd(k, m) > 1) return whlMany(rng);
+  const [a, n] = [d * k, d * m];
+  const b = d * j + (some ? 0 : rng.int(1, d - 1));
+  const why = `${f(`\\gcd(${a}, ${n}) = ${d}`)}, and ${d} ${some ? `divides ${b}.` : `doesn't divide ${b}, so there are none.`}`;
+  return restIs(`How many solutions does ${f(sameRest(`${a}x`, b, n))} have among 0 to ${n - 1}?`, some ? d : 0, [1, 0, d, m, d + 1, k], why);
+}
+
+function whlClocks(rng) {
+  const [m, n] = [rng.int(3, 8), rng.int(4, 11)];
+  if (m >= n || gcd(m, n) > 1) return whlClocks(rng);
+  const x = rng.int(n, m * n - 1);
+  const [r, s] = [x % m, x % n];
+  const row = upTo(quotient(x, n) + 1, (i) => s + i * n).join(', ');
+  const why = `Go on from ${s} in steps of ${n} until the rest for ${m} is ${r}: ${row}.`;
+  return restIs(
+    `${f(sameRest('x', r, m))} and ${f(sameRest('x', s, n))}. What's the smallest ${f('x')} from 0 up?`,
+    x,
+    [x + m, x - m, x + n, r * s, m * n - x],
+    why,
+  );
+}
+
+function whlCheck(rng) {
+  const digits = [rng.int(1, 9), ...upTo(11, () => rng.int(0, 9))];
+  const s = total(digits.map((d, i) => (i % 2 ? 3 * d : d)));
+  const right = modulo(-s, 10);
+  const ask = `The first 12 digits of a bar code are ${digits.join('')}. From the left, they count 1, 3, 1, 3 and so on. What's the check digit?`;
+  const why = `With their factors, the digits add up to ${s}, and ${f(`${s} + ${right} = ${s + right}`)} ends in 0.`;
+  return restIs(ask, right, [s % 10, (right + 5) % 10, (right + 1) % 10, (right + 9) % 10], why);
+}
+
+function whlFermat(rng) {
+  const [p, a, q, j] = [rng.pick(MIDDLE_PRIMES), rng.int(2, 9), rng.int(2, 20), rng.int(1, 3)];
+  if (a >= p) return whlFermat(rng);
+  const e = q * (p - 1) + j;
+  const right = a ** j % p;
+  const why = `By Fermat, ${f(`${a}^{${p - 1}}`)} leaves the rest 1, and ${f(`${e} = ${q} ${DOT} ${p - 1} + ${j}`)}. So only ${f(`${a}^${j} = ${a ** j}`)} counts.`;
+  return restIs(`${p} is a prime. What rest does ${f(`${a}^{${e}}`)} leave for ${p}?`, right, [1, (a * right) % p, p - right, a, j, right + 1], why);
+}
+
+function whlPhi(rng) {
+  const n = rng.int(10, 99);
+  const primes = primesOf(n).map(([p]) => p);
+  const right = primes.reduce((left, p) => (left / p) * (p - 1), n);
+  const said = [n, ...primes.map((p) => overText(p - 1, p))].join(` ${DOT} `);
+  const why = right === n - 1 ? `${n} is a prime, so everything below it is coprime to it.` : `${f(`${n} = ${inPrimes(n)}`)}, so it's ${f(said)}.`;
+  return restIs(
+    `What's ${f(`\\varphi(${n})`)}, the number of numbers from 1 to ${n} that are coprime to ${n}?`,
+    right,
+    [n - 1, right + 2, right - 2, n - right, quotient(n, 2)],
+    why,
+  );
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -12907,6 +13254,36 @@ export const KINDS = Object.freeze({
   'net-flow': kind('networks', 'Lengths, limits and faces', 'advanced', netFlow),
   'net-faces': kind('networks', 'Lengths, limits and faces', 'entry', netFaces),
   'net-room': kind('networks', 'Lengths, limits and faces', 'intermediate', netRoom),
+  'whl-rest': kind('whole-numbers', 'Divisors and rests', 'entry', whlRest),
+  'whl-below': kind('whole-numbers', 'Divisors and rests', 'entry', whlBelow),
+  'whl-day': kind('whole-numbers', 'Divisors and rests', 'entry', whlDay, false),
+  'whl-digit': kind('whole-numbers', 'Divisors and rests', 'intermediate', whlDigit),
+  'whl-smaller': kind('whole-numbers', 'Divisors and rests', 'intermediate', whlSmaller),
+  'whl-from': kind('whole-numbers', 'Bases', 'entry', whlFrom),
+  'whl-to': kind('whole-numbers', 'Bases', 'entry', whlTo),
+  'whl-hex': kind('whole-numbers', 'Bases', 'intermediate', whlHex),
+  'whl-gcd': kind('whole-numbers', 'Euclid', 'entry', whlGcd),
+  'whl-lcm': kind('whole-numbers', 'Euclid', 'entry', whlLcm),
+  'whl-other': kind('whole-numbers', 'Euclid', 'intermediate', whlOther),
+  'whl-mix': kind('whole-numbers', 'Euclid', 'intermediate', whlMix),
+  'whl-pay': kind('whole-numbers', 'Euclid', 'advanced', whlPay),
+  'whl-prime': kind('whole-numbers', 'Primes and divisors', 'entry', whlPrime, false),
+  'whl-largest': kind('whole-numbers', 'Primes and divisors', 'entry', whlLargest),
+  'whl-exponent': kind('whole-numbers', 'Primes and divisors', 'entry', whlExponent),
+  'whl-divisors': kind('whole-numbers', 'Primes and divisors', 'intermediate', whlDivisors),
+  'whl-sum': kind('whole-numbers', 'Primes and divisors', 'intermediate', whlSum),
+  'whl-square': kind('whole-numbers', 'Primes and divisors', 'intermediate', whlSquare),
+  'whl-zeros': kind('whole-numbers', 'Primes and divisors', 'advanced', whlZeros),
+  'whl-product': kind('whole-numbers', 'Around the clock', 'entry', whlProduct),
+  'whl-power': kind('whole-numbers', 'Around the clock', 'intermediate', whlPower),
+  'whl-last': kind('whole-numbers', 'Around the clock', 'intermediate', whlLast),
+  'whl-inverse': kind('whole-numbers', 'Around the clock', 'intermediate', whlInverse),
+  'whl-solve': kind('whole-numbers', 'Around the clock', 'intermediate', whlSolve),
+  'whl-many': kind('whole-numbers', 'Around the clock', 'advanced', whlMany),
+  'whl-clocks': kind('whole-numbers', 'Around the clock', 'intermediate', whlClocks),
+  'whl-check': kind('whole-numbers', 'Around the clock', 'intermediate', whlCheck),
+  'whl-fermat': kind('whole-numbers', 'Around the clock', 'advanced', whlFermat),
+  'whl-phi': kind('whole-numbers', 'Around the clock', 'intermediate', whlPhi),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

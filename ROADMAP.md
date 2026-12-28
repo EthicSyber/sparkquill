@@ -340,7 +340,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Discrete math, unit 2: sets, functions and relations** (v2.67.0): 16 lessons, from subsets to endless sets of different sizes, a deck with typed answers, endless practice, Venn diagrams, and twelve new math tools
 - ✅ **Discrete math, unit 3: counting** (v2.68.0): 16 lessons, from multiplying choices to generating functions, a deck with typed answers, endless practice, and thirteen new math tools
 - ✅ **Discrete math, unit 4: graphs and networks** (v2.69.0): 16 lessons, from degrees to the largest flow, a deck with typed answers, endless practice with drawings, and seventeen new math tools
-- ⬜ **Discrete math, unit 5**: whole numbers and primes
+- ✅ **Discrete math, unit 5: whole numbers and primes** (v2.70.0): 16 lessons, from divisors to the theorems of Fermat and Euler, a deck with typed answers, endless practice, ten new math tools, and steps for thirteen older ones
 - ⬜ **Discrete math, unit 6**: the math behind encryption
 - ⬜ **Beyond**: real analysis, abstract algebra, topology and numerical methods
 - 💭 A site of its own for mathematics, built on SparkQuill

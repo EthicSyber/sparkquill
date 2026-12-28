@@ -2485,6 +2485,96 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "divisorcount",
+    "call": "divisorcount(n)",
+    "topic": "Number theory",
+    "about": "How many divisors a number has.",
+    "example": "divisorcount(360)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "divisorsum",
+    "call": "divisorsum(n)",
+    "topic": "Number theory",
+    "about": "All the divisors of a number, added up.",
+    "example": "divisorsum(28)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "primecount",
+    "call": "primecount(n)",
+    "topic": "Number theory",
+    "about": "How many primes there are up to n.",
+    "example": "primecount(1000)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "factpower",
+    "call": "factpower(n, p)",
+    "topic": "Number theory",
+    "about": "How often a prime goes into n!.",
+    "example": "factpower(100, 5)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "goldbach",
+    "call": "goldbach(n)",
+    "topic": "Number theory",
+    "about": "An even number as a sum of two primes, in every way.",
+    "example": "goldbach(48)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "congruence",
+    "call": "congruence(a, b, n)",
+    "topic": "Number theory",
+    "about": "Every x for which a x and b leave the same rest, divided by n.",
+    "example": "congruence(6, 4, 10)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "dioph",
+    "call": "dioph(a, b, c)",
+    "topic": "Number theory",
+    "about": "All the whole numbers x and y with a x + b y = c. Every whole number k gives one pair.",
+    "example": "dioph(5, 8, 71)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "timestable",
+    "call": "timestable(n)",
+    "topic": "Number theory",
+    "about": "The multiplication table of the rests modulo n.",
+    "example": "timestable(7)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "luhn",
+    "call": "luhn(digits)",
+    "topic": "Number theory",
+    "about": "The check digit of a credit card.",
+    "example": "luhn(7992739871)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "ean",
+    "call": "ean(digits)",
+    "topic": "Number theory",
+    "about": "The check digit of a barcode, or of an ISBN with 13 digits.",
+    "example": "ean(978030640615)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "fibonacci",
     "call": "fibonacci(n)",
     "topic": "Number theory",

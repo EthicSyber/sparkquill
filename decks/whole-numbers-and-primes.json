@@ -1,0 +1,910 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "whole-numbers-and-primes",
+  "title": "Whole numbers and primes",
+  "description": "Divisors, rests, number bases, Euclid's algorithm, whole solutions of equations, primes, check digits, inverses, the Chinese remainder theorem, huge powers, Fermat and Euler. You type every answer, and it's compared as math.",
+  "tags": [
+    "discrete-math"
+  ],
+  "questions": [
+    {
+      "id": "div-digit",
+      "type": "command",
+      "prompt": "Which digit has to stand at the end of 5,82? so that the number is divisible by 9?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "entry",
+      "explanation": "$`5 + 8 + 2 = 15`$, and the next multiple of 9 is 18."
+    },
+    {
+      "id": "div-common",
+      "type": "command",
+      "prompt": "A number divides 210 and 252. What's the largest it can be, going by their difference?",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "intermediate",
+      "explanation": "It has to divide $`252 - 210 = 42`$, and 42 divides both numbers."
+    },
+    {
+      "id": "div-plus",
+      "type": "command",
+      "prompt": "For how many positive whole numbers $`n`$ is $`\\frac{n + 12}{n}`$ a whole number?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "intermediate",
+      "explanation": "$`n`$ divides itself, so it has to divide 12."
+    },
+    {
+      "id": "div-product",
+      "type": "command",
+      "prompt": "6 divides a number, and 10 divides it, too. Does 60 always divide it? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Divisors and rests",
+      "difficulty": "entry",
+      "explanation": "30 is a counterexample. 6 and 10 share the factor 2."
+    },
+    {
+      "id": "rest-plain",
+      "type": "command",
+      "prompt": "What rest does 500 leave when you divide it by 13?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "entry",
+      "explanation": "$`500 = 38 \\cdot 13 + 6`$"
+    },
+    {
+      "id": "rest-minus",
+      "type": "command",
+      "prompt": "What's $`-20 \\bmod 6`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "entry",
+      "explanation": "$`-20 = (-4) \\cdot 6 + 4`$. The rest is never negative."
+    },
+    {
+      "id": "rest-day",
+      "type": "command",
+      "prompt": "Today is Tuesday. In how many days at least is it Sunday?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "entry",
+      "explanation": "From Tuesday to Sunday, it's 5 days, and then every 7."
+    },
+    {
+      "id": "rest-clock",
+      "type": "command",
+      "prompt": "It's 15:00. What hour is it in 200 hours, on a clock from 0 to 23?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "entry",
+      "explanation": "$`215 = 8 \\cdot 24 + 23`$"
+    },
+    {
+      "id": "rest-count",
+      "type": "command",
+      "prompt": "How many numbers from 1 to 200 leave the rest 5 when you divide them by 9?",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "intermediate",
+      "explanation": "They're 5, 14, 23 and so on, up to 194."
+    },
+    {
+      "id": "rest-find",
+      "type": "command",
+      "prompt": "A number leaves the rest 11 for 15. Which rest does it leave for 5?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Divisors and rests",
+      "difficulty": "intermediate",
+      "explanation": "15 is a multiple of 5, so only the 11 counts."
+    },
+    {
+      "id": "base-from-two",
+      "type": "command",
+      "prompt": "What's $`110101_2`$ in base 10?",
+      "accept": [
+        "53"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "$`32 + 16 + 4 + 1`$"
+    },
+    {
+      "id": "base-to-two",
+      "type": "command",
+      "prompt": "Write 38 in base 2.",
+      "accept": [
+        "100110"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "$`38 = 32 + 4 + 2`$"
+    },
+    {
+      "id": "base-from-hex",
+      "type": "command",
+      "prompt": "What's $`\\text{3E}_{16}`$ in base 10?",
+      "accept": [
+        "62"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 16 + 14`$"
+    },
+    {
+      "id": "base-to-hex",
+      "type": "command",
+      "prompt": "Write 171 in base 16.",
+      "accept": [
+        "AB",
+        "ab",
+        "0xAB",
+        "0xab"
+      ],
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "$`171 = 10 \\cdot 16 + 11`$, and the digits for 10 and 11 are A and B."
+    },
+    {
+      "id": "base-nibbles",
+      "type": "command",
+      "prompt": "Write $`1101\\,0110_2`$ in base 16.",
+      "accept": [
+        "D6",
+        "d6",
+        "0xD6",
+        "0xd6"
+      ],
+      "category": "Bases",
+      "difficulty": "intermediate",
+      "explanation": "Four binary digits make one hexadecimal digit: 1101 is 13, and 0110 is 6."
+    },
+    {
+      "id": "base-most",
+      "type": "command",
+      "prompt": "What's the largest number that you can write with 7 binary digits? Answer in base 10.",
+      "accept": [
+        "127"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "$`2^7 - 1`$"
+    },
+    {
+      "id": "base-unknown",
+      "type": "command",
+      "prompt": "In which base is 30 written as 42?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "intermediate",
+      "explanation": "$`4b + 2 = 30`$"
+    },
+    {
+      "id": "base-digits",
+      "type": "command",
+      "prompt": "How many digits does $`2^{40}`$ have in base 16?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "advanced",
+      "explanation": "$`2^{40} = 16^{10}`$, and that's a 1 with 10 zeros."
+    },
+    {
+      "id": "gcd-two",
+      "type": "command",
+      "prompt": "$`\\gcd(144, 84)`$",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "entry",
+      "explanation": "$`144 = 84 + 60`$, $`84 = 60 + 24`$, $`60 = 2 \\cdot 24 + 12`$, and 12 divides 24."
+    },
+    {
+      "id": "gcd-big",
+      "type": "command",
+      "prompt": "$`\\gcd(1071, 462)`$",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "intermediate",
+      "explanation": "The rests are 147, 21 and 0."
+    },
+    {
+      "id": "gcd-next",
+      "type": "command",
+      "prompt": "What's $`\\gcd(2n + 1, n)`$ for every whole number $`n`$ from 1 on?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "intermediate",
+      "explanation": "Take away $`2 \\cdot n`$, and 1 is left."
+    },
+    {
+      "id": "gcd-tiles",
+      "type": "command",
+      "prompt": "A wall is 360 cm wide and 225 cm high. How many centimeters wide are the largest square tiles that cover it without cutting?",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(360, 225) = 45`$"
+    },
+    {
+      "id": "lcm-two",
+      "type": "command",
+      "prompt": "$`\\text{lcm}(14, 21)`$",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{14 \\cdot 21}{7}`$"
+    },
+    {
+      "id": "lcm-lamps",
+      "type": "command",
+      "prompt": "One lamp blinks every 10 seconds, one every 12, and one every 15. They all blink now. After how many seconds do they all blink together again?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "entry",
+      "explanation": "$`\\text{lcm}(10, 12) = 60`$, and 15 divides 60."
+    },
+    {
+      "id": "lcm-from-gcd",
+      "type": "command",
+      "prompt": "Two numbers have the product 1512 and the lcm 252. What's their gcd?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "intermediate",
+      "explanation": "gcd times lcm is the product."
+    },
+    {
+      "id": "euclid-steps",
+      "type": "command",
+      "prompt": "How many divisions does Euclid's algorithm need for 55 and 34, until the rest is 0?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Euclid",
+      "difficulty": "advanced",
+      "explanation": "These are two Fibonacci numbers in a row, so it goes through all of them: 34, 21, 13, 8, 5, 3, 2 and 1."
+    },
+    {
+      "id": "dio-possible",
+      "type": "command",
+      "prompt": "Are there whole numbers with $`15x + 21y = 8`$? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Whole solutions",
+      "difficulty": "entry",
+      "explanation": "3 divides both 15 and 21, but not 8."
+    },
+    {
+      "id": "dio-smallest",
+      "type": "command",
+      "prompt": "You have jugs for 21 and 35 liters, and as much water as you like. What's the smallest amount, more than 0, that you can measure?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Whole solutions",
+      "difficulty": "entry",
+      "explanation": "Every mix is a multiple of the gcd, and the gcd itself is one."
+    },
+    {
+      "id": "dio-pay",
+      "type": "command",
+      "prompt": "You pay 38 with coins of 5 and 7. How many coins of 5 do you use?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Whole solutions",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 5 + 4 \\cdot 7 = 38`$. The next solution would need 9 coins of 5."
+    },
+    {
+      "id": "dio-bezout",
+      "type": "command",
+      "prompt": "$`9x + 14y = 1`$. What's the smallest $`x`$ from 0 up?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Whole solutions",
+      "difficulty": "intermediate",
+      "explanation": "$`9 \\cdot 11 = 99 = 7 \\cdot 14 + 1`$, so $`y = -7`$."
+    },
+    {
+      "id": "dio-step",
+      "type": "command",
+      "prompt": "$`12x + 20y = 100`$. By how much does $`x`$ grow from one whole solution to the next?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Whole solutions",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{20}{\\gcd(12, 20)} = \\frac{20}{4}`$"
+    },
+    {
+      "id": "dio-many",
+      "type": "command",
+      "prompt": "How many solutions does $`3x + 5y = 60`$ have with whole numbers from 0 up?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Whole solutions",
+      "difficulty": "advanced",
+      "explanation": "$`x`$ can be 0, 5, 10, 15 or 20."
+    },
+    {
+      "id": "dio-stamps",
+      "type": "command",
+      "prompt": "You have stamps of 4 and 7 cents. What's the largest amount that you can't make?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Whole solutions",
+      "difficulty": "advanced",
+      "explanation": "$`4 \\cdot 7 - 4 - 7`$"
+    },
+    {
+      "id": "prime-looks",
+      "type": "command",
+      "prompt": "Is 143 a prime? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Primes",
+      "difficulty": "entry",
+      "explanation": "$`143 = 11 \\cdot 13`$"
+    },
+    {
+      "id": "prime-yes",
+      "type": "command",
+      "prompt": "Is 127 a prime? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Primes",
+      "difficulty": "entry",
+      "explanation": "The root is a bit more than 11, and 2, 3, 5, 7 and 11 don't divide it."
+    },
+    {
+      "id": "prime-limit",
+      "type": "command",
+      "prompt": "You want to know whether 1091 is prime. What's the largest prime that you have to try as a divisor?",
+      "accept": [
+        "31"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "entry",
+      "explanation": "The root of 1091 is a bit more than 33."
+    },
+    {
+      "id": "prime-largest-divisor",
+      "type": "command",
+      "prompt": "What's the largest prime that divides 2310?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "intermediate",
+      "explanation": "$`2310 = 2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11`$"
+    },
+    {
+      "id": "prime-count-forty",
+      "type": "command",
+      "prompt": "How many primes are there between 40 and 60?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "entry",
+      "explanation": "41, 43, 47, 53 and 59"
+    },
+    {
+      "id": "prime-crossed",
+      "type": "command",
+      "prompt": "In the sieve of Eratosthenes, which number does the prime 13 cross out first, that no smaller prime has crossed out before?",
+      "accept": [
+        "169"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "intermediate",
+      "explanation": "It's $`13^2`$. Smaller multiples have a smaller prime factor."
+    },
+    {
+      "id": "prime-square",
+      "type": "command",
+      "prompt": "$`2^a \\cdot 3^b \\cdot 5^c = 5400`$. What's $`a + b + c`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "intermediate",
+      "explanation": "$`5400 = 2^3 \\cdot 3^3 \\cdot 5^2`$"
+    },
+    {
+      "id": "prime-make-square",
+      "type": "command",
+      "prompt": "What's the smallest positive number that you can multiply 126 by to get a square?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "intermediate",
+      "explanation": "$`126 = 2 \\cdot 3^2 \\cdot 7`$, so a 2 and a 7 are missing."
+    },
+    {
+      "id": "prime-zeros",
+      "type": "command",
+      "prompt": "In how many zeros does 60! end?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "advanced",
+      "explanation": "12 multiples of 5, and 2 of them are multiples of 25."
+    },
+    {
+      "id": "prime-goldbach",
+      "type": "command",
+      "prompt": "In how many ways can you write 24 as a sum of two primes, if the order doesn't count?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Primes",
+      "difficulty": "entry",
+      "explanation": "$`5 + 19`$, $`7 + 17`$ and $`11 + 13`$"
+    },
+    {
+      "id": "count-divisors",
+      "type": "command",
+      "prompt": "How many positive divisors does $`2^4 \\cdot 7^2`$ have?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Every divisor",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 3`$"
+    },
+    {
+      "id": "count-divisors-number",
+      "type": "command",
+      "prompt": "How many positive divisors does 90 have?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Every divisor",
+      "difficulty": "entry",
+      "explanation": "$`90 = 2 \\cdot 3^2 \\cdot 5`$, so it's $`2 \\cdot 3 \\cdot 2`$."
+    },
+    {
+      "id": "count-even",
+      "type": "command",
+      "prompt": "How many **even** positive divisors does 240 have?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Every divisor",
+      "difficulty": "intermediate",
+      "explanation": "$`240 = 2^4 \\cdot 3 \\cdot 5`$. The 2 has to be there 1 to 4 times: $`4 \\cdot 2 \\cdot 2`$."
+    },
+    {
+      "id": "count-smallest",
+      "type": "command",
+      "prompt": "What's the smallest number with exactly 10 positive divisors?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Every divisor",
+      "difficulty": "advanced",
+      "explanation": "$`10 = 5 \\cdot 2`$, so $`2^4 \\cdot 3`$. $`2^9`$ is larger."
+    },
+    {
+      "id": "sum-divisors",
+      "type": "command",
+      "prompt": "What do all positive divisors of 45 add up to, with 45 itself?",
+      "accept": [
+        "78"
+      ],
+      "match": "math",
+      "category": "Every divisor",
+      "difficulty": "intermediate",
+      "explanation": "$`(1 + 3 + 9)(1 + 5)`$"
+    },
+    {
+      "id": "sum-power",
+      "type": "command",
+      "prompt": "What do all positive divisors of 64 add up to, with 64 itself?",
+      "accept": [
+        "127"
+      ],
+      "match": "math",
+      "category": "Every divisor",
+      "difficulty": "entry",
+      "explanation": "$`2^7 - 1`$"
+    },
+    {
+      "id": "sum-perfect",
+      "type": "command",
+      "prompt": "Is 120 a perfect number? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Every divisor",
+      "difficulty": "intermediate",
+      "explanation": "The divisors below 120 add up to 240, and that's twice as much as it should be."
+    },
+    {
+      "id": "mod-product",
+      "type": "command",
+      "prompt": "Which rest does $`47 \\cdot 83`$ leave for 9?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "entry",
+      "explanation": "$`47 \\equiv 2`$ and $`83 \\equiv 2`$"
+    },
+    {
+      "id": "mod-sum",
+      "type": "command",
+      "prompt": "Which rest does $`999 + 998 + 997`$ leave for 10?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "entry",
+      "explanation": "$`-1 - 2 - 3 = -6 \\equiv 4`$"
+    },
+    {
+      "id": "mod-square",
+      "type": "command",
+      "prompt": "Which rest does $`n^2`$ leave for 8 if $`n`$ is odd?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "intermediate",
+      "explanation": "The odd rests are 1, 3, 5 and 7, and their squares are 1, 9, 25 and 49."
+    },
+    {
+      "id": "mod-rest-eleven",
+      "type": "command",
+      "prompt": "Which rest does 90,817 leave for 11?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "entry",
+      "explanation": "From the right, with plus and minus in turns: $`7 - 1 + 8 - 0 + 9 = 23`$, and $`23 = 2 \\cdot 11 + 1`$."
+    },
+    {
+      "id": "mod-ean",
+      "type": "command",
+      "prompt": "A bar code starts with 590123412345. What's the check digit? The digits count 1, 3, 1, 3 and so on from the left.",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "intermediate",
+      "explanation": "The digits add up to 83 with their factors."
+    },
+    {
+      "id": "mod-inverse",
+      "type": "command",
+      "prompt": "What's the inverse of 5 modulo 11, from 1 to 10?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 9 = 45 = 4 \\cdot 11 + 1`$"
+    },
+    {
+      "id": "mod-inverse-big",
+      "type": "command",
+      "prompt": "What's the inverse of 7 modulo 40, from 1 to 39?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 23 = 161 = 4 \\cdot 40 + 1`$"
+    },
+    {
+      "id": "mod-solve",
+      "type": "command",
+      "prompt": "$`4x \\equiv 3 \\pmod 9`$. What's the smallest $`x`$ from 0 up?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 3 = 12 \\equiv 3`$"
+    },
+    {
+      "id": "mod-solutions",
+      "type": "command",
+      "prompt": "How many solutions does $`15x \\equiv 10 \\pmod{25}`$ have among 0 to 24?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "intermediate",
+      "explanation": "$`\\gcd(15, 25) = 5`$, and 5 divides 10."
+    },
+    {
+      "id": "mod-none",
+      "type": "command",
+      "prompt": "Does $`14x \\equiv 5 \\pmod{21}`$ have a solution? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Around the clock",
+      "difficulty": "intermediate",
+      "explanation": "7 divides 14 and 21, but not 5."
+    },
+    {
+      "id": "mod-two-clocks",
+      "type": "command",
+      "prompt": "$`x \\equiv 2 \\pmod 5`$ and $`x \\equiv 3 \\pmod 8`$. What's the smallest $`x`$ from 0 up?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "intermediate",
+      "explanation": "Try 3, 11, 19, 27: only the last one has the rest 2 for 5."
+    },
+    {
+      "id": "mod-three-clocks",
+      "type": "command",
+      "prompt": "A box of screws: in twos, 1 is left over, in threes, 2, in fives, 4, and in sevens, 6. How many screws are there at least?",
+      "accept": [
+        "209"
+      ],
+      "match": "math",
+      "category": "Around the clock",
+      "difficulty": "advanced",
+      "explanation": "One more screw, and it all fits: $`2 \\cdot 3 \\cdot 5 \\cdot 7 - 1`$."
+    },
+    {
+      "id": "pow-digit",
+      "type": "command",
+      "prompt": "What's the last digit of $`3^{102}`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "entry",
+      "explanation": "The last digits go 3, 9, 7, 1, and $`102 \\equiv 2 \\pmod 4`$."
+    },
+    {
+      "id": "pow-small",
+      "type": "command",
+      "prompt": "Which rest does $`2^{40}`$ leave for 5?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "entry",
+      "explanation": "$`2^4 = 16 \\equiv 1`$, and 4 divides 40."
+    },
+    {
+      "id": "pow-squares",
+      "type": "command",
+      "prompt": "How many squarings do you need to get $`a^{64}`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "intermediate",
+      "explanation": "$`64 = 2^6`$"
+    },
+    {
+      "id": "pow-order",
+      "type": "command",
+      "prompt": "What's the order of 2 modulo 9?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "intermediate",
+      "explanation": "2, 4, 8, 7, 5, 1"
+    },
+    {
+      "id": "pow-fermat",
+      "type": "command",
+      "prompt": "Which rest does $`6^{200}`$ leave for 19?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "intermediate",
+      "explanation": "By Fermat, only $`200 \\bmod 18 = 2`$ counts, and $`6^2 = 36`$."
+    },
+    {
+      "id": "pow-fermat-same",
+      "type": "command",
+      "prompt": "Which rest does $`12^{29}`$ leave for 29?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "entry",
+      "explanation": "$`a^p \\equiv a`$ for every prime $`p`$."
+    },
+    {
+      "id": "pow-test",
+      "type": "command",
+      "prompt": "$`3^{118}`$ leaves the rest 32 for 119. Can 119 be a prime, going only by this? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Huge powers",
+      "difficulty": "intermediate",
+      "explanation": "For a prime, the rest would be 1."
+    },
+    {
+      "id": "pow-tower",
+      "type": "command",
+      "prompt": "What's the last digit of $`7^{(7^7)}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "advanced",
+      "explanation": "The last digits repeat every 4. $`7^7 \\equiv (-1)^7 = -1 \\equiv 3 \\pmod 4`$, so it's the one of $`7^3 = 343`$."
+    },
+    {
+      "id": "phi-prime",
+      "type": "command",
+      "prompt": "$`\\varphi(31)`$",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "entry",
+      "explanation": "Everything below a prime is coprime to it."
+    },
+    {
+      "id": "phi-number",
+      "type": "command",
+      "prompt": "$`\\varphi(45)`$",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "entry",
+      "explanation": "$`45 \\cdot \\frac{2}{3} \\cdot \\frac{4}{5}`$"
+    },
+    {
+      "id": "phi-two-primes",
+      "type": "command",
+      "prompt": "$`\\varphi(11 \\cdot 17)`$",
+      "accept": [
+        "160"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "intermediate",
+      "explanation": "$`10 \\cdot 16`$"
+    },
+    {
+      "id": "phi-find",
+      "type": "command",
+      "prompt": "$`n`$ is the product of two primes, $`n = 221`$, and $`\\varphi(n) = 192`$. What do the two primes add up to?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "advanced",
+      "explanation": "$`(p - 1)(q - 1) = n - (p + q) + 1`$, so $`p + q = 221 + 1 - 192`$."
+    },
+    {
+      "id": "phi-power",
+      "type": "command",
+      "prompt": "What are the last two digits of $`3^{42}`$? Write them as one number.",
+      "accept": [
+        "9",
+        "09"
+      ],
+      "match": "math",
+      "category": "Huge powers",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(100) = 40`$, so it's the same as $`3^2`$. The last two digits are 09."
+    }
+  ]
+}

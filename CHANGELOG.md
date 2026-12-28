@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.70.0] - 2026-12-28
+
+### Added
+
+- **Discrete math, unit 5: whole numbers and primes.** 16 lessons, DM64 to DM79: nothing left over, what's left over, other digits, Euclid's shortcut, two jugs of water, the sieve, one way only, every divisor, primes without end, around the clock, catch the typo, divide on a clock, two clocks at once, huge powers, Fermat's little theorem, and strangers to n.
+- **Whole numbers and primes**, a deck of 75 questions with typed answers, 64 more questions in the discrete math lesson quiz, and 17 achievements.
+- **Endless whole numbers**: 30 kinds of questions with new numbers on every run, on the site and with `sparkquill generate whole-numbers`.
+- **New math tools for whole numbers**: `divisorcount` and `divisorsum`, `primecount`, `factpower` for a prime in a factorial, `goldbach`, `congruence` for equations on a clock, `dioph` for whole solutions of `ax + by = c`, `timestable`, and `luhn` and `ean` for check digits.
+- `gcd`, `lcm`, `base`, `isprime`, `primefactors`, `divisors`, `mod`, `powmod`, `modinv`, `bezout`, `crt`, `totient` and `order` now show their steps.
+- Formulas can cross out a sign: `\not\equiv`, `\not\in` and others.
+
 ## [2.69.0] - 2026-12-28
 
 ### Added
@@ -3046,7 +3057,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.69.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.70.0...HEAD
+[2.70.0]: https://github.com/EthicSyber/sparkquill/compare/v2.69.0...v2.70.0
 [2.69.0]: https://github.com/EthicSyber/sparkquill/compare/v2.68.0...v2.69.0
 [2.68.0]: https://github.com/EthicSyber/sparkquill/compare/v2.67.0...v2.68.0
 [2.67.0]: https://github.com/EthicSyber/sparkquill/compare/v2.66.0...v2.67.0

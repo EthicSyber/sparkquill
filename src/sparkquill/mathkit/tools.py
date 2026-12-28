@@ -47,6 +47,7 @@ from . import systems as sy
 from . import triangle as tri
 from . import trig as tr
 from . import vectors as vec
+from . import wholes as wh
 from .algebra import number_tree, simplify
 from .expr import (HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
@@ -415,18 +416,8 @@ def t_scientific(e, digits=None):
 def t_factor(e):
     e = _expr(e)
     if is_int(e):
-        return t_primefactors(e)
+        return Answer(*wh.factors(_int(e)))
     return Answer(al.factor(e), al.factor_steps(e))
-
-
-def t_primefactors(n):
-    v = _int(n)
-    fs = nt.factorize(abs(v)) if v else []
-    if not fs:
-        return num(v)
-    parts = [("num", str(p)) if k == 1 else ("pow", ("num", str(p)), ("num", str(k))) for p, k in fs]
-    t = parts[0] if len(parts) == 1 else ("mul", *parts)
-    return ("neg", t) if v < 0 else t
 
 
 def t_subs(e, *changes):
@@ -2208,24 +2199,36 @@ def t_tries(p, n, seed=None):
     return Answer(*pr.tries(_expr(p), _int(n), 1 if seed is None else _int(seed)))
 
 
-def _fold(args, step):
-    vs = [_int(v) for v in _data(args)]
-    out = abs(vs[0])
-    for v in vs[1:]:
-        out = step(out, abs(v))
-    return out
+def _whole(work: Callable, shape: str = ""):
+    """A tool for whole numbers. The shape says how its value is written."""
+    def tool(*ns):
+        found, *more = work(*map(_int, ns))
+        if shape == "list":
+            found = [num(v) for v in found]
+        elif shape == "grid":
+            found = [[num(v) for v in row] for row in found]
+        elif isinstance(found, list):
+            found = SetOf(tuple([num(x) for x in v] if isinstance(v, tuple) else num(v) for v in found))
+        return Answer(found, *more)
+    return tool
 
 
-def t_gcd(*vs):
-    return _fold(vs, math.gcd)
+def _fold(work: Callable):
+    return lambda *vs: Answer(*work([_int(v) for v in _data(vs)]))
 
 
-def t_lcm(*vs):
-    return _fold(vs, lambda a, b: a // math.gcd(a, b) * b if a and b else 0)
+def t_dioph(a, b, c):
+    found, *more = wh.pairs(_int(a), _int(b), _int(c))
+    if found[0] != "word":
+        found = [add(num(start), mul(num(go), sym("k"))) for start, go in found]
+    return Answer(found, *more)
 
 
-def t_isprime(n):
-    return nt.is_prime(_int(n))
+def t_mod(a, n):
+    left = from_tree(("call", "mod", tree_of(_expr(a)), tree_of(_expr(n))))
+    if is_int(_expr(a)) and is_int(_expr(n)) and _int(n) > 0:
+        return Answer(left, wh.rest(_int(a), _int(n))[1])
+    return left
 
 
 def t_primes(a, b=None):
@@ -2240,45 +2243,14 @@ def t_nextprime(n):
     return k
 
 
-def t_divisors(n):
-    return [num(d) for d in nt.divisors(abs(_int(n)))]
-
-
-def t_totient(n):
-    return nt.totient(_int(n))
-
-
-def t_powmod(a, b, n):
-    return nt.power_mod(_int(a), _int(b), _int(n))
-
-
-def t_modinv(a, n):
-    return nt.mod_inverse(_int(a), _int(n))
-
-
-def t_bezout(a, b):
-    a, b = _int(a), _int(b)
-    g, s, t = nt.egcd(a, b)
-    return Answer([num(g), num(s), num(t)], note=f"{g} = {s}*{a} + {t}*{b}")
-
-
 def t_crt(rests, mods):
     rests, mods = [_int(v) for v in mx.vector(rests)], [_int(v) for v in mx.vector(mods)]
     mx.same_length(rests, mods)
-    x, m = nt.crt(rests, mods)
-    return Answer(num(x), note=f"It repeats every {m}.")
-
-
-def t_order(a, n):
-    return nt.order_mod(_int(a), _int(n))
+    return Answer(*wh.clocks(rests, mods))
 
 
 def t_primroot(n):
     return nt.primitive_root(_int(n))
-
-
-def t_base(n, b):
-    return nt.to_base(_int(n), _int(b))
 
 
 def t_fibonacci(n):
@@ -2711,9 +2683,9 @@ TOOLS = (
     _t(0, "simplify(expression)", "The shortest form SparkQuill knows.", "simplify(sqrt(12) + sqrt(27))", t_simplify, 1),
     _t(0, "decimal(number, figures)", "A number as a decimal.", "decimal(pi, 12)", t_decimal, 1, 2),
     _t(0, "scientific(number, figures)", "A number in scientific notation.", "scientific(0.00042)", t_scientific, 1, 2),
-    _t(0, "gcd(a, b, ...)", "The largest number that divides all of them.", "gcd(84, 36)", t_gcd, 1, 99),
-    _t(0, "lcm(a, b, ...)", "The smallest number that all of them divide.", "lcm(4, 6, 10)", t_lcm, 1, 99),
-    _t(0, "base(number, base)", "A whole number in another base, from 2 to 36.", "base(255, 16)", t_base, 2),
+    _t(0, "gcd(a, b, ...)", "The largest number that divides all of them.", "gcd(84, 36)", _fold(wh.common), 1, 99),
+    _t(0, "lcm(a, b, ...)", "The smallest number that all of them divide.", "lcm(4, 6, 10)", _fold(wh.multiple), 1, 99),
+    _t(0, "base(number, base)", "A whole number in another base, from 2 to 36.", "base(255, 16)", _whole(wh.digits), 2),
     _t(0, "contfrac(number)", "A fraction as a continued fraction.", "contfrac(415/93)", t_contfrac, 1),
     _t(1, "expand(expression)", "Brackets multiplied out.", "expand((x + 2)^3)", t_expand, 1),
     _t(1, "splitlogs(expression)", "Logarithms of products and powers taken apart.", "splitlogs(ln(x^2/y))", t_splitlogs, 1),
@@ -2973,17 +2945,27 @@ TOOLS = (
     _t(6, "chisqtable([[a, b], [c, d]])", "Do the rows of a table of counts have anything to do with its columns?", "chisqtable([[30, 20], [15, 35]])", t_chisqtable, 1),
     _t(6, "testpower(gap, sd, n, line)", "How likely a test finds a real difference of this size.", "testpower(2, 6, 36)", t_testpower, 3, 4),
     _t(6, "testsize(gap, sd, power, line)", "How many values a test needs to find a real difference of this size.", "testsize(2, 6, 0.8)", t_testsize, 2, 4),
-    _t(7, "isprime(n)", "Whether n is prime.", "isprime(2^31 - 1)", t_isprime, 1),
-    _t(7, "primefactors(n)", "The primes a number is made of.", "primefactors(5040)", t_primefactors, 1),
+    _t(7, "isprime(n)", "Whether n is prime.", "isprime(2^31 - 1)", _whole(wh.prime), 1),
+    _t(7, "primefactors(n)", "The primes a number is made of.", "primefactors(5040)", _whole(wh.factors), 1),
     _t(7, "primes(from, to)", "The primes in a range.", "primes(10, 50)", t_primes, 1, 2),
     _t(7, "nextprime(n)", "The first prime above n.", "nextprime(100)", t_nextprime, 1),
-    _t(7, "divisors(n)", "Everything that divides n.", "divisors(60)", t_divisors, 1),
-    _t(7, "mod(a, n)", "The remainder.", "mod(-7, 5)", lambda a, n: from_tree(("call", "mod", tree_of(_expr(a)), tree_of(_expr(n)))), 2),
-    _t(7, "powmod(a, b, n)", "The remainder of a^b, quickly.", "powmod(7, 128, 13)", t_powmod, 3),
-    _t(7, "modinv(a, n)", "The number that undoes multiplying by a, modulo n.", "modinv(3, 26)", t_modinv, 2),
-    _t(7, "bezout(a, b)", "The gcd as a sum of multiples of a and b.", "bezout(240, 46)", t_bezout, 2),
+    _t(7, "divisors(n)", "Everything that divides n.", "divisors(60)", _whole(wh.divisors, "list"), 1),
+    _t(7, "mod(a, n)", "The remainder.", "mod(-7, 5)", t_mod, 2),
+    _t(7, "powmod(a, b, n)", "The remainder of a^b, quickly.", "powmod(7, 128, 13)", _whole(wh.power_rest), 3),
+    _t(7, "modinv(a, n)", "The number that undoes multiplying by a, modulo n.", "modinv(3, 26)", _whole(wh.undo), 2),
+    _t(7, "bezout(a, b)", "The gcd as a sum of multiples of a and b.", "bezout(240, 46)", _whole(wh.mix, "list"), 2),
     _t(7, "crt(remainders, moduli)", "The number with these remainders (Chinese remainder theorem).", "crt([2, 3, 2], [3, 5, 7])", t_crt, 2),
-    _t(7, "totient(n)", "How many numbers below n share no factor with it.", "totient(36)", t_totient, 1),
+    _t(7, "totient(n)", "How many numbers below n share no factor with it.", "totient(36)", _whole(wh.strangers), 1),
+    _t(7, "divisorcount(n)", "How many divisors a number has.", "divisorcount(360)", _whole(wh.divisor_count), 1),
+    _t(7, "divisorsum(n)", "All the divisors of a number, added up.", "divisorsum(28)", _whole(wh.divisor_sum), 1),
+    _t(7, "primecount(n)", "How many primes there are up to n.", "primecount(1000)", _whole(wh.prime_count), 1),
+    _t(7, "factpower(n, p)", "How often a prime goes into n!.", "factpower(100, 5)", _whole(wh.in_factorial), 2),
+    _t(7, "goldbach(n)", "An even number as a sum of two primes, in every way.", "goldbach(48)", _whole(wh.goldbach), 1),
+    _t(7, "congruence(a, b, n)", "Every x for which a x and b leave the same rest, divided by n.", "congruence(6, 4, 10)", _whole(wh.solve_rest), 3),
+    _t(7, "dioph(a, b, c)", "All the whole numbers x and y with a x + b y = c. Every whole number k gives one pair.", "dioph(5, 8, 71)", t_dioph, 3),
+    _t(7, "timestable(n)", "The multiplication table of the rests modulo n.", "timestable(7)", _whole(wh.times_table, "grid"), 1),
+    _t(7, "luhn(digits)", "The check digit of a credit card.", "luhn(7992739871)", _whole(wh.luhn), 1),
+    _t(7, "ean(digits)", "The check digit of a barcode, or of an ISBN with 13 digits.", "ean(978030640615)", _whole(wh.barcode), 1),
     _t(7, "fibonacci(n)", "The nth Fibonacci number.", "fibonacci(50)", t_fibonacci, 1),
     _t(8, "truth(statement)", "A truth table.", "truth(p and q -> p)", lambda p: Answer(*lo.table_of(p)), 1),
     _t(8, "equiv(statement, statement)", "Whether two statements always agree.", "equiv(not (p and q), not p or not q)", lambda p, q: Answer(*lo.equiv(p, q)), 2),
@@ -3014,7 +2996,7 @@ TOOLS = (
     _t(8, "hasse(pairs)", "An order without the links that follow from others.", "hasse({(1, 2), (2, 4), (1, 4)})", t_hasse, 1),
     _t(8, "toposort(pairs, set)", "An order in which nothing comes before what it needs.", "toposort({(1, 3), (2, 3), (3, 4)})", t_toposort, 1, 2),
     _t(8, "mapping(pairs, from, to)", "Whether pairs are a function, and if it is injective or surjective.", "mapping({(1, a), (2, b), (3, b)}, {1, 2, 3}, {a, b})", t_mapping, 3),
-    _t(9, "order(a, n)", "How often a is multiplied by itself until it is 1 modulo n.", "order(2, 7)", t_order, 2),
+    _t(9, "order(a, n)", "How often a is multiplied by itself until it is 1 modulo n.", "order(2, 7)", _whole(wh.cycle_length), 2),
     _t(9, "primroot(n)", "The smallest number whose powers give every unit modulo n.", "primroot(23)", t_primroot, 1),
     _t(9, "units(n)", "The multiplication group modulo n, with its table.", "units(8)", t_units, 1),
     _t(9, "cycles(permutation)", "A permutation as cycles, with its order.", "cycles([2, 3, 1, 5, 4])", t_cycles, 1),

@@ -6665,6 +6665,1670 @@
       "answer": "D",
       "category": "DM63: As much as fits",
       "explanation": "With a source and a sink, each person and each job is used at most once."
+    },
+    {
+      "id": "dm64-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these says the same as $`a \\mid b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a`$ is a multiple of $`b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`b`$ is a multiple of $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "The fraction $`\\frac{a}{b}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a`$ and $`b`$ share a factor"
+        }
+      ],
+      "answer": "B",
+      "category": "DM64: Nothing left over",
+      "explanation": "There's a whole number $`k`$ with $`b = a \\cdot k`$."
+    },
+    {
+      "id": "dm64-q2",
+      "type": "multiple-choice",
+      "prompt": "Which whole numbers divide 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None of them"
+        },
+        {
+          "id": "B",
+          "text": "Only 0 itself"
+        },
+        {
+          "id": "C",
+          "text": "Only 1"
+        },
+        {
+          "id": "D",
+          "text": "All of them"
+        }
+      ],
+      "answer": "D",
+      "category": "DM64: Nothing left over",
+      "explanation": "$`0 = a \\cdot 0`$ works for every $`a`$."
+    },
+    {
+      "id": "dm64-q3",
+      "type": "multiple-choice",
+      "prompt": "7 divides $`b`$ and $`c`$. Which of these numbers does it divide for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`b + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`b \\cdot c + 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5b - 3c`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3b + c + 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "DM64: Nothing left over",
+      "explanation": "It divides every mix of the two."
+    },
+    {
+      "id": "dm64-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is it enough to look at the last 2 digits for 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 divides 100"
+        },
+        {
+          "id": "B",
+          "text": "4 is an even number"
+        },
+        {
+          "id": "C",
+          "text": "4 has only one digit"
+        },
+        {
+          "id": "D",
+          "text": "100 has two zeros"
+        }
+      ],
+      "answer": "A",
+      "category": "DM64: Nothing left over",
+      "explanation": "So everything before the last 2 digits is a multiple of 4."
+    },
+    {
+      "id": "dm65-q1",
+      "type": "multiple-choice",
+      "prompt": "Which rests are possible if you divide by 8?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 to 8"
+        },
+        {
+          "id": "B",
+          "text": "0 to 7"
+        },
+        {
+          "id": "C",
+          "text": "0 to 8"
+        },
+        {
+          "id": "D",
+          "text": "1 to 7"
+        }
+      ],
+      "answer": "B",
+      "category": "DM65: What's left over",
+      "explanation": "The rest is at least 0 and always smaller than 8."
+    },
+    {
+      "id": "dm65-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`-1 \\bmod 12`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "11"
+        }
+      ],
+      "answer": "D",
+      "category": "DM65: What's left over",
+      "explanation": "$`-1 = (-1) \\cdot 12 + 11`$"
+    },
+    {
+      "id": "dm65-q3",
+      "type": "multiple-choice",
+      "prompt": "Two numbers leave the same rest for 9. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9 divides their sum"
+        },
+        {
+          "id": "B",
+          "text": "9 divides both numbers"
+        },
+        {
+          "id": "C",
+          "text": "They have the same last digit"
+        },
+        {
+          "id": "D",
+          "text": "9 divides their difference"
+        }
+      ],
+      "answer": "D",
+      "category": "DM65: What's left over",
+      "explanation": "The rests cancel out if you subtract."
+    },
+    {
+      "id": "dm65-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rest does JavaScript give you for -7 divided by 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3, as in math"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$, not 3"
+        },
+        {
+          "id": "C",
+          "text": "2, without the sign"
+        },
+        {
+          "id": "D",
+          "text": "An error message"
+        }
+      ],
+      "answer": "B",
+      "category": "DM65: What's left over",
+      "explanation": "It rounds toward 0. In Python, you get 3."
+    },
+    {
+      "id": "dm66-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"10\" mean in base $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always ten"
+        },
+        {
+          "id": "B",
+          "text": "The number $`10b`$"
+        },
+        {
+          "id": "C",
+          "text": "The number $`b + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "The number $`b`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM66: Other digits",
+      "explanation": "One times $`b`$, and nothing else."
+    },
+    {
+      "id": "dm66-q2",
+      "type": "multiple-choice",
+      "prompt": "You divide by 2 again and again. What are the rests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The binary digits, first one first"
+        },
+        {
+          "id": "B",
+          "text": "The decimal digits"
+        },
+        {
+          "id": "C",
+          "text": "The divisors of the number"
+        },
+        {
+          "id": "D",
+          "text": "The binary digits, last one first"
+        }
+      ],
+      "answer": "D",
+      "category": "DM66: Other digits",
+      "explanation": "So you read them from the bottom to the top."
+    },
+    {
+      "id": "dm66-q3",
+      "type": "multiple-choice",
+      "prompt": "How many binary digits does one hexadecimal digit stand for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "B",
+      "category": "DM66: Other digits",
+      "explanation": "$`16 = 2^4`$"
+    },
+    {
+      "id": "dm66-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do digits in base 16 go up to F?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "F stands for the number 16"
+        },
+        {
+          "id": "B",
+          "text": "It needs 16 different digits"
+        },
+        {
+          "id": "C",
+          "text": "Letters take up less room"
+        },
+        {
+          "id": "D",
+          "text": "It's short for \"final\""
+        }
+      ],
+      "answer": "B",
+      "category": "DM66: Other digits",
+      "explanation": "0 to 9 are ten of them, and A to F are the other six."
+    },
+    {
+      "id": "dm67-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Euclid's algorithm do with 252 and 198 first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Replace 252 by the rest"
+        },
+        {
+          "id": "B",
+          "text": "Split both into primes"
+        },
+        {
+          "id": "C",
+          "text": "Multiply them by each other"
+        },
+        {
+          "id": "D",
+          "text": "Take half of both numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "DM67: Euclid's shortcut",
+      "explanation": "The rest is 54, and $`\\gcd(252, 198) = \\gcd(198, 54)`$."
+    },
+    {
+      "id": "dm67-q2",
+      "type": "multiple-choice",
+      "prompt": "What are coprime numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both of them are primes"
+        },
+        {
+          "id": "B",
+          "text": "Their gcd is 1"
+        },
+        {
+          "id": "C",
+          "text": "Their lcm is 1"
+        },
+        {
+          "id": "D",
+          "text": "Their difference is 1"
+        }
+      ],
+      "answer": "B",
+      "category": "DM67: Euclid's shortcut",
+      "explanation": "8 and 9 are coprime, for example, although neither of them is a prime."
+    },
+    {
+      "id": "dm67-q3",
+      "type": "multiple-choice",
+      "prompt": "Which pairs are the slowest ones for Euclid's algorithm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two large primes"
+        },
+        {
+          "id": "B",
+          "text": "Two powers of 10"
+        },
+        {
+          "id": "C",
+          "text": "Fibonacci numbers in a row"
+        },
+        {
+          "id": "D",
+          "text": "Two equal numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "DM67: Euclid's shortcut",
+      "explanation": "All the quotients are 1, so the numbers shrink slowly."
+    },
+    {
+      "id": "dm67-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get the lcm of two numbers from their gcd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply their product by it"
+        },
+        {
+          "id": "B",
+          "text": "Add it to the larger one"
+        },
+        {
+          "id": "C",
+          "text": "Divide their product by it"
+        },
+        {
+          "id": "D",
+          "text": "Divide their sum by it"
+        }
+      ],
+      "answer": "C",
+      "category": "DM67: Euclid's shortcut",
+      "explanation": "$`\\text{lcm}(a, b) = \\frac{ab}{\\gcd(a, b)}`$"
+    },
+    {
+      "id": "dm68-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Bézout's identity say about the gcd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the product of two primes"
+        },
+        {
+          "id": "B",
+          "text": "It's a mix of the two numbers"
+        },
+        {
+          "id": "C",
+          "text": "It's smaller than their difference"
+        },
+        {
+          "id": "D",
+          "text": "It's never larger than 100"
+        }
+      ],
+      "answer": "B",
+      "category": "DM68: Two jugs of water",
+      "explanation": "There are whole numbers with $`ax + by = \\gcd(a, b)`$."
+    },
+    {
+      "id": "dm68-q2",
+      "type": "multiple-choice",
+      "prompt": "When does $`ax + by = c`$ have a whole solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`\\gcd(a, b)`$ divides $`c`$"
+        },
+        {
+          "id": "B",
+          "text": "If $`c`$ divides $`\\gcd(a, b)`$"
+        },
+        {
+          "id": "C",
+          "text": "If $`a`$ or $`b`$ is a prime"
+        },
+        {
+          "id": "D",
+          "text": "Always, if $`c`$ is large enough"
+        }
+      ],
+      "answer": "A",
+      "category": "DM68: Two jugs of water",
+      "explanation": "Every mix is a multiple of the gcd."
+    },
+    {
+      "id": "dm68-q3",
+      "type": "multiple-choice",
+      "prompt": "You have one solution of $`5x + 8y = 71`$. How do you get another one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$ plus 5 and $`y`$ minus 8"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$ plus 1 and $`y`$ minus 1"
+        },
+        {
+          "id": "C",
+          "text": "Double both of them"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$ plus 8 and $`y`$ minus 5"
+        }
+      ],
+      "answer": "D",
+      "category": "DM68: Two jugs of water",
+      "explanation": "8 times 5 is as much as 5 times 8."
+    },
+    {
+      "id": "dm68-q4",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ divides $`bc`$, and it's coprime to $`b`$. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a`$ divides $`b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a`$ divides $`c`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a`$ equals $`c`$"
+        },
+        {
+          "id": "D",
+          "text": "$`b`$ divides $`c`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM68: Two jugs of water",
+      "explanation": "That's Euclid's lemma."
+    },
+    {
+      "id": "dm69-q1",
+      "type": "multiple-choice",
+      "prompt": "Why isn't 1 a prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's an odd number"
+        },
+        {
+          "id": "B",
+          "text": "It has too many divisors"
+        },
+        {
+          "id": "C",
+          "text": "It's too small to split"
+        },
+        {
+          "id": "D",
+          "text": "It has only one divisor"
+        }
+      ],
+      "answer": "D",
+      "category": "DM69: The sieve",
+      "explanation": "A prime has exactly two of them."
+    },
+    {
+      "id": "dm69-q2",
+      "type": "multiple-choice",
+      "prompt": "You sieve up to 200. Which prime is the last one that crosses something out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "199"
+        },
+        {
+          "id": "B",
+          "text": "97"
+        },
+        {
+          "id": "C",
+          "text": "17"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "D",
+      "category": "DM69: The sieve",
+      "explanation": "$`13^2 = 169`$, but $`17^2 = 289`$ is too large."
+    },
+    {
+      "id": "dm69-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the prime 7 start to cross out new numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At 14"
+        },
+        {
+          "id": "B",
+          "text": "At 21"
+        },
+        {
+          "id": "C",
+          "text": "At 49"
+        },
+        {
+          "id": "D",
+          "text": "At 77"
+        }
+      ],
+      "answer": "C",
+      "category": "DM69: The sieve",
+      "explanation": "Smaller multiples have a smaller prime factor, so they're gone already."
+    },
+    {
+      "id": "dm69-q4",
+      "type": "multiple-choice",
+      "prompt": "You test one number for primes by dividing. How far do you go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Up to its root"
+        },
+        {
+          "id": "B",
+          "text": "Up to its half"
+        },
+        {
+          "id": "C",
+          "text": "Up to the number itself"
+        },
+        {
+          "id": "D",
+          "text": "Up to 100"
+        }
+      ],
+      "answer": "A",
+      "category": "DM69: The sieve",
+      "explanation": "If both factors were larger than the root, the product would be too large."
+    },
+    {
+      "id": "dm70-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the fundamental theorem of arithmetic say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every number has two prime factors"
+        },
+        {
+          "id": "B",
+          "text": "There's only one way to split into primes"
+        },
+        {
+          "id": "C",
+          "text": "There are infinitely many primes"
+        },
+        {
+          "id": "D",
+          "text": "Every number is a sum of primes"
+        }
+      ],
+      "answer": "B",
+      "category": "DM70: One way only",
+      "explanation": "Apart from the order of the factors."
+    },
+    {
+      "id": "dm70-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the proof of \"only one way\" rest on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sieve"
+        },
+        {
+          "id": "B",
+          "text": "The product rule"
+        },
+        {
+          "id": "C",
+          "text": "Euclid's lemma"
+        },
+        {
+          "id": "D",
+          "text": "A list of all primes"
+        }
+      ],
+      "answer": "C",
+      "category": "DM70: One way only",
+      "explanation": "If a prime divides a product, it divides one of the factors."
+    },
+    {
+      "id": "dm70-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you see from its primes that a number is a square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the exponents are equal"
+        },
+        {
+          "id": "B",
+          "text": "It has only one prime"
+        },
+        {
+          "id": "C",
+          "text": "The primes are all odd"
+        },
+        {
+          "id": "D",
+          "text": "All the exponents are even"
+        }
+      ],
+      "answer": "D",
+      "category": "DM70: One way only",
+      "explanation": "Then you can split the primes into two equal halves."
+    },
+    {
+      "id": "dm70-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you read the **gcd** from the exponents of two numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the larger one of each prime"
+        },
+        {
+          "id": "B",
+          "text": "Add them for each prime"
+        },
+        {
+          "id": "C",
+          "text": "Take the smaller one of each prime"
+        },
+        {
+          "id": "D",
+          "text": "Multiply them for each prime"
+        }
+      ],
+      "answer": "C",
+      "category": "DM70: One way only",
+      "explanation": "The larger ones give you the lcm."
+    },
+    {
+      "id": "dm71-q1",
+      "type": "multiple-choice",
+      "prompt": "How many divisors does $`p^5`$ have, if $`p`$ is a prime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "A",
+      "category": "DM71: Every divisor",
+      "explanation": "The exponent can be 0, 1, 2, 3, 4 or 5."
+    },
+    {
+      "id": "dm71-q2",
+      "type": "multiple-choice",
+      "prompt": "Which numbers have an odd number of divisors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The odd numbers"
+        },
+        {
+          "id": "B",
+          "text": "The primes"
+        },
+        {
+          "id": "C",
+          "text": "The perfect numbers"
+        },
+        {
+          "id": "D",
+          "text": "The squares"
+        }
+      ],
+      "answer": "D",
+      "category": "DM71: Every divisor",
+      "explanation": "Divisors come in pairs, and only the root is its own partner."
+    },
+    {
+      "id": "dm71-q3",
+      "type": "multiple-choice",
+      "prompt": "What's a perfect number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The square of its smallest divisor"
+        },
+        {
+          "id": "B",
+          "text": "The sum of its smaller divisors"
+        },
+        {
+          "id": "C",
+          "text": "The product of two primes"
+        },
+        {
+          "id": "D",
+          "text": "A number without divisors"
+        }
+      ],
+      "answer": "B",
+      "category": "DM71: Every divisor",
+      "explanation": "$`28 = 1 + 2 + 4 + 7 + 14`$"
+    },
+    {
+      "id": "dm71-q4",
+      "type": "multiple-choice",
+      "prompt": "What does nobody know about perfect numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether 496 is one of them"
+        },
+        {
+          "id": "B",
+          "text": "How to test a number for it"
+        },
+        {
+          "id": "C",
+          "text": "Whether an even one exists"
+        },
+        {
+          "id": "D",
+          "text": "Whether an odd one exists"
+        }
+      ],
+      "answer": "D",
+      "category": "DM71: Every divisor",
+      "explanation": "No odd one has ever been found, and nobody has a proof that there's none."
+    },
+    {
+      "id": "dm72-q1",
+      "type": "multiple-choice",
+      "prompt": "About how many numbers near $`n`$ are primes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 in 10, everywhere"
+        },
+        {
+          "id": "B",
+          "text": "1 in $`\\sqrt{n}`$"
+        },
+        {
+          "id": "C",
+          "text": "1 in $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "1 in $`\\ln n`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM72: Primes without end",
+      "explanation": "That's what the prime number theorem says."
+    },
+    {
+      "id": "dm72-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are there gaps between primes that are as long as you like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The primes stop at some point"
+        },
+        {
+          "id": "B",
+          "text": "$`k!`$ plus 2, 3, up to $`k`$ are all composite"
+        },
+        {
+          "id": "C",
+          "text": "Large numbers are always even"
+        },
+        {
+          "id": "D",
+          "text": "A computer has found them all"
+        }
+      ],
+      "answer": "B",
+      "category": "DM72: Primes without end",
+      "explanation": "2 divides the first one, 3 divides the second one, and so on."
+    },
+    {
+      "id": "dm72-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Goldbach's conjecture say about even numbers from 4 on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each is a sum of two primes"
+        },
+        {
+          "id": "B",
+          "text": "Each is a product of two primes"
+        },
+        {
+          "id": "C",
+          "text": "Each lies next to a prime"
+        },
+        {
+          "id": "D",
+          "text": "Each has a prime twin"
+        }
+      ],
+      "answer": "A",
+      "category": "DM72: Primes without end",
+      "explanation": "It has been checked very far, but nobody has a proof."
+    },
+    {
+      "id": "dm72-q4",
+      "type": "multiple-choice",
+      "prompt": "What are twin primes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Primes with the same last digit"
+        },
+        {
+          "id": "B",
+          "text": "Primes with the difference 2"
+        },
+        {
+          "id": "C",
+          "text": "Two primes with the product 1"
+        },
+        {
+          "id": "D",
+          "text": "Primes that are equal"
+        }
+      ],
+      "answer": "B",
+      "category": "DM72: Primes without end",
+      "explanation": "For example 29 and 31. Nobody knows whether they go on forever."
+    },
+    {
+      "id": "dm73-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`a \\equiv b \\pmod n`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n`$ divides $`a - b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a`$ divides $`b - n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`b`$ is the rest of $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a`$ and $`b`$ are smaller than $`n`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM73: Around the clock",
+      "explanation": "In other words, they leave the same rest."
+    },
+    {
+      "id": "dm73-q2",
+      "type": "multiple-choice",
+      "prompt": "You need the rest of a long product. When may you take rests?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only at the end"
+        },
+        {
+          "id": "B",
+          "text": "Only at the start"
+        },
+        {
+          "id": "C",
+          "text": "Never with a product"
+        },
+        {
+          "id": "D",
+          "text": "After any step"
+        }
+      ],
+      "answer": "D",
+      "category": "DM73: Around the clock",
+      "explanation": "You may swap a number for its rest at any time."
+    },
+    {
+      "id": "dm73-q3",
+      "type": "multiple-choice",
+      "prompt": "What must you **not** replace by its rest for $`n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A factor"
+        },
+        {
+          "id": "B",
+          "text": "A term of a sum"
+        },
+        {
+          "id": "C",
+          "text": "An exponent"
+        },
+        {
+          "id": "D",
+          "text": "A number that you square"
+        }
+      ],
+      "answer": "C",
+      "category": "DM73: Around the clock",
+      "explanation": "Exponents live on another clock."
+    },
+    {
+      "id": "dm73-q4",
+      "type": "multiple-choice",
+      "prompt": "How can a clock prove that an equation has no solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rests don't fit"
+        },
+        {
+          "id": "B",
+          "text": "The numbers get too large"
+        },
+        {
+          "id": "C",
+          "text": "It shows all the solutions"
+        },
+        {
+          "id": "D",
+          "text": "It rounds the result"
+        }
+      ],
+      "answer": "A",
+      "category": "DM73: Around the clock",
+      "explanation": "If there's none on one clock, there's none at all."
+    },
+    {
+      "id": "dm74-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the sum of the digits work for 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9 is the largest digit"
+        },
+        {
+          "id": "B",
+          "text": "9 is a square number"
+        },
+        {
+          "id": "C",
+          "text": "$`10 \\equiv -1 \\pmod 9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10 \\equiv 1 \\pmod 9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM74: Catch the typo",
+      "explanation": "So every power of 10 counts as 1."
+    },
+    {
+      "id": "dm74-q2",
+      "type": "multiple-choice",
+      "prompt": "Which typo can slip through in a bar code?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One wrong digit"
+        },
+        {
+          "id": "B",
+          "text": "Two neighbors that are 5 apart"
+        },
+        {
+          "id": "C",
+          "text": "A digit that's off by 5"
+        },
+        {
+          "id": "D",
+          "text": "A digit that's off by 1"
+        }
+      ],
+      "answer": "B",
+      "category": "DM74: Catch the typo",
+      "explanation": "If you swap them, the sum changes by a multiple of 10."
+    },
+    {
+      "id": "dm74-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the Luhn algorithm check?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The price of a product"
+        },
+        {
+          "id": "B",
+          "text": "The number of a payment card"
+        },
+        {
+          "id": "C",
+          "text": "The password of an account"
+        },
+        {
+          "id": "D",
+          "text": "The date of a payment"
+        }
+      ],
+      "answer": "B",
+      "category": "DM74: Catch the typo",
+      "explanation": "It catches typos, but no fraud."
+    },
+    {
+      "id": "dm74-q4",
+      "type": "multiple-choice",
+      "prompt": "Why did ten-digit ISBNs use 11?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A prime catches every swap"
+        },
+        {
+          "id": "B",
+          "text": "Books have 11 parts"
+        },
+        {
+          "id": "C",
+          "text": "It makes the number shorter"
+        },
+        {
+          "id": "D",
+          "text": "It avoids the letter X"
+        }
+      ],
+      "answer": "A",
+      "category": "DM74: Catch the typo",
+      "explanation": "The price was that the check digit could be 10, written as X."
+    },
+    {
+      "id": "dm75-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the inverse of $`a`$ do on a clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It undoes adding $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "It turns the clock backward"
+        },
+        {
+          "id": "C",
+          "text": "It undoes multiplying by $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "It makes $`a`$ negative"
+        }
+      ],
+      "answer": "C",
+      "category": "DM75: Divide on a clock",
+      "explanation": "$`a \\cdot a^{-1} \\equiv 1`$"
+    },
+    {
+      "id": "dm75-q2",
+      "type": "multiple-choice",
+      "prompt": "Which numbers have an inverse modulo 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, 5, 7 and 11"
+        },
+        {
+          "id": "B",
+          "text": "2, 3, 4 and 6"
+        },
+        {
+          "id": "C",
+          "text": "All from 1 to 11"
+        },
+        {
+          "id": "D",
+          "text": "Only 1"
+        }
+      ],
+      "answer": "A",
+      "category": "DM75: Divide on a clock",
+      "explanation": "These are the ones that are coprime to 12."
+    },
+    {
+      "id": "dm75-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find an inverse for huge numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By trying all of them"
+        },
+        {
+          "id": "B",
+          "text": "By splitting them into primes"
+        },
+        {
+          "id": "C",
+          "text": "With a table of all products"
+        },
+        {
+          "id": "D",
+          "text": "With Euclid's algorithm"
+        }
+      ],
+      "answer": "D",
+      "category": "DM75: Divide on a clock",
+      "explanation": "Bézout's $`x`$ is the inverse."
+    },
+    {
+      "id": "dm75-q4",
+      "type": "multiple-choice",
+      "prompt": "$`6x \\equiv 4 \\pmod{10}`$. What may you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide only 6 and 4 by 2"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by the inverse of 6"
+        },
+        {
+          "id": "C",
+          "text": "Say that there's no solution"
+        },
+        {
+          "id": "D",
+          "text": "Divide all three numbers by 2"
+        }
+      ],
+      "answer": "D",
+      "category": "DM75: Divide on a clock",
+      "explanation": "The modulus has to be divided, too, or you lose a solution."
+    },
+    {
+      "id": "dm76-q1",
+      "type": "multiple-choice",
+      "prompt": "When does the Chinese remainder theorem promise a solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the moduli are coprime"
+        },
+        {
+          "id": "B",
+          "text": "If both rests are equal"
+        },
+        {
+          "id": "C",
+          "text": "If the moduli are equal"
+        },
+        {
+          "id": "D",
+          "text": "If both rests are 0"
+        }
+      ],
+      "answer": "A",
+      "category": "DM76: Two clocks at once",
+      "explanation": "Then all pairs of rests are possible, each one exactly once."
+    },
+    {
+      "id": "dm76-q2",
+      "type": "multiple-choice",
+      "prompt": "One solution for the moduli 5 and 7 is 12. What's the next one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "17"
+        },
+        {
+          "id": "B",
+          "text": "47"
+        },
+        {
+          "id": "C",
+          "text": "19"
+        },
+        {
+          "id": "D",
+          "text": "24"
+        }
+      ],
+      "answer": "B",
+      "category": "DM76: Two clocks at once",
+      "explanation": "They repeat every $`5 \\cdot 7 = 35`$."
+    },
+    {
+      "id": "dm76-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do you go in steps of 15 after the clues for 3 and 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "These two rests stay the same"
+        },
+        {
+          "id": "B",
+          "text": "15 is an odd number"
+        },
+        {
+          "id": "C",
+          "text": "The third rest stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It's the average of all three"
+        }
+      ],
+      "answer": "A",
+      "category": "DM76: Two clocks at once",
+      "explanation": "15 is a multiple of both 3 and 5."
+    },
+    {
+      "id": "dm76-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a computer gain from the theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs no memory at all"
+        },
+        {
+          "id": "B",
+          "text": "It never makes rounding errors"
+        },
+        {
+          "id": "C",
+          "text": "It finds large primes at once"
+        },
+        {
+          "id": "D",
+          "text": "It can calculate in small pieces"
+        }
+      ],
+      "answer": "D",
+      "category": "DM76: Two clocks at once",
+      "explanation": "Each rest on its own clock, and then put them together."
+    },
+    {
+      "id": "dm77-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get a huge power quickly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Square again and again"
+        },
+        {
+          "id": "B",
+          "text": "Multiply again and again"
+        },
+        {
+          "id": "C",
+          "text": "Add the exponents up"
+        },
+        {
+          "id": "D",
+          "text": "Guess the last digit"
+        }
+      ],
+      "answer": "A",
+      "category": "DM77: Huge powers, small rests",
+      "explanation": "The binary digits of the exponent say which squares you need."
+    },
+    {
+      "id": "dm77-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do the rests of powers repeat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The powers get smaller again"
+        },
+        {
+          "id": "B",
+          "text": "The exponent is a prime"
+        },
+        {
+          "id": "C",
+          "text": "The calculator rounds them"
+        },
+        {
+          "id": "D",
+          "text": "There are only finitely many rests"
+        }
+      ],
+      "answer": "D",
+      "category": "DM77: Huge powers, small rests",
+      "explanation": "By the pigeonhole principle, one has to come back."
+    },
+    {
+      "id": "dm77-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the order of $`a`$ modulo $`n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The largest rest of a power"
+        },
+        {
+          "id": "B",
+          "text": "The number of digits of $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "The rest of $`a`$ for $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "The first exponent that gives 1"
+        }
+      ],
+      "answer": "D",
+      "category": "DM77: Huge powers, small rests",
+      "explanation": "From there on, the powers start again."
+    },
+    {
+      "id": "dm77-q4",
+      "type": "multiple-choice",
+      "prompt": "The order of $`a`$ is 6. Which exponent gives the same rest as 100?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "16 and no other"
+        }
+      ],
+      "answer": "A",
+      "category": "DM77: Huge powers, small rests",
+      "explanation": "$`100 = 16 \\cdot 6 + 4`$"
+    },
+    {
+      "id": "dm78-q1",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ is a prime that doesn't divide $`a`$. What's the rest of $`a^{p-1}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "$`a`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p - 1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "DM78: Fermat's little theorem",
+      "explanation": "That's Fermat's little theorem."
+    },
+    {
+      "id": "dm78-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the proof do with the rests 1 to $`p - 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add all of them up"
+        },
+        {
+          "id": "B",
+          "text": "Square all of them"
+        },
+        {
+          "id": "C",
+          "text": "Multiply all of them by $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "Sort them by size"
+        }
+      ],
+      "answer": "C",
+      "category": "DM78: Fermat's little theorem",
+      "explanation": "They're only shuffled, so their product stays the same."
+    },
+    {
+      "id": "dm78-q3",
+      "type": "multiple-choice",
+      "prompt": "$`2^{n-1}`$ doesn't leave the rest 1 for an odd $`n`$. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`n`$ is prime"
+        },
+        {
+          "id": "B",
+          "text": "$`n`$ isn't prime"
+        },
+        {
+          "id": "C",
+          "text": "$`n`$ is divisible by 2"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "B",
+      "category": "DM78: Fermat's little theorem",
+      "explanation": "And you know it without a single divisor."
+    },
+    {
+      "id": "dm78-q4",
+      "type": "multiple-choice",
+      "prompt": "What's special about 341?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the largest prime"
+        },
+        {
+          "id": "B",
+          "text": "It passes the test with 2"
+        },
+        {
+          "id": "C",
+          "text": "It has no divisors"
+        },
+        {
+          "id": "D",
+          "text": "It fails every test"
+        }
+      ],
+      "answer": "B",
+      "category": "DM78: Fermat's little theorem",
+      "explanation": "$`2^{340} \\equiv 1`$, although $`341 = 11 \\cdot 31`$."
+    },
+    {
+      "id": "dm79-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\varphi(n)`$ count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The divisors of $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "Numbers up to $`n`$ that are coprime to it"
+        },
+        {
+          "id": "C",
+          "text": "The primes up to $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "The digits of $`n`$ in base 2"
+        }
+      ],
+      "answer": "B",
+      "category": "DM79: Strangers to n",
+      "explanation": "They're also the ones that have an inverse modulo $`n`$."
+    },
+    {
+      "id": "dm79-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's theorem say if $`a`$ and $`n`$ are coprime?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a^{n} \\equiv 1 \\pmod n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\varphi(a) = \\varphi(n)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a \\cdot \\varphi(n) \\equiv 1 \\pmod n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a^{\\varphi(n)} \\equiv 1 \\pmod n`$"
+        }
+      ],
+      "answer": "D",
+      "category": "DM79: Strangers to n",
+      "explanation": "For a prime $`n`$, it's Fermat's little theorem."
+    },
+    {
+      "id": "dm79-q3",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ and $`q`$ are two different primes. What's $`\\varphi(pq)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(p - 1)(q - 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`pq - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p + q - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(p + 1)(q + 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "DM79: Strangers to n",
+      "explanation": "Choose a rest for each of them, and neither may be 0."
+    },
+    {
+      "id": "dm79-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\varphi(n)`$ hard to find for a number with 600 digits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You'd need its primes first"
+        },
+        {
+          "id": "B",
+          "text": "The formula isn't known"
+        },
+        {
+          "id": "C",
+          "text": "It has too many digits to write"
+        },
+        {
+          "id": "D",
+          "text": "It changes all the time"
+        }
+      ],
+      "answer": "A",
+      "category": "DM79: Strangers to n",
+      "explanation": "And nobody knows a quick way to split such a number."
     }
   ]
 }

@@ -41,6 +41,7 @@ import * as sy from './systems.js';
 import * as tr from './trig.js';
 import * as tri from './triangle.js';
 import * as vec from './vectors.js';
+import * as wh from './wholes.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
 import { Expr, HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
@@ -315,15 +316,6 @@ function shorten(e) {
   const [steps, note] = al.cancelSteps(e);
   if (steps.length && !same(steps.at(-1)[1], treeOf(out))) steps.push(['Write it as short as possible.', treeOf(out)]);
   return new Answer(out, { steps, note });
-}
-
-function primeFactors(n) {
-  const v = int(n);
-  const fs = v ? nt.factorize(absBig(v)) : [];
-  if (!fs.length) return num(v);
-  const parts = fs.map(([p, k]) => (k === 1 ? ['num', String(p)] : ['pow', ['num', String(p)], ['num', String(k)]]));
-  const t = parts.length === 1 ? parts[0] : ['mul', ...parts];
-  return v < 0n ? ['neg', t] : t;
 }
 
 function polyDivide(a, b) {
@@ -1743,12 +1735,6 @@ const firstTool = (tool) => (p, k) => explained(tool(expression(p), whole(k)));
 
 // --- whole numbers ----------------------------------------------------------
 
-const fold = (args, step) =>
-  data(args)
-    .map((v) => int(v))
-    .map(absBig)
-    .reduce(step);
-
 function nextPrime(n) {
   let k = int(n) + 1n;
   if (k < 2n) k = 2n;
@@ -1756,19 +1742,38 @@ function nextPrime(n) {
   return k;
 }
 
-function bezout(a, b) {
-  const [g, s, t] = nt.egcd(int(a), int(b));
-  return new Answer(
-    [g, s, t].map((v) => num(v)),
-    { note: `${g} = ${s}*${a} + ${t}*${b}` },
-  );
-}
-
 function remainders(rests, mods) {
   const [a, b] = [rests, mods].map((v) => mx.vector(v).map((n) => int(n)));
   mx.sameLength(a, b);
-  const [x, m] = nt.crt(a, b);
-  return new Answer(num(x), { note: `It repeats every ${m}.` });
+  return explained(wh.clocks(a, b));
+}
+
+const wholeSet = (found) => new SetOf(found.map((v) => (Array.isArray(v) ? v.map((x) => num(x)) : num(v))));
+
+/** A tool for whole numbers. The shape says how its value is written. */
+const wholeTool =
+  (work, shape = '') =>
+  (...ns) => {
+    const [found, ...more] = work(...ns.map((v) => int(v)));
+    if (shape === 'list') return explained([found.map((v) => num(v)), ...more]);
+    if (shape === 'grid') return explained([found.map((row) => row.map((v) => num(v))), ...more]);
+    return explained([shape === 'set' && found[0] !== 'word' ? wholeSet(found) : found, ...more]);
+  };
+
+const folded =
+  (work) =>
+  (...vs) =>
+    explained(work(data(vs).map((v) => int(v))));
+
+function wholePairs(a, b, c) {
+  const [found, ...more] = wh.pairs(int(a), int(b), int(c));
+  return explained([found[0] === 'word' ? found : found.map(([start, go]) => add(num(start), mul(num(go), sym('k')))), ...more]);
+}
+
+function modulo(a, n) {
+  const [x, y] = [expression(a), expression(n)];
+  const left = fromTree(['call', 'mod', treeOf(x), treeOf(y)]);
+  return isInt(x) && isInt(y) && int(n) > 0n ? explained([left, wh.rest(int(a), int(n))[1]]) : left;
 }
 
 function continued(x) {
@@ -2108,12 +2113,12 @@ const RUN = {
     return numberTree(decimal(float(e), n));
   },
   scientific,
-  gcd: (...vs) => fold(vs, gcdBig),
-  lcm: (...vs) => fold(vs, (a, b) => (a && b ? (a / gcdBig(a, b)) * b : 0n)),
-  base: (n, b) => nt.toBase(int(n), int(b)),
+  gcd: folded(wh.common),
+  lcm: folded(wh.multiple),
+  base: wholeTool(wh.digits),
   contfrac: continued,
   expand: (e) => new Answer(expand(expression(e)), { steps: al.expandSteps(e) }),
-  factor: (e) => (isInt(expression(e)) ? primeFactors(e) : new Answer(al.factor(e), { steps: al.factorSteps(e) })),
+  factor: (e) => (isInt(expression(e)) ? explained(wh.factors(int(e))) : new Answer(al.factor(e), { steps: al.factorSteps(e) })),
   together: (e) => al.together(expression(e)),
   subs: (e, ...changes) => {
     expression(e);
@@ -2387,17 +2392,27 @@ const RUN = {
   chisqtable: (m) => explained(hy.connected(mx.check(m).map((row) => numbers([row])))),
   testpower: (gap, sd, n, alpha = LINE) => explained(hy.powerOf(expression(gap), expression(sd), whole(n), expression(alpha))),
   testsize: (gap, sd, sure = num(4, 5), alpha = LINE) => explained(hy.sizeFor(...[gap, sd, sure, alpha].map((v) => expression(v)))),
-  isprime: (n) => nt.isPrime(int(n)),
-  primefactors: primeFactors,
+  isprime: wholeTool(wh.prime),
+  primefactors: wholeTool(wh.factors),
   primes: (a, b) => (b ? nt.primes(int(a), int(b)) : nt.primes(2n, int(a))).map((p) => num(p)),
   nextprime: nextPrime,
-  divisors: (n) => nt.divisors(absBig(int(n))).map((d) => num(d)),
-  mod: (a, n) => fromTree(['call', 'mod', treeOf(expression(a)), treeOf(expression(n))]),
-  powmod: (a, b, n) => nt.powerMod(int(a), int(b), int(n)),
-  modinv: (a, n) => nt.modInverse(int(a), int(n)),
-  bezout,
+  divisors: wholeTool(wh.divisors, 'list'),
+  mod: modulo,
+  powmod: wholeTool(wh.powerRest),
+  modinv: wholeTool(wh.undo),
+  bezout: wholeTool(wh.mix, 'list'),
   crt: remainders,
-  totient: (n) => nt.totient(int(n)),
+  totient: wholeTool(wh.strangers),
+  divisorcount: wholeTool(wh.divisorCount),
+  divisorsum: wholeTool(wh.divisorSum),
+  primecount: wholeTool(wh.primeCount),
+  factpower: wholeTool(wh.inFactorial),
+  goldbach: wholeTool(wh.goldbach, 'set'),
+  congruence: wholeTool(wh.solveRest, 'set'),
+  dioph: wholePairs,
+  timestable: wholeTool(wh.timesTable, 'grid'),
+  luhn: wholeTool(wh.luhn),
+  ean: wholeTool(wh.barcode),
   fibonacci: (n) => nt.fibonacci(int(n)),
   truth: (p) => explained(lo.tableOf(p)),
   equiv: (p, q) => explained(lo.equiv(p, q)),
@@ -2429,7 +2444,7 @@ const RUN = {
   toposort: withNames(rel.toposort, (found, back) => found.map(back)),
   mapping: (pairs, start, goal) =>
     explained(rel.mapping(...[pairsOf(pairs).map((p) => p.map(nameOf)), start, goal].map((v, i) => (i ? [...members(v).keys()] : v)))),
-  order: (a, n) => nt.orderMod(int(a), int(n)),
+  order: wholeTool(wh.cycleLength),
   primroot: (n) => nt.primitiveRoot(int(n)),
   units,
   cycles,

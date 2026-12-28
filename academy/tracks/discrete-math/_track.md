@@ -4,7 +4,7 @@ summary: "The math of separate things: true and false, sets, counting, networks 
 project: puzzles, circuits, stamps, and proofs of your own
 school: Mathematics
 order: 108
-decks: [logic-and-proofs, sets-functions-relations, counting, graphs-and-networks]
+decks: [logic-and-proofs, sets-functions-relations, counting, graphs-and-networks, whole-numbers-and-primes]
 quiz: discrete-math-quiz
 tags: [discrete-math]
 ---
@@ -34,7 +34,9 @@ For counting, `choices` and `orders` write down every case, so you can check a f
 
 A network is a set of lines, such as `{(a, b, 4), (b, c, 1)}`. `route` finds the shortest way in it, `spantree` the cheapest net, and `maxflow` the largest flow, always with the steps. `colors`, `matching` and `planar` also tell you why it can't be done better.
 
-After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endless sets and relations](/decks/generate:sets), [Endless counting](/decks/generate:counting) and [Endless networks](/decks/generate:networks) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs), [Sets, functions and relations](/decks/sets-functions-relations), [Counting](/decks/counting) and [Graphs and networks](/decks/graphs-and-networks), you type your answers.
+For whole numbers, `gcd`, `bezout` and `primefactors` show every line of the work. `powmod`, `modinv`, `congruence` and `crt` calculate on a clock, and `timestable` draws one.
+
+After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endless sets and relations](/decks/generate:sets), [Endless counting](/decks/generate:counting), [Endless networks](/decks/generate:networks) and [Endless whole numbers](/decks/generate:whole-numbers) have new questions on every run. In the decks [Logic and proofs](/decks/logic-and-proofs), [Sets, functions and relations](/decks/sets-functions-relations), [Counting](/decks/counting), [Graphs and networks](/decks/graphs-and-networks) and [Whole numbers and primes](/decks/whole-numbers-and-primes), you type your answers.
 
 ## The path
 
@@ -121,3 +123,24 @@ After each lesson, take its quiz. [Endless logic](/decks/generate:logic), [Endle
 | DM61 | Dots minus lines plus faces is 2 |
 | DM62 | If you're stuck, swap along a zigzag |
 | DM63 | The largest flow is the smallest cut |
+
+### Unit 5: Whole numbers and primes
+
+| Lesson | The new idea |
+|---|---|
+| DM64 | A divisor of two numbers divides every mix of them |
+| DM65 | There's exactly one rest, and it's never negative |
+| DM66 | The last digit is a rest |
+| DM67 | Swap the larger number for the rest |
+| DM68 | The gcd is a mix of the two numbers |
+| DM69 | It's enough to try up to the root |
+| DM70 | Every number has one list of primes |
+| DM71 | Choose the exponents, and you have all divisors |
+| DM72 | About 1 number in ln(n) is prime |
+| DM73 | Swap a number for its rest at any time |
+| DM74 | One more digit catches your typos |
+| DM75 | Coprime numbers can be undone |
+| DM76 | Two rests are as good as the number |
+| DM77 | Square and multiply, and the rests go in circles |
+| DM78 | For a prime p, the power p - 1 always gives 1 |
+| DM79 | Count the coprime numbers, and you have the exponent |

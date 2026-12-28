@@ -93,6 +93,7 @@ TOPICS = (
     Topic("sets", "Endless sets and relations", "Members and subsets, unions and Venn diagrams, counting without doubles, kinds of functions, equivalence, orders, shortcuts, and sets that never end.", "math"),
     Topic("counting", "Endless counting", "Codes and orders, teams and ways through a city, stars and bars, pigeonholes, wrong hats, groups, rules that go one step back, coins, and brackets that match.", "math"),
     Topic("networks", "Endless networks", "Dots and lines with a drawing: degrees, steps, bridges, drawing in one stroke, trees, cheapest nets, shortest ways, colors, pairs, flows, and faces without crossings.", "math"),
+    Topic("whole-numbers", "Endless whole numbers", "Rests, bases, gcd and lcm, whole solutions, primes and divisors, check digits, inverses, two clocks at once, huge powers, Fermat and Euler.", "math"),
 )
 
 
@@ -8928,6 +8929,336 @@ def _net_room(rng: Rng) -> Made:
     return _sure(f"How many lines can a network with {n} dots have at most, if you can draw it without crossings?", right, [n * (n - 1) // 2, 3 * n, 2 * n - 4, right + 1], f"Each face has at least 3 lines around it: {_f(f'3 {DOT} {n} - 6 = {right}')}.")
 
 
+WEEK = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+BMOD, GCD, PHI, EQUIV = "\\bmod", "\\gcd", "\\varphi", "\\equiv"
+MIDDLE_PRIMES = (7, 11, 13, 17, 19, 23)
+
+
+def _rest_is(ask: str, right: int, wrong: Iterable[int], why: str) -> Made:
+    """A question with a whole number from 0 up as its answer."""
+    return _length(ask, right, [w for w in _without(wrong, right) if w >= 0], why)
+
+
+def _same_rest(a, b, n: int) -> str:
+    return f"{a} \\equiv {b} \\pmod{{{n}}}"
+
+
+def _primes_of(n: int) -> list[tuple[int, int]]:
+    """The primes of a number, each with its exponent."""
+    found, p = [], 2
+    while n > 1:
+        k = 0
+        while n % p == 0:
+            n, k = n // p, k + 1
+        if k:
+            found.append((p, k))
+        p += 1
+    return found
+
+
+def _in_primes(n: int) -> str:
+    return f" {DOT} ".join(str(p) if k == 1 else f"{p}^{k}" for p, k in _primes_of(n))
+
+
+def _cycle(a: int, n: int) -> list[int]:
+    """The rests of a, a^2, a^3 and so on, until they start again."""
+    row, now = [a % n], a * a % n
+    while now != row[0]:
+        row.append(now)
+        now = now * a % n
+    return row
+
+
+def _two_with_gcd(rng: Rng, low: int, high: int, most: int) -> tuple[int, int, int]:
+    """Two numbers, the larger one first, neither of them a multiple of the other, and their gcd."""
+    g, p, q = rng.int(low, high), rng.int(2, most), rng.int(2, most)
+    if p == q or math.gcd(p, q) > 1:
+        return _two_with_gcd(rng, low, high, most)
+    return g * max(p, q), g * min(p, q), g
+
+
+def _whl_rest(rng: Rng) -> Made:
+    n, q = rng.int(6, 19), rng.int(4, 30)
+    r = rng.int(0, n - 1)
+    a = q * n + r
+    return _rest_is(f"What rest does {a} leave when you divide it by {n}?", r, [q, n - r, r + n, a % 10, r + 2, r - 1], f"{_f(f'{a} = {q} {DOT} {n} + {r}')}")
+
+
+def _whl_below(rng: Rng) -> Made:
+    n, a = rng.int(4, 12), rng.int(5, 70)
+    if a % n == 0:
+        return _whl_below(rng)
+    r = -a % n
+    k = (a + r) // n
+    return _rest_is(f"What's {_f(f'-{a} {BMOD} {n}')}?", r, [a % n, n + r, a // n, n], f"The rest is never negative, so go down to the next multiple: {_f(f'-{a} = -{k} {DOT} {n} + {r}')}.")
+
+
+def _whl_day(rng: Rng) -> Made:
+    d, days = rng.int(0, 6), rng.int(20, 400)
+    r = days % 7
+    names = [WEEK[(d + r + i) % 7] for i in (0, 1, 6, 2, 5)]
+    why = f"The days repeat every 7, and {_f(f'{days} = {days // 7} {DOT} 7 + {r}')}. " + (f"So it's {r} day{'s' if r > 1 else ''} later in the week." if r else "So it's the same day.")
+    return {"prompt": f"Today is {WEEK[d]}. Which day is it in {days} days?", "right": names[0], "wrong": names[1:], "why": why}
+
+
+def _whl_digit(rng: Rng) -> Made:
+    digits = [rng.int(1, 9), rng.int(0, 9), rng.int(0, 9)]
+    place, s = rng.int(1, 3), sum(digits)
+    if s % 9 == 0:
+        return _whl_digit(rng)
+    right = -s % 9
+    shown = "".join(map(str, digits[:place])) + "?" + "".join(map(str, digits[place:]))
+    return _rest_is(f"In {shown}, one digit is missing. Which one is it, if the number is divisible by 9?", right, [s % 9, right + 1, right - 1, right + 3, 0], f"The other digits add up to {s}, and the next multiple of 9 is {s + right}.")
+
+
+def _whl_smaller(rng: Rng) -> Made:
+    n, k = rng.int(3, 9), rng.int(2, 6)
+    big = n * k
+    r = rng.int(n, big - 1)
+    right = r % n
+    return _rest_is(f"A number leaves the rest {r} when you divide it by {big}. What rest does it leave for {n}?", right, [r, r // n, n - right, k, right + 1], f"{big} is a multiple of {n}, so only the {r} counts: {_f(f'{r} = {r // n} {DOT} {n} + {right}')}.")
+
+
+def _in_base(v: int, b: int) -> list[int]:
+    return [*(_in_base(v // b, b) if v >= b else []), v % b]
+
+
+def _whl_from(rng: Rng) -> Made:
+    b = rng.pick((2, 2, 2, 3, 5, 6, 7, 8))
+    v = rng.int(17, 100) if b == 2 else rng.int(b * b, min(b ** 3 - 1, 300))
+    digits = _in_base(v, b)
+    places = [f"{d} {DOT} {b ** (len(digits) - 1 - i)}" for i, d in enumerate(digits) if d]
+    turned = sum(d * b ** i for i, d in enumerate(digits))
+    said = f"{''.join(map(str, digits))}_{b}"
+    return _rest_is(f"What's {_f(said)} in base 10?", v, [turned, v + b, v - b, v - 1, 2 * v], f"The places are worth 1, {b}, {b * b} and so on: {_f(' + '.join(places) + f' = {v}')}.")
+
+
+def _whl_to(rng: Rng) -> Made:
+    b = rng.pick((2, 2, 2, 3, 4, 5, 8))
+    v = rng.int(9, 63) if b == 2 else rng.int(b * b, min(b ** 3 - 1, 300))
+    digits = _in_base(v, b)
+    right, more, less, next_place = (int("".join(map(str, _in_base(n, b)))) for n in (v, v + 1, v - 1, v + b))
+    turned = int("".join(map(str, digits[::-1])))
+    return _rest_is(f"Write {v} in base {b}.", right, [turned, more, next_place, less], f"Divide by {b} again and again. The rests are {', '.join(map(str, digits[::-1]))}, and you read them from the last one to the first one.")
+
+
+def _whl_hex(rng: Rng) -> Made:
+    v = rng.int(26, 255)
+    one, two = v // 16, v % 16
+    if one < 10 and two < 10:
+        return _whl_hex(rng)
+    named = [f"{'ABCDEF'[d - 10]} is {d}" for d in dict.fromkeys((one, two)) if d > 9]
+    said = f"\\text{{{v:X}}}_{{16}}"
+    return _rest_is(f"What's {_f(said)} in base 10?", v, [10 * one + two, 16 * two + one, one + two, v + 16, v - 16], f"{' and '.join(named)}, so it's {_f(f'{one} {DOT} 16 + {two} = {v}')}.")
+
+
+def _whl_gcd(rng: Rng) -> Made:
+    a, b, g = _two_with_gcd(rng, 2, 15, 12)
+    rests, one, two = [], a, b
+    while two:
+        one, two = two, one % two
+        rests.append(two)
+    return _rest_is(f"What's {_f(f'{GCD}({a}, {b})')}?", g, [2 * g, 3 * g, a - b, 1, g // 2 if g % 2 == 0 else g + 2, a // g], f"Divide, and go on with the rest. The rests are {', '.join(map(str, rests))}, and the last divisor is {g}.")
+
+
+def _whl_lcm(rng: Rng) -> Made:
+    a, b, g = _two_with_gcd(rng, 2, 8, 9)
+    right = a * b // g
+    return _rest_is(f"One lamp blinks every {a} seconds, and another one every {b} seconds. Both blink now. After how many seconds do they blink together again?", right, [a * b, a + b, g, 2 * right, right - a], f"The gcd is {g}, so the lcm is {_f(_over_text(f'{a} {DOT} {b}', g) + f' = {right}')}.")
+
+
+def _whl_other(rng: Rng) -> Made:
+    a, b, g = _two_with_gcd(rng, 2, 9, 9)
+    if rng.int(0, 1):
+        a, b = b, a
+    m = a * b // g
+    return _rest_is(f"Two numbers have the gcd {g} and the lcm {m}. One of them is {a}. What's the other one?", b, [m // a, m // g, b + g, 2 * b, a + g], f"gcd times lcm is the product of both numbers: {_f(_over_text(f'{g} {DOT} {m}', a) + f' = {b}')}.")
+
+
+def _whl_mix(rng: Rng) -> Made:
+    a, b = rng.int(3, 13), rng.int(4, 13)
+    if a == b or math.gcd(a, b) > 1:
+        return _whl_mix(rng)
+    x = pow(a, -1, b)
+    m = (a * x - 1) // b
+    return _rest_is(f"{_f(f'{a}x + {b}y = 1')} has solutions in whole numbers. What's the smallest {_f('x')} from 0 up?", x, [b - x, m, x + b, a - m, x + 1], f"{_f(f'{a} {DOT} {x} = {a * x} = {m} {DOT} {b} + 1')}, so {_f(f'y = {-m}')}.")
+
+
+def _whl_pay(rng: Rng) -> Made:
+    a, b = rng.int(2, 7), rng.int(5, 11)
+    s = rng.int(30, 110)
+    if a >= b or math.gcd(a, b) > 1 or s < a * b:
+        return _whl_pay(rng)
+    ways = [y for y in range(s // b + 1) if (s - b * y) % a == 0]
+    right = len(ways)
+    return _rest_is(f"You have many coins of {a} and of {b}. In how many ways can you pay exactly {s}? You may use only one kind.", right, [right + 1, right - 1, s // (a + b), s // b, 0], f"The number of coins of {b} can be {_listed_or(ways)}. From one way to the next, {a} coins of {b} take the place of {b} coins of {a}.")
+
+
+def _listed_or(values: list[int]) -> str:
+    return " or ".join([*([", ".join(map(str, values[:-1]))] if values[1:] else []), str(values[-1])])
+
+
+def _is_prime(n: int) -> bool:
+    return n > 1 and all(n % d for d in range(2, n) if d * d <= n)
+
+
+def _whl_prime(rng: Rng) -> Made:
+    odd = [n for n in range(49, 250) if n % 2 and n % 3 and n % 5]
+    right = rng.pick([n for n in odd if _is_prime(n)])
+    wrong = rng.shuffled([n for n in odd if not _is_prime(n)])[:3]
+    said = ", ".join(_f(f"{n} = {_in_primes(n)}") for n in wrong)
+    return {"prompt": "Which of these numbers is a prime?", "right": str(right), "wrong": [str(n) for n in wrong], "why": f"The others can be split: {said}."}
+
+
+def _whl_largest(rng: Rng) -> Made:
+    i = rng.int(0, 5)
+    p = MIDDLE_PRIMES[i]
+    n = 2 ** rng.int(1, 3) * 3 ** rng.int(0, 2) * p
+    return _rest_is(f"What's the largest prime that divides {n}?", p, [MIDDLE_PRIMES[(i + 1) % 6], 3, MIDDLE_PRIMES[(i + 2) % 6], n // p, 2 * p], f"{_f(f'{n} = {_in_primes(n)}')}")
+
+
+def _whl_exponent(rng: Rng) -> Made:
+    p = rng.pick((2, 2, 3, 5))
+    k = rng.int(2, {2: 6, 3: 4, 5: 3}[p])
+    m = rng.pick((1, 7, 11, 13))
+    n = p ** k * m
+    return _rest_is(f"You write {n} as a product of primes. How often is {p} in it?", k, [k + 1, k - 1, k + 2, p * k, p], f"{_f(f'{n} = {_in_primes(n)}')}")
+
+
+def _whl_divisors(rng: Rng) -> Made:
+    n = 2 ** rng.int(1, 4) * 3 ** rng.int(0, 2) * rng.pick((1, 5, 7))
+    powers = [k for _, k in _primes_of(n)]
+    right = math.prod(k + 1 for k in powers)
+    said = f" {DOT} ".join(f"({k} + 1)" for k in powers)
+    return _rest_is(f"How many positive divisors does {n} have?", right, [sum(powers), right - 1, right - 2, right + 2, 2 * right], f"{_f(f'{n} = {_in_primes(n)}')}, so it's {_f(f'{said} = {right}')}.")
+
+
+def _whl_sum(rng: Rng) -> Made:
+    n = rng.int(6, 60)
+    if _is_prime(n):
+        return _whl_sum(rng)
+    found = [d for d in range(1, n + 1) if n % d == 0]
+    right = sum(found)
+    return _rest_is(f"What do all positive divisors of {n} add up to, with {n} itself?", right, [right - n, right - 1, right + n, n + 1, 2 * n], f"The divisors are {', '.join(map(str, found))}.")
+
+
+def _whl_square(rng: Rng) -> Made:
+    s, k = rng.pick((2, 3, 5, 6, 7, 10, 14, 15)), rng.int(2, 6)
+    n = s * k * k
+    return _rest_is(f"What's the smallest positive number that you can multiply {n} by to get a square?", s, [n, k, s * k, 2 * s, s + 2], f"{_f(f'{n} = {_in_primes(n)}')}, and all the exponents have to be even. {_f(f'{n} {DOT} {s} = {s * k}^2')}")
+
+
+def _whl_zeros(rng: Rng) -> Made:
+    n = rng.int(10, 140)
+    one, two, three = n // 5, n // 25, n // 125
+    right = one + two + three
+    why = f"There are more than enough factors 2, so count the fives. {one} of the numbers up to {n} are divisible by 5"
+    why += f", {two} of them by 25" if two else ""
+    why += f", and {three} by 125" if three else ""
+    return _rest_is(f"In how many zeros does {_f(f'{n}!')} end?", right, [one, n // 10, right + 1, right - 1, right + 2], why + (". Each power of 5 brings one more." if two else "."))
+
+
+def _whl_product(rng: Rng) -> Made:
+    a, b, n = rng.int(20, 99), rng.int(20, 99), rng.int(5, 13)
+    r, s = a % n, b % n
+    if r < 2 or s < 2:
+        return _whl_product(rng)
+    right = r * s % n
+    return _rest_is(f"What rest does {_f(f'{a} {DOT} {b}')} leave for {n}?", right, [(r + s) % n, r * s, n - right, right + 1, right - 1], f"The rests of the two numbers are {r} and {s}. {_f(f'{r} {DOT} {s} = {r * s} = {r * s // n} {DOT} {n} + {right}')}")
+
+
+def _whl_power(rng: Rng) -> Made:
+    a, n, e = rng.int(2, 9), rng.int(5, 13), rng.int(20, 200)
+    if math.gcd(a, n) > 1 or a % n == 1:
+        return _whl_power(rng)
+    row = _cycle(a, n)
+    k = len(row)
+    right = row[(e - 1) % k]
+    return _rest_is(f"What rest does {_f(f'{a}^{{{e}}}')} leave for {n}?", right, [row[e % k], row[(e + 1) % k], n - right, row[(e - 2) % k], 0, right + 1], _around(row, e))
+
+
+def _around(row: list[int], e: int) -> str:
+    k = len(row)
+    r = e % k
+    where = f"so it's number {r} in this row" if r else "so it's the last one in this row"
+    return f"The powers leave the rests {', '.join(map(str, row))}, and then it starts again. {_f(f'{e} = {e // k} {DOT} {k} + {r}')}, {where}."
+
+
+def _whl_last(rng: Rng) -> Made:
+    a, e = rng.int(2, 19), rng.int(20, 2030)
+    if a % 10 in (0, 1, 5, 6):
+        return _whl_last(rng)
+    row = _cycle(a, 10)
+    k = len(row)
+    right = row[(e - 1) % k]
+    others = [d for d in (1, 3, 7, 9) if d != right] if a % 2 else [d for d in (2, 4, 6, 8) if d != right]
+    return _rest_is(f"What's the last digit of {_f(f'{a}^{{{e}}}')}?", right, others, _around(row, e))
+
+
+def _whl_inverse(rng: Rng) -> Made:
+    n, a = rng.int(5, 20), rng.int(2, 19)
+    if a >= n or math.gcd(a, n) > 1:
+        return _whl_inverse(rng)
+    x = pow(a, -1, n)
+    return _rest_is(f"What's the inverse of {a} modulo {n}? Take the one from 1 to {n - 1}.", x, [n - x, n - a, a, x + 1, x - 1], f"{_f(f'{a} {DOT} {x} = {a * x} = {a * x // n} {DOT} {n} + 1')}")
+
+
+def _whl_solve(rng: Rng) -> Made:
+    n, a, b = rng.int(5, 15), rng.int(2, 12), rng.int(2, 14)
+    if a >= n or b >= n or math.gcd(a, n) > 1:
+        return _whl_solve(rng)
+    undo = pow(a, -1, n)
+    x = undo * b % n
+    return _rest_is(f"{_f(_same_rest(f'{a}x', b, n))}. What's the smallest {_f('x')} from 0 up?", x, [undo, a * b % n, n - x, x + 1, b], f"The inverse of {a} is {undo}, so {_f(f'x {EQUIV} {undo} {DOT} {b} = {undo * b} = {undo * b // n} {DOT} {n} + {x}')}.")
+
+
+def _whl_many(rng: Rng) -> Made:
+    d, m, some = rng.int(2, 6), rng.int(2, 6), rng.int(0, 3)
+    k, j = rng.int(1, m), rng.int(0, m - 1)
+    if math.gcd(k, m) > 1:
+        return _whl_many(rng)
+    a, n = d * k, d * m
+    b = d * j + (0 if some else rng.int(1, d - 1))
+    why = f"{_f(f'{GCD}({a}, {n}) = {d}')}, and {d} " + (f"divides {b}." if some else f"doesn't divide {b}, so there are none.")
+    return _rest_is(f"How many solutions does {_f(_same_rest(f'{a}x', b, n))} have among 0 to {n - 1}?", d if some else 0, [1, 0, d, m, d + 1, k], why)
+
+
+def _whl_clocks(rng: Rng) -> Made:
+    m, n = rng.int(3, 8), rng.int(4, 11)
+    if m >= n or math.gcd(m, n) > 1:
+        return _whl_clocks(rng)
+    x = rng.int(n, m * n - 1)
+    r, s = x % m, x % n
+    row = ", ".join(map(str, range(s, x + 1, n)))
+    return _rest_is(f"{_f(_same_rest('x', r, m))} and {_f(_same_rest('x', s, n))}. What's the smallest {_f('x')} from 0 up?", x, [x + m, x - m, x + n, r * s, m * n - x], f"Go on from {s} in steps of {n} until the rest for {m} is {r}: {row}.")
+
+
+def _whl_check(rng: Rng) -> Made:
+    digits = [rng.int(1, 9), *(rng.int(0, 9) for _ in range(11))]
+    s = sum(d * (3 if i % 2 else 1) for i, d in enumerate(digits))
+    right = -s % 10
+    return _rest_is(f"The first 12 digits of a bar code are {''.join(map(str, digits))}. From the left, they count 1, 3, 1, 3 and so on. What's the check digit?", right, [s % 10, (right + 5) % 10, (right + 1) % 10, (right + 9) % 10], f"With their factors, the digits add up to {s}, and {_f(f'{s} + {right} = {s + right}')} ends in 0.")
+
+
+def _whl_fermat(rng: Rng) -> Made:
+    p, a, q, j = rng.pick(MIDDLE_PRIMES), rng.int(2, 9), rng.int(2, 20), rng.int(1, 3)
+    if a >= p:
+        return _whl_fermat(rng)
+    e = q * (p - 1) + j
+    right = a ** j % p
+    return _rest_is(f"{p} is a prime. What rest does {_f(f'{a}^{{{e}}}')} leave for {p}?", right, [1, a * right % p, p - right, a, j, right + 1], f"By Fermat, {_f(f'{a}^{{{p - 1}}}')} leaves the rest 1, and {_f(f'{e} = {q} {DOT} {p - 1} + {j}')}. So only {_f(f'{a}^{j} = {a ** j}')} counts.")
+
+
+def _whl_phi(rng: Rng) -> Made:
+    n = rng.int(10, 99)
+    primes = [p for p, _ in _primes_of(n)]
+    right = n
+    for p in primes:
+        right = right // p * (p - 1)
+    why = f"{n} is a prime, so everything below it is coprime to it." if primes == [n] else f"{_f(f'{n} = {_in_primes(n)}')}, so it's {_f(f' {DOT} '.join([str(n), *(_over_text(p - 1, p) for p in primes)]))}."
+    return _rest_is(f"What's {_f(f'{PHI}({n})')}, the number of numbers from 1 to {n} that are coprime to {n}?", right, [n - 1, right + 2, right - 2, n - right, n // 2], why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -9901,6 +10232,36 @@ KINDS: dict[str, Kind] = {
     "net-flow": Kind("networks", "Lengths, limits and faces", "advanced", _net_flow),
     "net-faces": Kind("networks", "Lengths, limits and faces", "entry", _net_faces),
     "net-room": Kind("networks", "Lengths, limits and faces", "intermediate", _net_room),
+    "whl-rest": Kind("whole-numbers", "Divisors and rests", "entry", _whl_rest),
+    "whl-below": Kind("whole-numbers", "Divisors and rests", "entry", _whl_below),
+    "whl-day": Kind("whole-numbers", "Divisors and rests", "entry", _whl_day, typed=False),
+    "whl-digit": Kind("whole-numbers", "Divisors and rests", "intermediate", _whl_digit),
+    "whl-smaller": Kind("whole-numbers", "Divisors and rests", "intermediate", _whl_smaller),
+    "whl-from": Kind("whole-numbers", "Bases", "entry", _whl_from),
+    "whl-to": Kind("whole-numbers", "Bases", "entry", _whl_to),
+    "whl-hex": Kind("whole-numbers", "Bases", "intermediate", _whl_hex),
+    "whl-gcd": Kind("whole-numbers", "Euclid", "entry", _whl_gcd),
+    "whl-lcm": Kind("whole-numbers", "Euclid", "entry", _whl_lcm),
+    "whl-other": Kind("whole-numbers", "Euclid", "intermediate", _whl_other),
+    "whl-mix": Kind("whole-numbers", "Euclid", "intermediate", _whl_mix),
+    "whl-pay": Kind("whole-numbers", "Euclid", "advanced", _whl_pay),
+    "whl-prime": Kind("whole-numbers", "Primes and divisors", "entry", _whl_prime, typed=False),
+    "whl-largest": Kind("whole-numbers", "Primes and divisors", "entry", _whl_largest),
+    "whl-exponent": Kind("whole-numbers", "Primes and divisors", "entry", _whl_exponent),
+    "whl-divisors": Kind("whole-numbers", "Primes and divisors", "intermediate", _whl_divisors),
+    "whl-sum": Kind("whole-numbers", "Primes and divisors", "intermediate", _whl_sum),
+    "whl-square": Kind("whole-numbers", "Primes and divisors", "intermediate", _whl_square),
+    "whl-zeros": Kind("whole-numbers", "Primes and divisors", "advanced", _whl_zeros),
+    "whl-product": Kind("whole-numbers", "Around the clock", "entry", _whl_product),
+    "whl-power": Kind("whole-numbers", "Around the clock", "intermediate", _whl_power),
+    "whl-last": Kind("whole-numbers", "Around the clock", "intermediate", _whl_last),
+    "whl-inverse": Kind("whole-numbers", "Around the clock", "intermediate", _whl_inverse),
+    "whl-solve": Kind("whole-numbers", "Around the clock", "intermediate", _whl_solve),
+    "whl-many": Kind("whole-numbers", "Around the clock", "advanced", _whl_many),
+    "whl-clocks": Kind("whole-numbers", "Around the clock", "intermediate", _whl_clocks),
+    "whl-check": Kind("whole-numbers", "Around the clock", "intermediate", _whl_check),
+    "whl-fermat": Kind("whole-numbers", "Around the clock", "advanced", _whl_fermat),
+    "whl-phi": Kind("whole-numbers", "Around the clock", "intermediate", _whl_phi),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

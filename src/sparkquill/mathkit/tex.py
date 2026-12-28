@@ -41,6 +41,10 @@ NAMED = ("sin", "cos", "tan", "sec", "csc", "cot", "sinh", "cosh", "tanh", "arcs
 UNDER = ("lim", "max", "min", "sup", "inf", "gcd", "det", "Pr")
 SPACES = {",": "0.1667em", ":": "0.2222em", ";": "0.2778em", "!": "-0.1667em", " ": "0.25em", "quad": "1em", "qquad": "2em"}
 ACCENTS = {"vec": "→", "hat": "^", "bar": "¯", "tilde": "~", "dot": "˙", "ddot": "¨", "overline": "¯", "underline": "_", "overrightarrow": "→", "overleftrightarrow": "↔"}
+#: What \not makes of the sign after it.
+CROSSED = {
+    "=": "≠", "<": "≮", ">": "≯", "\\equiv": "≢", "\\mid": "∤", "\\in": "∉", "\\subset": "⊄", "\\subseteq": "⊈", "\\sim": "≁", "\\approx": "≉", "\\cong": "≇", "\\parallel": "∦",
+}
 FENCES = {"(": "(", ")": ")", "[": "[", "]": "]", "|": "|", ".": "", "\\{": "{", "\\}": "}", "\\|": "‖", "\\langle": "⟨", "\\rangle": "⟩",
           "\\lfloor": "⌊", "\\rfloor": "⌋", "\\lceil": "⌈", "\\rceil": "⌉", "/": "/", "\\lbrace": "{", "\\rbrace": "}", "\\vert": "|"}
 DOUBLE = {"R": "ℝ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "C": "ℂ", "P": "ℙ", "F": "𝔽", "E": "𝔼", "H": "ℍ"}
@@ -304,6 +308,11 @@ class _Tex:
             return _mo(FENCES["\\" + name], stretchy="false")
         if name == "|":
             return _mo("‖", stretchy="false")
+        if name == "not":
+            sign = self.take()
+            if sign not in CROSSED:
+                raise self.fail("\\not needs a sign after it that can be crossed out.", f"Use one of {', '.join(CROSSED)}.")
+            return _mo(CROSSED[sign])
         if name == "begin":
             return self.table()
         if name == "right":

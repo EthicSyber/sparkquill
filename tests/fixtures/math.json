@@ -53,7 +53,22 @@
       "result": {
         "typed": "\\operatorname{gcd}\\left(84, 36\\right)",
         "text": "12",
-        "tex": "12"
+        "tex": "12",
+        "steps": [
+          {
+            "say": "Divide 84 by 36. The rest is 12.",
+            "text": "84 = 2*36 + 12",
+            "tex": "84 = 2 \\cdot 36 + 12"
+          },
+          {
+            "say": "Divide 36 by 12. Nothing is left over.",
+            "text": "36 = 3*12",
+            "tex": "36 = 3 \\cdot 12"
+          },
+          {
+            "say": "The last number you divided by is the largest one that divides both 84 and 36: 12."
+          }
+        ]
       }
     },
     {
@@ -61,7 +76,19 @@
       "result": {
         "typed": "\\operatorname{lcm}\\left(4, 6, 10\\right)",
         "text": "60",
-        "tex": "60"
+        "tex": "60",
+        "steps": [
+          {
+            "say": "4 and 6 share 2, so divide their product by it.",
+            "text": "4*6/2 = 12",
+            "tex": "\\frac{4 \\cdot 6}{2} = 12"
+          },
+          {
+            "say": "12 and 10 share 2, so divide their product by it.",
+            "text": "12*10/2 = 60",
+            "tex": "\\frac{12 \\cdot 10}{2} = 60"
+          }
+        ]
       }
     },
     {
@@ -69,7 +96,22 @@
       "result": {
         "typed": "\\operatorname{base}\\left(255, 16\\right)",
         "text": "FF",
-        "tex": "\\text{FF}"
+        "tex": "\\text{FF}",
+        "steps": [
+          {
+            "say": "Divide 255 by 16. The rest is 15, and that is the digit F.",
+            "text": "255 = 15*16 + 15",
+            "tex": "255 = 15 \\cdot 16 + 15"
+          },
+          {
+            "say": "Divide 15 by 16. The rest is 15, and that is the digit F.",
+            "text": "15 = 0*16 + 15",
+            "tex": "15 = 0 \\cdot 16 + 15"
+          },
+          {
+            "say": "Read the rests from the last one to the first one: FF."
+          }
+        ]
       }
     },
     {
@@ -8047,7 +8089,12 @@
       "result": {
         "typed": "\\operatorname{isprime}\\left(2^{31} - 1\\right)",
         "text": "true",
-        "tex": "\\text{true}"
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "A test with powers is certain for numbers of this size. It says that nothing divides it."
+          }
+        ]
       }
     },
     {
@@ -8055,7 +8102,27 @@
       "result": {
         "typed": "\\operatorname{primefactors}\\left(5040\\right)",
         "text": "2^4*3^2*5*7",
-        "tex": "2^{4} \\cdot 3^{2} \\cdot 5 \\cdot 7"
+        "tex": "2^{4} \\cdot 3^{2} \\cdot 5 \\cdot 7",
+        "steps": [
+          {
+            "say": "Divide 5040 by 2 as often as it works: 4 times.",
+            "text": "5040 = 2^4*315",
+            "tex": "5040 = 2^{4} \\cdot 315"
+          },
+          {
+            "say": "Divide 315 by 3 as often as it works: twice.",
+            "text": "315 = 3^2*35",
+            "tex": "315 = 3^{2} \\cdot 35"
+          },
+          {
+            "say": "Divide 35 by 5 as often as it works: once.",
+            "text": "35 = 5*7",
+            "tex": "35 = 5 \\cdot 7"
+          },
+          {
+            "say": "7 is prime."
+          }
+        ]
       }
     },
     {
@@ -8079,7 +8146,20 @@
       "result": {
         "typed": "\\operatorname{divisors}\\left(60\\right)",
         "text": "[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60]",
-        "tex": "\\left[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\\right]"
+        "tex": "\\left[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60\\right]",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "60 = 2^2*3*5",
+            "tex": "60 = 2^{2} \\cdot 3 \\cdot 5"
+          },
+          {
+            "say": "A divisor takes each prime from 0 times up to as often as it's there. That's one choice more than the exponent.",
+            "text": "3*2*2 = 12",
+            "tex": "3 \\cdot 2 \\cdot 2 = 12"
+          }
+        ],
+        "note": "There are 12."
       }
     },
     {
@@ -8087,7 +8167,14 @@
       "result": {
         "typed": "\\operatorname{mod}\\left(-7, 5\\right)",
         "text": "3",
-        "tex": "3"
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Look for the largest multiple of 5 that isn't above -7.",
+            "text": "-7 = (-2)*5 + 3",
+            "tex": "-7 = \\left(-2\\right) \\cdot 5 + 3"
+          }
+        ]
       }
     },
     {
@@ -8095,7 +8182,69 @@
       "result": {
         "typed": "\\operatorname{powmod}\\left(7, 128, 13\\right)",
         "text": "3",
-        "tex": "3"
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Square again and again, starting with 7, and keep only the rest after dividing by 13. The table has a^1, a^2, a^4 and so on."
+          },
+          {
+            "say": "Write the exponent as a sum of powers of 2.",
+            "text": "128",
+            "tex": "128"
+          },
+          {
+            "say": "It's one of them, so the rest is 3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest",
+            "Needed"
+          ],
+          "rows": [
+            [
+              "1",
+              "7",
+              ""
+            ],
+            [
+              "2",
+              "10",
+              ""
+            ],
+            [
+              "4",
+              "9",
+              ""
+            ],
+            [
+              "8",
+              "3",
+              ""
+            ],
+            [
+              "16",
+              "9",
+              ""
+            ],
+            [
+              "32",
+              "3",
+              ""
+            ],
+            [
+              "64",
+              "9",
+              ""
+            ],
+            [
+              "128",
+              "3",
+              "yes"
+            ]
+          ]
+        }
       }
     },
     {
@@ -8103,7 +8252,33 @@
       "result": {
         "typed": "\\operatorname{modinv}\\left(3, 26\\right)",
         "text": "9",
-        "tex": "9"
+        "tex": "9",
+        "steps": [
+          {
+            "say": "Divide 26 by 3. The rest is 2.",
+            "text": "26 = 8*3 + 2",
+            "tex": "26 = 8 \\cdot 3 + 2"
+          },
+          {
+            "say": "Divide 3 by 2. The rest is 1.",
+            "text": "3 = 1*2 + 1",
+            "tex": "3 = 1 \\cdot 2 + 1"
+          },
+          {
+            "say": "Divide 2 by 1. Nothing is left over.",
+            "text": "2 = 2*1",
+            "tex": "2 = 2 \\cdot 1"
+          },
+          {
+            "say": "Go back through these lines, and you get 1 as a mix of both numbers.",
+            "text": "1 = 9*3 - 1*26",
+            "tex": "1 = 9 \\cdot 3 - 1 \\cdot 26"
+          },
+          {
+            "say": "The multiple of 26 doesn't count, so 9 undoes it."
+          }
+        ],
+        "note": "3*9 = 27 = 1*26 + 1"
       }
     },
     {
@@ -8112,7 +8287,83 @@
         "typed": "\\operatorname{bezout}\\left(240, 46\\right)",
         "text": "[2, -9, 47]",
         "tex": "\\left[2, -9, 47\\right]",
-        "note": "2 = -9*240 + 47*46"
+        "steps": [
+          {
+            "say": "Take 5 times the row of 46 away from the row of 240.",
+            "text": "240 = 5*46 + 10",
+            "tex": "240 = 5 \\cdot 46 + 10"
+          },
+          {
+            "say": "Take 4 times the row of 10 away from the row of 46.",
+            "text": "46 = 4*10 + 6",
+            "tex": "46 = 4 \\cdot 10 + 6"
+          },
+          {
+            "say": "Take the row of 6 away from the row of 10.",
+            "text": "10 = 1*6 + 4",
+            "tex": "10 = 1 \\cdot 6 + 4"
+          },
+          {
+            "say": "Take the row of 4 away from the row of 6.",
+            "text": "6 = 1*4 + 2",
+            "tex": "6 = 1 \\cdot 4 + 2"
+          },
+          {
+            "say": "Take 2 times the row of 2 away from the row of 4.",
+            "text": "4 = 2*2",
+            "tex": "4 = 2 \\cdot 2"
+          },
+          {
+            "say": "The row above the 0 has the answer.",
+            "text": "2 = (-9)*240 + 47*46",
+            "tex": "2 = \\left(-9\\right) \\cdot 240 + 47 \\cdot 46"
+          }
+        ],
+        "note": "2 = -9*240 + 47*46",
+        "table": {
+          "head": [
+            "Number",
+            "times 240",
+            "times 46"
+          ],
+          "rows": [
+            [
+              "240",
+              "1",
+              "0"
+            ],
+            [
+              "46",
+              "0",
+              "1"
+            ],
+            [
+              "10",
+              "1",
+              "-5"
+            ],
+            [
+              "6",
+              "-4",
+              "21"
+            ],
+            [
+              "4",
+              "5",
+              "-26"
+            ],
+            [
+              "2",
+              "-9",
+              "47"
+            ],
+            [
+              "0",
+              "23",
+              "-120"
+            ]
+          ]
+        }
       }
     },
     {
@@ -8121,6 +8372,17 @@
         "typed": "\\operatorname{crt}\\left(\\left[2, 3, 2\\right], \\left[3, 5, 7\\right]\\right)",
         "text": "23",
         "tex": "23",
+        "steps": [
+          {
+            "say": "Start with 2. It has the rest 2 for 3."
+          },
+          {
+            "say": "Go on in steps of 3, so the rests from before stay. Stop at the rest 3 for 5: 2, 5, 8."
+          },
+          {
+            "say": "Go on in steps of 15, so the rests from before stay. Stop at the rest 2 for 7: 8, 23."
+          }
+        ],
         "note": "It repeats every 105."
       }
     },
@@ -8129,7 +8391,380 @@
       "result": {
         "typed": "\\operatorname{totient}\\left(36\\right)",
         "text": "12",
-        "tex": "12"
+        "tex": "12",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "36 = 2^2*3^2",
+            "tex": "36 = 2^{2} \\cdot 3^{2}"
+          },
+          {
+            "say": "For a power of a prime, one in p numbers is a multiple of p, and all the others stay. Multiply that for all the primes.",
+            "text": "2(2 - 1)*3(3 - 1) = 12",
+            "tex": "2 \\left(2 - 1\\right) \\cdot 3 \\left(3 - 1\\right) = 12"
+          }
+        ]
+      }
+    },
+    {
+      "line": "divisorcount(360)",
+      "result": {
+        "typed": "\\operatorname{divisorcount}\\left(360\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "360 = 2^3*3^2*5",
+            "tex": "360 = 2^{3} \\cdot 3^{2} \\cdot 5"
+          },
+          {
+            "say": "A divisor takes each prime from 0 times up to as often as it's there. That's one choice more than the exponent.",
+            "text": "4*3*2 = 24",
+            "tex": "4 \\cdot 3 \\cdot 2 = 24"
+          }
+        ]
+      }
+    },
+    {
+      "line": "divisorsum(28)",
+      "result": {
+        "typed": "\\operatorname{divisorsum}\\left(28\\right)",
+        "text": "56",
+        "tex": "56",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "28 = 2^2*7",
+            "tex": "28 = 2^{2} \\cdot 7"
+          },
+          {
+            "say": "Add up the powers of each prime, and multiply the sums. If you multiply out the brackets, every divisor comes up once.",
+            "text": "(1 + 2 + 4)(1 + 7) = 56",
+            "tex": "\\left(1 + 2 + 4\\right) \\left(1 + 7\\right) = 56"
+          }
+        ],
+        "note": "Without 28 itself, they add up to 28, so it's perfect."
+      }
+    },
+    {
+      "line": "primecount(1000)",
+      "result": {
+        "typed": "\\operatorname{primecount}\\left(1000\\right)",
+        "text": "168",
+        "tex": "168",
+        "steps": [
+          {
+            "say": "Write down the numbers from 2 to 1000. Cross out the multiples of each prime up to 31, and count what's left."
+          }
+        ],
+        "note": "n/ln(n) says about 145."
+      }
+    },
+    {
+      "line": "factpower(100, 5)",
+      "result": {
+        "typed": "\\operatorname{factpower}\\left(100, 5\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "20 of the numbers from 1 to 100 are divisible by 5. Each one brings at least one."
+          },
+          {
+            "say": "4 of the numbers from 1 to 100 are divisible by 25. Each one brings one more."
+          },
+          {
+            "say": "Add them up.",
+            "text": "20 + 4 = 24",
+            "tex": "20 + 4 = 24"
+          }
+        ],
+        "note": "So 100! ends in 24 zeros."
+      }
+    },
+    {
+      "line": "goldbach(48)",
+      "result": {
+        "typed": "\\operatorname{goldbach}\\left(48\\right)",
+        "text": "{(5, 43), (7, 41), (11, 37), (17, 31), (19, 29)}",
+        "tex": "\\left\\{\\left(5, 43\\right), \\left(7, 41\\right), \\left(11, 37\\right), \\left(17, 31\\right), \\left(19, 29\\right)\\right\\}",
+        "note": "There are 5 ways. Nobody knows whether every even number from 4 up has one."
+      }
+    },
+    {
+      "line": "congruence(6, 4, 10)",
+      "result": {
+        "typed": "\\operatorname{congruence}\\left(6, 4, 10\\right)",
+        "text": "{4, 9}",
+        "tex": "\\left\\{4, 9\\right\\}",
+        "steps": [
+          {
+            "say": "2 divides all three numbers. Divide by it: 3x and 2 have the same rest for 5."
+          },
+          {
+            "say": "2 undoes multiplying by 3, because 3*2 leaves the rest 1 for 5."
+          },
+          {
+            "say": "Multiply 2 by 2, and keep the rest: x = 4.",
+            "text": "4 = 0*5 + 4",
+            "tex": "4 = 0 \\cdot 5 + 4"
+          },
+          {
+            "say": "For 10, there are 2 solutions, always 5 apart."
+          }
+        ],
+        "note": "Every solution is 4 + 5k with a whole number k."
+      }
+    },
+    {
+      "line": "dioph(5, 8, 71)",
+      "result": {
+        "typed": "\\operatorname{dioph}\\left(5, 8, 71\\right)",
+        "text": "[8k + 3, 7 - 5k]",
+        "tex": "\\left[8k + 3, 7 - 5k\\right]",
+        "steps": [
+          {
+            "say": "5 and 8 share no factor, so some mix of them is 1.",
+            "text": "1 = (-3)*5 + 2*8",
+            "tex": "1 = \\left(-3\\right) \\cdot 5 + 2 \\cdot 8"
+          },
+          {
+            "say": "Multiply by 71.",
+            "text": "71 = (-213)*5 + 142*8",
+            "tex": "71 = \\left(-213\\right) \\cdot 5 + 142 \\cdot 8"
+          },
+          {
+            "say": "Other solutions: x goes up by 8, and y goes down by 5. The one with the smallest x from 0 up:",
+            "text": "71 = 3*5 + 7*8",
+            "tex": "71 = 3 \\cdot 5 + 7 \\cdot 8"
+          }
+        ],
+        "note": "2 of them have no negative number."
+      }
+    },
+    {
+      "line": "timestable(7)",
+      "result": {
+        "typed": "\\operatorname{timestable}\\left(7\\right)",
+        "text": "[[1, 2, 3, 4, 5, 6], [2, 4, 6, 1, 3, 5], [3, 6, 2, 5, 1, 4], [4, 1, 5, 2, 6, 3], [5, 3, 1, 6, 4, 2], [6, 5, 4, 3, 2, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 & 5 & 6 \\\\ 2 & 4 & 6 & 1 & 3 & 5 \\\\ 3 & 6 & 2 & 5 & 1 & 4 \\\\ 4 & 1 & 5 & 2 & 6 & 3 \\\\ 5 & 3 & 1 & 6 & 4 & 2 \\\\ 6 & 5 & 4 & 3 & 2 & 1\\end{bmatrix}",
+        "note": "Every row has each rest once, because the modulus is prime.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            [
+              "2",
+              "2",
+              "4",
+              "6",
+              "1",
+              "3",
+              "5"
+            ],
+            [
+              "3",
+              "3",
+              "6",
+              "2",
+              "5",
+              "1",
+              "4"
+            ],
+            [
+              "4",
+              "4",
+              "1",
+              "5",
+              "2",
+              "6",
+              "3"
+            ],
+            [
+              "5",
+              "5",
+              "3",
+              "1",
+              "6",
+              "4",
+              "2"
+            ],
+            [
+              "6",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "luhn(7992739871)",
+      "result": {
+        "typed": "\\operatorname{luhn}\\left(7992739871\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Start at the right end, and double every second digit, beginning with the last one. If that's more than 9, take away 9."
+          },
+          {
+            "say": "Add everything up.",
+            "text": "7 + 9 + 9 + 4 + 7 + 6 + 9 + 7 + 7 + 2 = 67",
+            "tex": "7 + 9 + 9 + 4 + 7 + 6 + 9 + 7 + 7 + 2 = 67"
+          },
+          {
+            "say": "The check digit fills it up to the next number that ends in 0: 67 + 3 = 70."
+          }
+        ],
+        "note": "The whole number is 79927398713.",
+        "table": {
+          "head": [
+            "Digit",
+            "Counted as"
+          ],
+          "rows": [
+            [
+              "7",
+              "7"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "7",
+              "7"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "8",
+              "7"
+            ],
+            [
+              "7",
+              "7"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ean(978030640615)",
+      "result": {
+        "typed": "\\operatorname{ean}\\left(978030640615\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Start at the right end, and count every second digit three times, beginning with the last one."
+          },
+          {
+            "say": "Add everything up.",
+            "text": "9 + 21 + 8 + 0 + 3 + 0 + 6 + 12 + 0 + 18 + 1 + 15 = 93",
+            "tex": "9 + 21 + 8 + 0 + 3 + 0 + 6 + 12 + 0 + 18 + 1 + 15 = 93"
+          },
+          {
+            "say": "The check digit fills it up to the next number that ends in 0: 93 + 7 = 100."
+          }
+        ],
+        "note": "The whole number is 9780306406157.",
+        "table": {
+          "head": [
+            "Digit",
+            "Counted as"
+          ],
+          "rows": [
+            [
+              "9",
+              "9"
+            ],
+            [
+              "7",
+              "21"
+            ],
+            [
+              "8",
+              "8"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "6",
+              "6"
+            ],
+            [
+              "4",
+              "12"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "6",
+              "18"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "5",
+              "15"
+            ]
+          ]
+        }
       }
     },
     {
@@ -8778,7 +9413,32 @@
       "result": {
         "typed": "\\operatorname{order}\\left(2, 7\\right)",
         "text": "3",
-        "tex": "3"
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Multiply by 2 again and again, and keep the rest for 7, until it's 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "1"
+            ]
+          ]
+        }
       }
     },
     {
@@ -12430,6 +13090,899 @@
             "say": "The dots, the lines and the degrees fit, but none of the ways to give out the names works."
           }
         ]
+      }
+    },
+    {
+      "line": "gcd(252, 198)",
+      "result": {
+        "typed": "\\operatorname{gcd}\\left(252, 198\\right)",
+        "text": "18",
+        "tex": "18",
+        "steps": [
+          {
+            "say": "Divide 252 by 198. The rest is 54.",
+            "text": "252 = 1*198 + 54",
+            "tex": "252 = 1 \\cdot 198 + 54"
+          },
+          {
+            "say": "Divide 198 by 54. The rest is 36.",
+            "text": "198 = 3*54 + 36",
+            "tex": "198 = 3 \\cdot 54 + 36"
+          },
+          {
+            "say": "Divide 54 by 36. The rest is 18.",
+            "text": "54 = 1*36 + 18",
+            "tex": "54 = 1 \\cdot 36 + 18"
+          },
+          {
+            "say": "Divide 36 by 18. Nothing is left over.",
+            "text": "36 = 2*18",
+            "tex": "36 = 2 \\cdot 18"
+          },
+          {
+            "say": "The last number you divided by is the largest one that divides both 252 and 198: 18."
+          }
+        ]
+      }
+    },
+    {
+      "line": "lcm(12, 18)",
+      "result": {
+        "typed": "\\operatorname{lcm}\\left(12, 18\\right)",
+        "text": "36",
+        "tex": "36",
+        "steps": [
+          {
+            "say": "12 and 18 share 6, so divide their product by it.",
+            "text": "12*18/6 = 36",
+            "tex": "\\frac{12 \\cdot 18}{6} = 36"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gcd(0, 0)",
+      "result": {
+        "typed": "\\operatorname{gcd}\\left(0, 0\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "mod(-7, 5)",
+      "result": {
+        "typed": "\\operatorname{mod}\\left(-7, 5\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Look for the largest multiple of 5 that isn't above -7.",
+            "text": "-7 = (-2)*5 + 3",
+            "tex": "-7 = \\left(-2\\right) \\cdot 5 + 3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "base(47, 16)",
+      "result": {
+        "typed": "\\operatorname{base}\\left(47, 16\\right)",
+        "text": "2F",
+        "tex": "\\text{2F}",
+        "steps": [
+          {
+            "say": "Divide 47 by 16. The rest is 15, and that is the digit F.",
+            "text": "47 = 2*16 + 15",
+            "tex": "47 = 2 \\cdot 16 + 15"
+          },
+          {
+            "say": "Divide 2 by 16. The rest is 2.",
+            "text": "2 = 0*16 + 2",
+            "tex": "2 = 0 \\cdot 16 + 2"
+          },
+          {
+            "say": "Read the rests from the last one to the first one: 2F."
+          }
+        ]
+      }
+    },
+    {
+      "line": "base(0, 2)",
+      "result": {
+        "typed": "\\operatorname{base}\\left(0, 2\\right)",
+        "text": "0",
+        "tex": "\\text{0}"
+      }
+    },
+    {
+      "line": "bezout(252, 198)",
+      "result": {
+        "typed": "\\operatorname{bezout}\\left(252, 198\\right)",
+        "text": "[18, 4, -5]",
+        "tex": "\\left[18, 4, -5\\right]",
+        "steps": [
+          {
+            "say": "Take the row of 198 away from the row of 252.",
+            "text": "252 = 1*198 + 54",
+            "tex": "252 = 1 \\cdot 198 + 54"
+          },
+          {
+            "say": "Take 3 times the row of 54 away from the row of 198.",
+            "text": "198 = 3*54 + 36",
+            "tex": "198 = 3 \\cdot 54 + 36"
+          },
+          {
+            "say": "Take the row of 36 away from the row of 54.",
+            "text": "54 = 1*36 + 18",
+            "tex": "54 = 1 \\cdot 36 + 18"
+          },
+          {
+            "say": "Take 2 times the row of 18 away from the row of 36.",
+            "text": "36 = 2*18",
+            "tex": "36 = 2 \\cdot 18"
+          },
+          {
+            "say": "The row above the 0 has the answer.",
+            "text": "18 = 4*252 - 5*198",
+            "tex": "18 = 4 \\cdot 252 - 5 \\cdot 198"
+          }
+        ],
+        "note": "18 = 4*252 - 5*198",
+        "table": {
+          "head": [
+            "Number",
+            "times 252",
+            "times 198"
+          ],
+          "rows": [
+            [
+              "252",
+              "1",
+              "0"
+            ],
+            [
+              "198",
+              "0",
+              "1"
+            ],
+            [
+              "54",
+              "1",
+              "-1"
+            ],
+            [
+              "36",
+              "-3",
+              "4"
+            ],
+            [
+              "18",
+              "4",
+              "-5"
+            ],
+            [
+              "0",
+              "-11",
+              "14"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dioph(5, 8, 71)",
+      "result": {
+        "typed": "\\operatorname{dioph}\\left(5, 8, 71\\right)",
+        "text": "[8k + 3, 7 - 5k]",
+        "tex": "\\left[8k + 3, 7 - 5k\\right]",
+        "steps": [
+          {
+            "say": "5 and 8 share no factor, so some mix of them is 1.",
+            "text": "1 = (-3)*5 + 2*8",
+            "tex": "1 = \\left(-3\\right) \\cdot 5 + 2 \\cdot 8"
+          },
+          {
+            "say": "Multiply by 71.",
+            "text": "71 = (-213)*5 + 142*8",
+            "tex": "71 = \\left(-213\\right) \\cdot 5 + 142 \\cdot 8"
+          },
+          {
+            "say": "Other solutions: x goes up by 8, and y goes down by 5. The one with the smallest x from 0 up:",
+            "text": "71 = 3*5 + 7*8",
+            "tex": "71 = 3 \\cdot 5 + 7 \\cdot 8"
+          }
+        ],
+        "note": "2 of them have no negative number."
+      }
+    },
+    {
+      "line": "dioph(6, 9, 20)",
+      "result": {
+        "typed": "\\operatorname{dioph}\\left(6, 9, 20\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "3 divides both 6 and 9, so it divides everything on the left side. But it doesn't divide 20."
+          }
+        ]
+      }
+    },
+    {
+      "line": "dioph(0, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The numbers in front of x and y can't be 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "isprime(91)",
+      "result": {
+        "typed": "\\operatorname{isprime}\\left(91\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "7 divides it.",
+            "text": "91 = 7*13",
+            "tex": "91 = 7 \\cdot 13"
+          }
+        ]
+      }
+    },
+    {
+      "line": "isprime(97)",
+      "result": {
+        "typed": "\\operatorname{isprime}\\left(97\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "If it had a divisor, one of them would be at most 9, because 10*10 is more than 97. 2, 3, 5 and 7 divide it with a rest."
+          }
+        ]
+      }
+    },
+    {
+      "line": "primefactors(360)",
+      "result": {
+        "typed": "\\operatorname{primefactors}\\left(360\\right)",
+        "text": "2^3*3^2*5",
+        "tex": "2^{3} \\cdot 3^{2} \\cdot 5",
+        "steps": [
+          {
+            "say": "Divide 360 by 2 as often as it works: 3 times.",
+            "text": "360 = 2^3*45",
+            "tex": "360 = 2^{3} \\cdot 45"
+          },
+          {
+            "say": "Divide 45 by 3 as often as it works: twice.",
+            "text": "45 = 3^2*5",
+            "tex": "45 = 3^{2} \\cdot 5"
+          },
+          {
+            "say": "5 is prime."
+          }
+        ]
+      }
+    },
+    {
+      "line": "divisors(28)",
+      "result": {
+        "typed": "\\operatorname{divisors}\\left(28\\right)",
+        "text": "[1, 2, 4, 7, 14, 28]",
+        "tex": "\\left[1, 2, 4, 7, 14, 28\\right]",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "28 = 2^2*7",
+            "tex": "28 = 2^{2} \\cdot 7"
+          },
+          {
+            "say": "A divisor takes each prime from 0 times up to as often as it's there. That's one choice more than the exponent.",
+            "text": "3*2 = 6",
+            "tex": "3 \\cdot 2 = 6"
+          }
+        ],
+        "note": "There are 6."
+      }
+    },
+    {
+      "line": "divisorcount(360)",
+      "result": {
+        "typed": "\\operatorname{divisorcount}\\left(360\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "360 = 2^3*3^2*5",
+            "tex": "360 = 2^{3} \\cdot 3^{2} \\cdot 5"
+          },
+          {
+            "say": "A divisor takes each prime from 0 times up to as often as it's there. That's one choice more than the exponent.",
+            "text": "4*3*2 = 24",
+            "tex": "4 \\cdot 3 \\cdot 2 = 24"
+          }
+        ]
+      }
+    },
+    {
+      "line": "divisorsum(28)",
+      "result": {
+        "typed": "\\operatorname{divisorsum}\\left(28\\right)",
+        "text": "56",
+        "tex": "56",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "28 = 2^2*7",
+            "tex": "28 = 2^{2} \\cdot 7"
+          },
+          {
+            "say": "Add up the powers of each prime, and multiply the sums. If you multiply out the brackets, every divisor comes up once.",
+            "text": "(1 + 2 + 4)(1 + 7) = 56",
+            "tex": "\\left(1 + 2 + 4\\right) \\left(1 + 7\\right) = 56"
+          }
+        ],
+        "note": "Without 28 itself, they add up to 28, so it's perfect."
+      }
+    },
+    {
+      "line": "divisorsum(12)",
+      "result": {
+        "typed": "\\operatorname{divisorsum}\\left(12\\right)",
+        "text": "28",
+        "tex": "28",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "12 = 2^2*3",
+            "tex": "12 = 2^{2} \\cdot 3"
+          },
+          {
+            "say": "Add up the powers of each prime, and multiply the sums. If you multiply out the brackets, every divisor comes up once.",
+            "text": "(1 + 2 + 4)(1 + 3) = 28",
+            "tex": "\\left(1 + 2 + 4\\right) \\left(1 + 3\\right) = 28"
+          }
+        ],
+        "note": "Without 12 itself, they add up to 16, more than the number."
+      }
+    },
+    {
+      "line": "totient(360)",
+      "result": {
+        "typed": "\\operatorname{totient}\\left(360\\right)",
+        "text": "96",
+        "tex": "96",
+        "steps": [
+          {
+            "say": "Write it with primes.",
+            "text": "360 = 2^3*3^2*5",
+            "tex": "360 = 2^{3} \\cdot 3^{2} \\cdot 5"
+          },
+          {
+            "say": "For a power of a prime, one in p numbers is a multiple of p, and all the others stay. Multiply that for all the primes.",
+            "text": "2^2*(2 - 1)*3(3 - 1)(5 - 1) = 96",
+            "tex": "2^{2} \\left(2 - 1\\right) \\cdot 3 \\left(3 - 1\\right) \\left(5 - 1\\right) = 96"
+          }
+        ]
+      }
+    },
+    {
+      "line": "primecount(100)",
+      "result": {
+        "typed": "\\operatorname{primecount}\\left(100\\right)",
+        "text": "25",
+        "tex": "25",
+        "steps": [
+          {
+            "say": "Write down the numbers from 2 to 100. Cross out the multiples of each prime up to 10, and count what's left."
+          }
+        ],
+        "note": "n/ln(n) says about 22."
+      }
+    },
+    {
+      "line": "primecount(1)",
+      "result": {
+        "typed": "\\operatorname{primecount}\\left(1\\right)",
+        "text": "0",
+        "tex": "0"
+      }
+    },
+    {
+      "line": "factpower(100, 5)",
+      "result": {
+        "typed": "\\operatorname{factpower}\\left(100, 5\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "20 of the numbers from 1 to 100 are divisible by 5. Each one brings at least one."
+          },
+          {
+            "say": "4 of the numbers from 1 to 100 are divisible by 25. Each one brings one more."
+          },
+          {
+            "say": "Add them up.",
+            "text": "20 + 4 = 24",
+            "tex": "20 + 4 = 24"
+          }
+        ],
+        "note": "So 100! ends in 24 zeros."
+      }
+    },
+    {
+      "line": "factpower(10, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "4 isn't prime.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "goldbach(28)",
+      "result": {
+        "typed": "\\operatorname{goldbach}\\left(28\\right)",
+        "text": "{(5, 23), (11, 17)}",
+        "tex": "\\left\\{\\left(5, 23\\right), \\left(11, 17\\right)\\right\\}",
+        "note": "There are 2 ways. Nobody knows whether every even number from 4 up has one."
+      }
+    },
+    {
+      "line": "goldbach(27)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs an even number from 4 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "powmod(3, 100, 7)",
+      "result": {
+        "typed": "\\operatorname{powmod}\\left(3, 100, 7\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Square again and again, starting with 3, and keep only the rest after dividing by 7. The table has a^1, a^2, a^4 and so on."
+          },
+          {
+            "say": "Write the exponent as a sum of powers of 2.",
+            "text": "100 = 64 + 32 + 4",
+            "tex": "100 = 64 + 32 + 4"
+          },
+          {
+            "say": "Multiply the rests of these powers: 4*2*4. The rest is 4."
+          }
+        ],
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest",
+            "Needed"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              ""
+            ],
+            [
+              "2",
+              "2",
+              ""
+            ],
+            [
+              "4",
+              "4",
+              "yes"
+            ],
+            [
+              "8",
+              "2",
+              ""
+            ],
+            [
+              "16",
+              "4",
+              ""
+            ],
+            [
+              "32",
+              "2",
+              "yes"
+            ],
+            [
+              "64",
+              "4",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "modinv(3, 7)",
+      "result": {
+        "typed": "\\operatorname{modinv}\\left(3, 7\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Divide 7 by 3. The rest is 1.",
+            "text": "7 = 2*3 + 1",
+            "tex": "7 = 2 \\cdot 3 + 1"
+          },
+          {
+            "say": "Divide 3 by 1. Nothing is left over.",
+            "text": "3 = 3*1",
+            "tex": "3 = 3 \\cdot 1"
+          },
+          {
+            "say": "Go back through these lines, and you get 1 as a mix of both numbers.",
+            "text": "1 = (-2)*3 + 1*7",
+            "tex": "1 = \\left(-2\\right) \\cdot 3 + 1 \\cdot 7"
+          },
+          {
+            "say": "The multiple of 7 doesn't count, so -2 undoes it. Add 7 to get 5."
+          }
+        ],
+        "note": "3*5 = 15 = 2*7 + 1"
+      }
+    },
+    {
+      "line": "modinv(2, 6)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "2 has no inverse modulo 6: they share the factor 2.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "crt([2, 3, 2], [3, 5, 7])",
+      "result": {
+        "typed": "\\operatorname{crt}\\left(\\left[2, 3, 2\\right], \\left[3, 5, 7\\right]\\right)",
+        "text": "23",
+        "tex": "23",
+        "steps": [
+          {
+            "say": "Start with 2. It has the rest 2 for 3."
+          },
+          {
+            "say": "Go on in steps of 3, so the rests from before stay. Stop at the rest 3 for 5: 2, 5, 8."
+          },
+          {
+            "say": "Go on in steps of 15, so the rests from before stay. Stop at the rest 2 for 7: 8, 23."
+          }
+        ],
+        "note": "It repeats every 105."
+      }
+    },
+    {
+      "line": "crt([1, 2], [4, 6])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "No number has all of those remainders.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "congruence(6, 4, 10)",
+      "result": {
+        "typed": "\\operatorname{congruence}\\left(6, 4, 10\\right)",
+        "text": "{4, 9}",
+        "tex": "\\left\\{4, 9\\right\\}",
+        "steps": [
+          {
+            "say": "2 divides all three numbers. Divide by it: 3x and 2 have the same rest for 5."
+          },
+          {
+            "say": "2 undoes multiplying by 3, because 3*2 leaves the rest 1 for 5."
+          },
+          {
+            "say": "Multiply 2 by 2, and keep the rest: x = 4.",
+            "text": "4 = 0*5 + 4",
+            "tex": "4 = 0 \\cdot 5 + 4"
+          },
+          {
+            "say": "For 10, there are 2 solutions, always 5 apart."
+          }
+        ],
+        "note": "Every solution is 4 + 5k with a whole number k."
+      }
+    },
+    {
+      "line": "congruence(6, 5, 10)",
+      "result": {
+        "typed": "\\operatorname{congruence}\\left(6, 5, 10\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "2 divides both 6 and 10, so it would have to divide 5. It doesn't."
+          }
+        ]
+      }
+    },
+    {
+      "line": "order(3, 7)",
+      "result": {
+        "typed": "\\operatorname{order}\\left(3, 7\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Multiply by 3 again and again, and keep the rest for 7, until it's 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Exponent",
+            "Rest"
+          ],
+          "rows": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "5",
+              "5"
+            ],
+            [
+              "6",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "order(2, 10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "2 never becomes 1 modulo 10.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "timestable(6)",
+      "result": {
+        "typed": "\\operatorname{timestable}\\left(6\\right)",
+        "text": "[[1, 2, 3, 4, 5], [2, 4, 0, 2, 4], [3, 0, 3, 0, 3], [4, 2, 0, 4, 2], [5, 4, 3, 2, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 & 5 \\\\ 2 & 4 & 0 & 2 & 4 \\\\ 3 & 0 & 3 & 0 & 3 \\\\ 4 & 2 & 0 & 4 & 2 \\\\ 5 & 4 & 3 & 2 & 1\\end{bmatrix}",
+        "note": "Only the rows of 1 and 5 have a 1. The others share a factor with 6.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            [
+              "2",
+              "2",
+              "4",
+              "0",
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "3",
+              "0",
+              "3",
+              "0",
+              "3"
+            ],
+            [
+              "4",
+              "4",
+              "2",
+              "0",
+              "4",
+              "2"
+            ],
+            [
+              "5",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "timestable(1)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The modulus must be from 2 to 24.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "luhn(7992739871)",
+      "result": {
+        "typed": "\\operatorname{luhn}\\left(7992739871\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Start at the right end, and double every second digit, beginning with the last one. If that's more than 9, take away 9."
+          },
+          {
+            "say": "Add everything up.",
+            "text": "7 + 9 + 9 + 4 + 7 + 6 + 9 + 7 + 7 + 2 = 67",
+            "tex": "7 + 9 + 9 + 4 + 7 + 6 + 9 + 7 + 7 + 2 = 67"
+          },
+          {
+            "say": "The check digit fills it up to the next number that ends in 0: 67 + 3 = 70."
+          }
+        ],
+        "note": "The whole number is 79927398713.",
+        "table": {
+          "head": [
+            "Digit",
+            "Counted as"
+          ],
+          "rows": [
+            [
+              "7",
+              "7"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "7",
+              "7"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "8",
+              "7"
+            ],
+            [
+              "7",
+              "7"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ean(400638133393)",
+      "result": {
+        "typed": "\\operatorname{ean}\\left(400638133393\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Start at the right end, and count every second digit three times, beginning with the last one."
+          },
+          {
+            "say": "Add everything up.",
+            "text": "4 + 0 + 0 + 18 + 3 + 24 + 1 + 9 + 3 + 9 + 9 + 9 = 89",
+            "tex": "4 + 0 + 0 + 18 + 3 + 24 + 1 + 9 + 3 + 9 + 9 + 9 = 89"
+          },
+          {
+            "say": "The check digit fills it up to the next number that ends in 0: 89 + 1 = 90."
+          }
+        ],
+        "note": "The whole number is 4006381333931.",
+        "table": {
+          "head": [
+            "Digit",
+            "Counted as"
+          ],
+          "rows": [
+            [
+              "4",
+              "4"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "6",
+              "18"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "8",
+              "24"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "3",
+              "9"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "3",
+              "9"
+            ],
+            [
+              "9",
+              "9"
+            ],
+            [
+              "3",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ean(-1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a row of digits.",
+        "hint": ""
       }
     },
     {
@@ -35247,7 +36800,17 @@
       "result": {
         "typed": "\\operatorname{gcd}\\left(12, 180\\right)",
         "text": "12",
-        "tex": "12"
+        "tex": "12",
+        "steps": [
+          {
+            "say": "Divide 180 by 12. Nothing is left over.",
+            "text": "180 = 15*12",
+            "tex": "180 = 15 \\cdot 12"
+          },
+          {
+            "say": "The last number you divided by is the largest one that divides both 180 and 12: 12."
+          }
+        ]
       }
     },
     {
@@ -35255,7 +36818,17 @@
       "result": {
         "typed": "\\operatorname{gcd}\\left(12, 180\\right)",
         "text": "12",
-        "tex": "12"
+        "tex": "12",
+        "steps": [
+          {
+            "say": "Divide 180 by 12. Nothing is left over.",
+            "text": "180 = 15*12",
+            "tex": "180 = 15 \\cdot 12"
+          },
+          {
+            "say": "The last number you divided by is the largest one that divides both 180 and 12: 12."
+          }
+        ]
       }
     },
     {
@@ -35303,7 +36876,12 @@
       "result": {
         "typed": "\\operatorname{isprime}\\left(1009\\right)",
         "text": "true",
-        "tex": "\\text{true}"
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "If it had a divisor, one of them would be at most 31, because 32*32 is more than 1009. 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 and 31 divide it with a rest."
+          }
+        ]
       }
     },
     {
@@ -35752,7 +37330,12 @@
       "result": {
         "typed": "\\operatorname{factor}\\left(\\operatorname{mean}\\left(1, 3\\right)\\right)",
         "text": "2",
-        "tex": "2"
+        "tex": "2",
+        "steps": [
+          {
+            "say": "2 is prime."
+          }
+        ]
       }
     },
     {
@@ -75331,6 +76914,43 @@
     }
   ],
   "tex": [
+    {
+      "tex": "a \\not\\equiv b \\pmod 7",
+      "result": [
+        "<math><mrow><mi>a</mi><mo>≢</mo><mi>b</mi><mrow><mspace width=\"0.5em\"></mspace><mo stretchy=\"false\">(</mo><mi class=\"fn\">mod</mi><mspace width=\"0.25em\"></mspace><mn>7</mn><mo stretchy=\"false\">)</mo></mrow></mrow></math>",
+        "a≢b (mod 7)"
+      ]
+    },
+    {
+      "tex": "a \\not = b",
+      "result": [
+        "<math><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow></math>",
+        "a ≠ b"
+      ]
+    },
+    {
+      "tex": "x \\not\\in A",
+      "result": [
+        "<math><mrow><mi>x</mi><mo>∉</mo><mi>A</mi></mrow></math>",
+        "x ∉ A"
+      ]
+    },
+    {
+      "tex": "a \\not b",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\\not needs a sign after it that can be crossed out.",
+        "hint": "Use one of =, <, >, \\equiv, \\mid, \\in, \\subset, \\subseteq, \\sim, \\approx, \\cong, \\parallel."
+      }
+    },
+    {
+      "tex": "a \\not",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "\\not needs a sign after it that can be crossed out.",
+        "hint": "Use one of =, <, >, \\equiv, \\mid, \\in, \\subset, \\subseteq, \\sim, \\approx, \\cong, \\parallel."
+      }
+    },
     {
       "tex": "\\mathcal{P}(A) = \\mathcal{B}",
       "result": [

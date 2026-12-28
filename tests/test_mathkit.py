@@ -2347,6 +2347,101 @@ def check_networks(kind: str, q: dict, asked: dict | None) -> None:
         assert not any(pair in size for t in teams for pair in permutations(t.split(", "), 2))
 
 
+def check_whole_numbers(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about whole numbers, checked by trying one number after the other."""
+    prompt, choices = q["prompt"], {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    n = [int(v) for v in re.findall(r"\d+", prompt)]
+
+    def common(a: int, b: int) -> int:
+        return max(d for d in range(1, a + b) if a % d == b % d == 0)
+
+    def splits(v: int) -> list[int]:
+        return [d for d in range(1, v + 1) if v % d == 0]
+
+    def first(fits, start: int = 0) -> int:
+        return next(x for x in range(start, 10_000) if fits(x))
+
+    def solve() -> int:
+        if kind in ("whl-rest", "whl-product", "whl-power", "whl-fermat"):
+            numbers, by = n[kind == "whl-fermat":-1], n[-1]
+            return (numbers[0] if kind == "whl-rest" else numbers[0] * numbers[1] if kind == "whl-product" else numbers[0] ** numbers[1]) % by
+        if kind == "whl-below":
+            return first(lambda r: (n[0] + r) % n[1] == 0)
+        if kind == "whl-digit":
+            shown = re.search(r"In ([\d?]+),", prompt)[1]
+            found = [d for d in range(10) if int(shown.replace("?", str(d))) % 9 == 0]
+            assert len(found) == 1, prompt
+            return found[0]
+        if kind == "whl-smaller":
+            rests = {v % n[2] for v in range(n[0], 2000, n[1])}
+            assert len(rests) == 1, prompt
+            return rests.pop()
+        if kind == "whl-from":
+            return int(str(n[0]), n[1])
+        if kind == "whl-to":
+            return first(lambda v: set(str(v)) <= set("0123456789"[:n[1]]) and int(str(v), n[1]) == n[0]) if n[1] > 2 else int(f"{n[0]:b}")
+        if kind == "whl-hex":
+            return int(re.search(r"\\text\{(\w+)\}", prompt)[1], 16)
+        if kind == "whl-gcd":
+            return common(*n)
+        if kind == "whl-lcm":
+            return first(lambda s: s % n[0] == s % n[1] == 0, 1)
+        if kind == "whl-other":
+            found = [b for b in splits(n[1]) if common(n[2], b) == n[0] and first(lambda s, b=b: s % n[2] == s % b == 0, 1) == n[1]]
+            assert len(found) == 1, prompt
+            return found[0]
+        if kind == "whl-mix":
+            return first(lambda x: any(n[0] * x + n[1] * y == 1 for y in range(-200, 1)))
+        if kind == "whl-pay":
+            return sum(n[0] * x + n[1] * y == n[2] for x in range(n[2]) for y in range(n[2] // n[1] + 1))
+        if kind == "whl-largest":
+            return max(d for d in splits(n[0]) if len(splits(d)) == 2)
+        if kind == "whl-exponent":
+            return first(lambda k: n[0] % n[1] ** (k + 1) > 0)
+        if kind == "whl-divisors":
+            return len(splits(n[0]))
+        if kind == "whl-sum":
+            return sum(splits(n[0]))
+        if kind == "whl-square":
+            return first(lambda k: math.isqrt(n[0] * k) ** 2 == n[0] * k, 1)
+        if kind == "whl-zeros":
+            written = str(math.factorial(n[0]))
+            return len(written) - len(written.rstrip("0"))
+        if kind == "whl-last":
+            return int(str(n[0] ** n[1] % 1000)[-1])
+        if kind == "whl-inverse":
+            return first(lambda x: n[0] * x % n[1] == 1)
+        if kind == "whl-solve":
+            return first(lambda x: (n[0] * x - n[1]) % n[2] == 0)
+        if kind == "whl-many":
+            return sum((n[0] * x - n[1]) % n[2] == 0 for x in range(n[2]))
+        if kind == "whl-clocks":
+            return first(lambda x: x % n[1] == n[0] and x % n[3] == n[2])
+        if kind == "whl-check":
+            code = re.search(r"\d{12}", prompt)[0]
+            return first(lambda d: sum(int(c) * w for c, w in zip(code + str(d), [1, 3] * 6 + [1], strict=True)) % 10 == 0)
+        assert kind == "whl-phi", kind
+        return sum(common(k, n[0]) == 1 for k in range(1, n[0] + 1))
+
+    if kind == "whl-day":
+        week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+        now = next(d for d in week if f"Today is {d}" in prompt)
+        assert choices[q["answer"]] == (week[week.index(now):] + week[:week.index(now)])[n[0] % 7]
+        return
+    if kind == "whl-prime":
+        assert [k for k, v in choices.items() if len(splits(int(v))) == 2] == [q["answer"]]
+        return
+    right = solve()
+    assert [k for k, v in choices.items() if int(v) == right] == [q["answer"]], (prompt, right)
+    for said in re.findall(r"\$`([^`]+)`\$", q["explanation"]):  # the calculations in the explanation are right, too
+        sides = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"((\1)/(\2))", said.split(r"\equiv")[-1]).replace(r"\cdot", "*").replace("^", "**").split(" = ")
+        values = [eval(re.sub(r"\*\*\{(\d+)\}", r"**\1", side)) for side in sides if re.fullmatch(r"[\d+*/(). {}-]+", side)]
+        assert not values or max(values) - min(values) < 1e-6, (prompt, said)
+    if asked:
+        for typed in [str(right), str(right + 1)]:
+            assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
+
+
 def check_sets(kind: str, q: dict, asked: dict | None) -> None:
     """A question about sets, functions or relations, checked with Python's own sets, or by going through all the cases."""
     from . import texsets as ts
@@ -3208,6 +3303,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("prp-"):
             check_perpendicular(kind, q, asked)
+            continue
+        if kind.startswith("whl-"):
+            check_whole_numbers(kind, q, asked)
             continue
         if kind.startswith("net-"):
             check_networks(kind, q, asked)
