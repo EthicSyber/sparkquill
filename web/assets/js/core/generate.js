@@ -13425,6 +13425,620 @@ function fraAmount(rng) {
   ];
   return mixedPart(`A bag holds ${kg} kg of flour, and you use ${f(what)} ${share ? 'of it' : 'kg'}. How many kg are left?`, right, low, near, why);
 }
+const PLACE_NAMES = ['ones', 'tenths', 'hundredths', 'thousandths'];
+const WARES = ['apples', 'cherries', 'cheese', 'olives', 'tomatoes'];
+
+/** n tenths, hundredths and so on as a decimal, without zeros at its end. */
+function decimal(n, places) {
+  const [whole, rest] = [div(n, 10 ** places), n % 10 ** places];
+  const tail = rest ? String(rest).padStart(places, '0').replace(/0+$/, '') : '';
+  return tail ? `${whole}.${tail}` : String(whole);
+}
+
+/** An amount of money, always with two digits after the point. */
+const money = (cents) => `${div(cents, 100)}.${String(cents % 100).padStart(2, '0')}`;
+
+/** A question with a decimal as its answer. */
+function decimalIs(ask, n, places, wrong, why) {
+  const right = decimal(n, places);
+  return {
+    prompt: ask,
+    right: f(right),
+    accept: [right],
+    match: 'math',
+    wrong: without(
+      wrong.filter(([k]) => k > 0).map((w) => f(decimal(...w))),
+      f(right),
+    ),
+    more: [1, 2, 3, 4].map((k) => f(decimal(n + k, places))),
+    why,
+  };
+}
+
+/** A whole number that doesn't end in 0, so that all its digits after the point count. */
+function noZeroEnd(rng, low, high) {
+  const n = rng.int(low, high);
+  return n % 10 ? n : noZeroEnd(rng, low, high);
+}
+
+function dcmWorth(rng) {
+  const digits = rng.shuffled(range(1, 9)).slice(0, 5);
+  const at = rng.int(1, 3);
+  const [d, n] = [digits[at + 1], Number(digits.join(''))];
+  const near = [
+    [d, 0],
+    [d, at + 1],
+    [d, at - 1],
+    [d, (at % 3) + 1],
+    [d * 10, 0],
+  ];
+  return decimalIs(`What's the ${d} worth in ${decimal(n, 3)}?`, d, at, near, `It's at place ${at} after the point, so it counts ${PLACE_NAMES[at]}.`);
+}
+
+function dcmRead(rng) {
+  const [whole, places] = [rng.int(0, 19), rng.int(2, 3)];
+  const tail = noZeroEnd(rng, 1, 10 ** places - 1);
+  const text = String(tail).padStart(places, '0');
+  const said = [...text].map((c) => SMALL_WORDS[Number(c)]).join(' ');
+  const n = whole * 10 ** places + tail;
+  const near = [
+    [n, places - 1],
+    [n, places + 1],
+    [whole * 10 ** places + Number([...text].reverse().join('')), places],
+    [whole * 10 ** (places + 1) + tail, places + 1],
+    [n + 1, places],
+  ];
+  return decimalIs(`Write it with digits: ${SMALL_WORDS[whole]} point ${said}.`, n, places, near, "After the point, there's one digit for each word.");
+}
+
+function dcmSame(rng) {
+  const [whole, tail] = [rng.int(1, 9), rng.int(1, 9)];
+  const zeros = rng.int(1, 2);
+  const right = `${whole}.${tail}`;
+  return {
+    prompt: `Which of these is the same number as ${right}?`,
+    right: f(right + '0'.repeat(zeros)),
+    wrong: [f(`${whole}.0${tail}`), f(`${whole}0.${tail}`), f(`${whole}.${tail}0${tail}`)],
+    why: 'Zeros at the end, after the point, change nothing. Everywhere else, they push digits to another place.',
+  };
+}
+
+function dcmCents(rng) {
+  const [euros, cents] = [rng.int(2, 40), rng.int(1, 9)];
+  const near = [
+    [euros * 10 + cents, 1],
+    [euros * 1000 + cents, 3],
+    [euros * 100 + cents * 11, 2],
+    [euros + cents, 0],
+  ];
+  const ask = `${euros} euros and ${cents} cent${plural(cents)}: how many euros is that, written with a point?`;
+  const why = `${cents} cent${cents === 1 ? ' is' : 's are'} ${cents} hundredth${plural(cents)} of a euro, and there are no tenths.`;
+  return decimalIs(ask, euros * 100 + cents, 2, near, why);
+}
+
+function dcmJoin(rng) {
+  const [a, b, c, gap] = [rng.int(1, 9), rng.int(1, 9), rng.int(1, 9), rng.int(0, 1)];
+  const ask = `Work it out: ${f(`${a} + ${decimal(b, 1 + gap)} + ${decimal(c, 3)}`)}`;
+  if (gap) {
+    const near = [
+      [a * 100 + b * 10 + c, 2],
+      [a * 1000 + b * 100 + c, 3],
+      [a * 100 + b + c, 2],
+      [a * 1000 + c * 10 + b, 3],
+    ];
+    return decimalIs(ask, a * 1000 + b * 10 + c, 3, near, 'There are no tenths, so a 0 comes first after the point.');
+  }
+  const near = [
+    [a * 100 + b * 10 + c, 2],
+    [a * 1000 + b * 10 + c, 3],
+    [a * 10 + b + c, 1],
+    [a * 1000 + c * 100 + b, 3],
+  ];
+  return decimalIs(ask, a * 1000 + b * 100 + c, 3, near, 'There are no hundredths, so a 0 holds their place.');
+}
+
+function dcmParts(rng) {
+  const [n, places] = [noZeroEnd(rng, 11, 99), rng.int(1, 2)];
+  const right = places === 1 ? n * 10 : n * 100;
+  const unit = ['tenths', 'hundredths', 'thousandths'][places];
+  const near = [n, right * 10, places === 1 ? n * 1000 : n * 10, div(n, 10), right + 1];
+  const why = `Write it with ${places + 1} digits after the point: ${div(n, 10)}.${n % 10}${'0'.repeat(places)}.`;
+  return restIs(`How many ${unit} are the same as ${decimal(n, 1)}?`, right, near, why);
+}
+
+function dcmLargest(rng) {
+  const [whole, small] = [rng.int(0, 9), rng.int(0, 1)];
+  const top = rng.int(3, 7);
+  const row = [
+    [whole * 10 + top, 1],
+    [whole * 100 + top, 2],
+    [(whole * 10 + top - 1) * 100 + rng.int(51, 99), 3],
+    [(whole * 10 + top - 2) * 100 + rng.int(11, 99), 3],
+  ].map((v) => f(decimal(...v)));
+  if (small) {
+    return {
+      prompt: 'Which of these numbers is the smallest?',
+      right: row[1],
+      wrong: [row[0], row[2], row[3]],
+      why: 'The whole numbers are the same, so the tenths decide, and only this one has 0 of them.',
+    };
+  }
+  return {
+    prompt: 'Which of these numbers is the largest?',
+    right: row[0],
+    wrong: row.slice(1),
+    why: `The whole numbers are the same, so the tenths decide, and only this one has ${top} of them. How many digits there are doesn't matter.`,
+  };
+}
+
+function dcmMiddle(rng) {
+  const [n, places] = [rng.int(1, 98), rng.int(1, 2)];
+  const unit = 10 ** (places + 1);
+  const long = (k) => `${div(k, unit)}.${String(k % unit).padStart(places + 1, '0')}`;
+  const near = [
+    [n * 10 + 5, places],
+    [n * 100 + 5, places + 2],
+    [n * 10 + 1, places + 1],
+    [n * 10 + 15, places + 1],
+  ];
+  const ask = `Which number is exactly in the middle between ${decimal(n, places)} and ${decimal(n + 1, places)}?`;
+  return decimalIs(ask, n * 10 + 5, places + 1, near, `With one more digit, they are ${long(n * 10)} and ${long(n * 10 + 10)}.`);
+}
+
+function dcmRound(rng) {
+  const [n, places] = [noZeroEnd(rng, 1001, 99999), rng.int(1, 2)];
+  const unit = 10 ** (4 - places);
+  const rounded = div(n + unit / 2, unit);
+  if (rounded % 10 === 0) return dcmRound(rng);
+  const digit = div(n, unit / 10) % 10;
+  const down = div(n, unit);
+  const near = [
+    [rounded === down ? down + 1 : down, places],
+    [rounded + 1, places],
+    [div(n + unit * 5, unit * 10), places - 1],
+    [div(n + unit / 20, unit / 10), places + 1],
+  ];
+  const why = `The next digit is ${digit === 8 ? 'an' : 'a'} ${digit}, so it ${digit < 5 ? 'stays as it is' : 'goes up'}.`;
+  return decimalIs(`Round ${decimal(n, 4)} to ${places} digit${plural(places)} after the point.`, rounded, places, near, why);
+}
+
+function dcmRibbon(rng) {
+  const [piece, long] = [noZeroEnd(rng, 11, 95), rng.int(3, 9)];
+  const count = div(long * 100, piece);
+  if ((long * 100) % piece === 0) return dcmRibbon(rng);
+  const ask = `A ribbon is ${long} m long. How many whole pieces of ${decimal(piece, 2)} m can you cut from it?`;
+  const why = `${f(`${long * 100} ${OVER} ${piece}`)} is ${count}, and ${long * 100 - count * piece} cm are left. That's too short for another piece.`;
+  return restIs(ask, count, [count + 1, count - 1, count * 10, div(long * piece, 100)], why);
+}
+
+function dcmFraction(rng) {
+  const places = rng.int(1, 3);
+  const n = noZeroEnd(rng, 2, 10 ** Math.min(places, 2) - 1) * (places === 3 ? 5 : 1);
+  if (n >= 10 ** places || n % 10 === 0) return dcmFraction(rng);
+  const low = 10 ** places;
+  const near = [
+    [n, low / 10],
+    [n, low * 10],
+    [1, n],
+    [low - n, low],
+  ];
+  const why = `${places} digit${plural(places)} after the point, so these are ${PLACE_NAMES[places]}: ${f(over(n, low))}.${shorter(n, low)}`;
+  return part(`Write ${decimal(n, places)} as a fraction, as short as possible.`, n, low, near, why);
+}
+
+function dcmPoint(rng) {
+  const [low, places] = rng.pick([
+    [2, 1],
+    [4, 2],
+    [5, 1],
+    [8, 3],
+    [20, 2],
+    [25, 2],
+    [40, 3],
+    [50, 2],
+  ]);
+  const [top, whole] = [rng.int(1, low - 1), rng.int(0, 3)];
+  if (gcd(top, low) > 1) return dcmPoint(rng);
+  const unit = 10 ** places;
+  const [n, k] = [((whole * low + top) * unit) / low, unit / low];
+  const joined = (v) => [whole * 10 ** String(v).length + v, String(v).length];
+  const near = [[n, places + 1], joined(low), joined(top), [whole * 100 + top * 10 + low, 2], [n + 1, places]];
+  const why = `Make the bottom ${unit}, with times ${k}: ${f(`${over(top, low)} = ${over(top * k, unit)}`)}.`;
+  const { match: _, ...made } = decimalIs(`Write ${f(`${whole || ''}${over(top, low)}`)} as a decimal.`, n, places, near, why);
+  const right = decimal(n, places);
+  return { ...made, accept: right[0] === '0' ? [right, right.slice(1)] : [right] };
+}
+
+function dcmEnds(rng) {
+  const fine = rng.pick([8, 16, 20, 25, 40, 50]);
+  const other = rng.shuffled([3, 6, 7, 9, 11, 12, 13, 14, 15, 18]).slice(0, 3);
+  if (rng.int(0, 1)) {
+    return {
+      prompt: 'Which of these fractions is a decimal that ends?',
+      right: f(over(1, fine)),
+      wrong: other.map((d) => f(over(1, d))),
+      why: `${fine} is made only of 2s and 5s, so the fraction can get a bottom such as 100 or 1000. The others have another prime number in the bottom.`,
+    };
+  }
+  const row = rng.shuffled([4, 5, 8, 10, 16, 20, 25, 40, 50]).slice(0, 3);
+  return {
+    prompt: 'Which of these fractions is a decimal that never ends?',
+    right: f(over(1, other[0])),
+    wrong: row.map((d) => f(over(1, d))),
+    why: `${other[0]} isn't made only of 2s and 5s. So the rests of the division come again and again.`,
+  };
+}
+
+function dcmRepeat(rng) {
+  const two = rng.int(0, 1);
+  const n = two ? rng.int(1, 98) : rng.int(1, 8);
+  if (two && n % 11 === 0) return dcmRepeat(rng);
+  const [group, low] = [String(n).padStart(1 + two, '0'), two ? 99 : 9];
+  const near = [
+    [n, low + 1],
+    [n, (low + 1) * 10],
+    [n, two ? 9 : 99],
+    [n + 1, low],
+  ];
+  const why = `${two ? 'Two digits repeat' : 'One digit repeats'}, so it's ${n} above ${low}.${shorter(n, low)}`;
+  return part(`Which fraction is 0.${group.repeat(3)}…? Write it as short as possible.`, n, low, near, why);
+}
+
+function dcmAdd(rng) {
+  const [a, b] = [noZeroEnd(rng, 11, 299), noZeroEnd(rng, 101, 1999)];
+  const n = a * 10 + b;
+  const near = [
+    [a + b, 2],
+    [a + b, 1],
+    [n - 100, 2],
+    [n + 10, 2],
+    [n - 10, 2],
+  ];
+  const why = `Points below each other: ${f(`${div(a, 10)}.${a % 10}0 + ${decimal(b, 2)}`)}.`;
+  return decimalIs(`Work it out: ${f(`${decimal(a, 1)} + ${decimal(b, 2)}`)}`, n, 2, near, why);
+}
+
+function dcmTenths(rng) {
+  const [a, b] = [rng.int(3, 9), rng.int(3, 9)];
+  if (a + b < 11) return dcmTenths(rng);
+  const near = [
+    [a + b, 2],
+    [a + b + 1, 1],
+    [a * b, 1],
+    [a + b, 3],
+  ];
+  const why = `${a} tenths and ${b} tenths are ${a + b} tenths, and 10 of them are a whole.`;
+  return decimalIs(`Work it out: ${f(`0.${a} + 0.${b}`)}`, a + b, 1, near, why);
+}
+
+function dcmSubtract(rng) {
+  const [a, b] = [noZeroEnd(rng, 21, 199), noZeroEnd(rng, 101, 1899)];
+  const n = a * 10 - b;
+  if (n < 11 || n % 10 === 0) return dcmSubtract(rng);
+  const near = [
+    [n + 100, 2],
+    [n + 10, 2],
+    [abs(a - b), 2],
+    [n + 2 * (b % 10), 2],
+    [n - 10, 2],
+  ];
+  const why = `Fill up with a zero, so that there's something to take away from: ${f(`${div(a, 10)}.${a % 10}0 - ${decimal(b, 2)}`)}.`;
+  return decimalIs(`Work it out: ${f(`${decimal(a, 1)} - ${decimal(b, 2)}`)}`, n, 2, near, why);
+}
+
+function dcmWhole(rng) {
+  const [k, places] = [rng.int(1, 20), rng.int(1, 2)];
+  const unit = 10 ** places;
+  const b = noZeroEnd(rng, 1, k * unit - 1);
+  const n = k * unit - b;
+  const near = [
+    [n + unit, places],
+    [n + unit / 10, places],
+    [k * unit + b, places],
+    [abs(k - b), places],
+    [n + 1, places],
+  ];
+  const why = `Write ${k} as ${k}.${'0'.repeat(places)}. Check it: ${f(`${decimal(n, places)} + ${decimal(b, places)} = ${k}`)}.`;
+  return decimalIs(`Work it out: ${f(`${k} - ${decimal(b, places)}`)}`, n, places, near, why);
+}
+
+function dcmChange(rng) {
+  const bill = rng.pick([10, 20, 50]);
+  const cents = noZeroEnd(rng, 101, bill * 100 - 101);
+  const n = bill * 100 - cents;
+  const [more, euros] = [100 - (cents % 100), div(cents, 100) + 1];
+  const near = [
+    [n + 100, 2],
+    [n + 10, 2],
+    [n - 100, 2],
+    [bill * 100 + cents, 2],
+    [n + 1, 2],
+  ];
+  const ask = `You buy something for ${money(cents)} euros and pay with a ${bill} euro bill. How many euros do you get back?`;
+  return decimalIs(ask, n, 2, near, `Count up: ${more} cent${plural(more)} to ${euros} euros, and ${bill - euros} to ${bill}.`);
+}
+
+function dcmMissing(rng) {
+  const [a, n] = [noZeroEnd(rng, 11, 99), noZeroEnd(rng, 11, 99)];
+  const near = [
+    [2 * a + n, 1],
+    [n + 10, 1],
+    [n - 1, 1],
+    [n, 2],
+  ];
+  const [one, two] = [decimal(a, 1), decimal(a + n, 1)];
+  return decimalIs(`Which number is missing? ${f(`${BOX} + ${one} = ${two}`)}`, n, 1, near, `Undo the plus: ${f(`${two} - ${one} = ${decimal(n, 1)}`)}.`);
+}
+
+function dcmUp(rng) {
+  const [n, places, zeros] = [noZeroEnd(rng, 11, 999), rng.int(1, 3), rng.int(1, 3)];
+  if (n < 10 ** (places - 1)) return dcmUp(rng);
+  const right = n * 10 ** zeros;
+  const near = [
+    [right * 10, places],
+    [right, places + 1],
+    [n, places],
+    [right, places + 2],
+  ];
+  const why = `The number gets larger, so the point moves ${zeros} place${plural(zeros)} to the right.`;
+  return decimalIs(`Work it out: ${f(`${10 ** zeros} ${TIMES} ${decimal(n, places)}`)}`, right, places, near, why);
+}
+
+function dcmDown(rng) {
+  const [n, places, zeros] = [noZeroEnd(rng, 11, 999), rng.int(0, 2), rng.int(1, 3)];
+  const near = [
+    [n, places + zeros + 1],
+    [n, places + zeros - 1],
+    [n * 10 ** zeros, places],
+    [n, places + zeros + 2],
+  ];
+  const why = `The number gets smaller, so the point moves ${zeros} place${plural(zeros)} to the left.`;
+  return decimalIs(`Work it out: ${f(`${decimal(n, places)} ${OVER} ${10 ** zeros}`)}`, n, places + zeros, near, why);
+}
+
+function dcmTimes(rng) {
+  const [a, b, p, q] = [noZeroEnd(rng, 2, 29), rng.int(2, 9), rng.int(1, 2), rng.int(1, 2)];
+  if (p + q > 3) return dcmTimes(rng);
+  const near = [
+    [a * b, p + q - 1],
+    [a * b, p + q + 1],
+    [a + b, p + q],
+    [a * b + a, p + q],
+  ];
+  const why = `${f(`${a} ${TIMES} ${b} = ${a * b}`)}, and there are ${p + q} digits after the points.`;
+  return decimalIs(`Work it out: ${f(`${decimal(a, p)} ${TIMES} ${decimal(b, q)}`)}`, a * b, p + q, near, why);
+}
+
+function dcmDigits(rng) {
+  const [a, b, p, q] = [noZeroEnd(rng, 12, 99), noZeroEnd(rng, 12, 99), rng.int(1, 2), rng.int(0, 2)];
+  const [n, k] = [a * b, p + q];
+  if (n % 10 === 0) return dcmDigits(rng);
+  const near = [
+    [n, k + 1],
+    [n, k - 1],
+    [n, k + 2],
+    [n * 10, 0],
+  ];
+  const ask = `You know that ${f(`${a} ${TIMES} ${b} = ${n}`)}. Use it to work out ${f(`${decimal(a, p)} ${TIMES} ${decimal(b, q)}`)}.`;
+  const why = `There ${k === 1 ? 'is 1 digit' : `are ${k} digits`} after the points together, so the answer has ${k}, too.`;
+  return decimalIs(ask, n, k, near, why);
+}
+
+function dcmKilo(rng) {
+  const [cost, grams] = [noZeroEnd(rng, 12, 99), rng.pick([2, 3, 4, 6, 7, 8, 9, 12, 14, 15, 18, 25])];
+  const ware = rng.pick(WARES);
+  const [n, kg] = [cost * grams, decimal(grams, 1)];
+  const near = [
+    [n, 1],
+    [n, 3],
+    [cost + grams, 1],
+    [n + cost, 2],
+  ];
+  const line = f(`${kg} ${TIMES} ${decimal(cost, 1)} = ${decimal(n, 2)}`);
+  const why = `${line}. For ${kg} kg, it has to be ${grams < 10 ? 'less' : 'more'} than the price of a kilo.`;
+  return decimalIs(`A kilo of ${ware} costs ${money(cost * 10)} euros. How many euros do ${kg} kg cost?`, n, 2, near, why);
+}
+
+function dcmUnits(rng) {
+  const [big, small, zeros] = rng.pick([
+    ['m', 'cm', 2],
+    ['km', 'm', 3],
+    ['kg', 'g', 3],
+    ['liters', 'ml', 3],
+    ['cm', 'mm', 1],
+    ['m', 'mm', 3],
+  ]);
+  const [n, places, up] = [noZeroEnd(rng, 11, 999), rng.int(1, 2), rng.int(0, 1)];
+  const [unit, isLiter] = [10 ** zeros, big === 'liters'];
+  if (up) {
+    const k = n * unit;
+    const near = [
+      [k * 10, places],
+      [k, places + 1],
+      [n, places + zeros],
+      [k, places + 2],
+    ];
+    const why = `${isLiter ? 'Each liter has' : `1 ${big} has`} ${unit} ${small}, and you need more of the smaller unit. So it's times ${unit}.`;
+    return decimalIs(`How many ${small} are ${decimal(n, places)} ${big}?`, k, places, near, why);
+  }
+  const near = [
+    [n, zeros + 1],
+    [n, zeros - 1],
+    [n * unit, 0],
+    [n, zeros + 2],
+  ];
+  const why = `${isLiter ? 'A liter takes' : `1 ${big} takes`} ${unit} ${small}, and you need fewer of the larger unit. So it's divided by ${unit}.`;
+  return decimalIs(`How many ${big} are ${n} ${small}?`, n, zeros, near, why);
+}
+
+function dcmShare(rng) {
+  const [b, n, places] = [rng.int(2, 9), noZeroEnd(rng, 12, 199), rng.int(1, 2)];
+  const a = b * n;
+  if (a % 10 === 0) return dcmShare(rng);
+  const near = [
+    [n, places + 1],
+    [n, places - 1],
+    [n + 1, places],
+    [n + 10, places],
+    [n * 10 + 5, places + 1],
+  ];
+  const why = `Divide as always, and write the point when you get to it. Check it: ${f(`${b} ${TIMES} ${decimal(n, places)} = ${decimal(a, places)}`)}.`;
+  return decimalIs(`Work it out: ${f(`${decimal(a, places)} ${OVER} ${b}`)}`, n, places, near, why);
+}
+
+function dcmDivisor(rng) {
+  const [b, n, p, q] = [rng.int(2, 12), noZeroEnd(rng, 2, 60), rng.int(1, 2), rng.int(0, 1)];
+  const a = b * n;
+  if (b === 10 || a % 10 === 0) return dcmDivisor(rng);
+  const near = [
+    [n, q + 1],
+    [n * 10, q],
+    [n, q + 2],
+    [n + 1, q],
+  ];
+  const why = `Move both points by ${p} place${plural(p)}: ${f(`${decimal(a, q)} ${OVER} ${b} = ${decimal(n, q)}`)}.`;
+  return decimalIs(`Work it out: ${f(`${decimal(a, p + q)} ${OVER} ${decimal(b, p)}`)}`, n, q, near, why);
+}
+
+function dcmFits(rng) {
+  const [size, name] = rng.pick([
+    [25, 'a quarter'],
+    [5, 'a twentieth'],
+    [20, 'a fifth'],
+    [50, 'a half'],
+    [10, 'a tenth'],
+  ]);
+  const whole = rng.int(2, 15);
+  const each = 100 / size;
+  const n = whole * each;
+  const why = `It's ${name}, so it fits ${each} times into each whole one: ${f(`${whole} ${TIMES} ${each} = ${n}`)}.`;
+  return restIs(`How often does ${decimal(size, 2)} fit into ${whole}?`, n, [div(whole * size, 100), n * 10, whole, n + whole, whole + size], why);
+}
+
+function dcmOne(rng) {
+  const [count, cents] = [rng.pick([4, 5, 6, 8, 10, 12]), rng.int(5, 39) * 5];
+  const all = count * cents;
+  const near = [
+    [cents, 1],
+    [cents, 3],
+    [cents + 10, 2],
+    [all * count, 2],
+    [cents - 5, 2],
+  ];
+  const why = `${f(`${decimal(all, 2)} ${OVER} ${count} = ${decimal(cents, 2)}`)}, or ${cents} cents.`;
+  return decimalIs(`${count} cans cost ${money(all)} euros. How many euros does one can cost?`, cents, 2, near, why);
+}
+
+function dcmCheaper(rng) {
+  const [a, b] = [rng.pick([3, 4, 5, 6]), rng.pick([7, 8, 9, 10, 12])];
+  const [one, off, large] = [rng.int(40, 180), rng.int(2, 15), rng.int(0, 1)];
+  const [p, q] = large ? [one + off, one] : [one, one + off];
+  const near = [
+    [Math.max(p, q), 2],
+    [one, 1],
+    [off, 2],
+    [p + q, 2],
+  ];
+  const packs = `${a} rolls cost ${money(a * p)} euros, and ${b} rolls of the same kind cost ${money(b * q)} euros.`;
+  const why = `One roll costs ${money(p)} euros in the small pack and ${money(q)} euros in the large one.`;
+  return decimalIs(`${packs} How many euros does one roll cost in the cheaper pack?`, one, 2, near, why);
+}
+
+function dcmMillion(rng) {
+  const [n, places] = [noZeroEnd(rng, 11, 99), rng.int(1, 2)];
+  const [word, zeros] = rng.pick([
+    ['thousand', 3],
+    ['million', 6],
+    ['billion', 9],
+  ]);
+  const right = n * 10 ** (zeros - places);
+  const why = `One ${word} has ${zeros} zeros, so the point moves ${zeros} places to the right: ${withComma(right)}.`;
+  return restIs(`Write ${decimal(n, places)} ${word} with all its digits.`, right, [right * 10, right / 10, right * 100, n], why);
+}
+
+function dcmExponent(rng) {
+  const [n, power, small] = [noZeroEnd(rng, 11, 99), rng.int(2, 9), rng.int(0, 1)];
+  if (small) {
+    const [d, k] = [n % 10, Math.min(power, 6)];
+    const ask = `Which number is missing? ${f(`${decimal(d, k)} = ${d} ${TIMES} 10^{-${BOX}}`)}`;
+    return restIs(ask, k, [k - 1, k + 1, k + 2, k + 3], `The ${d} is at place ${k} after the point.`);
+  }
+  const ask = `Which exponent is missing? ${f(`${n * 10 ** (power - 1)} = ${decimal(n, 1)} ${TIMES} 10^{${BOX}}`)}`;
+  const why = `From behind the ${div(n, 10)} to the end, the point moves ${power} places.`;
+  return restIs(ask, power, [power - 1, power + 1, power + 2, power - 2], why);
+}
+
+function dcmMinutes(rng) {
+  const [tenths, back] = [noZeroEnd(rng, 1, 49), rng.int(0, 1)];
+  const [right, hours] = [tenths * 6, decimal(tenths, 1)];
+  if (back) {
+    const near = [
+      [right, 2],
+      [tenths, 2],
+      [right, 1],
+      [tenths + 5, 1],
+    ];
+    return decimalIs(
+      `How many hours are ${right} minutes? Give a decimal.`,
+      tenths,
+      1,
+      near,
+      `An hour has 60 minutes: ${f(`${right} ${OVER} 60 = ${hours}`)}.`,
+    );
+  }
+  const near = [tenths * 10, tenths, div(tenths, 10) * 60 + (tenths % 10), right + 10];
+  return restIs(`How many minutes are ${hours} hours?`, right, near, `An hour has 60 minutes, not 100: ${f(`${hours} ${TIMES} 60 = ${right}`)}.`);
+}
+
+function dcmTrip(rng) {
+  const [tenths, speed, ask] = [rng.pick([5, 15, 25, 35, 12, 14, 18, 22]), rng.int(3, 12) * 10, rng.int(0, 1)];
+  const [way, hours] = [(tenths * speed) / 10, decimal(tenths, 1)];
+  const start = `A car goes ${speed} km in an hour.`;
+  if (ask) {
+    const near = [
+      [tenths, 2],
+      [tenths + 5, 1],
+      [tenths, 0],
+      [way > speed ? way - speed : speed, 1],
+    ];
+    const why = `How often do ${speed} km fit into ${way} km? ${f(`${way} ${OVER} ${speed} = ${hours}`)}`;
+    return decimalIs(`${start} How many hours does it need for ${way} km?`, tenths, 1, near, why);
+  }
+  const near = [speed * tenths, speed + tenths, way + speed / 2, way + 10];
+  return restIs(`${start} How many km does it go in ${hours} hours?`, way, near, f(`${hours} ${TIMES} ${speed} = ${way}`));
+}
+
+function dcmShop(rng) {
+  const [count, each, pen, bill] = [rng.int(2, 5), rng.int(11, 39) * 5, rng.int(5, 39) * 10, rng.pick([10, 20])];
+  const cost = count * each + pen;
+  const n = bill * 100 - cost;
+  if (n < 50 || n % 100 === 0) return dcmShop(rng);
+  const near = [
+    [cost, 2],
+    [bill * 100 - each - pen, 2],
+    [n + pen, 2],
+    [n + 100, 2],
+    [n + 10, 2],
+  ];
+  const ask = `You buy ${count} notebooks for ${money(each)} euros each and a pen for ${money(pen)} euros. You pay with a ${bill} euro bill.`;
+  const why = `The notebooks cost ${money(count * each)} euros, and with the pen it's ${money(cost)} euros.`;
+  return decimalIs(`${ask} How many euros do you get back?`, n, 2, near, why);
+}
+
+function dcmFuel(rng) {
+  const [use, hundreds] = [noZeroEnd(rng, 41, 95), noZeroEnd(rng, 12, 59)];
+  const n = use * hundreds;
+  const near = [
+    [n, 1],
+    [n, 3],
+    [use + hundreds, 1],
+    [n + use * 10, 2],
+  ];
+  const [liters, times100] = [decimal(use, 1), decimal(hundreds, 1)];
+  const ask = `A car uses ${liters} liters of fuel for 100 km. How many liters does it use for ${hundreds * 10} km?`;
+  return decimalIs(ask, n, 2, near, `${hundreds * 10} km are ${times100} times 100 km: ${f(`${times100} ${TIMES} ${liters}`)}.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -14612,6 +15226,43 @@ export const KINDS = Object.freeze({
   'fra-way': kind('fractions', 'Fractions in words', 'intermediate', fraWay),
   'fra-taps': kind('fractions', 'Fractions in words', 'advanced', fraTaps),
   'fra-amount': kind('fractions', 'Fractions in words', 'intermediate', fraAmount),
+  'dcm-worth': kind('decimals', 'What a decimal is', 'entry', dcmWorth),
+  'dcm-read': kind('decimals', 'What a decimal is', 'entry', dcmRead),
+  'dcm-same': kind('decimals', 'What a decimal is', 'entry', dcmSame, false),
+  'dcm-cents': kind('decimals', 'What a decimal is', 'entry', dcmCents),
+  'dcm-join': kind('decimals', 'What a decimal is', 'entry', dcmJoin),
+  'dcm-parts': kind('decimals', 'What a decimal is', 'entry', dcmParts),
+  'dcm-largest': kind('decimals', 'Comparing and rounding', 'entry', dcmLargest, false),
+  'dcm-middle': kind('decimals', 'Comparing and rounding', 'entry', dcmMiddle),
+  'dcm-round': kind('decimals', 'Comparing and rounding', 'entry', dcmRound),
+  'dcm-ribbon': kind('decimals', 'Comparing and rounding', 'intermediate', dcmRibbon),
+  'dcm-fraction': kind('decimals', 'Fractions and decimals', 'entry', dcmFraction),
+  'dcm-point': kind('decimals', 'Fractions and decimals', 'intermediate', dcmPoint),
+  'dcm-ends': kind('decimals', 'Fractions and decimals', 'advanced', dcmEnds, false),
+  'dcm-repeat': kind('decimals', 'Fractions and decimals', 'advanced', dcmRepeat),
+  'dcm-add': kind('decimals', 'Adding and subtracting', 'entry', dcmAdd),
+  'dcm-tenths': kind('decimals', 'Adding and subtracting', 'entry', dcmTenths),
+  'dcm-subtract': kind('decimals', 'Adding and subtracting', 'entry', dcmSubtract),
+  'dcm-whole': kind('decimals', 'Adding and subtracting', 'entry', dcmWhole),
+  'dcm-change': kind('decimals', 'Adding and subtracting', 'entry', dcmChange),
+  'dcm-missing': kind('decimals', 'Adding and subtracting', 'entry', dcmMissing),
+  'dcm-up': kind('decimals', 'Multiplying', 'entry', dcmUp),
+  'dcm-down': kind('decimals', 'Multiplying', 'entry', dcmDown),
+  'dcm-times': kind('decimals', 'Multiplying', 'entry', dcmTimes),
+  'dcm-digits': kind('decimals', 'Multiplying', 'intermediate', dcmDigits),
+  'dcm-kilo': kind('decimals', 'Multiplying', 'intermediate', dcmKilo),
+  'dcm-units': kind('decimals', 'Multiplying', 'intermediate', dcmUnits),
+  'dcm-share': kind('decimals', 'Dividing', 'entry', dcmShare),
+  'dcm-divisor': kind('decimals', 'Dividing', 'intermediate', dcmDivisor),
+  'dcm-fits': kind('decimals', 'Dividing', 'intermediate', dcmFits),
+  'dcm-one': kind('decimals', 'Dividing', 'entry', dcmOne),
+  'dcm-cheaper': kind('decimals', 'Dividing', 'intermediate', dcmCheaper),
+  'dcm-million': kind('decimals', 'Decimals in real life', 'intermediate', dcmMillion),
+  'dcm-exponent': kind('decimals', 'Decimals in real life', 'intermediate', dcmExponent),
+  'dcm-minutes': kind('decimals', 'Decimals in real life', 'intermediate', dcmMinutes),
+  'dcm-trip': kind('decimals', 'Decimals in real life', 'intermediate', dcmTrip),
+  'dcm-shop': kind('decimals', 'Decimals in real life', 'intermediate', dcmShop),
+  'dcm-fuel': kind('decimals', 'Decimals in real life', 'intermediate', dcmFuel),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

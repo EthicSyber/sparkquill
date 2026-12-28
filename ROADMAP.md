@@ -290,7 +290,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Algebra, unit 1: solving equations** (v2.19.0): 11 lessons, a lesson quiz and a deck with typed answers, the first unit of the Mathematics school in the Academy
 - ✅ **Arithmetic, unit 1: whole numbers** (v2.72.0): 16 lessons, from the place of a digit to questions in words, a deck with typed answers, endless practice, and eight math tools that calculate by hand
 - ✅ **Arithmetic, unit 2: fractions** (v2.73.0): 16 lessons, from cutting a cookie to stories about a part of the rest, a deck with typed answers, endless practice, and five math tools that show every step
-- ⬜ **Arithmetic, unit 3**: decimals
+- ✅ **Arithmetic, unit 3: decimals** (v2.74.0): 16 lessons, from the first tenth to prices and speed, a deck with typed answers, endless practice, and math tools that keep dividing after the point
 - ⬜ **Arithmetic, unit 4**: negative numbers
 - ⬜ **Arithmetic, unit 5**: ratios and percentages
 - ✅ **Algebra, unit 2: lines and systems** (v2.20.0): 10 lessons, from points on a plane to two unknowns in words, and a deck with typed answers

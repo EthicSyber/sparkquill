@@ -6,18 +6,24 @@
  */
 import { MathDomainError, MathLimitError, MathSyntaxError } from '../errors.js';
 import { is, plus } from './data.js';
-import { absBig } from './rational.js';
+import { Q, absBig } from './rational.js';
 import { times, w } from './wholes.js';
 
-const MAX_DIGITS = 15;
+export const MAX_DIGITS = 15;
 const MAX_LINES = 12; // so many numbers in one sum
 const MAX_OPERATIONS = 30;
-const LIMIT = 10n ** BigInt(MAX_DIGITS);
+export const LIMIT = 10n ** BigInt(MAX_DIGITS);
 const PLACES = [
   ...['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands', 'millions', 'ten millions', 'hundred millions'],
   ...['billions', 'ten billions', 'hundred billions', 'trillions', 'ten trillions', 'hundred trillions'],
 ];
-const SMALL = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+export const LOW = [
+  ...['tenths', 'hundredths', 'thousandths', 'ten-thousandths', 'hundred-thousandths'],
+  ...['millionths', 'ten-millionths', 'hundred-millionths', 'billionths'],
+];
+export const SMALL = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(
+  ' ',
+);
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 const GROUPS = ['', 'thousand', 'million', 'billion', 'trillion'];
 
@@ -30,14 +36,25 @@ function checked(n) {
 /** The digits, the ones first. */
 const digits = (n) => [...String(n)].reverse().map(Number);
 const upper = (text) => text[0].toUpperCase() + text.slice(1);
-const named = (place) => (place < PLACES.length ? upper(PLACES[place]) : `Place ${place + 1}`);
-const one = (place) => PLACES[place].replace(/s$/, '');
+/** The name of a place. -1 is the first one after the point. */
+export const placeName = (i) => (i >= 0 ? PLACES[i] : LOW[-i - 1]);
+export const named = (place) => (place < PLACES.length ? upper(placeName(place)) : `Place ${place + 1}`);
+const one = (place) => placeName(place).replace(/s$/, '');
 /** The value of a place, for the head of a table: 1000, and 10^6 from there on. */
-const short = (n) => (n < 6 ? String(10 ** n) : `10^${n}`);
-const ten = (n) => 10n ** BigInt(n);
+function short(n) {
+  if (n < 0) return n > -5 ? `0.${'0'.repeat(-n - 1)}1` : `10^${n}`;
+  return n < 6 ? String(10 ** n) : `10^${n}`;
+}
+export const ten = (n) => 10n ** BigInt(n);
 
-function cells(n, width) {
-  const text = [...String(n)];
+/** A number that is written without its point, with the point again: 375 with 2 digits after it is 3.75. */
+export function point(n, after) {
+  const text = String(n).padStart(after + 1, '0');
+  return after ? `${text.slice(0, -after)}.${text.slice(-after)}` : text;
+}
+
+function cells(n, width, after = 0) {
+  const text = [...String(n).padStart(after + 1, '0')];
   return [...Array(width - text.length).fill(''), ...text];
 }
 
@@ -53,7 +70,7 @@ export function places(n) {
   return [plus(parts.length ? parts : [w(0n)]), steps, ds.length < 4 ? '' : `In words: ${said(n)}.`, table];
 }
 
-function said(n) {
+export function said(n) {
   if (n >= 1000n) {
     const parts = [];
     for (let i = 0; n; i += 1) {
@@ -115,16 +132,16 @@ export function nearest(n, unit) {
 
 // --- in columns -------------------------------------------------------------
 
-const grid = (width, rows) => ({
-  head: ['', ...Array.from({ length: width }, (_, i) => short(width - 1 - i))],
+const grid = (width, rows, after = 0) => ({
+  head: ['', ...Array.from({ length: width }, (_, i) => short(width - 1 - i - after))],
   rows: rows.map(([name, row]) => [name, ...row]),
 });
 
-/** A sum in columns. */
-function addUp(ns) {
+/** A sum in columns. With digits after a point, the numbers come without their points. */
+export function addUp(ns, after = 0) {
   if (ns.length > MAX_LINES) throw new MathLimitError(`At most ${MAX_LINES} numbers can stand in the columns.`);
   const all = ns.map(checked).reduce((a, b) => a + b, 0n);
-  const width = String(all).length;
+  const width = Math.max(String(all).length, after + 1);
   const lines = ns.map(digits);
   const longest = Math.max(...lines.map((d) => d.length));
   const [steps, carried] = [[], []];
@@ -136,19 +153,21 @@ function addUp(ns) {
     carried.push(carry ? String(carry) : '');
     carry = Math.floor(s / 10);
     const next = carry && i + 1 < longest ? ` Write ${s % 10} and carry ${carry}.` : '';
-    steps.push([`${named(i)}: ${column.length > 1 ? `${column.join(' + ')} = ` : ''}${s}.${next}`]);
+    steps.push([`${named(i - after)}: ${column.length > 1 ? `${column.join(' + ')} = ` : ''}${s}.${next}`]);
   }
   const above = carried.some(Boolean) ? [['carried', [...Array(width - carried.length).fill(''), ...carried.reverse()]]] : [];
-  return [all, steps, '', grid(width, [...above, ...ns.map((n, k) => [k ? '+' : '', cells(n, width)]), ['=', cells(all, width)]])];
+  return [all, steps, '', grid(width, [...above, ...ns.map((n, k) => [k ? '+' : '', cells(n, width, after)]), ['=', cells(all, width, after)]], after)];
 }
 
-/** A difference in columns. */
-function takeAway(a, b) {
+/** A difference in columns. With digits after a point, the numbers come without their points. */
+export function takeAway(a, b, after = 0) {
   checked(a);
   checked(b);
   const turned = a < b;
   if (turned) [a, b] = [b, a];
-  const steps = turned ? [[`${a} is the larger number, so take ${b} away from ${a}, and put a minus in front at the end.`]] : [];
+  const steps = turned
+    ? [[`${point(a, after)} is the larger number, so take ${point(b, after)} away from ${point(a, after)}, and put a minus in front at the end.`]]
+    : [];
   const [x, y] = [digits(a), digits(b)];
   let lent = 0;
   const tops = x.map((p, i) => {
@@ -158,17 +177,17 @@ function takeAway(a, b) {
     const now = have + (need ? 10 : 0);
     const stays = `${p} gave 1 away, so ${have} stays.`;
     let how = lent ? stays : '';
-    if (have < 0) how = `0 has nothing to give, so take 1 ${one(i + 1)}. That makes 10, 1 of them is given away, and 9 stays.`;
-    else if (need) how = `${lent ? `${stays} That's` : `${p} is`} less than ${q}, so take 1 ${one(i + 1)}, which makes ${now}.`;
+    if (have < 0) how = `0 has nothing to give, so take 1 ${one(i + 1 - after)}. That makes 10, 1 of them is given away, and 9 stays.`;
+    else if (need) how = `${lent ? `${stays} That's` : `${p} is`} less than ${q}, so take 1 ${one(i + 1 - after)}, which makes ${now}.`;
     if (q || !lent) how += ` ${now} - ${q} = ${now - q}.`;
-    steps.push([`${named(i)}: ${how.trim()}`]);
+    steps.push([`${named(i - after)}: ${how.trim()}`]);
     lent = Number(need);
     return now;
   });
-  const width = x.length;
-  const regrouped = tops.some((v, i) => v !== x[i]) ? [['regrouped', tops.reverse().map(String)]] : [];
-  const rows = [['', cells(a, width)], ...regrouped, ['-', cells(b, width)], ['=', cells(a - b, width)]];
-  return [turned ? b - a : a - b, steps, `Check: ${a - b} + ${b} = ${a}.`, grid(width, rows)];
+  const width = Math.max(x.length, after + 1);
+  const regrouped = tops.some((v, i) => v !== x[i]) ? [['regrouped', [...Array(width - x.length).fill('0'), ...tops.reverse().map(String)]]] : [];
+  const rows = [['', cells(a, width, after)], ...regrouped, ['-', cells(b, width, after)], ['=', cells(a - b, width, after)]];
+  return [turned ? b - a : a - b, steps, `Check: ${point(a - b, after)} + ${point(b, after)} = ${point(a, after)}.`, grid(width, rows, after)];
 }
 
 /** How a number is multiplied by one digit, from the ones on. */
@@ -265,34 +284,58 @@ function valueOf(t) {
   return t[0] === 'neg' && isWhole(t[1]) ? -BigInt(t[1][1]) : null;
 }
 
+/** Whether a number in a tree is written with a point. */
+export function hasPoint(t) {
+  return t[0] === 'num' ? t[1].includes('.') : t.slice(1).some((x) => Array.isArray(x) && hasPoint(x));
+}
+
+/** How many digits a number has after the point. Null if they never end, or if there are too many. */
+export function digitsAfter(v) {
+  for (let k = 0; k <= MAX_DIGITS; k += 1) if (ten(k) % v.d === 0n) return k;
+  return null;
+}
+
+/** A number with its point, if it ends. */
+export function say(v) {
+  const after = digitsAfter(v);
+  return after ? `${v.n < 0n ? '-' : ''}${point((absBig(v.n) * ten(after)) / v.d, after)}` : String(v);
+}
+export const treeOf = (v) => (v.n < 0n ? ['neg', ['num', say(v.neg())]] : ['num', say(v)]);
+
+/** The number that a tree is, if it is one already. */
+export function numberIn(t) {
+  if (t[0] === 'neg') return t[1][0] === 'num' ? numberIn(t[1]).neg() : null;
+  return t[0] === 'num' ? Q.parse(t[1]) : null;
+}
+
 const WORK = { mul: ['Multiply', '·'], div: ['Divide', '÷'], pow: ['Take the power', '^'] };
 
-/** One operation with two whole numbers, or null if it can't be done with whole numbers. */
+/** One operation with two numbers, or null if it can't be done here. */
 function operate(kind, a, b) {
-  if (kind === 'mul') return a * b;
+  if (kind === 'mul') return a.mul(b);
   if (kind === 'div') {
-    if (!b) throw new MathDomainError("You can't divide by zero.");
-    return a % b ? null : a / b;
+    if (!b.n) throw new MathDomainError("You can't divide by zero.");
+    return a.div(b);
   }
-  if (b < 0n || (!a && !b) || b * BigInt(String(absBig(a)).length) > BigInt(4 * MAX_DIGITS)) return null;
-  return a ** b;
+  if (b.n < 0n || b.d > 1n || (!a.n && !b.n) || b.n * BigInt(say(a.abs()).length) > BigInt(4 * MAX_DIGITS)) return null;
+  return a.pow(b.n);
 }
 
 const replaced = (parts, i, t) => parts.map((x, k) => (k === i ? t : x));
 
-function firstInSum(parts) {
+function firstInSum(parts, points) {
   const minus = parts.map((x) => x[0] === 'neg');
   const shown = parts.map((x, i) => (minus[i] ? x[1] : x));
-  const open = shown.findIndex((x) => valueOf(x) === null);
+  const open = shown.findIndex((x) => numberIn(x) === null);
   if (open >= 0) {
-    const found = workOut(shown[open]);
+    const found = workOut(shown[open], points);
     if (!found) return null;
     return [['add', ...replaced(parts, open, minus[open] ? ['neg', found[0]] : found[0])], ...found.slice(1)];
   }
-  const a = minus[0] ? -valueOf(shown[0]) : valueOf(shown[0]);
-  const b = valueOf(shown[1]);
-  const out = minus[1] ? a - b : a + b;
-  const next = parts.length === 2 ? w(out) : ['add', w(out), ...parts.slice(2)];
+  const a = minus[0] ? numberIn(shown[0]).neg() : numberIn(shown[0]);
+  const b = numberIn(shown[1]);
+  const out = minus[1] ? a.sub(b) : a.add(b);
+  const next = parts.length === 2 ? treeOf(out) : ['add', treeOf(out), ...parts.slice(2)];
   return [next, [minus[1] ? 'Subtract' : 'Add', a, minus[1] ? '-' : '+', b, out], ''];
 }
 
@@ -303,42 +346,49 @@ function placeOf(kind, part, i) {
   return part[0] === 'add' || kind === 'pow' ? 'In the brackets' : '';
 }
 
-/** The first operation that can be done in a tree, from the left: the tree after it, what was done, and where. Null if it can't be done with whole numbers. */
-function workOut(t) {
+/**
+ * The first operation that can be done in a tree, from the left: the tree after it, what was done, and where.
+ * Null if it can't be done with whole numbers, or with decimals that end if there are points.
+ */
+function workOut(t, points) {
   const [kind, ...parts] = t;
-  if (kind === 'add') return firstInSum(parts);
+  if (kind === 'add') return firstInSum(parts, points);
   if (kind === 'neg') {
-    const found = workOut(parts[0]);
+    const found = workOut(parts[0], points);
     return found && [['neg', found[0]], ...found.slice(1)];
   }
   if (!WORK[kind]) return null;
-  const open = parts.findIndex((x) => valueOf(x) === null);
+  const open = parts.findIndex((x) => numberIn(x) === null);
   if (open >= 0) {
-    const found = workOut(parts[open]);
+    const found = workOut(parts[open], points);
     return found && [[kind, ...replaced(parts, open, found[0])], found[1], found[2] || placeOf(kind, parts[open], open)];
   }
-  const [a, b] = parts.map(valueOf);
+  const [a, b] = parts.map(numberIn);
   const out = operate(kind, a, b);
-  if (out === null || absBig(out) >= LIMIT * LIMIT) return null;
+  if (out === null || absBig(out.n) >= LIMIT * LIMIT * out.d || (points ? digitsAfter(out) === null : out.d > 1n)) return null;
   const [name, sign] = WORK[kind];
-  return [parts.length === 2 ? w(out) : [kind, w(out), ...parts.slice(2)], [name, a, sign, b, out], ''];
+  return [parts.length === 2 ? treeOf(out) : [kind, treeOf(out), ...parts.slice(2)], [name, a, sign, b, out], ''];
 }
 
 const lower = (text) => text[0].toLowerCase() + text.slice(1);
+const guarded = (v) => (v.n < 0n ? `(${say(v)})` : say(v));
 
-/** The steps of a calculation with whole numbers, one operation at a time. Null if it has only one operation, or doesn't stay whole. */
+/**
+ * The steps of a calculation, one operation at a time. Without points, it has to stay whole and have more than
+ * one operation. With points, every decimal has to end. Null if that isn't so.
+ */
 export function inOrder(start) {
   const steps = [];
-  for (let t = start; valueOf(t) === null;) {
-    const found = steps.length < MAX_OPERATIONS ? workOut(t) : null;
+  const points = hasPoint(start);
+  for (let t = start; numberIn(t) === null;) {
+    const found = steps.length < MAX_OPERATIONS ? workOut(t, points) : null;
     if (!found) return null;
     const [next, [name, a, sign, b, out], where] = found;
-    const isPower = sign === '^';
-    const shown = `${a < 0n && isPower ? `(${a})` : a}${isPower ? '^' : ` ${sign} `}${b < 0n ? `(${b})` : b}`;
-    steps.push([`${where ? `${where}, ${lower(name)}` : name}: ${shown} = ${out}.`, steps.length ? next : is(start, next)]);
+    const shown = sign === '^' ? `${guarded(a)}^${guarded(b)}` : `${say(a)} ${sign} ${guarded(b)}`;
+    steps.push([`${where ? `${where}, ${lower(name)}` : name}: ${shown} = ${say(out)}.`, steps.length ? next : is(start, next)]);
     t = next;
   }
-  return steps.length > 1 ? steps : null;
+  return steps.length > (points ? 0 : 1) ? steps : null;
 }
 
 /** A sum, a difference or a product as it's written by hand, one number under the other. */

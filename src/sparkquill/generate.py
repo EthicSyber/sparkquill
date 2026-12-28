@@ -51,6 +51,7 @@ TOPICS = (
     Topic("routing", "Endless route selection", "Administrative distance, longest match, OSPF cost and the EIGRP metric."),
     Topic("four-operations", "Endless four operations", "Whole numbers from the ground up: places, rounding, adding, subtracting, multiplying, dividing, what comes first, and questions from real life.", "math"),
     Topic("fractions", "Endless fractions", "Fractions from the ground up: what they are, shortening, comparing, adding, subtracting, multiplying, dividing, and questions from real life.", "math"),
+    Topic("decimals", "Endless decimals", "Decimals from the ground up: places, comparing, rounding, fractions and decimals, all four operations, units, and questions about prices and speed.", "math"),
     Topic("arithmetic", "Endless arithmetic", "Order of operations, negative numbers, percentages, fractions and powers.", "math"),
     Topic("equations", "Endless equations", "Linear equations from one step to letters on both sides, inequalities and pairs of equations.", "math"),
     Topic("quadratics", "Endless factoring and quadratics", "Multiplying out, factoring, and solving quadratic equations.", "math"),
@@ -10249,6 +10250,333 @@ def _fra_amount(rng: Rng) -> Made:
     return _mixed_part(f"A bag holds {kg} kg of flour, and you use {what}. How many kg are left?", right, low, [(wrong, low), (kg * top, low), (right + 1, low), (low - top, low)], why)
 
 
+PLACE_NAMES = ("ones", "tenths", "hundredths", "thousandths")
+WARES = ("apples", "cherries", "cheese", "olives", "tomatoes")
+
+
+def _decimal(n: int, places: int) -> str:
+    """n tenths, hundredths and so on as a decimal, without zeros at its end."""
+    whole, rest = divmod(n, 10 ** places)
+    tail = str(rest).zfill(places).rstrip("0") if rest else ""
+    return f"{whole}.{tail}" if tail else str(whole)
+
+
+def _money(cents: int) -> str:
+    """An amount of money, always with two digits after the point."""
+    return f"{cents // 100}.{cents % 100:02d}"
+
+
+def _decimal_is(ask: str, n: int, places: int, wrong: Iterable[tuple[int, int]], why: str) -> Made:
+    """A question with a decimal as its answer."""
+    right = _decimal(n, places)
+    return {"prompt": ask, "right": _f(right), "accept": [right], "match": "math", "wrong": _without((_f(_decimal(*w)) for w in wrong if w[0] > 0), _f(right)),
+            "more": [_f(_decimal(n + k, places)) for k in range(1, 5)], "why": why}
+
+
+def _no_zero_end(rng: Rng, low: int, high: int) -> int:
+    """A whole number that doesn't end in 0, so that all its digits after the point count."""
+    n = rng.int(low, high)
+    return n if n % 10 else _no_zero_end(rng, low, high)
+
+
+def _dcm_worth(rng: Rng) -> Made:
+    digits = rng.shuffled(range(1, 10))[:5]
+    at = rng.int(1, 3)
+    d, n = digits[at + 1], int("".join(map(str, digits)))
+    return _decimal_is(f"What's the {d} worth in {_decimal(n, 3)}?", d, at, [(d, 0), (d, at + 1), (d, at - 1), (d, at % 3 + 1), (d * 10, 0)], f"It's at place {at} after the point, so it counts {PLACE_NAMES[at]}.")
+
+
+def _dcm_read(rng: Rng) -> Made:
+    whole, places = rng.int(0, 19), rng.int(2, 3)
+    tail = _no_zero_end(rng, 1, 10 ** places - 1)
+    text = str(tail).zfill(places)
+    said = " ".join(SMALL_WORDS[int(c)] for c in text)
+    n = whole * 10 ** places + tail
+    return _decimal_is(f"Write it with digits: {SMALL_WORDS[whole]} point {said}.", n, places, [(n, places - 1), (n, places + 1), (whole * 10 ** places + int(text[::-1]), places), (whole * 10 ** (places + 1) + tail, places + 1), (n + 1, places)],
+                       "After the point, there's one digit for each word.")
+
+
+def _dcm_same(rng: Rng) -> Made:
+    whole, tail = rng.int(1, 9), rng.int(1, 9)
+    zeros = rng.int(1, 2)
+    right = f"{whole}.{tail}"
+    return {"prompt": f"Which of these is the same number as {right}?", "right": _f(right + "0" * zeros), "wrong": [_f(f"{whole}.0{tail}"), _f(f"{whole}0.{tail}"), _f(f"{whole}.{tail}0{tail}")],
+            "why": "Zeros at the end, after the point, change nothing. Everywhere else, they push digits to another place."}
+
+
+def _dcm_cents(rng: Rng) -> Made:
+    euros, cents = rng.int(2, 40), rng.int(1, 9)
+    return _decimal_is(f"{euros} euros and {cents} cent{'' if cents == 1 else 's'}: how many euros is that, written with a point?", euros * 100 + cents, 2, [(euros * 10 + cents, 1), (euros * 1000 + cents, 3), (euros * 100 + cents * 11, 2), (euros + cents, 0)],
+                       f"{cents} cent{' is' if cents == 1 else 's are'} {cents} hundredth{'' if cents == 1 else 's'} of a euro, and there are no tenths.")
+
+
+def _dcm_join(rng: Rng) -> Made:
+    a, b, c, gap = rng.int(1, 9), rng.int(1, 9), rng.int(1, 9), rng.int(0, 1)
+    if gap:
+        return _decimal_is(f"Work it out: {_f(f'{a} + {_decimal(b, 2)} + {_decimal(c, 3)}')}", a * 1000 + b * 10 + c, 3, [(a * 100 + b * 10 + c, 2), (a * 1000 + b * 100 + c, 3), (a * 100 + b + c, 2), (a * 1000 + c * 10 + b, 3)], "There are no tenths, so a 0 comes first after the point.")
+    return _decimal_is(f"Work it out: {_f(f'{a} + {_decimal(b, 1)} + {_decimal(c, 3)}')}", a * 1000 + b * 100 + c, 3, [(a * 100 + b * 10 + c, 2), (a * 1000 + b * 10 + c, 3), (a * 10 + b + c, 1), (a * 1000 + c * 100 + b, 3)], "There are no hundredths, so a 0 holds their place.")
+
+
+def _dcm_parts(rng: Rng) -> Made:
+    n, places = _no_zero_end(rng, 11, 99), rng.int(1, 2)
+    right = n * 10 if places == 1 else n * 100
+    unit = ("tenths", "hundredths", "thousandths")[places]
+    return _rest_is(f"How many {unit} are the same as {_decimal(n, 1)}?", right, [n, right * 10, n * 1000 if places == 1 else n * 10, n // 10, right + 1], f"Write it with {places + 1} digits after the point: {n // 10}.{n % 10}{'0' * places}.")
+
+
+def _dcm_largest(rng: Rng) -> Made:
+    whole, small = rng.int(0, 9), rng.int(0, 1)
+    top = rng.int(3, 7)
+    row = [(whole * 10 + top, 1), (whole * 100 + top, 2), ((whole * 10 + top - 1) * 100 + rng.int(51, 99), 3), ((whole * 10 + top - 2) * 100 + rng.int(11, 99), 3)]
+    if small:
+        return {"prompt": "Which of these numbers is the smallest?", "right": _f(_decimal(*row[1])), "wrong": [_f(_decimal(*v)) for v in (row[0], row[2], row[3])],
+                "why": "The whole numbers are the same, so the tenths decide, and only this one has 0 of them."}
+    return {"prompt": "Which of these numbers is the largest?", "right": _f(_decimal(*row[0])), "wrong": [_f(_decimal(*v)) for v in row[1:]],
+            "why": f"The whole numbers are the same, so the tenths decide, and only this one has {top} of them. How many digits there are doesn't matter."}
+
+
+def _dcm_middle(rng: Rng) -> Made:
+    n, places = rng.int(1, 98), rng.int(1, 2)
+    return _decimal_is(f"Which number is exactly in the middle between {_decimal(n, places)} and {_decimal(n + 1, places)}?", n * 10 + 5, places + 1, [(n * 10 + 5, places), (n * 100 + 5, places + 2), (n * 10 + 1, places + 1), (n * 10 + 15, places + 1)],
+                       f"With one more digit, they are {n * 10 // 10 ** (places + 1)}.{str(n * 10 % 10 ** (places + 1)).zfill(places + 1)} and {(n * 10 + 10) // 10 ** (places + 1)}.{str((n * 10 + 10) % 10 ** (places + 1)).zfill(places + 1)}.")
+
+
+def _dcm_round(rng: Rng) -> Made:
+    n, places = _no_zero_end(rng, 1001, 99999), rng.int(1, 2)
+    unit = 10 ** (4 - places)
+    rounded = (n + unit // 2) // unit
+    if rounded % 10 == 0:
+        return _dcm_round(rng)
+    digit = n // (unit // 10) % 10
+    down = n // unit
+    return _decimal_is(f"Round {_decimal(n, 4)} to {places} digit{'' if places == 1 else 's'} after the point.", rounded, places, [(down + 1 if rounded == down else down, places), (rounded + 1, places), ((n + unit * 5) // (unit * 10), places - 1), ((n + unit // 20) // (unit // 10), places + 1)],
+                       f"The next digit is {'an' if digit == 8 else 'a'} {digit}, so it {'stays as it is' if digit < 5 else 'goes up'}.")
+
+
+def _dcm_ribbon(rng: Rng) -> Made:
+    piece, length = _no_zero_end(rng, 11, 95), rng.int(3, 9)
+    count = length * 100 // piece
+    if length * 100 % piece == 0:
+        return _dcm_ribbon(rng)
+    return _rest_is(f"A ribbon is {length} m long. How many whole pieces of {_decimal(piece, 2)} m can you cut from it?", count, [count + 1, count - 1, count * 10, length * piece // 100], f"{_f(f'{length * 100} {OVER} {piece}')} is {count}, and {length * 100 - count * piece} cm are left. That's too short for another piece.")
+
+
+def _dcm_fraction(rng: Rng) -> Made:
+    places = rng.int(1, 3)
+    n = _no_zero_end(rng, 2, 10 ** min(places, 2) - 1) * (5 if places == 3 else 1)
+    if n >= 10 ** places or n % 10 == 0:
+        return _dcm_fraction(rng)
+    low = 10 ** places
+    return _part(f"Write {_decimal(n, places)} as a fraction, as short as possible.", n, low, [(n, low // 10), (n, low * 10), (1, n), (low - n, low)],
+                 f"{places} digit{'' if places == 1 else 's'} after the point, so these are {PLACE_NAMES[places]}: {_f(_over(n, low))}.{_shorter(n, low)}")
+
+
+def _dcm_point(rng: Rng) -> Made:
+    low, places = rng.pick(((2, 1), (4, 2), (5, 1), (8, 3), (20, 2), (25, 2), (40, 3), (50, 2)))
+    top, whole = rng.int(1, low - 1), rng.int(0, 3)
+    if math.gcd(top, low) > 1:
+        return _dcm_point(rng)
+    n = (whole * low + top) * 10 ** places // low
+    k = 10 ** places // low
+    made = _decimal_is(f"Write {_f(f'''{whole or ''}{_over(top, low)}''')} as a decimal.", n, places, [(n, places + 1), (whole * 10 ** len(str(low)) + low, len(str(low))), (whole * 10 ** len(str(top)) + top, len(str(top))), (whole * 100 + top * 10 + low, 2), (n + 1, places)],
+                       f"Make the bottom {10 ** places}, with times {k}: {_f(f'{_over(top, low)} = {_over(top * k, 10 ** places)}')}.")
+    right = _decimal(n, places)
+    del made["match"]
+    return {**made, "accept": [right, right[1:]] if right[0] == "0" else [right]}
+
+
+def _dcm_ends(rng: Rng) -> Made:
+    fine, other = rng.pick((8, 16, 20, 25, 40, 50)), rng.shuffled((3, 6, 7, 9, 11, 12, 13, 14, 15, 18))[:3]
+    stops = rng.int(0, 1)
+    if stops:
+        return {"prompt": "Which of these fractions is a decimal that ends?", "right": _f(_over(1, fine)), "wrong": [_f(_over(1, d)) for d in other],
+                "why": f"{fine} is made only of 2s and 5s, so the fraction can get a bottom such as 100 or 1000. The others have another prime number in the bottom."}
+    row = rng.shuffled((4, 5, 8, 10, 16, 20, 25, 40, 50))[:3]
+    return {"prompt": "Which of these fractions is a decimal that never ends?", "right": _f(_over(1, other[0])), "wrong": [_f(_over(1, d)) for d in row],
+            "why": f"{other[0]} isn't made only of 2s and 5s. So the rests of the division come again and again."}
+
+
+def _dcm_repeat(rng: Rng) -> Made:
+    two = rng.int(0, 1)
+    n = rng.int(1, 98) if two else rng.int(1, 8)
+    if two and n % 11 == 0:
+        return _dcm_repeat(rng)
+    group, low = str(n).zfill(1 + two), 99 if two else 9
+    return _part(f"Which fraction is 0.{group * 3}…? Write it as short as possible.", n, low, [(n, low + 1), (n, (low + 1) * 10), (n, 9 if two else 99), (n + 1, low)],
+                 f"{'Two digits repeat' if two else 'One digit repeats'}, so it's {n} above {low}.{_shorter(n, low)}")
+
+
+def _dcm_add(rng: Rng) -> Made:
+    a, b = _no_zero_end(rng, 11, 299), _no_zero_end(rng, 101, 1999)
+    n = a * 10 + b
+    return _decimal_is(f"Work it out: {_f(f'{_decimal(a, 1)} + {_decimal(b, 2)}')}", n, 2, [(a + b, 2), (a + b, 1), (n - 100, 2), (n + 10, 2), (n - 10, 2)], f"Points below each other: {_f(f'{a // 10}.{a % 10}0 + {_decimal(b, 2)}')}.")
+
+
+def _dcm_tenths(rng: Rng) -> Made:
+    a, b = rng.int(3, 9), rng.int(3, 9)
+    if a + b < 11:
+        return _dcm_tenths(rng)
+    return _decimal_is(f"Work it out: {_f(f'0.{a} + 0.{b}')}", a + b, 1, [(a + b, 2), (a + b + 1, 1), (a * b, 1), (a + b, 3)], f"{a} tenths and {b} tenths are {a + b} tenths, and 10 of them are a whole.")
+
+
+def _dcm_subtract(rng: Rng) -> Made:
+    a, b = _no_zero_end(rng, 21, 199), _no_zero_end(rng, 101, 1899)
+    n = a * 10 - b
+    if n < 11 or n % 10 == 0:
+        return _dcm_subtract(rng)
+    return _decimal_is(f"Work it out: {_f(f'{_decimal(a, 1)} - {_decimal(b, 2)}')}", n, 2, [(n + 100, 2), (n + 10, 2), (abs(a - b), 2), (n + 2 * (b % 10), 2), (n - 10, 2)], f"Fill up with a zero, so that there's something to take away from: {_f(f'{a // 10}.{a % 10}0 - {_decimal(b, 2)}')}.")
+
+
+def _dcm_whole(rng: Rng) -> Made:
+    k, places = rng.int(1, 20), rng.int(1, 2)
+    b = _no_zero_end(rng, 1, k * 10 ** places - 1)
+    n = k * 10 ** places - b
+    return _decimal_is(f"Work it out: {_f(f'{k} - {_decimal(b, places)}')}", n, places, [(n + 10 ** places, places), (n + 10 ** (places - 1), places), (k * 10 ** places + b, places), (abs(k - b), places), (n + 1, places)],
+                       f"Write {k} as {k}.{'0' * places}. Check it: {_f(f'{_decimal(n, places)} + {_decimal(b, places)} = {k}')}.")
+
+
+def _dcm_change(rng: Rng) -> Made:
+    bill = rng.pick((10, 20, 50))
+    cents = _no_zero_end(rng, 101, bill * 100 - 101)
+    n = bill * 100 - cents
+    more, euros = (100 - cents % 100), cents // 100 + 1
+    return _decimal_is(f"You buy something for {_money(cents)} euros and pay with a {bill} euro bill. How many euros do you get back?", n, 2, [(n + 100, 2), (n + 10, 2), (n - 100, 2), (bill * 100 + cents, 2), (n + 1, 2)], f"Count up: {more} cent{'' if more == 1 else 's'} to {euros} euros, and {bill - euros} to {bill}.")
+
+
+def _dcm_missing(rng: Rng) -> Made:
+    a, n = _no_zero_end(rng, 11, 99), _no_zero_end(rng, 11, 99)
+    return _decimal_is(f"Which number is missing? {_f(f'{BOX} + {_decimal(a, 1)} = {_decimal(a + n, 1)}')}", n, 1, [(2 * a + n, 1), (n + 10, 1), (n - 1, 1), (n, 2)], f"Undo the plus: {_f(f'{_decimal(a + n, 1)} - {_decimal(a, 1)} = {_decimal(n, 1)}')}.")
+
+
+def _dcm_up(rng: Rng) -> Made:
+    n, places, zeros = _no_zero_end(rng, 11, 999), rng.int(1, 3), rng.int(1, 3)
+    if n < 10 ** (places - 1):
+        return _dcm_up(rng)
+    right = n * 10 ** zeros
+    return _decimal_is(f"Work it out: {_f(f'{10 ** zeros} {TIMES} {_decimal(n, places)}')}", right, places, [(right * 10, places), (right, places + 1), (n, places), (right, places + 2)], f"The number gets larger, so the point moves {zeros} place{'' if zeros == 1 else 's'} to the right.")
+
+
+def _dcm_down(rng: Rng) -> Made:
+    n, places, zeros = _no_zero_end(rng, 11, 999), rng.int(0, 2), rng.int(1, 3)
+    return _decimal_is(f"Work it out: {_f(f'{_decimal(n, places)} {OVER} {10 ** zeros}')}", n, places + zeros, [(n, places + zeros + 1), (n, places + zeros - 1), (n * 10 ** zeros, places), (n, places + zeros + 2)], f"The number gets smaller, so the point moves {zeros} place{'' if zeros == 1 else 's'} to the left.")
+
+
+def _dcm_times(rng: Rng) -> Made:
+    a, b, p, q = _no_zero_end(rng, 2, 29), rng.int(2, 9), rng.int(1, 2), rng.int(1, 2)
+    if p + q > 3:
+        return _dcm_times(rng)
+    return _decimal_is(f"Work it out: {_f(f'{_decimal(a, p)} {TIMES} {_decimal(b, q)}')}", a * b, p + q, [(a * b, p + q - 1), (a * b, p + q + 1), (a + b, p + q), (a * b + a, p + q)], f"{_f(f'{a} {TIMES} {b} = {a * b}')}, and there are {p + q} digits after the points.")
+
+
+def _dcm_digits(rng: Rng) -> Made:
+    a, b, p, q = _no_zero_end(rng, 12, 99), _no_zero_end(rng, 12, 99), rng.int(1, 2), rng.int(0, 2)
+    if a * b % 10 == 0:
+        return _dcm_digits(rng)
+    n, k = a * b, p + q
+    return _decimal_is(f"You know that {_f(f'{a} {TIMES} {b} = {n}')}. Use it to work out {_f(f'{_decimal(a, p)} {TIMES} {_decimal(b, q)}')}.", n, k, [(n, k + 1), (n, k - 1), (n, k + 2), (n * 10, 0)], f"There {'is 1 digit' if k == 1 else f'are {k} digits'} after the points together, so the answer has {k}, too.")
+
+
+def _dcm_kilo(rng: Rng) -> Made:
+    price, grams, ware = _no_zero_end(rng, 12, 99), rng.pick((2, 3, 4, 6, 7, 8, 9, 12, 14, 15, 18, 25)), rng.pick(WARES)
+    n = price * grams
+    return _decimal_is(f"A kilo of {ware} costs {_money(price * 10)} euros. How many euros do {_decimal(grams, 1)} kg cost?", n, 2, [(n, 1), (n, 3), (price + grams, 1), (n + price, 2)], f"{_f(f'{_decimal(grams, 1)} {TIMES} {_decimal(price, 1)} = {_decimal(n, 2)}')}. For {_decimal(grams, 1)} kg, it has to be {'less' if grams < 10 else 'more'} than the price of a kilo.")
+
+
+def _dcm_units(rng: Rng) -> Made:
+    big, small, zeros = rng.pick((("m", "cm", 2), ("km", "m", 3), ("kg", "g", 3), ("liters", "ml", 3), ("cm", "mm", 1), ("m", "mm", 3)))
+    n, places, up = _no_zero_end(rng, 11, 999), rng.int(1, 2), rng.int(0, 1)
+    if up:
+        k = n * 10 ** zeros
+        return _decimal_is(f"How many {small} are {_decimal(n, places)} {big}?", k, places, [(k * 10, places), (k, places + 1), (n, places + zeros), (k, places + 2)], f"{'Each liter has' if big == 'liters' else f'1 {big} has'} {10 ** zeros} {small}, and you need more of the smaller unit. So it's times {10 ** zeros}.")
+    return _decimal_is(f"How many {big} are {n} {small}?", n, zeros, [(n, zeros + 1), (n, zeros - 1), (n * 10 ** zeros, 0), (n, zeros + 2)], f"{'A liter takes' if big == 'liters' else f'1 {big} takes'} {10 ** zeros} {small}, and you need fewer of the larger unit. So it's divided by {10 ** zeros}.")
+
+
+def _dcm_share(rng: Rng) -> Made:
+    b, n, places = rng.int(2, 9), _no_zero_end(rng, 12, 199), rng.int(1, 2)
+    a = b * n
+    if a % 10 == 0:
+        return _dcm_share(rng)
+    return _decimal_is(f"Work it out: {_f(f'{_decimal(a, places)} {OVER} {b}')}", n, places, [(n, places + 1), (n, places - 1), (n + 1, places), (n + 10, places), (n * 10 + 5, places + 1)], f"Divide as always, and write the point when you get to it. Check it: {_f(f'{b} {TIMES} {_decimal(n, places)} = {_decimal(a, places)}')}.")
+
+
+def _dcm_divisor(rng: Rng) -> Made:
+    b, n, p, q = rng.int(2, 12), _no_zero_end(rng, 2, 60), rng.int(1, 2), rng.int(0, 1)
+    a = b * n
+    if b == 10 or a % 10 == 0:
+        return _dcm_divisor(rng)
+    one, two = _decimal(a, p + q), _decimal(b, p)
+    return _decimal_is(f"Work it out: {_f(f'{one} {OVER} {two}')}", n, q, [(n, q + 1), (n * 10, q), (n, q + 2), (n + 1, q)], f"Move both points by {p} place{'' if p == 1 else 's'}: {_f(f'{_decimal(a, q)} {OVER} {b} = {_decimal(n, q)}')}.")
+
+
+def _dcm_fits(rng: Rng) -> Made:
+    part, whole = rng.pick(((25, "a quarter"), (5, "a twentieth"), (20, "a fifth"), (50, "a half"), (10, "a tenth"))), rng.int(2, 15)
+    n = whole * 100 // part[0]
+    return _rest_is(f"How often does {_decimal(part[0], 2)} fit into {whole}?", n, [whole * part[0] // 100, n * 10, whole, n + whole, whole + part[0]], f"It's {part[1]}, so it fits {100 // part[0]} times into each whole one: {_f(f'{whole} {TIMES} {100 // part[0]} = {n}')}.")
+
+
+def _dcm_one(rng: Rng) -> Made:
+    count, cents = rng.pick((4, 5, 6, 8, 10, 12)), rng.int(5, 39) * 5
+    total = count * cents
+    return _decimal_is(f"{count} cans cost {_money(total)} euros. How many euros does one can cost?", cents, 2, [(cents, 1), (cents, 3), (cents + 10, 2), (total * count, 2), (cents - 5, 2)], f"{_f(f'{_decimal(total, 2)} {OVER} {count} = {_decimal(cents, 2)}')}, or {cents} cents.")
+
+
+def _dcm_cheaper(rng: Rng) -> Made:
+    a, b = rng.pick((3, 4, 5, 6)), rng.pick((7, 8, 9, 10, 12))
+    one, off, large = rng.int(40, 180), rng.int(2, 15), rng.int(0, 1)
+    p, q = (one + off, one) if large else (one, one + off)
+    n = min(p, q)
+    return _decimal_is(f"{a} rolls cost {_money(a * p)} euros, and {b} rolls of the same kind cost {_money(b * q)} euros. How many euros does one roll cost in the cheaper pack?", n, 2, [(max(p, q), 2), (n, 1), (off, 2), (p + q, 2)],
+                       f"One roll costs {_money(p)} euros in the small pack and {_money(q)} euros in the large one.")
+
+
+def _dcm_million(rng: Rng) -> Made:
+    n, places, (word, zeros) = _no_zero_end(rng, 11, 99), rng.int(1, 2), rng.pick((("thousand", 3), ("million", 6), ("billion", 9)))
+    right = n * 10 ** (zeros - places)
+    return _rest_is(f"Write {_decimal(n, places)} {word} with all its digits.", right, [right * 10, right // 10, right * 100, n], f"One {word} has {zeros} zeros, so the point moves {zeros} places to the right: {_with_comma(right)}.")
+
+
+def _dcm_exponent(rng: Rng) -> Made:
+    n, power, small = _no_zero_end(rng, 11, 99), rng.int(2, 9), rng.int(0, 1)
+    if small:
+        d = n % 10
+        k = min(power, 6)
+        return _rest_is(f"Which number is missing? {_f(f'{_decimal(d, k)} = {d} {TIMES} 10^{{-{BOX}}}')}", k, [k - 1, k + 1, k + 2, k + 3], f"The {d} is at place {k} after the point.")
+    whole = n * 10 ** (power - 1)
+    return _rest_is(f"Which exponent is missing? {_f(f'{whole} = {_decimal(n, 1)} {TIMES} 10^{{{BOX}}}')}", power, [power - 1, power + 1, power + 2, power - 2], f"From behind the {n // 10} to the end, the point moves {power} places.")
+
+
+def _dcm_minutes(rng: Rng) -> Made:
+    tenths, back = _no_zero_end(rng, 1, 49), rng.int(0, 1)
+    if back:
+        return _decimal_is(f"How many hours are {tenths * 6} minutes? Give a decimal.", tenths, 1, [(tenths * 6, 2), (tenths, 2), (tenths * 6, 1), (tenths + 5, 1)], f"An hour has 60 minutes: {_f(f'{tenths * 6} {OVER} 60 = {_decimal(tenths, 1)}')}.")
+    right = tenths * 6
+    return _rest_is(f"How many minutes are {_decimal(tenths, 1)} hours?", right, [tenths * 10, tenths, tenths // 10 * 60 + tenths % 10, right + 10], f"An hour has 60 minutes, not 100: {_f(f'{_decimal(tenths, 1)} {TIMES} 60 = {right}')}.")
+
+
+def _dcm_trip(rng: Rng) -> Made:
+    tenths, speed, ask = rng.pick((5, 15, 25, 35, 12, 14, 18, 22)), rng.int(3, 12) * 10, rng.int(0, 1)
+    way = tenths * speed // 10
+    if ask:
+        return _decimal_is(f"A car goes {speed} km in an hour. How many hours does it need for {way} km?", tenths, 1, [(tenths, 2), (tenths + 5, 1), (tenths, 0), (way - speed if way > speed else speed, 1)], f"How often do {speed} km fit into {way} km? {_f(f'{way} {OVER} {speed} = {_decimal(tenths, 1)}')}")
+    return _rest_is(f"A car goes {speed} km in an hour. How many km does it go in {_decimal(tenths, 1)} hours?", way, [speed * tenths, speed + tenths, way + speed // 2, way + 10], f"{_f(f'{_decimal(tenths, 1)} {TIMES} {speed} = {way}')}")
+
+
+def _dcm_shop(rng: Rng) -> Made:
+    count, each, pen, bill = rng.int(2, 5), rng.int(11, 39) * 5, rng.int(5, 39) * 10, rng.pick((10, 20))
+    cost = count * each + pen
+    n = bill * 100 - cost
+    if n < 50 or n % 100 == 0:
+        return _dcm_shop(rng)
+    return _decimal_is(f"You buy {count} notebooks for {_money(each)} euros each and a pen for {_money(pen)} euros. You pay with a {bill} euro bill. How many euros do you get back?", n, 2, [(cost, 2), (bill * 100 - each - pen, 2), (n + pen, 2), (n + 100, 2), (n + 10, 2)],
+                       f"The notebooks cost {_money(count * each)} euros, and with the pen it's {_money(cost)} euros.")
+
+
+def _dcm_fuel(rng: Rng) -> Made:
+    use, hundreds = _no_zero_end(rng, 41, 95), _no_zero_end(rng, 12, 59)
+    n = use * hundreds
+    return _decimal_is(f"A car uses {_decimal(use, 1)} liters of fuel for 100 km. How many liters does it use for {hundreds * 10} km?", n, 2, [(n, 1), (n, 3), (use + hundreds, 1), (n + use * 10, 2)], f"{hundreds * 10} km are {_decimal(hundreds, 1)} times 100 km: {_f(f'{_decimal(hundreds, 1)} {TIMES} {_decimal(use, 1)}')}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -11352,6 +11680,43 @@ KINDS: dict[str, Kind] = {
     "fra-way": Kind("fractions", "Fractions in words", "intermediate", _fra_way),
     "fra-taps": Kind("fractions", "Fractions in words", "advanced", _fra_taps),
     "fra-amount": Kind("fractions", "Fractions in words", "intermediate", _fra_amount),
+    "dcm-worth": Kind("decimals", "What a decimal is", "entry", _dcm_worth),
+    "dcm-read": Kind("decimals", "What a decimal is", "entry", _dcm_read),
+    "dcm-same": Kind("decimals", "What a decimal is", "entry", _dcm_same, typed=False),
+    "dcm-cents": Kind("decimals", "What a decimal is", "entry", _dcm_cents),
+    "dcm-join": Kind("decimals", "What a decimal is", "entry", _dcm_join),
+    "dcm-parts": Kind("decimals", "What a decimal is", "entry", _dcm_parts),
+    "dcm-largest": Kind("decimals", "Comparing and rounding", "entry", _dcm_largest, typed=False),
+    "dcm-middle": Kind("decimals", "Comparing and rounding", "entry", _dcm_middle),
+    "dcm-round": Kind("decimals", "Comparing and rounding", "entry", _dcm_round),
+    "dcm-ribbon": Kind("decimals", "Comparing and rounding", "intermediate", _dcm_ribbon),
+    "dcm-fraction": Kind("decimals", "Fractions and decimals", "entry", _dcm_fraction),
+    "dcm-point": Kind("decimals", "Fractions and decimals", "intermediate", _dcm_point),
+    "dcm-ends": Kind("decimals", "Fractions and decimals", "advanced", _dcm_ends, typed=False),
+    "dcm-repeat": Kind("decimals", "Fractions and decimals", "advanced", _dcm_repeat),
+    "dcm-add": Kind("decimals", "Adding and subtracting", "entry", _dcm_add),
+    "dcm-tenths": Kind("decimals", "Adding and subtracting", "entry", _dcm_tenths),
+    "dcm-subtract": Kind("decimals", "Adding and subtracting", "entry", _dcm_subtract),
+    "dcm-whole": Kind("decimals", "Adding and subtracting", "entry", _dcm_whole),
+    "dcm-change": Kind("decimals", "Adding and subtracting", "entry", _dcm_change),
+    "dcm-missing": Kind("decimals", "Adding and subtracting", "entry", _dcm_missing),
+    "dcm-up": Kind("decimals", "Multiplying", "entry", _dcm_up),
+    "dcm-down": Kind("decimals", "Multiplying", "entry", _dcm_down),
+    "dcm-times": Kind("decimals", "Multiplying", "entry", _dcm_times),
+    "dcm-digits": Kind("decimals", "Multiplying", "intermediate", _dcm_digits),
+    "dcm-kilo": Kind("decimals", "Multiplying", "intermediate", _dcm_kilo),
+    "dcm-units": Kind("decimals", "Multiplying", "intermediate", _dcm_units),
+    "dcm-share": Kind("decimals", "Dividing", "entry", _dcm_share),
+    "dcm-divisor": Kind("decimals", "Dividing", "intermediate", _dcm_divisor),
+    "dcm-fits": Kind("decimals", "Dividing", "intermediate", _dcm_fits),
+    "dcm-one": Kind("decimals", "Dividing", "entry", _dcm_one),
+    "dcm-cheaper": Kind("decimals", "Dividing", "intermediate", _dcm_cheaper),
+    "dcm-million": Kind("decimals", "Decimals in real life", "intermediate", _dcm_million),
+    "dcm-exponent": Kind("decimals", "Decimals in real life", "intermediate", _dcm_exponent),
+    "dcm-minutes": Kind("decimals", "Decimals in real life", "intermediate", _dcm_minutes),
+    "dcm-trip": Kind("decimals", "Decimals in real life", "intermediate", _dcm_trip),
+    "dcm-shop": Kind("decimals", "Decimals in real life", "intermediate", _dcm_shop),
+    "dcm-fuel": Kind("decimals", "Decimals in real life", "intermediate", _dcm_fuel),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -492,6 +492,8 @@ def parse_graph(text: str) -> dict[str, Any]:
                     out[key] = r.expr(value)
                     if letters(out[key]) or evalf(out[key]) <= 0:
                         raise MathSyntaxError("A step must be a number above zero.")
+                    if re.fullmatch(r"[0-9]*\.[0-9]+", value):  # written as a decimal, so the labels are decimals, too
+                        out["decimal"] = [*out.get("decimal", []), key[0]]
                 continue
             item = _item(r, line)
             if item["kind"] != "slider":

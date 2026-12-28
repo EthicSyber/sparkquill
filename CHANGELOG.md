@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.74.0] - 2026-12-28
+
+### Added
+
+- **Arithmetic, unit 3: decimals.** 16 lessons, AR32 to AR47: smaller than one, zeros that count, which decimal is larger, round the tail, from point to fraction, from fraction to point, digits that never stop, point under point, from ten to the price, move by a place, meters and millimeters, count the digits, share the cents, make the divisor whole, very large and very small, and decimals in words.
+- **Decimals**, a deck of 60 questions with typed answers, 64 more questions in the arithmetic lesson quiz, and 15 achievements.
+- **Endless decimals**: 37 kinds of questions with new numbers on every run, on the site and with `sparkquill generate decimals`.
+- **Math tools for decimals**: `todecimal` divides until the digits end or repeat, and `tofraction` goes the way back, also for digits that repeat.
+
+### Changed
+
+- `places`, `words`, `compare`, `nearest` and `column` work with decimals, too, and `nearest(3.499, 0.01)` keeps the zero of 3.50.
+- In a graph, `xstep: 0.1` writes decimals below the axis, and `xstep: 1/10` fractions, as before.
+- A calculation with decimals, such as `10 - (3*1.85 + 2.4)`, shows every step.
+
 ## [2.73.0] - 2026-12-28
 
 ### Added
@@ -3094,7 +3109,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.73.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.74.0...HEAD
+[2.74.0]: https://github.com/EthicSyber/sparkquill/compare/v2.73.0...v2.74.0
 [2.73.0]: https://github.com/EthicSyber/sparkquill/compare/v2.72.0...v2.73.0
 [2.72.0]: https://github.com/EthicSyber/sparkquill/compare/v2.71.0...v2.72.0
 [2.71.0]: https://github.com/EthicSyber/sparkquill/compare/v2.70.0...v2.71.0

@@ -148321,9 +148321,5780 @@
       "explanation": "It's an amount: $`6 - \\frac{1}{6}`$."
     },
     {
-      "id": "angle-letter-t-9e38db97",
+      "id": "dcm-worth-t-9e38db97",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (2x + 16) = 180`$",
+      "prompt": "What's the 8 worth in 72.518?",
+      "shell": "answer>",
+      "accept": [
+        "0.008"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 3 after the point, so it counts thousandths."
+    },
+    {
+      "id": "dcm-worth-t-3c705548",
+      "type": "command",
+      "prompt": "What's the 9 worth in 85.973?",
+      "shell": "answer>",
+      "accept": [
+        "0.9"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 1 after the point, so it counts tenths."
+    },
+    {
+      "id": "dcm-worth-t-daa7cef9",
+      "type": "command",
+      "prompt": "What's the 7 worth in 26.745?",
+      "shell": "answer>",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 1 after the point, so it counts tenths."
+    },
+    {
+      "id": "dcm-worth-t-78df48aa",
+      "type": "command",
+      "prompt": "What's the 7 worth in 52.973?",
+      "shell": "answer>",
+      "accept": [
+        "0.07"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 2 after the point, so it counts hundredths."
+    },
+    {
+      "id": "dcm-worth-c-9e38db97",
+      "type": "multiple-choice",
+      "prompt": "What's the 8 worth in 72.518?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.008`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.08`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 3 after the point, so it counts thousandths."
+    },
+    {
+      "id": "dcm-worth-c-3c705548",
+      "type": "multiple-choice",
+      "prompt": "What's the 9 worth in 85.973?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`90`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.09`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 1 after the point, so it counts tenths."
+    },
+    {
+      "id": "dcm-worth-c-daa7cef9",
+      "type": "multiple-choice",
+      "prompt": "What's the 7 worth in 26.745?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.07`$"
+        },
+        {
+          "id": "B",
+          "text": "$`70`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 1 after the point, so it counts tenths."
+    },
+    {
+      "id": "dcm-worth-c-78df48aa",
+      "type": "multiple-choice",
+      "prompt": "What's the 7 worth in 52.973?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.007`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.07`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`70`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "It's at place 2 after the point, so it counts hundredths."
+    },
+    {
+      "id": "dcm-read-t-9e38dbf8",
+      "type": "command",
+      "prompt": "Write it with digits: sixteen point eight eight eight.",
+      "shell": "answer>",
+      "accept": [
+        "16.888"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-read-t-3c7055a9",
+      "type": "command",
+      "prompt": "Write it with digits: three point six seven.",
+      "shell": "answer>",
+      "accept": [
+        "3.67"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-read-t-daa7cf5a",
+      "type": "command",
+      "prompt": "Write it with digits: two point nine six.",
+      "shell": "answer>",
+      "accept": [
+        "2.96"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-read-t-78df490b",
+      "type": "command",
+      "prompt": "Write it with digits: nineteen point four five.",
+      "shell": "answer>",
+      "accept": [
+        "19.45"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-read-c-9e38dbf8",
+      "type": "multiple-choice",
+      "prompt": "Write it with digits: sixteen point eight eight eight.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16.888`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16.889`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.6888`$"
+        },
+        {
+          "id": "D",
+          "text": "$`168.88`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-read-c-3c7055a9",
+      "type": "multiple-choice",
+      "prompt": "Write it with digits: three point six seven.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3.67`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.367`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.067`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.76`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-read-c-daa7cf5a",
+      "type": "multiple-choice",
+      "prompt": "Write it with digits: two point nine six.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.296`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.096`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-read-c-78df490b",
+      "type": "multiple-choice",
+      "prompt": "Write it with digits: nineteen point four five.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`194.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19.45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.945`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19.045`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "After the point, there's one digit for each word."
+    },
+    {
+      "id": "dcm-same-c-9e38dc59",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same number as 9.3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9.03`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9.30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`90.3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9.303`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Zeros at the end, after the point, change nothing. Everywhere else, they push digits to another place."
+    },
+    {
+      "id": "dcm-same-c-3c70560a",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same number as 6.1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6.01`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6.101`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.100`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Zeros at the end, after the point, change nothing. Everywhere else, they push digits to another place."
+    },
+    {
+      "id": "dcm-same-c-daa7cfbb",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same number as 2.8?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.808`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.80`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.08`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Zeros at the end, after the point, change nothing. Everywhere else, they push digits to another place."
+    },
+    {
+      "id": "dcm-same-c-78df496c",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same number as 7.2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`70.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7.202`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7.02`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7.200`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Zeros at the end, after the point, change nothing. Everywhere else, they push digits to another place."
+    },
+    {
+      "id": "dcm-cents-t-9e38dcba",
+      "type": "command",
+      "prompt": "25 euros and 6 cents: how many euros is that, written with a point?",
+      "shell": "answer>",
+      "accept": [
+        "25.06"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "6 cents are 6 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-cents-t-3c70566b",
+      "type": "command",
+      "prompt": "32 euros and 8 cents: how many euros is that, written with a point?",
+      "shell": "answer>",
+      "accept": [
+        "32.08"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "8 cents are 8 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-cents-t-daa7d01c",
+      "type": "command",
+      "prompt": "4 euros and 5 cents: how many euros is that, written with a point?",
+      "shell": "answer>",
+      "accept": [
+        "4.05"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "5 cents are 5 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-cents-t-78df49cd",
+      "type": "command",
+      "prompt": "3 euros and 6 cents: how many euros is that, written with a point?",
+      "shell": "answer>",
+      "accept": [
+        "3.06"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "6 cents are 6 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-cents-c-9e38dcba",
+      "type": "multiple-choice",
+      "prompt": "25 euros and 6 cents: how many euros is that, written with a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25.006`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25.06`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "6 cents are 6 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-cents-c-3c70566b",
+      "type": "multiple-choice",
+      "prompt": "32 euros and 8 cents: how many euros is that, written with a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32.08`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32.88`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "8 cents are 8 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-cents-c-daa7d01c",
+      "type": "multiple-choice",
+      "prompt": "4 euros and 5 cents: how many euros is that, written with a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4.005`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4.55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4.05`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "5 cents are 5 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-cents-c-78df49cd",
+      "type": "multiple-choice",
+      "prompt": "3 euros and 6 cents: how many euros is that, written with a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3.6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.06`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.006`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "6 cents are 6 hundredths of a euro, and there are no tenths."
+    },
+    {
+      "id": "dcm-join-t-9e38dd1b",
+      "type": "command",
+      "prompt": "Work it out: $`8 + 0.02 + 0.001`$",
+      "shell": "answer>",
+      "accept": [
+        "8.021"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no tenths, so a 0 comes first after the point."
+    },
+    {
+      "id": "dcm-join-t-3c7056cc",
+      "type": "command",
+      "prompt": "Work it out: $`6 + 0.09 + 0.003`$",
+      "shell": "answer>",
+      "accept": [
+        "6.093"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no tenths, so a 0 comes first after the point."
+    },
+    {
+      "id": "dcm-join-t-daa7d07d",
+      "type": "command",
+      "prompt": "Work it out: $`5 + 0.1 + 0.009`$",
+      "shell": "answer>",
+      "accept": [
+        "5.109"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no hundredths, so a 0 holds their place."
+    },
+    {
+      "id": "dcm-join-t-78df4a2e",
+      "type": "command",
+      "prompt": "Work it out: $`9 + 0.4 + 0.003`$",
+      "shell": "answer>",
+      "accept": [
+        "9.403"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no hundredths, so a 0 holds their place."
+    },
+    {
+      "id": "dcm-join-c-9e38dd1b",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`8 + 0.02 + 0.001`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8.012`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8.201`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8.021`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8.21`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no tenths, so a 0 comes first after the point."
+    },
+    {
+      "id": "dcm-join-c-3c7056cc",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`6 + 0.09 + 0.003`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6.903`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6.039`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6.093`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.93`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no tenths, so a 0 comes first after the point."
+    },
+    {
+      "id": "dcm-join-c-daa7d07d",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`5 + 0.1 + 0.009`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.109`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5.19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.019`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no hundredths, so a 0 holds their place."
+    },
+    {
+      "id": "dcm-join-c-78df4a2e",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`9 + 0.4 + 0.003`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9.304`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9.403`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9.43`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "There are no hundredths, so a 0 holds their place."
+    },
+    {
+      "id": "dcm-parts-t-9e38dd7c",
+      "type": "command",
+      "prompt": "How many thousandths are the same as 8.1?",
+      "shell": "answer>",
+      "accept": [
+        "8100"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 3 digits after the point: 8.100."
+    },
+    {
+      "id": "dcm-parts-t-3c70572d",
+      "type": "command",
+      "prompt": "How many hundredths are the same as 2.2?",
+      "shell": "answer>",
+      "accept": [
+        "220"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 2 digits after the point: 2.20."
+    },
+    {
+      "id": "dcm-parts-t-daa7d0de",
+      "type": "command",
+      "prompt": "How many hundredths are the same as 4.3?",
+      "shell": "answer>",
+      "accept": [
+        "430"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 2 digits after the point: 4.30."
+    },
+    {
+      "id": "dcm-parts-t-78df4a8f",
+      "type": "command",
+      "prompt": "How many thousandths are the same as 3.2?",
+      "shell": "answer>",
+      "accept": [
+        "3200"
+      ],
+      "match": "math",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 3 digits after the point: 3.200."
+    },
+    {
+      "id": "dcm-parts-c-9e38dd7c",
+      "type": "multiple-choice",
+      "prompt": "How many thousandths are the same as 8.1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`81000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8101`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 3 digits after the point: 8.100."
+    },
+    {
+      "id": "dcm-parts-c-3c70572d",
+      "type": "multiple-choice",
+      "prompt": "How many hundredths are the same as 2.2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2200`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`220`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 2 digits after the point: 2.20."
+    },
+    {
+      "id": "dcm-parts-c-daa7d0de",
+      "type": "multiple-choice",
+      "prompt": "How many hundredths are the same as 4.3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`430`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4300`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`43`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 2 digits after the point: 4.30."
+    },
+    {
+      "id": "dcm-parts-c-78df4a8f",
+      "type": "multiple-choice",
+      "prompt": "How many thousandths are the same as 3.2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3200`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3201`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What a decimal is",
+      "difficulty": "entry",
+      "explanation": "Write it with 3 digits after the point: 3.200."
+    },
+    {
+      "id": "dcm-largest-c-9e38dddd",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the smallest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.436`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.587`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.06`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The whole numbers are the same, so the tenths decide, and only this one has 0 of them."
+    },
+    {
+      "id": "dcm-largest-c-3c70578e",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.06`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.415`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.558`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The whole numbers are the same, so the tenths decide, and only this one has 6 of them. How many digits there are doesn't matter."
+    },
+    {
+      "id": "dcm-largest-c-daa7d13f",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the smallest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.672`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5.589`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.07`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The whole numbers are the same, so the tenths decide, and only this one has 0 of them."
+    },
+    {
+      "id": "dcm-largest-c-78df4af0",
+      "type": "multiple-choice",
+      "prompt": "Which of these numbers is the largest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.05`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.373`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.487`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The whole numbers are the same, so the tenths decide, and only this one has 5 of them. How many digits there are doesn't matter."
+    },
+    {
+      "id": "dcm-middle-t-9e38de3e",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between 0.48 and 0.49?",
+      "shell": "answer>",
+      "accept": [
+        "0.485"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 0.480 and 0.490."
+    },
+    {
+      "id": "dcm-middle-t-3c7057ef",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between 2.6 and 2.7?",
+      "shell": "answer>",
+      "accept": [
+        "2.65"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 2.60 and 2.70."
+    },
+    {
+      "id": "dcm-middle-t-daa7d1a0",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between 6 and 6.1?",
+      "shell": "answer>",
+      "accept": [
+        "6.05"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 6.00 and 6.10."
+    },
+    {
+      "id": "dcm-middle-t-78df4b51",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between 0.96 and 0.97?",
+      "shell": "answer>",
+      "accept": [
+        "0.965"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 0.960 and 0.970."
+    },
+    {
+      "id": "dcm-middle-c-9e38de3e",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between 0.48 and 0.49?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.4805`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.485`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4.85`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.481`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 0.480 and 0.490."
+    },
+    {
+      "id": "dcm-middle-c-3c7057ef",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between 2.6 and 2.7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.75`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.605`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.65`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 2.60 and 2.70."
+    },
+    {
+      "id": "dcm-middle-c-daa7d1a0",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between 6 and 6.1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6.005`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6.01`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.05`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 6.00 and 6.10."
+    },
+    {
+      "id": "dcm-middle-c-78df4b51",
+      "type": "multiple-choice",
+      "prompt": "Which number is exactly in the middle between 0.96 and 0.97?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.961`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.965`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.975`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.9605`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With one more digit, they are 0.960 and 0.970."
+    },
+    {
+      "id": "dcm-round-t-9e38de9f",
+      "type": "command",
+      "prompt": "Round 9.3265 to 1 digit after the point.",
+      "shell": "answer>",
+      "accept": [
+        "9.3"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 2, so it stays as it is."
+    },
+    {
+      "id": "dcm-round-t-3c705850",
+      "type": "command",
+      "prompt": "Round 2.7952 to 1 digit after the point.",
+      "shell": "answer>",
+      "accept": [
+        "2.8"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 9, so it goes up."
+    },
+    {
+      "id": "dcm-round-t-daa7d201",
+      "type": "command",
+      "prompt": "Round 5.3905 to 2 digits after the point.",
+      "shell": "answer>",
+      "accept": [
+        "5.39"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 0, so it stays as it is."
+    },
+    {
+      "id": "dcm-round-t-78df4bb2",
+      "type": "command",
+      "prompt": "Round 1.3715 to 2 digits after the point.",
+      "shell": "answer>",
+      "accept": [
+        "1.37"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 1, so it stays as it is."
+    },
+    {
+      "id": "dcm-round-c-9e38de9f",
+      "type": "multiple-choice",
+      "prompt": "Round 9.3265 to 1 digit after the point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9.3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9.33`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 2, so it stays as it is."
+    },
+    {
+      "id": "dcm-round-c-3c705850",
+      "type": "multiple-choice",
+      "prompt": "Round 2.7952 to 1 digit after the point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 9, so it goes up."
+    },
+    {
+      "id": "dcm-round-c-daa7d201",
+      "type": "multiple-choice",
+      "prompt": "Round 5.3905 to 2 digits after the point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.391`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5.41`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.39`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 0, so it stays as it is."
+    },
+    {
+      "id": "dcm-round-c-78df4bb2",
+      "type": "multiple-choice",
+      "prompt": "Round 1.3715 to 2 digits after the point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.372`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.38`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 1, so it stays as it is."
+    },
+    {
+      "id": "dcm-ribbon-t-9e38df00",
+      "type": "command",
+      "prompt": "A ribbon is 5 m long. How many whole pieces of 0.49 m can you cut from it?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`500 \\div 49`$ is 10, and 10 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-ribbon-t-3c7058b1",
+      "type": "command",
+      "prompt": "A ribbon is 9 m long. How many whole pieces of 0.63 m can you cut from it?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`900 \\div 63`$ is 14, and 18 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-ribbon-t-daa7d262",
+      "type": "command",
+      "prompt": "A ribbon is 4 m long. How many whole pieces of 0.55 m can you cut from it?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`400 \\div 55`$ is 7, and 15 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-ribbon-t-78df4c13",
+      "type": "command",
+      "prompt": "A ribbon is 3 m long. How many whole pieces of 0.58 m can you cut from it?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`300 \\div 58`$ is 5, and 10 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-ribbon-c-9e38df00",
+      "type": "multiple-choice",
+      "prompt": "A ribbon is 5 m long. How many whole pieces of 0.49 m can you cut from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`500 \\div 49`$ is 10, and 10 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-ribbon-c-3c7058b1",
+      "type": "multiple-choice",
+      "prompt": "A ribbon is 9 m long. How many whole pieces of 0.63 m can you cut from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`140`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`900 \\div 63`$ is 14, and 18 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-ribbon-c-daa7d262",
+      "type": "multiple-choice",
+      "prompt": "A ribbon is 4 m long. How many whole pieces of 0.55 m can you cut from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`70`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`400 \\div 55`$ is 7, and 15 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-ribbon-c-78df4c13",
+      "type": "multiple-choice",
+      "prompt": "A ribbon is 3 m long. How many whole pieces of 0.58 m can you cut from it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "$`300 \\div 58`$ is 5, and 10 cm are left. That's too short for another piece."
+    },
+    {
+      "id": "dcm-fraction-t-9e38df61",
+      "type": "command",
+      "prompt": "Write 0.6 as a fraction, as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "1 digit after the point, so these are tenths: $`\\frac{6}{10}`$. Shortened, that's $`\\frac{3}{5}`$."
+    },
+    {
+      "id": "dcm-fraction-t-3c705912",
+      "type": "command",
+      "prompt": "Write 0.9 as a fraction, as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "9/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "1 digit after the point, so these are tenths: $`\\frac{9}{10}`$."
+    },
+    {
+      "id": "dcm-fraction-t-daa7d2c3",
+      "type": "command",
+      "prompt": "Write 0.335 as a fraction, as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "67/200"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "3 digits after the point, so these are thousandths: $`\\frac{335}{1000}`$. Shortened, that's $`\\frac{67}{200}`$."
+    },
+    {
+      "id": "dcm-fraction-t-78df4c74",
+      "type": "command",
+      "prompt": "Write 0.64 as a fraction, as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "16/25"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "2 digits after the point, so these are hundredths: $`\\frac{64}{100}`$. Shortened, that's $`\\frac{16}{25}`$."
+    },
+    {
+      "id": "dcm-fraction-c-9e38df61",
+      "type": "multiple-choice",
+      "prompt": "Write 0.6 as a fraction, as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{50}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "1 digit after the point, so these are tenths: $`\\frac{6}{10}`$. Shortened, that's $`\\frac{3}{5}`$."
+    },
+    {
+      "id": "dcm-fraction-c-3c705912",
+      "type": "multiple-choice",
+      "prompt": "Write 0.9 as a fraction, as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{10}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "1 digit after the point, so these are tenths: $`\\frac{9}{10}`$."
+    },
+    {
+      "id": "dcm-fraction-c-daa7d2c3",
+      "type": "multiple-choice",
+      "prompt": "Write 0.335 as a fraction, as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{335}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{67}{2000}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{67}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{67}{200}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "3 digits after the point, so these are thousandths: $`\\frac{335}{1000}`$. Shortened, that's $`\\frac{67}{200}`$."
+    },
+    {
+      "id": "dcm-fraction-c-78df4c74",
+      "type": "multiple-choice",
+      "prompt": "Write 0.64 as a fraction, as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{16}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{25}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{64}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8}{125}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "2 digits after the point, so these are hundredths: $`\\frac{64}{100}`$. Shortened, that's $`\\frac{16}{25}`$."
+    },
+    {
+      "id": "dcm-point-t-9e38dfc2",
+      "type": "command",
+      "prompt": "Write $`\\frac{11}{25}`$ as a decimal.",
+      "shell": "answer>",
+      "accept": [
+        "0.44",
+        ".44"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 100, with times 4: $`\\frac{11}{25} = \\frac{44}{100}`$."
+    },
+    {
+      "id": "dcm-point-t-3c705973",
+      "type": "command",
+      "prompt": "Write $`\\frac{1}{2}`$ as a decimal.",
+      "shell": "answer>",
+      "accept": [
+        "0.5",
+        ".5"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 10, with times 5: $`\\frac{1}{2} = \\frac{5}{10}`$."
+    },
+    {
+      "id": "dcm-point-t-daa7d324",
+      "type": "command",
+      "prompt": "Write $`2\\frac{3}{5}`$ as a decimal.",
+      "shell": "answer>",
+      "accept": [
+        "2.6"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 10, with times 2: $`\\frac{3}{5} = \\frac{6}{10}`$."
+    },
+    {
+      "id": "dcm-point-t-78df4cd5",
+      "type": "command",
+      "prompt": "Write $`\\frac{1}{2}`$ as a decimal.",
+      "shell": "answer>",
+      "accept": [
+        "0.5",
+        ".5"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 10, with times 5: $`\\frac{1}{2} = \\frac{5}{10}`$."
+    },
+    {
+      "id": "dcm-point-c-9e38dfc2",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\frac{11}{25}`$ as a decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.044`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.35`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 100, with times 4: $`\\frac{11}{25} = \\frac{44}{100}`$."
+    },
+    {
+      "id": "dcm-point-c-3c705973",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\frac{1}{2}`$ as a decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.05`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 10, with times 5: $`\\frac{1}{2} = \\frac{5}{10}`$."
+    },
+    {
+      "id": "dcm-point-c-daa7d324",
+      "type": "multiple-choice",
+      "prompt": "Write $`2\\frac{3}{5}`$ as a decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 10, with times 2: $`\\frac{3}{5} = \\frac{6}{10}`$."
+    },
+    {
+      "id": "dcm-point-c-78df4cd5",
+      "type": "multiple-choice",
+      "prompt": "Write $`\\frac{1}{2}`$ as a decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.05`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "Make the bottom 10, with times 5: $`\\frac{1}{2} = \\frac{5}{10}`$."
+    },
+    {
+      "id": "dcm-ends-c-9e38e023",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is a decimal that ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{14}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "20 is made only of 2s and 5s, so the fraction can get a bottom such as 100 or 1000. The others have another prime number in the bottom."
+    },
+    {
+      "id": "dcm-ends-c-3c7059d4",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is a decimal that ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{14}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{18}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "8 is made only of 2s and 5s, so the fraction can get a bottom such as 100 or 1000. The others have another prime number in the bottom."
+    },
+    {
+      "id": "dcm-ends-c-daa7d385",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is a decimal that ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{40}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "40 is made only of 2s and 5s, so the fraction can get a bottom such as 100 or 1000. The others have another prime number in the bottom."
+    },
+    {
+      "id": "dcm-ends-c-78df4d36",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions is a decimal that never ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{50}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{15}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "15 isn't made only of 2s and 5s. So the rests of the division come again and again."
+    },
+    {
+      "id": "dcm-repeat-t-9e38e084",
+      "type": "command",
+      "prompt": "Which fraction is 0.898989…? Write it as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "89/99"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 89 above 99."
+    },
+    {
+      "id": "dcm-repeat-t-3c705a35",
+      "type": "command",
+      "prompt": "Which fraction is 0.646464…? Write it as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "64/99"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 64 above 99."
+    },
+    {
+      "id": "dcm-repeat-t-daa7d3e6",
+      "type": "command",
+      "prompt": "Which fraction is 0.212121…? Write it as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "7/33"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 21 above 99. Shortened, that's $`\\frac{7}{33}`$."
+    },
+    {
+      "id": "dcm-repeat-t-78df4d97",
+      "type": "command",
+      "prompt": "Which fraction is 0.121212…? Write it as short as possible.",
+      "shell": "answer>",
+      "accept": [
+        "4/33"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 12 above 99. Shortened, that's $`\\frac{4}{33}`$."
+    },
+    {
+      "id": "dcm-repeat-c-9e38e084",
+      "type": "multiple-choice",
+      "prompt": "Which fraction is 0.898989…? Write it as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{89}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{89}{1000}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{89}{99}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{10}{11}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 89 above 99."
+    },
+    {
+      "id": "dcm-repeat-c-3c705a35",
+      "type": "multiple-choice",
+      "prompt": "Which fraction is 0.646464…? Write it as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{16}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{64}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{64}{99}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{65}{99}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 64 above 99."
+    },
+    {
+      "id": "dcm-repeat-c-daa7d3e6",
+      "type": "multiple-choice",
+      "prompt": "Which fraction is 0.212121…? Write it as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{21}{100}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{33}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 21 above 99. Shortened, that's $`\\frac{7}{33}`$."
+    },
+    {
+      "id": "dcm-repeat-c-78df4d97",
+      "type": "multiple-choice",
+      "prompt": "Which fraction is 0.121212…? Write it as short as possible.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{33}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{99}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{250}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "Two digits repeat, so it's 12 above 99. Shortened, that's $`\\frac{4}{33}`$."
+    },
+    {
+      "id": "dcm-add-t-9e38e0e5",
+      "type": "command",
+      "prompt": "Work it out: $`16.6 + 1.51`$",
+      "shell": "answer>",
+      "accept": [
+        "18.11"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`16.60 + 1.51`$."
+    },
+    {
+      "id": "dcm-add-t-3c705a96",
+      "type": "command",
+      "prompt": "Work it out: $`7.5 + 7.34`$",
+      "shell": "answer>",
+      "accept": [
+        "14.84"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`7.50 + 7.34`$."
+    },
+    {
+      "id": "dcm-add-t-daa7d447",
+      "type": "command",
+      "prompt": "Work it out: $`12.4 + 18.07`$",
+      "shell": "answer>",
+      "accept": [
+        "30.47"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`12.40 + 18.07`$."
+    },
+    {
+      "id": "dcm-add-t-78df4df8",
+      "type": "command",
+      "prompt": "Work it out: $`6.7 + 9.81`$",
+      "shell": "answer>",
+      "accept": [
+        "16.51"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`6.70 + 9.81`$."
+    },
+    {
+      "id": "dcm-add-c-9e38e0e5",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`16.6 + 1.51`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17.11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31.7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18.01`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18.11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`16.60 + 1.51`$."
+    },
+    {
+      "id": "dcm-add-c-3c705a96",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`7.5 + 7.34`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14.74`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8.09`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14.84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14.94`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`7.50 + 7.34`$."
+    },
+    {
+      "id": "dcm-add-c-daa7d447",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`12.4 + 18.07`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30.47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`193.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30.37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29.47`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`12.40 + 18.07`$."
+    },
+    {
+      "id": "dcm-add-c-78df4df8",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`6.7 + 9.81`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15.51`$"
+        },
+        {
+          "id": "B",
+          "text": "$`104.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16.61`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16.51`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Points below each other: $`6.70 + 9.81`$."
+    },
+    {
+      "id": "dcm-tenths-t-9e38e146",
+      "type": "command",
+      "prompt": "Work it out: $`0.9 + 0.8`$",
+      "shell": "answer>",
+      "accept": [
+        "1.7"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "9 tenths and 8 tenths are 17 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-tenths-t-3c705af7",
+      "type": "command",
+      "prompt": "Work it out: $`0.8 + 0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "1.4"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "8 tenths and 6 tenths are 14 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-tenths-t-daa7d4a8",
+      "type": "command",
+      "prompt": "Work it out: $`0.7 + 0.5`$",
+      "shell": "answer>",
+      "accept": [
+        "1.2"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "7 tenths and 5 tenths are 12 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-tenths-t-78df4e59",
+      "type": "command",
+      "prompt": "Work it out: $`0.7 + 0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "1.3"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "7 tenths and 6 tenths are 13 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-tenths-c-9e38e146",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.9 + 0.8`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.017`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "9 tenths and 8 tenths are 17 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-tenths-c-3c705af7",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.8 + 0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.014`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "8 tenths and 6 tenths are 14 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-tenths-c-daa7d4a8",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.7 + 0.5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.012`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "7 tenths and 5 tenths are 12 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-tenths-c-78df4e59",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.7 + 0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "7 tenths and 6 tenths are 13 tenths, and 10 of them are a whole."
+    },
+    {
+      "id": "dcm-subtract-t-9e38e1a7",
+      "type": "command",
+      "prompt": "Work it out: $`11.9 - 9.02`$",
+      "shell": "answer>",
+      "accept": [
+        "2.88"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`11.90 - 9.02`$."
+    },
+    {
+      "id": "dcm-subtract-t-3c705b58",
+      "type": "command",
+      "prompt": "Work it out: $`10.5 - 3.09`$",
+      "shell": "answer>",
+      "accept": [
+        "7.41"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`10.50 - 3.09`$."
+    },
+    {
+      "id": "dcm-subtract-t-daa7d509",
+      "type": "command",
+      "prompt": "Work it out: $`11.2 - 7.94`$",
+      "shell": "answer>",
+      "accept": [
+        "3.26"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`11.20 - 7.94`$."
+    },
+    {
+      "id": "dcm-subtract-t-78df4eba",
+      "type": "command",
+      "prompt": "Work it out: $`17.1 - 16.16`$",
+      "shell": "answer>",
+      "accept": [
+        "0.94"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`17.10 - 16.16`$."
+    },
+    {
+      "id": "dcm-subtract-c-9e38e1a7",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`11.9 - 9.02`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7.83`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.78`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.98`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.88`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`11.90 - 9.02`$."
+    },
+    {
+      "id": "dcm-subtract-c-3c705b58",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`10.5 - 3.09`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7.41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7.51`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.04`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8.41`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`10.50 - 3.09`$."
+    },
+    {
+      "id": "dcm-subtract-c-daa7d509",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`11.2 - 7.94`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6.82`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4.26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`11.20 - 7.94`$."
+    },
+    {
+      "id": "dcm-subtract-c-78df4eba",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`17.1 - 16.16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.04`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.06`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Fill up with a zero, so that there's something to take away from: $`17.10 - 16.16`$."
+    },
+    {
+      "id": "dcm-whole-t-9e38e208",
+      "type": "command",
+      "prompt": "Work it out: $`14 - 8.34`$",
+      "shell": "answer>",
+      "accept": [
+        "5.66"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 14 as 14.00. Check it: $`5.66 + 8.34 = 14`$."
+    },
+    {
+      "id": "dcm-whole-t-3c705bb9",
+      "type": "command",
+      "prompt": "Work it out: $`20 - 7.09`$",
+      "shell": "answer>",
+      "accept": [
+        "12.91"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 20 as 20.00. Check it: $`12.91 + 7.09 = 20`$."
+    },
+    {
+      "id": "dcm-whole-t-daa7d56a",
+      "type": "command",
+      "prompt": "Work it out: $`13 - 8.9`$",
+      "shell": "answer>",
+      "accept": [
+        "4.1"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 13 as 13.0. Check it: $`4.1 + 8.9 = 13`$."
+    },
+    {
+      "id": "dcm-whole-t-78df4f1b",
+      "type": "command",
+      "prompt": "Work it out: $`4 - 1.14`$",
+      "shell": "answer>",
+      "accept": [
+        "2.86"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 4 as 4.00. Check it: $`2.86 + 1.14 = 4`$."
+    },
+    {
+      "id": "dcm-whole-c-9e38e208",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`14 - 8.34`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5.66`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22.34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.66`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 14 as 14.00. Check it: $`5.66 + 8.34 = 14`$."
+    },
+    {
+      "id": "dcm-whole-c-3c705bb9",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`20 - 7.09`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27.09`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13.01`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12.92`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12.91`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 20 as 20.00. Check it: $`12.91 + 7.09 = 20`$."
+    },
+    {
+      "id": "dcm-whole-c-daa7d56a",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`13 - 8.9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 13 as 13.0. Check it: $`4.1 + 8.9 = 13`$."
+    },
+    {
+      "id": "dcm-whole-c-78df4f1b",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`4 - 1.14`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.86`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.86`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Write 4 as 4.00. Check it: $`2.86 + 1.14 = 4`$."
+    },
+    {
+      "id": "dcm-change-t-9e38e269",
+      "type": "command",
+      "prompt": "You buy something for 11.09 euros and pay with a 20 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "8.91"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 91 cents to 12 euros, and 8 to 20."
+    },
+    {
+      "id": "dcm-change-t-3c705c1a",
+      "type": "command",
+      "prompt": "You buy something for 25.41 euros and pay with a 50 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "24.59"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 59 cents to 26 euros, and 24 to 50."
+    },
+    {
+      "id": "dcm-change-t-daa7d5cb",
+      "type": "command",
+      "prompt": "You buy something for 3.13 euros and pay with a 10 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "6.87"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 87 cents to 4 euros, and 6 to 10."
+    },
+    {
+      "id": "dcm-change-t-78df4f7c",
+      "type": "command",
+      "prompt": "You buy something for 5.31 euros and pay with a 10 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "4.69"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 69 cents to 6 euros, and 4 to 10."
+    },
+    {
+      "id": "dcm-change-c-9e38e269",
+      "type": "multiple-choice",
+      "prompt": "You buy something for 11.09 euros and pay with a 20 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8.91`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7.91`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8.92`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31.09`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 91 cents to 12 euros, and 8 to 20."
+    },
+    {
+      "id": "dcm-change-c-3c705c1a",
+      "type": "multiple-choice",
+      "prompt": "You buy something for 25.41 euros and pay with a 50 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25.59`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24.59`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24.69`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 59 cents to 26 euros, and 24 to 50."
+    },
+    {
+      "id": "dcm-change-c-daa7d5cb",
+      "type": "multiple-choice",
+      "prompt": "You buy something for 3.13 euros and pay with a 10 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6.87`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6.97`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7.87`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13.13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 87 cents to 4 euros, and 6 to 10."
+    },
+    {
+      "id": "dcm-change-c-78df4f7c",
+      "type": "multiple-choice",
+      "prompt": "You buy something for 5.31 euros and pay with a 10 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.69`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4.7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4.69`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15.31`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Count up: 69 cents to 6 euros, and 4 to 10."
+    },
+    {
+      "id": "dcm-missing-t-9e38e2ca",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\square + 5.1 = 6.6`$",
+      "shell": "answer>",
+      "accept": [
+        "1.5"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`6.6 - 5.1 = 1.5`$."
+    },
+    {
+      "id": "dcm-missing-t-3c705c7b",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\square + 2.8 = 11`$",
+      "shell": "answer>",
+      "accept": [
+        "8.2"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`11 - 2.8 = 8.2`$."
+    },
+    {
+      "id": "dcm-missing-t-daa7d62c",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\square + 7.8 = 9.6`$",
+      "shell": "answer>",
+      "accept": [
+        "1.8"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`9.6 - 7.8 = 1.8`$."
+    },
+    {
+      "id": "dcm-missing-t-78df4fdd",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\square + 4.7 = 10.5`$",
+      "shell": "answer>",
+      "accept": [
+        "5.8"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`10.5 - 4.7 = 5.8`$."
+    },
+    {
+      "id": "dcm-missing-c-9e38e2ca",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\square + 5.1 = 6.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11.7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`6.6 - 5.1 = 1.5`$."
+    },
+    {
+      "id": "dcm-missing-c-3c705c7b",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\square + 2.8 = 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.82`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13.8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`11 - 2.8 = 8.2`$."
+    },
+    {
+      "id": "dcm-missing-c-daa7d62c",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\square + 7.8 = 9.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`9.6 - 7.8 = 1.8`$."
+    },
+    {
+      "id": "dcm-missing-c-78df4fdd",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`\\square + 4.7 = 10.5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.58`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "Undo the plus: $`10.5 - 4.7 = 5.8`$."
+    },
+    {
+      "id": "dcm-up-t-9e38e32b",
+      "type": "command",
+      "prompt": "Work it out: $`100 \\times 0.332`$",
+      "shell": "answer>",
+      "accept": [
+        "33.2"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 2 places to the right."
+    },
+    {
+      "id": "dcm-up-t-3c705cdc",
+      "type": "command",
+      "prompt": "Work it out: $`10 \\times 0.595`$",
+      "shell": "answer>",
+      "accept": [
+        "5.95"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 1 place to the right."
+    },
+    {
+      "id": "dcm-up-t-daa7d68d",
+      "type": "command",
+      "prompt": "Work it out: $`1000 \\times 0.764`$",
+      "shell": "answer>",
+      "accept": [
+        "764"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 3 places to the right."
+    },
+    {
+      "id": "dcm-up-t-78df503e",
+      "type": "command",
+      "prompt": "Work it out: $`100 \\times 6.43`$",
+      "shell": "answer>",
+      "accept": [
+        "643"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 2 places to the right."
+    },
+    {
+      "id": "dcm-up-c-9e38e32b",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`100 \\times 0.332`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`332`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.332`$"
+        },
+        {
+          "id": "C",
+          "text": "$`33.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.32`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 2 places to the right."
+    },
+    {
+      "id": "dcm-up-c-3c705cdc",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`10 \\times 0.595`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.595`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0595`$"
+        },
+        {
+          "id": "C",
+          "text": "$`59.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.95`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 1 place to the right."
+    },
+    {
+      "id": "dcm-up-c-daa7d68d",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`1000 \\times 0.764`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7640`$"
+        },
+        {
+          "id": "B",
+          "text": "$`76.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`764`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7.64`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 3 places to the right."
+    },
+    {
+      "id": "dcm-up-c-78df503e",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`100 \\times 6.43`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`643`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6430`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6.43`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64.3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets larger, so the point moves 2 places to the right."
+    },
+    {
+      "id": "dcm-down-t-9e38e38c",
+      "type": "command",
+      "prompt": "Work it out: $`93.9 \\div 10`$",
+      "shell": "answer>",
+      "accept": [
+        "9.39"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 1 place to the left."
+    },
+    {
+      "id": "dcm-down-t-3c705d3d",
+      "type": "command",
+      "prompt": "Work it out: $`33.6 \\div 10`$",
+      "shell": "answer>",
+      "accept": [
+        "3.36"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 1 place to the left."
+    },
+    {
+      "id": "dcm-down-t-daa7d6ee",
+      "type": "command",
+      "prompt": "Work it out: $`0.52 \\div 100`$",
+      "shell": "answer>",
+      "accept": [
+        "0.0052"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 2 places to the left."
+    },
+    {
+      "id": "dcm-down-t-78df509f",
+      "type": "command",
+      "prompt": "Work it out: $`61.8 \\div 100`$",
+      "shell": "answer>",
+      "accept": [
+        "0.618"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 2 places to the left."
+    },
+    {
+      "id": "dcm-down-c-9e38e38c",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`93.9 \\div 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`939`$"
+        },
+        {
+          "id": "B",
+          "text": "$`93.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9.39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.0939`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 1 place to the left."
+    },
+    {
+      "id": "dcm-down-c-3c705d3d",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`33.6 \\div 10`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.336`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.0336`$"
+        },
+        {
+          "id": "D",
+          "text": "$`336`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 1 place to the left."
+    },
+    {
+      "id": "dcm-down-c-daa7d6ee",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.52 \\div 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`52`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0052`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.00052`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.000052`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 2 places to the left."
+    },
+    {
+      "id": "dcm-down-c-78df509f",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`61.8 \\div 100`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6.18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.618`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6180`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.0618`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The number gets smaller, so the point moves 2 places to the left."
+    },
+    {
+      "id": "dcm-times-t-9e38e3ed",
+      "type": "command",
+      "prompt": "Work it out: $`1.3 \\times 0.7`$",
+      "shell": "answer>",
+      "accept": [
+        "0.91"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`13 \\times 7 = 91`$, and there are 2 digits after the points."
+    },
+    {
+      "id": "dcm-times-t-3c705d9e",
+      "type": "command",
+      "prompt": "Work it out: $`0.14 \\times 0.9`$",
+      "shell": "answer>",
+      "accept": [
+        "0.126"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`14 \\times 9 = 126`$, and there are 3 digits after the points."
+    },
+    {
+      "id": "dcm-times-t-daa7d74f",
+      "type": "command",
+      "prompt": "Work it out: $`0.18 \\times 0.6`$",
+      "shell": "answer>",
+      "accept": [
+        "0.108"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`18 \\times 6 = 108`$, and there are 3 digits after the points."
+    },
+    {
+      "id": "dcm-times-t-78df5100",
+      "type": "command",
+      "prompt": "Work it out: $`2.5 \\times 0.2`$",
+      "shell": "answer>",
+      "accept": [
+        "0.5"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`25 \\times 2 = 50`$, and there are 2 digits after the points."
+    },
+    {
+      "id": "dcm-times-c-9e38e3ed",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`1.3 \\times 0.7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.091`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.04`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.91`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`13 \\times 7 = 91`$, and there are 2 digits after the points."
+    },
+    {
+      "id": "dcm-times-c-3c705d9e",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.14 \\times 0.9`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.0126`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.023`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.126`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`14 \\times 9 = 126`$, and there are 3 digits after the points."
+    },
+    {
+      "id": "dcm-times-c-daa7d74f",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.18 \\times 0.6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.108`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0108`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.024`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.08`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`18 \\times 6 = 108`$, and there are 3 digits after the points."
+    },
+    {
+      "id": "dcm-times-c-78df5100",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`2.5 \\times 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.75`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`25 \\times 2 = 50`$, and there are 2 digits after the points."
+    },
+    {
+      "id": "dcm-digits-t-9e38e44e",
+      "type": "command",
+      "prompt": "You know that $`55 \\times 53 = 2915`$. Use it to work out $`5.5 \\times 5.3`$.",
+      "shell": "answer>",
+      "accept": [
+        "29.15"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 2 digits after the points together, so the answer has 2, too."
+    },
+    {
+      "id": "dcm-digits-t-3c705dff",
+      "type": "command",
+      "prompt": "You know that $`93 \\times 77 = 7161`$. Use it to work out $`0.93 \\times 0.77`$.",
+      "shell": "answer>",
+      "accept": [
+        "0.7161"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 4 digits after the points together, so the answer has 4, too."
+    },
+    {
+      "id": "dcm-digits-t-daa7d7b0",
+      "type": "command",
+      "prompt": "You know that $`44 \\times 76 = 3344`$. Use it to work out $`0.44 \\times 7.6`$.",
+      "shell": "answer>",
+      "accept": [
+        "3.344"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 3 digits after the points together, so the answer has 3, too."
+    },
+    {
+      "id": "dcm-digits-t-78df5161",
+      "type": "command",
+      "prompt": "You know that $`64 \\times 14 = 896`$. Use it to work out $`0.64 \\times 0.14`$.",
+      "shell": "answer>",
+      "accept": [
+        "0.0896"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 4 digits after the points together, so the answer has 4, too."
+    },
+    {
+      "id": "dcm-digits-c-9e38e44e",
+      "type": "multiple-choice",
+      "prompt": "You know that $`55 \\times 53 = 2915`$. Use it to work out $`5.5 \\times 5.3`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29150`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.915`$"
+        },
+        {
+          "id": "C",
+          "text": "$`291.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29.15`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 2 digits after the points together, so the answer has 2, too."
+    },
+    {
+      "id": "dcm-digits-c-3c705dff",
+      "type": "multiple-choice",
+      "prompt": "You know that $`93 \\times 77 = 7161`$. Use it to work out $`0.93 \\times 0.77`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.07161`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.007161`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.7161`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7.161`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 4 digits after the points together, so the answer has 4, too."
+    },
+    {
+      "id": "dcm-digits-c-daa7d7b0",
+      "type": "multiple-choice",
+      "prompt": "You know that $`44 \\times 76 = 3344`$. Use it to work out $`0.44 \\times 7.6`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.03344`$"
+        },
+        {
+          "id": "B",
+          "text": "$`33.44`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.3344`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.344`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 3 digits after the points together, so the answer has 3, too."
+    },
+    {
+      "id": "dcm-digits-c-78df5161",
+      "type": "multiple-choice",
+      "prompt": "You know that $`64 \\times 14 = 896`$. Use it to work out $`0.64 \\times 0.14`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.000896`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0896`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.00896`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.896`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "There are 4 digits after the points together, so the answer has 4, too."
+    },
+    {
+      "id": "dcm-kilo-t-9e38e4af",
+      "type": "command",
+      "prompt": "A kilo of tomatoes costs 8.30 euros. How many euros do 0.8 kg cost?",
+      "shell": "answer>",
+      "accept": [
+        "6.64"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`0.8 \\times 8.3 = 6.64`$. For 0.8 kg, it has to be less than the price of a kilo."
+    },
+    {
+      "id": "dcm-kilo-t-3c705e60",
+      "type": "command",
+      "prompt": "A kilo of tomatoes costs 6.50 euros. How many euros do 1.2 kg cost?",
+      "shell": "answer>",
+      "accept": [
+        "7.8"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`1.2 \\times 6.5 = 7.8`$. For 1.2 kg, it has to be more than the price of a kilo."
+    },
+    {
+      "id": "dcm-kilo-t-daa7d811",
+      "type": "command",
+      "prompt": "A kilo of cheese costs 3.80 euros. How many euros do 0.9 kg cost?",
+      "shell": "answer>",
+      "accept": [
+        "3.42"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`0.9 \\times 3.8 = 3.42`$. For 0.9 kg, it has to be less than the price of a kilo."
+    },
+    {
+      "id": "dcm-kilo-t-78df51c2",
+      "type": "command",
+      "prompt": "A kilo of cheese costs 3.70 euros. How many euros do 1.5 kg cost?",
+      "shell": "answer>",
+      "accept": [
+        "5.55"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`1.5 \\times 3.7 = 5.55`$. For 1.5 kg, it has to be more than the price of a kilo."
+    },
+    {
+      "id": "dcm-kilo-c-9e38e4af",
+      "type": "multiple-choice",
+      "prompt": "A kilo of tomatoes costs 8.30 euros. How many euros do 0.8 kg cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7.47`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.664`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9.1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6.64`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`0.8 \\times 8.3 = 6.64`$. For 0.8 kg, it has to be less than the price of a kilo."
+    },
+    {
+      "id": "dcm-kilo-c-3c705e60",
+      "type": "multiple-choice",
+      "prompt": "A kilo of tomatoes costs 6.50 euros. How many euros do 1.2 kg cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8.45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.78`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7.8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`1.2 \\times 6.5 = 7.8`$. For 1.2 kg, it has to be more than the price of a kilo."
+    },
+    {
+      "id": "dcm-kilo-c-daa7d811",
+      "type": "multiple-choice",
+      "prompt": "A kilo of cheese costs 3.80 euros. How many euros do 0.9 kg cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.342`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34.2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`0.9 \\times 3.8 = 3.42`$. For 0.9 kg, it has to be less than the price of a kilo."
+    },
+    {
+      "id": "dcm-kilo-c-78df51c2",
+      "type": "multiple-choice",
+      "prompt": "A kilo of cheese costs 3.70 euros. How many euros do 1.5 kg cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.92`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.555`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.55`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`1.5 \\times 3.7 = 5.55`$. For 1.5 kg, it has to be more than the price of a kilo."
+    },
+    {
+      "id": "dcm-units-t-9e38e510",
+      "type": "command",
+      "prompt": "How many m are 108 mm?",
+      "shell": "answer>",
+      "accept": [
+        "0.108"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "1 m takes 1000 mm, and you need fewer of the larger unit. So it's divided by 1000."
+    },
+    {
+      "id": "dcm-units-t-3c705ec1",
+      "type": "command",
+      "prompt": "How many cm are 3.7 m?",
+      "shell": "answer>",
+      "accept": [
+        "370"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "1 m has 100 cm, and you need more of the smaller unit. So it's times 100."
+    },
+    {
+      "id": "dcm-units-t-daa7d872",
+      "type": "command",
+      "prompt": "How many kg are 669 g?",
+      "shell": "answer>",
+      "accept": [
+        "0.669"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "1 kg takes 1000 g, and you need fewer of the larger unit. So it's divided by 1000."
+    },
+    {
+      "id": "dcm-units-t-78df5223",
+      "type": "command",
+      "prompt": "How many liters are 235 ml?",
+      "shell": "answer>",
+      "accept": [
+        "0.235"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "A liter takes 1000 ml, and you need fewer of the larger unit. So it's divided by 1000."
+    },
+    {
+      "id": "dcm-units-c-9e38e510",
+      "type": "multiple-choice",
+      "prompt": "How many m are 108 mm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.00108`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.108`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.08`$"
+        },
+        {
+          "id": "D",
+          "text": "$`108000`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "1 m takes 1000 mm, and you need fewer of the larger unit. So it's divided by 1000."
+    },
+    {
+      "id": "dcm-units-c-3c705ec1",
+      "type": "multiple-choice",
+      "prompt": "How many cm are 3.7 m?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3700`$"
+        },
+        {
+          "id": "B",
+          "text": "$`370`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.037`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "1 m has 100 cm, and you need more of the smaller unit. So it's times 100."
+    },
+    {
+      "id": "dcm-units-c-daa7d872",
+      "type": "multiple-choice",
+      "prompt": "How many kg are 669 g?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6.69`$"
+        },
+        {
+          "id": "B",
+          "text": "$`669000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.669`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.0669`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "1 kg takes 1000 g, and you need fewer of the larger unit. So it's divided by 1000."
+    },
+    {
+      "id": "dcm-units-c-78df5223",
+      "type": "multiple-choice",
+      "prompt": "How many liters are 235 ml?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.235`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.00235`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.0235`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "A liter takes 1000 ml, and you need fewer of the larger unit. So it's divided by 1000."
+    },
+    {
+      "id": "dcm-share-t-9e38e571",
+      "type": "command",
+      "prompt": "Work it out: $`20.4 \\div 4`$",
+      "shell": "answer>",
+      "accept": [
+        "5.1"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`4 \\times 5.1 = 20.4`$."
+    },
+    {
+      "id": "dcm-share-t-3c705f22",
+      "type": "command",
+      "prompt": "Work it out: $`9.24 \\div 6`$",
+      "shell": "answer>",
+      "accept": [
+        "1.54"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`6 \\times 1.54 = 9.24`$."
+    },
+    {
+      "id": "dcm-share-t-daa7d8d3",
+      "type": "command",
+      "prompt": "Work it out: $`75.6 \\div 4`$",
+      "shell": "answer>",
+      "accept": [
+        "18.9"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`4 \\times 18.9 = 75.6`$."
+    },
+    {
+      "id": "dcm-share-t-78df5284",
+      "type": "command",
+      "prompt": "Work it out: $`5.52 \\div 3`$",
+      "shell": "answer>",
+      "accept": [
+        "1.84"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`3 \\times 1.84 = 5.52`$."
+    },
+    {
+      "id": "dcm-share-c-9e38e571",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`20.4 \\div 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`51`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.51`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`4 \\times 5.1 = 20.4`$."
+    },
+    {
+      "id": "dcm-share-c-3c705f22",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`9.24 \\div 6`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.545`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`6 \\times 1.54 = 9.24`$."
+    },
+    {
+      "id": "dcm-share-c-daa7d8d3",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`75.6 \\div 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18.95`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19.9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.89`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`4 \\times 18.9 = 75.6`$."
+    },
+    {
+      "id": "dcm-share-c-78df5284",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`5.52 \\div 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.85`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.94`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.84`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.845`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "Divide as always, and write the point when you get to it. Check it: $`3 \\times 1.84 = 5.52`$."
+    },
+    {
+      "id": "dcm-divisor-t-9e38e5d2",
+      "type": "command",
+      "prompt": "Work it out: $`9.6 \\div 0.3`$",
+      "shell": "answer>",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 1 place: $`96 \\div 3 = 32`$."
+    },
+    {
+      "id": "dcm-divisor-t-3c705f83",
+      "type": "command",
+      "prompt": "Work it out: $`7.7 \\div 0.7`$",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 1 place: $`77 \\div 7 = 11`$."
+    },
+    {
+      "id": "dcm-divisor-t-daa7d934",
+      "type": "command",
+      "prompt": "Work it out: $`4.68 \\div 0.12`$",
+      "shell": "answer>",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 2 places: $`468 \\div 12 = 39`$."
+    },
+    {
+      "id": "dcm-divisor-t-78df52e5",
+      "type": "command",
+      "prompt": "Work it out: $`0.72 \\div 0.02`$",
+      "shell": "answer>",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 2 places: $`72 \\div 2 = 36`$."
+    },
+    {
+      "id": "dcm-divisor-c-9e38e5d2",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`9.6 \\div 0.3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`320`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 1 place: $`96 \\div 3 = 32`$."
+    },
+    {
+      "id": "dcm-divisor-c-3c705f83",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`7.7 \\div 0.7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`110`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 1 place: $`77 \\div 7 = 11`$."
+    },
+    {
+      "id": "dcm-divisor-c-daa7d934",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`4.68 \\div 0.12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`390`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 2 places: $`468 \\div 12 = 39`$."
+    },
+    {
+      "id": "dcm-divisor-c-78df52e5",
+      "type": "multiple-choice",
+      "prompt": "Work it out: $`0.72 \\div 0.02`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`360`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Move both points by 2 places: $`72 \\div 2 = 36`$."
+    },
+    {
+      "id": "dcm-fits-t-9e38e633",
+      "type": "command",
+      "prompt": "How often does 0.05 fit into 15?",
+      "shell": "answer>",
+      "accept": [
+        "300"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a twentieth, so it fits 20 times into each whole one: $`15 \\times 20 = 300`$."
+    },
+    {
+      "id": "dcm-fits-t-3c705fe4",
+      "type": "command",
+      "prompt": "How often does 0.25 fit into 13?",
+      "shell": "answer>",
+      "accept": [
+        "52"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a quarter, so it fits 4 times into each whole one: $`13 \\times 4 = 52`$."
+    },
+    {
+      "id": "dcm-fits-t-daa7d995",
+      "type": "command",
+      "prompt": "How often does 0.2 fit into 8?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a fifth, so it fits 5 times into each whole one: $`8 \\times 5 = 40`$."
+    },
+    {
+      "id": "dcm-fits-t-78df5346",
+      "type": "command",
+      "prompt": "How often does 0.1 fit into 13?",
+      "shell": "answer>",
+      "accept": [
+        "130"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a tenth, so it fits 10 times into each whole one: $`13 \\times 10 = 130`$."
+    },
+    {
+      "id": "dcm-fits-c-9e38e633",
+      "type": "multiple-choice",
+      "prompt": "How often does 0.05 fit into 15?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`300`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a twentieth, so it fits 20 times into each whole one: $`15 \\times 20 = 300`$."
+    },
+    {
+      "id": "dcm-fits-c-3c705fe4",
+      "type": "multiple-choice",
+      "prompt": "How often does 0.25 fit into 13?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`520`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`52`$"
+        },
+        {
+          "id": "D",
+          "text": "$`65`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a quarter, so it fits 4 times into each whole one: $`13 \\times 4 = 52`$."
+    },
+    {
+      "id": "dcm-fits-c-daa7d995",
+      "type": "multiple-choice",
+      "prompt": "How often does 0.2 fit into 8?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a fifth, so it fits 5 times into each whole one: $`8 \\times 5 = 40`$."
+    },
+    {
+      "id": "dcm-fits-c-78df5346",
+      "type": "multiple-choice",
+      "prompt": "How often does 0.1 fit into 13?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1300`$"
+        },
+        {
+          "id": "B",
+          "text": "$`143`$"
+        },
+        {
+          "id": "C",
+          "text": "$`130`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's a tenth, so it fits 10 times into each whole one: $`13 \\times 10 = 130`$."
+    },
+    {
+      "id": "dcm-one-t-9e38e694",
+      "type": "command",
+      "prompt": "4 cans cost 1.60 euros. How many euros does one can cost?",
+      "shell": "answer>",
+      "accept": [
+        "0.4"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`1.6 \\div 4 = 0.4`$, or 40 cents."
+    },
+    {
+      "id": "dcm-one-t-3c706045",
+      "type": "command",
+      "prompt": "6 cans cost 3.90 euros. How many euros does one can cost?",
+      "shell": "answer>",
+      "accept": [
+        "0.65"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`3.9 \\div 6 = 0.65`$, or 65 cents."
+    },
+    {
+      "id": "dcm-one-t-daa7d9f6",
+      "type": "command",
+      "prompt": "6 cans cost 3.30 euros. How many euros does one can cost?",
+      "shell": "answer>",
+      "accept": [
+        "0.55"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`3.3 \\div 6 = 0.55`$, or 55 cents."
+    },
+    {
+      "id": "dcm-one-t-78df53a7",
+      "type": "command",
+      "prompt": "12 cans cost 10.80 euros. How many euros does one can cost?",
+      "shell": "answer>",
+      "accept": [
+        "0.9"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`10.8 \\div 12 = 0.9`$, or 90 cents."
+    },
+    {
+      "id": "dcm-one-c-9e38e694",
+      "type": "multiple-choice",
+      "prompt": "4 cans cost 1.60 euros. How many euros does one can cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.04`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`1.6 \\div 4 = 0.4`$, or 40 cents."
+    },
+    {
+      "id": "dcm-one-c-3c706045",
+      "type": "multiple-choice",
+      "prompt": "6 cans cost 3.90 euros. How many euros does one can cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.65`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.75`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.065`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23.4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`3.9 \\div 6 = 0.65`$, or 65 cents."
+    },
+    {
+      "id": "dcm-one-c-daa7d9f6",
+      "type": "multiple-choice",
+      "prompt": "6 cans cost 3.30 euros. How many euros does one can cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.65`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.055`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`3.3 \\div 6 = 0.55`$, or 55 cents."
+    },
+    {
+      "id": "dcm-one-c-78df53a7",
+      "type": "multiple-choice",
+      "prompt": "12 cans cost 10.80 euros. How many euros does one can cost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.09`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`10.8 \\div 12 = 0.9`$, or 90 cents."
+    },
+    {
+      "id": "dcm-cheaper-t-9e38e6f5",
+      "type": "command",
+      "prompt": "4 rolls cost 1.80 euros, and 8 rolls of the same kind cost 3.84 euros. How many euros does one roll cost in the cheaper pack?",
+      "shell": "answer>",
+      "accept": [
+        "0.45"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 0.45 euros in the small pack and 0.48 euros in the large one."
+    },
+    {
+      "id": "dcm-cheaper-t-3c7060a6",
+      "type": "command",
+      "prompt": "5 rolls cost 7.80 euros, and 10 rolls of the same kind cost 14.60 euros. How many euros does one roll cost in the cheaper pack?",
+      "shell": "answer>",
+      "accept": [
+        "1.46"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 1.56 euros in the small pack and 1.46 euros in the large one."
+    },
+    {
+      "id": "dcm-cheaper-t-daa7da57",
+      "type": "command",
+      "prompt": "6 rolls cost 4.38 euros, and 9 rolls of the same kind cost 5.31 euros. How many euros does one roll cost in the cheaper pack?",
+      "shell": "answer>",
+      "accept": [
+        "0.59"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 0.73 euros in the small pack and 0.59 euros in the large one."
+    },
+    {
+      "id": "dcm-cheaper-t-78df5408",
+      "type": "command",
+      "prompt": "3 rolls cost 3.78 euros, and 10 rolls of the same kind cost 12.00 euros. How many euros does one roll cost in the cheaper pack?",
+      "shell": "answer>",
+      "accept": [
+        "1.2"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 1.26 euros in the small pack and 1.20 euros in the large one."
+    },
+    {
+      "id": "dcm-cheaper-c-9e38e6f5",
+      "type": "multiple-choice",
+      "prompt": "4 rolls cost 1.80 euros, and 8 rolls of the same kind cost 3.84 euros. How many euros does one roll cost in the cheaper pack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.03`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.93`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 0.45 euros in the small pack and 0.48 euros in the large one."
+    },
+    {
+      "id": "dcm-cheaper-c-3c7060a6",
+      "type": "multiple-choice",
+      "prompt": "5 rolls cost 7.80 euros, and 10 rolls of the same kind cost 14.60 euros. How many euros does one roll cost in the cheaper pack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 1.56 euros in the small pack and 1.46 euros in the large one."
+    },
+    {
+      "id": "dcm-cheaper-c-daa7da57",
+      "type": "multiple-choice",
+      "prompt": "6 rolls cost 4.38 euros, and 9 rolls of the same kind cost 5.31 euros. How many euros does one roll cost in the cheaper pack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.59`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.73`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 0.73 euros in the small pack and 0.59 euros in the large one."
+    },
+    {
+      "id": "dcm-cheaper-c-78df5408",
+      "type": "multiple-choice",
+      "prompt": "3 rolls cost 3.78 euros, and 10 rolls of the same kind cost 12.00 euros. How many euros does one roll cost in the cheaper pack?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.06`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "One roll costs 1.26 euros in the small pack and 1.20 euros in the large one."
+    },
+    {
+      "id": "dcm-million-t-9e38e756",
+      "type": "command",
+      "prompt": "Write 0.55 billion with all its digits.",
+      "shell": "answer>",
+      "accept": [
+        "550000000"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One billion has 9 zeros, so the point moves 9 places to the right: 550,000,000."
+    },
+    {
+      "id": "dcm-million-t-3c706107",
+      "type": "command",
+      "prompt": "Write 0.75 thousand with all its digits.",
+      "shell": "answer>",
+      "accept": [
+        "750"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One thousand has 3 zeros, so the point moves 3 places to the right: 750."
+    },
+    {
+      "id": "dcm-million-t-daa7dab8",
+      "type": "command",
+      "prompt": "Write 0.64 million with all its digits.",
+      "shell": "answer>",
+      "accept": [
+        "640000"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One million has 6 zeros, so the point moves 6 places to the right: 640,000."
+    },
+    {
+      "id": "dcm-million-t-78df5469",
+      "type": "command",
+      "prompt": "Write 2.3 thousand with all its digits.",
+      "shell": "answer>",
+      "accept": [
+        "2300"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One thousand has 3 zeros, so the point moves 3 places to the right: 2,300."
+    },
+    {
+      "id": "dcm-million-c-9e38e756",
+      "type": "multiple-choice",
+      "prompt": "Write 0.55 billion with all its digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5500000000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55000000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`550000000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55000000000`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One billion has 9 zeros, so the point moves 9 places to the right: 550,000,000."
+    },
+    {
+      "id": "dcm-million-c-3c706107",
+      "type": "multiple-choice",
+      "prompt": "Write 0.75 thousand with all its digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`75`$"
+        },
+        {
+          "id": "B",
+          "text": "$`75000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7500`$"
+        },
+        {
+          "id": "D",
+          "text": "$`750`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One thousand has 3 zeros, so the point moves 3 places to the right: 750."
+    },
+    {
+      "id": "dcm-million-c-daa7dab8",
+      "type": "multiple-choice",
+      "prompt": "Write 0.64 million with all its digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6400000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64000000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`640000`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One million has 6 zeros, so the point moves 6 places to the right: 640,000."
+    },
+    {
+      "id": "dcm-million-c-78df5469",
+      "type": "multiple-choice",
+      "prompt": "Write 2.3 thousand with all its digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`230000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2300`$"
+        },
+        {
+          "id": "D",
+          "text": "$`230`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "One thousand has 3 zeros, so the point moves 3 places to the right: 2,300."
+    },
+    {
+      "id": "dcm-exponent-t-9e38e7b7",
+      "type": "command",
+      "prompt": "Which number is missing? $`0.0005 = 5 \\times 10^{-\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The 5 is at place 4 after the point."
+    },
+    {
+      "id": "dcm-exponent-t-3c706168",
+      "type": "command",
+      "prompt": "Which exponent is missing? $`4700000000 = 4.7 \\times 10^{\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "From behind the 4 to the end, the point moves 9 places."
+    },
+    {
+      "id": "dcm-exponent-t-daa7db19",
+      "type": "command",
+      "prompt": "Which exponent is missing? $`3100000000 = 3.1 \\times 10^{\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "From behind the 3 to the end, the point moves 9 places."
+    },
+    {
+      "id": "dcm-exponent-t-78df54ca",
+      "type": "command",
+      "prompt": "Which exponent is missing? $`420000 = 4.2 \\times 10^{\\square}`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "From behind the 4 to the end, the point moves 5 places."
+    },
+    {
+      "id": "dcm-exponent-c-9e38e7b7",
+      "type": "multiple-choice",
+      "prompt": "Which number is missing? $`0.0005 = 5 \\times 10^{-\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The 5 is at place 4 after the point."
+    },
+    {
+      "id": "dcm-exponent-c-3c706168",
+      "type": "multiple-choice",
+      "prompt": "Which exponent is missing? $`4700000000 = 4.7 \\times 10^{\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "From behind the 4 to the end, the point moves 9 places."
+    },
+    {
+      "id": "dcm-exponent-c-daa7db19",
+      "type": "multiple-choice",
+      "prompt": "Which exponent is missing? $`3100000000 = 3.1 \\times 10^{\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "From behind the 3 to the end, the point moves 9 places."
+    },
+    {
+      "id": "dcm-exponent-c-78df54ca",
+      "type": "multiple-choice",
+      "prompt": "Which exponent is missing? $`420000 = 4.2 \\times 10^{\\square}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "From behind the 4 to the end, the point moves 5 places."
+    },
+    {
+      "id": "dcm-minutes-t-9e38e818",
+      "type": "command",
+      "prompt": "How many hours are 252 minutes? Give a decimal.",
+      "shell": "answer>",
+      "accept": [
+        "4.2"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes: $`252 \\div 60 = 4.2`$."
+    },
+    {
+      "id": "dcm-minutes-t-3c7061c9",
+      "type": "command",
+      "prompt": "How many minutes are 4.1 hours?",
+      "shell": "answer>",
+      "accept": [
+        "246"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes, not 100: $`4.1 \\times 60 = 246`$."
+    },
+    {
+      "id": "dcm-minutes-t-daa7db7a",
+      "type": "command",
+      "prompt": "How many hours are 138 minutes? Give a decimal.",
+      "shell": "answer>",
+      "accept": [
+        "2.3"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes: $`138 \\div 60 = 2.3`$."
+    },
+    {
+      "id": "dcm-minutes-t-78df552b",
+      "type": "command",
+      "prompt": "How many hours are 162 minutes? Give a decimal.",
+      "shell": "answer>",
+      "accept": [
+        "2.7"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes: $`162 \\div 60 = 2.7`$."
+    },
+    {
+      "id": "dcm-minutes-c-9e38e818",
+      "type": "multiple-choice",
+      "prompt": "How many hours are 252 minutes? Give a decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4.7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.52`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes: $`252 \\div 60 = 4.2`$."
+    },
+    {
+      "id": "dcm-minutes-c-3c7061c9",
+      "type": "multiple-choice",
+      "prompt": "How many minutes are 4.1 hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`256`$"
+        },
+        {
+          "id": "B",
+          "text": "$`246`$"
+        },
+        {
+          "id": "C",
+          "text": "$`410`$"
+        },
+        {
+          "id": "D",
+          "text": "$`41`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes, not 100: $`4.1 \\times 60 = 246`$."
+    },
+    {
+      "id": "dcm-minutes-c-daa7db7a",
+      "type": "multiple-choice",
+      "prompt": "How many hours are 138 minutes? Give a decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes: $`138 \\div 60 = 2.3`$."
+    },
+    {
+      "id": "dcm-minutes-c-78df552b",
+      "type": "multiple-choice",
+      "prompt": "How many hours are 162 minutes? Give a decimal.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "An hour has 60 minutes: $`162 \\div 60 = 2.7`$."
+    },
+    {
+      "id": "dcm-trip-t-9e38e879",
+      "type": "command",
+      "prompt": "A car goes 100 km in an hour. How many km does it go in 3.5 hours?",
+      "shell": "answer>",
+      "accept": [
+        "350"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "$`3.5 \\times 100 = 350`$"
+    },
+    {
+      "id": "dcm-trip-t-3c70622a",
+      "type": "command",
+      "prompt": "A car goes 50 km in an hour. How many hours does it need for 90 km?",
+      "shell": "answer>",
+      "accept": [
+        "1.8"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "How often do 50 km fit into 90 km? $`90 \\div 50 = 1.8`$"
+    },
+    {
+      "id": "dcm-trip-t-daa7dbdb",
+      "type": "command",
+      "prompt": "A car goes 110 km in an hour. How many km does it go in 1.5 hours?",
+      "shell": "answer>",
+      "accept": [
+        "165"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "$`1.5 \\times 110 = 165`$"
+    },
+    {
+      "id": "dcm-trip-t-78df558c",
+      "type": "command",
+      "prompt": "A car goes 40 km in an hour. How many hours does it need for 72 km?",
+      "shell": "answer>",
+      "accept": [
+        "1.8"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "How often do 40 km fit into 72 km? $`72 \\div 40 = 1.8`$"
+    },
+    {
+      "id": "dcm-trip-c-9e38e879",
+      "type": "multiple-choice",
+      "prompt": "A car goes 100 km in an hour. How many km does it go in 3.5 hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`135`$"
+        },
+        {
+          "id": "B",
+          "text": "$`350`$"
+        },
+        {
+          "id": "C",
+          "text": "$`360`$"
+        },
+        {
+          "id": "D",
+          "text": "$`400`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "$`3.5 \\times 100 = 350`$"
+    },
+    {
+      "id": "dcm-trip-c-3c70622a",
+      "type": "multiple-choice",
+      "prompt": "A car goes 50 km in an hour. How many hours does it need for 90 km?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "How often do 50 km fit into 90 km? $`90 \\div 50 = 1.8`$"
+    },
+    {
+      "id": "dcm-trip-c-daa7dbdb",
+      "type": "multiple-choice",
+      "prompt": "A car goes 110 km in an hour. How many km does it go in 1.5 hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`125`$"
+        },
+        {
+          "id": "B",
+          "text": "$`165`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1650`$"
+        },
+        {
+          "id": "D",
+          "text": "$`175`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "$`1.5 \\times 110 = 165`$"
+    },
+    {
+      "id": "dcm-trip-c-78df558c",
+      "type": "multiple-choice",
+      "prompt": "A car goes 40 km in an hour. How many hours does it need for 72 km?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.18`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "How often do 40 km fit into 72 km? $`72 \\div 40 = 1.8`$"
+    },
+    {
+      "id": "dcm-shop-t-9e38e8da",
+      "type": "command",
+      "prompt": "You buy 5 notebooks for 0.90 euros each and a pen for 1.10 euros. You pay with a 10 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "4.4"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 4.50 euros, and with the pen it's 5.60 euros."
+    },
+    {
+      "id": "dcm-shop-t-3c70628b",
+      "type": "command",
+      "prompt": "You buy 2 notebooks for 0.60 euros each and a pen for 3.20 euros. You pay with a 10 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "5.6"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 1.20 euros, and with the pen it's 4.40 euros."
+    },
+    {
+      "id": "dcm-shop-t-daa7dc3c",
+      "type": "command",
+      "prompt": "You buy 4 notebooks for 1.30 euros each and a pen for 3.00 euros. You pay with a 20 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "11.8"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 5.20 euros, and with the pen it's 8.20 euros."
+    },
+    {
+      "id": "dcm-shop-t-78df55ed",
+      "type": "command",
+      "prompt": "You buy 3 notebooks for 0.90 euros each and a pen for 1.80 euros. You pay with a 10 euro bill. How many euros do you get back?",
+      "shell": "answer>",
+      "accept": [
+        "5.5"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 2.70 euros, and with the pen it's 4.50 euros."
+    },
+    {
+      "id": "dcm-shop-c-9e38e8da",
+      "type": "multiple-choice",
+      "prompt": "You buy 5 notebooks for 0.90 euros each and a pen for 1.10 euros. You pay with a 10 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 4.50 euros, and with the pen it's 5.60 euros."
+    },
+    {
+      "id": "dcm-shop-c-3c70628b",
+      "type": "multiple-choice",
+      "prompt": "You buy 2 notebooks for 0.60 euros each and a pen for 3.20 euros. You pay with a 10 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 1.20 euros, and with the pen it's 4.40 euros."
+    },
+    {
+      "id": "dcm-shop-c-daa7dc3c",
+      "type": "multiple-choice",
+      "prompt": "You buy 4 notebooks for 1.30 euros each and a pen for 3.00 euros. You pay with a 20 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15.7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11.9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 5.20 euros, and with the pen it's 8.20 euros."
+    },
+    {
+      "id": "dcm-shop-c-78df55ed",
+      "type": "multiple-choice",
+      "prompt": "You buy 3 notebooks for 0.90 euros each and a pen for 1.80 euros. You pay with a 10 euro bill. How many euros do you get back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The notebooks cost 2.70 euros, and with the pen it's 4.50 euros."
+    },
+    {
+      "id": "dcm-fuel-t-9e38e93b",
+      "type": "command",
+      "prompt": "A car uses 4.3 liters of fuel for 100 km. How many liters does it use for 160 km?",
+      "shell": "answer>",
+      "accept": [
+        "6.88"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "160 km are 1.6 times 100 km: $`1.6 \\times 4.3`$."
+    },
+    {
+      "id": "dcm-fuel-t-3c7062ec",
+      "type": "command",
+      "prompt": "A car uses 6.6 liters of fuel for 100 km. How many liters does it use for 180 km?",
+      "shell": "answer>",
+      "accept": [
+        "11.88"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "180 km are 1.8 times 100 km: $`1.8 \\times 6.6`$."
+    },
+    {
+      "id": "dcm-fuel-t-daa7dc9d",
+      "type": "command",
+      "prompt": "A car uses 4.5 liters of fuel for 100 km. How many liters does it use for 170 km?",
+      "shell": "answer>",
+      "accept": [
+        "7.65"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "170 km are 1.7 times 100 km: $`1.7 \\times 4.5`$."
+    },
+    {
+      "id": "dcm-fuel-t-78df564e",
+      "type": "command",
+      "prompt": "A car uses 7.1 liters of fuel for 100 km. How many liters does it use for 150 km?",
+      "shell": "answer>",
+      "accept": [
+        "10.65"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "150 km are 1.5 times 100 km: $`1.5 \\times 7.1`$."
+    },
+    {
+      "id": "dcm-fuel-c-9e38e93b",
+      "type": "multiple-choice",
+      "prompt": "A car uses 4.3 liters of fuel for 100 km. How many liters does it use for 160 km?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`68.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11.18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6.88`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "160 km are 1.6 times 100 km: $`1.6 \\times 4.3`$."
+    },
+    {
+      "id": "dcm-fuel-c-3c7062ec",
+      "type": "multiple-choice",
+      "prompt": "A car uses 6.6 liters of fuel for 100 km. How many liters does it use for 180 km?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`118.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18.48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11.88`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8.4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "180 km are 1.8 times 100 km: $`1.8 \\times 6.6`$."
+    },
+    {
+      "id": "dcm-fuel-c-daa7dc9d",
+      "type": "multiple-choice",
+      "prompt": "A car uses 4.5 liters of fuel for 100 km. How many liters does it use for 170 km?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`76.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12.15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7.65`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "170 km are 1.7 times 100 km: $`1.7 \\times 4.5`$."
+    },
+    {
+      "id": "dcm-fuel-c-78df564e",
+      "type": "multiple-choice",
+      "prompt": "A car uses 7.1 liters of fuel for 100 km. How many liters does it use for 150 km?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10.65`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8.6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`106.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.065`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "150 km are 1.5 times 100 km: $`1.5 \\times 7.1`$."
+    },
+    {
+      "id": "angle-letter-t-9e38e99c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (3x + 8) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 25"
@@ -148331,12 +154102,25 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-t-3c705548",
+      "id": "angle-letter-t-3c70634d",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 6x - 26`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 108) + (3x + 20) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 13"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 128 = 180`$. Subtract $`128`$ from both sides: $`4x = 52`$. Then divide by $`4`$: $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-t-daa7dcfe",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 98) + (3x + 18) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 16"
@@ -148344,38 +154128,25 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 2x - 26`$. Add $`26`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
+      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
     },
     {
-      "id": "angle-letter-t-daa7cef9",
+      "id": "angle-letter-t-78df56af",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 3 = 8x - 97`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 15 = 5x - 13`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "x = 14"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`15 = 2x - 13`$. Add $`13`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-t-78df48aa",
-      "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 118) + (2x + 2) = 180`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 20"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
-    },
-    {
-      "id": "angle-letter-c-9e38db97",
+      "id": "angle-letter-c-9e38e99c",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 89) + (2x + 16) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 72) + (3x + 8) = 180`$",
       "choices": [
         {
           "id": "A",
@@ -148383,11 +154154,11 @@
         },
         {
           "id": "B",
-          "text": "$`x = -5`$"
+          "text": "$`x = 33`$"
         },
         {
           "id": "C",
-          "text": "$`x = 41`$"
+          "text": "$`x = 26`$"
         },
         {
           "id": "D",
@@ -148397,20 +154168,20 @@
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
+      "explanation": "Add like terms: $`4x + 80 = 180`$. Subtract $`80`$ from both sides: $`4x = 100`$. Then divide by $`4`$: $`x = 25`$."
     },
     {
-      "id": "angle-letter-c-3c705548",
+      "id": "angle-letter-c-3c70634d",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 6x - 26`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 108) + (3x + 20) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 16`$"
+          "text": "$`x = -\\frac{19}{2}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 17`$"
+          "text": "$`x = 45`$"
         },
         {
           "id": "C",
@@ -148418,67 +154189,67 @@
         },
         {
           "id": "D",
-          "text": "$`x = 20`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 2x - 26`$. Add $`26`$ to both sides: $`32 = 2x`$. So $`x = 16`$."
-    },
-    {
-      "id": "angle-letter-c-daa7cef9",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 3 = 8x - 97`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 28`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 26`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 25`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = -\\frac{47}{2}`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`3 = 4x - 97`$. Add $`97`$ to both sides: $`100 = 4x`$. So $`x = 25`$."
-    },
-    {
-      "id": "angle-letter-c-78df48aa",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 118) + (2x + 2) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 19`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 22`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 21`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 20`$"
+          "text": "$`x = 13`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+      "explanation": "Add like terms: $`4x + 128 = 180`$. Subtract $`128`$ from both sides: $`4x = 52`$. Then divide by $`4`$: $`x = 13`$."
+    },
+    {
+      "id": "angle-letter-c-daa7dcfe",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 98) + (3x + 18) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = -\\frac{13}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-78df56af",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 15 = 5x - 13`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`15 = 2x - 13`$. Add $`13`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
     }
   ],
   "runs": [

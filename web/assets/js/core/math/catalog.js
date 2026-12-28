@@ -4,7 +4,7 @@ export const TOOLS = [
     "name": "places",
     "call": "places(number)",
     "topic": "Arithmetic",
-    "about": "What each digit of a whole number is worth.",
+    "about": "What each digit of a number is worth.",
     "example": "places(40507)",
     "least": 1,
     "most": 1
@@ -13,7 +13,7 @@ export const TOOLS = [
     "name": "words",
     "call": "words(number)",
     "topic": "Arithmetic",
-    "about": "A whole number in words.",
+    "about": "A number in words.",
     "example": "words(1200034)",
     "least": 1,
     "most": 1
@@ -31,7 +31,7 @@ export const TOOLS = [
     "name": "nearest",
     "call": "nearest(number, unit)",
     "topic": "Arithmetic",
-    "about": "A number rounded to the nearest ten, hundred or any other unit.",
+    "about": "A number rounded to the nearest ten, hundred, tenth or any other unit.",
     "example": "nearest(3472, 100)",
     "least": 2,
     "most": 2
@@ -106,6 +106,24 @@ export const TOOLS = [
     "about": "The whole behind a part: 3/4 of what is 45?",
     "example": "wholefrom(3/4, 45)",
     "least": 2,
+    "most": 2
+  },
+  {
+    "name": "todecimal",
+    "call": "todecimal(fraction)",
+    "topic": "Arithmetic",
+    "about": "A fraction as a decimal, also if its digits never end.",
+    "example": "todecimal(3/8)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "tofraction",
+    "call": "tofraction(decimal, digits)",
+    "topic": "Arithmetic",
+    "about": "A decimal as a fraction. The digits that repeat come after it, if there are any.",
+    "example": "tofraction(0.375)",
+    "least": 1,
     "most": 2
   },
   {

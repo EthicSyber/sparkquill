@@ -17,11 +17,11 @@ const LIMIT = 10n ** BigInt(MAX_DIGITS);
 
 const minusOf = (t) => ['neg', t];
 /** A fraction as it's written, not shortened. */
-function over(a, b) {
+export function over(a, b) {
   if (b === 1n) return w(a);
   return a < 0n ? minusOf(over(-a, b)) : ['div', w(a), w(b)];
 }
-const treeOf = (v) => over(v.n, v.d);
+export const treeOf = (v) => over(v.n, v.d);
 const lcm = (a, b) => (a / gcdBig(a, b)) * b;
 const small = (...ns) => ns.every((n) => absBig(n) < LIMIT);
 const plural = (n) => (n === 1n ? '' : 's');
@@ -62,7 +62,7 @@ function limited(...vs) {
 }
 
 /** How a fraction gets as short as possible, in one go. */
-function shorter(a, b) {
+export function shorter(a, b) {
   const g = gcdBig(a, b);
   return g === 1n ? [] : [[`Shorten: divide the top and the bottom by ${g}.`, is(over(a, b), over(a / g, b / g))]];
 }
@@ -272,7 +272,7 @@ function next(t) {
   return [parts.length === 2 ? value : [kind, value, ...parts.slice(2)], [...steps, ...done[1]]];
 }
 
-function sayMixed(v) {
+export function sayMixed(v) {
   const a = absBig(v.n);
   return `${v.n < 0n ? '-' : ''}${a / v.d} ${a % v.d}/${v.d}`;
 }

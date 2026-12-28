@@ -26,6 +26,12 @@ export const TOPICS = Object.freeze([
     title: 'Endless fractions',
     about: 'Fractions from the ground up: what they are, shortening, comparing, adding, subtracting, multiplying, dividing, and questions from real life.',
   },
+  {
+    id: 'decimals',
+    title: 'Endless decimals',
+    about:
+      'Decimals from the ground up: places, comparing, rounding, fractions and decimals, all four operations, units, and questions about prices and speed.',
+  },
   { id: 'arithmetic', title: 'Endless arithmetic', about: 'Order of operations, negative numbers, percentages, fractions and powers.' },
   {
     id: 'equations',

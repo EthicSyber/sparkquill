@@ -4,6 +4,8 @@ Mirrors ``web/assets/js/core/math/columns.js``. Every function whose name doesn'
 """
 from __future__ import annotations
 
+from fractions import Fraction
+
 from ..errors import MathDomainError, MathLimitError, MathSyntaxError
 from .data import _is, _plus
 from .wholes import _times, _w
@@ -16,6 +18,7 @@ PLACES = ("ones", "tens", "hundreds", "thousands", "ten thousands", "hundred tho
 SMALL = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
          "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")
 TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+LOW = ("tenths", "hundredths", "thousandths", "ten-thousandths", "hundred-thousandths", "millionths", "ten-millionths", "hundred-millionths", "billionths")
 GROUPS = ("", "thousand", "million", "billion", "trillion")
 
 
@@ -32,17 +35,30 @@ def _digits(n: int) -> list[int]:
     return [int(d) for d in reversed(str(n))]
 
 
+def _place(i: int) -> str:
+    """The name of a place. -1 is the first one after the point."""
+    return PLACES[i] if i >= 0 else LOW[-i - 1]
+
+
 def _named(place: int) -> str:
-    return PLACES[place].capitalize() if place < len(PLACES) else f"Place {place + 1}"
+    return _place(place).capitalize() if place < len(PLACES) else f"Place {place + 1}"
 
 
 def _short(n: int) -> str:
     """The value of a place, for the head of a table: 1000, and 10^6 from there on."""
+    if n < 0:
+        return "0." + "0" * (-n - 1) + "1" if n > -5 else f"10^{n}"
     return str(10**n) if n < 6 else f"10^{n}"
 
 
-def _cells(n: int, width: int) -> list[str]:
-    text = str(n)
+def _point(n: int, after: int) -> str:
+    """A number that is written without its point, with the point again: 375 with 2 digits after it is 3.75."""
+    text = str(n).zfill(after + 1)
+    return f"{text[:-after]}.{text[-after:]}" if after else text
+
+
+def _cells(n: int, width: int, after: int = 0) -> list[str]:
+    text = str(n).zfill(after + 1)
     return [""] * (width - len(text)) + list(text)
 
 
@@ -117,44 +133,44 @@ def nearest(n: int, unit: int) -> tuple:
 
 # --- in columns -------------------------------------------------------------------
 
-def _grid(width: int, rows: list[tuple[str, list[str]]]) -> dict:
-    return {"head": ["", *(_short(i) for i in reversed(range(width)))], "rows": [[name, *cells] for name, cells in rows]}
+def _grid(width: int, rows: list[tuple[str, list[str]]], after: int = 0) -> dict:
+    return {"head": ["", *(_short(i - after) for i in reversed(range(width)))], "rows": [[name, *cells] for name, cells in rows]}
 
 
-def add_up(ns: list[int]) -> tuple:
-    """A sum in columns."""
+def add_up(ns: list[int], after: int = 0) -> tuple:
+    """A sum in columns. With digits after a point, the numbers come without their points."""
     if len(ns) > MAX_LINES:
         raise MathLimitError(f"At most {MAX_LINES} numbers can stand in the columns.")
     total = sum(map(_checked, ns))
-    width, carry, steps, carried = len(str(total)), 0, [], []
+    width, carry, steps, carried = max(len(str(total)), after + 1), 0, [], []
     lines = [_digits(n) for n in ns]
     for i in range(max(map(len, lines))):
         column = [d[i] for d in lines if i < len(d)]
         s = sum(column) + carry
         shown = " + ".join(map(str, [*column, *([carry] if carry else [])]))
-        said = f"{_named(i)}: {shown} = {s}." if len(column) + bool(carry) > 1 else f"{_named(i)}: {s}."
+        said = f"{_named(i - after)}: {shown} = {s}." if len(column) + bool(carry) > 1 else f"{_named(i - after)}: {s}."
         carried.append(str(carry) if carry else "")
         carry = s // 10
         steps.append((said + (f" Write {s % 10} and carry {carry}." if carry and i + 1 < max(map(len, lines)) else ""), None))
     rows = [("carried", [""] * (width - len(carried)) + carried[::-1])] if any(carried) else []
-    rows += [("+" if k else "", _cells(n, width)) for k, n in enumerate(ns)]
-    return total, steps, "", _grid(width, [*rows, ("=", _cells(total, width))])
+    rows += [("+" if k else "", _cells(n, width, after)) for k, n in enumerate(ns)]
+    return total, steps, "", _grid(width, [*rows, ("=", _cells(total, width, after))], after)
 
 
-def take_away(a: int, b: int) -> tuple:
-    """A difference in columns."""
+def take_away(a: int, b: int, after: int = 0) -> tuple:
+    """A difference in columns. With digits after a point, the numbers come without their points."""
     _checked(a), _checked(b)
     turned = a < b
     if turned:
         a, b = b, a
-    steps = [(f"{a} is the larger number, so take {b} away from {a}, and put a minus in front at the end.", None)] if turned else []
+    steps = [(f"{_point(a, after)} is the larger number, so take {_point(b, after)} away from {_point(a, after)}, and put a minus in front at the end.", None)] if turned else []
     x, y, lent = _digits(a), _digits(b), 0
     y += [0] * (len(x) - len(y))
     tops = []
     for i, (p, q) in enumerate(zip(x, y)):
         have = p - lent
         need = have < q
-        name, now, left = PLACES[i + 1].removesuffix("s") if need else "", have + 10 * need, have + 10 * need - q
+        name, now, left = _place(i + 1 - after).removesuffix("s") if need else "", have + 10 * need, have + 10 * need - q
         if have < 0:
             said = f"0 has nothing to give, so take 1 {name}. That makes 10, 1 of them is given away, and 9 stays."
         elif need:
@@ -163,11 +179,12 @@ def take_away(a: int, b: int) -> tuple:
             said = f"{p} gave 1 away, so {have} stays." if lent else ""
         said += f" {now} - {q} = {left}." if q or not lent else ""
         tops.append(str(now))
-        steps.append((f"{_named(i)}: {said.strip()}", None))
+        steps.append((f"{_named(i - after)}: {said.strip()}", None))
         lent = int(need)
-    width = len(x)
-    rows = [("", _cells(a, width)), *([("regrouped", tops[::-1])] if tops != list(map(str, x)) else []), ("-", _cells(b, width)), ("=", _cells(a - b, width))]
-    return b - a if turned else a - b, steps, f"Check: {a - b} + {b} = {a}.", _grid(width, rows)
+    width = max(len(x), after + 1)
+    regrouped = [("regrouped", ["0"] * (width - len(x)) + tops[::-1])] if tops != list(map(str, x)) else []
+    rows = [("", _cells(a, width, after)), *regrouped, ("-", _cells(b, width, after)), ("=", _cells(a - b, width, after))]
+    return b - a if turned else a - b, steps, f"Check: {_point(a - b, after)} + {_point(b, after)} = {_point(a, after)}.", _grid(width, rows, after)
 
 
 def _row(a: int, d: int) -> str:
@@ -247,69 +264,94 @@ def _value(t) -> int | None:
     return -int(t[1][1]) if t[0] == "neg" and t[1][0] == "num" and t[1][1].isdigit() else None
 
 
-def _work_out(t):
-    """The first operation that can be done in a tree, from the left: the tree after it, what was done, and where. Nothing if it can't be done with whole numbers."""
+def has_point(t) -> bool:
+    """Whether a number in a tree is written with a point."""
+    return "." in t[1] if t[0] == "num" else any(has_point(x) for x in t[1:] if isinstance(x, tuple))
+
+
+def _after(v: Fraction) -> int | None:
+    """How many digits a number has after the point. Nothing if they never end, or if there are too many."""
+    return next((k for k in range(MAX_DIGITS + 1) if 10**k % v.denominator == 0), None)
+
+
+def _say(v: Fraction) -> str:
+    """A number with its point, if it ends."""
+    after = _after(v)
+    return str(v) if not after else ("-" if v < 0 else "") + _point(int(abs(v) * 10**after), after)
+
+
+def _tree(v: Fraction) -> tuple:
+    return ("neg", ("num", _say(-v))) if v < 0 else ("num", _say(v))
+
+
+def _number(t) -> Fraction | None:
+    """The number that a tree is, if it is one already."""
+    if t[0] == "neg":
+        return -_number(t[1]) if t[1][0] == "num" else None
+    return Fraction(t[1]) if t[0] == "num" else None
+
+
+def _work_out(t, points: bool):
+    """The first operation that can be done in a tree, from the left: the tree after it, what was done, and where. Nothing if it can't be done with whole numbers, or with decimals that end if there are points."""
     kind, parts = t[0], t[1:]
     if kind == "add":
         shown = [x[1] if x[0] == "neg" else x for x in parts]
         signs = [x[0] == "neg" for x in parts]
         for i, x in enumerate(shown):
-            if _value(x) is None:
-                found = _work_out(x)
+            if _number(x) is None:
+                found = _work_out(x, points)
                 if not found:
                     return None
                 new, said, where = found
                 changed = ("neg", new) if signs[i] else new
                 return (kind, *parts[:i], changed, *parts[i + 1:]), said, where
-        one = -_value(shown[0]) if signs[0] else _value(shown[0])
-        two = _value(shown[1])
+        one = -_number(shown[0]) if signs[0] else _number(shown[0])
+        two = _number(shown[1])
         out = one - two if signs[1] else one + two
-        new = _w(out) if len(parts) == 2 else (kind, _w(out), *parts[2:])
+        new = _tree(out) if len(parts) == 2 else (kind, _tree(out), *parts[2:])
         return new, ("Subtract" if signs[1] else "Add", (one, "-" if signs[1] else "+", two), out), ""
     if kind == "neg":
-        found = _work_out(parts[0])
+        found = _work_out(parts[0], points)
         return found and (("neg", found[0]), found[1], found[2])
     if kind not in ("mul", "div", "pow"):
         return None
     for i, x in enumerate(parts):
-        if _value(x) is None:
-            found = _work_out(x)
+        if _number(x) is None:
+            found = _work_out(x, points)
             if not found:
                 return None
             new, said, where = found
             inside = "" if x[0] not in ("add", "mul", "div") else ("Above the bar" if i == 0 else "Below the bar") if kind == "div" else "In the brackets" if x[0] == "add" or kind == "pow" else ""
             return (kind, *parts[:i], new, *parts[i + 1:]), said, where or inside
-    one, two = _value(parts[0]), _value(parts[1])
+    one, two = _number(parts[0]), _number(parts[1])
     if kind == "mul":
         out = one * two
     elif kind == "div":
         if not two:
             raise MathDomainError("You can't divide by zero.")
-        if one % two:
-            return None
-        out = one // two
+        out = one / two
     else:
-        if two < 0 or not one and not two or two * len(str(abs(one))) > 4 * MAX_DIGITS:
+        if two < 0 or two.denominator > 1 or not one and not two or two * len(_say(abs(one))) > 4 * MAX_DIGITS:
             return None
-        out = one**two
-    if abs(out) >= 10 ** (2 * MAX_DIGITS):
+        out = one ** int(two)
+    if abs(out) >= 10 ** (2 * MAX_DIGITS) or (_after(out) is None if points else out.denominator > 1):
         return None
     name, sign = {"mul": ("Multiply", "·"), "div": ("Divide", "÷"), "pow": ("Take the power", "^")}[kind]
-    return _w(out) if len(parts) == 2 else (kind, _w(out), *parts[2:]), (name, (one, sign, two), out), ""
+    return _tree(out) if len(parts) == 2 else (kind, _tree(out), *parts[2:]), (name, (one, sign, two), out), ""
 
 
 def in_order(t) -> list[tuple] | None:
-    """The steps of a calculation with whole numbers, one operation at a time. Nothing if it has only one operation, or doesn't stay whole."""
-    steps, start = [], t
-    while _value(t) is None:
-        found = _work_out(t) if len(steps) < MAX_OPERATIONS else None
+    """The steps of a calculation, one operation at a time. Without points, it has to stay whole and have more than one operation. With points, every decimal has to end."""
+    steps, start, points = [], t, has_point(t)
+    while _number(t) is None:
+        found = _work_out(t, points) if len(steps) < MAX_OPERATIONS else None
         if not found:
             return None
         t, (name, (one, sign, two), out), where = found
         first = f"{where}, {name[0].lower()}{name[1:]}" if where else name
-        two = f"({two})" if two < 0 else two
-        steps.append((f"{first}: {f'({one})' if one < 0 and sign == '^' else one}{f' {sign} ' if sign != '^' else '^'}{two} = {out}.", t if steps else _is(start, t)))
-    return steps if len(steps) > 1 else None
+        left, right = f"({_say(one)})" if one < 0 and sign == "^" else _say(one), f"({_say(two)})" if two < 0 else _say(two)
+        steps.append((f"{first}: {left}{'^' if sign == '^' else f' {sign} '}{right} = {_say(out)}.", t if steps else _is(start, t)))
+    return steps if len(steps) > (0 if points else 1) else None
 
 
 def column(t) -> tuple:

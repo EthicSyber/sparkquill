@@ -137,7 +137,7 @@ show "Slope" = m
 | `size: equal` | The same scale on both axes, so that a circle is round |
 | `grid: none` | No axes and no grid, for shapes. The scale is equal, and names go on the outer side of the shape |
 | `grid: polar` | Circles around the origin and rays every 30° instead of squares, for polar coordinates. The scale is equal |
-| `xstep: pi/2`, `ystep: 10` | How far the grid lines are apart |
+| `xstep: pi/2`, `ystep: 10` | How far the grid lines are apart. `xstep: 1/4` writes fractions below the axis, and `xstep: 0.25` decimals |
 
 **Things to move**
 
@@ -341,6 +341,8 @@ For the math behind encryption, `xor(77, 42)` compares binary digits, and `affin
 For numbers without letters, the tools calculate as you would on paper. `column(5204 - 1768)` writes the numbers below each other, with everything that's carried or regrouped, and takes sums and products, too. `longdiv(7384, 6)` divides digit by digit, and `boxes(23, 14)` cuts a product into four easy ones. `places(40507)` and `words(40507)` take a number apart, `compare(4507, 4570)` says which digit decides, and `nearest(3472, 100)` rounds. A line such as `20 - 2*(1 + 3)^2/4` shows one operation at a time, in the right order.
 
 Fractions work the same way. `3/4 + 5/6` finds the common bottom, adds and shortens, and `(5/7)/(2/3)` turns the second one around. Write a mixed number with a space, as in `2 3/4`. `shorten(84/126)` divides the top and the bottom until nothing is left to divide, `mixed(17/5)` takes out the whole ones, `compare(3/4, 5/6)` says which one is larger, and `samebottom(2/3, 3/5, 7/10)` cuts them all into equal pieces. `partof(3/4, 60)` takes a part of a number, and `wholefrom(3/4, 45)` finds the whole number behind a part.
+
+Decimals go into the same columns, with the points below each other: `column(12.75 + 3.8)`, `column(1.2*0.34)` and `column(7.5/4)`, which keeps dividing after the point. `places(24.375)`, `words(0.05)` and `compare(0.8, 0.45)` take decimals, and `nearest(2.96, 0.1)` rounds to 3.0. `todecimal(5/11)` divides until the digits end or repeat, and `tofraction(0.375)` goes the way back. For digits that repeat, write them as a second value: `tofraction(0.1, 6)` is 0.1666…, so 1/6.
 
 `summary(12, 14, 15, 15, 17, 18, 21, 40)` puts a list on one page: mean, median, quartiles, spread and outliers. `mean`, `median`, `quartiles`, `iqr`, `outliers` and `pstdev` show their steps one by one. `stdev` and `var` are for a sample, and divide by one less than the number of values. The quartiles leave the median out of both halves. `freq(3, 5, 3)` counts the values, and `bins([1, 2, 6, 7, 12], 5)` counts in groups of 5. `wmean([90, 80, 70], [20, 30, 50])` is a mean with weights, `geomean(1.1, 1.2, 1.65)` the one for growth, and `harmean(60, 40)` the one for speeds over the same way. `percentile([12, 14, 16, 18, 20], 80)` finds a place in the line, and `zscore(82, 70, 8)` says how many standard deviations 82 is above a mean of 70.
 

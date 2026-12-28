@@ -38,7 +38,7 @@ from . import machines as mc
 from . import matrix as mx
 from . import measures as me
 from . import numbers as nt
-from . import parts as pt
+from . import parts as pt, tenths as te
 from . import perpendicular as pp
 from . import samples as sa
 from . import series as se
@@ -2234,7 +2234,7 @@ def _by_hand(t, found: Answer, least: int = 2) -> Answer:
     steps, note = co.in_order(t), ""
     if not steps:
         steps, note = pt.in_parts(t) or ([], "")
-        if len(steps) < least and steps[:1] and steps[0][0] in ("Add.", "Subtract.", "Multiply.", "Divide."):
+        if len(steps) < least and steps[:1] and steps[0][0] in ("Add.", "Subtract.", "Multiply.", "Divide.", "Take the power."):
             steps = []
     return Answer(found.value, steps, found.note or note)
 
@@ -2734,11 +2734,11 @@ def _t(topic: int, call: str, about: str, example: str, run: Callable, least: in
 
 
 TOOLS = (
-    _t(13, "places(number)", "What each digit of a whole number is worth.", "places(40507)", _whole(co.places), 1),
-    _t(13, "words(number)", "A whole number in words.", "words(1200034)", _whole(co.words), 1),
-    _t(13, "compare(a, b)", "Which of two numbers is larger, and why.", "compare(3/4, 5/6)", _parts(pt.compare), 2),
-    _t(13, "nearest(number, unit)", "A number rounded to the nearest ten, hundred or any other unit.", "nearest(3472, 100)", _whole(co.nearest), 2),
-    _t(13, "column(calculation)", "A sum, a difference, a product or a division by hand, digit by digit.", "column(5204 - 1768)", lambda t: Answer(*co.column(t)), 1),
+    _t(13, "places(number)", "What each digit of a number is worth.", "places(40507)", _parts(te.places), 1),
+    _t(13, "words(number)", "A number in words.", "words(1200034)", _parts(te.words), 1),
+    _t(13, "compare(a, b)", "Which of two numbers is larger, and why.", "compare(3/4, 5/6)", lambda a, b: Answer(*te.compare((a, _exact(_number(a))), (b, _exact(_number(b))))), 2),
+    _t(13, "nearest(number, unit)", "A number rounded to the nearest ten, hundred, tenth or any other unit.", "nearest(3472, 100)", _parts(te.nearest), 2),
+    _t(13, "column(calculation)", "A sum, a difference, a product or a division by hand, digit by digit.", "column(5204 - 1768)", lambda t: Answer(*te.column(t)), 1),
     _t(13, "boxes(a, b)", "A product in boxes: tens times tens, tens times ones and so on.", "boxes(23, 14)", _whole(co.boxes), 2),
     _t(13, "longdiv(a, b)", "Long division, with the rest.", "longdiv(7384, 6)", _whole(co.long_division), 2),
     _t(13, "shorten(fraction)", "A fraction, as short as possible.", "shorten(84/126)", lambda t: Answer(*pt.shorten(t)), 1),
@@ -2746,6 +2746,8 @@ TOOLS = (
     _t(13, "samebottom(fraction, fraction, ...)", "Fractions cut into pieces of the same size.", "samebottom(3/4, 5/6)", lambda *vs: Answer(*pt.common_bottom([_exact(v) for v in vs])), 2, 8),
     _t(13, "partof(share, number)", "A part of a number, such as 3/4 of 60.", "partof(3/4, 60)", _parts(pt.part_of), 2),
     _t(13, "wholefrom(share, part)", "The whole behind a part: 3/4 of what is 45?", "wholefrom(3/4, 45)", _parts(pt.whole_from), 2),
+    _t(13, "todecimal(fraction)", "A fraction as a decimal, also if its digits never end.", "todecimal(3/8)", _parts(te.to_decimal), 1),
+    _t(13, "tofraction(decimal, digits)", "A decimal as a fraction. The digits that repeat come after it, if there are any.", "tofraction(0.375)", lambda *ts: Answer(*te.to_fraction(*ts)), 1, 2),
     _t(13, "bysteps(calculation)", "One operation at a time, in the right order.", "bysteps(20 - 2*(1 + 3)^2/4)", t_bysteps, 1),
     _t(0, "simplify(expression)", "The shortest form SparkQuill knows.", "simplify(sqrt(12) + sqrt(27))", t_simplify, 1),
     _t(0, "decimal(number, figures)", "A number as a decimal.", "decimal(pi, 12)", t_decimal, 1, 2),
@@ -3137,7 +3139,7 @@ def _call(t) -> Answer:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
     if tool.name not in EQUATIONS and dq.has_marks(t):
         raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
-    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten"):
+    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction"):
         out = tool.run(*t[2:])
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])

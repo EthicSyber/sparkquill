@@ -455,6 +455,7 @@ function setting(r, out, key, value) {
     const step = r.expr(value);
     if (letters(step).length || evalf(step) <= 0) throw wrong('A step must be a number above zero.');
     out[key] = step;
+    if (/^[0-9]*\.[0-9]+$/.test(value)) out.decimal = [...(out.decimal ?? []), key[0]]; // the labels are decimals, too
   }
 }
 

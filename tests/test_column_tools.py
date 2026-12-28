@@ -97,7 +97,7 @@ def test_the_order_of_the_steps():
     said = [words for words, _ in run("20 - 2*(1 + 3)^2/4").steps]
     assert said == ["In the brackets, add: 1 + 3 = 4.", "Above the bar, take the power: 4^2 = 16.", "Above the bar, multiply: 2 · 16 = 32.", "Divide: 32 ÷ 4 = 8.", "Subtract: 20 - 8 = 12."]
     assert [words.split(",")[0] for words, _ in run("(8 + 4)/(5 - 2)").steps][:2] == ["Above the bar", "Below the bar"]
-    assert run("7 + 8").steps == [] and run("0.5 + 3*4").steps == []
+    assert run("7 + 8").steps == [] and run("2^5").steps == []
 
 
 def test_what_a_step_says():

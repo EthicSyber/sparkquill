@@ -87,8 +87,8 @@ function niceStep(rough) {
   return [1, 2, 5, 10].find((m) => m * size >= rough * 0.999) * size;
 }
 
-/** Where the grid lines go, each with its label. A step such as pi/2 keeps its name. */
-function ticks([low, high], pixels, step) {
+/** Where the grid lines go, each with its label. A step such as pi/2 keeps its name, and 0.1 makes decimals. */
+function ticks([low, high], pixels, step, isDecimal = false) {
   const out = [];
   let size = step ? evalf(step) : niceStep((high - low) / Math.max(2, pixels / 60));
   let every = 1;
@@ -100,7 +100,7 @@ function ticks([low, high], pixels, step) {
     const label =
       k % every
         ? ''
-        : step
+        : step && !isDecimal
           ? String(mul(step, num(k)))
               .replaceAll('pi', 'π')
               .replaceAll('*', '')
@@ -900,7 +900,7 @@ class Drawing {
     const { scale, graph } = this;
     const y = scale.py(0);
     const out = s('g', { 'aria-hidden': 'true' }, s('path', { class: 'graph__axis', d: `M0,${y}H${scale.width}` }));
-    for (const { at, label } of ticks(scale.x, scale.width, graph.xstep)) {
+    for (const { at, label } of ticks(scale.x, scale.width, graph.xstep, graph.decimal?.includes('x'))) {
       const x = scale.px(at);
       if (x < 12 || x > scale.width - 12) continue;
       out.append(s('path', { class: 'graph__axis', d: `M${x.toFixed(2)},${y - 6}V${y + 6}` }));
@@ -914,7 +914,7 @@ class Drawing {
     const { scale, graph } = this;
     const out = s('g', { 'aria-hidden': 'true' });
     const reach = Math.min(graph.x[1], -graph.x[0], graph.y[1], -graph.y[0]);
-    const circles = ticks([0, reach], scale.px(reach) - scale.px(0), graph.xstep);
+    const circles = ticks([0, reach], scale.px(reach) - scale.px(0), graph.xstep, graph.decimal?.includes('x'));
     if (circles.length < 2) return out;
     const [x, y] = [scale.px(0), scale.py(0)];
     const size = (at) => scale.px(at) - x;
@@ -944,12 +944,12 @@ class Drawing {
     const labelY = Math.min(height - 5, Math.max(13, zeroY + 14));
     const labelX = Math.min(width - 5, Math.max(28, zeroX - 5));
     const isNamed = this.items.some((i) => i.kind === 'bars'); // bars have names in place of numbers
-    for (const { at, label } of isNamed ? [] : ticks(scale.x, width, graph.xstep)) {
+    for (const { at, label } of isNamed ? [] : ticks(scale.x, width, graph.xstep, graph.decimal?.includes('x'))) {
       const x = scale.px(at);
       out.append(s('path', { class: at === 0 ? 'graph__axis' : 'graph__grid', d: `M${x.toFixed(2)},0V${height}` }));
       if (at !== 0 && label && x > 12 && x < width - 12) out.append(s('text', { class: 'graph__tick', x, y: labelY, 'text-anchor': 'middle' }, label));
     }
-    for (const { at, label } of ticks(scale.y, height, graph.ystep)) {
+    for (const { at, label } of ticks(scale.y, height, graph.ystep, graph.decimal?.includes('y'))) {
       const y = scale.py(at);
       out.append(s('path', { class: at === 0 ? 'graph__axis' : 'graph__grid', d: `M0,${y.toFixed(2)}H${width}` }));
       if (at !== 0 && label && y > 12 && y < height - 8) out.append(s('text', { class: 'graph__tick', x: labelX, y: y + 4, 'text-anchor': 'end' }, label));

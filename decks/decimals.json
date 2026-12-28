@@ -1,0 +1,734 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "decimals",
+  "title": "Decimals",
+  "description": "Places after the point, comparing and rounding, fractions and decimals, adding, subtracting, multiplying and dividing, units, and questions from real life. You type every answer.",
+  "tags": [
+    "arithmetic"
+  ],
+  "questions": [
+    {
+      "id": "place-worth",
+      "type": "command",
+      "prompt": "What's the 8 worth in 35.482?",
+      "accept": [
+        "0.08"
+      ],
+      "match": "math",
+      "category": "Places after the point",
+      "difficulty": "entry",
+      "explanation": "It's the second digit after the point, so it counts hundredths."
+    },
+    {
+      "id": "place-join",
+      "type": "command",
+      "prompt": "$`20 + 7 + 0.6 + 0.009`$",
+      "accept": [
+        "27.609"
+      ],
+      "match": "math",
+      "category": "Places after the point",
+      "difficulty": "entry",
+      "explanation": "There are no hundredths, so a 0 holds their place."
+    },
+    {
+      "id": "place-read",
+      "type": "command",
+      "prompt": "Write \"four point zero one five\" with digits.",
+      "accept": [
+        "4.015"
+      ],
+      "match": "math",
+      "category": "Places after the point",
+      "difficulty": "entry",
+      "explanation": "One digit for each word after the point."
+    },
+    {
+      "id": "place-thousandths",
+      "type": "command",
+      "prompt": "Write \"thirty-eight thousandths\" as a decimal.",
+      "accept": [
+        "0.038"
+      ],
+      "match": "math",
+      "category": "Places after the point",
+      "difficulty": "entry",
+      "explanation": "The last digit has to stand in the third place, so there's a 0 in front of the 3."
+    },
+    {
+      "id": "place-cents",
+      "type": "command",
+      "prompt": "How many euros are 15 euros and 5 cents, written with a point?",
+      "accept": [
+        "15.05"
+      ],
+      "match": "math",
+      "category": "Places after the point",
+      "difficulty": "entry",
+      "explanation": "5 cents are 5 hundredths, and there are no tenths."
+    },
+    {
+      "id": "place-short",
+      "type": "command",
+      "prompt": "Write 080.0700 as short as possible.",
+      "accept": [
+        "80.07"
+      ],
+      "category": "Places after the point",
+      "difficulty": "entry",
+      "explanation": "The first zero and the last two push nothing. The others hold a place."
+    },
+    {
+      "id": "place-hundredths",
+      "type": "command",
+      "prompt": "How many hundredths are there in 1.9?",
+      "accept": [
+        "190"
+      ],
+      "match": "math",
+      "category": "Places after the point",
+      "difficulty": "intermediate",
+      "explanation": "1.9 is 1.90."
+    },
+    {
+      "id": "place-swap",
+      "type": "command",
+      "prompt": "You swap the tenths and the hundredths of 6.27. How much larger does the number get?",
+      "accept": [
+        "0.45"
+      ],
+      "match": "math",
+      "category": "Places after the point",
+      "difficulty": "advanced",
+      "explanation": "6.72 instead of 6.27"
+    },
+    {
+      "id": "comp-max",
+      "type": "command",
+      "prompt": "Which number is the largest: 4.09, 4.1, 4.098 or 4.0?",
+      "accept": [
+        "4.1"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "It's the only one with a tenth."
+    },
+    {
+      "id": "comp-min",
+      "type": "command",
+      "prompt": "Which number is the smallest: 0.7, 0.67, 0.607 or 0.76?",
+      "accept": [
+        "0.607"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "6 tenths, like 0.67, but 0 hundredths."
+    },
+    {
+      "id": "comp-race",
+      "type": "command",
+      "prompt": "Four swimmers need 52.3, 52.08, 51.97 and 52.11 seconds. What's the time of the second one to arrive?",
+      "accept": [
+        "52.08"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The fastest one has 51.97. Then the tenths decide, and 52.08 has 0 of them."
+    },
+    {
+      "id": "comp-middle",
+      "type": "command",
+      "prompt": "Which number is exactly in the middle between 0.3 and 0.31?",
+      "accept": [
+        "0.305"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "They are 0.300 and 0.310."
+    },
+    {
+      "id": "round-tenth",
+      "type": "command",
+      "prompt": "Round 8.249 to one digit after the point.",
+      "accept": [
+        "8.2"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "The next digit is a 4. The 9 behind it doesn't matter."
+    },
+    {
+      "id": "round-carry",
+      "type": "command",
+      "prompt": "Round 19.996 to two digits after the point.",
+      "accept": [
+        "20.00"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "intermediate",
+      "explanation": "The 6 sends the 9 hundredths up, and that goes on through all the nines."
+    },
+    {
+      "id": "round-cans",
+      "type": "command",
+      "prompt": "You need 5.2 rolls of wallpaper. How many rolls do you have to buy?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "entry",
+      "explanation": "With 5, a part of the wall stays bare."
+    },
+    {
+      "id": "round-smallest",
+      "type": "command",
+      "prompt": "What's the smallest number that becomes 7.3 when you round it to one digit after the point?",
+      "accept": [
+        "7.25"
+      ],
+      "match": "math",
+      "category": "Comparing and rounding",
+      "difficulty": "advanced",
+      "explanation": "It's in the middle between 7.2 and 7.3, and the middle goes up."
+    },
+    {
+      "id": "conv-tofrac",
+      "type": "command",
+      "prompt": "Write 0.85 as a fraction, as short as possible.",
+      "accept": [
+        "17/20"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{85}{100}`$, divided by 5"
+    },
+    {
+      "id": "conv-small",
+      "type": "command",
+      "prompt": "Write 0.012 as a fraction, as short as possible.",
+      "accept": [
+        "3/250"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12}{1000}`$, divided by 4"
+    },
+    {
+      "id": "conv-fifth",
+      "type": "command",
+      "prompt": "Write $`\\frac{4}{25}`$ as a decimal.",
+      "accept": [
+        "0.16",
+        ".16"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{16}{100}`$"
+    },
+    {
+      "id": "conv-eighth",
+      "type": "command",
+      "prompt": "Write $`\\frac{5}{8}`$ as a decimal.",
+      "accept": [
+        "0.625",
+        ".625"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\div 8`$: 50, 20 and 40 divided by 8"
+    },
+    {
+      "id": "conv-mixed",
+      "type": "command",
+      "prompt": "Write $`7\\frac{3}{20}`$ as a decimal.",
+      "accept": [
+        "7.15"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{3}{20} = \\frac{15}{100}`$"
+    },
+    {
+      "id": "conv-sixteenth",
+      "type": "command",
+      "prompt": "Write $`\\frac{3}{16}`$ as a decimal.",
+      "accept": [
+        "0.1875",
+        ".1875"
+      ],
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "30, 140, 120 and 80 divided by 16"
+    },
+    {
+      "id": "conv-largest",
+      "type": "command",
+      "prompt": "Which one is the largest: $`\\frac{3}{5}`$, 0.58 or $`\\frac{5}{9}`$?",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "category": "Fractions and decimals",
+      "difficulty": "intermediate",
+      "explanation": "They are 0.6, 0.58 and 0.555…"
+    },
+    {
+      "id": "conv-repeat",
+      "type": "command",
+      "prompt": "Which fraction is 0.181818…? Write it as short as possible.",
+      "accept": [
+        "2/11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{18}{99}`$, because two digits repeat"
+    },
+    {
+      "id": "conv-late",
+      "type": "command",
+      "prompt": "Which fraction is 0.1666… with 6s that never end? Write it as short as possible.",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "10 times it is 1.666…, and that's $`1\\frac{2}{3} = \\frac{5}{3}`$."
+    },
+    {
+      "id": "conv-ends",
+      "type": "command",
+      "prompt": "How many of the fractions $`\\frac{1}{2}`$, $`\\frac{1}{3}`$, $`\\frac{1}{4}`$ and so on up to $`\\frac{1}{10}`$ are decimals that never end?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Fractions and decimals",
+      "difficulty": "advanced",
+      "explanation": "The bottoms 3, 6, 7 and 9 have another prime number than 2 and 5 in them."
+    },
+    {
+      "id": "plus-tenths",
+      "type": "command",
+      "prompt": "$`0.9 + 0.4`$",
+      "accept": [
+        "1.3"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "13 tenths are a whole one and 3 tenths."
+    },
+    {
+      "id": "plus-columns",
+      "type": "command",
+      "prompt": "$`6.85 + 12.4`$",
+      "accept": [
+        "19.25"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "$`6.85 + 12.40`$"
+    },
+    {
+      "id": "plus-whole",
+      "type": "command",
+      "prompt": "$`28 + 1.07`$",
+      "accept": [
+        "29.07"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "$`28.00 + 1.07`$"
+    },
+    {
+      "id": "plus-friends",
+      "type": "command",
+      "prompt": "$`4.37 + 2.9 + 0.63`$",
+      "accept": [
+        "7.9"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "$`4.37 + 0.63 = 5`$, and then 2.9 more."
+    },
+    {
+      "id": "minus-whole",
+      "type": "command",
+      "prompt": "$`7 - 0.08`$",
+      "accept": [
+        "6.92"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "$`7.00 - 0.08`$"
+    },
+    {
+      "id": "minus-columns",
+      "type": "command",
+      "prompt": "$`5.3 - 1.47`$",
+      "accept": [
+        "3.83"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "$`5.30 - 1.47`$"
+    },
+    {
+      "id": "minus-close",
+      "type": "command",
+      "prompt": "$`20.05 - 19.96`$",
+      "accept": [
+        "0.09"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "4 hundredths to 20, and 5 more."
+    },
+    {
+      "id": "minus-change",
+      "type": "command",
+      "prompt": "Something costs 12.38 euros, and you pay with 20 euros. How many euros do you get back?",
+      "accept": [
+        "7.62"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "entry",
+      "explanation": "62 cents to 13 euros, and 7 to 20."
+    },
+    {
+      "id": "minus-missing",
+      "type": "command",
+      "prompt": "Which number is missing? $`\\square - 3.75 = 2.5`$",
+      "accept": [
+        "6.25"
+      ],
+      "match": "math",
+      "category": "Adding and subtracting",
+      "difficulty": "intermediate",
+      "explanation": "Undo the minus: $`2.5 + 3.75`$"
+    },
+    {
+      "id": "times-hundred",
+      "type": "command",
+      "prompt": "$`100 \\times 0.308`$",
+      "accept": [
+        "30.8"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "The point moves two places to the right."
+    },
+    {
+      "id": "times-tenths",
+      "type": "command",
+      "prompt": "$`0.7 \\times 0.09`$",
+      "accept": [
+        "0.063"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`7 \\times 9 = 63`$, with 3 digits after the point."
+    },
+    {
+      "id": "times-whole",
+      "type": "command",
+      "prompt": "$`6 \\times 1.35`$",
+      "accept": [
+        "8.1"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`6 \\times 135 = 810`$, with 2 digits after the point."
+    },
+    {
+      "id": "times-long",
+      "type": "command",
+      "prompt": "$`3.6 \\times 2.5`$",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "$`36 \\times 25 = 900`$, with 2 digits after the points."
+    },
+    {
+      "id": "times-given",
+      "type": "command",
+      "prompt": "$`47 \\times 83 = 3901`$. How much is $`0.47 \\times 0.83`$?",
+      "accept": [
+        "0.3901"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "intermediate",
+      "explanation": "4 digits after the points together."
+    },
+    {
+      "id": "times-square",
+      "type": "command",
+      "prompt": "$`0.4^2`$",
+      "accept": [
+        "0.16"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "$`0.4 \\times 0.4`$: a square of a number below 1 is smaller than the number."
+    },
+    {
+      "id": "times-quarter",
+      "type": "command",
+      "prompt": "$`0.25 \\times 84`$",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "A quarter of 84."
+    },
+    {
+      "id": "times-kilo",
+      "type": "command",
+      "prompt": "A kilo of peaches costs 3.80 euros. How many euros do 1.5 kg cost?",
+      "accept": [
+        "5.70"
+      ],
+      "match": "math",
+      "category": "Multiplying",
+      "difficulty": "entry",
+      "explanation": "3.80 for the first kilo, and half of it for the rest."
+    },
+    {
+      "id": "div-ten",
+      "type": "command",
+      "prompt": "$`4.6 \\div 100`$",
+      "accept": [
+        "0.046"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "The point moves two places to the left."
+    },
+    {
+      "id": "div-whole",
+      "type": "command",
+      "prompt": "$`9.45 \\div 7`$",
+      "accept": [
+        "1.35"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "9, then 24 tenths, then 35 hundredths."
+    },
+    {
+      "id": "div-goes",
+      "type": "command",
+      "prompt": "$`9 \\div 8`$",
+      "accept": [
+        "1.125"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "After 1, the rest gets divided as 10, 20 and 40."
+    },
+    {
+      "id": "div-zero",
+      "type": "command",
+      "prompt": "$`6.18 \\div 6`$",
+      "accept": [
+        "1.03"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "6 doesn't fit into 1 tenth, and that needs a 0 in the answer."
+    },
+    {
+      "id": "div-tenth",
+      "type": "command",
+      "prompt": "$`5.6 \\div 0.8`$",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "$`56 \\div 8`$"
+    },
+    {
+      "id": "div-small",
+      "type": "command",
+      "prompt": "$`0.3 \\div 0.004`$",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "Three places for both: $`300 \\div 4`$"
+    },
+    {
+      "id": "div-glasses",
+      "type": "command",
+      "prompt": "How many cups of 0.2 liters can you fill from 5 liters?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "entry",
+      "explanation": "0.2 is a fifth, so it's $`5 \\times 5`$."
+    },
+    {
+      "id": "div-pack",
+      "type": "command",
+      "prompt": "A pack of 6 batteries costs 5.10 euros, and a pack of 10 costs 8 euros. How many euros does one battery cost in the cheaper pack?",
+      "accept": [
+        "0.80"
+      ],
+      "match": "math",
+      "category": "Dividing",
+      "difficulty": "intermediate",
+      "explanation": "It's 0.85 euros in the small pack."
+    },
+    {
+      "id": "life-units",
+      "type": "command",
+      "prompt": "How many meters are 7 cm?",
+      "accept": [
+        "0.07"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "entry",
+      "explanation": "$`7 \\div 100`$"
+    },
+    {
+      "id": "life-ml",
+      "type": "command",
+      "prompt": "A glass holds 0.3 liters. How many ml is that?",
+      "accept": [
+        "300"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "entry",
+      "explanation": "1 liter has 1000 ml."
+    },
+    {
+      "id": "life-hours",
+      "type": "command",
+      "prompt": "How many minutes are 2.3 hours?",
+      "accept": [
+        "138"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "$`2.3 \\times 60`$, or 2 hours and 18 minutes."
+    },
+    {
+      "id": "life-million",
+      "type": "command",
+      "prompt": "Write 7.05 million with all its digits.",
+      "accept": [
+        "7050000"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "entry",
+      "explanation": "The point moves 6 places to the right."
+    },
+    {
+      "id": "life-exponent",
+      "type": "command",
+      "prompt": "Which exponent is missing? $`62000 = 6.2 \\times 10^{\\square}`$",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "From behind the 6 to the end, there are 4 places."
+    },
+    {
+      "id": "life-speed",
+      "type": "command",
+      "prompt": "A train goes 180 km in 1.5 hours. How many km does it go in one hour?",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "$`180 \\div 1.5 = 360 \\div 3`$"
+    },
+    {
+      "id": "life-sheets",
+      "type": "command",
+      "prompt": "A stack of 500 sheets of paper is 5.5 cm high. How many mm thick is one sheet?",
+      "accept": [
+        "0.11"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "5.5 cm are 55 mm, and $`55 \\div 500 = 0.11`$."
+    },
+    {
+      "id": "life-shop",
+      "type": "command",
+      "prompt": "You buy 4 yogurts for 0.65 euros each and a loaf of bread for 2.90 euros. You pay with 10 euros. How many euros do you get back?",
+      "accept": [
+        "4.50"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "intermediate",
+      "explanation": "The yogurts are 2.60 euros, and together it's 5.50."
+    },
+    {
+      "id": "life-fuel",
+      "type": "command",
+      "prompt": "A car uses 6.4 liters for 100 km, and a liter costs 1.75 euros. How many euros does the fuel for 250 km cost?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Decimals in real life",
+      "difficulty": "advanced",
+      "explanation": "$`2.5 \\times 6.4 = 16`$ liters, and $`16 \\times 1.75 = 28`$."
+    }
+  ]
+}

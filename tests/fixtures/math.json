@@ -428,6 +428,46 @@
       }
     },
     {
+      "line": "todecimal(3/8)",
+      "result": {
+        "typed": "\\operatorname{todecimal}\\left(\\frac{3}{8}\\right)",
+        "text": "0.375",
+        "tex": "0.375",
+        "steps": [
+          {
+            "say": "Make the bottom 1000: multiply the top and the bottom by 125.",
+            "text": "3/8 = 375/1000",
+            "tex": "\\frac{3}{8} = \\frac{375}{1000}"
+          },
+          {
+            "say": "375 thousandths: that's 3 digits after the point.",
+            "text": "375/1000 = 0.375",
+            "tex": "\\frac{375}{1000} = 0.375"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tofraction(0.375)",
+      "result": {
+        "typed": "\\operatorname{tofraction}\\left(0.375\\right)",
+        "text": "3/8",
+        "tex": "\\frac{3}{8}",
+        "steps": [
+          {
+            "say": "3 digits after the point, so these are thousandths.",
+            "text": "0.375 = 375/1000",
+            "tex": "0.375 = \\frac{375}{1000}"
+          },
+          {
+            "say": "Shorten: divide the top and the bottom by 125.",
+            "text": "375/1000 = 3/8",
+            "tex": "\\frac{375}{1000} = \\frac{3}{8}"
+          }
+        ]
+      }
+    },
+    {
       "line": "bysteps(20 - 2*(1 + 3)^2/4)",
       "result": {
         "typed": "\\operatorname{bysteps}\\left(20 - \\frac{2 \\left(1 + 3\\right)^{2}}{4}\\right)",
@@ -16185,6 +16225,1410 @@
       }
     },
     {
+      "line": "places(3.075)",
+      "result": {
+        "typed": "\\operatorname{places}\\left(3.075\\right)",
+        "text": "3 + 0.07 + 0.005",
+        "tex": "3 + 0.07 + 0.005",
+        "steps": [
+          {
+            "say": "Ones: the 3 is worth 3."
+          },
+          {
+            "say": "Tenths: the 0 is worth nothing, but it holds the place."
+          },
+          {
+            "say": "Hundredths: the 7 is worth 0.07."
+          },
+          {
+            "say": "Thousandths: the 5 is worth 0.005."
+          }
+        ],
+        "note": "In words: three point zero seven five.",
+        "table": {
+          "head": [
+            "Digit",
+            "Place",
+            "Worth"
+          ],
+          "rows": [
+            [
+              "3",
+              "ones",
+              "3"
+            ],
+            [
+              "0",
+              "tenths",
+              "0"
+            ],
+            [
+              "7",
+              "hundredths",
+              "0.07"
+            ],
+            [
+              "5",
+              "thousandths",
+              "0.005"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "places(-1.5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This works with numbers from 0 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "places(1/3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a decimal that ends.",
+        "hint": "todecimal(1/3) shows one that doesn't."
+      }
+    },
+    {
+      "line": "words(12.05)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(12.05\\right)",
+        "text": "twelve point zero five",
+        "tex": "\\text{twelve point zero five}",
+        "steps": [
+          {
+            "say": "Before the point: twelve."
+          },
+          {
+            "say": "After the point, say one digit after the other: zero five."
+          }
+        ],
+        "note": "The digits after the point are five hundredths."
+      }
+    },
+    {
+      "line": "words(0.1)",
+      "result": {
+        "typed": "\\operatorname{words}\\left(0.1\\right)",
+        "text": "zero point one",
+        "tex": "\\text{zero point one}",
+        "steps": [
+          {
+            "say": "Before the point: zero."
+          },
+          {
+            "say": "After the point, say one digit after the other: one."
+          }
+        ],
+        "note": "The digits after the point are one tenth."
+      }
+    },
+    {
+      "line": "compare(0.5, 0.45)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(0.5, 0.45\\right)",
+        "text": "0.5 > 0.45",
+        "tex": "0.5 > 0.45",
+        "steps": [
+          {
+            "say": "Write both with 2 digits after the point: 0.50 and 0.45."
+          },
+          {
+            "say": "Tenths: 5 is more than 4, and that decides it. The whole numbers are the same."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(2.10, 2.1)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(2.10, 2.1\\right)",
+        "text": "2.1 = 2.1",
+        "tex": "2.1 = 2.1",
+        "steps": [
+          {
+            "say": "They are the same. Zeros at the end, after the point, change nothing."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(1.05, 2)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(1.05, 2\\right)",
+        "text": "1.05 < 2",
+        "tex": "1.05 < 2",
+        "steps": [
+          {
+            "say": "The whole numbers decide: 1 is less than 2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(-0.5, 0.25)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(-0.5, 0.25\\right)",
+        "text": "-0.5 < 0.25",
+        "tex": "-0.5 < 0.25",
+        "steps": [
+          {
+            "say": "-0.5 is further to the left on the number line."
+          }
+        ]
+      }
+    },
+    {
+      "line": "compare(0.5, 1/3)",
+      "result": {
+        "typed": "\\operatorname{compare}\\left(0.5, \\frac{1}{3}\\right)",
+        "text": "1/2 > 1/3",
+        "tex": "\\frac{1}{2} > \\frac{1}{3}",
+        "steps": [
+          {
+            "say": "The tops are the same. Pieces get smaller when there are more of them, so 1/2 is larger than 1/3."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(3.499, 0.01)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(3.499, 0.01\\right)",
+        "text": "3.50",
+        "tex": "3.50",
+        "steps": [
+          {
+            "say": "3.499 is between 3.49 and 3.50."
+          },
+          {
+            "say": "The middle is 3.495. 3.499 is above the middle, so 3.50 is closer."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(2.5, 1)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(2.5, 1\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "2.5 is between 2 and 3."
+          },
+          {
+            "say": "The middle is 2.5. 2.5 is exactly in the middle, and that goes up."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(7/3, 1/6)",
+      "result": {
+        "typed": "\\operatorname{nearest}\\left(\\frac{7}{3}, \\frac{1}{6}\\right)",
+        "text": "7/3",
+        "tex": "\\frac{7}{3}",
+        "steps": [
+          {
+            "say": "7/3 is a multiple of 1/6 already."
+          }
+        ]
+      }
+    },
+    {
+      "line": "nearest(1.5, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Round to 0.1, 10 or another number above 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "column(3.75 + 12.4)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(3.75 + 12.4\\right)",
+        "text": "16.15",
+        "tex": "16.15",
+        "steps": [
+          {
+            "say": "Write the points below each other. Fill up with zeros."
+          },
+          {
+            "say": "Hundredths: 5 + 0 = 5."
+          },
+          {
+            "say": "Tenths: 7 + 4 = 11. Write 1 and carry 1."
+          },
+          {
+            "say": "Ones: 3 + 2 + 1 = 6."
+          },
+          {
+            "say": "Tens: 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "10",
+            "1",
+            "0.1",
+            "0.01"
+          ],
+          "rows": [
+            [
+              "carried",
+              "",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              "3",
+              "7",
+              "5"
+            ],
+            [
+              "+",
+              "1",
+              "2",
+              "4",
+              "0"
+            ],
+            [
+              "=",
+              "1",
+              "6",
+              "1",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(10 - 2.35)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(10 - 2.35\\right)",
+        "text": "7.65",
+        "tex": "7.65",
+        "steps": [
+          {
+            "say": "Write the points below each other. Fill up with zeros."
+          },
+          {
+            "say": "Hundredths: 0 is less than 5, so take 1 tenth, which makes 10. 10 - 5 = 5."
+          },
+          {
+            "say": "Tenths: 0 has nothing to give, so take 1 one. That makes 10, 1 of them is given away, and 9 stays. 9 - 3 = 6."
+          },
+          {
+            "say": "Ones: 0 has nothing to give, so take 1 ten. That makes 10, 1 of them is given away, and 9 stays. 9 - 2 = 7."
+          },
+          {
+            "say": "Tens: 1 gave 1 away, so 0 stays."
+          }
+        ],
+        "note": "Check: 7.65 + 2.35 = 10.00.",
+        "table": {
+          "head": [
+            "",
+            "10",
+            "1",
+            "0.1",
+            "0.01"
+          ],
+          "rows": [
+            [
+              "",
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "regrouped",
+              "0",
+              "9",
+              "9",
+              "10"
+            ],
+            [
+              "-",
+              "",
+              "2",
+              "3",
+              "5"
+            ],
+            [
+              "=",
+              "",
+              "7",
+              "6",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(0.05 - 0.8)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(0.05 - 0.8\\right)",
+        "text": "-0.75",
+        "tex": "-0.75",
+        "steps": [
+          {
+            "say": "Write the points below each other. Fill up with zeros."
+          },
+          {
+            "say": "0.80 is the larger number, so take 0.05 away from 0.80, and put a minus in front at the end."
+          },
+          {
+            "say": "Hundredths: 0 is less than 5, so take 1 tenth, which makes 10. 10 - 5 = 5."
+          },
+          {
+            "say": "Tenths: 8 gave 1 away, so 7 stays."
+          }
+        ],
+        "note": "Check: 0.75 + 0.05 = 0.80.",
+        "table": {
+          "head": [
+            "",
+            "1",
+            "0.1",
+            "0.01"
+          ],
+          "rows": [
+            [
+              "",
+              "0",
+              "8",
+              "0"
+            ],
+            [
+              "regrouped",
+              "0",
+              "7",
+              "10"
+            ],
+            [
+              "-",
+              "0",
+              "0",
+              "5"
+            ],
+            [
+              "=",
+              "0",
+              "7",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(2.5*1.36)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(2.5 \\cdot 1.36\\right)",
+        "text": "3.4",
+        "tex": "3.4",
+        "steps": [
+          {
+            "say": "Leave out the points and multiply 25 by 136."
+          },
+          {
+            "say": "Times 5: 6 * 5 = 30, write 0, carry 3; 3 * 5 + 3 = 18, write 8, carry 1; 1 * 5 + 1 = 6. That's 680."
+          },
+          {
+            "say": "Times 2: 6 * 2 = 12, write 2, carry 1; 3 * 2 + 1 = 7; 1 * 2 = 2. That's 272. The 2 stands for 20, so write 1 zero at the end: 2720."
+          },
+          {
+            "say": "Add the lines.",
+            "text": "680 + 2720 = 3400",
+            "tex": "680 + 2720 = 3400"
+          },
+          {
+            "say": "Count the digits after the points: 1 and 2, so 3 in the answer: 3.400. The zeros at the end can go: 3.4."
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "rows": [
+            [
+              "",
+              "",
+              "1",
+              "3",
+              "6"
+            ],
+            [
+              "*",
+              "",
+              "",
+              "2",
+              "5"
+            ],
+            [
+              "",
+              "",
+              "6",
+              "8",
+              "0"
+            ],
+            [
+              "+",
+              "2",
+              "7",
+              "2",
+              "0"
+            ],
+            [
+              "=",
+              "3",
+              "4",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(7.5/4)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(\\frac{7.5}{4}\\right)",
+        "text": "1.875",
+        "tex": "1.875",
+        "steps": [
+          {
+            "say": "4 goes into 7 once, and 3 are left."
+          },
+          {
+            "say": "The whole number is done, so write a point in the answer. Bring down the 5: 35. 4 goes into 35 8 times, and 3 are left."
+          },
+          {
+            "say": "Bring down a 0: 30. 4 goes into 30 7 times, and 2 are left."
+          },
+          {
+            "say": "Bring down a 0: 20. 4 goes into 20 5 times, and 0 is left."
+          }
+        ],
+        "note": "Check: 1.875 * 4 = 7.5.",
+        "table": {
+          "head": [
+            "You have",
+            "4 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "7",
+              "1",
+              "4",
+              "3"
+            ],
+            [
+              "35",
+              "8",
+              "32",
+              "3"
+            ],
+            [
+              "30",
+              "7",
+              "28",
+              "2"
+            ],
+            [
+              "20",
+              "5",
+              "20",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(7.5/0.25)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(\\frac{7.5}{0.25}\\right)",
+        "text": "30",
+        "tex": "30",
+        "steps": [
+          {
+            "say": "Move both points 2 places to the right, so that you divide by a whole number: 750 ÷ 25."
+          },
+          {
+            "say": "25 goes into 75 3 times, and 0 is left."
+          },
+          {
+            "say": "Bring down the 0: 0. 25 doesn't fit into 0, so write 0."
+          }
+        ],
+        "note": "Check: 30 * 0.25 = 7.5.",
+        "table": {
+          "head": [
+            "You have",
+            "25 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "75",
+              "3",
+              "75",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(0.1/3)",
+      "result": {
+        "typed": "\\operatorname{column}\\left(\\frac{0.1}{3}\\right)",
+        "text": "0.0333…",
+        "tex": "\\text{0.0333…}",
+        "steps": [
+          {
+            "say": "3 doesn't fit into 0, so write 0."
+          },
+          {
+            "say": "The whole number is done, so write a point in the answer. Bring down the 1: 1. 3 doesn't fit into 1, so write 0."
+          },
+          {
+            "say": "Bring down a 0: 10. 3 goes into 10 3 times, and 1 is left."
+          },
+          {
+            "say": "1 was left before, so from here on, everything repeats."
+          }
+        ],
+        "note": "The digit 3 repeats without end.",
+        "table": {
+          "head": [
+            "You have",
+            "3 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "10",
+              "3",
+              "9",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "column(1.5/0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "column(1.5 + x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs numbers with one sign between them.",
+        "hint": "Try 3.75 + 12.4, 10 - 2.35, 2.5 * 1.36 or 7.5/4."
+      }
+    },
+    {
+      "line": "column(1.5 - 1 - 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Only a sum can have more than two numbers here.",
+        "hint": "Do one step after the other."
+      }
+    },
+    {
+      "line": "todecimal(3/8)",
+      "result": {
+        "typed": "\\operatorname{todecimal}\\left(\\frac{3}{8}\\right)",
+        "text": "0.375",
+        "tex": "0.375",
+        "steps": [
+          {
+            "say": "Make the bottom 1000: multiply the top and the bottom by 125.",
+            "text": "3/8 = 375/1000",
+            "tex": "\\frac{3}{8} = \\frac{375}{1000}"
+          },
+          {
+            "say": "375 thousandths: that's 3 digits after the point.",
+            "text": "375/1000 = 0.375",
+            "tex": "\\frac{375}{1000} = 0.375"
+          }
+        ]
+      }
+    },
+    {
+      "line": "todecimal(3/16)",
+      "result": {
+        "typed": "\\operatorname{todecimal}\\left(\\frac{3}{16}\\right)",
+        "text": "0.1875",
+        "tex": "0.1875",
+        "steps": [
+          {
+            "say": "The bar means divided by, so divide 3 by 16."
+          },
+          {
+            "say": "16 doesn't fit into 3, so write 0."
+          },
+          {
+            "say": "The whole number is done, so write a point in the answer. Bring down a 0: 30. 16 goes into 30 once, and 14 are left."
+          },
+          {
+            "say": "Bring down a 0: 140. 16 goes into 140 8 times, and 12 are left."
+          },
+          {
+            "say": "Bring down a 0: 120. 16 goes into 120 7 times, and 8 are left."
+          },
+          {
+            "say": "Bring down a 0: 80. 16 goes into 80 5 times, and 0 is left."
+          }
+        ],
+        "note": "Check: 0.1875 * 16 = 3.",
+        "table": {
+          "head": [
+            "You have",
+            "16 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "3",
+              "0",
+              "0",
+              "3"
+            ],
+            [
+              "30",
+              "1",
+              "16",
+              "14"
+            ],
+            [
+              "140",
+              "8",
+              "128",
+              "12"
+            ],
+            [
+              "120",
+              "7",
+              "112",
+              "8"
+            ],
+            [
+              "80",
+              "5",
+              "80",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "todecimal(5/12)",
+      "result": {
+        "typed": "\\operatorname{todecimal}\\left(\\frac{5}{12}\\right)",
+        "text": "0.41666…",
+        "tex": "\\text{0.41666…}",
+        "steps": [
+          {
+            "say": "The bar means divided by, so divide 5 by 12."
+          },
+          {
+            "say": "12 doesn't fit into 5, so write 0."
+          },
+          {
+            "say": "The whole number is done, so write a point in the answer. Bring down a 0: 50. 12 goes into 50 4 times, and 2 are left."
+          },
+          {
+            "say": "Bring down a 0: 20. 12 goes into 20 once, and 8 are left."
+          },
+          {
+            "say": "Bring down a 0: 80. 12 goes into 80 6 times, and 8 are left."
+          },
+          {
+            "say": "8 was left before, so from here on, everything repeats."
+          }
+        ],
+        "note": "The digit 6 repeats without end.",
+        "table": {
+          "head": [
+            "You have",
+            "12 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "5",
+              "0",
+              "0",
+              "5"
+            ],
+            [
+              "50",
+              "4",
+              "48",
+              "2"
+            ],
+            [
+              "20",
+              "1",
+              "12",
+              "8"
+            ],
+            [
+              "80",
+              "6",
+              "72",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "todecimal(1/7)",
+      "result": {
+        "typed": "\\operatorname{todecimal}\\left(\\frac{1}{7}\\right)",
+        "text": "0.142857142857…",
+        "tex": "\\text{0.142857142857…}",
+        "steps": [
+          {
+            "say": "The bar means divided by, so divide 1 by 7."
+          },
+          {
+            "say": "7 doesn't fit into 1, so write 0."
+          },
+          {
+            "say": "The whole number is done, so write a point in the answer. Bring down a 0: 10. 7 goes into 10 once, and 3 are left."
+          },
+          {
+            "say": "Bring down a 0: 30. 7 goes into 30 4 times, and 2 are left."
+          },
+          {
+            "say": "Bring down a 0: 20. 7 goes into 20 2 times, and 6 are left."
+          },
+          {
+            "say": "Bring down a 0: 60. 7 goes into 60 8 times, and 4 are left."
+          },
+          {
+            "say": "Bring down a 0: 40. 7 goes into 40 5 times, and 5 are left."
+          },
+          {
+            "say": "Bring down a 0: 50. 7 goes into 50 7 times, and 1 is left."
+          },
+          {
+            "say": "1 was left before, so from here on, everything repeats."
+          }
+        ],
+        "note": "The digits 142857 repeat without end.",
+        "table": {
+          "head": [
+            "You have",
+            "7 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "10",
+              "1",
+              "7",
+              "3"
+            ],
+            [
+              "30",
+              "4",
+              "28",
+              "2"
+            ],
+            [
+              "20",
+              "2",
+              "14",
+              "6"
+            ],
+            [
+              "60",
+              "8",
+              "56",
+              "4"
+            ],
+            [
+              "40",
+              "5",
+              "35",
+              "5"
+            ],
+            [
+              "50",
+              "7",
+              "49",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "todecimal(1/97)",
+      "result": {
+        "typed": "\\operatorname{todecimal}\\left(\\frac{1}{97}\\right)",
+        "text": "0.010309278350515463917525…",
+        "tex": "\\text{0.010309278350515463917525…}",
+        "steps": [
+          {
+            "say": "The bar means divided by, so divide 1 by 97."
+          },
+          {
+            "say": "97 doesn't fit into 1, so write 0."
+          },
+          {
+            "say": "The whole number is done, so write a point in the answer. Bring down a 0: 10. 97 doesn't fit into 10, so write 0."
+          },
+          {
+            "say": "Bring down a 0: 100. 97 goes into 100 once, and 3 are left."
+          },
+          {
+            "say": "Bring down a 0: 30. 97 doesn't fit into 30, so write 0."
+          },
+          {
+            "say": "Bring down a 0: 300. 97 goes into 300 3 times, and 9 are left."
+          },
+          {
+            "say": "Bring down a 0: 90. 97 doesn't fit into 90, so write 0."
+          },
+          {
+            "say": "Bring down a 0: 900. 97 goes into 900 9 times, and 27 are left."
+          },
+          {
+            "say": "Bring down a 0: 270. 97 goes into 270 2 times, and 76 are left."
+          },
+          {
+            "say": "Bring down a 0: 760. 97 goes into 760 7 times, and 81 are left."
+          },
+          {
+            "say": "Bring down a 0: 810. 97 goes into 810 8 times, and 34 are left."
+          },
+          {
+            "say": "Bring down a 0: 340. 97 goes into 340 3 times, and 49 are left."
+          },
+          {
+            "say": "Bring down a 0: 490. 97 goes into 490 5 times, and 5 are left."
+          },
+          {
+            "say": "Bring down a 0: 50. 97 doesn't fit into 50, so write 0."
+          },
+          {
+            "say": "Bring down a 0: 500. 97 goes into 500 5 times, and 15 are left."
+          },
+          {
+            "say": "Bring down a 0: 150. 97 goes into 150 once, and 53 are left."
+          },
+          {
+            "say": "Bring down a 0: 530. 97 goes into 530 5 times, and 45 are left."
+          },
+          {
+            "say": "Bring down a 0: 450. 97 goes into 450 4 times, and 62 are left."
+          },
+          {
+            "say": "Bring down a 0: 620. 97 goes into 620 6 times, and 38 are left."
+          },
+          {
+            "say": "Bring down a 0: 380. 97 goes into 380 3 times, and 89 are left."
+          },
+          {
+            "say": "Bring down a 0: 890. 97 goes into 890 9 times, and 17 are left."
+          },
+          {
+            "say": "Bring down a 0: 170. 97 goes into 170 once, and 73 are left."
+          },
+          {
+            "say": "Bring down a 0: 730. 97 goes into 730 7 times, and 51 are left."
+          },
+          {
+            "say": "Bring down a 0: 510. 97 goes into 510 5 times, and 25 are left."
+          },
+          {
+            "say": "Bring down a 0: 250. 97 goes into 250 2 times, and 56 are left."
+          },
+          {
+            "say": "Bring down a 0: 560. 97 goes into 560 5 times, and 75 are left."
+          }
+        ],
+        "note": "It goes on. At some point the digits repeat, because there are only 96 different numbers that can be left.",
+        "table": {
+          "head": [
+            "You have",
+            "97 goes in",
+            "Take away",
+            "Left"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "10",
+              "0",
+              "0",
+              "10"
+            ],
+            [
+              "100",
+              "1",
+              "97",
+              "3"
+            ],
+            [
+              "30",
+              "0",
+              "0",
+              "30"
+            ],
+            [
+              "300",
+              "3",
+              "291",
+              "9"
+            ],
+            [
+              "90",
+              "0",
+              "0",
+              "90"
+            ],
+            [
+              "900",
+              "9",
+              "873",
+              "27"
+            ],
+            [
+              "270",
+              "2",
+              "194",
+              "76"
+            ],
+            [
+              "760",
+              "7",
+              "679",
+              "81"
+            ],
+            [
+              "810",
+              "8",
+              "776",
+              "34"
+            ],
+            [
+              "340",
+              "3",
+              "291",
+              "49"
+            ],
+            [
+              "490",
+              "5",
+              "485",
+              "5"
+            ],
+            [
+              "50",
+              "0",
+              "0",
+              "50"
+            ],
+            [
+              "500",
+              "5",
+              "485",
+              "15"
+            ],
+            [
+              "150",
+              "1",
+              "97",
+              "53"
+            ],
+            [
+              "530",
+              "5",
+              "485",
+              "45"
+            ],
+            [
+              "450",
+              "4",
+              "388",
+              "62"
+            ],
+            [
+              "620",
+              "6",
+              "582",
+              "38"
+            ],
+            [
+              "380",
+              "3",
+              "291",
+              "89"
+            ],
+            [
+              "890",
+              "9",
+              "873",
+              "17"
+            ],
+            [
+              "170",
+              "1",
+              "97",
+              "73"
+            ],
+            [
+              "730",
+              "7",
+              "679",
+              "51"
+            ],
+            [
+              "510",
+              "5",
+              "485",
+              "25"
+            ],
+            [
+              "250",
+              "2",
+              "194",
+              "56"
+            ],
+            [
+              "560",
+              "5",
+              "485",
+              "75"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "todecimal(5)",
+      "result": {
+        "typed": "\\operatorname{todecimal}\\left(5\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "It's a whole number already."
+          }
+        ]
+      }
+    },
+    {
+      "line": "tofraction(0.375)",
+      "result": {
+        "typed": "\\operatorname{tofraction}\\left(0.375\\right)",
+        "text": "3/8",
+        "tex": "\\frac{3}{8}",
+        "steps": [
+          {
+            "say": "3 digits after the point, so these are thousandths.",
+            "text": "0.375 = 375/1000",
+            "tex": "0.375 = \\frac{375}{1000}"
+          },
+          {
+            "say": "Shorten: divide the top and the bottom by 125.",
+            "text": "375/1000 = 3/8",
+            "tex": "\\frac{375}{1000} = \\frac{3}{8}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tofraction(2.5)",
+      "result": {
+        "typed": "\\operatorname{tofraction}\\left(2.5\\right)",
+        "text": "5/2",
+        "tex": "\\frac{5}{2}",
+        "steps": [
+          {
+            "say": "1 digit after the point, so these are tenths.",
+            "text": "2.5 = 25/10",
+            "tex": "2.5 = \\frac{25}{10}"
+          },
+          {
+            "say": "Shorten: divide the top and the bottom by 5.",
+            "text": "25/10 = 5/2",
+            "tex": "\\frac{25}{10} = \\frac{5}{2}"
+          }
+        ],
+        "note": "As a mixed number, that's 2 1/2."
+      }
+    },
+    {
+      "line": "tofraction(0.1, 6)",
+      "result": {
+        "typed": "\\operatorname{tofraction}\\left(0.1, 6\\right)",
+        "text": "1/6",
+        "tex": "\\frac{1}{6}",
+        "steps": [
+          {
+            "say": "It's 0.1666… Move the point until the part that repeats comes after it: 10 times it is 1.666…"
+          },
+          {
+            "say": "Move it on by 1 place: 100 times it is 16.66…"
+          },
+          {
+            "say": "Subtract, and everything after the point is gone: 90 times it is 15.",
+            "text": "15/90",
+            "tex": "\\frac{15}{90}"
+          },
+          {
+            "say": "Shorten: divide the top and the bottom by 15.",
+            "text": "15/90 = 1/6",
+            "tex": "\\frac{15}{90} = \\frac{1}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tofraction(0, 09)",
+      "result": {
+        "typed": "\\operatorname{tofraction}\\left(0, 09\\right)",
+        "text": "1/11",
+        "tex": "\\frac{1}{11}",
+        "steps": [
+          {
+            "say": "It's 0.0909…"
+          },
+          {
+            "say": "Move it on by 2 places: 100 times it is 9.09…"
+          },
+          {
+            "say": "Subtract, and everything after the point is gone: 99 times it is 9.",
+            "text": "9/99",
+            "tex": "\\frac{9}{99}"
+          },
+          {
+            "say": "Shorten: divide the top and the bottom by 9.",
+            "text": "9/99 = 1/11",
+            "tex": "\\frac{9}{99} = \\frac{1}{11}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tofraction(0, 9)",
+      "result": {
+        "typed": "\\operatorname{tofraction}\\left(0, 9\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "It's 0.999…"
+          },
+          {
+            "say": "Move it on by 1 place: 10 times it is 9.99…"
+          },
+          {
+            "say": "Subtract, and everything after the point is gone: 9 times it is 9.",
+            "text": "9/9",
+            "tex": "\\frac{9}{9}"
+          },
+          {
+            "say": "Shorten: divide the top and the bottom by 9.",
+            "text": "9/9 = 1",
+            "tex": "\\frac{9}{9} = 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tofraction(x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a decimal from 0 up, such as 0.375.",
+        "hint": "For 0.1666…, write tofraction(0.1, 6)."
+      }
+    },
+    {
+      "line": "tofraction(0.1, x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The second value has to be the digits that repeat.",
+        "hint": "For 0.1666…, write tofraction(0.1, 6)."
+      }
+    },
+    {
+      "line": "0.1 + 0.2",
+      "result": {
+        "typed": "0.1 + 0.2",
+        "text": "3/10",
+        "tex": "\\frac{3}{10}",
+        "decimal": "0.3",
+        "steps": [
+          {
+            "say": "Add: 0.1 + 0.2 = 0.3.",
+            "text": "0.1 + 0.2 = 0.3",
+            "tex": "0.1 + 0.2 = 0.3"
+          }
+        ]
+      }
+    },
+    {
+      "line": "0.5*1.2 + 3",
+      "result": {
+        "typed": "0.5 \\cdot 1.2 + 3",
+        "text": "18/5",
+        "tex": "\\frac{18}{5}",
+        "decimal": "3.6",
+        "steps": [
+          {
+            "say": "Multiply: 0.5 · 1.2 = 0.6.",
+            "text": "0.5*1.2 + 3 = 0.6 + 3",
+            "tex": "0.5 \\cdot 1.2 + 3 = 0.6 + 3"
+          },
+          {
+            "say": "Add: 0.6 + 3 = 3.6.",
+            "text": "3.6",
+            "tex": "3.6"
+          }
+        ]
+      }
+    },
+    {
+      "line": "1.5^2/4 - 1",
+      "result": {
+        "typed": "\\frac{1.5^{2}}{4} - 1",
+        "text": "-7/16",
+        "tex": "-\\frac{7}{16}",
+        "decimal": "-0.4375",
+        "steps": [
+          {
+            "say": "Take the power: 1.5^2 = 2.25.",
+            "text": "1.5^2/4 - 1 = 2.25/4 - 1",
+            "tex": "\\frac{1.5^{2}}{4} - 1 = \\frac{2.25}{4} - 1"
+          },
+          {
+            "say": "Divide: 2.25 ÷ 4 = 0.5625.",
+            "text": "0.5625 - 1",
+            "tex": "0.5625 - 1"
+          },
+          {
+            "say": "Subtract: 0.5625 - 1 = -0.4375.",
+            "text": "-0.4375",
+            "tex": "-0.4375"
+          }
+        ]
+      }
+    },
+    {
+      "line": "0.1/3",
+      "result": {
+        "typed": "\\frac{0.1}{3}",
+        "text": "1/30",
+        "tex": "\\frac{1}{30}",
+        "decimal": "0.03333333333"
+      }
+    },
+    {
+      "line": "0.5 + 1/4",
+      "result": {
+        "typed": "0.5 + \\frac{1}{4}",
+        "text": "3/4",
+        "tex": "\\frac{3}{4}",
+        "decimal": "0.75",
+        "steps": [
+          {
+            "say": "Divide: 1 ÷ 4 = 0.25.",
+            "text": "0.5 + 1/4 = 0.5 + 0.25",
+            "tex": "0.5 + \\frac{1}{4} = 0.5 + 0.25"
+          },
+          {
+            "say": "Add: 0.5 + 0.25 = 0.75.",
+            "text": "0.75",
+            "tex": "0.75"
+          }
+        ]
+      }
+    },
+    {
+      "line": "bysteps(0.1 + 0.2)",
+      "result": {
+        "typed": "\\operatorname{bysteps}\\left(0.1 + 0.2\\right)",
+        "text": "3/10",
+        "tex": "\\frac{3}{10}",
+        "decimal": "0.3",
+        "steps": [
+          {
+            "say": "Add: 0.1 + 0.2 = 0.3.",
+            "text": "0.1 + 0.2 = 0.3",
+            "tex": "0.1 + 0.2 = 0.3"
+          }
+        ]
+      }
+    },
+    {
       "line": "gcd(252, 198)",
       "result": {
         "typed": "\\operatorname{gcd}\\left(252, 198\\right)",
@@ -20928,7 +22372,14 @@
         "typed": "0.1 + 0.2",
         "text": "3/10",
         "tex": "\\frac{3}{10}",
-        "decimal": "0.3"
+        "decimal": "0.3",
+        "steps": [
+          {
+            "say": "Add: 0.1 + 0.2 = 0.3.",
+            "text": "0.1 + 0.2 = 0.3",
+            "tex": "0.1 + 0.2 = 0.3"
+          }
+        ]
       }
     },
     {
@@ -20997,14 +22448,7 @@
       "result": {
         "typed": "\\left(-3\\right)^{2}",
         "text": "9",
-        "tex": "9",
-        "steps": [
-          {
-            "say": "Take the power.",
-            "text": "(-3)^2 = 9",
-            "tex": "\\left(-3\\right)^{2} = 9"
-          }
-        ]
+        "tex": "9"
       }
     },
     {
@@ -22664,7 +24108,19 @@
       "result": {
         "typed": "4.2 \\cdot 10^{3}",
         "text": "4200",
-        "tex": "4200"
+        "tex": "4200",
+        "steps": [
+          {
+            "say": "Take the power: 10^3 = 1000.",
+            "text": "4.2*10^3 = 4.2*1000",
+            "tex": "4.2 \\cdot 10^{3} = 4.2 \\cdot 1000"
+          },
+          {
+            "say": "Multiply: 4.2 · 1000 = 4200.",
+            "text": "4200",
+            "tex": "4200"
+          }
+        ]
       }
     },
     {
@@ -26552,11 +28008,6 @@
             "say": "Put in what the function does.",
             "text": "1000^2",
             "tex": "1000^{2}"
-          },
-          {
-            "say": "Take the power.",
-            "text": "1000^2 = 1000000",
-            "tex": "1000^{2} = 1000000"
           }
         ]
       }
@@ -26597,11 +28048,6 @@
             "say": "Put in what the function does.",
             "text": "3^2",
             "tex": "3^{2}"
-          },
-          {
-            "say": "Take the power.",
-            "text": "3^2 = 9",
-            "tex": "3^{2} = 9"
           }
         ]
       }
@@ -41612,11 +43058,6 @@
             "say": "Put in what the function does.",
             "text": "1000^2",
             "tex": "1000^{2}"
-          },
-          {
-            "say": "Take the power.",
-            "text": "1000^2 = 1000000",
-            "tex": "1000^{2} = 1000000"
           }
         ]
       }
@@ -83632,7 +85073,7 @@
       }
     },
     {
-      "lines": "alt: Waves.\nxstep: pi/2\ncurve (cos(t), sin(t)) for t in 0..2pi\narea sin(x) for 0..pi\ny > x^2\nx = 3\ncircle (0, 0) 2\ntext (1, 1) \"hi\"",
+      "lines": "alt: Waves.\nxstep: pi/2\nystep: 0.5\ncurve (cos(t), sin(t)) for t in 0..2pi\narea sin(x) for 0..pi\ny > x^2\nx = 3\ncircle (0, 0) 2\ntext (1, 1) \"hi\"",
       "problem": null,
       "result": {
         "alt": "Waves.",
@@ -83650,7 +85091,7 @@
         "bare": false,
         "polar": false,
         "xstep": "pi/2",
-        "ystep": null,
+        "ystep": "1/2",
         "items": [
           {
             "kind": "curve",
@@ -83703,6 +85144,9 @@
             ],
             "label": "hi"
           }
+        ],
+        "decimal": [
+          "y"
         ],
         "sliders": [],
         "points": []

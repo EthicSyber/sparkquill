@@ -4,7 +4,7 @@ summary: "Everything that comes before algebra, from the first digit on: whole n
 project: change, recipes, distances and discounts, worked out by hand and checked
 school: Mathematics
 order: 99
-decks: [four-operations, fractions]
+decks: [four-operations, fractions, decimals]
 quiz: arithmetic-quiz
 tags: [arithmetic]
 ---
@@ -24,9 +24,9 @@ Take a pen and paper. Most of this can be done in your head, but your head works
 
 Before you calculate, guess. After you've calculated, compare. That one habit finds more mistakes than anything else.
 
-The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. For fractions, there are `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`. If you type a calculation such as `20 - 2*(1 + 3)^2/4` or `3/4 + 5/6`, you see every step. Do it yourself, and then look where your way was different.
+The [math tools](/math) show every step by hand: `column(347 + 586)` writes numbers below each other, `boxes(23, 14)` cuts a product into easy parts, and `longdiv(7384, 6)` divides digit by digit. `places` and `words` take a number apart, `compare` says which one is larger, and `nearest` rounds. For fractions, there are `shorten`, `mixed`, `samebottom`, `partof` and `wholefrom`. For decimals, `todecimal` keeps dividing after the point, and `tofraction` goes the way back. If you type a calculation such as `20 - 2*(1 + 3)^2/4` or `3/4 + 5/6`, you see every step. Do it yourself, and then look where your way was different.
 
-After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations) and [Endless fractions](/decks/generate:fractions) have new numbers on every run. In the decks [The four operations](/decks/four-operations) and [Fractions](/decks/fractions), you type your answers.
+After each lesson, take its quiz. [Endless four operations](/decks/generate:four-operations), [Endless fractions](/decks/generate:fractions) and [Endless decimals](/decks/generate:decimals) have new numbers on every run. In the decks [The four operations](/decks/four-operations), [Fractions](/decks/fractions) and [Decimals](/decks/decimals), you type your answers.
 
 ## The path
 
@@ -71,3 +71,24 @@ After each lesson, take its quiz. [Endless four operations](/decks/generate:four
 | AR29 | Dividing asks how often it fits |
 | AR30 | Dividing is multiplying by the reciprocal |
 | AR31 | Always ask: a part of what? |
+
+### Unit 3: Decimals
+
+| Lesson | The new idea |
+|---|---|
+| AR32 | The places go on after the ones, each worth a tenth of the last |
+| AR33 | Zeros at the end, after the point, can come and go |
+| AR34 | Compare place by place, and don't count the digits |
+| AR35 | One digit decides, and sometimes the story does |
+| AR36 | Read it aloud, and you have the fraction |
+| AR37 | Make the bottom 10 or 100, or keep dividing |
+| AR38 | A fraction is a decimal that ends or repeats |
+| AR39 | Points below each other, then add as always |
+| AR40 | Fill up with zeros, or count up to the bill |
+| AR41 | One place for each zero |
+| AR42 | Kilo, centi and milli are powers of ten |
+| AR43 | Multiply without the points, then count the digits |
+| AR44 | Write the point when you get to it |
+| AR45 | Move both points, and divide by a whole number |
+| AR46 | The exponent says how far the point moves |
+| AR47 | Tell the story with small whole numbers first |

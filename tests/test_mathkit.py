@@ -2442,6 +2442,96 @@ def check_whole_numbers(kind: str, q: dict, asked: dict | None) -> None:
             assert (check_answer(typed, asked["accept"][0], asked.get("form", "any")) == "right") == (typed == str(right)), (prompt, typed)
 
 
+def check_decimal(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about decimals: everything is worked out again from the prompt alone."""
+    F = Fraction
+    prompt, choices = q["prompt"], {c["id"]: c["text"] for c in q["choices"]}
+    lines = re.findall(r"\$`(.+?)`\$", prompt)
+
+    def worth(tex: str) -> Fraction:
+        code = re.sub(r"(\d*)\\frac\{(\d+)\}\{(\d+)\}", r"(\g<1>+\2/\3)", tex.strip("$`")).replace("(+", "(").replace(r"\times", "*").replace(r"\div", "/")
+        return F(eval(re.sub(r"\d+(\.\d+)?", r"F('\g<0>')", code), {"__builtins__": {}, "F": F}))
+
+    def first(fits) -> int:
+        return next(x for x in range(1, 5000) if fits(x))
+
+    n = [F(v) for v in re.findall(r"\d+(?:\.\d+)?", re.sub(r"\$`.+?`\$", "", prompt))]
+    values = {k: worth(v) for k, v in choices.items()}
+    right = values[q["answer"]]
+    assert len(set(values.values())) == 4, prompt
+    if kind == "dcm-ends":
+        assert [k for k, v in values.items() if (10 ** 9 * v).denominator == 1 if "never" not in prompt] + [k for k, v in values.items() if (10 ** 9 * v).denominator > 1 if "never" in prompt] == [q["answer"]], prompt
+        return
+    if kind == "dcm-largest":
+        assert right == (min if "smallest" in prompt else max)(values.values()), prompt
+        return
+
+    def solve() -> int | Fraction:
+        if kind == "dcm-worth":
+            text = re.search(r"\d+\.\d+", prompt)[0]
+            return n[0] * F(1, 10 ** (text.index(str(n[0])) - text.index(".")))
+        if kind == "dcm-read":
+            whole, tail = re.search(r": (\w+) point (.+)\.$", prompt).groups()
+            words = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+            return F(f"{words.index(whole)}.{''.join(str(words.index(w)) for w in tail.split())}")
+        if kind == "dcm-cents":
+            return n[0] + n[1] / 100
+        if kind == "dcm-parts":
+            return n[0] * {"hundredths": 100, "thousandths": 1000}[prompt.split()[2]]
+        if kind == "dcm-middle":
+            return (n[0] + n[1]) / 2
+        if kind == "dcm-round":
+            return F(math.floor(n[0] * 10 ** n[1] + F(1, 2)), 10 ** int(n[1]))
+        if kind == "dcm-ribbon":
+            return first(lambda x: (x + 1) * n[1] > n[0])
+        if kind == "dcm-repeat":
+            shown = re.search(r"0\.(\d+)…", prompt)[1]
+            group = shown[:len(shown) // 3]
+            assert group * 3 == shown
+            return F(int(group), 10 ** len(group) - 1)
+        if kind == "dcm-change":
+            return n[1] - n[0]
+        if kind == "dcm-missing":
+            left, whole = lines[0].split("=")
+            return worth(whole) - worth(left.replace(r"\square +", ""))
+        if kind == "dcm-digits":
+            assert worth(lines[0].split("=")[0]) == worth(lines[0].split("=")[1])
+            return worth(lines[1])
+        if kind == "dcm-kilo":
+            return n[0] * n[1]
+        if kind == "dcm-units":
+            big, small = (next(u for u in ("km", "kg", "liters", "ml", "mm", "cm", "g", "m") if u == word) for word in (re.search(r"How many (\w+) are", prompt)[1], re.search(r"(\w+)\?$", prompt)[1]))
+            size = {"km": 1000, "m": 1, "cm": F(1, 100), "mm": F(1, 1000), "kg": 1000, "g": 1, "liters": 1, "ml": F(1, 1000)}
+            return n[0] * size[small] / size[big]
+        if kind == "dcm-fits":
+            return n[1] / n[0]
+        if kind == "dcm-one":
+            return n[1] / n[0]
+        if kind == "dcm-cheaper":
+            return min(n[1] / n[0], n[3] / n[2])
+        if kind == "dcm-million":
+            return n[0] * {"thousand": 10 ** 3, "million": 10 ** 6, "billion": 10 ** 9}[prompt.split()[2]]
+        if kind == "dcm-exponent":
+            left, other = lines[0].split("=")
+            base = re.match(r" ([\d.]+) \\times", other)[1]
+            return first(lambda x: worth(left) == F(base) * F(10) ** (-x if "{-" in other else x))
+        if kind == "dcm-minutes":
+            return n[0] / 60 if prompt.startswith("How many hours") else n[0] * 60
+        if kind == "dcm-trip":
+            return n[0] * n[1] if "How many km does" in prompt else n[1] / n[0]
+        if kind == "dcm-shop":
+            return n[3] - n[0] * n[1] - n[2]
+        if kind == "dcm-fuel":
+            return n[0] * n[2] / n[1]
+        return worth(lines[0]) if lines else n[0]
+
+    assert right == solve(), prompt
+    if kind == "dcm-same":
+        assert float(n[0]) and choices[q["answer"]].strip("$`").rstrip("0") == re.search(r"[\d.]+(?=\?)", prompt)[0]
+    if kind not in ("dcm-same", "dcm-ends", "dcm-largest"):
+        assert worth(asked["accept"][0]) == right and ("." not in asked["accept"][0] or asked["accept"][0][-1] != "0"), prompt
+
+
 def check_fraction(kind: str, q: dict, asked: dict | None) -> None:
     """A question about fractions: everything is worked out again from the prompt alone."""
     F = Fraction
@@ -3583,6 +3673,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("fra-"):
             check_fraction(kind, q, asked)
+            continue
+        if kind.startswith("dcm-"):
+            check_decimal(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)
