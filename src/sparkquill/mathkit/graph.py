@@ -11,7 +11,7 @@
     point (0, b) "start"
     show "Slope" = m
 
-``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
+``grid: none`` leaves out the axes and the grid, for shapes, and ``grid: polar`` draws circles and rays around 0. ``r = 1 + cos(t)`` is a curve in polar coordinates. ``slopes x - y`` draws the slopes of ``y' = x - y``, and ``follow x - y from (0, 1)`` the path along them. ``dots 3, 4, 4``, ``boxplot 3, 4, 4, 9 at 1``, ``histogram 3, 4, 4, 9 by 2`` and ``bars 5, 3 "red, blue"`` draw lists of numbers. ``tries 1/6 for 500 from k`` draws the share of hits while something is tried again and again. ``number line: -5..5`` in place of the two ranges gives a number line, with ``mark x > 2`` or ``mark x < -2 or x >= 3`` on it.
 
 Python reads and checks the lines (:func:`parse_graph`), so a mistake is found by ``sparkquill check``. The website reads
 them again and draws. Without scripts, and in the terminal, people get the ``alt`` text, so it is required.
@@ -43,6 +43,8 @@ _BETWEEN = re.compile(r"^(.+?)[ ]*(<=|<)[ ]*x[ ]*(<=|<)[ ]*(.+)$")
 _KEYS = ("alt", "title", "x", "y", "xstep", "ystep", "size", "grid", "number line")
 _SHAPES = {"segment": (2, 2), "line": (2, 2), "vector": (2, 2), "polygon": (3, 12), "angle": (3, 3), "ray": (2, 2), "equal": (2, 2), "parallel": (2, 2)}
 _FROM = re.compile(r"^(.+)[ ]+from[ ]+(.+)$")
+_TRIES = re.compile(r"^(.+?)[ ]+for[ ]+(.+?)[ ]+from[ ]+(.+)$")
+MAX_TRIES = 5000
 _DASHED = ("segment", "line", "ray", "curve", "r", "follow")   # what `dashed` can stand in front of
 _LISTS = ("dots", "boxplot", "histogram", "bars")
 _MARKS = ("angle", "equal", "parallel")   # can start with how many strokes the mark has
@@ -295,6 +297,14 @@ def _item(r: _Reader, line: str) -> dict[str, Any]:
         return {"kind": "circle", "at": r.point(parts[0]), "radius": r.expr(" ".join(parts[1:])), "label": label}
     if word == "slopes":
         return {"kind": "slopes", "value": r.expr(rest, ("x", "y")), "label": label}
+    if word == "tries":
+        m = _TRIES.match(rest)
+        if not m:
+            raise MathSyntaxError("tries needs a chance, how many tries, and a number for the luck: tries 1/6 for 500 from 1.")
+        count = r.number(m.group(2))
+        if count != int(count) or not 10 <= count <= MAX_TRIES:
+            raise MathSyntaxError(f"The number of tries goes from 10 to {MAX_TRIES}.")
+        return {"kind": "tries", "chance": r.expr(m.group(1)), "count": int(count), "luck": r.expr(m.group(3)), "label": label}
     if word == "follow":
         m = _FROM.match(rest)
         if not m:

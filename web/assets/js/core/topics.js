@@ -63,4 +63,5 @@ export const TOPICS = Object.freeze([
     about: 'Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.',
   },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
+  { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
 ]);

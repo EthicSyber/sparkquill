@@ -65273,164 +65273,3564 @@
       "explanation": "$`x = 46 + (-2) \\cdot 12 = 22`$"
     },
     {
-      "id": "angle-letter-t-9e381449",
+      "id": "cha-sum-t-9e381449",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 109) + (4x + 6) = 180`$",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 4`$",
       "shell": "answer>",
       "accept": [
-        "x = 13"
+        "1/12"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "3 of the 36 results have this total: $`\\frac{3}{36}`$. In simplest form that is $`\\frac{1}{12}`$."
     },
     {
-      "id": "angle-letter-t-3c6f8dfa",
+      "id": "cha-sum-t-3c6f8dfa",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 112) + (4x + 8) = 180`$",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 3`$",
       "shell": "answer>",
       "accept": [
-        "x = 12"
+        "1/18"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "2 of the 36 results have this total: $`\\frac{2}{36}`$. In simplest form that is $`\\frac{1}{18}`$."
     },
     {
-      "id": "angle-letter-t-daa707ab",
+      "id": "cha-sum-t-daa707ab",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 4x - 6`$",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 2`$",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "1/36"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = x - 6`$. Add $`6`$ to both sides: $`10 = x`$. So $`x = 10`$."
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "1 of the 36 results has this total: $`\\frac{1}{36}`$."
     },
     {
-      "id": "angle-letter-t-78de815c",
+      "id": "cha-sum-t-78de815c",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 52) + (4x + 8) = 180`$",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 12`$",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "1/36"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "1 of the 36 results has this total: $`\\frac{1}{36}`$."
     },
     {
-      "id": "angle-letter-c-9e381449",
+      "id": "cha-sum-c-9e381449",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 109) + (4x + 6) = 180`$",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 4`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 13`$"
+          "text": "$`\\frac{1}{12}`$"
         },
         {
           "id": "B",
-          "text": "$`x = 15`$"
+          "text": "$`\\frac{3}{4}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 19`$"
+          "text": "$`\\frac{1}{6}`$"
         },
         {
           "id": "D",
-          "text": "$`x = -5`$"
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "3 of the 36 results have this total: $`\\frac{3}{36}`$. In simplest form that is $`\\frac{1}{12}`$."
+    },
+    {
+      "id": "cha-sum-c-3c6f8dfa",
+      "type": "multiple-choice",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{18}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "2 of the 36 results have this total: $`\\frac{2}{36}`$. In simplest form that is $`\\frac{1}{18}`$."
+    },
+    {
+      "id": "cha-sum-c-daa707ab",
+      "type": "multiple-choice",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{36}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "1 of the 36 results has this total: $`\\frac{1}{36}`$."
+    },
+    {
+      "id": "cha-sum-c-78de815c",
+      "type": "multiple-choice",
+      "prompt": "You throw two dice. What's the chance of this total?\n\n$`\\text{total} = 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{36}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{11}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "1 of the 36 results has this total: $`\\frac{1}{36}`$."
+    },
+    {
+      "id": "cha-bag-t-9e3814aa",
+      "type": "command",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`4 \\text{ red}, \\quad 9 \\text{ blue}, \\quad 2 \\text{ green}`$",
+      "shell": "answer>",
+      "accept": [
+        "11/15"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "11 of the 15 marbles are not red: $`\\frac{11}{15}`$."
+    },
+    {
+      "id": "cha-bag-t-3c6f8e5b",
+      "type": "command",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`8 \\text{ red}, \\quad 9 \\text{ blue}, \\quad 9 \\text{ green}`$",
+      "shell": "answer>",
+      "accept": [
+        "9/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "18 of the 26 marbles are not red: $`\\frac{18}{26}`$. In simplest form that is $`\\frac{9}{13}`$."
+    },
+    {
+      "id": "cha-bag-t-daa7080c",
+      "type": "command",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`7 \\text{ red}, \\quad 9 \\text{ blue}, \\quad 5 \\text{ green}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "14 of the 21 marbles are not red: $`\\frac{14}{21}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "cha-bag-t-78de81bd",
+      "type": "command",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`4 \\text{ red}, \\quad 3 \\text{ blue}, \\quad 1 \\text{ green}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "4 of the 8 marbles are not red: $`\\frac{4}{8}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-bag-c-9e3814aa",
+      "type": "multiple-choice",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`4 \\text{ red}, \\quad 9 \\text{ blue}, \\quad 2 \\text{ green}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{15}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "11 of the 15 marbles are not red: $`\\frac{11}{15}`$."
+    },
+    {
+      "id": "cha-bag-c-3c6f8e5b",
+      "type": "multiple-choice",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`8 \\text{ red}, \\quad 9 \\text{ blue}, \\quad 9 \\text{ green}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{10}{13}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{13}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "18 of the 26 marbles are not red: $`\\frac{18}{26}`$. In simplest form that is $`\\frac{9}{13}`$."
+    },
+    {
+      "id": "cha-bag-c-daa7080c",
+      "type": "multiple-choice",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`7 \\text{ red}, \\quad 9 \\text{ blue}, \\quad 5 \\text{ green}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{7}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "14 of the 21 marbles are not red: $`\\frac{14}{21}`$. In simplest form that is $`\\frac{2}{3}`$."
+    },
+    {
+      "id": "cha-bag-c-78de81bd",
+      "type": "multiple-choice",
+      "prompt": "You draw one marble from this bag. What's the chance that it isn't red?\n\n$`4 \\text{ red}, \\quad 3 \\text{ blue}, \\quad 1 \\text{ green}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{8}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "4 of the 8 marbles are not red: $`\\frac{4}{8}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-or-t-9e38150b",
+      "type": "command",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{8}{30}, \\quad P(B) = \\frac{7}{30}, \\quad P(A \\text{ and } B) = \\frac{2}{30}`$",
+      "shell": "answer>",
+      "accept": [
+        "13/30"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{8}{30} + \\frac{7}{30} - \\frac{2}{30} = \\frac{13}{30}`$."
+    },
+    {
+      "id": "cha-or-t-3c6f8ebc",
+      "type": "command",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{7}{24}, \\quad P(B) = \\frac{5}{24}, \\quad P(A \\text{ and } B) = \\frac{2}{24}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{7}{24} + \\frac{5}{24} - \\frac{2}{24} = \\frac{10}{24}`$. In simplest form that is $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "cha-or-t-daa7086d",
+      "type": "command",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{6}{30}, \\quad P(B) = \\frac{10}{30}, \\quad P(A \\text{ and } B) = \\frac{4}{30}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{6}{30} + \\frac{10}{30} - \\frac{4}{30} = \\frac{12}{30}`$. In simplest form that is $`\\frac{2}{5}`$."
+    },
+    {
+      "id": "cha-or-t-78de821e",
+      "type": "command",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{6}{24}, \\quad P(B) = \\frac{3}{24}, \\quad P(A \\text{ and } B) = \\frac{1}{24}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{6}{24} + \\frac{3}{24} - \\frac{1}{24} = \\frac{8}{24}`$. In simplest form that is $`\\frac{1}{3}`$."
+    },
+    {
+      "id": "cha-or-c-9e38150b",
+      "type": "multiple-choice",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{8}{30}, \\quad P(B) = \\frac{7}{30}, \\quad P(A \\text{ and } B) = \\frac{2}{30}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{13}{30}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{8}{30} + \\frac{7}{30} - \\frac{2}{30} = \\frac{13}{30}`$."
+    },
+    {
+      "id": "cha-or-c-3c6f8ebc",
+      "type": "multiple-choice",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{7}{24}, \\quad P(B) = \\frac{5}{24}, \\quad P(A \\text{ and } B) = \\frac{2}{24}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{35}{576}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{7}{24} + \\frac{5}{24} - \\frac{2}{24} = \\frac{10}{24}`$. In simplest form that is $`\\frac{5}{12}`$."
+    },
+    {
+      "id": "cha-or-c-daa7086d",
+      "type": "multiple-choice",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{6}{30}, \\quad P(B) = \\frac{10}{30}, \\quad P(A \\text{ and } B) = \\frac{4}{30}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{15}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{15}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{6}{30} + \\frac{10}{30} - \\frac{4}{30} = \\frac{12}{30}`$. In simplest form that is $`\\frac{2}{5}`$."
+    },
+    {
+      "id": "cha-or-c-78de821e",
+      "type": "multiple-choice",
+      "prompt": "What's the chance $`P(A \\text{ or } B)`$?\n\n$`P(A) = \\frac{6}{24}, \\quad P(B) = \\frac{3}{24}, \\quad P(A \\text{ and } B) = \\frac{1}{24}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{24}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "All the results",
+      "difficulty": "intermediate",
+      "explanation": "Add both chances, and take away what you counted twice: $`\\frac{6}{24} + \\frac{3}{24} - \\frac{1}{24} = \\frac{8}{24}`$. In simplest form that is $`\\frac{1}{3}`$."
+    },
+    {
+      "id": "cha-neither-t-9e38156c",
+      "type": "command",
+      "prompt": "In a class of 22, this many play soccer, play chess, and do both. How many do neither?\n\n$`11 \\text{ soccer}, \\quad 9 \\text{ chess}, \\quad 6 \\text{ both}`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`11 + 9 - 6 = 14`$ do at least one of them, so $`22 - 14 = 8`$ do neither."
+    },
+    {
+      "id": "cha-neither-t-3c6f8f1d",
+      "type": "command",
+      "prompt": "In a class of 19, this many play soccer, play chess, and do both. How many do neither?\n\n$`9 \\text{ soccer}, \\quad 10 \\text{ chess}, \\quad 4 \\text{ both}`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`9 + 10 - 4 = 15`$ do at least one of them, so $`19 - 15 = 4`$ do neither."
+    },
+    {
+      "id": "cha-neither-t-daa708ce",
+      "type": "command",
+      "prompt": "In a class of 26, this many play soccer, play chess, and do both. How many do neither?\n\n$`18 \\text{ soccer}, \\quad 11 \\text{ chess}, \\quad 6 \\text{ both}`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`18 + 11 - 6 = 23`$ do at least one of them, so $`26 - 23 = 3`$ do neither."
+    },
+    {
+      "id": "cha-neither-t-78de827f",
+      "type": "command",
+      "prompt": "In a class of 23, this many play soccer, play chess, and do both. How many do neither?\n\n$`10 \\text{ soccer}, \\quad 13 \\text{ chess}, \\quad 6 \\text{ both}`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`10 + 13 - 6 = 17`$ do at least one of them, so $`23 - 17 = 6`$ do neither."
+    },
+    {
+      "id": "cha-neither-c-9e38156c",
+      "type": "multiple-choice",
+      "prompt": "In a class of 22, this many play soccer, play chess, and do both. How many do neither?\n\n$`11 \\text{ soccer}, \\quad 9 \\text{ chess}, \\quad 6 \\text{ both}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`11 + 9 - 6 = 14`$ do at least one of them, so $`22 - 14 = 8`$ do neither."
+    },
+    {
+      "id": "cha-neither-c-3c6f8f1d",
+      "type": "multiple-choice",
+      "prompt": "In a class of 19, this many play soccer, play chess, and do both. How many do neither?\n\n$`9 \\text{ soccer}, \\quad 10 \\text{ chess}, \\quad 4 \\text{ both}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`9 + 10 - 4 = 15`$ do at least one of them, so $`19 - 15 = 4`$ do neither."
+    },
+    {
+      "id": "cha-neither-c-daa708ce",
+      "type": "multiple-choice",
+      "prompt": "In a class of 26, this many play soccer, play chess, and do both. How many do neither?\n\n$`18 \\text{ soccer}, \\quad 11 \\text{ chess}, \\quad 6 \\text{ both}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`18 + 11 - 6 = 23`$ do at least one of them, so $`26 - 23 = 3`$ do neither."
+    },
+    {
+      "id": "cha-neither-c-78de827f",
+      "type": "multiple-choice",
+      "prompt": "In a class of 23, this many play soccer, play chess, and do both. How many do neither?\n\n$`10 \\text{ soccer}, \\quad 13 \\text{ chess}, \\quad 6 \\text{ both}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "All the results",
+      "difficulty": "entry",
+      "explanation": "$`10 + 13 - 6 = 17`$ do at least one of them, so $`23 - 17 = 6`$ do neither."
+    },
+    {
+      "id": "cha-both-t-9e3815cd",
+      "type": "command",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{1}{2}, \\quad P(B) = \\frac{1}{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{1}{2} \\cdot \\frac{1}{6} = \\frac{1}{12}`$."
+    },
+    {
+      "id": "cha-both-t-3c6f8f7e",
+      "type": "command",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{2}{3}, \\quad P(B) = \\frac{2}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{2}{3} \\cdot \\frac{2}{3} = \\frac{4}{9}`$."
+    },
+    {
+      "id": "cha-both-t-daa7092f",
+      "type": "command",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{1}{2}, \\quad P(B) = \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{1}{2} \\cdot \\frac{1}{4} = \\frac{1}{8}`$."
+    },
+    {
+      "id": "cha-both-t-78de82e0",
+      "type": "command",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{1}{3}, \\quad P(B) = \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{1}{3} \\cdot \\frac{1}{2} = \\frac{1}{6}`$."
+    },
+    {
+      "id": "cha-both-c-9e3815cd",
+      "type": "multiple-choice",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{1}{2}, \\quad P(B) = \\frac{1}{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{12}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{1}{2} \\cdot \\frac{1}{6} = \\frac{1}{12}`$."
+    },
+    {
+      "id": "cha-both-c-3c6f8f7e",
+      "type": "multiple-choice",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{2}{3}, \\quad P(B) = \\frac{2}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{8}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{2}{3} \\cdot \\frac{2}{3} = \\frac{4}{9}`$."
+    },
+    {
+      "id": "cha-both-c-daa7092f",
+      "type": "multiple-choice",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{1}{2}, \\quad P(B) = \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{1}{2} \\cdot \\frac{1}{4} = \\frac{1}{8}`$."
+    },
+    {
+      "id": "cha-both-c-78de82e0",
+      "type": "multiple-choice",
+      "prompt": "A and B have nothing to do with each other. What's the chance that both happen?\n\n$`P(A) = \\frac{1}{3}, \\quad P(B) = \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "More than one try",
+      "difficulty": "entry",
+      "explanation": "Neither one changes the other, so multiply: $`\\frac{1}{3} \\cdot \\frac{1}{2} = \\frac{1}{6}`$."
+    },
+    {
+      "id": "cha-once-t-9e38162e",
+      "type": "command",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 2 tries?\n\n$`p = \\frac{2}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "8/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{3})^2 = \\frac{1}{9}`$. The rest is $`1 - \\frac{1}{9} = \\frac{8}{9}`$."
+    },
+    {
+      "id": "cha-once-t-3c6f8fdf",
+      "type": "command",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 3 tries?\n\n$`p = \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{2})^3 = \\frac{1}{8}`$. The rest is $`1 - \\frac{1}{8} = \\frac{7}{8}`$."
+    },
+    {
+      "id": "cha-once-t-daa70990",
+      "type": "command",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 3 tries?\n\n$`p = \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "7/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{2})^3 = \\frac{1}{8}`$. The rest is $`1 - \\frac{1}{8} = \\frac{7}{8}`$."
+    },
+    {
+      "id": "cha-once-t-78de8341",
+      "type": "command",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 4 tries?\n\n$`p = \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "15/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{2})^4 = \\frac{1}{16}`$. The rest is $`1 - \\frac{1}{16} = \\frac{15}{16}`$."
+    },
+    {
+      "id": "cha-once-c-9e38162e",
+      "type": "multiple-choice",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 2 tries?\n\n$`p = \\frac{2}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{8}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{9}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{3})^2 = \\frac{1}{9}`$. The rest is $`1 - \\frac{1}{9} = \\frac{8}{9}`$."
+    },
+    {
+      "id": "cha-once-c-3c6f8fdf",
+      "type": "multiple-choice",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 3 tries?\n\n$`p = \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{8}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{2})^3 = \\frac{1}{8}`$. The rest is $`1 - \\frac{1}{8} = \\frac{7}{8}`$."
+    },
+    {
+      "id": "cha-once-c-daa70990",
+      "type": "multiple-choice",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 3 tries?\n\n$`p = \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{2})^3 = \\frac{1}{8}`$. The rest is $`1 - \\frac{1}{8} = \\frac{7}{8}`$."
+    },
+    {
+      "id": "cha-once-c-78de8341",
+      "type": "multiple-choice",
+      "prompt": "Something happens with this chance in each try. What's the chance that it happens at least once in 4 tries?\n\n$`p = \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{15}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{8}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "First the chance that it never happens: $`(\\frac{1}{2})^4 = \\frac{1}{16}`$. The rest is $`1 - \\frac{1}{16} = \\frac{15}{16}`$."
+    },
+    {
+      "id": "cha-pair-t-9e38168f",
+      "type": "command",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`5 \\text{ red}, \\quad 2 \\text{ blue}`$",
+      "shell": "answer>",
+      "accept": [
+        "10/21"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 4 of the 6 that are left are red: $`\\frac{5}{7} \\cdot \\frac{4}{6} = \\frac{20}{42}`$. In simplest form that is $`\\frac{10}{21}`$."
+    },
+    {
+      "id": "cha-pair-t-3c6f9040",
+      "type": "command",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`7 \\text{ red}, \\quad 7 \\text{ blue}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/13"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 6 of the 13 that are left are red: $`\\frac{7}{14} \\cdot \\frac{6}{13} = \\frac{42}{182}`$. In simplest form that is $`\\frac{3}{13}`$."
+    },
+    {
+      "id": "cha-pair-t-daa709f1",
+      "type": "command",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`5 \\text{ red}, \\quad 6 \\text{ blue}`$",
+      "shell": "answer>",
+      "accept": [
+        "2/11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 4 of the 10 that are left are red: $`\\frac{5}{11} \\cdot \\frac{4}{10} = \\frac{20}{110}`$. In simplest form that is $`\\frac{2}{11}`$."
+    },
+    {
+      "id": "cha-pair-t-78de83a2",
+      "type": "command",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`5 \\text{ red}, \\quad 7 \\text{ blue}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/33"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 4 of the 11 that are left are red: $`\\frac{5}{12} \\cdot \\frac{4}{11} = \\frac{20}{132}`$. In simplest form that is $`\\frac{5}{33}`$."
+    },
+    {
+      "id": "cha-pair-c-9e38168f",
+      "type": "multiple-choice",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`5 \\text{ red}, \\quad 2 \\text{ blue}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{11}{21}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{19}{42}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{10}{21}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 4 of the 6 that are left are red: $`\\frac{5}{7} \\cdot \\frac{4}{6} = \\frac{20}{42}`$. In simplest form that is $`\\frac{10}{21}`$."
+    },
+    {
+      "id": "cha-pair-c-3c6f9040",
+      "type": "multiple-choice",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`7 \\text{ red}, \\quad 7 \\text{ blue}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{26}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{13}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 6 of the 13 that are left are red: $`\\frac{7}{14} \\cdot \\frac{6}{13} = \\frac{42}{182}`$. In simplest form that is $`\\frac{3}{13}`$."
+    },
+    {
+      "id": "cha-pair-c-daa709f1",
+      "type": "multiple-choice",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`5 \\text{ red}, \\quad 6 \\text{ blue}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{19}{110}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 4 of the 10 that are left are red: $`\\frac{5}{11} \\cdot \\frac{4}{10} = \\frac{20}{110}`$. In simplest form that is $`\\frac{2}{11}`$."
+    },
+    {
+      "id": "cha-pair-c-78de83a2",
+      "type": "multiple-choice",
+      "prompt": "You draw two marbles from this bag without putting the first back. What's the chance that both are red?\n\n$`5 \\text{ red}, \\quad 7 \\text{ blue}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{33}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "More than one try",
+      "difficulty": "intermediate",
+      "explanation": "After one red marble, 4 of the 11 that are left are red: $`\\frac{5}{12} \\cdot \\frac{4}{11} = \\frac{20}{132}`$. In simplest form that is $`\\frac{5}{33}`$."
+    },
+    {
+      "id": "cha-given-t-9e3816f0",
+      "type": "command",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{10}{40}, \\quad P(B) = \\frac{11}{40}, \\quad P(A \\text{ and } B) = \\frac{6}{40}`$",
+      "shell": "answer>",
+      "accept": [
+        "6/11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 11 cases with B count now, and A is true in 6 of them: $`\\frac{6}{40} : \\frac{11}{40} = \\frac{6}{11}`$."
+    },
+    {
+      "id": "cha-given-t-3c6f90a1",
+      "type": "command",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{4}{50}, \\quad P(B) = \\frac{6}{50}, \\quad P(A \\text{ and } B) = \\frac{3}{50}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 6 cases with B count now, and A is true in 3 of them: $`\\frac{3}{50} : \\frac{6}{50} = \\frac{3}{6}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-given-t-daa70a52",
+      "type": "command",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{5}{20}, \\quad P(B) = \\frac{8}{20}, \\quad P(A \\text{ and } B) = \\frac{4}{20}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 8 cases with B count now, and A is true in 4 of them: $`\\frac{4}{20} : \\frac{8}{20} = \\frac{4}{8}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-given-t-78de8403",
+      "type": "command",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{3}{20}, \\quad P(B) = \\frac{4}{20}, \\quad P(A \\text{ and } B) = \\frac{2}{20}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 4 cases with B count now, and A is true in 2 of them: $`\\frac{2}{20} : \\frac{4}{20} = \\frac{2}{4}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-given-c-9e3816f0",
+      "type": "multiple-choice",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{10}{40}, \\quad P(B) = \\frac{11}{40}, \\quad P(A \\text{ and } B) = \\frac{6}{40}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 11 cases with B count now, and A is true in 6 of them: $`\\frac{6}{40} : \\frac{11}{40} = \\frac{6}{11}`$."
+    },
+    {
+      "id": "cha-given-c-3c6f90a1",
+      "type": "multiple-choice",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{4}{50}, \\quad P(B) = \\frac{6}{50}, \\quad P(A \\text{ and } B) = \\frac{3}{50}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{25}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{50}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 6 cases with B count now, and A is true in 3 of them: $`\\frac{3}{50} : \\frac{6}{50} = \\frac{3}{6}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-given-c-daa70a52",
+      "type": "multiple-choice",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{5}{20}, \\quad P(B) = \\frac{8}{20}, \\quad P(A \\text{ and } B) = \\frac{4}{20}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 8 cases with B count now, and A is true in 4 of them: $`\\frac{4}{20} : \\frac{8}{20} = \\frac{4}{8}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-given-c-78de8403",
+      "type": "multiple-choice",
+      "prompt": "You know that B happened. What's the chance $`P(A | B)`$?\n\n$`P(A) = \\frac{3}{20}, \\quad P(B) = \\frac{4}{20}, \\quad P(A \\text{ and } B) = \\frac{2}{20}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Only the 4 cases with B count now, and A is true in 2 of them: $`\\frac{2}{20} : \\frac{4}{20} = \\frac{2}{4}`$. In simplest form that is $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "cha-turn-t-9e381751",
+      "type": "command",
+      "prompt": "Two boxes hold 9 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 8 \\text{ red}, \\quad \\text{box 2: } 6 \\text{ red}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 9 marbles, so each of the 14 red marbles is equally likely. 8 of them are in box 1: $`\\frac{8}{14}`$. In simplest form that is $`\\frac{4}{7}`$."
+    },
+    {
+      "id": "cha-turn-t-3c6f9102",
+      "type": "command",
+      "prompt": "Two boxes hold 5 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 3 \\text{ red}, \\quad \\text{box 2: } 5 \\text{ red}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 5 marbles, so each of the 8 red marbles is equally likely. 3 of them are in box 1: $`\\frac{3}{8}`$."
+    },
+    {
+      "id": "cha-turn-t-daa70ab3",
+      "type": "command",
+      "prompt": "Two boxes hold 7 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 6 \\text{ red}, \\quad \\text{box 2: } 4 \\text{ red}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 7 marbles, so each of the 10 red marbles is equally likely. 6 of them are in box 1: $`\\frac{6}{10}`$. In simplest form that is $`\\frac{3}{5}`$."
+    },
+    {
+      "id": "cha-turn-t-78de8464",
+      "type": "command",
+      "prompt": "Two boxes hold 4 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 3 \\text{ red}, \\quad \\text{box 2: } 1 \\text{ red}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 4 marbles, so each of the 4 red marbles is equally likely. 3 of them are in box 1: $`\\frac{3}{4}`$."
+    },
+    {
+      "id": "cha-turn-c-9e381751",
+      "type": "multiple-choice",
+      "prompt": "Two boxes hold 9 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 8 \\text{ red}, \\quad \\text{box 2: } 6 \\text{ red}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 9 marbles, so each of the 14 red marbles is equally likely. 8 of them are in box 1: $`\\frac{8}{14}`$. In simplest form that is $`\\frac{4}{7}`$."
+    },
+    {
+      "id": "cha-turn-c-3c6f9102",
+      "type": "multiple-choice",
+      "prompt": "Two boxes hold 5 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 3 \\text{ red}, \\quad \\text{box 2: } 5 \\text{ red}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 5 marbles, so each of the 8 red marbles is equally likely. 3 of them are in box 1: $`\\frac{3}{8}`$."
+    },
+    {
+      "id": "cha-turn-c-daa70ab3",
+      "type": "multiple-choice",
+      "prompt": "Two boxes hold 7 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 6 \\text{ red}, \\quad \\text{box 2: } 4 \\text{ red}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{7}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 7 marbles, so each of the 10 red marbles is equally likely. 6 of them are in box 1: $`\\frac{6}{10}`$. In simplest form that is $`\\frac{3}{5}`$."
+    },
+    {
+      "id": "cha-turn-c-78de8464",
+      "type": "multiple-choice",
+      "prompt": "Two boxes hold 4 marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?\n\n$`\\text{box 1: } 3 \\text{ red}, \\quad \\text{box 2: } 1 \\text{ red}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What you already know",
+      "difficulty": "intermediate",
+      "explanation": "Both boxes are equally likely and hold 4 marbles, so each of the 4 red marbles is equally likely. 3 of them are in box 1: $`\\frac{3}{4}`$."
+    },
+    {
+      "id": "cha-orders-t-9e3817b2",
+      "type": "command",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`7 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "5040"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "7 choices for the first place, 6 for the next, and so on: $`7 \\cdot 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 5040`$."
+    },
+    {
+      "id": "cha-orders-t-3c6f9163",
+      "type": "command",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`3 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "3 choices for the first place, 2 for the next, and so on: $`3 \\cdot 2 \\cdot 1 = 6`$."
+    },
+    {
+      "id": "cha-orders-t-daa70b14",
+      "type": "command",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`5 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "5 choices for the first place, 4 for the next, and so on: $`5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120`$."
+    },
+    {
+      "id": "cha-orders-t-78de84c5",
+      "type": "command",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`5 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "5 choices for the first place, 4 for the next, and so on: $`5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120`$."
+    },
+    {
+      "id": "cha-orders-c-9e3817b2",
+      "type": "multiple-choice",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`7 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5041`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5040`$"
+        },
+        {
+          "id": "C",
+          "text": "$`720`$"
+        },
+        {
+          "id": "D",
+          "text": "$`823543`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "7 choices for the first place, 6 for the next, and so on: $`7 \\cdot 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 5040`$."
+    },
+    {
+      "id": "cha-orders-c-3c6f9163",
+      "type": "multiple-choice",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`3 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "3 choices for the first place, 2 for the next, and so on: $`3 \\cdot 2 \\cdot 1 = 6`$."
+    },
+    {
+      "id": "cha-orders-c-daa70b14",
+      "type": "multiple-choice",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`5 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`119`$"
+        },
+        {
+          "id": "B",
+          "text": "$`120`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`121`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "5 choices for the first place, 4 for the next, and so on: $`5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120`$."
+    },
+    {
+      "id": "cha-orders-c-78de84c5",
+      "type": "multiple-choice",
+      "prompt": "In how many orders can this many people stand in a row?\n\n$`5 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`130`$"
+        },
+        {
+          "id": "C",
+          "text": "$`121`$"
+        },
+        {
+          "id": "D",
+          "text": "$`120`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "5 choices for the first place, 4 for the next, and so on: $`5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120`$."
+    },
+    {
+      "id": "cha-places-t-9e381813",
+      "type": "command",
+      "prompt": "This many people run a race. In how many ways can the first and second place go?\n\n$`6 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`6 \\cdot 5 = 30`$."
+    },
+    {
+      "id": "cha-places-t-3c6f91c4",
+      "type": "command",
+      "prompt": "This many people run a race. In how many ways can the first, second and third place go?\n\n$`6 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`6 \\cdot 5 \\cdot 4 = 120`$."
+    },
+    {
+      "id": "cha-places-t-daa70b75",
+      "type": "command",
+      "prompt": "This many people run a race. In how many ways can the first, second and third place go?\n\n$`12 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "1320"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`12 \\cdot 11 \\cdot 10 = 1320`$."
+    },
+    {
+      "id": "cha-places-t-78de8526",
+      "type": "command",
+      "prompt": "This many people run a race. In how many ways can the first, second and third place go?\n\n$`6 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`6 \\cdot 5 \\cdot 4 = 120`$."
+    },
+    {
+      "id": "cha-places-c-9e381813",
+      "type": "multiple-choice",
+      "prompt": "This many people run a race. In how many ways can the first and second place go?\n\n$`6 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`6 \\cdot 5 = 30`$."
+    },
+    {
+      "id": "cha-places-c-3c6f91c4",
+      "type": "multiple-choice",
+      "prompt": "This many people run a race. In how many ways can the first, second and third place go?\n\n$`6 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`119`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`360`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`6 \\cdot 5 \\cdot 4 = 120`$."
+    },
+    {
+      "id": "cha-places-c-daa70b75",
+      "type": "multiple-choice",
+      "prompt": "This many people run a race. In how many ways can the first, second and third place go?\n\n$`12 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11880`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1321`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1330`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1320`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`12 \\cdot 11 \\cdot 10 = 1320`$."
+    },
+    {
+      "id": "cha-places-c-78de8526",
+      "type": "multiple-choice",
+      "prompt": "This many people run a race. In how many ways can the first, second and third place go?\n\n$`6 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`130`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`119`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "Every place has one person fewer to choose from: $`6 \\cdot 5 \\cdot 4 = 120`$."
+    },
+    {
+      "id": "cha-team-t-9e381874",
+      "type": "command",
+      "prompt": "How many different teams of 3 can you make from this many people?\n\n$`11 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "165"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{11}{3} = \\frac{990}{6} = 165`$."
+    },
+    {
+      "id": "cha-team-t-3c6f9225",
+      "type": "command",
+      "prompt": "How many different teams of 4 can you make from this many people?\n\n$`11 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "330"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{11}{4} = \\frac{7920}{24} = 330`$."
+    },
+    {
+      "id": "cha-team-t-daa70bd6",
+      "type": "command",
+      "prompt": "How many different teams of 4 can you make from this many people?\n\n$`10 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{10}{4} = \\frac{5040}{24} = 210`$."
+    },
+    {
+      "id": "cha-team-t-78de8587",
+      "type": "command",
+      "prompt": "How many different teams of 4 can you make from this many people?\n\n$`10 \\text{ people}`$",
+      "shell": "answer>",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{10}{4} = \\frac{5040}{24} = 210`$."
+    },
+    {
+      "id": "cha-team-c-9e381874",
+      "type": "multiple-choice",
+      "prompt": "How many different teams of 3 can you make from this many people?\n\n$`11 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`165`$"
+        },
+        {
+          "id": "B",
+          "text": "$`175`$"
+        },
+        {
+          "id": "C",
+          "text": "$`55`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1331`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{11}{3} = \\frac{990}{6} = 165`$."
+    },
+    {
+      "id": "cha-team-c-3c6f9225",
+      "type": "multiple-choice",
+      "prompt": "How many different teams of 4 can you make from this many people?\n\n$`11 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`330`$"
+        },
+        {
+          "id": "B",
+          "text": "$`331`$"
+        },
+        {
+          "id": "C",
+          "text": "$`340`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14641`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{11}{4} = \\frac{7920}{24} = 330`$."
+    },
+    {
+      "id": "cha-team-c-daa70bd6",
+      "type": "multiple-choice",
+      "prompt": "How many different teams of 4 can you make from this many people?\n\n$`10 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`220`$"
+        },
+        {
+          "id": "C",
+          "text": "$`210`$"
+        },
+        {
+          "id": "D",
+          "text": "$`209`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{10}{4} = \\frac{5040}{24} = 210`$."
+    },
+    {
+      "id": "cha-team-c-78de8587",
+      "type": "multiple-choice",
+      "prompt": "How many different teams of 4 can you make from this many people?\n\n$`10 \\text{ people}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5040`$"
+        },
+        {
+          "id": "B",
+          "text": "$`209`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`210`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting",
+      "difficulty": "entry",
+      "explanation": "The order in a team doesn't matter: $`\\binom{10}{4} = \\frac{5040}{24} = 210`$."
+    },
+    {
+      "id": "cha-letters-t-9e3818d5",
+      "type": "command",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{COFFEE}`$",
+      "shell": "answer>",
+      "accept": [
+        "180"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "6 letters have $`6! = 720`$ orders, but swapping equal letters changes nothing: $`\\frac{6!}{2! \\cdot 2!} = 180`$."
+    },
+    {
+      "id": "cha-letters-t-3c6f9286",
+      "type": "command",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{MAMMA}`$",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "5 letters have $`5! = 120`$ orders, but swapping equal letters changes nothing: $`\\frac{5!}{3! \\cdot 2!} = 10`$."
+    },
+    {
+      "id": "cha-letters-t-daa70c37",
+      "type": "command",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{COFFEE}`$",
+      "shell": "answer>",
+      "accept": [
+        "180"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "6 letters have $`6! = 720`$ orders, but swapping equal letters changes nothing: $`\\frac{6!}{2! \\cdot 2!} = 180`$."
+    },
+    {
+      "id": "cha-letters-t-78de85e8",
+      "type": "command",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{PEPPER}`$",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "6 letters have $`6! = 720`$ orders, but swapping equal letters changes nothing: $`\\frac{6!}{3! \\cdot 2!} = 60`$."
+    },
+    {
+      "id": "cha-letters-c-9e3818d5",
+      "type": "multiple-choice",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{COFFEE}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`180`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`720`$"
+        },
+        {
+          "id": "D",
+          "text": "$`360`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "6 letters have $`6! = 720`$ orders, but swapping equal letters changes nothing: $`\\frac{6!}{2! \\cdot 2!} = 180`$."
+    },
+    {
+      "id": "cha-letters-c-3c6f9286",
+      "type": "multiple-choice",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{MAMMA}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "5 letters have $`5! = 120`$ orders, but swapping equal letters changes nothing: $`\\frac{5!}{3! \\cdot 2!} = 10`$."
+    },
+    {
+      "id": "cha-letters-c-daa70c37",
+      "type": "multiple-choice",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{COFFEE}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`190`$"
+        },
+        {
+          "id": "B",
+          "text": "$`360`$"
+        },
+        {
+          "id": "C",
+          "text": "$`180`$"
+        },
+        {
+          "id": "D",
+          "text": "$`179`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "6 letters have $`6! = 720`$ orders, but swapping equal letters changes nothing: $`\\frac{6!}{2! \\cdot 2!} = 180`$."
+    },
+    {
+      "id": "cha-letters-c-78de85e8",
+      "type": "multiple-choice",
+      "prompt": "How many different words, with or without a meaning, can you make from all these letters?\n\n$`\\text{PEPPER}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`70`$"
+        },
+        {
+          "id": "B",
+          "text": "$`61`$"
+        },
+        {
+          "id": "C",
+          "text": "$`60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`360`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "6 letters have $`6! = 720`$ orders, but swapping equal letters changes nothing: $`\\frac{6!}{3! \\cdot 2!} = 60`$."
+    },
+    {
+      "id": "cha-heads-t-9e381936",
+      "type": "command",
+      "prompt": "You toss a coin 3 times. What's the chance of exactly this many heads?\n\n$`2 \\text{ heads}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{3}{2} = 3`$ of the $`2^3 = 8`$ results have exactly 2: $`\\frac{3}{8}`$."
+    },
+    {
+      "id": "cha-heads-t-3c6f92e7",
+      "type": "command",
+      "prompt": "You toss a coin 5 times. What's the chance of exactly this many heads?\n\n$`4 \\text{ heads}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/32"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{5}{4} = 5`$ of the $`2^5 = 32`$ results have exactly 4: $`\\frac{5}{32}`$."
+    },
+    {
+      "id": "cha-heads-t-daa70c98",
+      "type": "command",
+      "prompt": "You toss a coin 3 times. What's the chance of exactly this many heads?\n\n$`1 \\text{ head}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{3}{1} = 3`$ of the $`2^3 = 8`$ results have exactly 1: $`\\frac{3}{8}`$."
+    },
+    {
+      "id": "cha-heads-t-78de8649",
+      "type": "command",
+      "prompt": "You toss a coin 6 times. What's the chance of exactly this many heads?\n\n$`4 \\text{ heads}`$",
+      "shell": "answer>",
+      "accept": [
+        "15/64"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{6}{4} = 15`$ of the $`2^6 = 64`$ results have exactly 4: $`\\frac{15}{64}`$."
+    },
+    {
+      "id": "cha-heads-c-9e381936",
+      "type": "multiple-choice",
+      "prompt": "You toss a coin 3 times. What's the chance of exactly this many heads?\n\n$`2 \\text{ heads}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{3}{2} = 3`$ of the $`2^3 = 8`$ results have exactly 2: $`\\frac{3}{8}`$."
+    },
+    {
+      "id": "cha-heads-c-3c6f92e7",
+      "type": "multiple-choice",
+      "prompt": "You toss a coin 5 times. What's the chance of exactly this many heads?\n\n$`4 \\text{ heads}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{32}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{5}{4} = 5`$ of the $`2^5 = 32`$ results have exactly 4: $`\\frac{5}{32}`$."
+    },
+    {
+      "id": "cha-heads-c-daa70c98",
+      "type": "multiple-choice",
+      "prompt": "You toss a coin 3 times. What's the chance of exactly this many heads?\n\n$`1 \\text{ head}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{8}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{3}{1} = 3`$ of the $`2^3 = 8`$ results have exactly 1: $`\\frac{3}{8}`$."
+    },
+    {
+      "id": "cha-heads-c-78de8649",
+      "type": "multiple-choice",
+      "prompt": "You toss a coin 6 times. What's the chance of exactly this many heads?\n\n$`4 \\text{ heads}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{15}{64}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{64}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{6}{4} = 15`$ of the $`2^6 = 64`$ results have exactly 4: $`\\frac{15}{64}`$."
+    },
+    {
+      "id": "cha-draws-t-9e381997",
+      "type": "command",
+      "prompt": "You take 3 pieces of fruit from this basket without looking. What's the chance of exactly 2 apples?\n\n$`4 \\text{ apples}, \\quad 2 \\text{ pears}`$",
+      "shell": "answer>",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{2} \\cdot \\binom{2}{1} = 12`$ of the $`\\binom{6}{3} = 20`$ ways to take 3: $`\\frac{12}{20}`$. In simplest form that is $`\\frac{3}{5}`$."
+    },
+    {
+      "id": "cha-draws-t-3c6f9348",
+      "type": "command",
+      "prompt": "You take 3 pieces of fruit from this basket without looking. What's the chance of exactly 3 apples?\n\n$`4 \\text{ apples}, \\quad 2 \\text{ pears}`$",
+      "shell": "answer>",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{3} \\cdot \\binom{2}{0} = 4`$ of the $`\\binom{6}{3} = 20`$ ways to take 3: $`\\frac{4}{20}`$. In simplest form that is $`\\frac{1}{5}`$."
+    },
+    {
+      "id": "cha-draws-t-daa70cf9",
+      "type": "command",
+      "prompt": "You take 2 pieces of fruit from this basket without looking. What's the chance of exactly 1 apple?\n\n$`4 \\text{ apples}, \\quad 4 \\text{ pears}`$",
+      "shell": "answer>",
+      "accept": [
+        "4/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{1} \\cdot \\binom{4}{1} = 16`$ of the $`\\binom{8}{2} = 28`$ ways to take 2: $`\\frac{16}{28}`$. In simplest form that is $`\\frac{4}{7}`$."
+    },
+    {
+      "id": "cha-draws-t-78de86aa",
+      "type": "command",
+      "prompt": "You take 3 pieces of fruit from this basket without looking. What's the chance of exactly 2 apples?\n\n$`4 \\text{ apples}, \\quad 5 \\text{ pears}`$",
+      "shell": "answer>",
+      "accept": [
+        "5/14"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{2} \\cdot \\binom{5}{1} = 30`$ of the $`\\binom{9}{3} = 84`$ ways to take 3: $`\\frac{30}{84}`$. In simplest form that is $`\\frac{5}{14}`$."
+    },
+    {
+      "id": "cha-draws-c-9e381997",
+      "type": "multiple-choice",
+      "prompt": "You take 3 pieces of fruit from this basket without looking. What's the chance of exactly 2 apples?\n\n$`4 \\text{ apples}, \\quad 2 \\text{ pears}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{2} \\cdot \\binom{2}{1} = 12`$ of the $`\\binom{6}{3} = 20`$ ways to take 3: $`\\frac{12}{20}`$. In simplest form that is $`\\frac{3}{5}`$."
+    },
+    {
+      "id": "cha-draws-c-3c6f9348",
+      "type": "multiple-choice",
+      "prompt": "You take 3 pieces of fruit from this basket without looking. What's the chance of exactly 3 apples?\n\n$`4 \\text{ apples}, \\quad 2 \\text{ pears}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{3} \\cdot \\binom{2}{0} = 4`$ of the $`\\binom{6}{3} = 20`$ ways to take 3: $`\\frac{4}{20}`$. In simplest form that is $`\\frac{1}{5}`$."
+    },
+    {
+      "id": "cha-draws-c-daa70cf9",
+      "type": "multiple-choice",
+      "prompt": "You take 2 pieces of fruit from this basket without looking. What's the chance of exactly 1 apple?\n\n$`4 \\text{ apples}, \\quad 4 \\text{ pears}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{17}{28}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{15}{28}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{1} \\cdot \\binom{4}{1} = 16`$ of the $`\\binom{8}{2} = 28`$ ways to take 2: $`\\frac{16}{28}`$. In simplest form that is $`\\frac{4}{7}`$."
+    },
+    {
+      "id": "cha-draws-c-78de86aa",
+      "type": "multiple-choice",
+      "prompt": "You take 3 pieces of fruit from this basket without looking. What's the chance of exactly 2 apples?\n\n$`4 \\text{ apples}, \\quad 5 \\text{ pears}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{14}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{31}{84}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{84}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{4}{2} \\cdot \\binom{5}{1} = 30`$ of the $`\\binom{9}{3} = 84`$ ways to take 3: $`\\frac{30}{84}`$. In simplest form that is $`\\frac{5}{14}`$."
+    },
+    {
+      "id": "cha-expect-t-9e3819f8",
+      "type": "command",
+      "prompt": "X can be 0, 1 or 9. What's its expected value?\n\n$`P(0) = 0.5, \\quad P(1) = 0.1, \\quad P(9) = 0.4`$",
+      "shell": "answer>",
+      "accept": [
+        "3.7"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.5 + 1 \\cdot 0.1 + 9 \\cdot 0.4 = 3.7`$."
+    },
+    {
+      "id": "cha-expect-t-3c6f93a9",
+      "type": "command",
+      "prompt": "X can be 0, 5 or 6. What's its expected value?\n\n$`P(0) = 0.5, \\quad P(5) = 0.2, \\quad P(6) = 0.3`$",
+      "shell": "answer>",
+      "accept": [
+        "2.8"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.5 + 5 \\cdot 0.2 + 6 \\cdot 0.3 = 2.8`$."
+    },
+    {
+      "id": "cha-expect-t-daa70d5a",
+      "type": "command",
+      "prompt": "X can be 0, 1 or 11. What's its expected value?\n\n$`P(0) = 0.7, \\quad P(1) = 0.2, \\quad P(11) = 0.1`$",
+      "shell": "answer>",
+      "accept": [
+        "1.3"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.7 + 1 \\cdot 0.2 + 11 \\cdot 0.1 = 1.3`$."
+    },
+    {
+      "id": "cha-expect-t-78de870b",
+      "type": "command",
+      "prompt": "X can be 0, 5 or 6. What's its expected value?\n\n$`P(0) = 0.4, \\quad P(5) = 0.4, \\quad P(6) = 0.2`$",
+      "shell": "answer>",
+      "accept": [
+        "3.2"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.4 + 5 \\cdot 0.4 + 6 \\cdot 0.2 = 3.2`$."
+    },
+    {
+      "id": "cha-expect-c-9e3819f8",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1 or 9. What's its expected value?\n\n$`P(0) = 0.5, \\quad P(1) = 0.1, \\quad P(9) = 0.4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4.7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.5 + 1 \\cdot 0.1 + 9 \\cdot 0.4 = 3.7`$."
+    },
+    {
+      "id": "cha-expect-c-3c6f93a9",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 5 or 6. What's its expected value?\n\n$`P(0) = 0.5, \\quad P(5) = 0.2, \\quad P(6) = 0.3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.5 + 5 \\cdot 0.2 + 6 \\cdot 0.3 = 2.8`$."
+    },
+    {
+      "id": "cha-expect-c-daa70d5a",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 1 or 11. What's its expected value?\n\n$`P(0) = 0.7, \\quad P(1) = 0.2, \\quad P(11) = 0.1`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.7 + 1 \\cdot 0.2 + 11 \\cdot 0.1 = 1.3`$."
+    },
+    {
+      "id": "cha-expect-c-78de870b",
+      "type": "multiple-choice",
+      "prompt": "X can be 0, 5 or 6. What's its expected value?\n\n$`P(0) = 0.4, \\quad P(5) = 0.4, \\quad P(6) = 0.2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5.2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3.3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "Multiply each value by its chance, and add: $`0 \\cdot 0.4 + 5 \\cdot 0.4 + 6 \\cdot 0.2 = 3.2`$."
+    },
+    {
+      "id": "cha-game-t-9e381a59",
+      "type": "command",
+      "prompt": "A game costs 6 points. You win 50 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{10}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`50 \\cdot \\frac{1}{10} = 5`$ points for 6 that you pay: $`5 - 6 = -1`$ per game."
+    },
+    {
+      "id": "cha-game-t-3c6f940a",
+      "type": "command",
+      "prompt": "A game costs 12 points. You win 90 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{10}`$",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`90 \\cdot \\frac{1}{10} = 9`$ points for 12 that you pay: $`9 - 12 = -3`$ per game."
+    },
+    {
+      "id": "cha-game-t-daa70dbb",
+      "type": "command",
+      "prompt": "A game costs 8 points. You win 180 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{20}`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`180 \\cdot \\frac{1}{20} = 9`$ points for 8 that you pay: $`9 - 8 = 1`$ per game."
+    },
+    {
+      "id": "cha-game-t-78de876c",
+      "type": "command",
+      "prompt": "A game costs 8 points. You win 140 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{20}`$",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`140 \\cdot \\frac{1}{20} = 7`$ points for 8 that you pay: $`7 - 8 = -1`$ per game."
+    },
+    {
+      "id": "cha-game-c-9e381a59",
+      "type": "multiple-choice",
+      "prompt": "A game costs 6 points. You win 50 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{10}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`50 \\cdot \\frac{1}{10} = 5`$ points for 6 that you pay: $`5 - 6 = -1`$ per game."
+    },
+    {
+      "id": "cha-game-c-3c6f940a",
+      "type": "multiple-choice",
+      "prompt": "A game costs 12 points. You win 90 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{10}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`90 \\cdot \\frac{1}{10} = 9`$ points for 12 that you pay: $`9 - 12 = -3`$ per game."
+    },
+    {
+      "id": "cha-game-c-daa70dbb",
+      "type": "multiple-choice",
+      "prompt": "A game costs 8 points. You win 180 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{20}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`172`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`180 \\cdot \\frac{1}{20} = 9`$ points for 8 that you pay: $`9 - 8 = 1`$ per game."
+    },
+    {
+      "id": "cha-game-c-78de876c",
+      "type": "multiple-choice",
+      "prompt": "A game costs 8 points. You win 140 points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.\n\n$`P(\\text{win}) = \\frac{1}{20}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`132`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "On average you win $`140 \\cdot \\frac{1}{20} = 7`$ points for 8 that you pay: $`7 - 8 = -1`$ per game."
+    },
+    {
+      "id": "cha-often-t-9e381aba",
+      "type": "command",
+      "prompt": "How often do you expect it to happen in 171 tries?\n\n$`p = \\frac{2}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "38"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`171 \\cdot \\frac{2}{9} = 38`$."
+    },
+    {
+      "id": "cha-often-t-3c6f946b",
+      "type": "command",
+      "prompt": "How often do you expect it to happen in 60 tries?\n\n$`p = \\frac{1}{3}`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`60 \\cdot \\frac{1}{3} = 20`$."
+    },
+    {
+      "id": "cha-often-t-daa70e1c",
+      "type": "command",
+      "prompt": "How often do you expect it to happen in 63 tries?\n\n$`p = \\frac{4}{9}`$",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`63 \\cdot \\frac{4}{9} = 28`$."
+    },
+    {
+      "id": "cha-often-t-78de87cd",
+      "type": "command",
+      "prompt": "How often do you expect it to happen in 28 tries?\n\n$`p = \\frac{1}{2}`$",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`28 \\cdot \\frac{1}{2} = 14`$."
+    },
+    {
+      "id": "cha-often-c-9e381aba",
+      "type": "multiple-choice",
+      "prompt": "How often do you expect it to happen in 171 tries?\n\n$`p = \\frac{2}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`38`$"
+        },
+        {
+          "id": "D",
+          "text": "$`57`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`171 \\cdot \\frac{2}{9} = 38`$."
+    },
+    {
+      "id": "cha-often-c-3c6f946b",
+      "type": "multiple-choice",
+      "prompt": "How often do you expect it to happen in 60 tries?\n\n$`p = \\frac{1}{3}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`60 \\cdot \\frac{1}{3} = 20`$."
+    },
+    {
+      "id": "cha-often-c-daa70e1c",
+      "type": "multiple-choice",
+      "prompt": "How often do you expect it to happen in 63 tries?\n\n$`p = \\frac{4}{9}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`63 \\cdot \\frac{4}{9} = 28`$."
+    },
+    {
+      "id": "cha-often-c-78de87cd",
+      "type": "multiple-choice",
+      "prompt": "How often do you expect it to happen in 28 tries?\n\n$`p = \\frac{1}{2}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The number of tries times the chance: $`28 \\cdot \\frac{1}{2} = 14`$."
+    },
+    {
+      "id": "cha-var-t-9e381b1b",
+      "type": "command",
+      "prompt": "What's the variance of X?\n\n$`P(5) = \\frac{1}{6}, \\quad P(11) = \\frac{2}{3}, \\quad P(17) = \\frac{1}{6}`$",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`11`$, because both sides are alike. Two values are 6 away from it: $`2 \\cdot 36 \\cdot \\frac{1}{6} = 12`$."
+    },
+    {
+      "id": "cha-var-t-3c6f94cc",
+      "type": "command",
+      "prompt": "What's the variance of X?\n\n$`P(1) = \\frac{1}{4}, \\quad P(5) = \\frac{1}{2}, \\quad P(9) = \\frac{1}{4}`$",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`5`$, because both sides are alike. Two values are 4 away from it: $`2 \\cdot 16 \\cdot \\frac{1}{4} = 8`$."
+    },
+    {
+      "id": "cha-var-t-daa70e7d",
+      "type": "command",
+      "prompt": "What's the variance of X?\n\n$`P(5) = \\frac{1}{8}, \\quad P(11) = \\frac{3}{4}, \\quad P(17) = \\frac{1}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`11`$, because both sides are alike. Two values are 6 away from it: $`2 \\cdot 36 \\cdot \\frac{1}{8} = 9`$."
+    },
+    {
+      "id": "cha-var-t-78de882e",
+      "type": "command",
+      "prompt": "What's the variance of X?\n\n$`P(9) = \\frac{1}{8}, \\quad P(15) = \\frac{3}{4}, \\quad P(21) = \\frac{1}{8}`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`15`$, because both sides are alike. Two values are 6 away from it: $`2 \\cdot 36 \\cdot \\frac{1}{8} = 9`$."
+    },
+    {
+      "id": "cha-var-c-9e381b1b",
+      "type": "multiple-choice",
+      "prompt": "What's the variance of X?\n\n$`P(5) = \\frac{1}{6}, \\quad P(11) = \\frac{2}{3}, \\quad P(17) = \\frac{1}{6}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`11`$, because both sides are alike. Two values are 6 away from it: $`2 \\cdot 36 \\cdot \\frac{1}{6} = 12`$."
+    },
+    {
+      "id": "cha-var-c-3c6f94cc",
+      "type": "multiple-choice",
+      "prompt": "What's the variance of X?\n\n$`P(1) = \\frac{1}{4}, \\quad P(5) = \\frac{1}{2}, \\quad P(9) = \\frac{1}{4}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`5`$, because both sides are alike. Two values are 4 away from it: $`2 \\cdot 16 \\cdot \\frac{1}{4} = 8`$."
+    },
+    {
+      "id": "cha-var-c-daa70e7d",
+      "type": "multiple-choice",
+      "prompt": "What's the variance of X?\n\n$`P(5) = \\frac{1}{8}, \\quad P(11) = \\frac{3}{4}, \\quad P(17) = \\frac{1}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`11`$, because both sides are alike. Two values are 6 away from it: $`2 \\cdot 36 \\cdot \\frac{1}{8} = 9`$."
+    },
+    {
+      "id": "cha-var-c-78de882e",
+      "type": "multiple-choice",
+      "prompt": "What's the variance of X?\n\n$`P(9) = \\frac{1}{8}, \\quad P(15) = \\frac{3}{4}, \\quad P(21) = \\frac{1}{8}`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The expected value is $`15`$, because both sides are alike. Two values are 6 away from it: $`2 \\cdot 36 \\cdot \\frac{1}{8} = 9`$."
+    },
+    {
+      "id": "cha-spread-t-9e381b7c",
+      "type": "command",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X + Y`$?\n\n$`\\sigma_X = 12, \\quad \\sigma_Y = 16`$",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`12^2 + 16^2 = 400`$. The root of that is $`20`$."
+    },
+    {
+      "id": "cha-spread-t-3c6f952d",
+      "type": "command",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X + Y`$?\n\n$`\\sigma_X = 27, \\quad \\sigma_Y = 36`$",
+      "shell": "answer>",
+      "accept": [
+        "45"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`27^2 + 36^2 = 2025`$. The root of that is $`45`$."
+    },
+    {
+      "id": "cha-spread-t-daa70ede",
+      "type": "command",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X + Y`$?\n\n$`\\sigma_X = 3, \\quad \\sigma_Y = 4`$",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`3^2 + 4^2 = 25`$. The root of that is $`5`$."
+    },
+    {
+      "id": "cha-spread-t-78de888f",
+      "type": "command",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X - Y`$?\n\n$`\\sigma_X = 72, \\quad \\sigma_Y = 21`$",
+      "shell": "answer>",
+      "accept": [
+        "75"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`72^2 + 21^2 = 5625`$. The root of that is $`75`$."
+    },
+    {
+      "id": "cha-spread-c-9e381b7c",
+      "type": "multiple-choice",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X + Y`$?\n\n$`\\sigma_X = 12, \\quad \\sigma_Y = 16`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`400`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`12^2 + 16^2 = 400`$. The root of that is $`20`$."
+    },
+    {
+      "id": "cha-spread-c-3c6f952d",
+      "type": "multiple-choice",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X + Y`$?\n\n$`\\sigma_X = 27, \\quad \\sigma_Y = 36`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`63`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`46`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2025`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`27^2 + 36^2 = 2025`$. The root of that is $`45`$."
+    },
+    {
+      "id": "cha-spread-c-daa70ede",
+      "type": "multiple-choice",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X + Y`$?\n\n$`\\sigma_X = 3, \\quad \\sigma_Y = 4`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`3^2 + 4^2 = 25`$. The root of that is $`5`$."
+    },
+    {
+      "id": "cha-spread-c-78de888f",
+      "type": "multiple-choice",
+      "prompt": "X and Y have nothing to do with each other. What's the standard deviation of $`X - Y`$?\n\n$`\\sigma_X = 72, \\quad \\sigma_Y = 21`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`75`$"
+        },
+        {
+          "id": "B",
+          "text": "$`76`$"
+        },
+        {
+          "id": "C",
+          "text": "$`93`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5625`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`72^2 + 21^2 = 5625`$. The root of that is $`75`$."
+    },
+    {
+      "id": "cha-average-t-9e381bdd",
+      "type": "command",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 16 such values?\n\n$`\\sigma = 12`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 16 values is $`\\sqrt{16} = 4`$ times steadier: $`12 : 4 = 3`$."
+    },
+    {
+      "id": "cha-average-t-3c6f958e",
+      "type": "command",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 100 such values?\n\n$`\\sigma = 20`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 100 values is $`\\sqrt{100} = 10`$ times steadier: $`20 : 10 = 2`$."
+    },
+    {
+      "id": "cha-average-t-daa70f3f",
+      "type": "command",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 100 such values?\n\n$`\\sigma = 40`$",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 100 values is $`\\sqrt{100} = 10`$ times steadier: $`40 : 10 = 4`$."
+    },
+    {
+      "id": "cha-average-t-78de88f0",
+      "type": "command",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 49 such values?\n\n$`\\sigma = 63`$",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 49 values is $`\\sqrt{49} = 7`$ times steadier: $`63 : 7 = 9`$."
+    },
+    {
+      "id": "cha-average-c-9e381bdd",
+      "type": "multiple-choice",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 16 such values?\n\n$`\\sigma = 12`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 16 values is $`\\sqrt{16} = 4`$ times steadier: $`12 : 4 = 3`$."
+    },
+    {
+      "id": "cha-average-c-3c6f958e",
+      "type": "multiple-choice",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 100 such values?\n\n$`\\sigma = 20`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 100 values is $`\\sqrt{100} = 10`$ times steadier: $`20 : 10 = 2`$."
+    },
+    {
+      "id": "cha-average-c-daa70f3f",
+      "type": "multiple-choice",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 100 such values?\n\n$`\\sigma = 40`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`400`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 100 values is $`\\sqrt{100} = 10`$ times steadier: $`40 : 10 = 4`$."
+    },
+    {
+      "id": "cha-average-c-78de88f0",
+      "type": "multiple-choice",
+      "prompt": "One value has this standard deviation. What's the standard deviation of the mean of 49 such values?\n\n$`\\sigma = 63`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The mean of 49 values is $`\\sqrt{49} = 7`$ times steadier: $`63 : 7 = 9`$."
+    },
+    {
+      "id": "angle-letter-t-9e381c3e",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 15"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-t-3c6f95ef",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 92) + (2x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-t-daa70fa0",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 41`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 41`$. Add $`41`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-t-78de8951",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 73) + (3x + 19) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 22"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-c-9e381c3e",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 124) + (2x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = -15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 60`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 26`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 115 = 180`$. Subtract $`115`$ from both sides: $`5x = 65`$. Then divide by $`5`$: $`x = 13`$."
+      "explanation": "Add like terms: $`3x + 135 = 180`$. Subtract $`135`$ from both sides: $`3x = 45`$. Then divide by $`3`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-c-3c6f8dfa",
+      "id": "angle-letter-c-3c6f95ef",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 112) + (4x + 8) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 92) + (2x + 19) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 20`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "B",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 11`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 36`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 120 = 180`$. Subtract $`120`$ from both sides: $`5x = 60`$. Then divide by $`5`$: $`x = 12`$."
-    },
-    {
-      "id": "angle-letter-c-daa707ab",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 4 = 4x - 6`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = -2`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 9`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 12`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`4 = x - 6`$. Add $`6`$ to both sides: $`10 = x`$. So $`x = 10`$."
-    },
-    {
-      "id": "angle-letter-c-78de815c",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 52) + (4x + 8) = 180`$",
-      "choices": [
-        {
-          "id": "A",
           "text": "$`x = 23`$"
         },
         {
-          "id": "B",
-          "text": "$`x = 6`$"
-        },
-        {
           "id": "C",
-          "text": "$`x = 24`$"
+          "text": "$`x = 42`$"
         },
         {
           "id": "D",
-          "text": "$`x = 36`$"
+          "text": "$`x = 22`$"
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 60 = 180`$. Subtract $`60`$ from both sides: $`5x = 120`$. Then divide by $`5`$: $`x = 24`$."
+      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-c-daa70fa0",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 4x - 41`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 23`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 2x - 41`$. Add $`41`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-c-78de8951",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 73) + (3x + 19) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 24`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
     }
   ],
   "runs": [

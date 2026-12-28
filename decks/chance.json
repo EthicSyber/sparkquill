@@ -1,0 +1,840 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "chance",
+  "title": "Chance",
+  "description": "Dice, cards, trees, at least once, what you already know, counting orders and choices, expected values and their spread. You type every answer, and it's compared as math.",
+  "tags": [
+    "statistics"
+  ],
+  "questions": [
+    {
+      "id": "count-die",
+      "type": "command",
+      "prompt": "You roll a die. What's the chance of a number that can be divided by 3?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "entry",
+      "explanation": "3 and 6, so $`\\frac{2}{6}`$"
+    },
+    {
+      "id": "count-bag",
+      "type": "command",
+      "prompt": "A bag holds 7 red, 4 blue and 9 green marbles. You take one. What's the chance that it's blue?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{4}{20}`$"
+    },
+    {
+      "id": "count-card",
+      "type": "command",
+      "prompt": "You draw a card from a deck of 52. What's the chance of an ace, a king or a queen?",
+      "accept": [
+        "3/13"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12}{52}`$"
+    },
+    {
+      "id": "count-dice-sum",
+      "type": "command",
+      "prompt": "You roll two dice. What's the chance that the sum is 9?",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "entry",
+      "explanation": "3 + 6, 4 + 5, 5 + 4 and 6 + 3: $`\\frac{4}{36}`$"
+    },
+    {
+      "id": "count-dice-less",
+      "type": "command",
+      "prompt": "You roll two dice. What's the chance that the sum is less than 5?",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "intermediate",
+      "explanation": "One way for 2, two for 3 and three for 4: $`\\frac{6}{36}`$"
+    },
+    {
+      "id": "count-dice-difference",
+      "type": "command",
+      "prompt": "You roll two dice. What's the chance that the two numbers are exactly 1 apart?",
+      "accept": [
+        "5/18"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "intermediate",
+      "explanation": "1 and 2, 2 and 3, up to 5 and 6 are five pairs, and each comes in two orders: $`\\frac{10}{36}`$"
+    },
+    {
+      "id": "count-coins",
+      "type": "command",
+      "prompt": "You toss a coin three times. What's the chance that all three show the same side?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "entry",
+      "explanation": "HHH and TTT are 2 of the 8 results."
+    },
+    {
+      "id": "count-dice-max",
+      "type": "command",
+      "prompt": "You roll two dice. What's the chance that the higher number is a 4?",
+      "accept": [
+        "7/36"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 4 = 16`$ results have nothing above 4, and $`3 \\cdot 3 = 9`$ of them have nothing above 3. $`16 - 9 = 7`$"
+    },
+    {
+      "id": "count-data",
+      "type": "command",
+      "prompt": "Of 2500 parcels, 40 arrived broken. What's the chance that the next one arrives broken? Type a decimal number.",
+      "accept": [
+        "0.016"
+      ],
+      "match": "math",
+      "category": "Count the results",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{40}{2500}`$"
+    },
+    {
+      "id": "not-rain",
+      "type": "command",
+      "prompt": "The chance of rain is 0.35. What's the chance that it doesn't rain?",
+      "accept": [
+        "0.65"
+      ],
+      "match": "math",
+      "category": "Or, and, not",
+      "difficulty": "entry",
+      "explanation": "$`1 - 0.35`$"
+    },
+    {
+      "id": "or-chances",
+      "type": "command",
+      "prompt": "$`P(A) = 0.6`$, $`P(B) = 0.3`$ and $`P(A \\text{ and } B) = 0.2`$. What's $`P(A \\text{ or } B)`$?",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "Or, and, not",
+      "difficulty": "entry",
+      "explanation": "$`0.6 + 0.3 - 0.2`$"
+    },
+    {
+      "id": "or-cards",
+      "type": "command",
+      "prompt": "You draw a card from a deck of 52. What's the chance of a spade or a queen?",
+      "accept": [
+        "4/13"
+      ],
+      "match": "math",
+      "category": "Or, and, not",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{13 + 4 - 1}{52}`$, because the queen of spades is both."
+    },
+    {
+      "id": "or-both",
+      "type": "command",
+      "prompt": "$`P(A) = 0.7`$, $`P(B) = 0.5`$ and $`P(A \\text{ or } B) = 0.9`$. What's $`P(A \\text{ and } B)`$?",
+      "accept": [
+        "0.3"
+      ],
+      "match": "math",
+      "category": "Or, and, not",
+      "difficulty": "intermediate",
+      "explanation": "$`0.7 + 0.5 - 0.9`$"
+    },
+    {
+      "id": "or-divide",
+      "type": "command",
+      "prompt": "You choose a number from 1 to 30. What's the chance that it can be divided by 2 or by 5?",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "category": "Or, and, not",
+      "difficulty": "intermediate",
+      "explanation": "$`15 + 6 - 3 = 18`$ numbers. 10, 20 and 30 were counted twice."
+    },
+    {
+      "id": "venn-neither",
+      "type": "command",
+      "prompt": "Of 50 guests, 28 like tea, 31 like coffee, and 15 like both. How many like neither?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Or, and, not",
+      "difficulty": "entry",
+      "explanation": "$`28 + 31 - 15 = 44`$ like at least one."
+    },
+    {
+      "id": "venn-only",
+      "type": "command",
+      "prompt": "Of 80 people, 46 have a dog or a cat. 30 have a dog, and 9 have both. How many have only a cat?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Or, and, not",
+      "difficulty": "intermediate",
+      "explanation": "$`46 - 30 = 16`$: everybody who has one of the two, but no dog."
+    },
+    {
+      "id": "and-die-coin",
+      "type": "command",
+      "prompt": "You toss a coin and roll a die. What's the chance of tails and a number above 4?",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} \\cdot \\frac{1}{3}`$"
+    },
+    {
+      "id": "and-three",
+      "type": "command",
+      "prompt": "Each of three lights is green with the chance 0.4, and they don't influence each other. What's the chance that all three are green?",
+      "accept": [
+        "0.064"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "entry",
+      "explanation": "$`0.4^3`$"
+    },
+    {
+      "id": "tree-one-hit",
+      "type": "command",
+      "prompt": "You hit a target with the chance 0.7. What's the chance that you hit it exactly once in two tries?",
+      "accept": [
+        "0.42"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "intermediate",
+      "explanation": "$`0.7 \\cdot 0.3 + 0.3 \\cdot 0.7`$"
+    },
+    {
+      "id": "tree-same",
+      "type": "command",
+      "prompt": "A bag holds 3 red and 2 blue marbles. You take one, put it back, and take another. What's the chance that both have the same color?",
+      "accept": [
+        "13/25"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{9}{25} + \\frac{4}{25}`$"
+    },
+    {
+      "id": "once-dice",
+      "type": "command",
+      "prompt": "You roll a die three times. What's the chance of at least one six?",
+      "accept": [
+        "91/216"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "entry",
+      "explanation": "$`1 - \\left(\\frac{5}{6}\\right)^3 = 1 - \\frac{125}{216}`$"
+    },
+    {
+      "id": "once-chance",
+      "type": "command",
+      "prompt": "Something works with the chance 0.6. What's the chance that it works at least once in 3 tries?",
+      "accept": [
+        "0.936"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "entry",
+      "explanation": "$`1 - 0.4^3`$"
+    },
+    {
+      "id": "once-tries",
+      "type": "command",
+      "prompt": "A trick works with the chance $`\\frac{1}{3}`$. How many tries do you need for a chance of at least 95% that it works at least once?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "intermediate",
+      "explanation": "$`\\left(\\frac{2}{3}\\right)^7 \\approx 0.059`$ is still too much, and $`\\left(\\frac{2}{3}\\right)^8 \\approx 0.039`$ is less than 0.05."
+    },
+    {
+      "id": "once-backwards",
+      "type": "command",
+      "prompt": "In two tries, something happens at least once with the chance 0.51. What's its chance in one try?",
+      "accept": [
+        "0.3"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "advanced",
+      "explanation": "$`(1 - p)^2 = 0.49`$, so $`1 - p = 0.7`$."
+    },
+    {
+      "id": "draw-both",
+      "type": "command",
+      "prompt": "A bag holds 6 red and 4 blue marbles. You take two without putting back. What's the chance that both are red?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6}{10} \\cdot \\frac{5}{9} = \\frac{30}{90}`$"
+    },
+    {
+      "id": "draw-different",
+      "type": "command",
+      "prompt": "A bag holds 6 red and 4 blue marbles. You take two without putting back. What's the chance that they have different colors?",
+      "accept": [
+        "8/15"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot \\frac{6}{10} \\cdot \\frac{4}{9} = \\frac{48}{90}`$"
+    },
+    {
+      "id": "draw-pair",
+      "type": "command",
+      "prompt": "You draw two cards from a deck of 52 without putting back. What's the chance that both have the same rank, such as two kings?",
+      "accept": [
+        "1/17"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "intermediate",
+      "explanation": "The first can be anything. Then 3 of the 51 cards that are left fit."
+    },
+    {
+      "id": "draw-last",
+      "type": "command",
+      "prompt": "A box holds 8 pens, and 2 of them don't write. You try one after the other without putting back. What's the chance that the third pen doesn't write?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Along the branches",
+      "difficulty": "intermediate",
+      "explanation": "If you know nothing about the first two, every place is alike: $`\\frac{2}{8}`$"
+    },
+    {
+      "id": "given-divide",
+      "type": "command",
+      "prompt": "$`P(A \\text{ and } B) = 0.12`$ and $`P(B) = 0.4`$. What's $`P(A | B)`$?",
+      "accept": [
+        "0.3"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{0.12}{0.4}`$"
+    },
+    {
+      "id": "given-table",
+      "type": "command",
+      "prompt": "Of 60 students, 25 are in a club. 10 of those 25 play an instrument. You meet a student from a club. What's the chance that they play an instrument?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "entry",
+      "explanation": "Only the 25 count now: $`\\frac{10}{25}`$"
+    },
+    {
+      "id": "given-dice",
+      "type": "command",
+      "prompt": "You roll two dice, and the sum is 8. What's the chance that one of them shows a 6?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "intermediate",
+      "explanation": "Five results have the sum 8, and 2 + 6 and 6 + 2 are two of them."
+    },
+    {
+      "id": "given-card",
+      "type": "command",
+      "prompt": "You draw a card from a deck of 52, and it's red. What's the chance that it's a diamond?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "entry",
+      "explanation": "26 cards are red, and 13 of them are diamonds."
+    },
+    {
+      "id": "given-and",
+      "type": "command",
+      "prompt": "20% of all days are windy. On a windy day, the ferry stays in the harbor with the chance 0.15. On which share of all days is it windy and the ferry stays?",
+      "accept": [
+        "0.03"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "entry",
+      "explanation": "$`0.2 \\cdot 0.15`$"
+    },
+    {
+      "id": "given-total",
+      "type": "command",
+      "prompt": "20% of all days are windy. The ferry is late on 60% of the windy days and on 5% of the others. On which share of all days is it late?",
+      "accept": [
+        "0.16"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "intermediate",
+      "explanation": "$`0.2 \\cdot 0.6 + 0.8 \\cdot 0.05 = 0.12 + 0.04`$"
+    },
+    {
+      "id": "given-backwards",
+      "type": "command",
+      "prompt": "20% of all days are windy. The ferry is late on 60% of the windy days and on 5% of the others. It's late. What's the chance that it's windy?",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.12}{0.16}`$"
+    },
+    {
+      "id": "bayes-machine",
+      "type": "command",
+      "prompt": "Machine A makes 60% of the screws, and 1% of its screws are bad. Machine B makes the rest, and 4% of its screws are bad. A screw is bad. What's the chance that it comes from A?",
+      "accept": [
+        "3/11"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.006}{0.006 + 0.016} = \\frac{6}{22}`$"
+    },
+    {
+      "id": "bayes-test",
+      "type": "command",
+      "prompt": "2% of the devices in a network are infected. A scanner finds 95% of them, and it also sounds an alarm for 5% of the healthy ones. It sounds an alarm. What's the chance that the device is infected?",
+      "accept": [
+        "19/68"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.019}{0.019 + 0.049}`$. That's only about 28%."
+    },
+    {
+      "id": "bayes-coin",
+      "type": "command",
+      "prompt": "One of 3 coins has heads on both sides, and the others are normal. You pick one, toss it twice, and see heads both times. What's the chance that it's the one with two heads?",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1}{3}`$ against $`\\frac{2}{3} \\cdot \\frac{1}{4} = \\frac{1}{6}`$. The first way is twice as likely."
+    },
+    {
+      "id": "independent-find",
+      "type": "command",
+      "prompt": "A and B are independent. $`P(A) = 0.5`$ and $`P(A \\text{ and } B) = 0.35`$. What's $`P(B)`$?",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "If you already know",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.35}{0.5}`$"
+    },
+    {
+      "id": "order-menu",
+      "type": "command",
+      "prompt": "You have 5 shirts, 3 pairs of pants and 2 jackets. How many outfits can you put together from one of each?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 3 \\cdot 2`$"
+    },
+    {
+      "id": "order-plate",
+      "type": "command",
+      "prompt": "A license plate has 2 letters from A to Z, and then 3 digits. How many plates are there?",
+      "accept": [
+        "676000"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "intermediate",
+      "explanation": "$`26^2 \\cdot 10^3`$"
+    },
+    {
+      "id": "order-row",
+      "type": "command",
+      "prompt": "In how many orders can you put 6 books on a shelf?",
+      "accept": [
+        "720"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "entry",
+      "explanation": "$`6! = 6 \\cdot 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1`$"
+    },
+    {
+      "id": "order-places",
+      "type": "command",
+      "prompt": "A club with 9 members elects a president and a treasurer, two different people. How many results are possible?",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "entry",
+      "explanation": "$`9 \\cdot 8`$"
+    },
+    {
+      "id": "order-together",
+      "type": "command",
+      "prompt": "Ada, Ben, Chen, Dina and Eli stand in a row. In how many orders do Ada and Ben stand next to each other?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "advanced",
+      "explanation": "Take the two as one block: $`4! = 24`$ orders, and Ada and Ben can swap."
+    },
+    {
+      "id": "order-letters",
+      "type": "command",
+      "prompt": "How many different words, with or without a meaning, can you make from all the letters of CACTI?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5!}{2!}`$, because the two C look the same."
+    },
+    {
+      "id": "order-steps",
+      "type": "command",
+      "prompt": "You walk 5 blocks east and 3 blocks north. In how many different orders can you do that?",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{8!}{5! \\cdot 3!}`$: words from five E and three N"
+    },
+    {
+      "id": "choose-pizza",
+      "type": "command",
+      "prompt": "You choose 3 different toppings out of 10 for your pizza. How many pizzas are possible?",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "entry",
+      "explanation": "$`\\binom{10}{3} = \\frac{10 \\cdot 9 \\cdot 8}{6}`$"
+    },
+    {
+      "id": "choose-games",
+      "type": "command",
+      "prompt": "12 teams play in a league, and each team plays each other team once. How many games is that?",
+      "accept": [
+        "66"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "entry",
+      "explanation": "$`\\binom{12}{2} = \\frac{12 \\cdot 11}{2}`$"
+    },
+    {
+      "id": "choose-two-groups",
+      "type": "command",
+      "prompt": "A team needs 2 of 5 programmers and 1 of 4 designers. How many teams are possible?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "intermediate",
+      "explanation": "$`\\binom{5}{2} \\cdot \\binom{4}{1} = 10 \\cdot 4`$"
+    },
+    {
+      "id": "choose-large",
+      "type": "command",
+      "prompt": "What's $`\\binom{50}{48}`$?",
+      "accept": [
+        "1225"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "entry",
+      "explanation": "It's the same as $`\\binom{50}{2} = \\frac{50 \\cdot 49}{2}`$."
+    },
+    {
+      "id": "choose-backwards",
+      "type": "command",
+      "prompt": "Each person in a room shakes hands with each other person once. There are 45 handshakes. How many people are there?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Orders and choices",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{n \\cdot (n - 1)}{2} = 45`$, so $`n \\cdot (n - 1) = 90`$."
+    },
+    {
+      "id": "comb-heads",
+      "type": "command",
+      "prompt": "You toss a coin 5 times. What's the chance of exactly 3 heads?",
+      "accept": [
+        "5/16"
+      ],
+      "match": "math",
+      "category": "Chances by counting",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{\\binom{5}{3}}{2^5} = \\frac{10}{32}`$"
+    },
+    {
+      "id": "comb-most-heads",
+      "type": "command",
+      "prompt": "You toss a coin 4 times. What's the chance of more heads than tails?",
+      "accept": [
+        "5/16"
+      ],
+      "match": "math",
+      "category": "Chances by counting",
+      "difficulty": "intermediate",
+      "explanation": "Three heads in 4 ways and four heads in 1 way: $`\\frac{5}{16}`$"
+    },
+    {
+      "id": "comb-broken",
+      "type": "command",
+      "prompt": "4 of 12 eggs are broken. You take 3 without looking. What's the chance that none of them is broken?",
+      "accept": [
+        "14/55"
+      ],
+      "match": "math",
+      "category": "Chances by counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\binom{8}{3}}{\\binom{12}{3}} = \\frac{56}{220}`$"
+    },
+    {
+      "id": "comb-mixed",
+      "type": "command",
+      "prompt": "A class has 5 girls and 4 boys. The teacher picks 3 children without looking. What's the chance of exactly 2 girls?",
+      "accept": [
+        "10/21"
+      ],
+      "match": "math",
+      "category": "Chances by counting",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\binom{5}{2} \\cdot \\binom{4}{1}}{\\binom{9}{3}} = \\frac{40}{84}`$"
+    },
+    {
+      "id": "comb-lottery",
+      "type": "command",
+      "prompt": "In a small lottery, 3 of 20 numbers are drawn. What's the chance that all three of yours are right?",
+      "accept": [
+        "1/1140"
+      ],
+      "match": "math",
+      "category": "Chances by counting",
+      "difficulty": "entry",
+      "explanation": "$`\\binom{20}{3} = \\frac{20 \\cdot 19 \\cdot 18}{6} = 1140`$"
+    },
+    {
+      "id": "comb-seats",
+      "type": "command",
+      "prompt": "Six friends sit down in a row without a plan. What's the chance that the two oldest get the two seats at the ends?",
+      "accept": [
+        "1/15"
+      ],
+      "match": "math",
+      "category": "Chances by counting",
+      "difficulty": "advanced",
+      "explanation": "The two ends are one of $`\\binom{6}{2} = 15`$ pairs of seats, and all pairs are equally likely."
+    },
+    {
+      "id": "expect-table",
+      "type": "command",
+      "prompt": "X is 0 with the chance 0.2, 5 with the chance 0.5 and 10 with the chance 0.3. What's its expected value?",
+      "accept": [
+        "5.5"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 0.5 + 10 \\cdot 0.3 = 2.5 + 3`$"
+    },
+    {
+      "id": "expect-count",
+      "type": "command",
+      "prompt": "A quarter of all guests order dessert. How many desserts do you expect for 120 guests?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "$`120 \\cdot \\frac{1}{4}`$"
+    },
+    {
+      "id": "expect-fair",
+      "type": "command",
+      "prompt": "You roll a die and win as many dollars as it shows, but only if it shows 4, 5 or 6. How many dollars should the game cost to be fair?",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4 + 5 + 6}{6}`$"
+    },
+    {
+      "id": "expect-insurance",
+      "type": "command",
+      "prompt": "A bike worth 900 dollars gets stolen within a year with the chance 0.02. An insurance for a year costs 25 dollars. How many dollars does the company earn per bike on average?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "$`25 - 0.02 \\cdot 900 = 25 - 18`$"
+    },
+    {
+      "id": "expect-missing",
+      "type": "command",
+      "prompt": "X is 2, 3 or 7, and each has the same chance. What's its expected value?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2 + 3 + 7}{3}`$"
+    },
+    {
+      "id": "expect-chance",
+      "type": "command",
+      "prompt": "A game pays 8 dollars if you win and takes 2 dollars if you lose. It's fair. What's your chance to win?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "advanced",
+      "explanation": "$`8p - 2(1 - p) = 0`$, so $`10p = 2`$."
+    },
+    {
+      "id": "variance-coin",
+      "type": "command",
+      "prompt": "X is 1 or 7, each with the chance $`\\frac{1}{2}`$. What's its variance?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "The expected value is 4, and both values are 3 away from it."
+    },
+    {
+      "id": "variance-short",
+      "type": "command",
+      "prompt": "$`E(X) = 6`$ and $`E(X^2) = 40`$. What's the standard deviation of X?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "The variance is $`40 - 6^2 = 4`$."
+    },
+    {
+      "id": "variance-hit",
+      "type": "command",
+      "prompt": "X is 1 with the chance 0.3 and 0 otherwise. What's its variance?",
+      "accept": [
+        "0.21"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "$`0.3 - 0.3^2`$, or $`0.3 \\cdot 0.7`$"
+    },
+    {
+      "id": "add-dice",
+      "type": "command",
+      "prompt": "What's the expected sum of five dice?",
+      "accept": [
+        "17.5"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 3.5`$"
+    },
+    {
+      "id": "add-variances",
+      "type": "command",
+      "prompt": "X and Y are independent. The standard deviation of X is 9, and that of Y is 12. What's the standard deviation of $`X - Y`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "Variances add, also for a difference: $`\\sqrt{81 + 144} = \\sqrt{225}`$"
+    },
+    {
+      "id": "add-mean",
+      "type": "command",
+      "prompt": "The weight of an apple has a standard deviation of 20 grams. What's the standard deviation of the mean weight of 25 apples, in grams?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "What to expect",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{20}{\\sqrt{25}}`$"
+    }
+  ]
+}

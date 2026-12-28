@@ -31,6 +31,8 @@ const SHAPES = { segment: [2, 2], line: [2, 2], vector: [2, 2], polygon: [3, 12]
 /** These can start with how many strokes the mark has. */
 const MARKS = new Set(['angle', 'equal', 'parallel']);
 /** What `dashed` can stand in front of. */
+const TRIES = /^(.+?) +for +(.+?) +from +(.+)$/s;
+const MAX_TRIES = 5000;
 const DASHED = ['segment', 'line', 'ray', 'curve', 'r', 'follow'];
 
 const len = (s) => [...s].length;
@@ -322,6 +324,13 @@ function item(r, line) {
     return { kind: 'circle', at: r.point(parts[0]), radius: r.expr(parts.slice(1).join(' ')), label };
   }
   if (word === 'slopes') return { kind: 'slopes', value: r.expr(rest, ['x', 'y']), label };
+  if (word === 'tries') {
+    const m = TRIES.exec(rest);
+    if (!m) throw wrong('tries needs a chance, how many tries, and a number for the luck: tries 1/6 for 500 from 1.');
+    const count = r.number(m[2]);
+    if (!Number.isInteger(count) || count < 10 || count > MAX_TRIES) throw wrong(`The number of tries goes from 10 to ${MAX_TRIES}.`);
+    return { kind: 'tries', chance: r.expr(m[1]), count, luck: r.expr(m[3]), label };
+  }
   if (word === 'follow') {
     const m = /^(.+) +from +(.+)$/s.exec(rest);
     if (!m) throw wrong('A path along slopes is written like: follow x - y from (0, 1).');

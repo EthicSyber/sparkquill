@@ -16,7 +16,7 @@ const MAX_SHOWN = 12; // a list longer than this isn't written out in a sum
 const FAR = num(3, 2); // how many box lengths away a value stands apart
 
 /** A number as people write it in a list: 2.5, and not 5/2. Fractions that never end stay fractions. */
-function treeFor(v) {
+export function treeFor(v) {
   if (isNum(v)) {
     let below = v.q.d;
     for (const p of [2n, 5n]) while (below % p === 0n) below /= p;
@@ -28,7 +28,7 @@ function treeFor(v) {
 const say = (v) => toText(treeFor(v));
 
 /** For a table: exact where that is short, and rounded to five figures where it isn't. */
-function short(v) {
+export function short(v) {
   const text = say(v);
   const t = treeFor(v);
   const isPlain = (t[0] === 'neg' ? t[1] : t)[0] === 'num';
@@ -36,10 +36,10 @@ function short(v) {
 }
 
 const sameTree = (a, b) => (Array.isArray(a) ? a.length === b?.length && a.every((x, i) => sameTree(x, b[i])) : a === b);
-const digits = (n) => ['num', String(n)];
+export const digits = (n) => ['num', String(n)];
 const listOf = (vs) => ['group', '[', ']', ...vs.map(treeFor)];
-const is = (left, right) => (sameTree(left, right) ? left : ['rel', '=', left, right]);
-const plus = (trees) => (trees.length === 1 ? trees[0] : ['add', ...trees]);
+export const is = (left, right) => (sameTree(left, right) ? left : ['rel', '=', left, right]);
+export const plus = (trees) => (trees.length === 1 ? trees[0] : ['add', ...trees]);
 const minus = (a, b, out) => is(['add', treeFor(a), treeFor(neg(b))], treeFor(out));
 
 function inOrder(vs) {

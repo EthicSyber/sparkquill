@@ -17,6 +17,7 @@ from . import algebra as al
 from . import conics
 from . import data as da
 from . import calculus as ca
+from . import chance as pr
 from . import derivatives as de
 from . import diffeq as dq
 from . import endless as en
@@ -2025,11 +2026,49 @@ def t_chi2cdf(x, df):
 
 
 def t_perm(n, k):
-    return nt.permutations(_int(n), _int(k))
+    return Answer(*pr.arrangements(_int(n), _int(k)))
 
 
 def t_comb(n, k):
-    return nt.combinations(_int(n), _int(k))
+    return Answer(*pr.choices(_int(n), _int(k)))
+
+
+def _chances(tool):
+    """A tool for a few probabilities."""
+    return lambda *ps: Answer(*tool(*map(_expr, ps)))
+
+
+def t_atleastone(p, n):
+    return Answer(*pr.at_least_one(_expr(p), _int(n)))
+
+
+def t_rearrange(*sizes):
+    return Answer(*pr.groups([_int(k) for k in _data(sizes)]))
+
+
+def t_draws(good, everything, draws, hits):
+    return Answer(*pr.draw(*map(_int, (good, everything, draws, hits))))
+
+
+def t_birthday(people, days=None):
+    return Answer(*pr.birthday(_int(people), 365 if days is None else _int(days)))
+
+
+def _expected(tool, *more):
+    """A tool for values and their chances."""
+    def go(vs, ps):
+        vs, ps = _data([vs]), _data([ps])
+        mx.same_length(vs, ps)
+        return Answer(*tool(vs, ps, *more))
+    return go
+
+
+def t_dice(count, sides=None):
+    return Answer(*pr.dice(_int(count), 6 if sides is None else _int(sides)))
+
+
+def t_tries(p, n, seed=None):
+    return Answer(*pr.tries(_expr(p), _int(n), 1 if seed is None else _int(seed)))
 
 
 def _fold(args, step):
@@ -2448,8 +2487,20 @@ TOOLS = (
     _t(6, "zscore(value, mean, sd)", "How many standard deviations a value is from the mean.", "zscore(82, 70, 8)", t_zscore, 3),
     _t(6, "linreg(xs, ys)", "The line that fits best.", "linreg([1, 2, 3], [2, 4, 5])", t_linreg, 2),
     _t(6, "corr(xs, ys)", "How closely two lists follow a line, from -1 to 1.", "corr([1, 2, 3], [2, 4, 5])", t_corr, 2),
+    _t(6, "either(a, b, both)", "The chance of one thing or another, if you know the chance of both.", "either(1/2, 1/3, 1/6)", _chances(pr.either), 3),
+    _t(6, "given(both, known)", "The chance of something, once you know that something else happened.", "given(1/6, 1/2)", _chances(pr.given), 2),
+    _t(6, "bayes(before, sign if true, sign if not)", "How likely something is after you've seen a sign for it.", "bayes(0.01, 0.9, 0.05)", _chances(pr.bayes), 3),
+    _t(6, "atleastone(p, n)", "The chance that something happens at least once in n tries.", "atleastone(1/6, 4)", t_atleastone, 2),
     _t(6, "comb(n, k)", "Ways to choose k of n when order doesn't matter.", "comb(52, 5)", t_comb, 2),
     _t(6, "perm(n, k)", "Ways to arrange k of n.", "perm(10, 3)", t_perm, 2),
+    _t(6, "rearrange(sizes)", "Orders of a row in which some things look the same.", "rearrange(4, 4, 2, 1)", t_rearrange, 1, 99),
+    _t(6, "draws(good, all, draws, hits)", "The chance of so many good ones, drawn without putting back.", "draws(4, 52, 5, 2)", t_draws, 4),
+    _t(6, "expected(values, chances)", "What you get on average over many tries.", "expected([0, 1, 5], [1/2, 1/3, 1/6])", _expected(pr.expected), 2),
+    _t(6, "expvar(values, chances)", "The variance of something random.", "expvar([0, 1, 5], [1/2, 1/3, 1/6])", _expected(pr.expected_spread, False), 2),
+    _t(6, "expsd(values, chances)", "How far you usually are from what you expect.", "expsd([0, 10], [1/2, 1/2])", _expected(pr.expected_spread, True), 2),
+    _t(6, "dice(number, sides)", "Every sum of some dice, and how likely it is.", "dice(2)", t_dice, 1, 2),
+    _t(6, "birthday(people, days)", "The chance that two people share a birthday.", "birthday(23)", t_birthday, 1, 2),
+    _t(6, "tries(p, n, luck)", "Try something n times, and see how often it happens.", "tries(1/6, 1000)", t_tries, 2, 3),
     _t(6, "binompdf(n, p, k)", "The chance of exactly k successes in n tries.", "binompdf(10, 1/2, 3)", t_binompdf, 3),
     _t(6, "binomcdf(n, p, k)", "The chance of at most k successes in n tries.", "binomcdf(10, 1/2, 3)", t_binomcdf, 3),
     _t(6, "poissonpdf(mean, k)", "The chance of exactly k events.", "poissonpdf(3, 2)", t_poissonpdf, 2),

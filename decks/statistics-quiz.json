@@ -1673,6 +1673,1670 @@
       "answer": "A",
       "category": "ST15: The whole story",
       "explanation": "They use every value, and nothing pulls them to one side."
+    },
+    {
+      "id": "st16-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these can't be a probability?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "1.2"
+        },
+        {
+          "id": "C",
+          "text": "0.003"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "category": "ST16: How likely?",
+      "explanation": "A probability is never larger than 1. 0 and 1 are allowed: never and always."
+    },
+    {
+      "id": "st16-q2",
+      "type": "multiple-choice",
+      "prompt": "When may you divide the results you want by all results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When all results are equally likely"
+        },
+        {
+          "id": "B",
+          "text": "When there are fewer than 100 results"
+        },
+        {
+          "id": "C",
+          "text": "Whenever you can list all the results"
+        },
+        {
+          "id": "D",
+          "text": "When you've tried it often enough"
+        }
+      ],
+      "answer": "A",
+      "category": "ST16: How likely?",
+      "explanation": "\"Win\" and \"don't win\" is a complete list, too, but a lottery isn't fifty-fifty."
+    },
+    {
+      "id": "st16-q3",
+      "type": "multiple-choice",
+      "prompt": "A bag holds red and blue marbles, and twice as many red ones. What's the chance of a red one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "You can't tell without the number"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{3}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "ST16: How likely?",
+      "explanation": "Of every three marbles, two are red."
+    },
+    {
+      "id": "st16-q4",
+      "type": "multiple-choice",
+      "prompt": "The weather report says 20% rain, and it rains. Was the report wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because 20% means it stays dry"
+        },
+        {
+          "id": "B",
+          "text": "You can't tell from one day"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because it should have said 100%"
+        },
+        {
+          "id": "D",
+          "text": "No, because 20% is always right"
+        }
+      ],
+      "answer": "B",
+      "category": "ST16: How likely?",
+      "explanation": "On about one of five such days, it should rain. You need many days to check that."
+    },
+    {
+      "id": "st17-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the law of large numbers say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of hits gets close to a half"
+        },
+        {
+          "id": "B",
+          "text": "The share of hits gets close to the chance"
+        },
+        {
+          "id": "C",
+          "text": "A long bad run is followed by a good one"
+        },
+        {
+          "id": "D",
+          "text": "Large numbers come up more often"
+        }
+      ],
+      "answer": "B",
+      "category": "ST17: Try it often",
+      "explanation": "It's about the share after many tries, and it promises nothing for the next one."
+    },
+    {
+      "id": "st17-q2",
+      "type": "multiple-choice",
+      "prompt": "A fair coin has shown heads six times in a row. What's more likely next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tails, because it's due"
+        },
+        {
+          "id": "B",
+          "text": "Heads, because it's on a run"
+        },
+        {
+          "id": "C",
+          "text": "It depends on who tosses the coin"
+        },
+        {
+          "id": "D",
+          "text": "Heads and tails are equally likely"
+        }
+      ],
+      "answer": "D",
+      "category": "ST17: Try it often",
+      "explanation": "The coin has no memory."
+    },
+    {
+      "id": "st17-q3",
+      "type": "multiple-choice",
+      "prompt": "After 10,000 tosses, the share of heads is close to 50%. What about the number of heads minus the number of tails?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can still be large"
+        },
+        {
+          "id": "B",
+          "text": "It has to be close to 0"
+        },
+        {
+          "id": "C",
+          "text": "It's exactly 0"
+        },
+        {
+          "id": "D",
+          "text": "It has to be positive"
+        }
+      ],
+      "answer": "A",
+      "category": "ST17: Try it often",
+      "explanation": "5050 heads are 50.5%, and that's 100 more heads than tails. Only the share calms down."
+    },
+    {
+      "id": "st17-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find the chance that a paper cup lands upright?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take a third, because it can land in three ways"
+        },
+        {
+          "id": "B",
+          "text": "Take a half, because it stands or it doesn't"
+        },
+        {
+          "id": "C",
+          "text": "Throw it often, and take the share"
+        },
+        {
+          "id": "D",
+          "text": "Measure how high the cup is"
+        }
+      ],
+      "answer": "C",
+      "category": "ST17: Try it often",
+      "explanation": "The ways to land aren't equally likely, so counting doesn't help. Trying does."
+    },
+    {
+      "id": "st18-q1",
+      "type": "multiple-choice",
+      "prompt": "You toss a coin four times. How many results are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "24"
+        },
+        {
+          "id": "D",
+          "text": "16"
+        }
+      ],
+      "answer": "D",
+      "category": "ST18: Every possible result",
+      "explanation": "$`2 \\cdot 2 \\cdot 2 \\cdot 2`$"
+    },
+    {
+      "id": "st18-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is a sum of 7 more likely than a sum of 12 with two dice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7 is closer to the middle of a die"
+        },
+        {
+          "id": "B",
+          "text": "12 is a larger number"
+        },
+        {
+          "id": "C",
+          "text": "Sixes are harder to roll"
+        },
+        {
+          "id": "D",
+          "text": "More pairs make 7"
+        }
+      ],
+      "answer": "D",
+      "category": "ST18: Every possible result",
+      "explanation": "6 pairs make 7, and only 6 + 6 makes 12."
+    },
+    {
+      "id": "st18-q3",
+      "type": "multiple-choice",
+      "prompt": "You toss two coins. Why is \"one of each\" not a third?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two coins influence each other"
+        },
+        {
+          "id": "B",
+          "text": "A third isn't a fair number for coins"
+        },
+        {
+          "id": "C",
+          "text": "It can happen in two ways"
+        },
+        {
+          "id": "D",
+          "text": "One of each is the rarest result"
+        }
+      ],
+      "answer": "C",
+      "category": "ST18: Every possible result",
+      "explanation": "HT and TH are two of the four equally likely results."
+    },
+    {
+      "id": "st18-q4",
+      "type": "multiple-choice",
+      "prompt": "Two dice show 5 and 5. How many of the 36 fields in the table is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "C",
+      "category": "ST18: Every possible result",
+      "explanation": "5 and 5 can't be swapped. 5 and 4 would be two fields."
+    },
+    {
+      "id": "st19-q1",
+      "type": "multiple-choice",
+      "prompt": "What does \"A or B\" mean in mathematics?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A, B, or both of them"
+        },
+        {
+          "id": "B",
+          "text": "A or B, but not both"
+        },
+        {
+          "id": "C",
+          "text": "Always the more likely of the two"
+        },
+        {
+          "id": "D",
+          "text": "A first, and B later"
+        }
+      ],
+      "answer": "A",
+      "category": "ST19: Or, and, not",
+      "explanation": "Those who do both are included."
+    },
+    {
+      "id": "st19-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do you subtract $`P(A \\text{ and } B)`$ in the rule for \"or\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can't really happen"
+        },
+        {
+          "id": "B",
+          "text": "It was counted twice"
+        },
+        {
+          "id": "C",
+          "text": "It makes sure that the result is a fraction"
+        },
+        {
+          "id": "D",
+          "text": "It's outside both of the events"
+        }
+      ],
+      "answer": "B",
+      "category": "ST19: Or, and, not",
+      "explanation": "It's a part of A and a part of B, so adding counts it once too often."
+    },
+    {
+      "id": "st19-q3",
+      "type": "multiple-choice",
+      "prompt": "When is $`P(A \\text{ or } B)`$ just $`P(A) + P(B)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When A and B are independent"
+        },
+        {
+          "id": "B",
+          "text": "When both have the same chance"
+        },
+        {
+          "id": "C",
+          "text": "When both can't happen together"
+        },
+        {
+          "id": "D",
+          "text": "Always"
+        }
+      ],
+      "answer": "C",
+      "category": "ST19: Or, and, not",
+      "explanation": "Then there's nothing in the overlap."
+    },
+    {
+      "id": "st19-q4",
+      "type": "multiple-choice",
+      "prompt": "What's outside both circles of a Venn diagram?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What belongs to both groups"
+        },
+        {
+          "id": "B",
+          "text": "What belongs to neither group"
+        },
+        {
+          "id": "C",
+          "text": "What belongs to just one group"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it's only there for looks"
+        }
+      ],
+      "answer": "B",
+      "category": "ST19: Or, and, not",
+      "explanation": "Don't forget it. The people who do neither belong to the class, too."
+    },
+    {
+      "id": "st20-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that two events are independent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One doesn't change the chance of the other"
+        },
+        {
+          "id": "B",
+          "text": "They can't both happen at the same time"
+        },
+        {
+          "id": "C",
+          "text": "They both have the same chance"
+        },
+        {
+          "id": "D",
+          "text": "They happen one after the other"
+        }
+      ],
+      "answer": "A",
+      "category": "ST20: One after the other",
+      "explanation": "If they couldn't happen together, one of them would tell you a lot about the other."
+    },
+    {
+      "id": "st20-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you do along the branches of a tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the chances"
+        },
+        {
+          "id": "B",
+          "text": "Take the smallest chance"
+        },
+        {
+          "id": "C",
+          "text": "Subtract each one from 1"
+        },
+        {
+          "id": "D",
+          "text": "Multiply the chances"
+        }
+      ],
+      "answer": "D",
+      "category": "ST20: One after the other",
+      "explanation": "You add at the end, when several ways lead to the goal."
+    },
+    {
+      "id": "st20-q3",
+      "type": "multiple-choice",
+      "prompt": "Which two events are most likely **not** independent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two rolls of the same die"
+        },
+        {
+          "id": "B",
+          "text": "Heads in Peru and heads in Japan"
+        },
+        {
+          "id": "C",
+          "text": "Your birthday and the card you draw"
+        },
+        {
+          "id": "D",
+          "text": "Two flights late from the same airport"
+        }
+      ],
+      "answer": "D",
+      "category": "ST20: One after the other",
+      "explanation": "The same storm can hold up both of them."
+    },
+    {
+      "id": "st20-q4",
+      "type": "multiple-choice",
+      "prompt": "The chances at the ends of all branches add up to 0.9. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The events aren't independent"
+        },
+        {
+          "id": "B",
+          "text": "There's a mistake or a missing way"
+        },
+        {
+          "id": "C",
+          "text": "It's fine, because it's less than 1"
+        },
+        {
+          "id": "D",
+          "text": "The last 0.1 is the error of measurement"
+        }
+      ],
+      "answer": "B",
+      "category": "ST20: One after the other",
+      "explanation": "One of the ways has to happen, so together they make 1."
+    },
+    {
+      "id": "st21-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the opposite of \"at least one six\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly one six"
+        },
+        {
+          "id": "B",
+          "text": "At most one six"
+        },
+        {
+          "id": "C",
+          "text": "No six at all"
+        },
+        {
+          "id": "D",
+          "text": "Only sixes"
+        }
+      ],
+      "answer": "C",
+      "category": "ST21: At least once",
+      "explanation": "That's why you start with 1 and take away the chance of none."
+    },
+    {
+      "id": "st21-q2",
+      "type": "multiple-choice",
+      "prompt": "Something happens with the chance 0.2 in each try. What's the chance of at least once in 3 tries?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3 \\cdot 0.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.2^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 - 0.2^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 - 0.8^3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "ST21: At least once",
+      "explanation": "It fails with the chance 0.8 each time."
+    },
+    {
+      "id": "st21-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't the chance of a six in 4 rolls be $`4 \\cdot \\frac{1}{6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It counts rolls with two sixes twice"
+        },
+        {
+          "id": "B",
+          "text": "The four rolls depend on each other"
+        },
+        {
+          "id": "C",
+          "text": "You'd have to multiply by 6 as well"
+        },
+        {
+          "id": "D",
+          "text": "You can never multiply a chance"
+        }
+      ],
+      "answer": "A",
+      "category": "ST21: At least once",
+      "explanation": "With seven rolls, it would even be larger than 1."
+    },
+    {
+      "id": "st21-q4",
+      "type": "multiple-choice",
+      "prompt": "A mistake happens once in a million clicks. A site gets ten million clicks a day. What can you expect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never happens to anybody"
+        },
+        {
+          "id": "B",
+          "text": "It happens on nearly every day"
+        },
+        {
+          "id": "C",
+          "text": "It happens about once in a million days"
+        },
+        {
+          "id": "D",
+          "text": "It happens to every visitor of the site"
+        }
+      ],
+      "answer": "B",
+      "category": "ST21: At least once",
+      "explanation": "About ten times a day. Rare things happen if they get enough chances."
+    },
+    {
+      "id": "st22-q1",
+      "type": "multiple-choice",
+      "prompt": "You take a red marble and keep it. What changes for the next draw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are fewer red ones, but just as many in all"
+        },
+        {
+          "id": "B",
+          "text": "There are just as many red ones, but fewer in all"
+        },
+        {
+          "id": "C",
+          "text": "Nothing changes, since luck has no memory"
+        },
+        {
+          "id": "D",
+          "text": "There are fewer red ones and fewer in all"
+        }
+      ],
+      "answer": "D",
+      "category": "ST22: Without putting back",
+      "explanation": "Both numbers of the fraction change. Dice have no memory, but a bag does."
+    },
+    {
+      "id": "st22-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these is **with** putting back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You roll the same die three times"
+        },
+        {
+          "id": "B",
+          "text": "You deal five cards from a deck"
+        },
+        {
+          "id": "C",
+          "text": "You choose three members of a club for a team"
+        },
+        {
+          "id": "D",
+          "text": "You eat two pieces of candy from a box"
+        }
+      ],
+      "answer": "A",
+      "category": "ST22: Without putting back",
+      "explanation": "Each roll starts with the same six faces."
+    },
+    {
+      "id": "st22-q3",
+      "type": "multiple-choice",
+      "prompt": "Red first and then blue, or blue first and then red. Which is more likely without putting back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that starts with the larger number"
+        },
+        {
+          "id": "B",
+          "text": "They are equally likely"
+        },
+        {
+          "id": "C",
+          "text": "The one that starts with the smaller number"
+        },
+        {
+          "id": "D",
+          "text": "It depends on how you mix the bag"
+        }
+      ],
+      "answer": "B",
+      "category": "ST22: Without putting back",
+      "explanation": "The numbers in the product change places, and the product stays."
+    },
+    {
+      "id": "st22-q4",
+      "type": "multiple-choice",
+      "prompt": "You ask 100 of the 2 million people in a city. May you treat the answers as independent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, you never ask the same person twice"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but only if you ask some people twice"
+        },
+        {
+          "id": "C",
+          "text": "Yes, the sample is tiny compared with the city"
+        },
+        {
+          "id": "D",
+          "text": "No, 100 isn't enough for that"
+        }
+      ],
+      "answer": "C",
+      "category": "ST22: Without putting back",
+      "explanation": "Taking a few people out changes the shares by next to nothing."
+    },
+    {
+      "id": "st23-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you read $`P(A | B)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chance of A or B"
+        },
+        {
+          "id": "B",
+          "text": "The chance of A divided by B"
+        },
+        {
+          "id": "C",
+          "text": "The chance of A if you know B"
+        },
+        {
+          "id": "D",
+          "text": "The chance of B if you know A"
+        }
+      ],
+      "answer": "C",
+      "category": "ST23: If you already know",
+      "explanation": "What you know stands behind the bar."
+    },
+    {
+      "id": "st23-q2",
+      "type": "multiple-choice",
+      "prompt": "90% of the winners trained every day. What follows for people who train every day?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "90% of them win"
+        },
+        {
+          "id": "B",
+          "text": "At least half of them win"
+        },
+        {
+          "id": "C",
+          "text": "10% of them lose"
+        },
+        {
+          "id": "D",
+          "text": "Not much, that's another question"
+        }
+      ],
+      "answer": "D",
+      "category": "ST23: If you already know",
+      "explanation": "You know $`P(\\text{trained} | \\text{won})`$, and not $`P(\\text{won} | \\text{trained})`$."
+    },
+    {
+      "id": "st23-q3",
+      "type": "multiple-choice",
+      "prompt": "$`P(A) = 0.4`$ and $`P(A | B) = 0.4`$. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A and B are independent"
+        },
+        {
+          "id": "B",
+          "text": "A and B always happen together"
+        },
+        {
+          "id": "C",
+          "text": "A and B can't both happen"
+        },
+        {
+          "id": "D",
+          "text": "B has the chance 0.4, too"
+        }
+      ],
+      "answer": "A",
+      "category": "ST23: If you already know",
+      "explanation": "Knowing B changes nothing about A."
+    },
+    {
+      "id": "st23-q4",
+      "type": "multiple-choice",
+      "prompt": "In a table, you want the chance of coffee, given that somebody gets up early. What do you divide by?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of early birds"
+        },
+        {
+          "id": "B",
+          "text": "The number of all people"
+        },
+        {
+          "id": "C",
+          "text": "The number of coffee drinkers"
+        },
+        {
+          "id": "D",
+          "text": "The number of people who do both"
+        }
+      ],
+      "answer": "A",
+      "category": "ST23: If you already know",
+      "explanation": "What you know becomes the new whole."
+    },
+    {
+      "id": "st24-q1",
+      "type": "multiple-choice",
+      "prompt": "A disease is very rare, and a test is right in 99% of all cases. You test positive. What's likely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can easily be a false alarm"
+        },
+        {
+          "id": "B",
+          "text": "You're ill with the chance 99%"
+        },
+        {
+          "id": "C",
+          "text": "You're ill with the chance 1%"
+        },
+        {
+          "id": "D",
+          "text": "The test must be broken"
+        }
+      ],
+      "answer": "A",
+      "category": "ST24: Turn it around",
+      "explanation": "Among very many healthy people, 1% false alarms are more than all the ill people."
+    },
+    {
+      "id": "st24-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the base rate fallacy forget?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many people were tested altogether"
+        },
+        {
+          "id": "B",
+          "text": "How common the thing was before the sign"
+        },
+        {
+          "id": "C",
+          "text": "That a test can be wrong in two ways"
+        },
+        {
+          "id": "D",
+          "text": "That chances can't be larger than 1"
+        }
+      ],
+      "answer": "B",
+      "category": "ST24: Turn it around",
+      "explanation": "Start with what's true for everybody, and then let the sign move it."
+    },
+    {
+      "id": "st24-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Bayes' theorem divide by?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The way you want"
+        },
+        {
+          "id": "B",
+          "text": "All the ways that are possible"
+        },
+        {
+          "id": "C",
+          "text": "The chance before the sign"
+        },
+        {
+          "id": "D",
+          "text": "All the ways that lead to the sign"
+        }
+      ],
+      "answer": "D",
+      "category": "ST24: Turn it around",
+      "explanation": "The way you want is on top. It's one of those below."
+    },
+    {
+      "id": "st24-q4",
+      "type": "multiple-choice",
+      "prompt": "A sign is just as likely if A is true as if it isn't. What does it tell you about A?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A is true with the chance 50%"
+        },
+        {
+          "id": "B",
+          "text": "A is more likely than before"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "D",
+          "text": "A is less likely than before"
+        }
+      ],
+      "answer": "C",
+      "category": "ST24: Turn it around",
+      "explanation": "Both ways grow or shrink by the same factor, so the chance stays what it was before."
+    },
+    {
+      "id": "st25-q1",
+      "type": "multiple-choice",
+      "prompt": "A lock has 3 wheels with 8 signs each. How many settings are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3^8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3 \\cdot 8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8 \\cdot 7 \\cdot 6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "ST25: How many orders?",
+      "explanation": "Each wheel can show any of the 8 signs, whatever the others show."
+    },
+    {
+      "id": "st25-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`6!`$ count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ways to choose one of 6 things"
+        },
+        {
+          "id": "B",
+          "text": "The results of rolling a die 6 times"
+        },
+        {
+          "id": "C",
+          "text": "The pairs you can make from 6 things"
+        },
+        {
+          "id": "D",
+          "text": "The orders of 6 different things"
+        }
+      ],
+      "answer": "D",
+      "category": "ST25: How many orders?",
+      "explanation": "6 choices for the first place, 5 for the next, and so on."
+    },
+    {
+      "id": "st25-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do you divide by $`2!`$ for the words from the letters of BOOK?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Swapping the two O changes nothing"
+        },
+        {
+          "id": "B",
+          "text": "The word has two different vowels"
+        },
+        {
+          "id": "C",
+          "text": "Only half of the words have a meaning"
+        },
+        {
+          "id": "D",
+          "text": "The B and the K can change places"
+        }
+      ],
+      "answer": "A",
+      "category": "ST25: How many orders?",
+      "explanation": "Each word was counted twice."
+    },
+    {
+      "id": "st25-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is $`0! = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because any number times 0 is 1"
+        },
+        {
+          "id": "B",
+          "text": "There's one way to put nothing in order"
+        },
+        {
+          "id": "C",
+          "text": "Because 1 is the smallest number there is"
+        },
+        {
+          "id": "D",
+          "text": "It's a printing mistake that stayed"
+        }
+      ],
+      "answer": "B",
+      "category": "ST25: How many orders?",
+      "explanation": "It also makes the formula work if you use all the things: $`\\frac{n!}{0!} = n!`$."
+    },
+    {
+      "id": "st26-q1",
+      "type": "multiple-choice",
+      "prompt": "For which of these does the order **not** matter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first three places in a race"
+        },
+        {
+          "id": "B",
+          "text": "Choosing three books to pack"
+        },
+        {
+          "id": "C",
+          "text": "The digits of a phone number"
+        },
+        {
+          "id": "D",
+          "text": "Electing a president and a deputy"
+        }
+      ],
+      "answer": "B",
+      "category": "ST26: When order doesn't matter",
+      "explanation": "The bag holds the same three books, whichever goes in first."
+    },
+    {
+      "id": "st26-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you get from $`10 \\cdot 9 \\cdot 8`$ orders to the number of teams of 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide by 3"
+        },
+        {
+          "id": "B",
+          "text": "Divide by $`3!`$"
+        },
+        {
+          "id": "C",
+          "text": "Multiply by $`3!`$"
+        },
+        {
+          "id": "D",
+          "text": "Subtract $`3!`$"
+        }
+      ],
+      "answer": "B",
+      "category": "ST26: When order doesn't matter",
+      "explanation": "Each team of three was counted once for each of its 6 orders."
+    },
+    {
+      "id": "st26-q3",
+      "type": "multiple-choice",
+      "prompt": "Which is the same as $`\\binom{9}{7}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\binom{7}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\binom{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\binom{16}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\binom{9}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "ST26: When order doesn't matter",
+      "explanation": "Choosing the 7 that come along is the same as choosing the 2 that stay."
+    },
+    {
+      "id": "st26-q4",
+      "type": "multiple-choice",
+      "prompt": "You choose 2 of 5 cooks and 3 of 8 waiters. What do you do with $`\\binom{5}{2}`$ and $`\\binom{8}{3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply them"
+        },
+        {
+          "id": "B",
+          "text": "Add them"
+        },
+        {
+          "id": "C",
+          "text": "Divide them"
+        },
+        {
+          "id": "D",
+          "text": "Take the larger one"
+        }
+      ],
+      "answer": "A",
+      "category": "ST26: When order doesn't matter",
+      "explanation": "Each pair of cooks can work with each group of waiters."
+    },
+    {
+      "id": "st27-q1",
+      "type": "multiple-choice",
+      "prompt": "4 of 9 lamps are broken, and you take 3. Which product counts the ways to get exactly one broken lamp?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\binom{4}{1} \\cdot \\binom{5}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\binom{4}{1} \\cdot \\binom{9}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\binom{4}{1} + \\binom{5}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\binom{9}{3} \\cdot \\binom{4}{1}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "ST27: Counting for chance",
+      "explanation": "One of the 4 broken ones, and two of the 5 good ones."
+    },
+    {
+      "id": "st27-q2",
+      "type": "multiple-choice",
+      "prompt": "Which lottery ticket has the best chance to win?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One with numbers from all over"
+        },
+        {
+          "id": "B",
+          "text": "One with last week's numbers"
+        },
+        {
+          "id": "C",
+          "text": "They're all the same"
+        },
+        {
+          "id": "D",
+          "text": "One without a pattern"
+        }
+      ],
+      "answer": "C",
+      "category": "ST27: Counting for chance",
+      "explanation": "Each choice of numbers is one of the equally likely ones."
+    },
+    {
+      "id": "st27-q3",
+      "type": "multiple-choice",
+      "prompt": "You toss a coin 10 times. Why is 5 heads the most likely number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most of the results have 5 heads"
+        },
+        {
+          "id": "B",
+          "text": "The coin tries to balance itself"
+        },
+        {
+          "id": "C",
+          "text": "5 is the chance of heads times 100"
+        },
+        {
+          "id": "D",
+          "text": "Every other number is odd"
+        }
+      ],
+      "answer": "A",
+      "category": "ST27: Counting for chance",
+      "explanation": "$`\\binom{10}{5} = 252`$ of the 1024 results. But that's only about 25%."
+    },
+    {
+      "id": "st27-q4",
+      "type": "multiple-choice",
+      "prompt": "You count the hands you want without an order. How do you count all hands?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With an order, to be safe"
+        },
+        {
+          "id": "B",
+          "text": "It makes no difference"
+        },
+        {
+          "id": "C",
+          "text": "By rolling dice"
+        },
+        {
+          "id": "D",
+          "text": "Without an order, too"
+        }
+      ],
+      "answer": "D",
+      "category": "ST27: Counting for chance",
+      "explanation": "Top and bottom have to count the same kind of thing."
+    },
+    {
+      "id": "st28-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a game has the expected value 2 dollars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the next game, you win exactly 2 dollars"
+        },
+        {
+          "id": "B",
+          "text": "You win 2 dollars more often than anything else"
+        },
+        {
+          "id": "C",
+          "text": "You can't win more than 2 dollars"
+        },
+        {
+          "id": "D",
+          "text": "Over many games, you win about 2 dollars each"
+        }
+      ],
+      "answer": "D",
+      "category": "ST28: What to expect",
+      "explanation": "It's an average. A single game may never pay 2 dollars."
+    },
+    {
+      "id": "st28-q2",
+      "type": "multiple-choice",
+      "prompt": "When is a game fair?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When you win half of the games"
+        },
+        {
+          "id": "B",
+          "text": "When both players bet the same"
+        },
+        {
+          "id": "C",
+          "text": "When the expected gain is 0"
+        },
+        {
+          "id": "D",
+          "text": "When nobody can cheat"
+        }
+      ],
+      "answer": "C",
+      "category": "ST28: What to expect",
+      "explanation": "You can win rarely in a fair game, if you win enough then."
+    },
+    {
+      "id": "st28-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does an insurance company earn money?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most people never have an accident"
+        },
+        {
+          "id": "B",
+          "text": "A policy costs more than the expected damage"
+        },
+        {
+          "id": "C",
+          "text": "Accidents get rarer from year to year"
+        },
+        {
+          "id": "D",
+          "text": "The company bets on accidents"
+        }
+      ],
+      "answer": "B",
+      "category": "ST28: What to expect",
+      "explanation": "With very many customers, the mean damage gets close to what's expected."
+    },
+    {
+      "id": "st28-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find an expected value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add all values, and divide by how many there are"
+        },
+        {
+          "id": "B",
+          "text": "Take the value with the largest chance"
+        },
+        {
+          "id": "C",
+          "text": "Take the value in the middle of the list"
+        },
+        {
+          "id": "D",
+          "text": "Multiply each value by its chance, and add"
+        }
+      ],
+      "answer": "D",
+      "category": "ST28: What to expect",
+      "explanation": "Dividing by how many there are is only right if all are equally likely."
+    },
+    {
+      "id": "st29-q1",
+      "type": "multiple-choice",
+      "prompt": "Two games have the same expected value, and one has a larger standard deviation. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It pays more in the long run"
+        },
+        {
+          "id": "B",
+          "text": "It isn't a fair game"
+        },
+        {
+          "id": "C",
+          "text": "Its results jump around more"
+        },
+        {
+          "id": "D",
+          "text": "It has more possible results"
+        }
+      ],
+      "answer": "C",
+      "category": "ST29: How far off?",
+      "explanation": "The average is the same, but the ride is wilder."
+    },
+    {
+      "id": "st29-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a short way to the variance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`E(X)^2 - E(X^2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`E(X^2) - E(X)^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`E(X^2) + E(X)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`E(X^2 - X)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "ST29: How far off?",
+      "explanation": "The mean of the squares minus the square of the mean. It's never negative."
+    },
+    {
+      "id": "st29-q3",
+      "type": "multiple-choice",
+      "prompt": "A random variable has the variance 0. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its expected value is 0"
+        },
+        {
+          "id": "B",
+          "text": "All values are equally likely"
+        },
+        {
+          "id": "C",
+          "text": "It can't really happen"
+        },
+        {
+          "id": "D",
+          "text": "It always has the same value"
+        }
+      ],
+      "answer": "D",
+      "category": "ST29: How far off?",
+      "explanation": "Nothing is any distance away from the expected value."
+    },
+    {
+      "id": "st29-q4",
+      "type": "multiple-choice",
+      "prompt": "Why might you buy insurance although you lose on average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It saves you from a rare disaster"
+        },
+        {
+          "id": "B",
+          "text": "It makes accidents less likely"
+        },
+        {
+          "id": "C",
+          "text": "It has a positive expected value for you"
+        },
+        {
+          "id": "D",
+          "text": "You always get the money back at the end"
+        }
+      ],
+      "answer": "A",
+      "category": "ST29: How far off?",
+      "explanation": "You pay a little for a smaller spread. For a phone, it's hardly worth it. For a house, it is."
+    },
+    {
+      "id": "st30-q1",
+      "type": "multiple-choice",
+      "prompt": "When is $`E(X + Y) = E(X) + E(Y)`$ true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only if X and Y are independent"
+        },
+        {
+          "id": "B",
+          "text": "Only if both are positive"
+        },
+        {
+          "id": "C",
+          "text": "Only for dice and coins"
+        },
+        {
+          "id": "D",
+          "text": "Always"
+        }
+      ],
+      "answer": "D",
+      "category": "ST30: Adding up luck",
+      "explanation": "It's the variance that needs independence."
+    },
+    {
+      "id": "st30-q2",
+      "type": "multiple-choice",
+      "prompt": "X and Y are independent. What's the variance of $`X - Y`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The difference of the two variances"
+        },
+        {
+          "id": "B",
+          "text": "The product of the two variances"
+        },
+        {
+          "id": "C",
+          "text": "0, because the luck cancels"
+        },
+        {
+          "id": "D",
+          "text": "The sum of the two variances"
+        }
+      ],
+      "answer": "D",
+      "category": "ST30: Adding up luck",
+      "explanation": "Two sources of luck make more spread, whether you add or subtract."
+    },
+    {
+      "id": "st30-q3",
+      "type": "multiple-choice",
+      "prompt": "How many times as many people do you need to make a survey twice as exact?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as many"
+        },
+        {
+          "id": "B",
+          "text": "4 times as many"
+        },
+        {
+          "id": "C",
+          "text": "8 times as many"
+        },
+        {
+          "id": "D",
+          "text": "100 times as many"
+        }
+      ],
+      "answer": "B",
+      "category": "ST30: Adding up luck",
+      "explanation": "The spread of a mean shrinks with $`\\sqrt{n}`$, and $`\\sqrt{4} = 2`$."
+    },
+    {
+      "id": "st30-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do many tries together seem so regular?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The spread grows slower than the number of tries"
+        },
+        {
+          "id": "B",
+          "text": "Bad luck is paid back by good luck"
+        },
+        {
+          "id": "C",
+          "text": "The chances change after many tries"
+        },
+        {
+          "id": "D",
+          "text": "Large numbers can't be random"
+        }
+      ],
+      "answer": "A",
+      "category": "ST30: Adding up luck",
+      "explanation": "100 times the tries make only 10 times the spread."
+    },
+    {
+      "id": "st31-q1",
+      "type": "multiple-choice",
+      "prompt": "Why are only 23 people enough for a likely shared birthday?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Birthdays bunch up in the summer"
+        },
+        {
+          "id": "B",
+          "text": "23 is just above half of 45"
+        },
+        {
+          "id": "C",
+          "text": "There are so many pairs"
+        },
+        {
+          "id": "D",
+          "text": "Somebody will share **your** birthday"
+        }
+      ],
+      "answer": "C",
+      "category": "ST31: Surprises",
+      "explanation": "23 people make 253 pairs, and any of them will do."
+    },
+    {
+      "id": "st31-q2",
+      "type": "multiple-choice",
+      "prompt": "In the game with three doors, why does switching help?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The car moves after your first choice"
+        },
+        {
+          "id": "B",
+          "text": "The last door is always the best one"
+        },
+        {
+          "id": "C",
+          "text": "The host knows where the car is"
+        },
+        {
+          "id": "D",
+          "text": "You now choose between two equal doors"
+        }
+      ],
+      "answer": "C",
+      "category": "ST31: Surprises",
+      "explanation": "He never opens the door with the car, so he tells you something about the door he left closed."
+    },
+    {
+      "id": "st31-q3",
+      "type": "multiple-choice",
+      "prompt": "A question says \"at least one\". What's usually the fastest way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the chances of all tries"
+        },
+        {
+          "id": "B",
+          "text": "1 minus the chance of none"
+        },
+        {
+          "id": "C",
+          "text": "Divide by the number of tries"
+        },
+        {
+          "id": "D",
+          "text": "Use Bayes' theorem"
+        }
+      ],
+      "answer": "B",
+      "category": "ST31: Surprises",
+      "explanation": "\"None\" can happen in just one way."
+    },
+    {
+      "id": "st31-q4",
+      "type": "multiple-choice",
+      "prompt": "You know a sign, and you want to know the cause. Which tool fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule for \"or\""
+        },
+        {
+          "id": "B",
+          "text": "The expected value"
+        },
+        {
+          "id": "C",
+          "text": "A factorial"
+        },
+        {
+          "id": "D",
+          "text": "Bayes' theorem"
+        }
+      ],
+      "answer": "D",
+      "category": "ST31: Surprises",
+      "explanation": "It turns $`P(\\text{sign} | \\text{cause})`$ into $`P(\\text{cause} | \\text{sign})`$."
     }
   ]
 }

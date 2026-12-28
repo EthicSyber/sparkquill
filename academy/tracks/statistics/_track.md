@@ -4,7 +4,7 @@ summary: "What do many different answers say together, and what can you know abo
 project: late buses, fair dice, and how sure you can be
 school: Mathematics
 order: 106
-decks: [describing-data]
+decks: [describing-data, chance]
 quiz: statistics-quiz
 tags: [statistics]
 ---
@@ -25,9 +25,9 @@ All people, classes and companies in the examples are invented, unless a lesson 
 
 Do the practice problems on paper, or with a calculator. The lists are short on purpose. Once you've found a standard deviation by hand three times, let a machine do it.
 
-The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. Press "Draw the graph" for a dot plot with its box plot, or a histogram.
+The [math tools](/math) show every step. `mean`, `median`, `mode`, `quartiles` and `stdev` work on any list, such as `median(3, 5, 8, 12)`. `summary` puts everything about a list on one page, `freq` and `bins` count, `outliers` finds the strangers, and `zscore` says how unusual a value is. For chances, there are `dice`, `atleastone`, `bayes`, `comb`, `expected` and more, and `tries` plays a game thousands of times. Press "Draw the graph" for a dot plot with its box plot, a histogram, or the bars of two dice.
 
-After each lesson, take its quiz. [Endless data](/decks/generate:data) has new numbers on every run. In the [Describing data](/decks/describing-data) deck you type your answers.
+After each lesson, take its quiz. [Endless data](/decks/generate:data) and [Endless chance](/decks/generate:chance) have new numbers on every run. In the [Describing data](/decks/describing-data) and [Chance](/decks/chance) decks you type your answers.
 
 ## The path
 
@@ -52,6 +52,27 @@ After each lesson, take its quiz. [Endless data](/decks/generate:data) has new n
 | ST14 | Every number can be right, and the picture wrong |
 | ST15 | Look, middle, spread, strangers, and then say it in words |
 
+### Unit 2: Chance
+
+| Lesson | The new idea |
+|---|---|
+| ST16 | A probability is a share of equally likely results |
+| ST17 | The share settles, and luck has no memory |
+| ST18 | List every result, and count |
+| ST19 | Don't count twice what belongs to both |
+| ST20 | Along the branches, multiply |
+| ST21 | At least once is 1 minus never |
+| ST22 | A bag remembers what you took |
+| ST23 | What you know becomes the new whole |
+| ST24 | The way you want, divided by all the ways that lead there |
+| ST25 | Multiply the choices, one place after the other |
+| ST26 | Divide by the orders that are the same |
+| ST27 | Choose from each kind, and multiply |
+| ST28 | Each value times its chance |
+| ST29 | The same average can be a calm or a wild ride |
+| ST30 | Variances add, and the spread grows with the root |
+| ST31 | If you're stuck, imagine 1000 tries |
+
 ### What comes next
 
-Unit 2 is about chance: what a probability is, and how to work with it. After that come distributions, samples and what they tell you about everybody, tests, and how two things are connected.
+Unit 3 is about distributions: the shapes that chance likes to make, and the bell curve above all. After that come samples and what they tell you about everybody, tests, and how two things are connected.

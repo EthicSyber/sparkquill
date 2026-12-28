@@ -1,10 +1,12 @@
 """The math core. tests/js/math.test.mjs checks that the JavaScript one agrees (tests/fixtures/math.json)."""
 import cmath
+import itertools
 import json
 import math
 import re
 import statistics
 import time
+from fractions import Fraction
 
 import pytest
 
@@ -83,6 +85,8 @@ FACTS = [
     ("integrate(1/(x^2 - 1))", "ln(abs(x - 1))/2 - ln(abs(x + 1))/2 + C"), ("integrate(x^3*sqrt(x^2 + 1))", "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3 + C"), ("integrate(abs(x^2 - 4x + 3), 0, 4)", "4"), ("integrate(sqrt(4 - x^2), -2, 2)", "2pi"),
     ("integrate(x^2, 3, 0)", "-9"), ("usub(2x*cos(x^2), x^2)", "sin(x^2) + C"), ("usub(2x*sqrt(x^2 + 5), x^2 + 5, 0, 2)", "18 - 10sqrt(5)/3"), ("areabetween(x + 2, x^2)", "9/2"), ("areabetween(x^3, x)", "1/2"),
     ("areabetween(sin(x), cos(x), 0, pi)", "2sqrt(2)"), ("avgvalue(x^2, 0, 3)", "3"), ("fromslope(2x, 1, 5)", "x^2 + 4"), ("fromslope(1/x, 1, 2)", "ln(abs(x)) + 2"), ("diffint(cos(t^3), t, 0, x^2)", "2x*cos(x^6)"), ("diffint(e^(t^2), t, x, 4)", "-e^(x^2)"),
+    ("either(1/4, 1/13, 1/52)", "4/13"), ("given(0.36, 0.45)", "4/5"), ("bayes(0.01, 0.9, 0.05)", "2/13"), ("atleastone(1/6, 4)", "671/1296"), ("perm(8, 3)", "336"), ("rearrange(4, 4, 2, 1)", "34650"),
+    ("draws(3, 10, 4, 1)", "1/2"), ("expected([1, 2, 3, 4, 5, 6], [1/6, 1/6, 1/6, 1/6, 1/6, 1/6])", "7/2"), ("expvar([1, 7], [1/2, 1/2])", "9"), ("expsd([1, 7], [1/2, 1/2])", "3"),
     ("mean(2, 3, 5, 6, 9)", "5"), ("mean(1/2, 1/3, 2/3)", "1/2"), ("median(11, 2, 8, 5, 17, 6)", "7"), ("range(7, -5, 12, 0, -9, 3)", "21"), ("iqr(1, 3, 4, 7, 9, 10, 15)", "7"),
     ("wmean([90, 80, 70], [20, 30, 50])", "77"), ("geomean(2, 8)", "4"), ("harmean(60, 40)", "48"), ("percentile([11, 14, 15, 19, 22, 26, 31, 38], 70)", "26"), ("zscore(82, 70, 8)", "3/2"),
     ("pvar(3, 7, 8, 14)", "31/2"), ("pstdev(2, 4, 4, 4, 5, 5, 7, 9)", "2"), ("var(5, 9, 10, 12)", "26/3"), ("stdev(4, 8, 12)", "4"),
@@ -209,6 +213,26 @@ def test_what_an_integral_cannot_do(line, words):
     with pytest.raises(MathError) as caught:
         run(line)
     assert words in str(caught.value) and isinstance(caught.value, SparkQuillError)
+
+
+@pytest.mark.parametrize("line", ["given(1/2, 0)", "given(1/2, 1/3)", "bayes(0, 1, 0)", "either(2, 0, 0)", "expected([1, 2], [1/2])", "expected([1, 2], [1/2, 1/3])", "dice(0)", "rearrange(-1)",
+                                  "draws(5, 4, 1, 1)", "birthday(0)", "tries(1/2, 0)", "atleastone(3/2, 2)"])
+def test_what_chance_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith((".", "?"))
+
+
+def test_chance_shows_its_steps():
+    for line in ("bayes(0.01, 0.9, 0.05)", "atleastone(1/6, 4)", "comb(10, 4)", "draws(3, 10, 4, 1)", "expsd([1, 7], [1/2, 1/2])", "either(1/4, 1/13, 1/52)"):
+        assert len(run(line).steps) >= 2, line
+    assert run("perm(8, 3)").steps
+    assert len(run("dice(2)").table["rows"]) == 11
+
+
+def test_the_same_luck_gives_the_same_game():
+    first, again, other = (run(f"tries(1/6, 5000, {luck})").table["rows"] for luck in (7, 7, 8))
+    assert first == again != other
 
 
 @pytest.mark.parametrize("line", ["stdev(4)", "zscore(1, 2, 0)", "wmean([1, 2], [1])", "wmean([1, 2], [0, 0])", "wmean([1, 2], [-1, 2])", "geomean(1, -2)", "harmean(1, 0)", "percentile([1, 2], 101)", "bins([1, 2], 0)", "bins([1, 1000000], 1)"])
@@ -884,6 +908,76 @@ def measure_answer(kind: str, prompt: str) -> str:
     return run(f"polararea({rules[0]}, {ends})").text
 
 
+def chance_answer(kind: str, prompt: str) -> Fraction | float:
+    """The answer to a question about chance, found by listing all results."""
+    said, given = re.sub(r"\$`.+?`\$", "", prompt), re.findall(r"\$`(.+?)`\$", prompt)[-1]
+    shares = [Fraction(int(a), int(b)) for a, b in re.findall(r"\\frac\{(\d+)\}\{(\d+)\}", given)]
+    n = [float(v) if "." in v else int(v) for v in re.findall(r"\d+(?:\.\d+)?", re.sub(r"\\frac\{\d+\}\{\d+\}|box \d", "", given))]
+    words = [int(v) for v in re.findall(r"\d+", said)]
+
+    def share(results, good) -> Fraction:
+        results = list(results)
+        return Fraction(sum(map(bool, map(good, results))), len(results))
+
+    if kind == "cha-sum":
+        return share(itertools.product(range(1, 7), repeat=2), lambda r: sum(r) == n[0])
+    if kind == "cha-bag":
+        return share("r" * n[0] + "b" * n[1] + "g" * n[2], lambda c: (c == "r") != ("isn't" in said))
+    if kind in ("cha-or", "cha-given"):  # 600 cases: the first ones have both, then only A, then only B
+        a, b, both = (int(600 * v) for v in shares)
+        cases = [(True, True)] * both + [(True, False)] * (a - both) + [(False, True)] * (b - both)
+        cases += [(False, False)] * (600 - len(cases))
+        return share(cases, any) if kind == "cha-or" else share([c for c in cases if c[1]], all)
+    if kind == "cha-neither":
+        soccer, chess = set(range(n[0])), set(range(n[0] - n[2], n[0] - n[2] + n[1]))
+        return len(set(range(words[0])) - soccer - chess)
+    if kind == "cha-both":
+        return share(itertools.product(range(shares[0].denominator), range(shares[1].denominator)), lambda r: r[0] < shares[0].numerator and r[1] < shares[1].numerator)
+    if kind == "cha-once":
+        return share(itertools.product(range(shares[0].denominator), repeat=words[0]), lambda r: min(r) < shares[0].numerator)
+    if kind == "cha-pair":
+        return share(itertools.permutations("r" * n[0] + "b" * n[1], 2), lambda r: r[0] != r[1] if "each color" in said else r == ("r", "r"))
+    if kind == "cha-turn":
+        marbles = [(box, i < red) for box, red in enumerate(n) for i in range(words[0])]
+        return share([m for m in marbles if m[1]], lambda m: m[0] == 0)
+    if kind == "cha-orders":
+        return sum(1 for _ in itertools.permutations(range(n[0])))
+    if kind == "cha-places":
+        return sum(1 for _ in itertools.permutations(range(n[0]), 3 if "third" in said else 2))
+    if kind == "cha-team":
+        return sum(1 for _ in itertools.combinations(range(n[0]), words[0]))
+    if kind == "cha-letters":
+        word = re.search(r"[A-Z]{3,}", given)[0]
+        return len(set(itertools.permutations(word)))
+    if kind == "cha-heads":
+        return share(itertools.product("HT", repeat=words[0]), lambda r: r.count("H") == n[0])
+    if kind == "cha-draws":
+        return share(itertools.combinations("a" * n[0] + "p" * n[1], words[0]), lambda r: r.count("a") == words[1])
+    if kind == "cha-expect":
+        return sum(v * p for v, p in zip(n[::2], n[1::2], strict=True))
+    if kind == "cha-game":
+        return words[1] * shares[0] - words[0]
+    if kind == "cha-often":
+        return words[0] * shares[0]
+    if kind == "cha-var":  # the same share of a list, for Python's own statistics
+        size = math.lcm(*(v.denominator for v in shares))
+        return statistics.pvariance([v for v, p in zip(n, shares, strict=True) for _ in range(int(p * size))])
+    if kind == "cha-spread":  # X and Y are each one of two values, equally often
+        a, b = n
+        sign = 1 if "+" in prompt else -1
+        return statistics.pstdev([x + sign * y for x in (-a, a) for y in (-b, b)])
+    assert kind == "cha-average", kind
+    return n[0] / math.sqrt(words[0])
+
+
+def check_chance(kind: str, q: dict) -> None:
+    from .texmath import value
+    right = float(chance_answer(kind, q["prompt"]))
+    sizes = {c["id"]: value(c["text"].strip("$`")) for c in q["choices"]}
+    assert len({round(v, 9) for v in sizes.values()}) == 4, q
+    assert [k for k, v in sizes.items() if abs(v - right) < 1e-9] == [q["answer"]], (q, right)
+
+
 def quarters(values: list[int]) -> tuple[float, float]:
     """The first and the third quartile, without the median of an odd list."""
     values, half = sorted(values), len(values) // 2
@@ -1343,6 +1437,9 @@ def test_generated_math_is_right(kind):
             for c in q["choices"]:
                 choice = plain(re.sub(r"e\^\{([^{}]+)\}", r"e^(\1)", re.sub(r"\\ln\|(.+?)\|", r"ln(abs(\1))", c["text"].strip("$`"))))
                 assert judge(choice, asked["accept"], form) == ("right" if c["id"] == q["answer"] else "wrong"), (q, c)
+            continue
+        if kind.startswith("cha-"):
+            check_chance(kind, q)
             continue
         if kind.startswith("dat-"):
             check_data(kind, q)

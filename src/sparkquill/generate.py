@@ -69,6 +69,7 @@ TOPICS = (
     Topic("series", "Endless series", "Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.", "math"),
     Topic("differential-equations", "Endless differential equations", "Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
+    Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
 )
 
 
@@ -4649,6 +4650,224 @@ def _dat_change(rng: Rng) -> Made:
     return _whole(f"The largest of {n} different values gets {d} larger. By how much does the {'mean' if is_mean else 'median'} change?", f"n = {n}, \\quad +{d}", right, _without([d, 0 if is_mean else k, n], right), why)
 
 
+#: Values m - k, m and m + k, where each end has the chance 1/n. The variance 2k²/n is whole.
+_AROUND = ((2, 8), (4, 8), (6, 8), (2, 4), (4, 4), (3, 18), (3, 6), (6, 6), (3, 3), (6, 3), (5, 5), (5, 10), (10, 10))
+_WORDS = ("LEVEL", "NOON", "BANANA", "COFFEE", "KAYAK", "EGG", "PEPPER", "TOMATO", "LETTER", "BOOK", "DAD", "COCOA", "ERROR", "TREE", "APPLE", "PUZZLE", "SEES", "MAMMA")
+_SPREADS = ((3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17), (9, 12, 15), (7, 24, 25), (12, 16, 20), (20, 21, 29))
+
+
+def _chance_is(ask: str, tex: str, n: int, d: int, wrong: list[tuple[int, int]], why: str) -> Made:
+    """A question whose answer is a chance. The wrong answers lie between 0 and 1 too."""
+    near = [*wrong, (n + 1, d), (n - 1, d), (n + 2, d), (n - 2, d), (1, 2), (1, 3), (2, 3), (1, 4), (3, 4)]
+    return _math(ask, tex, _frac(n, d), _slash(n, d), _without([_frac(*w) for w in near if 0 < w[0] < w[1]], _frac(n, d)), why, "simplest")
+
+
+def _said(*parts: str) -> str:
+    """Formulas next to each other."""
+    return ", \\quad ".join(parts)
+
+
+def _of(count: int, name: str) -> str:
+    return f"{count} \\text{{ {name}}}"
+
+
+def _binom(n: int, k: int) -> str:
+    return f"\\binom{{{n}}}{{{k}}}"
+
+
+def _reduced(top: int, bottom: int) -> str:
+    """The last step to the simplest form, if there is one."""
+    return "" if _lowest(top, bottom)[1] == bottom else f" In simplest form that is {_f(_frac(top, bottom))}."
+
+
+def _cha_sum(rng: Rng) -> Made:
+    t = rng.int(2, 12)
+    ways = 6 - abs(t - 7)
+    why = f"{ways} of the 36 results {'has' if ways == 1 else 'have'} this total: {_f(_over(ways, 36))}."
+    return _chance_is("You throw two dice. What's the chance of this total?", f"\\text{{total}} = {t}", ways, 36, [(1, 11), (ways, 12), (t, 36), (1, 6)], f"{why}{_reduced(ways, 36)}")
+
+
+def _cha_bag(rng: Rng) -> Made:
+    r, b, g = rng.int(2, 9), rng.int(2, 9), rng.int(1, 9)
+    n, isnt = r + b + g, rng.int(0, 1) == 1
+    good = n - r if isnt else r
+    verb = "isn't" if isnt else "is"
+    why = f"{good} of the {n} marbles are {'not red' if isnt else 'red'}: {_f(_over(good, n))}.{_reduced(good, n)}"
+    return _chance_is(f"You draw one marble from this bag. What's the chance that it {verb} red?", _said(_of(r, "red"), _of(b, "blue"), _of(g, "green")), good, n,
+                      [(n - good, n), (r, b + g), (1, 3), (b, n)], why)
+
+
+def _cha_or(rng: Rng) -> Made:
+    n, both, a, b = rng.pick([20, 24, 30, 40]), rng.int(1, 4), rng.int(2, 7), rng.int(2, 7)
+    left, right = a + both, b + both
+    total = left + right - both
+    why = f"Add both chances, and take away what you counted twice: {_f(f'{_over(left, n)} + {_over(right, n)} - {_over(both, n)} = {_over(total, n)}')}.{_reduced(total, n)}"
+    either = _f("P(A \\text{ or } B)")
+    return _chance_is(f"What's the chance {either}?", _said(f"P(A) = {_over(left, n)}", f"P(B) = {_over(right, n)}", f"P(A \\text{{ and }} B) = {_over(both, n)}"), total, n,
+                      [(left + right, n), (a + b, n), (left * right, n * n)], why)
+
+
+def _cha_neither(rng: Rng) -> Made:
+    both, a, b, none = rng.int(2, 8), rng.int(3, 12), rng.int(3, 12), rng.int(1, 9)
+    n, left, right = both + a + b + none, a + both, b + both
+    why = f"{_f(f'{left} + {right} - {both} = {a + b + both}')} do at least one of them, so {_f(f'{n} - {a + b + both} = {none}')} do neither."
+    return _whole(f"In a class of {n}, this many play soccer, play chess, and do both. How many do neither?", _said(_of(left, "soccer"), _of(right, "chess"), _of(both, "both")), none,
+                  _without([w for w in (none + both, abs(n - left - right), n - left, n - right) if w], none), why)
+
+
+def _cha_both(rng: Rng) -> Made:
+    (a, b), (c, d) = _proper(rng), _proper(rng)
+    why = f"Neither one changes the other, so multiply: {_f(f'{_over(a, b)} {DOT} {_over(c, d)} = {_over(a * c, b * d)}')}.{_reduced(a * c, b * d)}"
+    return _chance_is("A and B have nothing to do with each other. What's the chance that both happen?", _said(f"P(A) = {_over(a, b)}", f"P(B) = {_over(c, d)}"), a * c, b * d,
+                      [(a * d + b * c, b * d), (a + c, b + d), (a * d + b * c - a * c, b * d), ((b - a) * (d - c), b * d)], why)
+
+
+def _cha_once(rng: Rng) -> Made:
+    d, n = rng.int(2, 5), rng.int(2, 4)
+    p, q = _lowest(rng.int(1, d - 1), d)
+    top, bottom = (q - p) ** n, q ** n
+    never = _over(q - p, q)
+    why = f"First the chance that it never happens: {_f(f'({never})^{n} = {_over(top, bottom)}')}. The rest is {_f(f'1 - {_over(top, bottom)} = {_over(bottom - top, bottom)}')}."
+    return _chance_is(f"Something happens with this chance in each try. What's the chance that it happens at least once in {n} tries?", f"p = {_over(p, q)}", bottom - top, bottom,
+                      [(top, bottom), (p ** n, bottom), (n * p, q), (bottom - p ** n, bottom)], why)
+
+
+def _cha_pair(rng: Rng) -> Made:
+    r, b, mixed = rng.int(2, 7), rng.int(2, 7), rng.int(0, 1) == 1
+    n = r + b
+    below = n * (n - 1)
+    good = 2 * r * b if mixed else r * (r - 1)
+    if mixed:
+        why = f"Red and then blue, or blue and then red: {_f(f'2 {DOT} {_over(r, n)} {DOT} {_over(b, n - 1)} = {_over(good, below)}')}."
+    else:
+        why = f"After one red marble, {r - 1} of the {n - 1} that are left {'is' if r == 2 else 'are'} red: {_f(f'{_over(r, n)} {DOT} {_over(r - 1, n - 1)} = {_over(good, below)}')}."
+    near = [(r * b, below), (2 * r * b, n * n), (r * b, n * n), (1, 2)] if mixed else [(r * r, n * n), (r * (r - 1), n * n), (r * r, below), (r, n)]
+    ask = f"You draw two marbles from this bag without putting the first back. What's the chance {'of one in each color' if mixed else 'that both are red'}?"
+    return _chance_is(ask, _said(_of(r, "red"), _of(b, "blue")), good, below, near, f"{why}{_reduced(good, below)}")
+
+
+def _cha_given(rng: Rng) -> Made:
+    n, both, a, b = rng.pick([20, 25, 40, 50]), rng.int(1, 7), rng.int(1, 5), rng.int(1, 5)
+    left, right = a + both, b + both
+    why = f"Only the {right} cases with B count now, and A is true in {both} of them: {_f(f'{_over(both, n)} : {_over(right, n)} = {_over(both, right)}')}.{_reduced(both, right)}"
+    return _chance_is(f"You know that B happened. What's the chance {_f('P(A | B)')}?", _said(f"P(A) = {_over(left, n)}", f"P(B) = {_over(right, n)}", f"P(A \\text{{ and }} B) = {_over(both, n)}"), both, right,
+                      [(both, left), (left, n), (both, n), (right, n)], why)
+
+
+def _cha_turn(rng: Rng) -> Made:
+    n = rng.int(4, 9)
+    a = rng.int(1, n - 1)
+    b = rng.pick([v for v in range(1, n + 1) if v != a])
+    why = f"Both boxes are equally likely and hold {n} marbles, so each of the {a + b} red marbles is equally likely. {a} of them {'is' if a == 1 else 'are'} in box 1: {_f(_over(a, a + b))}.{_reduced(a, a + b)}"
+    return _chance_is(f"Two boxes hold {n} marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?",
+                      _said(f"\\text{{box 1: }} {_of(a, 'red')}", f"\\text{{box 2: }} {_of(b, 'red')}"), a, a + b, [(1, 2), (a, n), (b, a + b), (a, 2 * n)], why)
+
+
+def _cha_orders(rng: Rng) -> Made:
+    n = rng.int(3, 8)
+    right = math.factorial(n)
+    said = f" {DOT} ".join(str(v) for v in range(n, 0, -1))
+    return _whole("In how many orders can this many people stand in a row?", _of(n, "people"), right, _without([n * n, n ** n, math.factorial(n - 1), 2 ** n], right), f"{n} choices for the first place, {n - 1} for the next, and so on: {_f(f'{said} = {right}')}.")
+
+
+def _cha_places(rng: Rng) -> Made:
+    n, k = rng.int(5, 12), rng.int(2, 3)
+    right = math.perm(n, k)
+    said = f" {DOT} ".join(str(n - i) for i in range(k))
+    prizes = "first and second" if k == 2 else "first, second and third"
+    return _whole(f"This many people run a race. In how many ways can the {prizes} place go?", _of(n, "people"), right, _without([math.comb(n, k), n ** k, n * k, math.perm(n, k + 1)], right),
+                  f"Every place has one person fewer to choose from: {_f(f'{said} = {right}')}.")
+
+
+def _cha_team(rng: Rng) -> Made:
+    n, k = rng.int(5, 12), rng.int(2, 4)
+    right = math.comb(n, k)
+    return _whole(f"How many different teams of {k} can you make from this many people?", _of(n, "people"), right, _without([math.perm(n, k), n * k, n ** k, math.comb(n, k - 1)], right),
+                  f"The order in a team doesn't matter: {_f(f'{_binom(n, k)} = {_over(math.perm(n, k), math.factorial(k))} = {right}')}.")
+
+
+def _cha_letters(rng: Rng) -> Made:
+    word = rng.pick(_WORDS)
+    n = len(word)
+    sizes = [k for k in (word.count(c) for c in dict.fromkeys(word)) if k > 1]
+    below = math.prod(math.factorial(k) for k in sizes)
+    right = math.factorial(n) // below
+    shared = _tall(f"{n}!", f" {DOT} ".join(f"{k}!" for k in sizes))
+    why = f"{n} letters have {_f(f'{n}! = {math.factorial(n)}')} orders, but swapping equal letters changes nothing: {_f(f'{shared} = {right}')}."
+    return _whole("How many different words, with or without a meaning, can you make from all these letters?", f"\\text{{{word}}}", right, _without([math.factorial(n), math.factorial(len(set(word))), math.factorial(n) // 2, right * 2], right), why)
+
+
+def _cha_heads(rng: Rng) -> Made:
+    n = rng.int(3, 6)
+    k = rng.int(1, n - 1)
+    ways, below = math.comb(n, k), 2 ** n
+    why = f"{_f(f'{_binom(n, k)} = {ways}')} of the {_f(f'2^{n} = {below}')} results have exactly {k}: {_f(_over(ways, below))}.{_reduced(ways, below)}"
+    return _chance_is(f"You toss a coin {n} times. What's the chance of exactly this many heads?", _of(k, "head" if k == 1 else "heads"), ways, below, [(1, below), (k, n), (1, n + 1), (k, below), (1, 2)], why)
+
+
+def _cha_draws(rng: Rng) -> Made:
+    a, b, k = rng.int(2, 5), rng.int(2, 5), rng.int(2, 3)
+    j = rng.int(max(0, k - b), min(k, a)) or 1
+    ways, others, below = math.comb(a, j), math.comb(b, k - j), math.comb(a + b, k)
+    good = ways * others
+    why = f"{_f(f'{_binom(a, j)} {DOT} {_binom(b, k - j)} = {good}')} of the {_f(f'{_binom(a + b, k)} = {below}')} ways to take {k}: {_f(_over(good, below))}.{_reduced(good, below)}"
+    return _chance_is(f"You take {k} pieces of fruit from this basket without looking. What's the chance of exactly {j} {'apple' if j == 1 else 'apples'}?", _said(_of(a, "apples"), _of(b, "pears")), good, below,
+                      [(ways, below), (j, k), (a, a + b), (a ** j * b ** (k - j), (a + b) ** k), (1, below)], why)
+
+
+def _cha_expect(rng: Rng) -> Made:
+    p, q = rng.int(1, 4), rng.int(1, 4)
+    a, b = rng.int(1, 5), rng.int(6, 12)
+    rest = 10 - p - q
+    right = a * p + b * q
+    each = [f"P(0) = {_parts(rest, 10)}", f"P({a}) = {_parts(p, 10)}", f"P({b}) = {_parts(q, 10)}"]
+    said = f"0 {DOT} {_parts(rest, 10)} + {a} {DOT} {_parts(p, 10)} + {b} {DOT} {_parts(q, 10)} = {_parts(right, 10)}"
+    return _in_parts(f"X can be 0, {a} or {b}. What's its expected value?", _said(*each), right, 10, [(a + b) * 10 // 3, 5 * (a + b), b * q, a * q + b * p], f"Multiply each value by its chance, and add: {_f(said)}.")
+
+
+def _cha_game(rng: Rng) -> Made:
+    n, m = rng.pick([4, 5, 6, 8, 10, 20]), rng.int(3, 9)
+    cost = m + rng.pick([-1, 1, 2, 3])
+    right = m - cost
+    why = f"On average you win {_f(f'{n * m} {DOT} {_over(1, n)} = {m}')} points for {cost} that you pay: {_f(f'{m} - {cost} = {right}')} per game."
+    return _whole(f"A game costs {cost} points. You win {n * m} points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.", f"P(\\text{{win}}) = {_over(1, n)}", right,
+                  _without([-right, m, n * m - cost, -cost], right), why)
+
+
+def _cha_often(rng: Rng) -> Made:
+    a, b = _proper(rng)
+    n = b * rng.int(3, 30)
+    right = n // b * a
+    return _whole(f"How often do you expect it to happen in {n} tries?", f"p = {_over(a, b)}", right, _without([n // b, n - right, n // 2, n // b * (a + 1)], right), f"The number of tries times the chance: {_f(f'{n} {DOT} {_over(a, b)} = {right}')}.")
+
+
+def _cha_var(rng: Rng) -> Made:
+    (k, n), m = rng.pick(_AROUND), rng.int(0, 9)
+    m += k
+    right = 2 * k * k // n
+    each = [f"P({m - k}) = {_over(1, n)}", f"P({m}) = {_frac(n - 2, n)}", f"P({m + k}) = {_over(1, n)}"]
+    why = f"The expected value is {_f(str(m))}, because both sides are alike. Two values are {k} away from it: {_f(f'2 {DOT} {k * k} {DOT} {_over(1, n)} = {right}')}."
+    return _whole("What's the variance of X?", _said(*each), right, _without([k, k * k, m, 2 * k], right), why)
+
+
+def _cha_spread(rng: Rng) -> Made:
+    (a, b, c), k, swap = rng.pick(_SPREADS), rng.int(1, 3), rng.int(0, 1)
+    a, b, c = a * k, b * k, c * k
+    if swap:
+        a, b = b, a
+    sign = rng.pick(["+", "-"])
+    why = f"Variances add, also for a difference: {_f(f'{a}^2 + {b}^2 = {c * c}')}. The root of that is {_f(str(c))}."
+    return _whole(f"X and Y have nothing to do with each other. What's the standard deviation of {_f(f'X {sign} Y')}?", _said(f"\\sigma_X = {a}", f"\\sigma_Y = {b}"), c, _without([a + b, abs(a - b), c * c], c), why)
+
+
+def _cha_average(rng: Rng) -> Made:
+    root, m = rng.int(2, 10), rng.int(1, 9)
+    n = root * root
+    root_of = f"\\sqrt{{{n}}} = {root}"
+    why = f"The mean of {n} values is {_f(root_of)} times steadier: {_f(f'{root * m} : {root} = {m}')}."
+    return _whole(f"One value has this standard deviation. What's the standard deviation of the mean of {n} such values?", f"\\sigma = {root * m}", m, _without([root * m, root, root * m * root, 2 * m], m), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -5226,6 +5445,27 @@ KINDS: dict[str, Kind] = {
     "dat-move": Kind("data", "Spread and z-scores", "intermediate", _dat_move),
     "dat-z": Kind("data", "Spread and z-scores", "entry", _dat_z),
     "dat-zback": Kind("data", "Spread and z-scores", "entry", _dat_zback),
+    "cha-sum": Kind("chance", "All the results", "entry", _cha_sum),
+    "cha-bag": Kind("chance", "All the results", "entry", _cha_bag),
+    "cha-or": Kind("chance", "All the results", "intermediate", _cha_or),
+    "cha-neither": Kind("chance", "All the results", "entry", _cha_neither),
+    "cha-both": Kind("chance", "More than one try", "entry", _cha_both),
+    "cha-once": Kind("chance", "More than one try", "intermediate", _cha_once),
+    "cha-pair": Kind("chance", "More than one try", "intermediate", _cha_pair),
+    "cha-given": Kind("chance", "What you already know", "intermediate", _cha_given),
+    "cha-turn": Kind("chance", "What you already know", "intermediate", _cha_turn),
+    "cha-orders": Kind("chance", "Counting", "entry", _cha_orders),
+    "cha-places": Kind("chance", "Counting", "entry", _cha_places),
+    "cha-team": Kind("chance", "Counting", "entry", _cha_team),
+    "cha-letters": Kind("chance", "Counting", "intermediate", _cha_letters),
+    "cha-heads": Kind("chance", "Counting", "intermediate", _cha_heads),
+    "cha-draws": Kind("chance", "Counting", "intermediate", _cha_draws),
+    "cha-expect": Kind("chance", "What to expect", "entry", _cha_expect),
+    "cha-game": Kind("chance", "What to expect", "intermediate", _cha_game),
+    "cha-often": Kind("chance", "What to expect", "entry", _cha_often),
+    "cha-var": Kind("chance", "What to expect", "intermediate", _cha_var),
+    "cha-spread": Kind("chance", "What to expect", "intermediate", _cha_spread),
+    "cha-average": Kind("chance", "What to expect", "intermediate", _cha_average),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

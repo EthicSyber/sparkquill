@@ -1468,6 +1468,42 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "either",
+    "call": "either(a, b, both)",
+    "topic": "Statistics and probability",
+    "about": "The chance of one thing or another, if you know the chance of both.",
+    "example": "either(1/2, 1/3, 1/6)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "given",
+    "call": "given(both, known)",
+    "topic": "Statistics and probability",
+    "about": "The chance of something, once you know that something else happened.",
+    "example": "given(1/6, 1/2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "bayes",
+    "call": "bayes(before, sign if true, sign if not)",
+    "topic": "Statistics and probability",
+    "about": "How likely something is after you've seen a sign for it.",
+    "example": "bayes(0.01, 0.9, 0.05)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "atleastone",
+    "call": "atleastone(p, n)",
+    "topic": "Statistics and probability",
+    "about": "The chance that something happens at least once in n tries.",
+    "example": "atleastone(1/6, 4)",
+    "least": 2,
+    "most": 2
+  },
+  {
     "name": "comb",
     "call": "comb(n, k)",
     "topic": "Statistics and probability",
@@ -1484,6 +1520,78 @@ export const TOOLS = [
     "example": "perm(10, 3)",
     "least": 2,
     "most": 2
+  },
+  {
+    "name": "rearrange",
+    "call": "rearrange(sizes)",
+    "topic": "Statistics and probability",
+    "about": "Orders of a row in which some things look the same.",
+    "example": "rearrange(4, 4, 2, 1)",
+    "least": 1,
+    "most": 99
+  },
+  {
+    "name": "draws",
+    "call": "draws(good, all, draws, hits)",
+    "topic": "Statistics and probability",
+    "about": "The chance of so many good ones, drawn without putting back.",
+    "example": "draws(4, 52, 5, 2)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "expected",
+    "call": "expected(values, chances)",
+    "topic": "Statistics and probability",
+    "about": "What you get on average over many tries.",
+    "example": "expected([0, 1, 5], [1/2, 1/3, 1/6])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "expvar",
+    "call": "expvar(values, chances)",
+    "topic": "Statistics and probability",
+    "about": "The variance of something random.",
+    "example": "expvar([0, 1, 5], [1/2, 1/3, 1/6])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "expsd",
+    "call": "expsd(values, chances)",
+    "topic": "Statistics and probability",
+    "about": "How far you usually are from what you expect.",
+    "example": "expsd([0, 10], [1/2, 1/2])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "dice",
+    "call": "dice(number, sides)",
+    "topic": "Statistics and probability",
+    "about": "Every sum of some dice, and how likely it is.",
+    "example": "dice(2)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "birthday",
+    "call": "birthday(people, days)",
+    "topic": "Statistics and probability",
+    "about": "The chance that two people share a birthday.",
+    "example": "birthday(23)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "tries",
+    "call": "tries(p, n, luck)",
+    "topic": "Statistics and probability",
+    "about": "Try something n times, and see how often it happens.",
+    "example": "tries(1/6, 1000)",
+    "least": 2,
+    "most": 3
   },
   {
     "name": "binompdf",

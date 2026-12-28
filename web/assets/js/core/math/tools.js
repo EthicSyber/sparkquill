@@ -10,6 +10,7 @@
 import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError } from '../errors.js';
 import * as al from './algebra.js';
 import * as ca from './calculus.js';
+import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
 import * as da from './data.js';
 import * as de from './derivatives.js';
@@ -1677,6 +1678,24 @@ function chance(p) {
   return p;
 }
 
+/** A tool for a few probabilities. */
+const chanceTool =
+  (tool) =>
+  (...ps) =>
+    explained(tool(...ps.map((p) => expression(p))));
+
+/** A tool for values and their chances. */
+const expectedTool =
+  (tool, ...more) =>
+  (vs, ps) => {
+    [vs, ps] = [data([vs]), data([ps])];
+    mx.sameLength(vs, ps);
+    return explained(tool(vs, ps, ...more));
+  };
+
+/** A whole number that is only used for counting. A very large one stays large. */
+const whole = (v) => Number(int(v));
+
 const tooLarge = () => new MathLimitError('That number is too large.');
 
 function binomial(tries, p, hits) {
@@ -2066,8 +2085,20 @@ const RUN = {
   zscore: (x, m, sd) => explained(da.score(expression(x), expression(m), expression(sd))),
   linreg: regression,
   corr: correlation,
-  comb: (n, k) => nt.combinations(int(n), int(k)),
-  perm: (n, k) => nt.permutations(int(n), int(k)),
+  either: chanceTool(ch.either),
+  given: chanceTool(ch.given),
+  bayes: chanceTool(ch.bayes),
+  atleastone: (p, n) => explained(ch.atLeastOne(expression(p), whole(n))),
+  comb: (n, k) => explained(ch.choices(whole(n), whole(k))),
+  perm: (n, k) => explained(ch.arrangements(whole(n), whole(k))),
+  rearrange: (...sizes) => explained(ch.groups(data(sizes).map(whole))),
+  draws: (...ns) => explained(ch.draw(...ns.map(whole))),
+  expected: expectedTool(ch.expected),
+  expvar: expectedTool(ch.expectedSpread, false),
+  expsd: expectedTool(ch.expectedSpread, true),
+  dice: (count, sides) => explained(ch.dice(whole(count), sides ? whole(sides) : 6)),
+  birthday: (people, days) => explained(ch.birthday(whole(people), days ? whole(days) : 365)),
+  tries: (p, n, seed) => explained(ch.tries(expression(p), whole(n), seed ? int(seed) : 1n)),
   binompdf: binomial,
   binomcdf: binomialUpTo,
   poissonpdf: poisson,

@@ -3,6 +3,7 @@ import { MathError } from '../errors.js';
 import { hasMarks, pictured } from './diffeq.js';
 import { compileReal, evalf, fromTree, has, letters, subs, sym } from './expr.js';
 import { onlyThese } from './algebra.js';
+import { sumsOf } from './chance.js';
 import { LISTS, NAMES, solutionsOf, withFunctions } from './tools.js';
 import { parse } from './syntax.js';
 
@@ -14,6 +15,8 @@ const DRAWN = new Set(
 );
 /** Tools for one list of numbers. The picture shows the numbers. */
 const OF_LISTS = new Set('summary mean median mode freq bins range quartiles iqr outliers percentile var stdev pvar pstdev'.split(' '));
+/** Tools about chance with a picture of their own. */
+const OF_CHANCE = new Set(['dice', 'expected', 'expvar', 'expsd', 'tries']);
 const REACH = 10;
 
 /** The heights to show: where most of the graph is, and always 0. */
@@ -118,12 +121,45 @@ function listOf(t) {
   ].join('\n');
 }
 
+/** Bars for up to 12 results, named and with their heights. */
+function barsOf(alt, names, heights) {
+  const most = Math.max(...heights);
+  if (names.length < 2 || names.length !== heights.length || names.length > 12 || names.some((n) => n.length > 7) || !(most > 0)) return null;
+  const shown = heights.map((v) => Number(v.toPrecision(4)));
+  return [`alt: ${alt}`, `x: 0.3..${names.length + 0.7}`, `y: ${-0.14 * most}..${most * 1.15}`, `bars ${shown.join(', ')} "${names.join(', ')}"`].join('\n');
+}
+
+/** The ways of each sum, the chance of each value, or the share of hits after more and more tries. */
+function chanceOf(t) {
+  const [, name, first, second, third] = t;
+  const plain = (v) => Number(evalf(fromTree(v)).toPrecision(8));
+  if (name === 'dice') {
+    const found = sumsOf(plain(first), second ? plain(second) : 6);
+    return barsOf('In how many ways each sum comes, as bars.', found.map(([v]) => String(v)), found.map(([, n]) => Number(n))); // prettier-ignore
+  }
+  if (name === 'tries') {
+    const [p, n, luck] = [plain(first), plain(second), third ? plain(third) : 1];
+    if (n < 10) return null;
+    const last = Math.min(n, 5000);
+    return [
+      `alt: The share of hits in ${last} tries. It jumps at first, and then it settles near the chance, a dashed line.`,
+      `x: 0..${last}`,
+      `y: 0..${Math.max(0.2, Math.min(1, 2 * p))}`,
+      `tries ${p} for ${last} from ${luck}`,
+      `dashed line (0, ${p}) (1, ${p})`,
+    ].join('\n');
+  }
+  const [values, chances] = [first, second].map((g) => g.slice(3).map(plain));
+  return barsOf('The chance of each value, as bars.', values.map(String), chances);
+}
+
 /** The lines of a graph for `text`, or null when there is nothing to draw. */
 export function graphOf(text) {
   try {
     let t = withFunctions(text)?.t ?? parse(text, NAMES, { lists: LISTS });
     if (hasMarks(t)) return slopesOf(t);
     if (t[0] === 'call' && OF_LISTS.has(t[1])) return listOf(t);
+    if (t[0] === 'call' && OF_CHANCE.has(t[1])) return chanceOf(t);
     if (t[0] === 'call' && DRAWN.has(t[1])) [, , t] = t;
     if (t[0] !== 'rel' ? t[0] === 'and' || t[0] === 'or' : t[1] !== '=') return inequalityOf(t);
     let sides = [t];

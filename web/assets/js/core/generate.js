@@ -6416,6 +6416,256 @@ function datChange(rng) {
   return whole(ask, `n = ${n}, \\quad +${d}`, right, without([d, isMean ? 0 : k, n], right), why);
 }
 
+/** Values m - k, m and m + k, where each end has the chance 1/n. The variance 2k²/n is whole. */
+// prettier-ignore
+const AROUND = [[2, 8], [4, 8], [6, 8], [2, 4], [4, 4], [3, 18], [3, 6], [6, 6], [3, 3], [6, 3], [5, 5], [5, 10], [10, 10]];
+// prettier-ignore
+const WORDS = ['LEVEL', 'NOON', 'BANANA', 'COFFEE', 'KAYAK', 'EGG', 'PEPPER', 'TOMATO', 'LETTER', 'BOOK', 'DAD', 'COCOA', 'ERROR', 'TREE', 'APPLE', 'PUZZLE', 'SEES', 'MAMMA'];
+// prettier-ignore
+const SPREADS = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20], [20, 21, 29]];
+
+/** A question whose answer is a chance. The wrong answers lie between 0 and 1 too. */
+function chanceIs(ask, tex, n, d, wrong, why) {
+  const near = [...wrong, [n + 1, d], [n - 1, d], [n + 2, d], [n - 2, d], [1, 2], [1, 3], [2, 3], [1, 4], [3, 4]];
+  const texts = near.filter(([top, bottom]) => top > 0 && top < bottom).map((w) => frac(...w));
+  return math(ask, tex, frac(n, d), slash(n, d), without(texts, frac(n, d)), why, 'simplest');
+}
+
+/** Formulas next to each other. */
+const said = (...parts) => parts.join(', \\quad ');
+const countOf = (count, name) => `${count} \\text{ ${name}}`;
+const permutations = (n, k) => product(Array.from({ length: k }, (_, i) => n - i));
+const binom = (n, k) => `\\binom{${n}}{${k}}`;
+
+function chaSum(rng) {
+  const t = rng.int(2, 12);
+  const ways = 6 - abs(t - 7);
+  const why = `${ways} of the 36 results ${ways === 1 ? 'has' : 'have'} this total: ${f(over(ways, 36))}.${reduced(ways, 36)}`;
+  // prettier-ignore
+  const near = [[1, 11], [ways, 12], [t, 36], [1, 6]];
+  return chanceIs("You throw two dice. What's the chance of this total?", `\\text{total} = ${t}`, ways, 36, near, why);
+}
+
+function chaBag(rng) {
+  const [r, b, g] = [rng.int(2, 9), rng.int(2, 9), rng.int(1, 9)];
+  const [n, isnt] = [r + b + g, rng.int(0, 1) === 1];
+  const good = isnt ? n - r : r;
+  const why = `${good} of the ${n} marbles are ${isnt ? 'not red' : 'red'}: ${f(over(good, n))}.${reduced(good, n)}`;
+  const ask = `You draw one marble from this bag. What's the chance that it ${isnt ? "isn't" : 'is'} red?`;
+  // prettier-ignore
+  const near = [[n - good, n], [r, b + g], [1, 3], [b, n]];
+  return chanceIs(ask, said(countOf(r, 'red'), countOf(b, 'blue'), countOf(g, 'green')), good, n, near, why);
+}
+
+/** P(A), P(B) and P(A and B), given in parts of n. */
+const threeChances = (left, right, both, n) => said(`P(A) = ${over(left, n)}`, `P(B) = ${over(right, n)}`, `P(A \\text{ and } B) = ${over(both, n)}`);
+
+function chaOr(rng) {
+  const [n, both, a, b] = [rng.pick([20, 24, 30, 40]), rng.int(1, 4), rng.int(2, 7), rng.int(2, 7)];
+  const [left, right] = [a + both, b + both];
+  const total = left + right - both;
+  const sum = `${over(left, n)} + ${over(right, n)} - ${over(both, n)} = ${over(total, n)}`;
+  const why = `Add both chances, and take away what you counted twice: ${f(sum)}.${reduced(total, n)}`;
+  // prettier-ignore
+  const near = [[left + right, n], [a + b, n], [left * right, n * n]];
+  return chanceIs(`What's the chance ${f('P(A \\text{ or } B)')}?`, threeChances(left, right, both, n), total, n, near, why);
+}
+
+function chaNeither(rng) {
+  const [both, a, b, none] = [rng.int(2, 8), rng.int(3, 12), rng.int(3, 12), rng.int(1, 9)];
+  const [n, left, right] = [both + a + b + none, a + both, b + both];
+  const any = a + b + both;
+  const why = `${f(`${left} + ${right} - ${both} = ${any}`)} do at least one of them, so ${f(`${n} - ${any} = ${none}`)} do neither.`;
+  const ask = `In a class of ${n}, this many play soccer, play chess, and do both. How many do neither?`;
+  const near = [none + both, abs(n - left - right), n - left, n - right].filter(Boolean);
+  return whole(ask, said(countOf(left, 'soccer'), countOf(right, 'chess'), countOf(both, 'both')), none, without(near, none), why);
+}
+
+function chaBoth(rng) {
+  const [[a, b], [c, d]] = [proper(rng), proper(rng)];
+  const [top, bottom] = [a * c, b * d];
+  const why = `Neither one changes the other, so multiply: ${f(`${over(a, b)} ${DOT} ${over(c, d)} = ${over(top, bottom)}`)}.${reduced(top, bottom)}`;
+  const sum = a * d + b * c;
+  // prettier-ignore
+  const near = [[sum, bottom], [a + c, b + d], [sum - top, bottom], [(b - a) * (d - c), bottom]];
+  const ask = "A and B have nothing to do with each other. What's the chance that both happen?";
+  return chanceIs(ask, said(`P(A) = ${over(a, b)}`, `P(B) = ${over(c, d)}`), top, bottom, near, why);
+}
+
+function chaOnce(rng) {
+  const [d, n] = [rng.int(2, 5), rng.int(2, 4)];
+  const [p, q] = lowest(rng.int(1, d - 1), d);
+  const [top, bottom] = [(q - p) ** n, q ** n];
+  const never = `(${over(q - p, q)})^${n} = ${over(top, bottom)}`;
+  const why = `First the chance that it never happens: ${f(never)}. The rest is ${f(`1 - ${over(top, bottom)} = ${over(bottom - top, bottom)}`)}.`;
+  const ask = `Something happens with this chance in each try. What's the chance that it happens at least once in ${n} tries?`;
+  // prettier-ignore
+  const near = [[top, bottom], [p ** n, bottom], [n * p, q], [bottom - p ** n, bottom]];
+  return chanceIs(ask, `p = ${over(p, q)}`, bottom - top, bottom, near, why);
+}
+
+function chaPair(rng) {
+  const [r, b, isMixed] = [rng.int(2, 7), rng.int(2, 7), rng.int(0, 1) === 1];
+  const n = r + b;
+  const below = n * (n - 1);
+  const good = isMixed ? 2 * r * b : r * (r - 1);
+  const product2 = isMixed ? `2 ${DOT} ${over(r, n)} ${DOT} ${over(b, n - 1)}` : `${over(r, n)} ${DOT} ${over(r - 1, n - 1)}`;
+  const reason = isMixed
+    ? 'Red and then blue, or blue and then red'
+    : `After one red marble, ${r - 1} of the ${n - 1} that are left ${r === 2 ? 'is' : 'are'} red`;
+  const why = `${reason}: ${f(`${product2} = ${over(good, below)}`)}.${reduced(good, below)}`;
+  // prettier-ignore
+  const near = isMixed ? [[r * b, below], [2 * r * b, n * n], [r * b, n * n], [1, 2]] : [[r * r, n * n], [r * (r - 1), n * n], [r * r, below], [r, n]];
+  const ask = `You draw two marbles from this bag without putting the first back. What's the chance ${isMixed ? 'of one in each color' : 'that both are red'}?`;
+  return chanceIs(ask, said(countOf(r, 'red'), countOf(b, 'blue')), good, below, near, why);
+}
+
+function chaGiven(rng) {
+  const [n, both, a, b] = [rng.pick([20, 25, 40, 50]), rng.int(1, 7), rng.int(1, 5), rng.int(1, 5)];
+  const [left, right] = [a + both, b + both];
+  const share = `${over(both, n)} : ${over(right, n)} = ${over(both, right)}`;
+  const why = `Only the ${right} cases with B count now, and A is true in ${both} of them: ${f(share)}.${reduced(both, right)}`;
+  // prettier-ignore
+  const near = [[both, left], [left, n], [both, n], [right, n]];
+  return chanceIs(`You know that B happened. What's the chance ${f('P(A | B)')}?`, threeChances(left, right, both, n), both, right, near, why);
+}
+
+function chaTurn(rng) {
+  const n = rng.int(4, 9);
+  const a = rng.int(1, n - 1);
+  const b = rng.pick(Array.from({ length: n }, (_, i) => i + 1).filter((v) => v !== a));
+  const all = a + b;
+  const start = `Both boxes are equally likely and hold ${n} marbles, so each of the ${all} red marbles is equally likely.`;
+  const why = `${start} ${a} of them ${a === 1 ? 'is' : 'are'} in box 1: ${f(over(a, all))}.${reduced(a, all)}`;
+  const ask = `Two boxes hold ${n} marbles each. You pick a box with a coin, draw one marble, and it's red. What's the chance that it came from box 1?`;
+  const tex = said(`\\text{box 1: } ${countOf(a, 'red')}`, `\\text{box 2: } ${countOf(b, 'red')}`);
+  // prettier-ignore
+  const near = [[1, 2], [a, n], [b, all], [a, 2 * n]];
+  return chanceIs(ask, tex, a, all, near, why);
+}
+
+const downFrom = (n, k) => Array.from({ length: k }, (_, i) => n - i).join(` ${DOT} `);
+
+function chaOrders(rng) {
+  const n = rng.int(3, 8);
+  const right = factorial(n);
+  const why = `${n} choices for the first place, ${n - 1} for the next, and so on: ${f(`${downFrom(n, n)} = ${right}`)}.`;
+  const near = without([n * n, n ** n, factorial(n - 1), 2 ** n], right);
+  return whole('In how many orders can this many people stand in a row?', countOf(n, 'people'), right, near, why);
+}
+
+function chaPlaces(rng) {
+  const [n, k] = [rng.int(5, 12), rng.int(2, 3)];
+  const right = permutations(n, k);
+  const prizes = k === 2 ? 'first and second' : 'first, second and third';
+  const why = `Every place has one person fewer to choose from: ${f(`${downFrom(n, k)} = ${right}`)}.`;
+  const near = without([choose(n, k), n ** k, n * k, permutations(n, k + 1)], right);
+  return whole(`This many people run a race. In how many ways can the ${prizes} place go?`, countOf(n, 'people'), right, near, why);
+}
+
+function chaTeam(rng) {
+  const [n, k] = [rng.int(5, 12), rng.int(2, 4)];
+  const right = choose(n, k);
+  const why = `The order in a team doesn't matter: ${f(`${binom(n, k)} = ${over(permutations(n, k), factorial(k))} = ${right}`)}.`;
+  const near = without([permutations(n, k), n * k, n ** k, choose(n, k - 1)], right);
+  return whole(`How many different teams of ${k} can you make from this many people?`, countOf(n, 'people'), right, near, why);
+}
+
+function chaLetters(rng) {
+  const word = rng.pick(WORDS);
+  const n = word.length;
+  const letters = [...new Set(word)];
+  const sizes = letters.map((c) => word.split(c).length - 1).filter((k) => k > 1);
+  const all = factorial(n);
+  const right = all / product(sizes.map(factorial));
+  const equal = sizes.map((k) => `${k}!`).join(` ${DOT} `);
+  const why = `${n} letters have ${f(`${n}! = ${all}`)} orders, but swapping equal letters changes nothing: ${f(`${tall(`${n}!`, equal)} = ${right}`)}.`;
+  const near = without([all, factorial(letters.length), all / 2, right * 2], right);
+  return whole('How many different words, with or without a meaning, can you make from all these letters?', `\\text{${word}}`, right, near, why);
+}
+
+function chaHeads(rng) {
+  const n = rng.int(3, 6);
+  const k = rng.int(1, n - 1);
+  const [ways, below] = [choose(n, k), 2 ** n];
+  const why = `${f(`${binom(n, k)} = ${ways}`)} of the ${f(`2^${n} = ${below}`)} results have exactly ${k}: ${f(over(ways, below))}.${reduced(ways, below)}`;
+  // prettier-ignore
+  const near = [[1, below], [k, n], [1, n + 1], [k, below], [1, 2]];
+  return chanceIs(`You toss a coin ${n} times. What's the chance of exactly this many heads?`, countOf(k, k === 1 ? 'head' : 'heads'), ways, below, near, why);
+}
+
+function chaDraws(rng) {
+  const [a, b, k] = [rng.int(2, 5), rng.int(2, 5), rng.int(2, 3)];
+  const j = rng.int(Math.max(0, k - b), Math.min(k, a)) || 1;
+  const [ways, below] = [choose(a, j), choose(a + b, k)];
+  const good = ways * choose(b, k - j);
+  const counted = `${f(`${binom(a, j)} ${DOT} ${binom(b, k - j)} = ${good}`)} of the ${f(`${binom(a + b, k)} = ${below}`)} ways to take ${k}`;
+  const why = `${counted}: ${f(over(good, below))}.${reduced(good, below)}`;
+  const ask = `You take ${k} pieces of fruit from this basket without looking. What's the chance of exactly ${j} ${j === 1 ? 'apple' : 'apples'}?`;
+  // prettier-ignore
+  const near = [[ways, below], [j, k], [a, a + b], [a ** j * b ** (k - j), (a + b) ** k], [1, below]];
+  return chanceIs(ask, said(countOf(a, 'apples'), countOf(b, 'pears')), good, below, near, why);
+}
+
+function chaExpect(rng) {
+  const [p, q] = [rng.int(1, 4), rng.int(1, 4)];
+  const [a, b] = [rng.int(1, 5), rng.int(6, 12)];
+  const right = a * p + b * q;
+  const [none, low, high] = [10 - p - q, p, q].map((n) => parts(n, 10));
+  const sum = `0 ${DOT} ${none} + ${a} ${DOT} ${low} + ${b} ${DOT} ${high} = ${parts(right, 10)}`;
+  const near = [div((a + b) * 10, 3), 5 * (a + b), b * q, a * q + b * p];
+  const tex = said(`P(0) = ${none}`, `P(${a}) = ${low}`, `P(${b}) = ${high}`);
+  return inParts(`X can be 0, ${a} or ${b}. What's its expected value?`, tex, right, 10, near, `Multiply each value by its chance, and add: ${f(sum)}.`);
+}
+
+function chaGame(rng) {
+  const [n, m] = [rng.pick([4, 5, 6, 8, 10, 20]), rng.int(3, 9)];
+  const cost = m + rng.pick([-1, 1, 2, 3]);
+  const right = m - cost;
+  const won = `On average you win ${f(`${n * m} ${DOT} ${over(1, n)} = ${m}`)} points for ${cost} that you pay`;
+  const ask = `A game costs ${cost} points. You win ${n * m} points with this chance, and nothing otherwise. How many points do you gain per game on average? A loss is negative.`;
+  const near = without([-right, m, n * m - cost, -cost], right);
+  return whole(ask, `P(\\text{win}) = ${over(1, n)}`, right, near, `${won}: ${f(`${m} - ${cost} = ${right}`)} per game.`);
+}
+
+function chaOften(rng) {
+  const [a, b] = proper(rng);
+  const each = rng.int(3, 30);
+  const [n, right] = [b * each, each * a];
+  const why = `The number of tries times the chance: ${f(`${n} ${DOT} ${over(a, b)} = ${right}`)}.`;
+  const near = without([each, n - right, div(n, 2), each * (a + 1)], right);
+  return whole(`How often do you expect it to happen in ${n} tries?`, `p = ${over(a, b)}`, right, near, why);
+}
+
+function chaVar(rng) {
+  const [k, n] = rng.pick(AROUND);
+  const m = rng.int(0, 9) + k;
+  const right = (2 * k * k) / n;
+  const tex = said(`P(${m - k}) = ${over(1, n)}`, `P(${m}) = ${frac(n - 2, n)}`, `P(${m + k}) = ${over(1, n)}`);
+  const sum = `2 ${DOT} ${k * k} ${DOT} ${over(1, n)} = ${right}`;
+  const why = `The expected value is ${f(m)}, because both sides are alike. Two values are ${k} away from it: ${f(sum)}.`;
+  return whole("What's the variance of X?", tex, right, without([k, k * k, m, 2 * k], right), why);
+}
+
+function chaSpread(rng) {
+  const triple = rng.pick(SPREADS);
+  const k = rng.int(1, 3);
+  const [low, high, c] = triple.map((v) => v * k);
+  const [a, b] = rng.int(0, 1) ? [high, low] : [low, high];
+  const sign = rng.pick(['+', '-']);
+  const why = `Variances add, also for a difference: ${f(`${a}^2 + ${b}^2 = ${c * c}`)}. The root of that is ${f(c)}.`;
+  const ask = `X and Y have nothing to do with each other. What's the standard deviation of ${f(`X ${sign} Y`)}?`;
+  return whole(ask, said(`\\sigma_X = ${a}`, `\\sigma_Y = ${b}`), c, without([a + b, abs(a - b), c * c], c), why);
+}
+
+function chaAverage(rng) {
+  const [root, m] = [rng.int(2, 10), rng.int(1, 9)];
+  const [n, one] = [root * root, root * m];
+  const why = `The mean of ${n} values is ${f(`\\sqrt{${n}} = ${root}`)} times steadier: ${f(`${one} : ${root} = ${m}`)}.`;
+  const ask = `One value has this standard deviation. What's the standard deviation of the mean of ${n} such values?`;
+  return whole(ask, `\\sigma = ${one}`, m, without([one, root, one * root, 2 * m], m), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -7077,6 +7327,27 @@ export const KINDS = Object.freeze({
   'dat-move': kind('data', 'Spread and z-scores', 'intermediate', datMove),
   'dat-z': kind('data', 'Spread and z-scores', 'entry', datZ),
   'dat-zback': kind('data', 'Spread and z-scores', 'entry', datZback),
+  'cha-sum': kind('chance', 'All the results', 'entry', chaSum),
+  'cha-bag': kind('chance', 'All the results', 'entry', chaBag),
+  'cha-or': kind('chance', 'All the results', 'intermediate', chaOr),
+  'cha-neither': kind('chance', 'All the results', 'entry', chaNeither),
+  'cha-both': kind('chance', 'More than one try', 'entry', chaBoth),
+  'cha-once': kind('chance', 'More than one try', 'intermediate', chaOnce),
+  'cha-pair': kind('chance', 'More than one try', 'intermediate', chaPair),
+  'cha-given': kind('chance', 'What you already know', 'intermediate', chaGiven),
+  'cha-turn': kind('chance', 'What you already know', 'intermediate', chaTurn),
+  'cha-orders': kind('chance', 'Counting', 'entry', chaOrders),
+  'cha-places': kind('chance', 'Counting', 'entry', chaPlaces),
+  'cha-team': kind('chance', 'Counting', 'entry', chaTeam),
+  'cha-letters': kind('chance', 'Counting', 'intermediate', chaLetters),
+  'cha-heads': kind('chance', 'Counting', 'intermediate', chaHeads),
+  'cha-draws': kind('chance', 'Counting', 'intermediate', chaDraws),
+  'cha-expect': kind('chance', 'What to expect', 'entry', chaExpect),
+  'cha-game': kind('chance', 'What to expect', 'intermediate', chaGame),
+  'cha-often': kind('chance', 'What to expect', 'entry', chaOften),
+  'cha-var': kind('chance', 'What to expect', 'intermediate', chaVar),
+  'cha-spread': kind('chance', 'What to expect', 'intermediate', chaSpread),
+  'cha-average': kind('chance', 'What to expect', 'intermediate', chaAverage),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

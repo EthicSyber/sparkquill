@@ -325,7 +325,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Calculus, unit 5: series** (v2.53.0): 16 lessons, from sums without an end to Euler's formula, a deck with typed answers, endless practice, and tools that test series and find what they add up to
 - ✅ **Calculus, unit 6: differential equations** (v2.54.0): 16 lessons, from slope fields to resonance, a deck with typed answers, endless practice, slope fields in graphs, and tools that solve equations with derivatives step by step. The calculus track is complete
 - ✅ **Statistics and probability, unit 1: data** (v2.55.0): 16 lessons, from the first dot plot to z-scores and pictures that mislead, a deck with typed answers, endless practice, charts for data in graphs, and averages, quartiles and standard deviation with steps in the math tools
-- ⬜ **Statistics and probability, unit 2**: chance
+- ✅ **Statistics and probability, unit 2: chance** (v2.56.0): 16 lessons, from one die to Bayes, expected values and the three doors, a deck with typed answers, endless practice, long runs of tries in graphs, and twelve new math tools for chance
 - ⬜ **Statistics and probability, unit 3**: distributions
 - ⬜ **Statistics and probability, unit 4**: samples and estimates
 - ⬜ **Statistics and probability, unit 5**: tests

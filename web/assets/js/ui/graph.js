@@ -9,6 +9,7 @@ import { MathError } from '../core/errors.js';
 import { compileReal, evalf, mul, num } from '../core/math/expr.js';
 import { parseGraph } from '../core/math/graph.js';
 import { onlyThese } from '../core/math/algebra.js';
+import { createRng } from '../core/random.js';
 import { h, mount } from './dom.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -80,7 +81,7 @@ function prepare(graph) {
   let series = 0;
   return graph.items.map((item) => {
     const out = { ...item };
-    for (const key of ['at', 'value', 'span', 'radius', 'points', 'values', 'width']) if (item[key]) out[key] = go(item[key]);
+    for (const key of ['at', 'value', 'span', 'radius', 'points', 'values', 'width', 'chance', 'luck']) if (item[key]) out[key] = go(item[key]);
     if (item.parts) out.parts = item.parts.map((p) => ({ ...p, low: p.low && go(p.low), high: p.high && go(p.high) }));
     const isPlain = ['slopes', 'point', 'drag', 'text', 'show', 'angle', 'equal', 'parallel'].includes(item.kind);
     // In a shape without a grid, all the lines are one color, and only areas and circles have their own.
@@ -676,6 +677,20 @@ class Drawing {
       this.front.append(centered(pretty(height), scale.px(i + 1), scale.py(height) - 11));
       this.front.append(centered(item.names[i], scale.px(i + 1), scale.py(0) + 14));
     });
+  }
+
+  /** The share of hits after 1, 2, 3 and more tries. The same number for the luck always gives the same line. */
+  tries(item) {
+    const chance = item.chance(this.env);
+    const luck = createRng(Math.round(item.luck(this.env)));
+    const line = [];
+    let hits = 0;
+    for (let n = 1; n <= item.count; n += 1) {
+      if (luck() < chance) hits += 1;
+      line.push([n, hits / n]);
+    }
+    this.stroke(item, path(this.scale, line));
+    this.spot(line[Math.floor(line.length * 0.7)], item.label);
   }
 
   text(item) {

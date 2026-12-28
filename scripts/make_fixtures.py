@@ -1240,6 +1240,10 @@ mean(2, 3, 5, 6, 9) | mean(1/2, 1/3, 2/3) | mean(a, a + 4) | mean(7) | median(11
 wmean([90, 80, 70], [20, 30, 50]) | wmean([1, 2], [1]) | wmean([1, 2], [0, 0]) | wmean([1, 2], [-1, 2]) | geomean(2, 8) | geomean(1.1, 1.2, 1.65) | geomean(1, -2) | harmean(60, 40) | harmean(1, 0)
 iqr(10, 12, 15, 21, 22, 30) | outliers(12, 14, 15, 15, 17, 18, 21, 40) | outliers(1, 2, 3, 4) | percentile([11, 14, 15, 19, 22, 26, 31, 38], 70) | percentile([1, 2], 101) | zscore(82, 70, 8) | zscore(1, 2, 0)
 pvar(3, 7, 8, 14) | pstdev(2, 4, 4, 4, 5, 5, 7, 9) | var(5, 9, 10, 12) | stdev(4, 8, 12) | stdev(0, 6) | stdev(4) | pstdev(1, 2, 3)
+either(1/4, 1/13, 1/52) | either(0.6, 0.3, 0.2) | either(1/2, 3/4, 0) | given(0.36, 0.45) | given(1/2, 0) | given(1/2, 1/3) | bayes(0.01, 0.9, 0.05) | bayes(1/3, 1, 1/4) | bayes(0, 1, 0) | atleastone(1/6, 4) | atleastone(0.6, 3) | atleastone(1/2, 100000)
+comb(10, 4) | comb(5, 2) | comb(20, 18) | comb(-1, 2) | perm(8, 3) | perm(5, 5) | rearrange(4, 4, 2, 1) | rearrange(5, 3) | rearrange(-1) | draws(3, 10, 4, 1) | draws(5, 4, 1, 1)
+expected([300, 20, 0], [1/500, 10/500, 489/500]) | expected([2, 3, 7], [1/3, 1/3, 1/3]) | expected([1, 2], [1/2]) | expected([1, 2], [1/2, 1/3]) | expvar([0, 1], [0.7, 0.3]) | expsd([0, 1, 2, 3], [0.2, 0.3, 0.3, 0.2])
+dice(2) | dice(1, 20) | dice(3) | dice(0) | birthday(23) | birthday(1200, 1000000) | birthday(400) | birthday(0) | tries(1/6, 1000) | tries(1/6, 1000, 7) | tries(1/2, 0)
 """
 
 #: (typed, right, form, tolerance)
@@ -1308,6 +1312,7 @@ MATH_TEX = ["x^2 + \\frac{1}{2}", "\\dfrac{x^2 + 1}{x - 1}", "\\sqrt[3]{x}", "\\
             "\\overleftrightarrow{AB} \\parallel \\overline{CD}", "\\angle ABC = 50^\\circ", "\\triangle ABC \\cong \\triangle DEF"]
 
 MATH_GRAPHS = [
+    "alt: A long run.\nx: 0..500\ny: 0..0.5\nslider k = 1 (1..20 step 1)\ntries 1/6 for 500 from k \"share\"", "alt: x\ntries 2 for 500 from 1", "alt: x\ntries 1/2 for 3 from 1", "alt: x\ntries 1/2",
     "alt: A list.\nnumber line: 0..12\ny: -0.8..2.6\ndrag A = (9, 0) step 1\nslider s = 1 (0..2)\ndots 2, 3 + s, 3, 6, A_x\nboxplot 2, 3, 3, 6, A_x at 1.4 \"name\"\nshow \"mean\" = mean(2, 3, 5, A_x)\nshow \"median\" = median(2, 3, 5, A_x)\nshow \"spread\" = pstdev(2, 3, 5, A_x)",
     "alt: Groups.\nx: 0..20\ny: -1..5\nslider w = 5 (1..10 step 1)\nhistogram 1, 2, 6, 7, 12 by w",
     "alt: Bars.\nx: 0..4\ny: -2..14\nbars 12, 7, 4 \"bus, bike, walk\"", "alt: x\nbars 1, 2 \"one\"", "alt: x\nhistogram 1, 2", "alt: x\ndots", "alt: x\nboxplot 1, 2 at z",

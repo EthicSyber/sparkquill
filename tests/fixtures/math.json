@@ -4447,11 +4447,150 @@
       }
     },
     {
+      "line": "either(1/2, 1/3, 1/6)",
+      "result": {
+        "typed": "\\operatorname{either}\\left(\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{6}\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "Add the two chances. What belongs to both gets counted twice.",
+            "text": "1/2 + 1/3 = 5/6",
+            "tex": "\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}"
+          },
+          {
+            "say": "Take away once what was counted twice.",
+            "text": "5/6 - 1/6 = 2/3",
+            "tex": "\\frac{5}{6} - \\frac{1}{6} = \\frac{2}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "given(1/6, 1/2)",
+      "result": {
+        "typed": "\\operatorname{given}\\left(\\frac{1}{6}, \\frac{1}{2}\\right)",
+        "text": "1/3",
+        "tex": "\\frac{1}{3}",
+        "decimal": "0.3333333333",
+        "steps": [
+          {
+            "say": "Only the cases where you know that it happened are left. Divide the chance of both by the chance of what you know.",
+            "text": "1/6/(1/2) = 1/3",
+            "tex": "\\frac{\\frac{1}{6}}{\\frac{1}{2}} = \\frac{1}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "bayes(0.01, 0.9, 0.05)",
+      "result": {
+        "typed": "\\operatorname{bayes}\\left(0.01, 0.9, 0.05\\right)",
+        "text": "2/13",
+        "tex": "\\frac{2}{13}",
+        "decimal": "0.1538461538",
+        "steps": [
+          {
+            "say": "It's true, and the sign shows up.",
+            "text": "0.01*0.9 = 0.009",
+            "tex": "0.01 \\cdot 0.9 = 0.009"
+          },
+          {
+            "say": "It isn't true, and the sign shows up anyway.",
+            "text": "0.99*0.05 = 0.0495",
+            "tex": "0.99 \\cdot 0.05 = 0.0495"
+          },
+          {
+            "say": "Add both ways to see the sign.",
+            "text": "0.009 + 0.0495 = 0.0585",
+            "tex": "0.009 + 0.0495 = 0.0585"
+          },
+          {
+            "say": "Which share of that is the first way?",
+            "text": "0.009/0.0585 = 2/13",
+            "tex": "\\frac{0.009}{0.0585} = \\frac{2}{13}"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "sign",
+            "no sign",
+            "together"
+          ],
+          "rows": [
+            [
+              "it's true",
+              "0.009",
+              "0.001",
+              "0.01"
+            ],
+            [
+              "it isn't true",
+              "0.0495",
+              "0.9405",
+              "0.99"
+            ],
+            [
+              "together",
+              "0.0585",
+              "0.9415",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "atleastone(1/6, 4)",
+      "result": {
+        "typed": "\\operatorname{atleastone}\\left(\\frac{1}{6}, 4\\right)",
+        "text": "671/1296",
+        "tex": "\\frac{671}{1296}",
+        "decimal": "0.5177469136",
+        "steps": [
+          {
+            "say": "The chance that it doesn't happen in one try.",
+            "text": "1 - 1/6 = 5/6",
+            "tex": "1 - \\frac{1}{6} = \\frac{5}{6}"
+          },
+          {
+            "say": "It never happens in 4 tries.",
+            "text": "(5/6)^4 = 625/1296",
+            "tex": "\\left(\\frac{5}{6}\\right)^{4} = \\frac{625}{1296}"
+          },
+          {
+            "say": "Everything else is at least once.",
+            "text": "1 - 625/1296 = 671/1296",
+            "tex": "1 - \\frac{625}{1296} = \\frac{671}{1296}"
+          }
+        ]
+      }
+    },
+    {
       "line": "comb(52, 5)",
       "result": {
         "typed": "\\operatorname{comb}\\left(52, 5\\right)",
         "text": "2598960",
-        "tex": "2598960"
+        "tex": "2598960",
+        "steps": [
+          {
+            "say": "Put 5 of the 52 in order.",
+            "text": "52*51*50*49*48 = 311875200",
+            "tex": "52 \\cdot 51 \\cdot 50 \\cdot 49 \\cdot 48 = 311875200"
+          },
+          {
+            "say": "Each choice of 5 was counted once for every order.",
+            "text": "5*4*3*2*1 = 120",
+            "tex": "5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120"
+          },
+          {
+            "say": "Divide.",
+            "text": "311875200/120 = 2598960",
+            "tex": "\\frac{311875200}{120} = 2598960"
+          }
+        ]
       }
     },
     {
@@ -4459,7 +4598,331 @@
       "result": {
         "typed": "\\operatorname{perm}\\left(10, 3\\right)",
         "text": "720",
-        "tex": "720"
+        "tex": "720",
+        "steps": [
+          {
+            "say": "There are 10 ways for the first place, and one less for each place after it.",
+            "text": "10*9*8 = 720",
+            "tex": "10 \\cdot 9 \\cdot 8 = 720"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rearrange(4, 4, 2, 1)",
+      "result": {
+        "typed": "\\operatorname{rearrange}\\left(4, 4, 2, 1\\right)",
+        "text": "34650",
+        "tex": "34650",
+        "steps": [
+          {
+            "say": "Things in all: 11. If all of them looked different, there would be 11! orders.",
+            "text": "11!",
+            "tex": "11!"
+          },
+          {
+            "say": "Things that look the same can trade places without a change. Divide by the orders of each kind.",
+            "text": "11!/(4!*4!*2!) = 34650",
+            "tex": "\\frac{11!}{4! \\cdot 4! \\cdot 2!} = 34650"
+          }
+        ]
+      }
+    },
+    {
+      "line": "draws(4, 52, 5, 2)",
+      "result": {
+        "typed": "\\operatorname{draws}\\left(4, 52, 5, 2\\right)",
+        "text": "2162/54145",
+        "tex": "\\frac{2162}{54145}",
+        "decimal": "0.03992981808",
+        "steps": [
+          {
+            "say": "Ways to get 2 of the 4 good ones.",
+            "text": "comb(4, 2) = 6",
+            "tex": "\\operatorname{comb}\\left(4, 2\\right) = 6"
+          },
+          {
+            "say": "Ways to get the other 3 from the 48 that are left.",
+            "text": "comb(48, 3) = 17296",
+            "tex": "\\operatorname{comb}\\left(48, 3\\right) = 17296"
+          },
+          {
+            "say": "All ways to draw 5 of 52.",
+            "text": "comb(52, 5) = 2598960",
+            "tex": "\\operatorname{comb}\\left(52, 5\\right) = 2598960"
+          },
+          {
+            "say": "Multiply the first two, and divide by the last.",
+            "text": "6*17296/2598960 = 2162/54145",
+            "tex": "\\frac{6 \\cdot 17296}{2598960} = \\frac{2162}{54145}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "expected([0, 1, 5], [1/2, 1/3, 1/6])",
+      "result": {
+        "typed": "\\operatorname{expected}\\left(\\left[0, 1, 5\\right], \\left[\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{6}\\right]\\right)",
+        "text": "7/6",
+        "tex": "\\frac{7}{6}",
+        "decimal": "1.166666667",
+        "steps": [
+          {
+            "say": "Multiply each value by its chance, and add.",
+            "text": "0(1/2) + 1(1/3) + 5(1/6) = 7/6",
+            "tex": "0 \\cdot \\frac{1}{2} + 1 \\cdot \\frac{1}{3} + 5 \\cdot \\frac{1}{6} = \\frac{7}{6}"
+          }
+        ],
+        "note": "This is the average over many tries, and not what you get in a single one."
+      }
+    },
+    {
+      "line": "expvar([0, 1, 5], [1/2, 1/3, 1/6])",
+      "result": {
+        "typed": "\\operatorname{expvar}\\left(\\left[0, 1, 5\\right], \\left[\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{6}\\right]\\right)",
+        "text": "113/36",
+        "tex": "\\frac{113}{36}",
+        "decimal": "3.138888889",
+        "steps": [
+          {
+            "say": "Find the expected value.",
+            "text": "7/6",
+            "tex": "\\frac{7}{6}"
+          },
+          {
+            "say": "Take the distance of each value from it, square it, multiply by the chance, and add.",
+            "text": "113/36",
+            "tex": "\\frac{113}{36}"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "chance",
+            "away from the mean",
+            "squared",
+            "squared · chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/2",
+              "-7/6",
+              "49/36",
+              "49/72"
+            ],
+            [
+              "1",
+              "1/3",
+              "-1/6",
+              "1/36",
+              "1/108"
+            ],
+            [
+              "5",
+              "1/6",
+              "23/6",
+              "529/36",
+              "529/216"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "expsd([0, 10], [1/2, 1/2])",
+      "result": {
+        "typed": "\\operatorname{expsd}\\left(\\left[0, 10\\right], \\left[\\frac{1}{2}, \\frac{1}{2}\\right]\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Find the expected value.",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "Take the distance of each value from it, square it, multiply by the chance, and add.",
+            "text": "25",
+            "tex": "25"
+          },
+          {
+            "say": "Take the square root.",
+            "text": "5",
+            "tex": "5"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "chance",
+            "away from the mean",
+            "squared",
+            "squared · chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/2",
+              "-5",
+              "25",
+              "25/2"
+            ],
+            [
+              "10",
+              "1/2",
+              "5",
+              "25",
+              "25/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dice(2)",
+      "result": {
+        "typed": "\\operatorname{dice}\\left(2\\right)",
+        "text": "36",
+        "tex": "36",
+        "note": "There are 36 equally likely results, and the table shows how many of them give each sum.",
+        "table": {
+          "head": [
+            "sum",
+            "ways",
+            "chance",
+            "in percent"
+          ],
+          "rows": [
+            [
+              "2",
+              "1",
+              "1/36",
+              "2.778%"
+            ],
+            [
+              "3",
+              "2",
+              "1/18",
+              "5.556%"
+            ],
+            [
+              "4",
+              "3",
+              "1/12",
+              "8.333%"
+            ],
+            [
+              "5",
+              "4",
+              "1/9",
+              "11.11%"
+            ],
+            [
+              "6",
+              "5",
+              "5/36",
+              "13.89%"
+            ],
+            [
+              "7",
+              "6",
+              "1/6",
+              "16.67%"
+            ],
+            [
+              "8",
+              "5",
+              "5/36",
+              "13.89%"
+            ],
+            [
+              "9",
+              "4",
+              "1/9",
+              "11.11%"
+            ],
+            [
+              "10",
+              "3",
+              "1/12",
+              "8.333%"
+            ],
+            [
+              "11",
+              "2",
+              "1/18",
+              "5.556%"
+            ],
+            [
+              "12",
+              "1",
+              "1/36",
+              "2.778%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "birthday(23)",
+      "result": {
+        "typed": "\\operatorname{birthday}\\left(23\\right)",
+        "text": "0.5072972343",
+        "tex": "0.5072972343",
+        "steps": [
+          {
+            "say": "Look at the days one after the other. The first is free, and each one after that has to miss all the days before."
+          },
+          {
+            "say": "The chance that all the days are different.",
+            "text": "0.4927027657",
+            "tex": "0.4927027657"
+          },
+          {
+            "say": "Everything else is at least one match.",
+            "text": "1 - 0.4927027657",
+            "tex": "1 - 0.4927027657"
+          }
+        ],
+        "note": "There are 253 pairs, and each of them could match."
+      }
+    },
+    {
+      "line": "tries(1/6, 1000)",
+      "result": {
+        "typed": "\\operatorname{tries}\\left(\\frac{1}{6}, 1000\\right)",
+        "text": "180",
+        "tex": "180",
+        "note": "With another number at the end, you get other luck: tries(1/6, 1000, 2). The more tries, the closer the share gets to the chance.",
+        "table": {
+          "head": [
+            "tries",
+            "hits",
+            "share",
+            "off by"
+          ],
+          "rows": [
+            [
+              "10",
+              "1",
+              "10%",
+              "-6.67%"
+            ],
+            [
+              "100",
+              "21",
+              "21%",
+              "4.33%"
+            ],
+            [
+              "1000",
+              "180",
+              "18%",
+              "1.33%"
+            ]
+          ]
+        }
       }
     },
     {
@@ -54149,6 +54612,1145 @@
           ]
         }
       }
+    },
+    {
+      "line": "either(1/4, 1/13, 1/52)",
+      "result": {
+        "typed": "\\operatorname{either}\\left(\\frac{1}{4}, \\frac{1}{13}, \\frac{1}{52}\\right)",
+        "text": "4/13",
+        "tex": "\\frac{4}{13}",
+        "decimal": "0.3076923077",
+        "steps": [
+          {
+            "say": "Add the two chances. What belongs to both gets counted twice.",
+            "text": "1/4 + 1/13 = 17/52",
+            "tex": "\\frac{1}{4} + \\frac{1}{13} = \\frac{17}{52}"
+          },
+          {
+            "say": "Take away once what was counted twice.",
+            "text": "17/52 - 1/52 = 4/13",
+            "tex": "\\frac{17}{52} - \\frac{1}{52} = \\frac{4}{13}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "either(0.6, 0.3, 0.2)",
+      "result": {
+        "typed": "\\operatorname{either}\\left(0.6, 0.3, 0.2\\right)",
+        "text": "7/10",
+        "tex": "\\frac{7}{10}",
+        "decimal": "0.7",
+        "steps": [
+          {
+            "say": "Add the two chances. What belongs to both gets counted twice.",
+            "text": "0.6 + 0.3 = 0.9",
+            "tex": "0.6 + 0.3 = 0.9"
+          },
+          {
+            "say": "Take away once what was counted twice.",
+            "text": "0.9 - 0.2 = 0.7",
+            "tex": "0.9 - 0.2 = 0.7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "either(1/2, 3/4, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "These three chances don't fit together: one of the two would be more than certain.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "given(0.36, 0.45)",
+      "result": {
+        "typed": "\\operatorname{given}\\left(0.36, 0.45\\right)",
+        "text": "4/5",
+        "tex": "\\frac{4}{5}",
+        "decimal": "0.8",
+        "steps": [
+          {
+            "say": "Only the cases where you know that it happened are left. Divide the chance of both by the chance of what you know.",
+            "text": "0.36/0.45 = 0.8",
+            "tex": "\\frac{0.36}{0.45} = 0.8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "given(1/2, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "What never happens can't be known to have happened.",
+        "hint": "The second number is the chance of what you know: given(1/6, 1/2)."
+      }
+    },
+    {
+      "line": "given(1/2, 1/3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Both can't be more likely than one of them.",
+        "hint": "The first number is the chance that both happen: given(1/6, 1/2)."
+      }
+    },
+    {
+      "line": "bayes(0.01, 0.9, 0.05)",
+      "result": {
+        "typed": "\\operatorname{bayes}\\left(0.01, 0.9, 0.05\\right)",
+        "text": "2/13",
+        "tex": "\\frac{2}{13}",
+        "decimal": "0.1538461538",
+        "steps": [
+          {
+            "say": "It's true, and the sign shows up.",
+            "text": "0.01*0.9 = 0.009",
+            "tex": "0.01 \\cdot 0.9 = 0.009"
+          },
+          {
+            "say": "It isn't true, and the sign shows up anyway.",
+            "text": "0.99*0.05 = 0.0495",
+            "tex": "0.99 \\cdot 0.05 = 0.0495"
+          },
+          {
+            "say": "Add both ways to see the sign.",
+            "text": "0.009 + 0.0495 = 0.0585",
+            "tex": "0.009 + 0.0495 = 0.0585"
+          },
+          {
+            "say": "Which share of that is the first way?",
+            "text": "0.009/0.0585 = 2/13",
+            "tex": "\\frac{0.009}{0.0585} = \\frac{2}{13}"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "sign",
+            "no sign",
+            "together"
+          ],
+          "rows": [
+            [
+              "it's true",
+              "0.009",
+              "0.001",
+              "0.01"
+            ],
+            [
+              "it isn't true",
+              "0.0495",
+              "0.9405",
+              "0.99"
+            ],
+            [
+              "together",
+              "0.0585",
+              "0.9415",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bayes(1/3, 1, 1/4)",
+      "result": {
+        "typed": "\\operatorname{bayes}\\left(\\frac{1}{3}, 1, \\frac{1}{4}\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "It's true, and the sign shows up.",
+            "text": "(1/3)*1 = 1/3",
+            "tex": "\\frac{1}{3} \\cdot 1 = \\frac{1}{3}"
+          },
+          {
+            "say": "It isn't true, and the sign shows up anyway.",
+            "text": "(2/3)(1/4) = 1/6",
+            "tex": "\\frac{2}{3} \\cdot \\frac{1}{4} = \\frac{1}{6}"
+          },
+          {
+            "say": "Add both ways to see the sign.",
+            "text": "1/3 + 1/6 = 1/2",
+            "tex": "\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}"
+          },
+          {
+            "say": "Which share of that is the first way?",
+            "text": "1/3/(1/2) = 2/3",
+            "tex": "\\frac{\\frac{1}{3}}{\\frac{1}{2}} = \\frac{2}{3}"
+          }
+        ],
+        "table": {
+          "head": [
+            "",
+            "sign",
+            "no sign",
+            "together"
+          ],
+          "rows": [
+            [
+              "it's true",
+              "1/3",
+              "0",
+              "1/3"
+            ],
+            [
+              "it isn't true",
+              "1/6",
+              "1/2",
+              "2/3"
+            ],
+            [
+              "together",
+              "1/2",
+              "1/2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bayes(0, 1, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This sign never shows up, so it can't tell you anything.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "atleastone(1/6, 4)",
+      "result": {
+        "typed": "\\operatorname{atleastone}\\left(\\frac{1}{6}, 4\\right)",
+        "text": "671/1296",
+        "tex": "\\frac{671}{1296}",
+        "decimal": "0.5177469136",
+        "steps": [
+          {
+            "say": "The chance that it doesn't happen in one try.",
+            "text": "1 - 1/6 = 5/6",
+            "tex": "1 - \\frac{1}{6} = \\frac{5}{6}"
+          },
+          {
+            "say": "It never happens in 4 tries.",
+            "text": "(5/6)^4 = 625/1296",
+            "tex": "\\left(\\frac{5}{6}\\right)^{4} = \\frac{625}{1296}"
+          },
+          {
+            "say": "Everything else is at least once.",
+            "text": "1 - 625/1296 = 671/1296",
+            "tex": "1 - \\frac{625}{1296} = \\frac{671}{1296}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "atleastone(0.6, 3)",
+      "result": {
+        "typed": "\\operatorname{atleastone}\\left(0.6, 3\\right)",
+        "text": "117/125",
+        "tex": "\\frac{117}{125}",
+        "decimal": "0.936",
+        "steps": [
+          {
+            "say": "The chance that it doesn't happen in one try.",
+            "text": "1 - 3/5 = 2/5",
+            "tex": "1 - \\frac{3}{5} = \\frac{2}{5}"
+          },
+          {
+            "say": "It never happens in 3 tries.",
+            "text": "(2/5)^3 = 8/125",
+            "tex": "\\left(\\frac{2}{5}\\right)^{3} = \\frac{8}{125}"
+          },
+          {
+            "say": "Everything else is at least once.",
+            "text": "1 - 8/125 = 117/125",
+            "tex": "1 - \\frac{8}{125} = \\frac{117}{125}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "atleastone(1/2, 100000)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That number is too large.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "comb(10, 4)",
+      "result": {
+        "typed": "\\operatorname{comb}\\left(10, 4\\right)",
+        "text": "210",
+        "tex": "210",
+        "steps": [
+          {
+            "say": "Put 4 of the 10 in order.",
+            "text": "10*9*8*7 = 5040",
+            "tex": "10 \\cdot 9 \\cdot 8 \\cdot 7 = 5040"
+          },
+          {
+            "say": "Each choice of 4 was counted once for every order.",
+            "text": "4*3*2*1 = 24",
+            "tex": "4 \\cdot 3 \\cdot 2 \\cdot 1 = 24"
+          },
+          {
+            "say": "Divide.",
+            "text": "5040/24 = 210",
+            "tex": "\\frac{5040}{24} = 210"
+          }
+        ]
+      }
+    },
+    {
+      "line": "comb(5, 2)",
+      "result": {
+        "typed": "\\operatorname{comb}\\left(5, 2\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "Put 2 of the 5 in order.",
+            "text": "5*4 = 20",
+            "tex": "5 \\cdot 4 = 20"
+          },
+          {
+            "say": "Each choice of 2 was counted once for every order.",
+            "text": "2*1 = 2",
+            "tex": "2 \\cdot 1 = 2"
+          },
+          {
+            "say": "Divide.",
+            "text": "20/2 = 10",
+            "tex": "\\frac{20}{2} = 10"
+          }
+        ]
+      }
+    },
+    {
+      "line": "comb(20, 18)",
+      "result": {
+        "typed": "\\operatorname{comb}\\left(20, 18\\right)",
+        "text": "190",
+        "tex": "190",
+        "steps": [
+          {
+            "say": "Choosing 18 is the same as leaving out 2, so count that."
+          },
+          {
+            "say": "Put 2 of the 20 in order.",
+            "text": "20*19 = 380",
+            "tex": "20 \\cdot 19 = 380"
+          },
+          {
+            "say": "Each choice of 2 was counted once for every order.",
+            "text": "2*1 = 2",
+            "tex": "2 \\cdot 1 = 2"
+          },
+          {
+            "say": "Divide.",
+            "text": "380/2 = 190",
+            "tex": "\\frac{380}{2} = 190"
+          }
+        ]
+      }
+    },
+    {
+      "line": "comb(-1, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Counting needs whole numbers from 0 up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "perm(8, 3)",
+      "result": {
+        "typed": "\\operatorname{perm}\\left(8, 3\\right)",
+        "text": "336",
+        "tex": "336",
+        "steps": [
+          {
+            "say": "There are 8 ways for the first place, and one less for each place after it.",
+            "text": "8*7*6 = 336",
+            "tex": "8 \\cdot 7 \\cdot 6 = 336"
+          }
+        ]
+      }
+    },
+    {
+      "line": "perm(5, 5)",
+      "result": {
+        "typed": "\\operatorname{perm}\\left(5, 5\\right)",
+        "text": "120",
+        "tex": "120",
+        "steps": [
+          {
+            "say": "There are 5 ways for the first place, and one less for each place after it.",
+            "text": "5*4*3*2*1 = 120",
+            "tex": "5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rearrange(4, 4, 2, 1)",
+      "result": {
+        "typed": "\\operatorname{rearrange}\\left(4, 4, 2, 1\\right)",
+        "text": "34650",
+        "tex": "34650",
+        "steps": [
+          {
+            "say": "Things in all: 11. If all of them looked different, there would be 11! orders.",
+            "text": "11!",
+            "tex": "11!"
+          },
+          {
+            "say": "Things that look the same can trade places without a change. Divide by the orders of each kind.",
+            "text": "11!/(4!*4!*2!) = 34650",
+            "tex": "\\frac{11!}{4! \\cdot 4! \\cdot 2!} = 34650"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rearrange(5, 3)",
+      "result": {
+        "typed": "\\operatorname{rearrange}\\left(5, 3\\right)",
+        "text": "56",
+        "tex": "56",
+        "steps": [
+          {
+            "say": "Things in all: 8. If all of them looked different, there would be 8! orders.",
+            "text": "8!",
+            "tex": "8!"
+          },
+          {
+            "say": "Things that look the same can trade places without a change. Divide by the orders of each kind.",
+            "text": "8!/(5!*3!) = 56",
+            "tex": "\\frac{8!}{5! \\cdot 3!} = 56"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rearrange(-1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Counting needs whole numbers from 0 up.",
+        "hint": "MISSISSIPPI has four i, four s, two p and one m: rearrange(4, 4, 2, 1)."
+      }
+    },
+    {
+      "line": "draws(3, 10, 4, 1)",
+      "result": {
+        "typed": "\\operatorname{draws}\\left(3, 10, 4, 1\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "Ways to get 1 of the 3 good ones.",
+            "text": "comb(3, 1) = 3",
+            "tex": "\\operatorname{comb}\\left(3, 1\\right) = 3"
+          },
+          {
+            "say": "Ways to get the other 3 from the 7 that are left.",
+            "text": "comb(7, 3) = 35",
+            "tex": "\\operatorname{comb}\\left(7, 3\\right) = 35"
+          },
+          {
+            "say": "All ways to draw 4 of 10.",
+            "text": "comb(10, 4) = 210",
+            "tex": "\\operatorname{comb}\\left(10, 4\\right) = 210"
+          },
+          {
+            "say": "Multiply the first two, and divide by the last.",
+            "text": "3*35/210 = 1/2",
+            "tex": "\\frac{3 \\cdot 35}{210} = \\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "draws(5, 4, 1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "These numbers don't fit together.",
+        "hint": "Two aces in five cards out of 52, with 4 aces in it: draws(4, 52, 5, 2)."
+      }
+    },
+    {
+      "line": "expected([300, 20, 0], [1/500, 10/500, 489/500])",
+      "result": {
+        "typed": "\\operatorname{expected}\\left(\\left[300, 20, 0\\right], \\left[\\frac{1}{500}, \\frac{10}{500}, \\frac{489}{500}\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Multiply each value by its chance, and add.",
+            "text": "300*0.002 + 20*0.02 + 0*0.978 = 1",
+            "tex": "300 \\cdot 0.002 + 20 \\cdot 0.02 + 0 \\cdot 0.978 = 1"
+          }
+        ],
+        "note": "This is the average over many tries, and not what you get in a single one."
+      }
+    },
+    {
+      "line": "expected([2, 3, 7], [1/3, 1/3, 1/3])",
+      "result": {
+        "typed": "\\operatorname{expected}\\left(\\left[2, 3, 7\\right], \\left[\\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3}\\right]\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Multiply each value by its chance, and add.",
+            "text": "2(1/3) + 3(1/3) + 7(1/3) = 4",
+            "tex": "2 \\cdot \\frac{1}{3} + 3 \\cdot \\frac{1}{3} + 7 \\cdot \\frac{1}{3} = 4"
+          }
+        ],
+        "note": "This is the average over many tries, and not what you get in a single one."
+      }
+    },
+    {
+      "line": "expected([1, 2], [1/2])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Both need the same number of values, and yours have 2 and 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "expected([1, 2], [1/2, 1/3])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The chances must add up to 1, and these make about 0.83333.",
+        "hint": "An example: expected([0, 10], [3/4, 1/4])."
+      }
+    },
+    {
+      "line": "expvar([0, 1], [0.7, 0.3])",
+      "result": {
+        "typed": "\\operatorname{expvar}\\left(\\left[0, 1\\right], \\left[0.7, 0.3\\right]\\right)",
+        "text": "21/100",
+        "tex": "\\frac{21}{100}",
+        "decimal": "0.21",
+        "steps": [
+          {
+            "say": "Find the expected value.",
+            "text": "0.3",
+            "tex": "0.3"
+          },
+          {
+            "say": "Take the distance of each value from it, square it, multiply by the chance, and add.",
+            "text": "0.21",
+            "tex": "0.21"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "chance",
+            "away from the mean",
+            "squared",
+            "squared · chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.7",
+              "-0.3",
+              "0.09",
+              "0.063"
+            ],
+            [
+              "1",
+              "0.3",
+              "0.7",
+              "0.49",
+              "0.147"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "expsd([0, 1, 2, 3], [0.2, 0.3, 0.3, 0.2])",
+      "result": {
+        "typed": "\\operatorname{expsd}\\left(\\left[0, 1, 2, 3\\right], \\left[0.2, 0.3, 0.3, 0.2\\right]\\right)",
+        "text": "sqrt(105)/10",
+        "tex": "\\frac{\\sqrt{105}}{10}",
+        "decimal": "1.024695077",
+        "steps": [
+          {
+            "say": "Find the expected value.",
+            "text": "1.5",
+            "tex": "1.5"
+          },
+          {
+            "say": "Take the distance of each value from it, square it, multiply by the chance, and add.",
+            "text": "1.05",
+            "tex": "1.05"
+          },
+          {
+            "say": "Take the square root.",
+            "text": "sqrt(105)/10",
+            "tex": "\\frac{\\sqrt{105}}{10}"
+          }
+        ],
+        "table": {
+          "head": [
+            "value",
+            "chance",
+            "away from the mean",
+            "squared",
+            "squared · chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.2",
+              "-1.5",
+              "2.25",
+              "0.45"
+            ],
+            [
+              "1",
+              "0.3",
+              "-0.5",
+              "0.25",
+              "0.075"
+            ],
+            [
+              "2",
+              "0.3",
+              "0.5",
+              "0.25",
+              "0.075"
+            ],
+            [
+              "3",
+              "0.2",
+              "1.5",
+              "2.25",
+              "0.45"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dice(2)",
+      "result": {
+        "typed": "\\operatorname{dice}\\left(2\\right)",
+        "text": "36",
+        "tex": "36",
+        "note": "There are 36 equally likely results, and the table shows how many of them give each sum.",
+        "table": {
+          "head": [
+            "sum",
+            "ways",
+            "chance",
+            "in percent"
+          ],
+          "rows": [
+            [
+              "2",
+              "1",
+              "1/36",
+              "2.778%"
+            ],
+            [
+              "3",
+              "2",
+              "1/18",
+              "5.556%"
+            ],
+            [
+              "4",
+              "3",
+              "1/12",
+              "8.333%"
+            ],
+            [
+              "5",
+              "4",
+              "1/9",
+              "11.11%"
+            ],
+            [
+              "6",
+              "5",
+              "5/36",
+              "13.89%"
+            ],
+            [
+              "7",
+              "6",
+              "1/6",
+              "16.67%"
+            ],
+            [
+              "8",
+              "5",
+              "5/36",
+              "13.89%"
+            ],
+            [
+              "9",
+              "4",
+              "1/9",
+              "11.11%"
+            ],
+            [
+              "10",
+              "3",
+              "1/12",
+              "8.333%"
+            ],
+            [
+              "11",
+              "2",
+              "1/18",
+              "5.556%"
+            ],
+            [
+              "12",
+              "1",
+              "1/36",
+              "2.778%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dice(1, 20)",
+      "result": {
+        "typed": "\\operatorname{dice}\\left(1, 20\\right)",
+        "text": "20",
+        "tex": "20",
+        "note": "There are 20 equally likely results.",
+        "table": {
+          "head": [
+            "result",
+            "ways",
+            "chance",
+            "in percent"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "2",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "3",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "4",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "5",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "6",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "7",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "8",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "9",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "10",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "11",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "12",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "13",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "14",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "15",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "16",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "17",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "18",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "19",
+              "1",
+              "1/20",
+              "5%"
+            ],
+            [
+              "20",
+              "1",
+              "1/20",
+              "5%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dice(3)",
+      "result": {
+        "typed": "\\operatorname{dice}\\left(3\\right)",
+        "text": "216",
+        "tex": "216",
+        "note": "There are 216 equally likely results, and the table shows how many of them give each sum.",
+        "table": {
+          "head": [
+            "sum",
+            "ways",
+            "chance",
+            "in percent"
+          ],
+          "rows": [
+            [
+              "3",
+              "1",
+              "1/216",
+              "0.463%"
+            ],
+            [
+              "4",
+              "3",
+              "1/72",
+              "1.389%"
+            ],
+            [
+              "5",
+              "6",
+              "1/36",
+              "2.778%"
+            ],
+            [
+              "6",
+              "10",
+              "5/108",
+              "4.63%"
+            ],
+            [
+              "7",
+              "15",
+              "5/72",
+              "6.944%"
+            ],
+            [
+              "8",
+              "21",
+              "7/72",
+              "9.722%"
+            ],
+            [
+              "9",
+              "25",
+              "25/216",
+              "11.57%"
+            ],
+            [
+              "10",
+              "27",
+              "1/8",
+              "12.5%"
+            ],
+            [
+              "11",
+              "27",
+              "1/8",
+              "12.5%"
+            ],
+            [
+              "12",
+              "25",
+              "25/216",
+              "11.57%"
+            ],
+            [
+              "13",
+              "21",
+              "7/72",
+              "9.722%"
+            ],
+            [
+              "14",
+              "15",
+              "5/72",
+              "6.944%"
+            ],
+            [
+              "15",
+              "10",
+              "5/108",
+              "4.63%"
+            ],
+            [
+              "16",
+              "6",
+              "1/36",
+              "2.778%"
+            ],
+            [
+              "17",
+              "3",
+              "1/72",
+              "1.389%"
+            ],
+            [
+              "18",
+              "1",
+              "1/216",
+              "0.463%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dice(0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs at least one die, with two sides or more.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "birthday(23)",
+      "result": {
+        "typed": "\\operatorname{birthday}\\left(23\\right)",
+        "text": "0.5072972343",
+        "tex": "0.5072972343",
+        "steps": [
+          {
+            "say": "Look at the days one after the other. The first is free, and each one after that has to miss all the days before."
+          },
+          {
+            "say": "The chance that all the days are different.",
+            "text": "0.4927027657",
+            "tex": "0.4927027657"
+          },
+          {
+            "say": "Everything else is at least one match.",
+            "text": "1 - 0.4927027657",
+            "tex": "1 - 0.4927027657"
+          }
+        ],
+        "note": "There are 253 pairs, and each of them could match."
+      }
+    },
+    {
+      "line": "birthday(1200, 1000000)",
+      "result": {
+        "typed": "\\operatorname{birthday}\\left(1200, 1000000\\right)",
+        "text": "0.5130957625",
+        "tex": "0.5130957625",
+        "steps": [
+          {
+            "say": "Look at the days one after the other. The first is free, and each one after that has to miss all the days before."
+          },
+          {
+            "say": "The chance that all the days are different.",
+            "text": "0.4869042375",
+            "tex": "0.4869042375"
+          },
+          {
+            "say": "Everything else is at least one match.",
+            "text": "1 - 0.4869042375",
+            "tex": "1 - 0.4869042375"
+          }
+        ],
+        "note": "There are 719400 pairs, and each of them could match."
+      }
+    },
+    {
+      "line": "birthday(400)",
+      "result": {
+        "typed": "\\operatorname{birthday}\\left(400\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Look at the days one after the other. The first is free, and each one after that has to miss all the days before."
+          },
+          {
+            "say": "The chance that all the days are different.",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Everything else is at least one match.",
+            "text": "1 - 0",
+            "tex": "1 - 0"
+          }
+        ],
+        "note": "There are 79800 pairs, and each of them could match."
+      }
+    },
+    {
+      "line": "birthday(0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs at least one person and one day.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "tries(1/6, 1000)",
+      "result": {
+        "typed": "\\operatorname{tries}\\left(\\frac{1}{6}, 1000\\right)",
+        "text": "180",
+        "tex": "180",
+        "note": "With another number at the end, you get other luck: tries(1/6, 1000, 2). The more tries, the closer the share gets to the chance.",
+        "table": {
+          "head": [
+            "tries",
+            "hits",
+            "share",
+            "off by"
+          ],
+          "rows": [
+            [
+              "10",
+              "1",
+              "10%",
+              "-6.67%"
+            ],
+            [
+              "100",
+              "21",
+              "21%",
+              "4.33%"
+            ],
+            [
+              "1000",
+              "180",
+              "18%",
+              "1.33%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tries(1/6, 1000, 7)",
+      "result": {
+        "typed": "\\operatorname{tries}\\left(\\frac{1}{6}, 1000, 7\\right)",
+        "text": "152",
+        "tex": "152",
+        "note": "With another number at the end, you get other luck: tries(1/6, 1000, 2). The more tries, the closer the share gets to the chance.",
+        "table": {
+          "head": [
+            "tries",
+            "hits",
+            "share",
+            "off by"
+          ],
+          "rows": [
+            [
+              "10",
+              "2",
+              "20%",
+              "3.33%"
+            ],
+            [
+              "100",
+              "17",
+              "17%",
+              "0.333%"
+            ],
+            [
+              "1000",
+              "152",
+              "15.2%",
+              "-1.47%"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tries(1/2, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There must be at least one try.",
+        "hint": ""
+      }
     }
   ],
   "answers": [
@@ -56015,6 +57617,98 @@
     }
   ],
   "graphs": [
+    {
+      "lines": "alt: A long run.\nx: 0..500\ny: 0..0.5\nslider k = 1 (1..20 step 1)\ntries 1/6 for 500 from k \"share\"",
+      "problem": null,
+      "result": {
+        "alt": "A long run.",
+        "title": "",
+        "x": [
+          0.0,
+          500.0
+        ],
+        "y": [
+          0.0,
+          0.5
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "tries",
+            "chance": "1/6",
+            "count": 500,
+            "luck": "k",
+            "label": "share"
+          }
+        ],
+        "sliders": [
+          {
+            "name": "k",
+            "value": 1.0,
+            "min": 1.0,
+            "max": 20.0,
+            "step": 1.0
+          }
+        ],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\ntries 2 for 500 from 1",
+      "problem": null,
+      "result": {
+        "alt": "x",
+        "title": "",
+        "x": [
+          -10.0,
+          10.0
+        ],
+        "y": [
+          -10.0,
+          10.0
+        ],
+        "equal": false,
+        "line": false,
+        "bare": false,
+        "polar": false,
+        "xstep": null,
+        "ystep": null,
+        "items": [
+          {
+            "kind": "tries",
+            "chance": "2",
+            "count": 500,
+            "luck": "1",
+            "label": ""
+          }
+        ],
+        "sliders": [],
+        "points": []
+      }
+    },
+    {
+      "lines": "alt: x\ntries 1/2 for 3 from 1",
+      "problem": "line 2: The number of tries goes from 10 to 5000.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
+    {
+      "lines": "alt: x\ntries 1/2",
+      "problem": "line 2: tries needs a chance, how many tries, and a number for the luck: tries 1/6 for 500 from 1.; graph: has nothing to draw",
+      "result": {
+        "error": "SQ_MATH_GRAPH",
+        "message": "This graph can't be drawn.",
+        "hint": "Fix the listed lines."
+      }
+    },
     {
       "lines": "alt: A list.\nnumber line: 0..12\ny: -0.8..2.6\ndrag A = (9, 0) step 1\nslider s = 1 (0..2)\ndots 2, 3 + s, 3, 6, A_x\nboxplot 2, 3, 3, 6, A_x at 1.4 \"name\"\nshow \"mean\" = mean(2, 3, 5, A_x)\nshow \"median\" = median(2, 3, 5, A_x)\nshow \"spread\" = pstdev(2, 3, 5, A_x)",
       "problem": null,
