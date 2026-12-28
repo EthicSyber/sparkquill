@@ -8420,6 +8420,406 @@ function macBend(rng) {
   return vector(ask, right, withoutRows(near, right), `Before the bend, it's ${f(vecOf(slid))}.`);
 }
 
+/** Pairs of directions whose matrix has the determinant 1 or -1, so that whole numbers stay whole. */
+// prettier-ignore
+const OWN_DIRECTIONS = [[[1, 1], [1, 2]], [[2, 1], [1, 1]], [[1, 0], [2, 1]], [[3, 1], [2, 1]], [[1, 2], [1, 3]], [[2, 3], [1, 2]], [[1, 1], [0, 1]], [[1, -1], [0, 1]], [[2, -1], [-1, 1]], [[1, 3], [0, -1]]];
+const crossOf = (u, v) => u[0] * v[1] - u[1] * v[0];
+
+/** The inverse of a matrix with the determinant 1 or -1. */
+function backOf([[a, b], [c, d]]) {
+  const k = a * d - b * c;
+  return [
+    [k * d + 0, -k * b + 0],
+    [-k * c + 0, k * a + 0],
+  ];
+}
+
+/** Two directions that aren't parallel. */
+function twoWays(rng, most) {
+  const [u, v] = [someRow(rng, 2, most), someRow(rng, 2, most)];
+  if (crossOf(u, v) === 0) v[0] = -v[0];
+  return [u, v];
+}
+
+function basLost(rng) {
+  const [p, q] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  const done = [
+    [1, 0, -p],
+    [0, 1, -q],
+  ];
+  const [k, n] = [nonzero(rng, -3, 3), nonzero(rng, -2, 2)];
+  const second = mixed(1, done[1], k, done[0]);
+  const m = [mixed(1, done[0], n, second), second];
+  const right = [p, q, 1];
+  const found = `So ${f('x_3')} is free, and with ${f('x_3 = 1')}, you get ${f(`x_1 = ${p}`)} and ${f(`x_2 = ${q}`)}.`;
+  const near = [
+    [-p, -q, 1],
+    [q, p, 1],
+    [p, -q, 1],
+  ];
+  const ask = `Which vector with a 1 at the end does ${f(gridTex(m))} send to zero?`;
+  return vector(ask, right, withoutRows(near, right), `The reduced form is ${f(gridTex(done))}. ${found}`);
+}
+
+function basGone(rng) {
+  const [u, v, right, b, c] = [nonzero(rng, -3, 3), rng.pick([-1, 1]), nonzero(rng, -6, 6), nonzero(rng, -5, 5), nonzero(rng, -3, 3)];
+  const a = -v * (b * right + c * u) + 0;
+  const why = `The dot product with the row has to be 0: ${f(`${a * v + 0}${tailTerm(b, 'k')}${tailTerm(c * u, '')} = 0`)}.`;
+  const ask = `For which ${f('k')} does the machine ${f(gridTex([[a, b, c]]))} send ${f(vecOf([v, 'k', u]))} to zero?`;
+  return length(ask, right, without([-right, b, u, right * b, a + c], right), why);
+}
+
+function basSolutions(rng) {
+  const [p, n, k] = [someRow(rng, 3, 5), [1, ...someRow(rng, 2, 4)], nonzero(rng, -4, 4)];
+  if (rng.int(0, 1)) n[0] = -1;
+  const right = mixed(1, p, k, n);
+  const why = `All solutions are ${f(`${vecOf(p)} + c ${vecOf(n)}`)}. For the first number ${right[0]}, ${f('c')} is ${k}.`;
+  const start = `${f(vecOf(p))} solves the system ${f('A\\vec{x} = \\vec{b}')}, and ${f(vecOf(n))} spans the nullspace of ${f('A')}.`;
+  const near = [mixed(1, p, -k, n), mixed(k, n, 0, p), [right[0], p[1], p[2]]];
+  return vector(`${start} Which solution has the first number ${right[0]}?`, right, withoutRows(near, right), why);
+}
+
+function basReach(rng) {
+  const [a, b, p, x, y] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5), rng.int(0, 3), nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  const m = [
+    [1, 0],
+    [p, 1],
+    [a, b],
+  ];
+  const goal = [x, p * x + y];
+  const right = a * x + b * y;
+  const mix = f(`${x} ${DOT} ${inBrackets(a)} ${plusPart(y, inBrackets(b))} = ${right}`);
+  const why = `The first two rows say that you need ${x} times the first column and ${y} times the second one: ${mix}.`;
+  const near = [-right, a + b, a * goal[0] + b * goal[1], a * x - b * y, a * y + b * x].map((v) => v + 0);
+  return length(`For which ${f('k')} is ${f(vecOf([...goal, 'k']))} in the column space of ${f(gridTex(m))}?`, right, without(near, right), why);
+}
+
+function basFlat(rng) {
+  const [a, b, c] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6), rng.pick([-3, -2, 2, 3, 4])];
+  const right = c * a;
+  const parallel = `They're parallel if the second one is a multiple of the first one.`;
+  const why = `${parallel} ${f(String(c * b))} is ${c} times ${b}, so ${f(`k = ${c} ${DOT} ${inBrackets(a)} = ${right}`)}.`;
+  const ask = `For which ${f('k')} are ${f(vecOf([a, b]))} and ${f(vecOf(['k', c * b]))} **not** a basis of the plane?`;
+  return length(ask, right, without([-right, a, c, a + c, c * b], right), why);
+}
+
+function basPlane(rng) {
+  const [a, b, y, z] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5), rng.int(-3, 3), nonzero(rng, -3, 3)];
+  const right = -(a * y + b * z) + 0;
+  const equation = `x${tailTerm(a, 'y')}${tailTerm(b, 'z')} = 0`;
+  const why = `Put it into the equation: ${f(`k${tailTerm(a * y + 0, '')}${tailTerm(b * z, '')} = 0`)}.`;
+  const near = [-right, a * y - b * z, a + b, -a - b, y + z].map((v) => v + 0);
+  return length(`For which ${f('k')} does ${f(vecOf(['k', y, z]))} lie in the subspace ${f(equation)}?`, right, without(near, right), why);
+}
+
+/** A matrix with the rank r: r independent rows, and mixes of them. */
+function tallOrFlat(rng, r, rows, wide) {
+  const first = Array.from({ length: r }, (_, i) => {
+    const row = [];
+    for (let j = 0; j < wide; j++) row.push(j === i ? 1 : j < r ? 0 : rng.int(-3, 3));
+    return row;
+  });
+  if (r === 1)
+    return Array.from({ length: rows }, () => {
+      const k = nonzero(rng, -3, 3);
+      return first[0].map((v) => k * v + 0);
+    });
+  const out = [first[0], mixed(1, first[1], rng.int(1, 2), first[0])];
+  if (r === 3) out.push(mixed(1, first[2], rng.int(1, 2), first[1]));
+  while (out.length < rows) out.push(mixed(rng.int(1, 2), out[0], rng.pick([-1, 1, 2]), out[1]));
+  return out;
+}
+
+function basKeep(rng) {
+  const r = rng.int(1, 3);
+  const vs = tallOrFlat(rng, r, 4, 3);
+  const words = [
+    "they're all multiples of the first one",
+    "two of them aren't parallel, and the others are mixes of these two",
+    "three of them are independent, and in space, there can't be more",
+  ][r - 1];
+  return {
+    prompt: `How many vectors does a basis of the span of these four have?\n\n${f(vs.map(vecOf).join(', '))}`,
+    right: f(String(r)),
+    accept: [String(r)],
+    match: 'math',
+    wrong: [1, 2, 3, 4].filter((n) => n !== r).map((n) => f(String(n))),
+    why: `It's ${r}, because ${words}.`,
+  };
+}
+
+function basFree(rng) {
+  const r = rng.int(1, 3);
+  const m = tallOrFlat(rng, r, 3, 5);
+  const right = 5 - r;
+  const why = `The rank is ${r}, and there are 5 columns: ${f(`5 - ${r} = ${right}`)}.`;
+  return length(`What's the dimension of the nullspace of ${f(gridTex(m))}?`, right, without([r, 5, right - 1, right + 1], right), why);
+}
+
+function basCount(rng) {
+  const [which, a, b] = [rng.int(0, 4), rng.int(2, 6), rng.int(2, 6)];
+  const above = (a * (a - 1)) / 2;
+  const [what, right, why] = [
+    [`all matrices with ${a} rows and ${b} columns`, a * b, `You can choose ${f(`${a} ${DOT} ${b}`)} numbers.`],
+    [`all symmetric matrices with ${a} rows and ${a} columns`, a + above, `You can choose the ${a} numbers on the diagonal and the ${above} above it.`],
+    [
+      `all polynomials of degree ${a + b} or less`,
+      a + b + 1,
+      `There's a number in front of each power, and the plain number counts, too: ${f(`${a + b} + 1`)}.`,
+    ],
+    [`all diagonal matrices with ${a} rows and ${a} columns`, a, 'Only the numbers on the diagonal can be chosen.'],
+    [
+      `all polynomials of degree ${a + b} or less that are 0 at ${f('x = 1')}`,
+      a + b,
+      `The space of all of them has the dimension ${a + b + 1}, and one equation takes one direction away.`,
+    ],
+  ][which];
+  return length(`What's the dimension of the space of ${what}?`, right, without([a + b, a * b, a * a, a, a + b + 1, 2 * a], right), why);
+}
+
+function basBalance(rng) {
+  const [r, lost, rows] = [rng.int(1, 6), rng.int(1, 6), rng.int(0, 3)];
+  const [m, n, back] = [r + rows, r + lost, rng.int(0, 1)];
+  const [right, other] = back ? [r, lost] : [lost, r];
+  const ask = back
+    ? `A matrix has ${m} rows and ${n} columns, and its nullspace has the dimension ${lost}. What's its rank?`
+    : `A matrix has ${m} rows, ${n} columns and the rank ${r}. What's the dimension of its nullspace?`;
+  const why = `The rank and what's lost add up to the number of columns: ${f(`${n} - ${other} = ${right}`)}.`;
+  return length(ask, right, without([m, n, rows, r, lost, n + m], right), why);
+}
+
+function basLeast(rng) {
+  const [m, right] = [rng.int(2, 9), rng.int(1, 8)];
+  const n = m + right;
+  const ask = `A system has ${m} equations with 0 on the right side and ${n} letters. What's the smallest dimension that the space of its solutions can have?`;
+  const why = `The rank is at most ${m}, and the other letters are free: ${f(`${n} - ${m} = ${right}`)}.`;
+  return length(ask, right, without([n, m, right + 1, 0, n + m], right), why);
+}
+
+function basRooms(rng) {
+  const [r, up, side, which] = [rng.int(1, 5), rng.int(1, 4), rng.int(1, 4), rng.int(0, 3)];
+  const [m, n] = [r + up, r + side];
+  const [name, right, why] = [
+    ['row space', r, "It's the rank."],
+    ['column space', r, "It's the rank, as for the rows."],
+    ['nullspace', side, `The nullspace is at the entrance: ${f(`${n} - ${r} = ${side}`)}.`],
+    [`nullspace of ${f('A^T')}`, up, `${f('A^T')} has ${m} columns and the same rank: ${f(`${m} - ${r} = ${up}`)}.`],
+  ][which];
+  const ask = `${f('A')} has ${m} rows, ${n} columns and the rank ${r}. What's the dimension of the ${name}?`;
+  return length(ask, right, without([m, n, r, up, side, m + n], right), why);
+}
+
+function basCoords(rng) {
+  const [u, v] = twoWays(rng, 4);
+  const right = someRow(rng, 2, 4);
+  const goal = mixed(right[0], u, right[1], v);
+  const why = `Mix it from the basis: ${f(`${right[0]} ${DOT} ${vecOf(u)} ${plusPart(right[1], vecOf(v))} = ${vecOf(goal)}`)}.`;
+  const near = [[right[1], right[0]], goal, times(-1, right), [right[0], -right[1]]];
+  return vector(`What are the coordinates of ${f(vecOf(goal))} in the basis ${f(vecOf(u))} and ${f(vecOf(v))}?`, right, withoutRows(near, right), why);
+}
+
+function basUsual(rng) {
+  const [u, v] = twoWays(rng, 5);
+  const c = someRow(rng, 2, 5);
+  const right = mixed(c[0], u, c[1], v);
+  const why = `The coordinates are the weights: ${f(`${c[0]} ${DOT} ${vecOf(u)} ${plusPart(c[1], vecOf(v))} = ${vecOf(right)}`)}.`;
+  const ask = `The basis is ${f(vecOf(u))} and ${f(vecOf(v))}. Which usual vector has the coordinates ${f(vecOf(c))} in it?`;
+  return vector(ask, right, withoutRows([mixed(c[1], u, c[0], v), mixed(1, u, 1, v), mixed(c[0], u, -c[1], v)], right), why);
+}
+
+function basStairs(rng) {
+  const right = someRow(rng, 3, 6);
+  const [a, b, c] = right;
+  const goal = [a + b + c, b + c, c];
+  const [middle, top] = [f(`${b + c} - ${inBrackets(c)} = ${b}`), f(`${goal[0]} - ${inBrackets(goal[1])} = ${a}`)];
+  const why = `From the bottom up: the last number gives ${c}, the middle one ${middle}, and the first one ${top}.`;
+  const ask = `What are the coordinates of ${f(vecOf(goal))} in the basis ${f('(1, 0, 0)')}, ${f('(1, 1, 0)')} and ${f('(1, 1, 1)')}?`;
+  return vector(ask, right, withoutRows([goal, [c, b, a], [a, b + c, c], [a + b, b, c]], right), why);
+}
+
+function basDictionary(rng) {
+  const vs = rng.pick(OWN_DIRECTIONS);
+  const p = flipped(vs);
+  const right = backOf(p);
+  const why = `The basis vectors are the columns of ${f(`P = ${gridTex(p)}`)}, and that translates to the usual coordinates. You need its inverse.`;
+  const ask = `Which matrix turns the usual coordinates into the coordinates in the basis ${f(vecOf(vs[0]))} and ${f(vecOf(vs[1]))}?`;
+  return tables(ask, right, [p, flipped(right), vs, scaled(right, -1)], why);
+}
+
+function basTranslate(rng) {
+  const [u, v] = twoWays(rng, 3);
+  const [vs, c] = [rng.pick(OWN_DIRECTIONS), someRow(rng, 2, 4)];
+  const usual = mixed(c[0], u, c[1], v);
+  const right = madeOf(backOf(flipped(vs)), usual);
+  const people = `Anna uses the basis ${f(vecOf(u))} and ${f(vecOf(v))}, and Ben uses ${f(vecOf(vs[0]))} and ${f(vecOf(vs[1]))}.`;
+  const mix = f(`${right[0]} ${DOT} ${vecOf(vs[0])} ${plusPart(right[1], vecOf(vs[1]))}`);
+  const why = `In the usual numbers, it's ${f(vecOf(usual))}. For Ben, that's ${mix}.`;
+  const near = [usual, [right[1], right[0]], madeOf(flipped(vs), usual), madeOf(flipped(vs), c)];
+  return vector(`${people} Anna's coordinates of a point are ${f(vecOf(c))}. What are Ben's?`, right, withoutRows(near, right), why);
+}
+
+function basSame(rng) {
+  const [vs, right] = [rng.pick(OWN_DIRECTIONS), someTable(rng, 2, 2, 4)];
+  if (rng.int(0, 1)) right[0][1] = right[1][0] = 0;
+  const p = flipped(vs);
+  const m = gridTimes(gridTimes(p, right), backOf(p));
+  const [one, two] = vs.map((v) => madeOf(m, v));
+  const [first, second] = vs.map((v) => f(vecOf(v)));
+  const why = `${first} goes to ${f(vecOf(one))}, and ${second} to ${f(vecOf(two))}. Their coordinates in the basis are the columns.`;
+  const near = [flipped(right), flipped([one, two]), gridTimes(gridTimes(backOf(p), right), p), [right[1], right[0]]];
+  return tables(`What does the machine ${f(gridTex(m))} look like in the basis ${first} and ${second}?`, right, near, why);
+}
+
+function basTrace(rng) {
+  let [p, right, b, k] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6), nonzero(rng, -3, 3), nonzero(rng, -2, 2)];
+  if (right === p) right = -p;
+  const m = [
+    [p + k * b, b],
+    [k * (right - p) - k * k * b, right - k * b],
+  ];
+  const other = gridTex([
+    [p, 0],
+    [0, 'k'],
+  ]);
+  const [sum, rest] = [f(`${m[0][0]} + ${inBrackets(m[1][1])} = ${p + right}`), f(`${p + right} - ${inBrackets(p)} = ${right}`)];
+  const why = `The sum of the diagonal stays the same in every basis: ${sum}, and ${rest}.`;
+  const ask = `${f(gridTex(m))} and ${f(other)} are the same machine in two different bases. What's ${f('k')}?`;
+  return length(ask, right, without([m[1][1], -right, p + right, p, p * right], right), why);
+}
+
+function basPowers(rng) {
+  const [u, v] = rng.pick(OWN_DIRECTIONS);
+  const [s, t, c, d, n] = [rng.pick([2, 3, -2, -1]), rng.pick([1, 0, 5]), nonzero(rng, -3, 3), nonzero(rng, -3, 3), rng.int(2, 4)];
+  const [start, right] = [mixed(c, u, d, v), mixed(c * s ** n, u, d * t ** n, v)];
+  const mix = f(`${vecOf(start)} = ${c} ${DOT} ${vecOf(u)} ${plusPart(d, vecOf(v))}`);
+  const ask = `A machine stretches ${f(vecOf(u))} by ${s} and ${f(vecOf(v))} by ${t}. What does it make of ${mix} if you use it ${n} times in a row?`;
+  const parts = f(`${c} ${DOT} ${inBrackets(s)}^${n} ${DOT} ${vecOf(u)} ${plusPart(d, `${t}^${n} ${DOT} ${vecOf(v)}`)}`);
+  const near = [mixed(c * s, u, d * t, v), mixed(c * s * n, u, d * t * n, v), mixed(s ** n, u, t ** n, v), times(s ** n, start)];
+  return vector(ask, right, withoutRows(near, right), `Each part goes its own way: ${parts}.`);
+}
+
+function basNumbers(rng) {
+  const right = someRow(rng, 3, 9);
+  const gap = rng.int(0, 2);
+  const known = [...right];
+  right.splice(gap, 0, 0);
+  const powers = ['', 'x', 'x^2', 'x^3'];
+  // prettier-ignore
+  const order = rng.pick([[3, 1, 0, 2], [2, 0, 3, 1], [1, 3, 2, 0], [3, 0, 2, 1]]).filter((k) => right[k]);
+  const lead = right[order[0]];
+  const start = `${lead < 0 ? '-' : ''}${order[0] ? inFront(abs(lead)) : abs(lead)}${powers[order[0]]}`;
+  const shown = start + order.slice(1).map((k) => tailTerm(right[k], powers[k])).join(''); // prettier-ignore
+  const missing = gap ? f(powers[gap]) : 'The plain number';
+  const why = `Take the numbers in front of 1, ${f('x')}, ${f('x^2')} and ${f('x^3')}, one after the other. ${missing} is missing, so there's a 0.`;
+  const near = [[...right].reverse(), [...known, 0], [...order.map((k) => right[k]), 0]];
+  return vector(`What are the coordinates of ${f(shown)} in the basis ${f('1, x, x^2, x^3')}?`, right, withoutRows(near, right), why);
+}
+
+function basNear(rng) {
+  const [a, b, c] = [nonzero(rng, -4, 4), rng.int(-6, 6), rng.int(-9, 9)];
+  const right = [a + b + c, 2 * a + b, a];
+  const shown = `${a === -1 ? '-' : inFront(a)}x^2${tailTerm(b, 'x')}${tailTerm(c, '')}`;
+  const why = `The value at ${f('x = 1')} is ${right[0]}, the slope there is ${right[1]}, and the number in front of the square stays ${a}.`;
+  const near = [
+    [c, b, a],
+    [a, 2 * a + b, a + b + c],
+    [a + b + c, b, a],
+    [c, 2 * a + b, a],
+  ];
+  return vector(`What are the coordinates of ${f(shown)} in the basis ${f('1, x - 1, (x - 1)^2')}?`, right, withoutRows(near, right), why);
+}
+
+function basSlope(rng) {
+  const [a, b, c, d] = someRow(rng, 4, 6);
+  const right = [b, 2 * c, 3 * d, 0];
+  const why = `${f('x')} becomes 1, ${f('x^2')} becomes ${f('2x')} and ${f('x^3')} becomes ${f('3x^2')}. The plain number is lost.`;
+  const start = `A polynomial has the coordinates ${f(vecOf([a, b, c, d]))} in the basis ${f('1, x, x^2, x^3')}.`;
+  const near = [
+    [b, c, d, 0],
+    [0, b, 2 * c, 3 * d],
+    [0, a, b, c],
+    [a, 2 * b, 3 * c, 4 * d],
+  ];
+  return vector(`${start} What are the coordinates of its derivative?`, right, withoutRows(near, right), why);
+}
+
+function basParabola(rng) {
+  const [c, b, right] = [rng.int(-6, 6), rng.int(-5, 5), nonzero(rng, -4, 4)];
+  const [p, q, r] = [c, right + b + c, 4 * right + 2 * b + c];
+  const why = `The steps from height to height are ${q - p} and ${r - q}. They change by ${r - 2 * q + p}, and that's twice the number.`;
+  const [one, two, three] = [p, q, r].map((h, x) => f(vecOf([x, h])));
+  const ask = `A parabola goes through ${one}, ${two} and ${three}. What's the number in front of ${f('x^2')}?`;
+  return length(ask, right, without([2 * right, b, -right, right + b, c], right), why);
+}
+
+function basSecret(rng) {
+  const [m, right, s, gap] = [nonzero(rng, -9, 9), rng.int(10, 99), rng.int(1, 4), rng.int(1, 4)];
+  const [p, q] = [s, s + gap].map((x) => [x, m * x + right]);
+  const [slope, height] = [f(`${over(q[1] - p[1], gap)} = ${m}`), f(`b = ${p[1]} - ${inBrackets(m)} ${DOT} ${s} = ${right}`)];
+  const people = `Two people know the points ${f(vecOf(p))} and ${f(vecOf(q))} of the line.`;
+  const ask = `A secret is the height of a line at ${f('x = 0')}. ${people} What's the secret?`;
+  return length(ask, right, without([p[1], q[1], p[1] + m, p[1] + m * s, right + 10], right), `The slope is ${slope}, so ${height}.`);
+}
+
+function basMagic(rng) {
+  const [m, a, b, which] = [rng.int(-9, 20), nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(0, 2)];
+  const [p, q, r] = [m - b, m + a + b, m - a];
+  const total = `The sum is three times the middle, so ${3 * m}.`;
+  const [ask, right, why] = [
+    [`The top row of a 3 × 3 magic square is ${f(vecOf([p, q, r]))}. What's in the middle?`, m, `The middle is a third of the sum, and the sum is ${3 * m}.`],
+    [
+      `A 3 × 3 magic square has ${m} in the middle and ${p} in the top left corner. What's in the bottom right corner?`,
+      m + b,
+      `${total} The diagonal needs ${f(`${3 * m} - ${inBrackets(m)} - ${inBrackets(p)} = ${m + b}`)}.`,
+    ],
+    [
+      `A 3 × 3 magic square starts with ${p} and ${q} in the top row, and it has ${m} in the middle. What's in the top right corner?`,
+      r,
+      `${total} The row needs ${f(`${3 * m} - ${inBrackets(p)} - ${inBrackets(q)} = ${r}`)}.`,
+    ],
+  ][which];
+  return length(ask, right, without([3 * m, m, p, q, m - b - a, m + a], right), why);
+}
+
+function basHeal(rng) {
+  const said = [0, 0, 0, 0].map(() => rng.int(0, 1));
+  const right = rng.int(1, 7);
+  const [x, y, z, w] = said;
+  const word = [(x + y + w) % 2, (x + z + w) % 2, x, (y + z + w) % 2, y, z, w];
+  word[right - 1] = 1 - word[right - 1];
+  // prettier-ignore
+  const odd = [[4, 5, 6, 7], [2, 3, 6, 7], [1, 3, 5, 7]].map((places) => places.reduce((n, k) => n + word[k - 1], 0) % 2);
+  const rule = 'In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7.';
+  return {
+    prompt: `Seven digits arrive: **${word.join('')}**. ${rule} One digit has flipped. At which place?`,
+    right: f(String(right)),
+    accept: [String(right)],
+    match: 'math',
+    wrong: [1, 2, 3, 4, 5, 6, 7].filter((k) => k !== right).map((k) => f(String(k))),
+    why: `The remainders of the three counts are ${odd[0]}, ${odd[1]} and ${odd[2]}, and in binary, ${odd.join('')} is ${right}.`,
+  };
+}
+
+function basThin(rng) {
+  const [m, n, r] = [100 * rng.int(2, 9), 100 * rng.int(2, 9), 5 * rng.int(1, 6)];
+  const right = r * (m + n);
+  const why = `${f('C')} has ${f(`${m} ${DOT} ${r}`)} numbers, and ${f('R')} has ${f(`${r} ${DOT} ${n}`)}.`;
+  const start = `A table has ${m} rows, ${n} columns and the rank ${r}. You write it as ${f('CR')}, with the needed columns in ${f('C')}.`;
+  const ask = `${start} How many numbers do ${f('C')} and ${f('R')} have together?`;
+  return length(ask, right, without([m * n, r * m, r * n, r * m * n, m + n + r], right), why);
+}
+
+function basRankOne(rng) {
+  const [a, b, c, k] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5), nonzero(rng, -5, 5), rng.pick([-3, -2, 2, 3, 4])];
+  const right = k * c;
+  const why = `The second row is ${k} times the first one: ${f(`${k} ${DOT} ${inBrackets(c)} = ${right}`)}.`;
+  const m = [
+    [a, b, c],
+    [k * a, k * b, 'k'],
+  ];
+  return length(`For which ${f('k')} does ${f(gridTex(m))} have the rank 1?`, right, without([-right, c, k, c + k, k * a + k * b], right), why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -9247,6 +9647,35 @@ export const KINDS = Object.freeze({
   'mac-factory': kind('matrix-machines', 'Pictures and networks', 'intermediate', macFactory),
   'mac-make': kind('matrix-machines', 'Pictures and networks', 'intermediate', macMake),
   'mac-bend': kind('matrix-machines', 'Pictures and networks', 'intermediate', macBend),
+  'bas-lost': kind('spaces-and-bases', 'Lost and reached', 'intermediate', basLost),
+  'bas-gone': kind('spaces-and-bases', 'Lost and reached', 'entry', basGone),
+  'bas-solutions': kind('spaces-and-bases', 'Lost and reached', 'intermediate', basSolutions),
+  'bas-reach': kind('spaces-and-bases', 'Lost and reached', 'intermediate', basReach),
+  'bas-rank-one': kind('spaces-and-bases', 'Lost and reached', 'entry', basRankOne),
+  'bas-free': kind('spaces-and-bases', 'Lost and reached', 'intermediate', basFree),
+  'bas-rooms': kind('spaces-and-bases', 'Lost and reached', 'intermediate', basRooms),
+  'bas-flat': kind('spaces-and-bases', 'Bases and dimension', 'entry', basFlat),
+  'bas-plane': kind('spaces-and-bases', 'Bases and dimension', 'entry', basPlane),
+  'bas-keep': kind('spaces-and-bases', 'Bases and dimension', 'intermediate', basKeep),
+  'bas-count': kind('spaces-and-bases', 'Bases and dimension', 'entry', basCount),
+  'bas-balance': kind('spaces-and-bases', 'Bases and dimension', 'entry', basBalance),
+  'bas-least': kind('spaces-and-bases', 'Bases and dimension', 'entry', basLeast),
+  'bas-coords': kind('spaces-and-bases', 'Your own directions', 'intermediate', basCoords),
+  'bas-usual': kind('spaces-and-bases', 'Your own directions', 'entry', basUsual),
+  'bas-stairs': kind('spaces-and-bases', 'Your own directions', 'intermediate', basStairs),
+  'bas-dictionary': kind('spaces-and-bases', 'Your own directions', 'intermediate', basDictionary),
+  'bas-translate': kind('spaces-and-bases', 'Your own directions', 'advanced', basTranslate),
+  'bas-same': kind('spaces-and-bases', 'Your own directions', 'advanced', basSame),
+  'bas-trace': kind('spaces-and-bases', 'Your own directions', 'intermediate', basTrace),
+  'bas-powers': kind('spaces-and-bases', 'Your own directions', 'advanced', basPowers),
+  'bas-numbers': kind('spaces-and-bases', 'Functions, squares and codes', 'entry', basNumbers),
+  'bas-near': kind('spaces-and-bases', 'Functions, squares and codes', 'intermediate', basNear),
+  'bas-slope': kind('spaces-and-bases', 'Functions, squares and codes', 'entry', basSlope),
+  'bas-parabola': kind('spaces-and-bases', 'Functions, squares and codes', 'intermediate', basParabola),
+  'bas-secret': kind('spaces-and-bases', 'Functions, squares and codes', 'intermediate', basSecret),
+  'bas-magic': kind('spaces-and-bases', 'Functions, squares and codes', 'entry', basMagic),
+  'bas-heal': kind('spaces-and-bases', 'Functions, squares and codes', 'advanced', basHeal),
+  'bas-thin': kind('spaces-and-bases', 'Functions, squares and codes', 'entry', basThin),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

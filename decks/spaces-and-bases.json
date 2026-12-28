@@ -1,0 +1,880 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "spaces-and-bases",
+  "title": "Spaces and bases",
+  "description": "What a matrix loses and reaches: subspaces, bases, dimension, the four rooms, your own coordinates, similar matrices, polynomials as vectors, interpolation, magic squares, codes that heal, and tables of low rank. You type every answer, and it's compared as math.",
+  "tags": [
+    "linear-algebra"
+  ],
+  "questions": [
+    {
+      "id": "sub-line",
+      "type": "command",
+      "prompt": "Is the line $`y = 4x`$ a subspace of the plane? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Subspaces",
+      "difficulty": "entry",
+      "explanation": "It goes through the origin, and sums and multiples stay on it."
+    },
+    {
+      "id": "sub-moved",
+      "type": "command",
+      "prompt": "Is the plane $`x + y - z = 3`$ a subspace of space? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Subspaces",
+      "difficulty": "entry",
+      "explanation": "$`(0, 0, 0)`$ isn't in it."
+    },
+    {
+      "id": "sub-square",
+      "type": "command",
+      "prompt": "Is the set of all $`(x, y)`$ with $`y = x^2`$ a subspace of the plane? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Subspaces",
+      "difficulty": "intermediate",
+      "explanation": "$`(1, 1)`$ is in it, but twice that, $`(2, 2)`$, isn't."
+    },
+    {
+      "id": "sub-inside",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(k, 2, 5)`$ in the subspace $`x - 3y + z = 0`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Subspaces",
+      "difficulty": "entry",
+      "explanation": "$`k - 6 + 5 = 0`$"
+    },
+    {
+      "id": "lost-one",
+      "type": "command",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}1 & -4\\end{bmatrix}`$ send to zero? Write $`(a, 1)`$.",
+      "accept": [
+        "(4, 1)"
+      ],
+      "match": "math",
+      "category": "What gets lost",
+      "difficulty": "entry",
+      "explanation": "$`a - 4 = 0`$"
+    },
+    {
+      "id": "lost-two",
+      "type": "command",
+      "prompt": "Which vector with a 1 at the end spans the nullspace of $`\\begin{bmatrix}1 & 0 & -3 \\\\ 0 & 1 & 2\\end{bmatrix}`$?",
+      "accept": [
+        "(3, -2, 1)"
+      ],
+      "match": "math",
+      "category": "What gets lost",
+      "difficulty": "entry",
+      "explanation": "The last letter is free. Set it to 1."
+    },
+    {
+      "id": "lost-work",
+      "type": "command",
+      "prompt": "Which vector with a 1 at the end spans the nullspace of $`\\begin{bmatrix}1 & 2 & 8 \\\\ 1 & 3 & 11\\end{bmatrix}`$?",
+      "accept": [
+        "(-2, -3, 1)"
+      ],
+      "match": "math",
+      "category": "What gets lost",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form has the rows $`(1, 0, 2)`$ and $`(0, 1, 3)`$."
+    },
+    {
+      "id": "lost-free",
+      "type": "command",
+      "prompt": "How many letters are free in $`\\begin{bmatrix}1 & 2 & 0 & 3 & 0 \\\\ 0 & 0 & 1 & 4 & 0 \\\\ 0 & 0 & 0 & 0 & 1\\end{bmatrix} \\vec{x} = \\vec{0}`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "What gets lost",
+      "difficulty": "intermediate",
+      "explanation": "Columns 2 and 4 have no leading 1."
+    },
+    {
+      "id": "lost-same",
+      "type": "command",
+      "prompt": "$`A\\vec{u} = (7, -2)`$, and $`A\\vec{n} = \\vec{0}`$. What's $`A(3\\vec{u} + 10\\vec{n})`$?",
+      "accept": [
+        "(21, -6)"
+      ],
+      "match": "math",
+      "category": "What gets lost",
+      "difficulty": "entry",
+      "explanation": "The machine doesn't notice $`\\vec{n}`$."
+    },
+    {
+      "id": "lost-other",
+      "type": "command",
+      "prompt": "$`(2, 0, 5)`$ solves a system, and $`(1, -2, 1)`$ spans the nullspace. Which solution has a 0 at the end?",
+      "accept": [
+        "(-3, 10, 0)"
+      ],
+      "match": "math",
+      "category": "What gets lost",
+      "difficulty": "intermediate",
+      "explanation": "Take the vector from the nullspace $`-5`$ times."
+    },
+    {
+      "id": "out-reach",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(2, 3, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 0 & 1 \\\\ 4 & -1\\end{bmatrix}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "What can come out",
+      "difficulty": "entry",
+      "explanation": "2 times the first column and 3 times the second one"
+    },
+    {
+      "id": "out-line",
+      "type": "command",
+      "prompt": "Is $`(2, 7)`$ in the column space of $`\\begin{bmatrix}1 & 3 \\\\ 3 & 9\\end{bmatrix}`$? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "What can come out",
+      "difficulty": "entry",
+      "explanation": "Only multiples of $`(1, 3)`$ can come out."
+    },
+    {
+      "id": "out-drop",
+      "type": "command",
+      "prompt": "Which column of $`\\begin{bmatrix}1 & 1 & 3 \\\\ 0 & 1 & 1 \\\\ 2 & 1 & 5\\end{bmatrix}`$ is a mix of the ones before it?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "What can come out",
+      "difficulty": "intermediate",
+      "explanation": "It's 2 times the first one plus the second one."
+    },
+    {
+      "id": "out-count",
+      "type": "command",
+      "prompt": "A matrix has 5 rows, 9 columns and the rank 4. How many columns can you leave out without losing any output?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "What can come out",
+      "difficulty": "entry",
+      "explanation": "4 columns are needed."
+    },
+    {
+      "id": "base-two",
+      "type": "command",
+      "prompt": "Are $`(3, 1)`$ and $`(6, 2)`$ a basis of the plane? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "They're parallel."
+    },
+    {
+      "id": "base-few",
+      "type": "command",
+      "prompt": "Are $`(1, 0, 2)`$ and $`(0, 1, 5)`$ a basis of space? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "Two vectors only reach a plane."
+    },
+    {
+      "id": "base-stairs",
+      "type": "command",
+      "prompt": "Are $`(2, 0, 0)`$, $`(5, 1, 0)`$ and $`(7, 3, 4)`$ a basis of space? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Bases",
+      "difficulty": "intermediate",
+      "explanation": "Three independent vectors in space are always a basis, and a triangle with no 0 on the diagonal is independent."
+    },
+    {
+      "id": "base-not",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(3, 5)`$ and $`(k, 20)`$ **not** a basis of the plane?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "entry",
+      "explanation": "20 is 4 times 5."
+    },
+    {
+      "id": "base-plane",
+      "type": "command",
+      "prompt": "The plane $`x - 4y + 3z = 0`$ has a basis with $`(4, 1, 0)`$ and $`(k, 0, 1)`$. What's $`k`$?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "intermediate",
+      "explanation": "$`k + 3 = 0`$"
+    },
+    {
+      "id": "base-size",
+      "type": "command",
+      "prompt": "How many vectors does a basis of the span of $`(1, 1, 2)`$, $`(2, 2, 4)`$, $`(0, 1, 1)`$ and $`(1, 2, 3)`$ have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Bases",
+      "difficulty": "intermediate",
+      "explanation": "The second one is twice the first one, and the last one is the first plus the third."
+    },
+    {
+      "id": "dim-solutions",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all $`(x, y, z, w)`$ with $`x + y + z + w = 0`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Dimension",
+      "difficulty": "entry",
+      "explanation": "One equation, so three of the four letters are free."
+    },
+    {
+      "id": "dim-table",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all matrices with 4 rows and 5 columns?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Dimension",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 5`$ numbers can be chosen."
+    },
+    {
+      "id": "dim-symmetric",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all symmetric 4 × 4 matrices?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Dimension",
+      "difficulty": "intermediate",
+      "explanation": "4 on the diagonal, and 6 above it."
+    },
+    {
+      "id": "dim-triangle",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all 3 × 3 matrices with zeros below the diagonal?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Dimension",
+      "difficulty": "intermediate",
+      "explanation": "$`3 + 2 + 1`$"
+    },
+    {
+      "id": "dim-zero",
+      "type": "command",
+      "prompt": "What's the dimension of the space that holds only the zero vector?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Dimension",
+      "difficulty": "entry",
+      "explanation": "There's nothing to choose."
+    },
+    {
+      "id": "sum-lost",
+      "type": "command",
+      "prompt": "A matrix has 3 rows, 8 columns and the rank 3. What's the dimension of its nullspace?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Rank and nullity",
+      "difficulty": "entry",
+      "explanation": "$`3 + 5 = 8`$"
+    },
+    {
+      "id": "sum-rank",
+      "type": "command",
+      "prompt": "A matrix with 6 columns loses 2 directions. What's its rank?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Rank and nullity",
+      "difficulty": "entry",
+      "explanation": "$`6 - 2`$"
+    },
+    {
+      "id": "sum-most",
+      "type": "command",
+      "prompt": "A machine takes 4 numbers and returns 9. What's the largest rank that it can have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Rank and nullity",
+      "difficulty": "intermediate",
+      "explanation": "More than what goes in can't come out."
+    },
+    {
+      "id": "sum-least",
+      "type": "command",
+      "prompt": "A system has 7 letters and 4 equations, all with 0 on the right side. At least how many letters are free?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rank and nullity",
+      "difficulty": "intermediate",
+      "explanation": "The rank is at most 4."
+    },
+    {
+      "id": "sum-chain",
+      "type": "command",
+      "prompt": "$`A`$ is 6 × 2 and $`B`$ is 2 × 6. What's the largest rank that the 6 × 6 matrix $`AB`$ can have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rank and nullity",
+      "difficulty": "intermediate",
+      "explanation": "In the middle, there are only two numbers."
+    },
+    {
+      "id": "sum-work",
+      "type": "command",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 2 & 4 & 7 & 9 \\\\ 1 & 2 & 4 & 5\\end{bmatrix}`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rank and nullity",
+      "difficulty": "advanced",
+      "explanation": "The third row is the second one less the first one, so the rank is 2."
+    },
+    {
+      "id": "room-rows",
+      "type": "command",
+      "prompt": "A matrix has 30 rows, 4 columns and the rank 4. What's the dimension of its row space?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Four rooms",
+      "difficulty": "entry",
+      "explanation": "It's the rank."
+    },
+    {
+      "id": "room-fourth",
+      "type": "command",
+      "prompt": "A matrix has 7 rows, 5 columns and the rank 3. What's the dimension of the nullspace of its transpose?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Four rooms",
+      "difficulty": "intermediate",
+      "explanation": "The transpose has 7 columns and the same rank."
+    },
+    {
+      "id": "room-corner",
+      "type": "command",
+      "prompt": "The rows of a matrix span the line along $`(2, -5)`$. $`(k, 4)`$ is in the nullspace. What's $`k`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Four rooms",
+      "difficulty": "intermediate",
+      "explanation": "$`2k - 20 = 0`$"
+    },
+    {
+      "id": "room-equation",
+      "type": "command",
+      "prompt": "The column space of a matrix is the plane $`3x + y - 2z = 0`$. $`(3, 1, k)`$ spans the nullspace of the transpose. What's $`k`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Four rooms",
+      "difficulty": "advanced",
+      "explanation": "It's perpendicular to all columns, so it holds the numbers in front of the letters."
+    },
+    {
+      "id": "own-usual",
+      "type": "command",
+      "prompt": "The basis is $`(1, 3)`$ and $`(2, -1)`$. Which usual vector has the coordinates $`(4, 1)`$?",
+      "accept": [
+        "(6, 11)"
+      ],
+      "match": "math",
+      "category": "Your own coordinates",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot (1, 3) + (2, -1)`$"
+    },
+    {
+      "id": "own-find",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(7, 0)`$ in the basis $`(1, 3)`$ and $`(2, -1)`$?",
+      "accept": [
+        "(1, 3)"
+      ],
+      "match": "math",
+      "category": "Your own coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`a + 2b = 7`$ and $`3a - b = 0`$"
+    },
+    {
+      "id": "own-first",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(5, 8)`$ in the basis $`(5, 8)`$ and $`(1, 2)`$?",
+      "accept": [
+        "(1, 0)"
+      ],
+      "match": "math",
+      "category": "Your own coordinates",
+      "difficulty": "entry",
+      "explanation": "It's the first basis vector itself."
+    },
+    {
+      "id": "own-space",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(4, 1, 3)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$?",
+      "accept": [
+        "(3, -2, 3)"
+      ],
+      "match": "math",
+      "category": "Your own coordinates",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: 3, then $`1 - 3`$, then $`4 - 1`$."
+    },
+    {
+      "id": "own-long",
+      "type": "command",
+      "prompt": "The basis vectors get 10 times as long. The old coordinates of a point were $`(20, -50)`$. What are the new ones?",
+      "accept": [
+        "(2, -5)"
+      ],
+      "match": "math",
+      "category": "Your own coordinates",
+      "difficulty": "intermediate",
+      "explanation": "With longer arrows, you need fewer of them."
+    },
+    {
+      "id": "change-p",
+      "type": "command",
+      "prompt": "The basis is $`(4, 1)`$ and $`(3, 1)`$. Which matrix turns the coordinates in it into the usual ones? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[4, 3], [1, 1]]"
+      ],
+      "match": "math",
+      "category": "Change of basis",
+      "difficulty": "entry",
+      "explanation": "The basis vectors are its columns."
+    },
+    {
+      "id": "change-back",
+      "type": "command",
+      "prompt": "The basis is $`(4, 1)`$ and $`(3, 1)`$. Which matrix turns the usual coordinates into the ones in this basis? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[1, -3], [-1, 4]]"
+      ],
+      "match": "math",
+      "category": "Change of basis",
+      "difficulty": "intermediate",
+      "explanation": "It's the inverse of the matrix with the columns $`(4, 1)`$ and $`(3, 1)`$."
+    },
+    {
+      "id": "change-song",
+      "type": "command",
+      "prompt": "A song has left 9 and right 1. Middle and side are the coordinates in the basis $`(1, 1)`$ and $`(1, -1)`$. Write (middle, side).",
+      "accept": [
+        "(5, 4)"
+      ],
+      "match": "math",
+      "category": "Change of basis",
+      "difficulty": "entry",
+      "explanation": "$`5 + 4 = 9`$ and $`5 - 4 = 1`$"
+    },
+    {
+      "id": "change-two",
+      "type": "command",
+      "prompt": "Anna uses the basis $`(1, 2)`$ and $`(0, 1)`$, and Ben uses $`(1, 1)`$ and $`(1, 2)`$. Anna says $`(2, -1)`$. What does Ben say?",
+      "accept": [
+        "(1, 1)"
+      ],
+      "match": "math",
+      "category": "Change of basis",
+      "difficulty": "advanced",
+      "explanation": "The usual vector is $`(2, 3)`$."
+    },
+    {
+      "id": "like-stretch",
+      "type": "command",
+      "prompt": "A machine stretches $`(1, 4)`$ by 6 and $`(2, 1)`$ by $`-1`$. What's its matrix in the basis of these two? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[6, 0], [0, -1]]"
+      ],
+      "match": "math",
+      "category": "Similar matrices",
+      "difficulty": "entry",
+      "explanation": "In these directions, it only stretches."
+    },
+    {
+      "id": "like-find",
+      "type": "command",
+      "prompt": "What does $`\\begin{bmatrix}1 & 2 \\\\ 4 & 3\\end{bmatrix}`$ look like in the basis $`(1, 2)`$ and $`(1, -1)`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[5, 0], [0, -1]]"
+      ],
+      "match": "math",
+      "category": "Similar matrices",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 2)`$ goes to $`(5, 10)`$, and $`(1, -1)`$ to $`(-1, 1)`$."
+    },
+    {
+      "id": "like-trace",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}7 & 2 \\\\ 3 & k\\end{bmatrix}`$ and $`\\begin{bmatrix}9 & 0 \\\\ 0 & 4\\end{bmatrix}`$ are the same machine in two bases. What's $`k`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Similar matrices",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays 13."
+    },
+    {
+      "id": "like-det",
+      "type": "command",
+      "prompt": "$`\\det A = 12`$, and $`B = P^{-1}AP`$. What's $`\\det B`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Similar matrices",
+      "difficulty": "entry",
+      "explanation": "The areas grow by the same factor in every basis."
+    },
+    {
+      "id": "like-power",
+      "type": "command",
+      "prompt": "A machine stretches $`(1, 1)`$ by 2 and $`(1, -1)`$ by 0. What does it make of $`(3, 1) = 2 \\cdot (1, 1) + (1, -1)`$ if you use it five times in a row?",
+      "accept": [
+        "(64, 64)"
+      ],
+      "match": "math",
+      "category": "Similar matrices",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 2^5 \\cdot (1, 1)`$, and the other part is gone."
+    },
+    {
+      "id": "poly-read",
+      "type": "command",
+      "prompt": "What are the coordinates of $`4x^2 - 9`$ in the basis $`1, x, x^2`$?",
+      "accept": [
+        "(-9, 0, 4)"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is missing, so there's a 0."
+    },
+    {
+      "id": "poly-write",
+      "type": "command",
+      "prompt": "Which polynomial has the coordinates $`(3, -1, 0, 2)`$ in the basis $`1, x, x^2, x^3`$?",
+      "accept": [
+        "2x^3 - x + 3"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 1 - x + 0x^2 + 2x^3`$"
+    },
+    {
+      "id": "poly-size",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all polynomials of degree 9 or less?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "entry",
+      "explanation": "The plain number counts, too."
+    },
+    {
+      "id": "poly-free",
+      "type": "command",
+      "prompt": "Are $`1 + x`$, $`1 - x`$ and $`x^2`$ independent? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Polynomials",
+      "difficulty": "intermediate",
+      "explanation": "Only the zeros mix them to 0: the first two are a basis for degree 1."
+    },
+    {
+      "id": "poly-near",
+      "type": "command",
+      "prompt": "What are the coordinates of $`x^2 + 3`$ in the basis $`1, x - 2, (x - 2)^2`$?",
+      "accept": [
+        "(7, 4, 1)"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "advanced",
+      "explanation": "At $`x = 2`$, the value is 7 and the slope is 4."
+    },
+    {
+      "id": "slope-use",
+      "type": "command",
+      "prompt": "A polynomial has the coordinates $`(8, 5, -3, 1)`$ in the basis $`1, x, x^2, x^3`$. What are those of its derivative?",
+      "accept": [
+        "(5, -6, 3, 0)"
+      ],
+      "match": "math",
+      "category": "The derivative as a matrix",
+      "difficulty": "entry",
+      "explanation": "$`5 - 6x + 3x^2`$"
+    },
+    {
+      "id": "slope-rank",
+      "type": "command",
+      "prompt": "The derivative is a machine on the polynomials of degree 5 or less. What's its rank?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "The derivative as a matrix",
+      "difficulty": "intermediate",
+      "explanation": "The dimension is 6, and only the plain numbers get lost."
+    },
+    {
+      "id": "slope-matrix",
+      "type": "command",
+      "prompt": "The derivative works on the polynomials of degree 1 or less. What's its matrix in the basis $`1, x`$? Write it row by row, as [[a, b], [c, d]].",
+      "accept": [
+        "[[0, 1], [0, 0]]"
+      ],
+      "match": "math",
+      "category": "The derivative as a matrix",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 0, and $`x`$ goes to 1."
+    },
+    {
+      "id": "slope-wave",
+      "type": "command",
+      "prompt": "What are the coordinates of the derivative of $`2 \\cos x - 7 \\sin x`$ in the basis $`\\cos x, \\sin x`$?",
+      "accept": [
+        "(-7, -2)"
+      ],
+      "match": "math",
+      "category": "The derivative as a matrix",
+      "difficulty": "intermediate",
+      "explanation": "$`-2 \\sin x - 7 \\cos x`$"
+    },
+    {
+      "id": "point-line",
+      "type": "command",
+      "prompt": "Which line goes through $`(0, 5)`$ and $`(3, -1)`$? Write only the right side of $`y = \\ldots`$",
+      "accept": [
+        "-2x + 5"
+      ],
+      "match": "math",
+      "category": "Through every point",
+      "difficulty": "entry",
+      "explanation": "It drops by 6 on 3 steps."
+    },
+    {
+      "id": "point-parabola",
+      "type": "command",
+      "prompt": "Which parabola goes through $`(0, 2)`$, $`(1, 3)`$ and $`(2, 10)`$? Write only the right side of $`y = \\ldots`$",
+      "accept": [
+        "3x^2 - 2x + 2"
+      ],
+      "match": "math",
+      "category": "Through every point",
+      "difficulty": "intermediate",
+      "explanation": "$`c = 2`$, $`a + b = 1`$ and $`4a + 2b = 8`$"
+    },
+    {
+      "id": "point-degree",
+      "type": "command",
+      "prompt": "You have 8 points with different $`x`$. At most which degree does a polynomial through all of them need?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Through every point",
+      "difficulty": "entry",
+      "explanation": "One less than the number of points."
+    },
+    {
+      "id": "point-secret",
+      "type": "command",
+      "prompt": "The secret is the height of a line at $`x = 0`$. The points $`(2, 31)`$ and $`(5, 40)`$ are on it. What's the secret?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Through every point",
+      "difficulty": "intermediate",
+      "explanation": "The slope is 3, and $`31 - 6 = 25`$."
+    },
+    {
+      "id": "point-people",
+      "type": "command",
+      "prompt": "A secret is the height of a polynomial of degree 4 at $`x = 0`$, and each person knows one point. How many people do you need to find it?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Through every point",
+      "difficulty": "intermediate",
+      "explanation": "A polynomial of degree 4 has 5 coordinates."
+    },
+    {
+      "id": "magic-middle",
+      "type": "command",
+      "prompt": "All lines of a 3 × 3 magic square add up to 24. What's in the middle?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Magic squares",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle."
+    },
+    {
+      "id": "magic-corner",
+      "type": "command",
+      "prompt": "A 3 × 3 magic square has 7 in the middle and 12 in the top left corner. What's in the bottom right corner?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Magic squares",
+      "difficulty": "intermediate",
+      "explanation": "The diagonal adds up to 21."
+    },
+    {
+      "id": "magic-size",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all 3 × 3 magic squares?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Magic squares",
+      "difficulty": "entry",
+      "explanation": "The middle and two more numbers decide everything."
+    },
+    {
+      "id": "code-add",
+      "type": "command",
+      "prompt": "Calculate with 0 and 1 only, where one and one give zero: $`(1, 1, 0, 1) + (0, 1, 1, 1)`$",
+      "accept": [
+        "(1, 0, 1, 0)"
+      ],
+      "match": "math",
+      "category": "Codes",
+      "difficulty": "entry",
+      "explanation": "Two ones in the same place cancel."
+    },
+    {
+      "id": "code-words",
+      "type": "command",
+      "prompt": "A code is the nullspace of a matrix with 6 columns and the rank 2, over the numbers 0 and 1. How many code words does it have?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Codes",
+      "difficulty": "intermediate",
+      "explanation": "The dimension is 4, and each free digit can be 0 or 1."
+    },
+    {
+      "id": "code-heal",
+      "type": "command",
+      "prompt": "In a code word with 7 digits, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. **0111000** arrives, with one digit flipped. At which place?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Codes",
+      "difficulty": "advanced",
+      "explanation": "The first count is odd, the second is even and the third is odd: 101 is 5 in binary."
+    },
+    {
+      "id": "thin-recipe",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}1 & 3 & 5 \\\\ 2 & 6 & 10\\end{bmatrix} = \\begin{bmatrix}1 \\\\ 2\\end{bmatrix} R`$. What's $`R`$? It has one row. Write it as [[a, b, c]].",
+      "accept": [
+        "[[1, 3, 5]]"
+      ],
+      "match": "math",
+      "category": "Fewer numbers",
+      "difficulty": "intermediate",
+      "explanation": "The columns are 1, 3 and 5 times $`(1, 2)`$."
+    },
+    {
+      "id": "thin-count",
+      "type": "command",
+      "prompt": "A table with 300 rows and 700 columns has the rank 4. You write it as $`CR`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "accept": [
+        "4000"
+      ],
+      "match": "math",
+      "category": "Fewer numbers",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot (300 + 700)`$"
+    },
+    {
+      "id": "thin-one",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}2 & 6 \\\\ 5 & k\\end{bmatrix}`$ have the rank 1?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Fewer numbers",
+      "difficulty": "entry",
+      "explanation": "The second column is 3 times the first one."
+    },
+    {
+      "id": "thin-stripes",
+      "type": "command",
+      "prompt": "A flag has 200 rows and 300 columns, and all its rows are the same. What's the rank of its matrix?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Fewer numbers",
+      "difficulty": "intermediate",
+      "explanation": "One row is enough for all of them."
+    }
+  ]
+}

@@ -16,11 +16,11 @@ const HOW = 'Write the vectors in one more pair of brackets: independent([[1, 2]
 
 const say = (e) => toText(treeOf(e));
 const row = (v) => ['group', '[', ']', ...v.map(treeOf)];
-const table = (m) => ['group', '[', ']', ...m.map(row)];
-const count = (n, thing) => (n === 1 ? `${n} ${thing}` : `${n} ${thing}s`);
+export const table = (m) => ['group', '[', ']', ...m.map(row)];
+export const count = (n, thing) => (n === 1 ? `${n} ${thing}` : `${n} ${thing}s`);
 
 /** Vectors of the same size. */
-function together(vs) {
+export function together(vs) {
   if (!Array.isArray(vs) || !vs.length || !vs.every(Array.isArray)) throw new MathShapeError('This needs a list of vectors.', { hint: HOW });
   for (const v of vs) {
     mx.vector(v);
@@ -32,12 +32,12 @@ function together(vs) {
   return vs;
 }
 
-function onlyNumbers(...vs) {
+export function onlyNumbers(...vs) {
   if (vs.some((v) => v.some((e) => letters(e).length))) throw new MathUnsolvedError('This works only with numbers, not with letters.');
 }
 
 /** The vectors side by side, worked down to the reduced form, with the steps. */
-function asColumns(vs, words) {
+export function asColumns(vs, words) {
   const wide = mx.transpose(vs);
   const [done, pivots, after] = mx.rref(wide);
   return [done, pivots, [[words, table(wide)], ...after.map(([s, g]) => [s, table(g)])]];

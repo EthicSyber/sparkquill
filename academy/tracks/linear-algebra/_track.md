@@ -4,7 +4,7 @@ summary: "Lists of numbers that you can add and stretch, and machines that turn 
 project: recipes, traffic, movie tastes, and pictures that move
 school: Mathematics
 order: 107
-decks: [vectors-and-combinations, matrices-as-machines]
+decks: [vectors-and-combinations, matrices-as-machines, spaces-and-bases]
 quiz: linear-algebra-quiz
 tags: [linear-algebra]
 ---
@@ -19,7 +19,7 @@ As before, each lesson has one new idea and uses only what came before it. Most 
 - **[Algebra from the ground up](/tracks/algebra)**: solving two equations with two letters.
 - From [Trigonometry](/tracks/trigonometry), arrows and the dot product, and from [Precalculus](/tracks/precalculus), systems as tables. Lessons that use them link to the place, and repeat the most important things.
 
-You don't need calculus.
+You don't need calculus. Only LA43 is about derivatives, and you can leave it for later.
 
 ## How to use it
 
@@ -29,7 +29,9 @@ The [math tools](/math) show every step. Write a vector in square brackets, such
 
 A matrix is a list of rows, such as `[[1, 2], [3, 4]]`. `use` lets it work on a vector, `sends` finds it from what it does, and `turn`, `mirror`, `shadow` and `shift` build the most useful ones. `*` puts two machines in a row, `inv` runs one backwards, `det` says how much larger things get, and `lu` takes one apart.
 
-After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations) and [Endless matrix machines](/decks/generate:matrix-machines) have new numbers on every run. In the decks [Vectors and combinations](/decks/vectors-and-combinations) and [Matrices as machines](/decks/matrices-as-machines) you type your answers.
+`nullspace`, `colspace` and `rowspace` show what a matrix loses, what it can make and what it looks at. `basis` keeps the vectors that you need, `coords` measures along your own directions, and `inbasis` translates a machine.
+
+After each lesson, take its quiz. [Endless vector combinations](/decks/generate:vector-combinations), [Endless matrix machines](/decks/generate:matrix-machines) and [Endless spaces and bases](/decks/generate:spaces-and-bases) have new numbers on every run. In the decks [Vectors and combinations](/decks/vectors-and-combinations), [Matrices as machines](/decks/matrices-as-machines) and [Spaces and bases](/decks/spaces-and-bases) you type your answers.
 
 ## The path
 
@@ -74,3 +76,24 @@ After each lesson, take its quiz. [Endless vector combinations](/decks/generate:
 | LA29 | Powers of a network count the ways |
 | LA30 | What's made, less what's used up, is what's left |
 | LA31 | Without a bend, many layers are only one matrix |
+
+### Unit 3: Spaces and bases
+
+| Lesson | The new idea |
+|---|---|
+| LA32 | Adding and stretching never leads out of a subspace |
+| LA33 | Two inputs with the same output differ by something that gets lost |
+| LA34 | The outputs are the span of the needed columns |
+| LA35 | A basis reaches everything and wastes nothing |
+| LA36 | The dimension is the number of free choices |
+| LA37 | What comes out and what's lost add up to what went in |
+| LA38 | A machine loses what none of its rows look at |
+| LA39 | Coordinates are the weights in a basis |
+| LA40 | The basis vectors are the columns of the dictionary |
+| LA41 | In a good basis, a machine only stretches |
+| LA42 | Whatever you can add and stretch is a vector |
+| LA43 | A linear operation on polynomials is a table of numbers |
+| LA44 | Each point is one equation for the coordinates |
+| LA45 | Three numbers decide a whole magic square |
+| LA46 | The code word gets lost, and the mistake is left |
+| LA47 | A low rank means a short recipe |

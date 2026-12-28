@@ -26,7 +26,7 @@ const OF_LISTS = new Set('summary mean median mode freq bins range quartiles iqr
 /** Tools for two lists that belong together. */
 const OF_PAIRS = new Set('linreg corr cov rsquared residuals predict spearman slopetest slopeinterval forecast expreg powreg'.split(' '));
 /** Tools for a few vectors. In the plane, they are arrows. */
-const OF_ARROWS = new Set(['combine', 'weights', 'independent', 'relation', 'cosine', 'dot', 'angle']);
+const OF_ARROWS = new Set(['combine', 'weights', 'coords', 'basis', 'independent', 'relation', 'cosine', 'dot', 'angle']);
 /** Tools about a matrix as a machine. The ones in MADE build it, and the others get it. */
 const OF_MACHINES = new Set(['turn', 'mirror', 'shadow', 'sends', 'inv', 'use', 'det']);
 const MADE = { turn, mirror, shadow, sends, inv: inverse };
@@ -275,7 +275,7 @@ function arrowsOf(t) {
   const [, name, ...given] = t;
   if (!given.every((g) => g[0] === 'group' && g[1] === '[')) return null;
   const lists = given.map(places);
-  const isMix = name === 'combine' || name === 'weights';
+  const isMix = ['combine', 'weights', 'coords'].includes(name);
   const vs = isMix ? lists[1] : Array.isArray(lists[0][0]) ? lists[0] : lists;
   const arrow = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite);
   if (!vs.length || vs.length > 6 || !vs.every(arrow)) return null;

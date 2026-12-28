@@ -9,6 +9,7 @@
  */
 import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError } from '../errors.js';
 import * as al from './algebra.js';
+import * as bs from './bases.js';
 import * as ca from './calculus.js';
 import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
@@ -2072,10 +2073,15 @@ const RUN = {
   independent: (...vs) => explained(sn.independent(several(vs))),
   relation: (...vs) => explained(sn.relation(several(vs))),
   cosine: (a, b) => explained(sn.alike(a, b)),
-  nullspace: (m) => {
-    const found = mx.nullspace(m);
-    return new Answer(found, { note: found.length ? '' : 'Only the zero vector is sent to zero.' });
-  },
+  nullspace: (m) => explained(bs.lost(m)),
+  nullity: (m) => explained(bs.nullity(m)),
+  colspace: (m) => explained(bs.columns(m)),
+  rowspace: (m) => explained(bs.rows(m)),
+  basis: (...vs) => explained(bs.basis(several(vs))),
+  coords: (v, vs) => explained(bs.coords(v, vs)),
+  inbasis: (m, vs) => explained(bs.inBasis(m, vs)),
+  cr: (m) => explained(bs.needed(m)),
+  interpolate: (...points) => explained(bs.through(several(points))),
   eigen: eigenTool,
   charpoly: (m) => mx.charpoly(m),
   trace: (m) => simplify(add(...mx.check(m, true).map((r, i) => r[i]))),

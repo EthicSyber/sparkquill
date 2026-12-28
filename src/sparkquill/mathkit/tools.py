@@ -14,6 +14,7 @@ from typing import Any, Callable
 
 from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError
 from . import algebra as al
+from . import bases as bs
 from . import conics
 from . import data as da
 from . import calculus as ca
@@ -1873,9 +1874,12 @@ def t_independent(*vs):
     return Answer(*sn.independent(_several(vs)))
 
 
-def t_nullspace(m):
-    found = mx.nullspace(m)
-    return Answer(found, note="" if found else "Only the zero vector is sent to zero.")
+def t_basis(*vs):
+    return Answer(*bs.basis(_several(vs)))
+
+
+def t_interpolate(*points):
+    return Answer(*bs.through(_several(points)))
 
 
 def t_eigen(m):
@@ -2561,7 +2565,15 @@ TOOLS = (
     _t(5, "transpose(matrix)", "Rows and columns swapped.", "transpose([[1, 2, 3], [4, 5, 6]])", t_transpose, 1),
     _t(5, "rref(matrix)", "Reduced row echelon form, with every step.", "rref([[1, 2, 3], [4, 5, 6]])", t_rref, 1),
     _t(5, "rank(matrix)", "How many rows are independent.", "rank([[1, 2], [2, 4]])", t_rank, 1),
-    _t(5, "nullspace(matrix)", "Vectors that span everything sent to zero.", "nullspace([[1, 2], [2, 4]])", t_nullspace, 1),
+    _t(5, "nullspace(matrix)", "Vectors that span everything sent to zero.", "nullspace([[1, 2], [2, 4]])", lambda m: Answer(*bs.lost(m)), 1),
+    _t(5, "nullity(matrix)", "How many directions a matrix loses.", "nullity([[1, 2, 3], [2, 4, 6]])", lambda m: Answer(*bs.nullity(m)), 1),
+    _t(5, "colspace(matrix)", "The columns that are needed for everything that can come out.", "colspace([[1, 2, 0], [2, 4, 1]])", lambda m: Answer(*bs.columns(m)), 1),
+    _t(5, "rowspace(matrix)", "Rows that span the same as all the rows.", "rowspace([[1, 2, 0], [2, 4, 1]])", lambda m: Answer(*bs.rows(m)), 1),
+    _t(5, "basis(vector, ...)", "The vectors of a list that are needed for its span.", "basis([1, 2], [2, 4], [0, 1])", t_basis, 1, 11),
+    _t(5, "coords(vector, basis)", "How much of each basis vector is in a vector.", "coords([7, 4], [[1, 2], [3, 0]])", lambda v, vs: Answer(*bs.coords(v, vs)), 2),
+    _t(5, "inbasis(matrix, basis)", "The same machine in other directions.", "inbasis([[2, 1], [1, 2]], [[1, 1], [1, -1]])", lambda m, vs: Answer(*bs.in_basis(m, vs)), 2),
+    _t(5, "cr(matrix)", "A matrix as the columns that it needs, times how to mix them.", "cr([[1, 2, 3], [2, 4, 6]])", lambda m: Answer(*bs.needed(m)), 1),
+    _t(5, "interpolate(point, ...)", "The polynomial of the lowest degree through all the points.", "interpolate([1, 2], [2, 5], [3, 10])", t_interpolate, 1, 11),
     _t(5, "eigen(matrix)", "Real eigenvalues and their vectors.", "eigen([[2, 1], [1, 2]])", t_eigen, 1),
     _t(5, "charpoly(matrix)", "The characteristic polynomial.", "charpoly([[2, 1], [1, 2]])", t_charpoly, 1),
     _t(5, "trace(matrix)", "The diagonal added up.", "trace([[1, 2], [3, 4]])", t_trace, 1),

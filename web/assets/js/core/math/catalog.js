@@ -1243,6 +1243,78 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "nullity",
+    "call": "nullity(matrix)",
+    "topic": "Linear algebra",
+    "about": "How many directions a matrix loses.",
+    "example": "nullity([[1, 2, 3], [2, 4, 6]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "colspace",
+    "call": "colspace(matrix)",
+    "topic": "Linear algebra",
+    "about": "The columns that are needed for everything that can come out.",
+    "example": "colspace([[1, 2, 0], [2, 4, 1]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "rowspace",
+    "call": "rowspace(matrix)",
+    "topic": "Linear algebra",
+    "about": "Rows that span the same as all the rows.",
+    "example": "rowspace([[1, 2, 0], [2, 4, 1]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "basis",
+    "call": "basis(vector, ...)",
+    "topic": "Linear algebra",
+    "about": "The vectors of a list that are needed for its span.",
+    "example": "basis([1, 2], [2, 4], [0, 1])",
+    "least": 1,
+    "most": 11
+  },
+  {
+    "name": "coords",
+    "call": "coords(vector, basis)",
+    "topic": "Linear algebra",
+    "about": "How much of each basis vector is in a vector.",
+    "example": "coords([7, 4], [[1, 2], [3, 0]])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "inbasis",
+    "call": "inbasis(matrix, basis)",
+    "topic": "Linear algebra",
+    "about": "The same machine in other directions.",
+    "example": "inbasis([[2, 1], [1, 2]], [[1, 1], [1, -1]])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cr",
+    "call": "cr(matrix)",
+    "topic": "Linear algebra",
+    "about": "A matrix as the columns that it needs, times how to mix them.",
+    "example": "cr([[1, 2, 3], [2, 4, 6]])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "interpolate",
+    "call": "interpolate(point, ...)",
+    "topic": "Linear algebra",
+    "about": "The polynomial of the lowest degree through all the points.",
+    "example": "interpolate([1, 2], [2, 5], [3, 10])",
+    "least": 1,
+    "most": 11
+  },
+  {
     "name": "eigen",
     "call": "eigen(matrix)",
     "topic": "Linear algebra",

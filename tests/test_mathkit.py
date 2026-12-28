@@ -92,6 +92,9 @@ FACTS = [
     ("norminv(1/2, 170, 8)", "170"),
     ("use([[3, 2], [2, 1], [1, 3]], [4, 5])", "[22, 13, 19]"), ("sends([[1, 1], [1, -1]], [[3, 1], [1, 5]])", "[[2, 1], [3, -2]]"), ("turn(90°)", "[[0, -1], [1, 0]]"), ("turn(180°, x)", "[[1, 0, 0], [0, -1, 0], [0, 0, -1]]"),
     ("shadow([2, 1])", "[[4/5, 2/5], [2/5, 1/5]]"), ("mirror([1, 1])", "[[0, 1], [1, 0]]"), ("shift([5, -2])", "[[1, 0, 5], [0, 1, -2], [0, 0, 1]]"), ("lu([[2, 1], [6, 8]])", "[[[1, 0], [3, 1]], [[2, 1], [0, 5]]]"),
+    ("nullspace([[1, 2, 1, 4], [1, 2, 2, 7]])", "[[-2, 1, 0, 0], [-1, 0, -3, 1]]"), ("nullspace([[1, 2], [3, 4]])", "[]"), ("nullity([[1, 2, 3], [2, 4, 6]])", "2"), ("colspace([[1, 2, 0], [2, 4, 1], [3, 6, 1]])", "[[1, 2, 3], [0, 1, 1]]"),
+    ("rowspace([[1, 2, 0], [2, 4, 1], [3, 6, 1]])", "[[1, 2, 0], [0, 0, 1]]"), ("basis([1, 2], [2, 4], [0, 1])", "[[1, 2], [0, 1]]"), ("coords([5, 8], [[1, 1], [1, -1]])", "[13/2, -3/2]"), ("coords([1, 0, 1], [[1, 0, 0], [0, 1, 0]])", "none"), ("inbasis([[4, 1], [2, 3]], [[1, 1], [1, -2]])", "[[5, 0], [0, 2]]"),
+    ("cr([[1, 2, 3], [2, 4, 6]])", "[[[1], [2]], [[1, 2, 3]]]"), ("interpolate([1, 2], [2, 5], [3, 10])", "x^2 + 1"), ("interpolate([0, 1], [1, 2], [2, 3])", "x + 1"),
     ("det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]])", "6"), ("det([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])", "-1"),
     ("combine([2, -1], [[1, 2], [3, 0]])", "[-1, 4]"), ("weights([8, 9], [[2, 1], [1, 3]])", "[3, 2]"), ("weights([1, 2, 3], [[1, 1, 1], [2, 2, 2]])", "none"), ("independent([1, 2, 3], [4, 5, 6], [7, 8, 9])", "false"), ("independent([1, 2])", "true"),
     ("relation([3, 8, 0], [0, 0, 2], [1, 0, 2], [0, 2, 1])", "[1, 5, -3, -4]"), ("relation([1, 0], [0, 1])", "none"), ("cosine([1, 2, 2], [2, 1, 2])", "8/9"), ("rank([[1, 2], [2, 4]])", "1"),
@@ -257,6 +260,22 @@ def test_machines_come_with_steps_and_a_reason():
     assert "order 2, 1." in run("lu([[0, 1], [1, 0]])").note and run("lu([[1, 2], [3, 4]])").note == "L times U is the matrix."
     for line in ("use([[1, 2], [3, 4]], [5, 6])", "sends([[1, 1], [1, -1]], [[3, 1], [1, 5]])", "turn(30°)", "mirror([2, 1])", "shadow([2, 1])", "shift([1, 2])", "lu([[1, 2], [3, 4]])", "det([[1, 2, 1, 0], [2, 5, 3, 1], [0, 1, 3, 2], [1, 2, 3, 4]])"):
         assert run(line).steps, line
+
+
+@pytest.mark.parametrize("line", ["nullspace([1, 2])", "basis([1, 2], [1, 2, 3])", "basis([a, 1], [2, 3])", "coords([1, 2], [[1, 2], [2, 4]])", "coords([1, 2, 3], [[1, 2], [0, 1]])", "inbasis([[1, 2, 3], [4, 5, 6]], [[1, 1], [1, -1]])",
+                                  "inbasis([[1, 2], [3, 4]], [[1, 2], [2, 4]])", "inbasis([[1, 2], [3, 4]], [[1, 0, 0], [0, 1, 0], [0, 0, 1]])", "cr([[0, 0]])", "interpolate([1, 2], [1, 3])", "interpolate([1, 2, 3])", "interpolate([a, 2], [1, 3])"])
+def test_what_bases_cannot_do(line):
+    with pytest.raises(MathError) as caught:
+        run(line)
+    assert isinstance(caught.value, SparkQuillError) and str(caught.value).endswith(".")
+
+
+def test_bases_come_with_steps_and_a_reason():
+    for line, note in {"nullspace([[1, 2], [3, 4]])": "Only the zero vector is sent to zero.", "colspace([[0, 0]])": "Only the zero vector can come out.", "rowspace([[0, 0]])": "All rows are zero.", "basis([1, 2], [2, 4], [0, 1])": "You can leave out vector 2.",
+                       "basis([1, 2], [0, 1])": "All of them are needed.", "cr([[1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [3, 6, 9, 12, 15]])": "That's 8 numbers instead of 15.", "coords([4, 7], [[2, 1], [-1, 2]])": "These numbers belong to the basis vectors, in the same order.",
+                       "interpolate([0, 1], [1, 2], [2, 3])": "3 points would allow the degree 2, but a lower one is enough here.", "nullity([[1, 2]])": "", "inbasis([[4, 1], [2, 3]], [[1, 1], [1, -2]])": ""}.items():
+        found = run(line)
+        assert found.steps and found.note == note, line
 
 
 @pytest.mark.parametrize("line", ["linreg([1, 1], [2, 3])", "linreg([1], [2])", "corr([1, 2], [3, 3])", "cov([1, 2], [1])", "predict([1, 2], [3, 4], x)", "spearman([1, 1], [2, 3])", "slopetest([1, 2], [2, 3])", "slopetest([1, 2, 3], [2, 3, 4])", "slopeinterval([1, 2, 3], [2, 3, 5], 2)",
@@ -1499,6 +1518,127 @@ def check_machine(kind: str, q: dict, asked: dict) -> None:
     check_span(kind, q, asked, machine_answer)
 
 
+def basis_answer(kind: str, prompt: str):
+    """The answer to a question about spaces and bases: by trying numbers, by counting, or with an example."""
+    from .texmath import Grid, value
+    grids = [value(m) for m in re.findall(r"\\begin\{bmatrix\}[^k]*?\\end\{bmatrix\}", prompt)]
+    rows = [tuple(map(int, m.split(", "))) for m in re.findall(r"\((-?\d+(?:, -?\d+)+)\)", prompt)]
+    parts = re.findall(r"\$`(.+?)`\$", prompt)
+    n = [int(v) for v in re.findall(r"(?<![\w.^])-?\d+(?!\w|\.\d)", re.sub(r"\$`.*?`\$", "", prompt))]
+    dot = lambda u, v: sum(a * b for a, b in zip(u, v))  # noqa: E731
+    mix = lambda c, vs: tuple(dot(c, column) for column in zip(*vs))  # noqa: E731
+    tried = lambda good, most=200: next(k for k in range(-most, most + 1) if good(k))  # noqa: E731
+
+    def spread(vs) -> int:
+        """How many of the vectors are independent: the size of the largest part that isn't flat."""
+        size = lambda some: Grid([tuple(dot(u, v) for v in some) for u in some]).det()  # noqa: E731
+        return max((k for k in range(1, len(vs) + 1) for some in itertools.combinations(vs, k) if abs(size(some)) > 1e-6), default=0)
+
+    def weights(goal, vs, most=60) -> tuple:
+        return next(c for c in itertools.product(range(-most, most + 1), repeat=len(vs)) if mix(c, vs) == goal)
+
+    def seen(goal, one, two) -> tuple:
+        """Coordinates in a basis of the plane, from areas."""
+        area = lambda u, v: u[0] * v[1] - u[1] * v[0]  # noqa: E731
+        return Fraction(int(area(goal, two)), int(area(one, two))), Fraction(int(area(one, goal)), int(area(one, two)))
+
+    if kind == "bas-lost":
+        return next((a, b, 1) for a, b in itertools.product(range(-9, 10), repeat=2) if all(dot(r, (a, b, 1)) == 0 for r in grids[0]))
+    if kind == "bas-gone":
+        a, b, c = grids[0][0]
+        return tried(lambda k: dot((a, b, c), value(parts[2], {"k": k})) == 0)
+    if kind == "bas-solutions":
+        p, v = rows
+        return next(s for c in range(-9, 10) if (s := tuple(a + c * b for a, b in zip(p, v)))[0] == n[0])
+    if kind == "bas-reach":
+        return tried(lambda k: abs(Grid([(*r, g) for r, g in zip(grids[0], value(parts[1], {"k": k}))]).det()) < 1e-6)
+    if kind == "bas-rank-one":
+        return tried(lambda k: spread(value(parts[1], {"k": k})) == 1)
+    if kind == "bas-free":
+        return len(grids[0][0]) - spread(grids[0])
+    if kind == "bas-rooms":  # an example with this rank
+        (high, wide, r), name = n[:3], prompt.split(" of the ")[1]
+        m = [tuple(int(i == j < r) for j in range(wide)) for i in range(high)]
+        m = m if "A^T" not in name and "column" not in name else list(zip(*m))
+        return len(m[0]) - spread(m) if name.startswith("nullspace") else spread(m)
+    if kind == "bas-flat":
+        return tried(lambda k: spread([value(p, {"k": k}) for p in parts[1:]]) == 1)
+    if kind == "bas-plane":
+        return tried(lambda k: value(parts[2].split("=")[0], dict(zip("xyz", value(parts[1], {"k": k})))) == 0)
+    if kind == "bas-keep":
+        return spread(rows)
+    if kind == "bas-count":
+        if "polynomials" in prompt:  # the values at enough places say everything about a polynomial
+            powers = [tuple(x ** k for x in range(-7, 8)) for k in range(n[0] + 1)]
+            return len(powers) - ("that are 0" in prompt)
+        size = (n[0], n[-1])
+        free = {(min(i, j), max(i, j)) if "symmetric" in prompt else (i, j) for i in range(size[0]) for j in range(size[1]) if "diagonal" not in prompt or i == j}
+        return len(free)
+    if kind == "bas-balance":
+        return tried(lambda k: k + n[2] == n[1])
+    if kind == "bas-least":
+        return min(n[2] - r for r in range(min(n[0], n[2]) + 1))
+    if kind == "bas-coords":
+        return seen(*rows)
+    if kind == "bas-usual":
+        return next(v for v in itertools.product(range(-50, 51), repeat=2) if seen(v, *rows[:2]) == rows[2])
+    if kind == "bas-stairs":
+        return weights(rows[0], rows[1:], 6)
+    if kind == "bas-dictionary":
+        return Grid(zip(*(seen(e, *rows) for e in ((1, 0), (0, 1)))))
+    if kind == "bas-translate":
+        return seen(mix(rows[4], rows[:2]), *rows[2:4])
+    if kind == "bas-same":
+        return Grid(zip(*(seen(mix(v, list(zip(*grids[0]))), *rows) for v in rows)))
+    if kind == "bas-trace":
+        return tried(lambda k: value(parts[1], {"k": k}).det() == round(grids[0].det()))
+    if kind == "bas-powers":
+        at = seen(rows[2], *rows[:2])
+        for _ in range(n[-1]):
+            at = at[0] * n[0], at[1] * n[1]
+        return mix(at, rows[:2])
+    if kind == "bas-numbers":  # the values far out show the numbers in front, one after the other
+        p, out = lambda x: round(value(parts[0], {"x": x})), []
+        rest = p(1000)
+        for _ in range(4):
+            digit = (rest + 500) % 1000 - 500
+            out.append(digit)
+            rest = (rest - digit) // 1000
+        return tuple(out)
+    if kind == "bas-near":
+        p = lambda x: value(parts[0], {"x": x})  # noqa: E731
+        return p(1), (p(2) - p(0)) / 2, (p(2) - 2 * p(1) + p(0)) / 2
+    if kind == "bas-slope":
+        p, h = lambda x: sum(c * x ** k for k, c in enumerate(rows[0])), Fraction(1, 2)
+        slope = lambda x: (8 * (p(x + h) - p(x - h)) - (p(x + 2 * h) - p(x - 2 * h))) / (12 * h)  # exact up to the degree 4  # noqa: E731
+        low, middle, high = slope(-1), slope(0), slope(1)
+        return middle, (high - low) / 2, (high + low) / 2 - middle, 0
+    if kind == "bas-parabola":
+        return next(a for a in range(-9, 10) for b in range(-20, 21) if all(a * x * x + b * x + rows[0][1] == y for x, y in rows))
+    if kind == "bas-secret":
+        (a, b), (c, d) = rows
+        return b - Fraction(d - b, c - a) * a
+    if kind == "bas-magic":  # fill in the rest of the square from the lines
+        if "top row of" in prompt:
+            return Fraction(sum(rows[0]), 3)
+        if "bottom right" in prompt:
+            middle, corner = n[-2:]
+            return 3 * middle - middle - corner
+        return 3 * n[-1] - n[-3] - n[-2]
+    if kind == "bas-heal":
+        word = [int(d) for d in re.search(r"\*\*(\d+)\*\*", prompt)[1]]
+        fine = lambda w: all(sum(w[k - 1] for k in places) % 2 == 0 for places in ((4, 5, 6, 7), (2, 3, 6, 7), (1, 3, 5, 7)))  # noqa: E731
+        return next(k for k in range(1, 8) if fine([d ^ (j == k - 1) for j, d in enumerate(word)]))
+    if kind == "bas-thin":
+        high, wide, r = n[:3]
+        return sum(high for _ in range(r)) + sum(wide for _ in range(r))
+    raise AssertionError(f"nothing checks {kind} yet")
+
+
+def check_basis(kind: str, q: dict, asked: dict) -> None:
+    check_span(kind, q, asked, basis_answer)
+
+
 def connection_answer(kind: str, prompt: str) -> Fraction | float:
     """The answer to a question about connections, found another way than in the question: from lists that fit the numbers, or by trying."""
     ask, tex = prompt.split("\n\n")
@@ -2054,6 +2194,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("mac-"):
             check_machine(kind, q, asked)
+            continue
+        if kind.startswith("bas-"):
+            check_basis(kind, q, asked)
             continue
         if kind.startswith("cor-"):
             check_chance(kind, q, connection_answer)

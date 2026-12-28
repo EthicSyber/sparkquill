@@ -333,7 +333,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ⬜ **Calculus with several variables**
 - ✅ **Linear algebra, unit 1: vectors and their combinations** (v2.61.0): 16 lessons, from a list with a meaning to all solutions of a system, a deck with typed answers, endless practice, the grid of two arrows in graphs, and five new math tools
 - ✅ **Linear algebra, unit 2: matrices as machines** (v2.62.0): 16 lessons, from mixing the columns to a neural network that you can check by hand, a deck with typed answers, endless practice, a flag in graphs, and seven new math tools
-- ⬜ **Linear algebra, unit 3**: spaces and bases
+- ✅ **Linear algebra, unit 3: spaces and bases** (v2.63.0): 16 lessons, from subspaces to a code that heals, a deck with typed answers, endless practice, and eight new math tools
 - ⬜ **Linear algebra, unit 4**: lengths and right angles
 - ⬜ **Linear algebra, unit 5**: eigenvalues, and what they're good for
 - ⬜ **Discrete math and number theory**

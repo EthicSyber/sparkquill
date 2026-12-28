@@ -76,6 +76,7 @@ TOPICS = (
     Topic("connections", "Endless connections", "Lines that predict, covariance, correlation, the best line, what it explains, and how sure it is.", "math"),
     Topic("vector-combinations", "Endless vector combinations", "Mixing vectors, finding the weights, spans, lengths and angles in many dimensions, and points in between.", "math"),
     Topic("matrix-machines", "Endless matrix machines", "What a matrix does with vectors: turns, shadows, chains, ways back, determinants, perspective, networks and factories.", "math"),
+    Topic("spaces-and-bases", "Endless spaces and bases", "What a matrix loses and reaches, bases, dimensions, your own directions, polynomials as vectors, magic squares and codes.", "math"),
 )
 
 
@@ -6304,6 +6305,309 @@ def _mac_bend(rng: Rng) -> Made:
     return _vector(ask, right, _without_rows([slid, [abs(v) for v in slid], [max(0, v) for v in _made_of(w, x)], [max(0, -v) for v in slid]], right), f"Before the bend, it's {_f(_places(slid))}.")
 
 
+#: Pairs of directions whose matrix has the determinant 1 or -1, so that whole numbers stay whole.
+OWN_DIRECTIONS = (((1, 1), (1, 2)), ((2, 1), (1, 1)), ((1, 0), (2, 1)), ((3, 1), (2, 1)), ((1, 2), (1, 3)), ((2, 3), (1, 2)), ((1, 1), (0, 1)), ((1, -1), (0, 1)), ((2, -1), (-1, 1)), ((1, 3), (0, -1)))
+
+
+def _own_directions(rng: Rng) -> list[list[int]]:
+    return [list(v) for v in rng.pick(OWN_DIRECTIONS)]
+
+
+def _back_of(m) -> list[list[int]]:
+    """The inverse of a matrix with the determinant 1 or -1."""
+    (a, b), (c, d) = m
+    k = _det_of(m)
+    return [[k * d, -k * b], [-k * c, k * a]]
+
+
+def _two_ways(rng: Rng, most: int) -> tuple[list[int], list[int]]:
+    """Two directions that aren't parallel."""
+    u, v = _some_row(rng, 2, most), _some_row(rng, 2, most)
+    if _det_of([u, v]) == 0:
+        v[0] = -v[0]
+    return u, v
+
+
+def _bas_lost(rng: Rng) -> Made:
+    p, q = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    done, k, n = [[1, 0, -p], [0, 1, -q]], _nonzero(rng, -3, 3), _nonzero(rng, -2, 2)
+    second = _mixed(1, done[1], k, done[0])
+    m = [_mixed(1, done[0], n, second), second]
+    right = [p, q, 1]
+    why = f"The reduced form is {_f(_grid_tex(done))}. So {_f('x_3')} is free, and with {_f('x_3 = 1')}, you get {_f(f'x_1 = {p}')} and {_f(f'x_2 = {q}')}."
+    return _vector(f"Which vector with a 1 at the end does {_f(_grid_tex(m))} send to zero?", right, _without_rows([[-p, -q, 1], [q, p, 1], [p, -q, 1]], right), why)
+
+
+def _bas_gone(rng: Rng) -> Made:
+    u, v, right, b, c = _nonzero(rng, -3, 3), rng.pick((-1, 1)), _nonzero(rng, -6, 6), _nonzero(rng, -5, 5), _nonzero(rng, -3, 3)
+    a = -v * (b * right + c * u)
+    total = f"{a * v}{_tail(b, 'k')}{_tail(c * u, '')} = 0"
+    why = f"The dot product with the row has to be 0: {_f(total)}."
+    return _length(f"For which {_f('k')} does the machine {_f(_grid_tex([[a, b, c]]))} send {_f(_places([v, 'k', u]))} to zero?", right, _without((-right, b, u, right * b, a + c), right), why)
+
+
+def _bas_solutions(rng: Rng) -> Made:
+    p, n, k = _some_row(rng, 3, 5), [1, *_some_row(rng, 2, 4)], _nonzero(rng, -4, 4)
+    if rng.int(0, 1):
+        n[0] = -1
+    right = _mixed(1, p, k, n)
+    why = f"All solutions are {_f(f'{_places(p)} + c {_places(n)}')}. For the first number {right[0]}, {_f('c')} is {k}."
+    ask = f"{_f(_places(p))} solves the system {_f(f'A{chr(92)}vec{{x}} = {chr(92)}vec{{b}}')}, and {_f(_places(n))} spans the nullspace of {_f('A')}. Which solution has the first number {right[0]}?"
+    return _vector(ask, right, _without_rows([_mixed(1, p, -k, n), _mixed(k, n, 0, p), [right[0], p[1], p[2]]], right), why)
+
+
+def _bas_reach(rng: Rng) -> Made:
+    a, b, p, x, y = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(0, 3), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    m, goal = [[1, 0], [p, 1], [a, b]], [x, p * x + y]
+    right = a * x + b * y
+    why = f"The first two rows say that you need {x} times the first column and {y} times the second one: {_f(f'{x} {DOT} {_signed(a)} {_plus(y, _signed(b))} = {right}')}."
+    return _length(f"For which {_f('k')} is {_f(_places([*goal, 'k']))} in the column space of {_f(_grid_tex(m))}?", right, _without((-right, a + b, a * goal[0] + b * goal[1], a * x - b * y, a * y + b * x), right), why)
+
+
+def _bas_flat(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.pick((-3, -2, 2, 3, 4))
+    right = c * a
+    why = f"They're parallel if the second one is a multiple of the first one. {_f(str(c * b))} is {c} times {b}, so {_f(f'k = {c} {DOT} {_signed(a)} = {right}')}."
+    return _length(f"For which {_f('k')} are {_f(_places([a, b]))} and {_f(_places(['k', c * b]))} **not** a basis of the plane?", right, _without((-right, a, c, a + c, c * b), right), why)
+
+
+def _bas_plane(rng: Rng) -> Made:
+    a, b, y, z = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(-3, 3), _nonzero(rng, -3, 3)
+    right = -(a * y + b * z)
+    equation = f"x{_tail(a, 'y')}{_tail(b, 'z')} = 0"
+    put_in = f"k{_tail(a * y, '')}{_tail(b * z, '')} = 0"
+    why = f"Put it into the equation: {_f(put_in)}."
+    return _length(f"For which {_f('k')} does {_f(_places(['k', y, z]))} lie in the subspace {_f(equation)}?", right, _without((-right, a * y - b * z, a + b, -a - b, y + z), right), why)
+
+
+def _tall_or_flat(rng: Rng, r: int, rows: int, wide: int) -> list[list[int]]:
+    """A matrix with the rank ``r``: ``r`` independent rows, and mixes of them."""
+    first = [[1 if j == i else 0 if j < r else rng.int(-3, 3) for j in range(wide)] for i in range(r)]
+    if r == 1:
+        return [_mixed(_nonzero(rng, -3, 3), first[0], 0, first[0]) for _ in range(rows)]
+    out = [first[0], _mixed(1, first[1], rng.int(1, 2), first[0])]
+    if r == 3:
+        out.append(_mixed(1, first[2], rng.int(1, 2), first[1]))
+    while len(out) < rows:
+        out.append(_mixed(rng.int(1, 2), out[0], rng.pick((-1, 1, 2)), out[1]))
+    return out
+
+
+def _bas_keep(rng: Rng) -> Made:
+    r = rng.int(1, 3)
+    vs = _tall_or_flat(rng, r, 4, 3)
+    words = ("they're all multiples of the first one", "two of them aren't parallel, and the others are mixes of these two", "three of them are independent, and in space, there can't be more")[r - 1]
+    return {"prompt": f"How many vectors does a basis of the span of these four have?\n\n{_f(', '.join(map(_places, vs)))}", "right": _f(str(r)), "accept": [str(r)], "match": "math",
+            "wrong": [_f(str(n)) for n in (1, 2, 3, 4) if n != r], "why": f"It's {r}, because {words}."}
+
+
+def _bas_free(rng: Rng) -> Made:
+    r = rng.int(1, 3)
+    m = _tall_or_flat(rng, r, 3, 5)
+    right = 5 - r
+    return _length(f"What's the dimension of the nullspace of {_f(_grid_tex(m))}?", right, _without((r, 5, right - 1, right + 1), right), f"The rank is {r}, and there are 5 columns: {_f(f'5 - {r} = {right}')}.")
+
+
+def _bas_count(rng: Rng) -> Made:
+    which, a, b = rng.int(0, 4), rng.int(2, 6), rng.int(2, 6)
+    what, right, why = (
+        (f"all matrices with {a} rows and {b} columns", a * b, f"You can choose {_f(f'{a} {DOT} {b}')} numbers."),
+        (f"all symmetric matrices with {a} rows and {a} columns", a * (a + 1) // 2, f"You can choose the {a} numbers on the diagonal and the {a * (a - 1) // 2} above it."),
+        (f"all polynomials of degree {a + b} or less", a + b + 1, f"There's a number in front of each power, and the plain number counts, too: {_f(f'{a + b} + 1')}."),
+        (f"all diagonal matrices with {a} rows and {a} columns", a, "Only the numbers on the diagonal can be chosen."),
+        (f"all polynomials of degree {a + b} or less that are 0 at {_f('x = 1')}", a + b, f"The space of all of them has the dimension {a + b + 1}, and one equation takes one direction away."),
+    )[which]
+    return _length(f"What's the dimension of the space of {what}?", right, _without((a + b, a * b, a * a, a, a + b + 1, 2 * a), right), why)
+
+
+def _bas_balance(rng: Rng) -> Made:
+    r, lost, rows = rng.int(1, 6), rng.int(1, 6), rng.int(0, 3)
+    m, n, back = r + rows, r + lost, rng.int(0, 1)
+    if back:
+        ask, right, why = f"A matrix has {m} rows and {n} columns, and its nullspace has the dimension {lost}. What's its rank?", r, f"The rank and what's lost add up to the number of columns: {_f(f'{n} - {lost} = {r}')}."
+    else:
+        ask, right, why = f"A matrix has {m} rows, {n} columns and the rank {r}. What's the dimension of its nullspace?", lost, f"The rank and what's lost add up to the number of columns: {_f(f'{n} - {r} = {lost}')}."
+    return _length(ask, right, _without((m, n, rows, r, lost, n + m), right), why)
+
+
+def _bas_least(rng: Rng) -> Made:
+    m, right = rng.int(2, 9), rng.int(1, 8)
+    n = m + right
+    return _length(f"A system has {m} equations with 0 on the right side and {n} letters. What's the smallest dimension that the space of its solutions can have?", right, _without((n, m, right + 1, 0, n + m), right), f"The rank is at most {m}, and the other letters are free: {_f(f'{n} - {m} = {right}')}.")
+
+
+def _bas_rooms(rng: Rng) -> Made:
+    r, up, side, which = rng.int(1, 5), rng.int(1, 4), rng.int(1, 4), rng.int(0, 3)
+    m, n = r + up, r + side
+    name, right, why = (
+        ("row space", r, "It's the rank."),
+        ("column space", r, "It's the rank, as for the rows."),
+        ("nullspace", side, f"The nullspace is at the entrance: {_f(f'{n} - {r} = {side}')}."),
+        (f"nullspace of {_f('A^T')}", up, f"{_f('A^T')} has {m} columns and the same rank: {_f(f'{m} - {r} = {up}')}."),
+    )[which]
+    return _length(f"{_f('A')} has {m} rows, {n} columns and the rank {r}. What's the dimension of the {name}?", right, _without((m, n, r, up, side, m + n), right), why)
+
+
+def _bas_coords(rng: Rng) -> Made:
+    u, v = _two_ways(rng, 4)
+    right = _some_row(rng, 2, 4)
+    goal = _mixed(right[0], u, right[1], v)
+    why = f"Mix it from the basis: {_f(f'{right[0]} {DOT} {_places(u)} {_plus(right[1], _places(v))} = {_places(goal)}')}."
+    ask = f"What are the coordinates of {_f(_places(goal))} in the basis {_f(_places(u))} and {_f(_places(v))}?"
+    return _vector(ask, right, _without_rows([right[::-1], goal, [-p for p in right], [right[0], -right[1]]], right), why)
+
+
+def _bas_usual(rng: Rng) -> Made:
+    u, v = _two_ways(rng, 5)
+    c = _some_row(rng, 2, 5)
+    right = _mixed(c[0], u, c[1], v)
+    why = f"The coordinates are the weights: {_f(f'{c[0]} {DOT} {_places(u)} {_plus(c[1], _places(v))} = {_places(right)}')}."
+    ask = f"The basis is {_f(_places(u))} and {_f(_places(v))}. Which usual vector has the coordinates {_f(_places(c))} in it?"
+    return _vector(ask, right, _without_rows([_mixed(c[1], u, c[0], v), _mixed(1, u, 1, v), _mixed(c[0], u, -c[1], v)], right), why)
+
+
+def _bas_stairs(rng: Rng) -> Made:
+    a, b, c = right = _some_row(rng, 3, 6)
+    goal = [a + b + c, b + c, c]
+    why = f"From the bottom up: the last number gives {c}, the middle one {_f(f'{b + c} - {_signed(c)} = {b}')}, and the first one {_f(f'{goal[0]} - {_signed(goal[1])} = {a}')}."
+    ask = f"What are the coordinates of {_f(_places(goal))} in the basis {_f('(1, 0, 0)')}, {_f('(1, 1, 0)')} and {_f('(1, 1, 1)')}?"
+    return _vector(ask, right, _without_rows([goal, right[::-1], [a, b + c, c], [a + b, b, c]], right), why)
+
+
+def _bas_dictionary(rng: Rng) -> Made:
+    vs = _own_directions(rng)
+    p = _flipped(vs)
+    right = _back_of(p)
+    why = f"The basis vectors are the columns of {_f(f'P = {_grid_tex(p)}')}, and that translates to the usual coordinates. You need its inverse."
+    ask = f"Which matrix turns the usual coordinates into the coordinates in the basis {_f(_places(vs[0]))} and {_f(_places(vs[1]))}?"
+    return _tables(ask, right, [p, _flipped(right), vs, [[-v for v in r] for r in right]], why)
+
+
+def _bas_translate(rng: Rng) -> Made:
+    u, v = _two_ways(rng, 3)
+    vs, c = _own_directions(rng), _some_row(rng, 2, 4)
+    usual = _mixed(c[0], u, c[1], v)
+    right = _made_of(_back_of(_flipped(vs)), usual)
+    ask = f"Anna uses the basis {_f(_places(u))} and {_f(_places(v))}, and Ben uses {_f(_places(vs[0]))} and {_f(_places(vs[1]))}. Anna's coordinates of a point are {_f(_places(c))}. What are Ben's?"
+    why = f"In the usual numbers, it's {_f(_places(usual))}. For Ben, that's {_f(f'{right[0]} {DOT} {_places(vs[0])} {_plus(right[1], _places(vs[1]))}')}."
+    return _vector(ask, right, _without_rows([usual, right[::-1], _made_of(_flipped(vs), usual), _made_of(_flipped(vs), c)], right), why)
+
+
+def _bas_same(rng: Rng) -> Made:
+    vs, right = _own_directions(rng), _some_table(rng, 2, 2, 4)
+    if rng.int(0, 1):
+        right[0][1] = right[1][0] = 0
+    p = _flipped(vs)
+    m = _grid_times(_grid_times(p, right), _back_of(p))
+    one, two = _made_of(m, vs[0]), _made_of(m, vs[1])
+    why = f"{_f(_places(vs[0]))} goes to {_f(_places(one))}, and {_f(_places(vs[1]))} to {_f(_places(two))}. Their coordinates in the basis are the columns."
+    ask = f"What does the machine {_f(_grid_tex(m))} look like in the basis {_f(_places(vs[0]))} and {_f(_places(vs[1]))}?"
+    return _tables(ask, right, [_flipped(right), _flipped([one, two]), _grid_times(_grid_times(_back_of(p), right), p), [right[1], right[0]]], why)
+
+
+def _bas_trace(rng: Rng) -> Made:
+    p, right, b, k = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -3, 3), _nonzero(rng, -2, 2)
+    if right == p:
+        right = -p
+    m = [[p + k * b, b], [k * (right - p) - k * k * b, right - k * b]]
+    why = f"The sum of the diagonal stays the same in every basis: {_f(f'{m[0][0]} + {_signed(m[1][1])} = {p + right}')}, and {_f(f'{p + right} - {_signed(p)} = {right}')}."
+    return _length(f"{_f(_grid_tex(m))} and {_f(_grid_tex([[p, 0], [0, 'k']]))} are the same machine in two different bases. What's {_f('k')}?", right, _without((m[1][1], -right, p + right, p, p * right), right), why)
+
+
+def _bas_powers(rng: Rng) -> Made:
+    u, v = _own_directions(rng)
+    s, t, c, d, n = rng.pick((2, 3, -2, -1)), rng.pick((1, 0, 5)), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), rng.int(2, 4)
+    start, right = _mixed(c, u, d, v), _mixed(c * s ** n, u, d * t ** n, v)
+    ask = f"A machine stretches {_f(_places(u))} by {s} and {_f(_places(v))} by {t}. What does it make of {_f(f'{_places(start)} = {c} {DOT} {_places(u)} {_plus(d, _places(v))}')} if you use it {n} times in a row?"
+    second = _plus(d, f"{t}^{n} {DOT} {_places(v)}")
+    why = f"Each part goes its own way: {_f(f'{c} {DOT} {_signed(s)}^{n} {DOT} {_places(u)} {second}')}."
+    return _vector(ask, right, _without_rows([_mixed(c * s, u, d * t, v), _mixed(c * s * n, u, d * t * n, v), _mixed(s ** n, u, t ** n, v), [s ** n * p for p in start]], right), why)
+
+
+def _bas_numbers(rng: Rng) -> Made:
+    right, gap = _some_row(rng, 3, 9), rng.int(0, 2)
+    right.insert(gap, 0)
+    powers = ("", "x", "x^2", "x^3")
+    order = [k for k in rng.pick(((3, 1, 0, 2), (2, 0, 3, 1), (1, 3, 2, 0), (3, 0, 2, 1))) if right[k]]
+    lead = right[order[0]]
+    start = (("-" if lead < 0 else "") + (_in_front(abs(lead)) if order[0] else str(abs(lead)))) + powers[order[0]]
+    shown = start + "".join(_tail(right[k], powers[k]) for k in order[1:])
+    why = f"Take the numbers in front of 1, {_f('x')}, {_f('x^2')} and {_f('x^3')}, one after the other. {_f(powers[gap]) if gap else 'The plain number'} is missing, so there's a 0."
+    ask = f"What are the coordinates of {_f(shown)} in the basis {_f('1, x, x^2, x^3')}?"
+    return _vector(ask, right, _without_rows([right[::-1], [*[v for v in right if v], 0], [right[k] for k in order] + [0]], right), why)
+
+
+def _bas_near(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -4, 4), rng.int(-6, 6), rng.int(-9, 9)
+    right = [a + b + c, 2 * a + b, a]
+    shown = {-1: "-"}.get(a, _in_front(a)) + "x^2" + _tail(b, "x") + _tail(c, "")
+    why = f"The value at {_f('x = 1')} is {right[0]}, the slope there is {right[1]}, and the number in front of the square stays {a}."
+    ask = f"What are the coordinates of {_f(shown)} in the basis {_f('1, x - 1, (x - 1)^2')}?"
+    return _vector(ask, right, _without_rows([[c, b, a], right[::-1], [a + b + c, b, a], [c, 2 * a + b, a]], right), why)
+
+
+def _bas_slope(rng: Rng) -> Made:
+    v = _some_row(rng, 4, 6)
+    right = [v[1], 2 * v[2], 3 * v[3], 0]
+    why = f"{_f('x')} becomes 1, {_f('x^2')} becomes {_f('2x')} and {_f('x^3')} becomes {_f('3x^2')}. The plain number is lost."
+    ask = f"A polynomial has the coordinates {_f(_places(v))} in the basis {_f('1, x, x^2, x^3')}. What are the coordinates of its derivative?"
+    return _vector(ask, right, _without_rows([[v[1], v[2], v[3], 0], [0, v[1], 2 * v[2], 3 * v[3]], [0, v[0], v[1], v[2]], [v[0], 2 * v[1], 3 * v[2], 4 * v[3]]], right), why)
+
+
+def _bas_parabola(rng: Rng) -> Made:
+    c, b, right = rng.int(-6, 6), rng.int(-5, 5), _nonzero(rng, -4, 4)
+    p, q, r = c, right + b + c, 4 * right + 2 * b + c
+    why = f"The steps from height to height are {q - p} and {r - q}. They change by {r - 2 * q + p}, and that's twice the number."
+    ask = f"A parabola goes through {_f(_places([0, p]))}, {_f(_places([1, q]))} and {_f(_places([2, r]))}. What's the number in front of {_f('x^2')}?"
+    return _length(ask, right, _without((2 * right, b, -right, right + b, c), right), why)
+
+
+def _bas_secret(rng: Rng) -> Made:
+    m, right, s, gap = _nonzero(rng, -9, 9), rng.int(10, 99), rng.int(1, 4), rng.int(1, 4)
+    p, q = [s, m * s + right], [s + gap, m * (s + gap) + right]
+    why = f"The slope is {_f(f'{_over(q[1] - p[1], gap)} = {m}')}, so {_f(f'b = {p[1]} - {_signed(m)} {DOT} {s} = {right}')}."
+    ask = f"A secret is the height of a line at {_f('x = 0')}. Two people know the points {_f(_places(p))} and {_f(_places(q))} of the line. What's the secret?"
+    return _length(ask, right, _without((p[1], q[1], p[1] + m, p[1] + m * s, right + 10), right), why)
+
+
+def _bas_magic(rng: Rng) -> Made:
+    m, a, b, which = rng.int(-9, 20), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(0, 2)
+    top = [m - b, m + a + b, m - a]
+    if which == 0:
+        ask, right, why = f"The top row of a 3 × 3 magic square is {_f(_places(top))}. What's in the middle?", m, f"The middle is a third of the sum, and the sum is {3 * m}."
+    elif which == 1:
+        ask, right, why = f"A 3 × 3 magic square has {m} in the middle and {top[0]} in the top left corner. What's in the bottom right corner?", m + b, f"The sum is three times the middle, so {3 * m}. The diagonal needs {_f(f'{3 * m} - {_signed(m)} - {_signed(top[0])} = {m + b}')}."
+    else:
+        ask, right, why = f"A 3 × 3 magic square starts with {top[0]} and {top[1]} in the top row, and it has {m} in the middle. What's in the top right corner?", top[2], f"The sum is three times the middle, so {3 * m}. The row needs {_f(f'{3 * m} - {_signed(top[0])} - {_signed(top[1])} = {top[2]}')}."
+    return _length(ask, right, _without((3 * m, m, top[0], top[1], m - b - a, m + a), right), why)
+
+
+def _bas_heal(rng: Rng) -> Made:
+    said, right = [rng.int(0, 1) for _ in range(4)], rng.int(1, 7)
+    x, y, z, w = said
+    word = [(x + y + w) % 2, (x + z + w) % 2, x, (y + z + w) % 2, y, z, w]
+    word[right - 1] = 1 - word[right - 1]
+    odd = [sum(word[k - 1] for k in places) % 2 for places in ((4, 5, 6, 7), (2, 3, 6, 7), (1, 3, 5, 7))]
+    text = "".join(map(str, word))
+    ask = f"Seven digits arrive: **{text}**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?"
+    why = f"The remainders of the three counts are {odd[0]}, {odd[1]} and {odd[2]}, and in binary, {odd[0]}{odd[1]}{odd[2]} is {right}."
+    return {"prompt": ask, "right": _f(str(right)), "accept": [str(right)], "match": "math", "wrong": [_f(str(k)) for k in range(1, 8) if k != right], "why": why}
+
+
+def _bas_thin(rng: Rng) -> Made:
+    m, n, r = 100 * rng.int(2, 9), 100 * rng.int(2, 9), 5 * rng.int(1, 6)
+    right = r * (m + n)
+    why = f"{_f('C')} has {_f(f'{m} {DOT} {r}')} numbers, and {_f('R')} has {_f(f'{r} {DOT} {n}')}."
+    return _length(f"A table has {m} rows, {n} columns and the rank {r}. You write it as {_f('CR')}, with the needed columns in {_f('C')}. How many numbers do {_f('C')} and {_f('R')} have together?", right, _without((m * n, r * m, r * n, r * m * n, m + n + r), right), why)
+
+
+def _bas_rank_one(rng: Rng) -> Made:
+    a, b, c, k = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.pick((-3, -2, 2, 3, 4))
+    right = k * c
+    why = f"The second row is {k} times the first one: {_f(f'{k} {DOT} {_signed(c)} = {right}')}."
+    return _length(f"For which {_f('k')} does {_f(_grid_tex([[a, b, c], [k * a, k * b, 'k']]))} have the rank 1?", right, _without((-right, c, k, c + k, k * a + k * b), right), why)
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -7047,6 +7351,35 @@ KINDS: dict[str, Kind] = {
     "mac-factory": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_factory),
     "mac-make": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_make),
     "mac-bend": Kind("matrix-machines", "Pictures and networks", "intermediate", _mac_bend),
+    "bas-lost": Kind("spaces-and-bases", "Lost and reached", "intermediate", _bas_lost),
+    "bas-gone": Kind("spaces-and-bases", "Lost and reached", "entry", _bas_gone),
+    "bas-solutions": Kind("spaces-and-bases", "Lost and reached", "intermediate", _bas_solutions),
+    "bas-reach": Kind("spaces-and-bases", "Lost and reached", "intermediate", _bas_reach),
+    "bas-rank-one": Kind("spaces-and-bases", "Lost and reached", "entry", _bas_rank_one),
+    "bas-free": Kind("spaces-and-bases", "Lost and reached", "intermediate", _bas_free),
+    "bas-rooms": Kind("spaces-and-bases", "Lost and reached", "intermediate", _bas_rooms),
+    "bas-flat": Kind("spaces-and-bases", "Bases and dimension", "entry", _bas_flat),
+    "bas-plane": Kind("spaces-and-bases", "Bases and dimension", "entry", _bas_plane),
+    "bas-keep": Kind("spaces-and-bases", "Bases and dimension", "intermediate", _bas_keep),
+    "bas-count": Kind("spaces-and-bases", "Bases and dimension", "entry", _bas_count),
+    "bas-balance": Kind("spaces-and-bases", "Bases and dimension", "entry", _bas_balance),
+    "bas-least": Kind("spaces-and-bases", "Bases and dimension", "entry", _bas_least),
+    "bas-coords": Kind("spaces-and-bases", "Your own directions", "intermediate", _bas_coords),
+    "bas-usual": Kind("spaces-and-bases", "Your own directions", "entry", _bas_usual),
+    "bas-stairs": Kind("spaces-and-bases", "Your own directions", "intermediate", _bas_stairs),
+    "bas-dictionary": Kind("spaces-and-bases", "Your own directions", "intermediate", _bas_dictionary),
+    "bas-translate": Kind("spaces-and-bases", "Your own directions", "advanced", _bas_translate),
+    "bas-same": Kind("spaces-and-bases", "Your own directions", "advanced", _bas_same),
+    "bas-trace": Kind("spaces-and-bases", "Your own directions", "intermediate", _bas_trace),
+    "bas-powers": Kind("spaces-and-bases", "Your own directions", "advanced", _bas_powers),
+    "bas-numbers": Kind("spaces-and-bases", "Functions, squares and codes", "entry", _bas_numbers),
+    "bas-near": Kind("spaces-and-bases", "Functions, squares and codes", "intermediate", _bas_near),
+    "bas-slope": Kind("spaces-and-bases", "Functions, squares and codes", "entry", _bas_slope),
+    "bas-parabola": Kind("spaces-and-bases", "Functions, squares and codes", "intermediate", _bas_parabola),
+    "bas-secret": Kind("spaces-and-bases", "Functions, squares and codes", "intermediate", _bas_secret),
+    "bas-magic": Kind("spaces-and-bases", "Functions, squares and codes", "entry", _bas_magic),
+    "bas-heal": Kind("spaces-and-bases", "Functions, squares and codes", "advanced", _bas_heal),
+    "bas-thin": Kind("spaces-and-bases", "Functions, squares and codes", "entry", _bas_thin),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

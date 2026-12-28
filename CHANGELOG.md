@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.63.0] - 2026-12-28
+
+### Added
+
+- **Linear algebra, unit 3: spaces and bases.** 16 lessons, LA32 to LA47: rooms inside rooms, what gets lost, what can come out, just enough vectors, counting directions, nothing disappears, the four rooms of a matrix, your own directions, a dictionary for numbers, the same machine in other words, polynomials as vectors, the derivative as a matrix, a curve through every point, magic squares, a code that heals, and the same table with fewer numbers.
+- **Spaces and bases**, a deck of 73 questions with typed answers, 64 more questions in the linear algebra lesson quiz, and 17 achievements.
+- **Endless spaces and bases**: twenty-nine kinds of questions with new numbers on every run, on the site and with `sparkquill generate spaces-and-bases`.
+- **New math tools for bases**, all with steps: `basis` keeps the vectors that are needed, `coords` measures along your own directions, `inbasis` writes a machine in another basis, `colspace` and `rowspace` say what a matrix can make and what it looks at, `nullity` counts what it loses, `cr` takes out the needed columns, and `interpolate` finds the polynomial through given points.
+
+### Changed
+
+- `nullspace` shows its steps: the row moves, the free letters, and the vector for each of them.
+
 ## [2.62.0] - 2026-12-28
 
 ### Added
@@ -2954,7 +2967,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.62.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.63.0...HEAD
+[2.63.0]: https://github.com/EthicSyber/sparkquill/compare/v2.62.0...v2.63.0
 [2.62.0]: https://github.com/EthicSyber/sparkquill/compare/v2.61.0...v2.62.0
 [2.61.0]: https://github.com/EthicSyber/sparkquill/compare/v2.60.1...v2.61.0
 [2.60.1]: https://github.com/EthicSyber/sparkquill/compare/v2.60.0...v2.60.1

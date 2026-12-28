@@ -90,4 +90,9 @@ export const TOPICS = Object.freeze([
     title: 'Endless matrix machines',
     about: 'What a matrix does with vectors: turns, shadows, chains, ways back, determinants, perspective, networks and factories.',
   },
+  {
+    id: 'spaces-and-bases',
+    title: 'Endless spaces and bases',
+    about: 'What a matrix loses and reaches, bases, dimensions, your own directions, polynomials as vectors, magic squares and codes.',
+  },
 ]);

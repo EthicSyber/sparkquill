@@ -3337,6 +3337,1670 @@
       "answer": "A",
       "category": "LA31: A machine that learns",
       "explanation": "Each small change makes the mistake a little smaller, and calculus says in which direction."
+    },
+    {
+      "id": "la32-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a set of vectors a subspace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a clear border on every side"
+        },
+        {
+          "id": "B",
+          "text": "Adding and stretching never leads out of it"
+        },
+        {
+          "id": "C",
+          "text": "It holds only finitely many vectors"
+        },
+        {
+          "id": "D",
+          "text": "All its vectors have the same length"
+        }
+      ],
+      "answer": "B",
+      "category": "LA32: Rooms inside rooms",
+      "explanation": "And the zero vector is in it, because 0 times any vector is."
+    },
+    {
+      "id": "la32-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't the line $`y = 2x + 1`$ a subspace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The zero vector isn't on it"
+        },
+        {
+          "id": "B",
+          "text": "It's too steep for one"
+        },
+        {
+          "id": "C",
+          "text": "It goes on forever in both directions"
+        },
+        {
+          "id": "D",
+          "text": "Only planes can be subspaces"
+        }
+      ],
+      "answer": "A",
+      "category": "LA32: Rooms inside rooms",
+      "explanation": "The first question already ends the test."
+    },
+    {
+      "id": "la32-q3",
+      "type": "multiple-choice",
+      "prompt": "Which set is always a subspace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The solutions of $`A\\vec{x} = (1, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "The solutions of $`A\\vec{x} = \\vec{0}`$"
+        },
+        {
+          "id": "C",
+          "text": "All the vectors with the length 1"
+        },
+        {
+          "id": "D",
+          "text": "All vectors without negative numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "LA32: Rooms inside rooms",
+      "explanation": "If two vectors go to zero, then so do their sum and their multiples."
+    },
+    {
+      "id": "la32-q4",
+      "type": "multiple-choice",
+      "prompt": "Which subspaces does the plane have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The origin, lines through it, and the whole plane"
+        },
+        {
+          "id": "B",
+          "text": "Only the whole plane itself"
+        },
+        {
+          "id": "C",
+          "text": "Every line and every circle in it"
+        },
+        {
+          "id": "D",
+          "text": "The four quarters between the axes"
+        }
+      ],
+      "answer": "A",
+      "category": "LA32: Rooms inside rooms",
+      "explanation": "As soon as two vectors in it aren't parallel, it's everything."
+    },
+    {
+      "id": "la33-q1",
+      "type": "multiple-choice",
+      "prompt": "What's in the nullspace of a matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows that are all zeros"
+        },
+        {
+          "id": "B",
+          "text": "The places in it that hold a 0"
+        },
+        {
+          "id": "C",
+          "text": "Everything that it sends to zero"
+        },
+        {
+          "id": "D",
+          "text": "The vectors that it can't take"
+        }
+      ],
+      "answer": "C",
+      "category": "LA33: What gets lost",
+      "explanation": "It's the part of the input that the machine can't see."
+    },
+    {
+      "id": "la33-q2",
+      "type": "multiple-choice",
+      "prompt": "Two inputs give the same output. What do you know about their difference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's in the nullspace"
+        },
+        {
+          "id": "B",
+          "text": "It's one of the columns"
+        },
+        {
+          "id": "C",
+          "text": "It's the output itself"
+        },
+        {
+          "id": "D",
+          "text": "It has the length 1"
+        }
+      ],
+      "answer": "A",
+      "category": "LA33: What gets lost",
+      "explanation": "$`A\\vec{u} - A\\vec{v} = A(\\vec{u} - \\vec{v})`$, and that's zero."
+    },
+    {
+      "id": "la33-q3",
+      "type": "multiple-choice",
+      "prompt": "Which letters are free?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those whose row is all zeros"
+        },
+        {
+          "id": "B",
+          "text": "Those with the smallest numbers"
+        },
+        {
+          "id": "C",
+          "text": "The first ones, always"
+        },
+        {
+          "id": "D",
+          "text": "Those whose column has no leading 1"
+        }
+      ],
+      "answer": "D",
+      "category": "LA33: What gets lost",
+      "explanation": "Each free letter gives one vector of the nullspace."
+    },
+    {
+      "id": "la33-q4",
+      "type": "multiple-choice",
+      "prompt": "You know one solution of $`A\\vec{x} = \\vec{b}`$. How do you get all of them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply it by every number"
+        },
+        {
+          "id": "B",
+          "text": "Add the columns of $`A`$ to it"
+        },
+        {
+          "id": "C",
+          "text": "Add everything from the nullspace to it"
+        },
+        {
+          "id": "D",
+          "text": "Swap its numbers in every way"
+        }
+      ],
+      "answer": "C",
+      "category": "LA33: What gets lost",
+      "explanation": "The machine doesn't notice what you add."
+    },
+    {
+      "id": "la34-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the column space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The list of the columns, one by one"
+        },
+        {
+          "id": "B",
+          "text": "Everything that the machine loses"
+        },
+        {
+          "id": "C",
+          "text": "The room between two columns"
+        },
+        {
+          "id": "D",
+          "text": "All the outputs that the machine can make"
+        }
+      ],
+      "answer": "D",
+      "category": "LA34: What can come out",
+      "explanation": "Each output is a mix of the columns."
+    },
+    {
+      "id": "la34-q2",
+      "type": "multiple-choice",
+      "prompt": "When does $`A\\vec{x} = \\vec{b}`$ have a solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When $`\\vec{b}`$ is in the nullspace"
+        },
+        {
+          "id": "B",
+          "text": "When $`\\vec{b}`$ has no zeros in it"
+        },
+        {
+          "id": "C",
+          "text": "When $`\\vec{b}`$ is in the column space"
+        },
+        {
+          "id": "D",
+          "text": "When $`A`$ has more rows than columns"
+        }
+      ],
+      "answer": "C",
+      "category": "LA34: What can come out",
+      "explanation": "You're asking for the weights that mix $`\\vec{b}`$ from the columns."
+    },
+    {
+      "id": "la34-q3",
+      "type": "multiple-choice",
+      "prompt": "You've eliminated, and the leading ones are in columns 1 and 3. Which columns span the column space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Columns 1 and 3 of the table at the end"
+        },
+        {
+          "id": "B",
+          "text": "Columns 1 and 3 of the matrix at the start"
+        },
+        {
+          "id": "C",
+          "text": "All columns except for 1 and 3"
+        },
+        {
+          "id": "D",
+          "text": "Rows 1 and 3 of the table at the end"
+        }
+      ],
+      "answer": "B",
+      "category": "LA34: What can come out",
+      "explanation": "Row moves change the columns, but not the relations between them."
+    },
+    {
+      "id": "la34-q4",
+      "type": "multiple-choice",
+      "prompt": "A column has no leading 1. What does that say about it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's all zeros in the first matrix"
+        },
+        {
+          "id": "B",
+          "text": "It's a mix of the columns before it"
+        },
+        {
+          "id": "C",
+          "text": "It's longer than the other columns"
+        },
+        {
+          "id": "D",
+          "text": "It's perpendicular to the others"
+        }
+      ],
+      "answer": "B",
+      "category": "LA34: What can come out",
+      "explanation": "So it adds nothing new, and you can leave it out."
+    },
+    {
+      "id": "la35-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a basis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The longest vectors in the space"
+        },
+        {
+          "id": "B",
+          "text": "Vectors that reach everything, with none too many"
+        },
+        {
+          "id": "C",
+          "text": "Two vectors at a right angle"
+        },
+        {
+          "id": "D",
+          "text": "All the vectors of the space"
+        }
+      ],
+      "answer": "B",
+      "category": "LA35: Just enough",
+      "explanation": "They span the space, and they're independent."
+    },
+    {
+      "id": "la35-q2",
+      "type": "multiple-choice",
+      "prompt": "In how many ways can you mix a vector from a basis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In at least two ways"
+        },
+        {
+          "id": "B",
+          "text": "In endlessly many ways"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the vector"
+        },
+        {
+          "id": "D",
+          "text": "In exactly one way"
+        }
+      ],
+      "answer": "D",
+      "category": "LA35: Just enough",
+      "explanation": "That's why the weights can serve as an address."
+    },
+    {
+      "id": "la35-q3",
+      "type": "multiple-choice",
+      "prompt": "How many bases does the plane have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Endlessly many"
+        },
+        {
+          "id": "B",
+          "text": "Exactly one"
+        },
+        {
+          "id": "C",
+          "text": "Exactly two"
+        },
+        {
+          "id": "D",
+          "text": "Four"
+        }
+      ],
+      "answer": "A",
+      "category": "LA35: Just enough",
+      "explanation": "Any two arrows that aren't parallel will do."
+    },
+    {
+      "id": "la35-q4",
+      "type": "multiple-choice",
+      "prompt": "You have 5 vectors that span a plane. How do you get a basis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Leave out the ones that depend on others"
+        },
+        {
+          "id": "B",
+          "text": "Add them all up, and take the sum"
+        },
+        {
+          "id": "C",
+          "text": "Make each of them one step long"
+        },
+        {
+          "id": "D",
+          "text": "Keep them all, since they span it"
+        }
+      ],
+      "answer": "A",
+      "category": "LA35: Just enough",
+      "explanation": "Write them as columns, eliminate, and keep the ones with a leading 1."
+    },
+    {
+      "id": "la36-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of a space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of vectors in the space"
+        },
+        {
+          "id": "B",
+          "text": "The length of its longest vector"
+        },
+        {
+          "id": "C",
+          "text": "The number of its subspaces"
+        },
+        {
+          "id": "D",
+          "text": "The number of vectors in each of its bases"
+        }
+      ],
+      "answer": "D",
+      "category": "LA36: Count the directions",
+      "explanation": "All bases of a space have the same size."
+    },
+    {
+      "id": "la36-q2",
+      "type": "multiple-choice",
+      "prompt": "Three independent vectors in space: what else do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're perpendicular to each other"
+        },
+        {
+          "id": "B",
+          "text": "They span all of space"
+        },
+        {
+          "id": "C",
+          "text": "They all have the same length"
+        },
+        {
+          "id": "D",
+          "text": "One of them is a mix of the others"
+        }
+      ],
+      "answer": "B",
+      "category": "LA36: Count the directions",
+      "explanation": "With exactly as many vectors as the dimension, one of the two demands is enough."
+    },
+    {
+      "id": "la36-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the plane $`x + y + z = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "A",
+      "category": "LA36: Count the directions",
+      "explanation": "Its vectors have 3 components, but only two of them can be chosen."
+    },
+    {
+      "id": "la36-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do three kinds of colored dots on a screen make all the colors that you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Light consists of three wavelengths"
+        },
+        {
+          "id": "B",
+          "text": "Three is the largest possible dimension"
+        },
+        {
+          "id": "C",
+          "text": "Your eye turns light into only three numbers"
+        },
+        {
+          "id": "D",
+          "text": "The other colors are too weak to see"
+        }
+      ],
+      "answer": "C",
+      "category": "LA36: Count the directions",
+      "explanation": "For the eye, the space of colors has the dimension 3."
+    },
+    {
+      "id": "la37-q1",
+      "type": "multiple-choice",
+      "prompt": "What do rank and nullity add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of rows"
+        },
+        {
+          "id": "B",
+          "text": "The number of columns"
+        },
+        {
+          "id": "C",
+          "text": "The determinant"
+        },
+        {
+          "id": "D",
+          "text": "Always 0"
+        }
+      ],
+      "answer": "B",
+      "category": "LA37: Nothing disappears",
+      "explanation": "Each column either has a leading 1 or gives a free letter."
+    },
+    {
+      "id": "la37-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a system with more letters than equations never have exactly one solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The equations are always wrong"
+        },
+        {
+          "id": "B",
+          "text": "There aren't enough numbers in it"
+        },
+        {
+          "id": "C",
+          "text": "One of the letters has to be 0"
+        },
+        {
+          "id": "D",
+          "text": "At least one direction gets lost"
+        }
+      ],
+      "answer": "D",
+      "category": "LA37: Nothing disappears",
+      "explanation": "The rank is at most the number of equations, so some letters stay free."
+    },
+    {
+      "id": "la37-q3",
+      "type": "multiple-choice",
+      "prompt": "What's special about square matrices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They always have an inverse"
+        },
+        {
+          "id": "B",
+          "text": "Their rank is always the number of rows"
+        },
+        {
+          "id": "C",
+          "text": "They never lose anything"
+        },
+        {
+          "id": "D",
+          "text": "If nothing gets lost, everything can be reached"
+        }
+      ],
+      "answer": "D",
+      "category": "LA37: Nothing disappears",
+      "explanation": "As many numbers come out as go in, so the two always go together."
+    },
+    {
+      "id": "la37-q4",
+      "type": "multiple-choice",
+      "prompt": "The rank of $`A`$ is 2. What do you know about the rank of $`AB`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's exactly 2"
+        },
+        {
+          "id": "B",
+          "text": "It's at least 2"
+        },
+        {
+          "id": "C",
+          "text": "Nothing at all"
+        },
+        {
+          "id": "D",
+          "text": "It's at most 2"
+        }
+      ],
+      "answer": "D",
+      "category": "LA37: Nothing disappears",
+      "explanation": "A chain is as thin as its thinnest part."
+    },
+    {
+      "id": "la38-q1",
+      "type": "multiple-choice",
+      "prompt": "How do the nullspace and the rows fit together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're always the same"
+        },
+        {
+          "id": "B",
+          "text": "One of them holds the other one"
+        },
+        {
+          "id": "C",
+          "text": "They're perpendicular to each other"
+        },
+        {
+          "id": "D",
+          "text": "They have the same dimension"
+        }
+      ],
+      "answer": "C",
+      "category": "LA38: Four rooms",
+      "explanation": "$`A\\vec{x} = \\vec{0}`$ says that the dot product with every row is 0."
+    },
+    {
+      "id": "la38-q2",
+      "type": "multiple-choice",
+      "prompt": "A table has 1000 rows and 5 columns. How many independent rows can it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most 1000"
+        },
+        {
+          "id": "B",
+          "text": "Exactly 995"
+        },
+        {
+          "id": "C",
+          "text": "At least 5"
+        },
+        {
+          "id": "D",
+          "text": "At most 5"
+        }
+      ],
+      "answer": "D",
+      "category": "LA38: Four rooms",
+      "explanation": "The rows and the columns have the same rank."
+    },
+    {
+      "id": "la38-q3",
+      "type": "multiple-choice",
+      "prompt": "Why may you take the rows for the row space from the table at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rows never change at all"
+        },
+        {
+          "id": "B",
+          "text": "Each leading 1 stands for a column"
+        },
+        {
+          "id": "C",
+          "text": "Row moves only mix rows, and can be undone"
+        },
+        {
+          "id": "D",
+          "text": "The zeros make no difference to the rank"
+        }
+      ],
+      "answer": "C",
+      "category": "LA38: Four rooms",
+      "explanation": "So all mixes of the new rows are the mixes of the old ones."
+    },
+    {
+      "id": "la38-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a vector in the nullspace of $`A^T`$ tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What every output has to be perpendicular to"
+        },
+        {
+          "id": "B",
+          "text": "Which input gives the largest output"
+        },
+        {
+          "id": "C",
+          "text": "Which column is the longest one"
+        },
+        {
+          "id": "D",
+          "text": "How often you have to use the machine"
+        }
+      ],
+      "answer": "A",
+      "category": "LA38: Four rooms",
+      "explanation": "It holds the numbers of an equation that all outputs fulfill."
+    },
+    {
+      "id": "la39-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of a vector in a basis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The basis vectors, one after the other"
+        },
+        {
+          "id": "B",
+          "text": "The weights that mix it from the basis vectors"
+        },
+        {
+          "id": "C",
+          "text": "The angles between it and the basis"
+        },
+        {
+          "id": "D",
+          "text": "Its distances from the basis vectors"
+        }
+      ],
+      "answer": "B",
+      "category": "LA39: Your own directions",
+      "explanation": "3 along the first one and 2 along the second one: that's $`(3, 2)`$."
+    },
+    {
+      "id": "la39-q2",
+      "type": "multiple-choice",
+      "prompt": "You choose another basis. What happens to the vector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets longer or shorter"
+        },
+        {
+          "id": "B",
+          "text": "It turns with the basis"
+        },
+        {
+          "id": "C",
+          "text": "It moves to another place"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, only its numbers change"
+        }
+      ],
+      "answer": "D",
+      "category": "LA39: Your own directions",
+      "explanation": "The place is the same, but you describe it with other streets."
+    },
+    {
+      "id": "la39-q3",
+      "type": "multiple-choice",
+      "prompt": "Which basis do the usual coordinates belong to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 1)`$ and $`(1, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "None, they're just numbers"
+        },
+        {
+          "id": "C",
+          "text": "Every basis, in the same way"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, 0)`$ and $`(0, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA39: Your own directions",
+      "explanation": "$`(4, 7)`$ is 4 times the first one and 7 times the second one."
+    },
+    {
+      "id": "la39-q4",
+      "type": "multiple-choice",
+      "prompt": "Why would you choose a tilted basis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The problem gets easier in it"
+        },
+        {
+          "id": "B",
+          "text": "The numbers get larger in it"
+        },
+        {
+          "id": "C",
+          "text": "Tilted arrows are more exact"
+        },
+        {
+          "id": "D",
+          "text": "The usual one is often wrong"
+        }
+      ],
+      "answer": "A",
+      "category": "LA39: Your own directions",
+      "explanation": "For a car on a hill, \"along the road\" says more than \"sideways\"."
+    },
+    {
+      "id": "la40-q1",
+      "type": "multiple-choice",
+      "prompt": "The columns of $`P`$ are your basis vectors. What does $`P\\vec{c}`$ do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns the usual coordinates into yours"
+        },
+        {
+          "id": "B",
+          "text": "It turns your coordinates into the usual ones"
+        },
+        {
+          "id": "C",
+          "text": "It turns the vector around the origin"
+        },
+        {
+          "id": "D",
+          "text": "It swaps the two basis vectors"
+        }
+      ],
+      "answer": "B",
+      "category": "LA40: A dictionary for numbers",
+      "explanation": "$`P`$ times a vector mixes its columns, and these are your basis vectors."
+    },
+    {
+      "id": "la40-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you test in which direction $`P`$ translates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Work out the determinant of $`P`$"
+        },
+        {
+          "id": "B",
+          "text": "Look at which of its numbers are negative"
+        },
+        {
+          "id": "C",
+          "text": "Multiply $`P`$ by itself"
+        },
+        {
+          "id": "D",
+          "text": "Put in $`(1, 0)`$, and look what comes out"
+        }
+      ],
+      "answer": "D",
+      "category": "LA40: A dictionary for numbers",
+      "explanation": "\"One step along the first basis vector\" becomes exactly this vector."
+    },
+    {
+      "id": "la40-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does $`P`$ always have an inverse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The vectors of a basis are independent"
+        },
+        {
+          "id": "B",
+          "text": "Its numbers are always whole"
+        },
+        {
+          "id": "C",
+          "text": "It only has two rows"
+        },
+        {
+          "id": "D",
+          "text": "Every matrix has one"
+        }
+      ],
+      "answer": "A",
+      "category": "LA40: A dictionary for numbers",
+      "explanation": "So its columns are, too, and that's one of the six statements."
+    },
+    {
+      "id": "la40-q4",
+      "type": "multiple-choice",
+      "prompt": "Your basis vectors get twice as long. What happens to the coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They get twice as large"
+        },
+        {
+          "id": "B",
+          "text": "They get half as large"
+        },
+        {
+          "id": "C",
+          "text": "They stay as they are"
+        },
+        {
+          "id": "D",
+          "text": "They change their signs"
+        }
+      ],
+      "answer": "B",
+      "category": "LA40: A dictionary for numbers",
+      "explanation": "With longer steps, you need fewer of them."
+    },
+    {
+      "id": "la41-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`P^{-1}AP`$ do, from right to left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Work, translate, work again"
+        },
+        {
+          "id": "B",
+          "text": "Translate, translate back, work"
+        },
+        {
+          "id": "C",
+          "text": "Translate, work, translate back"
+        },
+        {
+          "id": "D",
+          "text": "Mirror, turn, mirror back"
+        }
+      ],
+      "answer": "C",
+      "category": "LA41: The same machine in other words",
+      "explanation": "It's the machine $`A`$ for somebody who uses other coordinates."
+    },
+    {
+      "id": "la41-q2",
+      "type": "multiple-choice",
+      "prompt": "Which numbers are the same for similar matrices?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the numbers in the matrix"
+        },
+        {
+          "id": "B",
+          "text": "The first row and the first column"
+        },
+        {
+          "id": "C",
+          "text": "The largest and the smallest entry"
+        },
+        {
+          "id": "D",
+          "text": "The determinant and the sum of the diagonal"
+        }
+      ],
+      "answer": "D",
+      "category": "LA41: The same machine in other words",
+      "explanation": "They belong to the machine, and not to the language."
+    },
+    {
+      "id": "la41-q3",
+      "type": "multiple-choice",
+      "prompt": "In a basis, a machine has the matrix $`\\begin{bmatrix}5 & 0 \\\\ 0 & 2\\end{bmatrix}`$. What does it do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It adds 5 and 2 to every vector"
+        },
+        {
+          "id": "B",
+          "text": "It turns the basis by 5 and then by 2 degrees"
+        },
+        {
+          "id": "C",
+          "text": "It swaps the two basis vectors"
+        },
+        {
+          "id": "D",
+          "text": "It stretches the two basis vectors by 5 and by 2"
+        }
+      ],
+      "answer": "D",
+      "category": "LA41: The same machine in other words",
+      "explanation": "Each column says where a basis vector goes, in the basis itself."
+    },
+    {
+      "id": "la41-q4",
+      "type": "multiple-choice",
+      "prompt": "Why are powers easy if a machine only stretches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The matrix turns into the identity"
+        },
+        {
+          "id": "B",
+          "text": "Only the first use counts"
+        },
+        {
+          "id": "C",
+          "text": "The numbers stay small"
+        },
+        {
+          "id": "D",
+          "text": "Each direction gets its own power"
+        }
+      ],
+      "answer": "D",
+      "category": "LA41: The same machine in other words",
+      "explanation": "After 100 uses, it's $`5^{100}`$ along one arrow and $`2^{100}`$ along the other."
+    },
+    {
+      "id": "la42-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can you treat polynomials as vectors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their graphs look like arrows"
+        },
+        {
+          "id": "B",
+          "text": "They're all straight near the origin"
+        },
+        {
+          "id": "C",
+          "text": "You can add them and stretch them"
+        },
+        {
+          "id": "D",
+          "text": "They have a length and an angle"
+        }
+      ],
+      "answer": "C",
+      "category": "LA42: Polynomials are vectors",
+      "explanation": "These two moves are all that linear algebra needs."
+    },
+    {
+      "id": "la42-q2",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`x^2 - 5`$ in the basis $`1, x, x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, -5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 0, -5)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-5, 1, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, 0, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA42: Polynomials are vectors",
+      "explanation": "The plain number comes first, and the missing $`x`$ gets a 0."
+    },
+    {
+      "id": "la42-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the polynomials of degree 3 or less?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "Endless"
+        }
+      ],
+      "answer": "A",
+      "category": "LA42: Polynomials are vectors",
+      "explanation": "$`1`$, $`x`$, $`x^2`$ and $`x^3`$ are a basis."
+    },
+    {
+      "id": "la42-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you see from $`1 + 2(x - 1) + (x - 1)^2`$ at once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two zeros of the parabola"
+        },
+        {
+          "id": "B",
+          "text": "The value and the slope at $`x = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "The highest point of the curve"
+        },
+        {
+          "id": "D",
+          "text": "The value and the slope at $`x = 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "LA42: Polynomials are vectors",
+      "explanation": "The first number is the value there, and the second one is the slope."
+    },
+    {
+      "id": "la43-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the derivative have a matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's linear"
+        },
+        {
+          "id": "B",
+          "text": "It's always a straight line"
+        },
+        {
+          "id": "C",
+          "text": "It makes numbers smaller"
+        },
+        {
+          "id": "D",
+          "text": "It has rows and columns"
+        }
+      ],
+      "answer": "A",
+      "category": "LA43: The derivative is a matrix",
+      "explanation": "The derivative of a sum is the sum of the derivatives, and numbers in front stay."
+    },
+    {
+      "id": "la43-q2",
+      "type": "multiple-choice",
+      "prompt": "What's in the nullspace of the derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The straight lines"
+        },
+        {
+          "id": "B",
+          "text": "The parabolas"
+        },
+        {
+          "id": "C",
+          "text": "Nothing but zero"
+        },
+        {
+          "id": "D",
+          "text": "The plain numbers"
+        }
+      ],
+      "answer": "D",
+      "category": "LA43: The derivative is a matrix",
+      "explanation": "That's where the $`+ C`$ of an integral comes from."
+    },
+    {
+      "id": "la43-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find its first column for the basis $`1, x, x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the derivative of 1"
+        },
+        {
+          "id": "B",
+          "text": "Take the derivative of $`x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "Put $`x = 1`$ into the derivative"
+        },
+        {
+          "id": "D",
+          "text": "Integrate each of the three"
+        }
+      ],
+      "answer": "A",
+      "category": "LA43: The derivative is a matrix",
+      "explanation": "It's 0, so the first column is all zeros."
+    },
+    {
+      "id": "la43-q4",
+      "type": "multiple-choice",
+      "prompt": "In the basis $`\\cos x, \\sin x`$, the derivative is a machine that you know. Which one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A quarter turn"
+        },
+        {
+          "id": "B",
+          "text": "A shadow on a line"
+        },
+        {
+          "id": "C",
+          "text": "A mirror in the x-axis"
+        },
+        {
+          "id": "D",
+          "text": "A stretch by 2"
+        }
+      ],
+      "answer": "A",
+      "category": "LA43: The derivative is a matrix",
+      "explanation": "Four derivatives of the sine bring the sine back."
+    },
+    {
+      "id": "la44-q1",
+      "type": "multiple-choice",
+      "prompt": "You look for a parabola through three points. What are the letters of the system?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $`x`$ of the three points"
+        },
+        {
+          "id": "B",
+          "text": "The heights of the three points"
+        },
+        {
+          "id": "C",
+          "text": "The numbers in front of 1, $`x`$ and $`x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "The two zeros and the peak"
+        }
+      ],
+      "answer": "C",
+      "category": "LA44: Through every point",
+      "explanation": "The points are known. In $`a`$, $`b`$ and $`c`$, each one gives a linear equation."
+    },
+    {
+      "id": "la44-q2",
+      "type": "multiple-choice",
+      "prompt": "How many polynomials of degree 4 or less go through 5 points with different $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None, in most cases"
+        },
+        {
+          "id": "B",
+          "text": "Exactly five"
+        },
+        {
+          "id": "C",
+          "text": "Endlessly many"
+        },
+        {
+          "id": "D",
+          "text": "Exactly one"
+        }
+      ],
+      "answer": "D",
+      "category": "LA44: Through every point",
+      "explanation": "5 points fix 5 coordinates."
+    },
+    {
+      "id": "la44-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is it risky to use a polynomial of degree 30 for 31 measurements?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It misses most of the points"
+        },
+        {
+          "id": "B",
+          "text": "It may swing wildly between the points"
+        },
+        {
+          "id": "C",
+          "text": "Nobody can work it out"
+        },
+        {
+          "id": "D",
+          "text": "It's always a straight line in the end"
+        }
+      ],
+      "answer": "B",
+      "category": "LA44: Through every point",
+      "explanation": "It hits everything, errors included. A simple curve that comes close is often better."
+    },
+    {
+      "id": "la44-q4",
+      "type": "multiple-choice",
+      "prompt": "The secret is the height of a line at 0, and you know one point. What do you know about the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's near the height of the point"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, every height is still possible"
+        },
+        {
+          "id": "C",
+          "text": "It's one of two numbers"
+        },
+        {
+          "id": "D",
+          "text": "It's smaller than the height"
+        }
+      ],
+      "answer": "B",
+      "category": "LA44: Through every point",
+      "explanation": "Through one point, there are lines to every height."
+    },
+    {
+      "id": "la45-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do the 3 × 3 magic squares form a space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They hold the numbers 1 to 9"
+        },
+        {
+          "id": "B",
+          "text": "There are only a few of them"
+        },
+        {
+          "id": "C",
+          "text": "Sums and multiples of them are magic again"
+        },
+        {
+          "id": "D",
+          "text": "Their determinant is always 0"
+        }
+      ],
+      "answer": "C",
+      "category": "LA45: Magic squares",
+      "explanation": "If all lines have the same sum in both squares, they do in the sum, too."
+    },
+    {
+      "id": "la45-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the number in the middle tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The smallest number in the square"
+        },
+        {
+          "id": "B",
+          "text": "The dimension of the space"
+        },
+        {
+          "id": "C",
+          "text": "A third of the common sum"
+        },
+        {
+          "id": "D",
+          "text": "Half of the common sum"
+        }
+      ],
+      "answer": "C",
+      "category": "LA45: Magic squares",
+      "explanation": "The four lines through the middle count every field once, and the middle three times more."
+    },
+    {
+      "id": "la45-q3",
+      "type": "multiple-choice",
+      "prompt": "How many numbers decide a whole 3 × 3 magic square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "A",
+      "category": "LA45: Magic squares",
+      "explanation": "The middle and two more. So the dimension is 3."
+    },
+    {
+      "id": "la45-q4",
+      "type": "multiple-choice",
+      "prompt": "Are the magic squares with the sum 15 a subspace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, they all share the same middle"
+        },
+        {
+          "id": "B",
+          "text": "No, two of them add up to the sum 30"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because 15 can be divided by 3"
+        },
+        {
+          "id": "D",
+          "text": "No, because there's only one of them"
+        }
+      ],
+      "answer": "B",
+      "category": "LA45: Magic squares",
+      "explanation": "And the square of zeros isn't among them either."
+    },
+    {
+      "id": "la46-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`1 + 1`$ give in the world with 0 and 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "B",
+      "category": "LA46: A code that heals",
+      "explanation": "Only the remainder after dividing by 2 counts."
+    },
+    {
+      "id": "la46-q2",
+      "type": "multiple-choice",
+      "prompt": "Which lists of 7 digits are code words?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those that have more ones than zeros"
+        },
+        {
+          "id": "B",
+          "text": "Those that the matrix sends to zero"
+        },
+        {
+          "id": "C",
+          "text": "Those that are a column of the matrix"
+        },
+        {
+          "id": "D",
+          "text": "All of them, if they're sent twice"
+        }
+      ],
+      "answer": "B",
+      "category": "LA46: A code that heals",
+      "explanation": "The code is a nullspace, so it's a space with a dimension."
+    },
+    {
+      "id": "la46-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the code word vanish when you check what arrived?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The receiver knows the message already"
+        },
+        {
+          "id": "B",
+          "text": "The error is always larger than the message"
+        },
+        {
+          "id": "C",
+          "text": "The matrix has been sent along with it"
+        },
+        {
+          "id": "D",
+          "text": "It's in the nullspace, so only the error is left"
+        }
+      ],
+      "answer": "D",
+      "category": "LA46: A code that heals",
+      "explanation": "$`H(\\vec{c} + \\vec{e}) = H\\vec{e}`$"
+    },
+    {
+      "id": "la46-q4",
+      "type": "multiple-choice",
+      "prompt": "How does the result name the wrong place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a 1 at the wrong place, and zeros elsewhere"
+        },
+        {
+          "id": "B",
+          "text": "It counts how many digits have flipped"
+        },
+        {
+          "id": "C",
+          "text": "It's this column of the matrix, a number in binary"
+        },
+        {
+          "id": "D",
+          "text": "It's the first digit of the message"
+        }
+      ],
+      "answer": "C",
+      "category": "LA46: A code that heals",
+      "explanation": "Column 6 holds 110, and that's 6."
+    },
+    {
+      "id": "la47-q1",
+      "type": "multiple-choice",
+      "prompt": "What do $`C`$ and $`R`$ hold in $`A = CR`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The corners and the rest of the table"
+        },
+        {
+          "id": "B",
+          "text": "The inverse and the transpose"
+        },
+        {
+          "id": "C",
+          "text": "Two halves of the matrix"
+        },
+        {
+          "id": "D",
+          "text": "The needed columns, and how to mix them"
+        }
+      ],
+      "answer": "D",
+      "category": "LA47: Fewer numbers, same table",
+      "explanation": "Each column of $`R`$ is the recipe for one column of $`A`$."
+    },
+    {
+      "id": "la47-q2",
+      "type": "multiple-choice",
+      "prompt": "When does $`A = CR`$ save space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When the matrix is square"
+        },
+        {
+          "id": "B",
+          "text": "When the rank is small"
+        },
+        {
+          "id": "C",
+          "text": "When its numbers are small"
+        },
+        {
+          "id": "D",
+          "text": "Always, for every matrix"
+        }
+      ],
+      "answer": "B",
+      "category": "LA47: Fewer numbers, same table",
+      "explanation": "It takes $`r(m + n)`$ numbers instead of $`m \\cdot n`$."
+    },
+    {
+      "id": "la47-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the rank of a picture of plain stripes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of stripes"
+        },
+        {
+          "id": "B",
+          "text": "The number of colors"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "category": "LA47: Fewer numbers, same table",
+      "explanation": "All its columns, or all its rows, are multiples of one."
+    },
+    {
+      "id": "la47-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can a film service guess your ratings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Taste has only a few directions"
+        },
+        {
+          "id": "B",
+          "text": "Everybody likes the same films"
+        },
+        {
+          "id": "C",
+          "text": "The table has no empty places"
+        },
+        {
+          "id": "D",
+          "text": "It reads what you write to friends"
+        }
+      ],
+      "answer": "A",
+      "category": "LA47: Fewer numbers, same table",
+      "explanation": "The full table has nearly a low rank, so a few known numbers fix the rest."
     }
   ]
 }

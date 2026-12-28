@@ -259,6 +259,13 @@ def check_answer(right, answer: str) -> None:
     if isinstance(right, bool):
         assert re.match(r"Yes\b|No\b", answer)[0] == ("Yes" if right else "No"), answer
         return
+    if isinstance(right, str):
+        assert re.match(r"[\w ]*", answer)[0].strip() == right, f"{answer}: it's {right}"
+        return
+    if callable(right):  # a function of x
+        tex = re.match(r"\$`(?:y = )?(.+?)`\$", answer)[1]
+        assert all(is_near(value(tex, {"x": x}), right(x)) for x in (-1.5, 0, 0.5, 2, 3)), answer
+        return
     said = value(re.match(r"\$`(.+?)`\$", answer)[1])
     assert isinstance(said, Grid) == isinstance(right, Grid) and is_near(said, right), f"{answer}: it's {right}"
 

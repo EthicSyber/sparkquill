@@ -127,4 +127,4 @@ All of this is matrices times vectors. So the chips for artificial intelligence 
 
 ## Checkpoint
 
-That's unit 2. A matrix isn't a table of numbers for you any more, but a machine that you can build, chain, take apart and sometimes run backwards. The [practice deck](/decks/matrices-as-machines) has more problems. In the next unit, you'll look at what a machine loses and what it can reach, and you'll choose your own directions to measure with.
+That's unit 2. A matrix isn't a table of numbers for you any more, but a machine that you can build, chain, take apart and sometimes run backwards. The [practice deck](/decks/matrices-as-machines) has more problems. In the next unit, you'll look at what a machine loses and what it can reach, and you'll choose your own directions to measure with. It starts with [LA32](/tracks/linear-algebra/la32-rooms-inside-rooms).

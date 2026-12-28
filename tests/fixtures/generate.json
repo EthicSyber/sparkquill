@@ -91933,9 +91933,4649 @@
       "explanation": "Before the bend, it's $`(-19, 4)`$."
     },
     {
-      "id": "angle-letter-t-9e38532f",
+      "id": "bas-lost-t-9e38532f",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 44`$",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}4 & -1 & 20 \\\\ -3 & 1 & -16\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, 4, 1)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & 4 \\\\ 0 & 1 & -4\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = -4`$ and $`x_2 = 4`$."
+    },
+    {
+      "id": "bas-lost-t-3c6fcce0",
+      "type": "command",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}4 & 1 & 7 \\\\ 3 & 1 & 4\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, 5, 1)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & 3 \\\\ 0 & 1 & -5\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = -3`$ and $`x_2 = 5`$."
+    },
+    {
+      "id": "bas-lost-t-daa74691",
+      "type": "command",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}5 & 2 & -35 \\\\ 2 & 1 & -15\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(5, 5, 1)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & -5 \\\\ 0 & 1 & -5\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = 5`$ and $`x_2 = 5`$."
+    },
+    {
+      "id": "bas-lost-t-78dec042",
+      "type": "command",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}-5 & 2 & -31 \\\\ -3 & 1 & -18\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-5, 3, 1)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & 5 \\\\ 0 & 1 & -3\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = -5`$ and $`x_2 = 3`$."
+    },
+    {
+      "id": "bas-lost-c-9e38532f",
+      "type": "multiple-choice",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}4 & -1 & 20 \\\\ -3 & 1 & -16\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, -4, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, -4, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, 4, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, 4, 2)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & 4 \\\\ 0 & 1 & -4\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = -4`$ and $`x_2 = 4`$."
+    },
+    {
+      "id": "bas-lost-c-3c6fcce0",
+      "type": "multiple-choice",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}4 & 1 & 7 \\\\ 3 & 1 & 4\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, -5, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3, -5, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3, 5, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5, -3, 1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & 3 \\\\ 0 & 1 & -5\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = -3`$ and $`x_2 = 5`$."
+    },
+    {
+      "id": "bas-lost-c-daa74691",
+      "type": "multiple-choice",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}5 & 2 & -35 \\\\ 2 & 1 & -15\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, 5, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(5, -5, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-5, -5, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5, 5, 2)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & -5 \\\\ 0 & 1 & -5\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = 5`$ and $`x_2 = 5`$."
+    },
+    {
+      "id": "bas-lost-c-78dec042",
+      "type": "multiple-choice",
+      "prompt": "Which vector with a 1 at the end does $`\\begin{bmatrix}-5 & 2 & -31 \\\\ -3 & 1 & -18\\end{bmatrix}`$ send to zero? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-5, 3, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, -5, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(5, -3, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-5, -3, 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The reduced form is $`\\begin{bmatrix}1 & 0 & 5 \\\\ 0 & 1 & -3\\end{bmatrix}`$. So $`x_3`$ is free, and with $`x_3 = 1`$, you get $`x_1 = -5`$ and $`x_2 = 3`$."
+    },
+    {
+      "id": "bas-gone-t-9e385390",
+      "type": "command",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}-18 & 3 & 1\\end{bmatrix}`$ send $`(-1, k, -3)`$ to zero?",
+      "shell": "answer>",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`18 + 3k - 3 = 0`$."
+    },
+    {
+      "id": "bas-gone-t-3c6fcd41",
+      "type": "command",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}10 & 4 & -1\\end{bmatrix}`$ send $`(-1, k, 2)`$ to zero?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`-10 + 4k - 2 = 0`$."
+    },
+    {
+      "id": "bas-gone-t-daa746f2",
+      "type": "command",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}5 & 1 & -3\\end{bmatrix}`$ send $`(1, k, 2)`$ to zero?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`5 + k - 6 = 0`$."
+    },
+    {
+      "id": "bas-gone-t-78dec0a3",
+      "type": "command",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}-14 & 5 & 2\\end{bmatrix}`$ send $`(-1, k, -2)`$ to zero?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`14 + 5k - 4 = 0`$."
+    },
+    {
+      "id": "bas-gone-c-9e385390",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}-18 & 3 & 1\\end{bmatrix}`$ send $`(-1, k, -3)`$ to zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`18 + 3k - 3 = 0`$."
+    },
+    {
+      "id": "bas-gone-c-3c6fcd41",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}10 & 4 & -1\\end{bmatrix}`$ send $`(-1, k, 2)`$ to zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`-10 + 4k - 2 = 0`$."
+    },
+    {
+      "id": "bas-gone-c-daa746f2",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}5 & 1 & -3\\end{bmatrix}`$ send $`(1, k, 2)`$ to zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`5 + k - 6 = 0`$."
+    },
+    {
+      "id": "bas-gone-c-78dec0a3",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the machine $`\\begin{bmatrix}-14 & 5 & 2\\end{bmatrix}`$ send $`(-1, k, -2)`$ to zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The dot product with the row has to be 0: $`14 + 5k - 4 = 0`$."
+    },
+    {
+      "id": "bas-solutions-t-9e3853f1",
+      "type": "command",
+      "prompt": "$`(-2, 2, -4)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, -4, 4)`$ spans the nullspace of $`A`$. Which solution has the first number 0? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(0, 10, -12)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(-2, 2, -4) + c (-1, -4, 4)`$. For the first number 0, $`c`$ is -2."
+    },
+    {
+      "id": "bas-solutions-t-3c6fcda2",
+      "type": "command",
+      "prompt": "$`(-2, -5, -2)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, 1, 2)`$ spans the nullspace of $`A`$. Which solution has the first number -4? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, -3, 2)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(-2, -5, -2) + c (-1, 1, 2)`$. For the first number -4, $`c`$ is 2."
+    },
+    {
+      "id": "bas-solutions-t-daa74753",
+      "type": "command",
+      "prompt": "$`(3, 5, -4)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, -1, 4)`$ spans the nullspace of $`A`$. Which solution has the first number 2? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(2, 4, 0)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(3, 5, -4) + c (-1, -1, 4)`$. For the first number 2, $`c`$ is 1."
+    },
+    {
+      "id": "bas-solutions-t-78dec104",
+      "type": "command",
+      "prompt": "$`(5, -5, 2)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, 4, -1)`$ spans the nullspace of $`A`$. Which solution has the first number 4? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(4, -1, 1)"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(5, -5, 2) + c (-1, 4, -1)`$. For the first number 4, $`c`$ is 1."
+    },
+    {
+      "id": "bas-solutions-c-9e3853f1",
+      "type": "multiple-choice",
+      "prompt": "$`(-2, 2, -4)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, -4, 4)`$ spans the nullspace of $`A`$. Which solution has the first number 0? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 10, -12)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, -6, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, 2, -4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2, 8, -8)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(-2, 2, -4) + c (-1, -4, 4)`$. For the first number 0, $`c`$ is -2."
+    },
+    {
+      "id": "bas-solutions-c-3c6fcda2",
+      "type": "multiple-choice",
+      "prompt": "$`(-2, -5, -2)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, 1, 2)`$ spans the nullspace of $`A`$. Which solution has the first number -4? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-2, 2, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, -3, 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, -7, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, -5, -2)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(-2, -5, -2) + c (-1, 1, 2)`$. For the first number -4, $`c`$ is 2."
+    },
+    {
+      "id": "bas-solutions-c-daa74753",
+      "type": "multiple-choice",
+      "prompt": "$`(3, 5, -4)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, -1, 4)`$ spans the nullspace of $`A`$. Which solution has the first number 2? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 5, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 6, -8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-1, -1, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(2, 4, 0)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(3, 5, -4) + c (-1, -1, 4)`$. For the first number 2, $`c`$ is 1."
+    },
+    {
+      "id": "bas-solutions-c-78dec104",
+      "type": "multiple-choice",
+      "prompt": "$`(5, -5, 2)`$ solves the system $`A\\vec{x} = \\vec{b}`$, and $`(-1, 4, -1)`$ spans the nullspace of $`A`$. Which solution has the first number 4? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, -5, 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-1, 4, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, -9, 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, -1, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "All solutions are $`(5, -5, 2) + c (-1, 4, -1)`$. For the first number 4, $`c`$ is 1."
+    },
+    {
+      "id": "bas-reach-t-9e385452",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(1, 7, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 2 & 1 \\\\ 3 & -2\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need 1 times the first column and 5 times the second one: $`1 \\cdot 3 + 5 \\cdot (-2) = -7`$."
+    },
+    {
+      "id": "bas-reach-t-3c6fce03",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(-2, 3, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 1 & 1 \\\\ 2 & -1\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need -2 times the first column and 5 times the second one: $`-2 \\cdot 2 + 5 \\cdot (-1) = -9`$."
+    },
+    {
+      "id": "bas-reach-t-daa747b4",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(1, -2, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 0 & 1 \\\\ -4 & 2\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need 1 times the first column and -2 times the second one: $`1 \\cdot (-4) - 2 \\cdot 2 = -8`$."
+    },
+    {
+      "id": "bas-reach-t-78dec165",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(-1, 2, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 2 & 1 \\\\ 1 & 4\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need -1 times the first column and 4 times the second one: $`-1 \\cdot 1 + 4 \\cdot 4 = 15`$."
+    },
+    {
+      "id": "bas-reach-c-9e385452",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ is $`(1, 7, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 2 & 1 \\\\ 3 & -2\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need 1 times the first column and 5 times the second one: $`1 \\cdot 3 + 5 \\cdot (-2) = -7`$."
+    },
+    {
+      "id": "bas-reach-c-3c6fce03",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ is $`(-2, 3, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 1 & 1 \\\\ 2 & -1\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need -2 times the first column and 5 times the second one: $`-2 \\cdot 2 + 5 \\cdot (-1) = -9`$."
+    },
+    {
+      "id": "bas-reach-c-daa747b4",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ is $`(1, -2, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 0 & 1 \\\\ -4 & 2\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need 1 times the first column and -2 times the second one: $`1 \\cdot (-4) - 2 \\cdot 2 = -8`$."
+    },
+    {
+      "id": "bas-reach-c-78dec165",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ is $`(-1, 2, k)`$ in the column space of $`\\begin{bmatrix}1 & 0 \\\\ 2 & 1 \\\\ 1 & 4\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The first two rows say that you need -1 times the first column and 4 times the second one: $`-1 \\cdot 1 + 4 \\cdot 4 = 15`$."
+    },
+    {
+      "id": "bas-rank-one-t-9e3854b3",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}4 & -2 & -4 \\\\ -8 & 4 & k\\end{bmatrix}`$ have the rank 1?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is -2 times the first one: $`-2 \\cdot (-4) = 8`$."
+    },
+    {
+      "id": "bas-rank-one-t-3c6fce64",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}3 & -5 & -2 \\\\ -9 & 15 & k\\end{bmatrix}`$ have the rank 1?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is -3 times the first one: $`-3 \\cdot (-2) = 6`$."
+    },
+    {
+      "id": "bas-rank-one-t-daa74815",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}-4 & -4 & -3 \\\\ -16 & -16 & k\\end{bmatrix}`$ have the rank 1?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is 4 times the first one: $`4 \\cdot (-3) = -12`$."
+    },
+    {
+      "id": "bas-rank-one-t-78dec1c6",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}-5 & -3 & -5 \\\\ 10 & 6 & k\\end{bmatrix}`$ have the rank 1?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is -2 times the first one: $`-2 \\cdot (-5) = 10`$."
+    },
+    {
+      "id": "bas-rank-one-c-9e3854b3",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}4 & -2 & -4 \\\\ -8 & 4 & k\\end{bmatrix}`$ have the rank 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is -2 times the first one: $`-2 \\cdot (-4) = 8`$."
+    },
+    {
+      "id": "bas-rank-one-c-3c6fce64",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}3 & -5 & -2 \\\\ -9 & 15 & k\\end{bmatrix}`$ have the rank 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is -3 times the first one: $`-3 \\cdot (-2) = 6`$."
+    },
+    {
+      "id": "bas-rank-one-c-daa74815",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}-4 & -4 & -3 \\\\ -16 & -16 & k\\end{bmatrix}`$ have the rank 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is 4 times the first one: $`4 \\cdot (-3) = -12`$."
+    },
+    {
+      "id": "bas-rank-one-c-78dec1c6",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`\\begin{bmatrix}-5 & -3 & -5 \\\\ 10 & 6 & k\\end{bmatrix}`$ have the rank 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "entry",
+      "explanation": "The second row is -2 times the first one: $`-2 \\cdot (-5) = 10`$."
+    },
+    {
+      "id": "bas-free-t-9e385514",
+      "type": "command",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}1 & 0 & 0 & 3 & 1 \\\\ 1 & 1 & 0 & 1 & -1 \\\\ 0 & 2 & 1 & -1 & -7\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 3, and there are 5 columns: $`5 - 3 = 2`$."
+    },
+    {
+      "id": "bas-free-t-3c6fcec5",
+      "type": "command",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}1 & 0 & 0 & 0 & -1 \\\\ 2 & 1 & 0 & 1 & -3 \\\\ 0 & 2 & 1 & 4 & -2\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 3, and there are 5 columns: $`5 - 3 = 2`$."
+    },
+    {
+      "id": "bas-free-t-daa74876",
+      "type": "command",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}1 & 0 & -1 & -1 & 0 \\\\ 1 & 1 & 1 & 2 & -1 \\\\ 3 & 1 & -1 & 0 & -1\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 2, and there are 5 columns: $`5 - 2 = 3`$."
+    },
+    {
+      "id": "bas-free-t-78dec227",
+      "type": "command",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}-2 & -6 & -6 & 0 & 0 \\\\ 2 & 6 & 6 & 0 & 0 \\\\ -1 & -3 & -3 & 0 & 0\\end{bmatrix}`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 1, and there are 5 columns: $`5 - 1 = 4`$."
+    },
+    {
+      "id": "bas-free-c-9e385514",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}1 & 0 & 0 & 3 & 1 \\\\ 1 & 1 & 0 & 1 & -1 \\\\ 0 & 2 & 1 & -1 & -7\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 3, and there are 5 columns: $`5 - 3 = 2`$."
+    },
+    {
+      "id": "bas-free-c-3c6fcec5",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}1 & 0 & 0 & 0 & -1 \\\\ 2 & 1 & 0 & 1 & -3 \\\\ 0 & 2 & 1 & 4 & -2\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 3, and there are 5 columns: $`5 - 3 = 2`$."
+    },
+    {
+      "id": "bas-free-c-daa74876",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}1 & 0 & -1 & -1 & 0 \\\\ 1 & 1 & 1 & 2 & -1 \\\\ 3 & 1 & -1 & 0 & -1\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 2, and there are 5 columns: $`5 - 2 = 3`$."
+    },
+    {
+      "id": "bas-free-c-78dec227",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the nullspace of $`\\begin{bmatrix}-2 & -6 & -6 & 0 & 0 \\\\ 2 & 6 & 6 & 0 & 0 \\\\ -1 & -3 & -3 & 0 & 0\\end{bmatrix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "The rank is 1, and there are 5 columns: $`5 - 1 = 4`$."
+    },
+    {
+      "id": "bas-rooms-t-9e385575",
+      "type": "command",
+      "prompt": "$`A`$ has 6 rows, 4 columns and the rank 2. What's the dimension of the column space?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "It's the rank, as for the rows."
+    },
+    {
+      "id": "bas-rooms-t-3c6fcf26",
+      "type": "command",
+      "prompt": "$`A`$ has 6 rows, 7 columns and the rank 3. What's the dimension of the nullspace of $`A^T`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "$`A^T`$ has 6 columns and the same rank: $`6 - 3 = 3`$."
+    },
+    {
+      "id": "bas-rooms-t-daa748d7",
+      "type": "command",
+      "prompt": "$`A`$ has 6 rows, 3 columns and the rank 2. What's the dimension of the row space?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "It's the rank."
+    },
+    {
+      "id": "bas-rooms-t-78dec288",
+      "type": "command",
+      "prompt": "$`A`$ has 7 rows, 4 columns and the rank 3. What's the dimension of the column space?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "It's the rank, as for the rows."
+    },
+    {
+      "id": "bas-rooms-c-9e385575",
+      "type": "multiple-choice",
+      "prompt": "$`A`$ has 6 rows, 4 columns and the rank 2. What's the dimension of the column space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "It's the rank, as for the rows."
+    },
+    {
+      "id": "bas-rooms-c-3c6fcf26",
+      "type": "multiple-choice",
+      "prompt": "$`A`$ has 6 rows, 7 columns and the rank 3. What's the dimension of the nullspace of $`A^T`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "$`A^T`$ has 6 columns and the same rank: $`6 - 3 = 3`$."
+    },
+    {
+      "id": "bas-rooms-c-daa748d7",
+      "type": "multiple-choice",
+      "prompt": "$`A`$ has 6 rows, 3 columns and the rank 2. What's the dimension of the row space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "It's the rank."
+    },
+    {
+      "id": "bas-rooms-c-78dec288",
+      "type": "multiple-choice",
+      "prompt": "$`A`$ has 7 rows, 4 columns and the rank 3. What's the dimension of the column space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Lost and reached",
+      "difficulty": "intermediate",
+      "explanation": "It's the rank, as for the rows."
+    },
+    {
+      "id": "bas-flat-t-9e3855d6",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(-2, 6)`$ and $`(k, -18)`$ **not** a basis of the plane?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-18`$ is -3 times 6, so $`k = -3 \\cdot (-2) = 6`$."
+    },
+    {
+      "id": "bas-flat-t-3c6fcf87",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(-4, -6)`$ and $`(k, -24)`$ **not** a basis of the plane?",
+      "shell": "answer>",
+      "accept": [
+        "-16"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-24`$ is 4 times -6, so $`k = 4 \\cdot (-4) = -16`$."
+    },
+    {
+      "id": "bas-flat-t-daa74938",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(-2, -3)`$ and $`(k, -9)`$ **not** a basis of the plane?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-9`$ is 3 times -3, so $`k = 3 \\cdot (-2) = -6`$."
+    },
+    {
+      "id": "bas-flat-t-78dec2e9",
+      "type": "command",
+      "prompt": "For which $`k`$ are $`(-3, 5)`$ and $`(k, -10)`$ **not** a basis of the plane?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-10`$ is -2 times 5, so $`k = -2 \\cdot (-3) = 6`$."
+    },
+    {
+      "id": "bas-flat-c-9e3855d6",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are $`(-2, 6)`$ and $`(k, -18)`$ **not** a basis of the plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-18`$ is -3 times 6, so $`k = -3 \\cdot (-2) = 6`$."
+    },
+    {
+      "id": "bas-flat-c-3c6fcf87",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are $`(-4, -6)`$ and $`(k, -24)`$ **not** a basis of the plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-24`$ is 4 times -6, so $`k = 4 \\cdot (-4) = -16`$."
+    },
+    {
+      "id": "bas-flat-c-daa74938",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are $`(-2, -3)`$ and $`(k, -9)`$ **not** a basis of the plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-9`$ is 3 times -3, so $`k = 3 \\cdot (-2) = -6`$."
+    },
+    {
+      "id": "bas-flat-c-78dec2e9",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ are $`(-3, 5)`$ and $`(k, -10)`$ **not** a basis of the plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "They're parallel if the second one is a multiple of the first one. $`-10`$ is -2 times 5, so $`k = -2 \\cdot (-3) = 6`$."
+    },
+    {
+      "id": "bas-plane-t-9e385637",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`(k, -3, -1)`$ lie in the subspace $`x - 5y + 2z = 0`$?",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k + 15 - 2 = 0`$."
+    },
+    {
+      "id": "bas-plane-t-3c6fcfe8",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`(k, 0, -3)`$ lie in the subspace $`x - 5y - 4z = 0`$?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k + 12 = 0`$."
+    },
+    {
+      "id": "bas-plane-t-daa74999",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`(k, 0, 1)`$ lie in the subspace $`x + y + 2z = 0`$?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k + 2 = 0`$."
+    },
+    {
+      "id": "bas-plane-t-78dec34a",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`(k, 2, -1)`$ lie in the subspace $`x - 2y + 4z = 0`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k - 4 - 4 = 0`$."
+    },
+    {
+      "id": "bas-plane-c-9e385637",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`(k, -3, -1)`$ lie in the subspace $`x - 5y + 2z = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k + 15 - 2 = 0`$."
+    },
+    {
+      "id": "bas-plane-c-3c6fcfe8",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`(k, 0, -3)`$ lie in the subspace $`x - 5y - 4z = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k + 12 = 0`$."
+    },
+    {
+      "id": "bas-plane-c-daa74999",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`(k, 0, 1)`$ lie in the subspace $`x + y + 2z = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k + 2 = 0`$."
+    },
+    {
+      "id": "bas-plane-c-78dec34a",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does $`(k, 2, -1)`$ lie in the subspace $`x - 2y + 4z = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Put it into the equation: $`k - 4 - 4 = 0`$."
+    },
+    {
+      "id": "bas-keep-t-9e385698",
+      "type": "command",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(1, 0, 0), (2, 1, 0), (0, 1, 1), (-1, -1, 0)`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 3, because three of them are independent, and in space, there can't be more."
+    },
+    {
+      "id": "bas-keep-t-3c6fd049",
+      "type": "command",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(1, 0, 1), (2, 1, -1), (5, 2, -1), (6, 2, 0)`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 2, because two of them aren't parallel, and the others are mixes of these two."
+    },
+    {
+      "id": "bas-keep-t-daa749fa",
+      "type": "command",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(1, 0, 0), (1, 1, 0), (0, 1, 1), (0, -1, 0)`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 3, because three of them are independent, and in space, there can't be more."
+    },
+    {
+      "id": "bas-keep-t-78dec3ab",
+      "type": "command",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(-1, -1, 2), (3, 3, -6), (-1, -1, 2), (3, 3, -6)`$",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 1, because they're all multiples of the first one."
+    },
+    {
+      "id": "bas-keep-c-9e385698",
+      "type": "multiple-choice",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(1, 0, 0), (2, 1, 0), (0, 1, 1), (-1, -1, 0)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 3, because three of them are independent, and in space, there can't be more."
+    },
+    {
+      "id": "bas-keep-c-3c6fd049",
+      "type": "multiple-choice",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(1, 0, 1), (2, 1, -1), (5, 2, -1), (6, 2, 0)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 2, because two of them aren't parallel, and the others are mixes of these two."
+    },
+    {
+      "id": "bas-keep-c-daa749fa",
+      "type": "multiple-choice",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(1, 0, 0), (1, 1, 0), (0, 1, 1), (0, -1, 0)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 3, because three of them are independent, and in space, there can't be more."
+    },
+    {
+      "id": "bas-keep-c-78dec3ab",
+      "type": "multiple-choice",
+      "prompt": "How many vectors does a basis of the span of these four have?\n\n$`(-1, -1, 2), (3, 3, -6), (-1, -1, 2), (3, 3, -6)`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "intermediate",
+      "explanation": "It's 1, because they're all multiples of the first one."
+    },
+    {
+      "id": "bas-count-t-9e3856f9",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all symmetric matrices with 2 rows and 2 columns?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "You can choose the 2 numbers on the diagonal and the 1 above it."
+    },
+    {
+      "id": "bas-count-t-3c6fd0aa",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all polynomials of degree 10 or less that are 0 at $`x = 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The space of all of them has the dimension 11, and one equation takes one direction away."
+    },
+    {
+      "id": "bas-count-t-daa74a5b",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all diagonal matrices with 4 rows and 4 columns?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Only the numbers on the diagonal can be chosen."
+    },
+    {
+      "id": "bas-count-t-78dec40c",
+      "type": "command",
+      "prompt": "What's the dimension of the space of all polynomials of degree 8 or less that are 0 at $`x = 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The space of all of them has the dimension 9, and one equation takes one direction away."
+    },
+    {
+      "id": "bas-count-c-9e3856f9",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the space of all symmetric matrices with 2 rows and 2 columns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "You can choose the 2 numbers on the diagonal and the 1 above it."
+    },
+    {
+      "id": "bas-count-c-3c6fd0aa",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the space of all polynomials of degree 10 or less that are 0 at $`x = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The space of all of them has the dimension 11, and one equation takes one direction away."
+    },
+    {
+      "id": "bas-count-c-daa74a5b",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the space of all diagonal matrices with 4 rows and 4 columns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "Only the numbers on the diagonal can be chosen."
+    },
+    {
+      "id": "bas-count-c-78dec40c",
+      "type": "multiple-choice",
+      "prompt": "What's the dimension of the space of all polynomials of degree 8 or less that are 0 at $`x = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The space of all of them has the dimension 9, and one equation takes one direction away."
+    },
+    {
+      "id": "bas-balance-t-9e38575a",
+      "type": "command",
+      "prompt": "A matrix has 4 rows, 5 columns and the rank 4. What's the dimension of its nullspace?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`5 - 4 = 1`$."
+    },
+    {
+      "id": "bas-balance-t-3c6fd10b",
+      "type": "command",
+      "prompt": "A matrix has 3 rows and 3 columns, and its nullspace has the dimension 1. What's its rank?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`3 - 1 = 2`$."
+    },
+    {
+      "id": "bas-balance-t-daa74abc",
+      "type": "command",
+      "prompt": "A matrix has 9 rows and 7 columns, and its nullspace has the dimension 1. What's its rank?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`7 - 1 = 6`$."
+    },
+    {
+      "id": "bas-balance-t-78dec46d",
+      "type": "command",
+      "prompt": "A matrix has 8 rows, 11 columns and the rank 6. What's the dimension of its nullspace?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`11 - 6 = 5`$."
+    },
+    {
+      "id": "bas-balance-c-9e38575a",
+      "type": "multiple-choice",
+      "prompt": "A matrix has 4 rows, 5 columns and the rank 4. What's the dimension of its nullspace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`5 - 4 = 1`$."
+    },
+    {
+      "id": "bas-balance-c-3c6fd10b",
+      "type": "multiple-choice",
+      "prompt": "A matrix has 3 rows and 3 columns, and its nullspace has the dimension 1. What's its rank?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`3 - 1 = 2`$."
+    },
+    {
+      "id": "bas-balance-c-daa74abc",
+      "type": "multiple-choice",
+      "prompt": "A matrix has 9 rows and 7 columns, and its nullspace has the dimension 1. What's its rank?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`7 - 1 = 6`$."
+    },
+    {
+      "id": "bas-balance-c-78dec46d",
+      "type": "multiple-choice",
+      "prompt": "A matrix has 8 rows, 11 columns and the rank 6. What's the dimension of its nullspace?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank and what's lost add up to the number of columns: $`11 - 6 = 5`$."
+    },
+    {
+      "id": "bas-least-t-9e3857bb",
+      "type": "command",
+      "prompt": "A system has 2 equations with 0 on the right side and 5 letters. What's the smallest dimension that the space of its solutions can have?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 2, and the other letters are free: $`5 - 2 = 3`$."
+    },
+    {
+      "id": "bas-least-t-3c6fd16c",
+      "type": "command",
+      "prompt": "A system has 3 equations with 0 on the right side and 9 letters. What's the smallest dimension that the space of its solutions can have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 3, and the other letters are free: $`9 - 3 = 6`$."
+    },
+    {
+      "id": "bas-least-t-daa74b1d",
+      "type": "command",
+      "prompt": "A system has 9 equations with 0 on the right side and 15 letters. What's the smallest dimension that the space of its solutions can have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 9, and the other letters are free: $`15 - 9 = 6`$."
+    },
+    {
+      "id": "bas-least-t-78dec4ce",
+      "type": "command",
+      "prompt": "A system has 3 equations with 0 on the right side and 9 letters. What's the smallest dimension that the space of its solutions can have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 3, and the other letters are free: $`9 - 3 = 6`$."
+    },
+    {
+      "id": "bas-least-c-9e3857bb",
+      "type": "multiple-choice",
+      "prompt": "A system has 2 equations with 0 on the right side and 5 letters. What's the smallest dimension that the space of its solutions can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 2, and the other letters are free: $`5 - 2 = 3`$."
+    },
+    {
+      "id": "bas-least-c-3c6fd16c",
+      "type": "multiple-choice",
+      "prompt": "A system has 3 equations with 0 on the right side and 9 letters. What's the smallest dimension that the space of its solutions can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 3, and the other letters are free: $`9 - 3 = 6`$."
+    },
+    {
+      "id": "bas-least-c-daa74b1d",
+      "type": "multiple-choice",
+      "prompt": "A system has 9 equations with 0 on the right side and 15 letters. What's the smallest dimension that the space of its solutions can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 9, and the other letters are free: $`15 - 9 = 6`$."
+    },
+    {
+      "id": "bas-least-c-78dec4ce",
+      "type": "multiple-choice",
+      "prompt": "A system has 3 equations with 0 on the right side and 9 letters. What's the smallest dimension that the space of its solutions can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Bases and dimension",
+      "difficulty": "entry",
+      "explanation": "The rank is at most 3, and the other letters are free: $`9 - 3 = 6`$."
+    },
+    {
+      "id": "bas-coords-t-9e38581c",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(-4, 0)`$ in the basis $`(-1, 2)`$ and $`(-2, 2)`$? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, 4)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`-4 \\cdot (-1, 2) + 4 \\cdot (-2, 2) = (-4, 0)`$."
+    },
+    {
+      "id": "bas-coords-t-3c6fd1cd",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(-14, -6)`$ in the basis $`(4, 2)`$ and $`(-2, -2)`$? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, -1)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`-4 \\cdot (4, 2) - (-2, -2) = (-14, -6)`$."
+    },
+    {
+      "id": "bas-coords-t-daa74b7e",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(6, 6)`$ in the basis $`(4, 2)`$ and $`(1, -1)`$? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(2, -2)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`2 \\cdot (4, 2) - 2 \\cdot (1, -1) = (6, 6)`$."
+    },
+    {
+      "id": "bas-coords-t-78dec52f",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(2, -6)`$ in the basis $`(1, 1)`$ and $`(4, -4)`$? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-2, 1)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`-2 \\cdot (1, 1) + (4, -4) = (2, -6)`$."
+    },
+    {
+      "id": "bas-coords-c-9e38581c",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(-4, 0)`$ in the basis $`(-1, 2)`$ and $`(-2, 2)`$? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, -4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, -4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, 4)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`-4 \\cdot (-1, 2) + 4 \\cdot (-2, 2) = (-4, 0)`$."
+    },
+    {
+      "id": "bas-coords-c-3c6fd1cd",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(-14, -6)`$ in the basis $`(4, 2)`$ and $`(-2, -2)`$? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-14, -6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`-4 \\cdot (4, 2) - (-2, -2) = (-14, -6)`$."
+    },
+    {
+      "id": "bas-coords-c-daa74b7e",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(6, 6)`$ in the basis $`(4, 2)`$ and $`(1, -1)`$? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, 6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, 2)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`2 \\cdot (4, 2) - 2 \\cdot (1, -1) = (6, 6)`$."
+    },
+    {
+      "id": "bas-coords-c-78dec52f",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(2, -6)`$ in the basis $`(1, 1)`$ and $`(4, -4)`$? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "Mix it from the basis: $`-2 \\cdot (1, 1) + (4, -4) = (2, -6)`$."
+    },
+    {
+      "id": "bas-usual-t-9e38587d",
+      "type": "command",
+      "prompt": "The basis is $`(-1, 5)`$ and $`(2, 2)`$. Which usual vector has the coordinates $`(1, 5)`$ in it? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(9, 15)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`1 \\cdot (-1, 5) + 5 \\cdot (2, 2) = (9, 15)`$."
+    },
+    {
+      "id": "bas-usual-t-3c6fd22e",
+      "type": "command",
+      "prompt": "The basis is $`(1, -3)`$ and $`(-3, 5)`$. Which usual vector has the coordinates $`(-4, -4)`$ in it? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(8, -8)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`-4 \\cdot (1, -3) - 4 \\cdot (-3, 5) = (8, -8)`$."
+    },
+    {
+      "id": "bas-usual-t-daa74bdf",
+      "type": "command",
+      "prompt": "The basis is $`(-2, -1)`$ and $`(-5, 5)`$. Which usual vector has the coordinates $`(5, 3)`$ in it? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-25, 10)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`5 \\cdot (-2, -1) + 3 \\cdot (-5, 5) = (-25, 10)`$."
+    },
+    {
+      "id": "bas-usual-t-78dec590",
+      "type": "command",
+      "prompt": "The basis is $`(-2, 1)`$ and $`(5, -5)`$. Which usual vector has the coordinates $`(-1, -5)`$ in it? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-23, 24)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`-1 \\cdot (-2, 1) - 5 \\cdot (5, -5) = (-23, 24)`$."
+    },
+    {
+      "id": "bas-usual-c-9e38587d",
+      "type": "multiple-choice",
+      "prompt": "The basis is $`(-1, 5)`$ and $`(2, 2)`$. Which usual vector has the coordinates $`(1, 5)`$ in it? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, 27)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, 15)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-11, -5)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`1 \\cdot (-1, 5) + 5 \\cdot (2, 2) = (9, 15)`$."
+    },
+    {
+      "id": "bas-usual-c-3c6fd22e",
+      "type": "multiple-choice",
+      "prompt": "The basis is $`(1, -3)`$ and $`(-3, 5)`$. Which usual vector has the coordinates $`(-4, -4)`$ in it? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-16, 32)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(8, -7)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, 2)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`-4 \\cdot (1, -3) - 4 \\cdot (-3, 5) = (8, -8)`$."
+    },
+    {
+      "id": "bas-usual-c-daa74bdf",
+      "type": "multiple-choice",
+      "prompt": "The basis is $`(-2, -1)`$ and $`(-5, 5)`$. Which usual vector has the coordinates $`(5, 3)`$ in it? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-31, 22)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-25, 10)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-7, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(5, -20)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`5 \\cdot (-2, -1) + 3 \\cdot (-5, 5) = (-25, 10)`$."
+    },
+    {
+      "id": "bas-usual-c-78dec590",
+      "type": "multiple-choice",
+      "prompt": "The basis is $`(-2, 1)`$ and $`(5, -5)`$. Which usual vector has the coordinates $`(-1, -5)`$ in it? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-23, 24)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(27, -26)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, -4)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "entry",
+      "explanation": "The coordinates are the weights: $`-1 \\cdot (-2, 1) - 5 \\cdot (5, -5) = (-23, 24)`$."
+    },
+    {
+      "id": "bas-stairs-t-9e3858de",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(11, 7, 2)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 5, 2)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives 2, the middle one $`7 - 2 = 5`$, and the first one $`11 - 7 = 4`$."
+    },
+    {
+      "id": "bas-stairs-t-3c6fd28f",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(2, -4, -2)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(6, -2, -2)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives -2, the middle one $`-4 - (-2) = -2`$, and the first one $`2 - (-4) = 6`$."
+    },
+    {
+      "id": "bas-stairs-t-daa74c40",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(-2, 4, 3)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, 1, 3)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives 3, the middle one $`4 - 3 = 1`$, and the first one $`-2 - 4 = -6`$."
+    },
+    {
+      "id": "bas-stairs-t-78dec5f1",
+      "type": "command",
+      "prompt": "What are the coordinates of $`(3, 0, -2)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(3, 2, -2)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives -2, the middle one $`0 - (-2) = 2`$, and the first one $`3 - 0 = 3`$."
+    },
+    {
+      "id": "bas-stairs-c-9e3858de",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(11, 7, 2)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 5, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(11, 7, 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 7, 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 5, 2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives 2, the middle one $`7 - 2 = 5`$, and the first one $`11 - 7 = 4`$."
+    },
+    {
+      "id": "bas-stairs-c-3c6fd28f",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(2, -4, -2)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(6, -4, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-2, -2, 6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, -2, -2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, -2, -2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives -2, the middle one $`-4 - (-2) = -2`$, and the first one $`2 - (-4) = 6`$."
+    },
+    {
+      "id": "bas-stairs-c-daa74c40",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(-2, 4, 3)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, 1, -6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-2, 4, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-5, 1, 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, 1, 3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives 3, the middle one $`4 - 3 = 1`$, and the first one $`-2 - 4 = -6`$."
+    },
+    {
+      "id": "bas-stairs-c-78dec5f1",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`(3, 0, -2)`$ in the basis $`(1, 0, 0)`$, $`(1, 1, 0)`$ and $`(1, 1, 1)`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(5, 2, -2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, 0, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2, 2, 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 2, -2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "From the bottom up: the last number gives -2, the middle one $`0 - (-2) = 2`$, and the first one $`3 - 0 = 3`$."
+    },
+    {
+      "id": "bas-dictionary-t-9e38593f",
+      "type": "command",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(2, 3)`$ and $`(1, 2)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[2, -1], [-3, 2]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}2 & 1 \\\\ 3 & 2\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-dictionary-t-3c6fd2f0",
+      "type": "command",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(1, 3)`$ and $`(0, -1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[1, 0], [3, -1]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}1 & 0 \\\\ 3 & -1\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-dictionary-t-daa74ca1",
+      "type": "command",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(2, 1)`$ and $`(1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[1, -1], [-1, 2]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-dictionary-t-78dec652",
+      "type": "command",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(1, 0)`$ and $`(2, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[1, -2], [0, 1]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-dictionary-c-9e38593f",
+      "type": "multiple-choice",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(2, 3)`$ and $`(1, 2)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}2 & 3 \\\\ 1 & 2\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}2 & -1 \\\\ -3 & 2\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}2 & 1 \\\\ 3 & 2\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-2 & 1 \\\\ 3 & -2\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}2 & 1 \\\\ 3 & 2\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-dictionary-c-3c6fd2f0",
+      "type": "multiple-choice",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(1, 3)`$ and $`(0, -1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}2 & 0 \\\\ 3 & -1\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}1 & 3 \\\\ 0 & -1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}-1 & 0 \\\\ -3 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}1 & 0 \\\\ 3 & -1\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}1 & 0 \\\\ 3 & -1\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-dictionary-c-daa74ca1",
+      "type": "multiple-choice",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(2, 1)`$ and $`(1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}1 & -1 \\\\ -1 & 2\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}2 & -1 \\\\ -1 & 2\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-1 & 1 \\\\ 1 & -2\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}2 & 1 \\\\ 1 & 1\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-dictionary-c-78dec652",
+      "type": "multiple-choice",
+      "prompt": "Which matrix turns the usual coordinates into the coordinates in the basis $`(1, 0)`$ and $`(2, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-1 & 2 \\\\ 0 & -1\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}1 & -2 \\\\ 0 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}1 & 0 \\\\ 2 & 1\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The basis vectors are the columns of $`P = \\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}`$, and that translates to the usual coordinates. You need its inverse."
+    },
+    {
+      "id": "bas-translate-t-9e3859a0",
+      "type": "command",
+      "prompt": "Anna uses the basis $`(1, 1)`$ and $`(-1, 1)`$, and Ben uses $`(1, 1)`$ and $`(1, 2)`$. Anna's coordinates of a point are $`(-3, -4)`$. What are Ben's? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(9, -8)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(1, -7)`$. For Ben, that's $`9 \\cdot (1, 1) - 8 \\cdot (1, 2)`$."
+    },
+    {
+      "id": "bas-translate-t-3c6fd351",
+      "type": "command",
+      "prompt": "Anna uses the basis $`(-2, -2)`$ and $`(3, -2)`$, and Ben uses $`(2, 1)`$ and $`(1, 1)`$. Anna's coordinates of a point are $`(3, -2)`$. What are Ben's? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-10, 8)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(-12, -2)`$. For Ben, that's $`-10 \\cdot (2, 1) + 8 \\cdot (1, 1)`$."
+    },
+    {
+      "id": "bas-translate-t-daa74d02",
+      "type": "command",
+      "prompt": "Anna uses the basis $`(-2, -2)`$ and $`(3, 2)`$, and Ben uses $`(1, 2)`$ and $`(1, 3)`$. Anna's coordinates of a point are $`(1, 3)`$. What are Ben's? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(17, -10)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(7, 4)`$. For Ben, that's $`17 \\cdot (1, 2) - 10 \\cdot (1, 3)`$."
+    },
+    {
+      "id": "bas-translate-t-78dec6b3",
+      "type": "command",
+      "prompt": "Anna uses the basis $`(3, 3)`$ and $`(3, 1)`$, and Ben uses $`(1, 0)`$ and $`(2, 1)`$. Anna's coordinates of a point are $`(2, 3)`$. What are Ben's? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, 9)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(15, 9)`$. For Ben, that's $`-3 \\cdot (1, 0) + 9 \\cdot (2, 1)`$."
+    },
+    {
+      "id": "bas-translate-c-9e3859a0",
+      "type": "multiple-choice",
+      "prompt": "Anna uses the basis $`(1, 1)`$ and $`(-1, 1)`$, and Ben uses $`(1, 1)`$ and $`(1, 2)`$. Anna's coordinates of a point are $`(-3, -4)`$. What are Ben's? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, -7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-7, -11)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, 9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(9, -8)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(1, -7)`$. For Ben, that's $`9 \\cdot (1, 1) - 8 \\cdot (1, 2)`$."
+    },
+    {
+      "id": "bas-translate-c-3c6fd351",
+      "type": "multiple-choice",
+      "prompt": "Anna uses the basis $`(-2, -2)`$ and $`(3, -2)`$, and Ben uses $`(2, 1)`$ and $`(1, 1)`$. Anna's coordinates of a point are $`(3, -2)`$. What are Ben's? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-10, 8)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-26, -14)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -10)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(-12, -2)`$. For Ben, that's $`-10 \\cdot (2, 1) + 8 \\cdot (1, 1)`$."
+    },
+    {
+      "id": "bas-translate-c-daa74d02",
+      "type": "multiple-choice",
+      "prompt": "Anna uses the basis $`(-2, -2)`$ and $`(3, 2)`$, and Ben uses $`(1, 2)`$ and $`(1, 3)`$. Anna's coordinates of a point are $`(1, 3)`$. What are Ben's? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(11, 26)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-10, 17)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(7, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(17, -10)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(7, 4)`$. For Ben, that's $`17 \\cdot (1, 2) - 10 \\cdot (1, 3)`$."
+    },
+    {
+      "id": "bas-translate-c-78dec6b3",
+      "type": "multiple-choice",
+      "prompt": "Anna uses the basis $`(3, 3)`$ and $`(3, 1)`$, and Ben uses $`(1, 0)`$ and $`(2, 1)`$. Anna's coordinates of a point are $`(2, 3)`$. What are Ben's? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, 9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, -3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(33, 9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8, 3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "In the usual numbers, it's $`(15, 9)`$. For Ben, that's $`-3 \\cdot (1, 0) + 9 \\cdot (2, 1)`$."
+    },
+    {
+      "id": "bas-same-t-9e385a01",
+      "type": "command",
+      "prompt": "What does the machine $`\\begin{bmatrix}-1 & 0 \\\\ -4 & 3\\end{bmatrix}`$ look like in the basis $`(1, 1)`$ and $`(0, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-1, 0], [0, 3]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 1)`$ goes to $`(-1, -1)`$, and $`(0, 1)`$ to $`(0, 3)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-same-t-3c6fd3b2",
+      "type": "command",
+      "prompt": "What does the machine $`\\begin{bmatrix}0 & -2 \\\\ 1 & -3\\end{bmatrix}`$ look like in the basis $`(2, 1)`$ and $`(1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-1, 0], [0, -2]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(2, 1)`$ goes to $`(-2, -1)`$, and $`(1, 1)`$ to $`(-2, -2)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-same-t-daa74d63",
+      "type": "command",
+      "prompt": "What does the machine $`\\begin{bmatrix}0 & -4 \\\\ 2 & -6\\end{bmatrix}`$ look like in the basis $`(2, 1)`$ and $`(1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-2, 0], [0, -4]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(2, 1)`$ goes to $`(-4, -2)`$, and $`(1, 1)`$ to $`(-4, -4)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-same-t-78dec714",
+      "type": "command",
+      "prompt": "What does the machine $`\\begin{bmatrix}-7 & -14 \\\\ 4 & 9\\end{bmatrix}`$ look like in the basis $`(2, -1)`$ and $`(-1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "shell": "answer>",
+      "accept": [
+        "[[-1, -2], [-2, 3]]"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(2, -1)`$ goes to $`(0, -1)`$, and $`(-1, 1)`$ to $`(-7, 5)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-same-c-9e385a01",
+      "type": "multiple-choice",
+      "prompt": "What does the machine $`\\begin{bmatrix}-1 & 0 \\\\ -4 & 3\\end{bmatrix}`$ look like in the basis $`(1, 1)`$ and $`(0, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & 3 \\\\ -1 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-1 & 0 \\\\ 4 & 3\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}-1 & 0 \\\\ -1 & 3\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-1 & 0 \\\\ 0 & 3\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 1)`$ goes to $`(-1, -1)`$, and $`(0, 1)`$ to $`(0, 3)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-same-c-3c6fd3b2",
+      "type": "multiple-choice",
+      "prompt": "What does the machine $`\\begin{bmatrix}0 & -2 \\\\ 1 & -3\\end{bmatrix}`$ look like in the basis $`(2, 1)`$ and $`(1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & -2 \\\\ -1 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}0 & 1 \\\\ -2 & -3\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}-1 & 0 \\\\ 0 & -2\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-2 & -2 \\\\ -1 & -2\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(2, 1)`$ goes to $`(-2, -1)`$, and $`(1, 1)`$ to $`(-2, -2)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-same-c-daa74d63",
+      "type": "multiple-choice",
+      "prompt": "What does the machine $`\\begin{bmatrix}0 & -4 \\\\ 2 & -6\\end{bmatrix}`$ look like in the basis $`(2, 1)`$ and $`(1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}-2 & 0 \\\\ 0 & -4\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-4 & -4 \\\\ -2 & -4\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}0 & -4 \\\\ -2 & 0\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}0 & 2 \\\\ -4 & -6\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(2, 1)`$ goes to $`(-4, -2)`$, and $`(1, 1)`$ to $`(-4, -4)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-same-c-78dec714",
+      "type": "multiple-choice",
+      "prompt": "What does the machine $`\\begin{bmatrix}-7 & -14 \\\\ 4 & 9\\end{bmatrix}`$ look like in the basis $`(2, -1)`$ and $`(-1, 1)`$? Answer with [[a, b], [c, d]], row by row.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\begin{bmatrix}0 & -7 \\\\ -1 & 5\\end{bmatrix}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\begin{bmatrix}-7 & 4 \\\\ -14 & 9\\end{bmatrix}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\begin{bmatrix}-1 & -2 \\\\ -2 & 3\\end{bmatrix}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\begin{bmatrix}-2 & 3 \\\\ -1 & -2\\end{bmatrix}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "$`(2, -1)`$ goes to $`(0, -1)`$, and $`(-1, 1)`$ to $`(-7, 5)`$. Their coordinates in the basis are the columns."
+    },
+    {
+      "id": "bas-trace-t-9e385a62",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}-3 & 1 \\\\ -14 & 6\\end{bmatrix}`$ and $`\\begin{bmatrix}-1 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-3 + 6 = 3`$, and $`3 - (-1) = 4`$."
+    },
+    {
+      "id": "bas-trace-t-3c6fd413",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}-3 & 1 \\\\ 5 & 1\\end{bmatrix}`$ and $`\\begin{bmatrix}-4 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-3 + 1 = -2`$, and $`-2 - (-4) = 2`$."
+    },
+    {
+      "id": "bas-trace-t-daa74dc4",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}-4 & -2 \\\\ -1 & -5\\end{bmatrix}`$ and $`\\begin{bmatrix}-6 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-4 + (-5) = -9`$, and $`-9 - (-6) = -3`$."
+    },
+    {
+      "id": "bas-trace-t-78dec775",
+      "type": "command",
+      "prompt": "$`\\begin{bmatrix}-2 & -2 \\\\ 0 & 2\\end{bmatrix}`$ and $`\\begin{bmatrix}2 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-2 + 2 = 0`$, and $`0 - 2 = -2`$."
+    },
+    {
+      "id": "bas-trace-c-9e385a62",
+      "type": "multiple-choice",
+      "prompt": "$`\\begin{bmatrix}-3 & 1 \\\\ -14 & 6\\end{bmatrix}`$ and $`\\begin{bmatrix}-1 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-3 + 6 = 3`$, and $`3 - (-1) = 4`$."
+    },
+    {
+      "id": "bas-trace-c-3c6fd413",
+      "type": "multiple-choice",
+      "prompt": "$`\\begin{bmatrix}-3 & 1 \\\\ 5 & 1\\end{bmatrix}`$ and $`\\begin{bmatrix}-4 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-3 + 1 = -2`$, and $`-2 - (-4) = 2`$."
+    },
+    {
+      "id": "bas-trace-c-daa74dc4",
+      "type": "multiple-choice",
+      "prompt": "$`\\begin{bmatrix}-4 & -2 \\\\ -1 & -5\\end{bmatrix}`$ and $`\\begin{bmatrix}-6 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-4 + (-5) = -9`$, and $`-9 - (-6) = -3`$."
+    },
+    {
+      "id": "bas-trace-c-78dec775",
+      "type": "multiple-choice",
+      "prompt": "$`\\begin{bmatrix}-2 & -2 \\\\ 0 & 2\\end{bmatrix}`$ and $`\\begin{bmatrix}2 & 0 \\\\ 0 & k\\end{bmatrix}`$ are the same machine in two different bases. What's $`k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Your own directions",
+      "difficulty": "intermediate",
+      "explanation": "The sum of the diagonal stays the same in every basis: $`-2 + 2 = 0`$, and $`0 - 2 = -2`$."
+    },
+    {
+      "id": "bas-powers-t-9e385ac3",
+      "type": "command",
+      "prompt": "A machine stretches $`(1, 1)`$ by 3 and $`(1, 2)`$ by 5. What does it make of $`(4, 7) = 1 \\cdot (1, 1) + 3 \\cdot (1, 2)`$ if you use it 3 times in a row? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(402, 777)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`1 \\cdot 3^3 \\cdot (1, 1) + 3 \\cdot 5^3 \\cdot (1, 2)`$."
+    },
+    {
+      "id": "bas-powers-t-3c6fd474",
+      "type": "command",
+      "prompt": "A machine stretches $`(1, -1)`$ by 2 and $`(0, 1)`$ by 0. What does it make of $`(2, -3) = 2 \\cdot (1, -1) - (0, 1)`$ if you use it 2 times in a row? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(8, -8)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`2 \\cdot 2^2 \\cdot (1, -1) - 0^2 \\cdot (0, 1)`$."
+    },
+    {
+      "id": "bas-powers-t-daa74e25",
+      "type": "command",
+      "prompt": "A machine stretches $`(2, 1)`$ by 2 and $`(1, 1)`$ by 1. What does it make of $`(1, 0) = 1 \\cdot (2, 1) - (1, 1)`$ if you use it 3 times in a row? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(15, 7)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`1 \\cdot 2^3 \\cdot (2, 1) - 1^3 \\cdot (1, 1)`$."
+    },
+    {
+      "id": "bas-powers-t-78dec7d6",
+      "type": "command",
+      "prompt": "A machine stretches $`(2, 3)`$ by 2 and $`(1, 2)`$ by 1. What does it make of $`(0, 1) = -1 \\cdot (2, 3) + 2 \\cdot (1, 2)`$ if you use it 4 times in a row? Answer as (a, b).",
+      "shell": "answer>",
+      "accept": [
+        "(-30, -44)"
+      ],
+      "match": "math",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`-1 \\cdot 2^4 \\cdot (2, 3) + 2 \\cdot 1^4 \\cdot (1, 2)`$."
+    },
+    {
+      "id": "bas-powers-c-9e385ac3",
+      "type": "multiple-choice",
+      "prompt": "A machine stretches $`(1, 1)`$ by 3 and $`(1, 2)`$ by 5. What does it make of $`(4, 7) = 1 \\cdot (1, 1) + 3 \\cdot (1, 2)`$ if you use it 3 times in a row? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(54, 99)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(108, 189)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(18, 33)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(402, 777)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`1 \\cdot 3^3 \\cdot (1, 1) + 3 \\cdot 5^3 \\cdot (1, 2)`$."
+    },
+    {
+      "id": "bas-powers-c-3c6fd474",
+      "type": "multiple-choice",
+      "prompt": "A machine stretches $`(1, -1)`$ by 2 and $`(0, 1)`$ by 0. What does it make of $`(2, -3) = 2 \\cdot (1, -1) - (0, 1)`$ if you use it 2 times in a row? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, -4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(8, -12)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8, -7)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`2 \\cdot 2^2 \\cdot (1, -1) - 0^2 \\cdot (0, 1)`$."
+    },
+    {
+      "id": "bas-powers-c-daa74e25",
+      "type": "multiple-choice",
+      "prompt": "A machine stretches $`(2, 1)`$ by 2 and $`(1, 1)`$ by 1. What does it make of $`(1, 0) = 1 \\cdot (2, 1) - (1, 1)`$ if you use it 3 times in a row? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, 3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(15, 7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8, 0)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`1 \\cdot 2^3 \\cdot (2, 1) - 1^3 \\cdot (1, 1)`$."
+    },
+    {
+      "id": "bas-powers-c-78dec7d6",
+      "type": "multiple-choice",
+      "prompt": "A machine stretches $`(2, 3)`$ by 2 and $`(1, 2)`$ by 1. What does it make of $`(0, 1) = -1 \\cdot (2, 3) + 2 \\cdot (1, 2)`$ if you use it 4 times in a row? Answer as (a, b).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 16)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-8, -8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2, -2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-30, -44)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Your own directions",
+      "difficulty": "advanced",
+      "explanation": "Each part goes its own way: $`-1 \\cdot 2^4 \\cdot (2, 3) + 2 \\cdot 1^4 \\cdot (1, 2)`$."
+    },
+    {
+      "id": "bas-numbers-t-9e385b24",
+      "type": "command",
+      "prompt": "What are the coordinates of $`-6x^3 + 3x^2 - 2`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(-2, 0, 3, -6)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. $`x`$ is missing, so there's a 0."
+    },
+    {
+      "id": "bas-numbers-t-3c6fd4d5",
+      "type": "command",
+      "prompt": "What are the coordinates of $`x + 7x^3 + 7x^2`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(0, 1, 7, 7)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. The plain number is missing, so there's a 0."
+    },
+    {
+      "id": "bas-numbers-t-daa74e86",
+      "type": "command",
+      "prompt": "What are the coordinates of $`x^3 - 3 + 5x^2`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(-3, 0, 5, 1)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. $`x`$ is missing, so there's a 0."
+    },
+    {
+      "id": "bas-numbers-t-78dec837",
+      "type": "command",
+      "prompt": "What are the coordinates of $`3x^3 - 8x^2 + 4`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 0, -8, 3)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. $`x`$ is missing, so there's a 0."
+    },
+    {
+      "id": "bas-numbers-c-9e385b24",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`-6x^3 + 3x^2 - 2`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-6, 3, -2, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-2, 0, 3, -6)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-2, 3, -6, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, 3, 0, -2)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. $`x`$ is missing, so there's a 0."
+    },
+    {
+      "id": "bas-numbers-c-3c6fd4d5",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`x + 7x^3 + 7x^2`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 1, 7, 7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 7, 7, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(7, 7, 1, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 1, 7, 8)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. The plain number is missing, so there's a 0."
+    },
+    {
+      "id": "bas-numbers-c-daa74e86",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`x^3 - 3 + 5x^2`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, 5, 1, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3, 0, 5, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 5, 0, -3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, -3, 5, 0)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. $`x`$ is missing, so there's a 0."
+    },
+    {
+      "id": "bas-numbers-c-78dec837",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`3x^3 - 8x^2 + 4`$ in the basis $`1, x, x^2, x^3`$? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, 0, -8, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(3, -8, 0, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3, -8, 4, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, -8, 3, 0)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "Take the numbers in front of 1, $`x`$, $`x^2`$ and $`x^3`$, one after the other. $`x`$ is missing, so there's a 0."
+    },
+    {
+      "id": "bas-near-t-9e385b85",
+      "type": "command",
+      "prompt": "What are the coordinates of $`2x^2 + 4x`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(6, 8, 2)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is 6, the slope there is 8, and the number in front of the square stays 2."
+    },
+    {
+      "id": "bas-near-t-3c6fd536",
+      "type": "command",
+      "prompt": "What are the coordinates of $`-x^2 - 3x - 1`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-5, -5, -1)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is -5, the slope there is -5, and the number in front of the square stays -1."
+    },
+    {
+      "id": "bas-near-t-daa74ee7",
+      "type": "command",
+      "prompt": "What are the coordinates of $`-3x^2 + 2x - 5`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, -4, -3)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is -6, the slope there is -4, and the number in front of the square stays -3."
+    },
+    {
+      "id": "bas-near-t-78dec898",
+      "type": "command",
+      "prompt": "What are the coordinates of $`4x^2 - 3`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "shell": "answer>",
+      "accept": [
+        "(1, 8, 4)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is 1, the slope there is 8, and the number in front of the square stays 4."
+    },
+    {
+      "id": "bas-near-c-9e385b85",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`2x^2 + 4x`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2, 8, 6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 8, 2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(6, 4, 2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 8, 2)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is 6, the slope there is 8, and the number in front of the square stays 2."
+    },
+    {
+      "id": "bas-near-c-3c6fd536",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`-x^2 - 3x - 1`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-5, -5, -1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-1, -5, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-1, -5, -5)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1, -3, -1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is -5, the slope there is -5, and the number in front of the square stays -1."
+    },
+    {
+      "id": "bas-near-c-daa74ee7",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`-3x^2 + 2x - 5`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-5, 2, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-6, 2, -3)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3, -4, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, -4, -3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is -6, the slope there is -4, and the number in front of the square stays -3."
+    },
+    {
+      "id": "bas-near-c-78dec898",
+      "type": "multiple-choice",
+      "prompt": "What are the coordinates of $`4x^2 - 3`$ in the basis $`1, x - 1, (x - 1)^2`$? Answer as (a, b, c).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, 0, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-3, 8, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1, 8, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 8, 1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The value at $`x = 1`$ is 1, the slope there is 8, and the number in front of the square stays 4."
+    },
+    {
+      "id": "bas-slope-t-9e385be6",
+      "type": "command",
+      "prompt": "A polynomial has the coordinates $`(-2, 4, 2, -3)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 4, -9, 0)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-slope-t-3c6fd597",
+      "type": "command",
+      "prompt": "A polynomial has the coordinates $`(-1, 4, 5, 6)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(4, 10, 18, 0)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-slope-t-daa74f48",
+      "type": "command",
+      "prompt": "A polynomial has the coordinates $`(-3, -4, 6, 3)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, 12, 9, 0)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-slope-t-78dec8f9",
+      "type": "command",
+      "prompt": "A polynomial has the coordinates $`(-6, 6, 5, -6)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "shell": "answer>",
+      "accept": [
+        "(6, 10, -18, 0)"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-slope-c-9e385be6",
+      "type": "multiple-choice",
+      "prompt": "A polynomial has the coordinates $`(-2, 4, 2, -3)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, -2, 4, 2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 4, 4, -9)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 4, -9, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-2, 8, 6, -12)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-slope-c-3c6fd597",
+      "type": "multiple-choice",
+      "prompt": "A polynomial has the coordinates $`(-1, 4, 5, 6)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 4, 10, 18)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 10, 18, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 5, 6, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, -1, 4, 5)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-slope-c-daa74f48",
+      "type": "multiple-choice",
+      "prompt": "A polynomial has the coordinates $`(-3, -4, 6, 3)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, -3, -4, 6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-4, 12, 9, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-3, -8, 18, 12)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, -4, 12, 9)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-slope-c-78dec8f9",
+      "type": "multiple-choice",
+      "prompt": "A polynomial has the coordinates $`(-6, 6, 5, -6)`$ in the basis $`1, x, x^2, x^3`$. What are the coordinates of its derivative? Answer as (a, b, c, d).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, -6, 6, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(6, 5, -6, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-6, 12, 15, -24)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6, 10, -18, 0)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ becomes 1, $`x^2`$ becomes $`2x`$ and $`x^3`$ becomes $`3x^2`$. The plain number is lost."
+    },
+    {
+      "id": "bas-parabola-t-9e385c47",
+      "type": "command",
+      "prompt": "A parabola goes through $`(0, 5)`$, $`(1, 7)`$ and $`(2, 17)`$. What's the number in front of $`x^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are 2 and 10. They change by 8, and that's twice the number."
+    },
+    {
+      "id": "bas-parabola-t-3c6fd5f8",
+      "type": "command",
+      "prompt": "A parabola goes through $`(0, -2)`$, $`(1, 4)`$ and $`(2, 14)`$. What's the number in front of $`x^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are 6 and 10. They change by 4, and that's twice the number."
+    },
+    {
+      "id": "bas-parabola-t-daa74fa9",
+      "type": "command",
+      "prompt": "A parabola goes through $`(0, -2)`$, $`(1, -7)`$ and $`(2, -20)`$. What's the number in front of $`x^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are -5 and -13. They change by -8, and that's twice the number."
+    },
+    {
+      "id": "bas-parabola-t-78dec95a",
+      "type": "command",
+      "prompt": "A parabola goes through $`(0, 5)`$, $`(1, 8)`$ and $`(2, 9)`$. What's the number in front of $`x^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are 3 and 1. They change by -2, and that's twice the number."
+    },
+    {
+      "id": "bas-parabola-c-9e385c47",
+      "type": "multiple-choice",
+      "prompt": "A parabola goes through $`(0, 5)`$, $`(1, 7)`$ and $`(2, 17)`$. What's the number in front of $`x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are 2 and 10. They change by 8, and that's twice the number."
+    },
+    {
+      "id": "bas-parabola-c-3c6fd5f8",
+      "type": "multiple-choice",
+      "prompt": "A parabola goes through $`(0, -2)`$, $`(1, 4)`$ and $`(2, 14)`$. What's the number in front of $`x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are 6 and 10. They change by 4, and that's twice the number."
+    },
+    {
+      "id": "bas-parabola-c-daa74fa9",
+      "type": "multiple-choice",
+      "prompt": "A parabola goes through $`(0, -2)`$, $`(1, -7)`$ and $`(2, -20)`$. What's the number in front of $`x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are -5 and -13. They change by -8, and that's twice the number."
+    },
+    {
+      "id": "bas-parabola-c-78dec95a",
+      "type": "multiple-choice",
+      "prompt": "A parabola goes through $`(0, 5)`$, $`(1, 8)`$ and $`(2, 9)`$. What's the number in front of $`x^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The steps from height to height are 3 and 1. They change by -2, and that's twice the number."
+    },
+    {
+      "id": "bas-secret-t-9e385ca8",
+      "type": "command",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(3, 31)`$ and $`(5, 19)`$ of the line. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "49"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{12}{2} = -6`$, so $`b = 31 - (-6) \\cdot 3 = 49`$."
+    },
+    {
+      "id": "bas-secret-t-3c6fd659",
+      "type": "command",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(4, 46)`$ and $`(7, 34)`$ of the line. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "62"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{12}{3} = -4`$, so $`b = 46 - (-4) \\cdot 4 = 62`$."
+    },
+    {
+      "id": "bas-secret-t-daa7500a",
+      "type": "command",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(1, 83)`$ and $`(5, 75)`$ of the line. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "85"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{8}{4} = -2`$, so $`b = 83 - (-2) \\cdot 1 = 85`$."
+    },
+    {
+      "id": "bas-secret-t-78dec9bb",
+      "type": "command",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(1, 55)`$ and $`(3, 39)`$ of the line. What's the secret?",
+      "shell": "answer>",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{16}{2} = -8`$, so $`b = 55 - (-8) \\cdot 1 = 63`$."
+    },
+    {
+      "id": "bas-secret-c-9e385ca8",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(3, 31)`$ and $`(5, 19)`$ of the line. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{12}{2} = -6`$, so $`b = 31 - (-6) \\cdot 3 = 49`$."
+    },
+    {
+      "id": "bas-secret-c-3c6fd659",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(4, 46)`$ and $`(7, 34)`$ of the line. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`62`$"
+        },
+        {
+          "id": "B",
+          "text": "$`34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{12}{3} = -4`$, so $`b = 46 - (-4) \\cdot 4 = 62`$."
+    },
+    {
+      "id": "bas-secret-c-daa7500a",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(1, 83)`$ and $`(5, 75)`$ of the line. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`83`$"
+        },
+        {
+          "id": "B",
+          "text": "$`95`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`85`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{8}{4} = -2`$, so $`b = 83 - (-2) \\cdot 1 = 85`$."
+    },
+    {
+      "id": "bas-secret-c-78dec9bb",
+      "type": "multiple-choice",
+      "prompt": "A secret is the height of a line at $`x = 0`$. Two people know the points $`(1, 55)`$ and $`(3, 39)`$ of the line. What's the secret?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`39`$"
+        },
+        {
+          "id": "B",
+          "text": "$`63`$"
+        },
+        {
+          "id": "C",
+          "text": "$`55`$"
+        },
+        {
+          "id": "D",
+          "text": "$`73`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`-\\frac{16}{2} = -8`$, so $`b = 55 - (-8) \\cdot 1 = 63`$."
+    },
+    {
+      "id": "bas-magic-t-9e385d09",
+      "type": "command",
+      "prompt": "A 3 × 3 magic square has 7 in the middle and -1 in the top left corner. What's in the bottom right corner?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so 21. The diagonal needs $`21 - 7 - (-1) = 15`$."
+    },
+    {
+      "id": "bas-magic-t-3c6fd6ba",
+      "type": "command",
+      "prompt": "A 3 × 3 magic square has 14 in the middle and 19 in the top left corner. What's in the bottom right corner?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so 42. The diagonal needs $`42 - 14 - 19 = 9`$."
+    },
+    {
+      "id": "bas-magic-t-daa7506b",
+      "type": "command",
+      "prompt": "A 3 × 3 magic square starts with 6 and -12 in the top row, and it has -2 in the middle. What's in the top right corner?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so -6. The row needs $`-6 - 6 - (-12) = 0`$."
+    },
+    {
+      "id": "bas-magic-t-78deca1c",
+      "type": "command",
+      "prompt": "A 3 × 3 magic square has 10 in the middle and 6 in the top left corner. What's in the bottom right corner?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so 30. The diagonal needs $`30 - 10 - 6 = 14`$."
+    },
+    {
+      "id": "bas-magic-c-9e385d09",
+      "type": "multiple-choice",
+      "prompt": "A 3 × 3 magic square has 7 in the middle and -1 in the top left corner. What's in the bottom right corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so 21. The diagonal needs $`21 - 7 - (-1) = 15`$."
+    },
+    {
+      "id": "bas-magic-c-3c6fd6ba",
+      "type": "multiple-choice",
+      "prompt": "A 3 × 3 magic square has 14 in the middle and 19 in the top left corner. What's in the bottom right corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so 42. The diagonal needs $`42 - 14 - 19 = 9`$."
+    },
+    {
+      "id": "bas-magic-c-daa7506b",
+      "type": "multiple-choice",
+      "prompt": "A 3 × 3 magic square starts with 6 and -12 in the top row, and it has -2 in the middle. What's in the top right corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so -6. The row needs $`-6 - 6 - (-12) = 0`$."
+    },
+    {
+      "id": "bas-magic-c-78deca1c",
+      "type": "multiple-choice",
+      "prompt": "A 3 × 3 magic square has 10 in the middle and 6 in the top left corner. What's in the bottom right corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "The sum is three times the middle, so 30. The diagonal needs $`30 - 10 - 6 = 14`$."
+    },
+    {
+      "id": "bas-heal-t-9e385d6a",
+      "type": "command",
+      "prompt": "Seven digits arrive: **1100111**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 1, 1 and 1, and in binary, 111 is 7."
+    },
+    {
+      "id": "bas-heal-t-3c6fd71b",
+      "type": "command",
+      "prompt": "Seven digits arrive: **1011100**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 0, 1 and 1, and in binary, 011 is 3."
+    },
+    {
+      "id": "bas-heal-t-daa750cc",
+      "type": "command",
+      "prompt": "Seven digits arrive: **0001011**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 1, 0 and 1, and in binary, 101 is 5."
+    },
+    {
+      "id": "bas-heal-t-78deca7d",
+      "type": "command",
+      "prompt": "Seven digits arrive: **1000100**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 1, 0 and 0, and in binary, 100 is 4."
+    },
+    {
+      "id": "bas-heal-c-9e385d6a",
+      "type": "multiple-choice",
+      "prompt": "Seven digits arrive: **1100111**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 1, 1 and 1, and in binary, 111 is 7."
+    },
+    {
+      "id": "bas-heal-c-3c6fd71b",
+      "type": "multiple-choice",
+      "prompt": "Seven digits arrive: **1011100**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 0, 1 and 1, and in binary, 011 is 3."
+    },
+    {
+      "id": "bas-heal-c-daa750cc",
+      "type": "multiple-choice",
+      "prompt": "Seven digits arrive: **0001011**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 1, 0 and 1, and in binary, 101 is 5."
+    },
+    {
+      "id": "bas-heal-c-78deca7d",
+      "type": "multiple-choice",
+      "prompt": "Seven digits arrive: **1000100**. In a code word, the number of ones is even at the places 4, 5, 6, 7, at the places 2, 3, 6, 7 and at the places 1, 3, 5, 7. One digit has flipped. At which place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Functions, squares and codes",
+      "difficulty": "advanced",
+      "explanation": "The remainders of the three counts are 1, 0 and 0, and in binary, 100 is 4."
+    },
+    {
+      "id": "bas-thin-t-9e385dcb",
+      "type": "command",
+      "prompt": "A table has 800 rows, 300 columns and the rank 30. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "shell": "answer>",
+      "accept": [
+        "33000"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`800 \\cdot 30`$ numbers, and $`R`$ has $`30 \\cdot 300`$."
+    },
+    {
+      "id": "bas-thin-t-3c6fd77c",
+      "type": "command",
+      "prompt": "A table has 200 rows, 600 columns and the rank 25. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "shell": "answer>",
+      "accept": [
+        "20000"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`200 \\cdot 25`$ numbers, and $`R`$ has $`25 \\cdot 600`$."
+    },
+    {
+      "id": "bas-thin-t-daa7512d",
+      "type": "command",
+      "prompt": "A table has 500 rows, 800 columns and the rank 5. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "shell": "answer>",
+      "accept": [
+        "6500"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`500 \\cdot 5`$ numbers, and $`R`$ has $`5 \\cdot 800`$."
+    },
+    {
+      "id": "bas-thin-t-78decade",
+      "type": "command",
+      "prompt": "A table has 500 rows, 600 columns and the rank 5. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "shell": "answer>",
+      "accept": [
+        "5500"
+      ],
+      "match": "math",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`500 \\cdot 5`$ numbers, and $`R`$ has $`5 \\cdot 600`$."
+    },
+    {
+      "id": "bas-thin-c-9e385dcb",
+      "type": "multiple-choice",
+      "prompt": "A table has 800 rows, 300 columns and the rank 30. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`240000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`33000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9000`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`800 \\cdot 30`$ numbers, and $`R`$ has $`30 \\cdot 300`$."
+    },
+    {
+      "id": "bas-thin-c-3c6fd77c",
+      "type": "multiple-choice",
+      "prompt": "A table has 200 rows, 600 columns and the rank 25. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3000000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`825`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`200 \\cdot 25`$ numbers, and $`R`$ has $`25 \\cdot 600`$."
+    },
+    {
+      "id": "bas-thin-c-daa7512d",
+      "type": "multiple-choice",
+      "prompt": "A table has 500 rows, 800 columns and the rank 5. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1305`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2000000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6500`$"
+        },
+        {
+          "id": "D",
+          "text": "$`400000`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`500 \\cdot 5`$ numbers, and $`R`$ has $`5 \\cdot 800`$."
+    },
+    {
+      "id": "bas-thin-c-78decade",
+      "type": "multiple-choice",
+      "prompt": "A table has 500 rows, 600 columns and the rank 5. You write it as $`CR`$, with the needed columns in $`C`$. How many numbers do $`C`$ and $`R`$ have together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5500`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1500000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`300000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2500`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Functions, squares and codes",
+      "difficulty": "entry",
+      "explanation": "$`C`$ has $`500 \\cdot 5`$ numbers, and $`R`$ has $`5 \\cdot 600`$."
+    },
+    {
+      "id": "angle-letter-t-9e385e2c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 10) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 12"
@@ -91943,59 +96583,59 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 44`$. Add $`44`$ to both sides: $`48 = 4x`$. So $`x = 12`$."
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
     },
     {
-      "id": "angle-letter-t-3c6fcce0",
+      "id": "angle-letter-t-3c6fd7dd",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 91) + (4x + 19) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 7x - 27`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "x = 11"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 110 = 180`$. Subtract $`110`$ from both sides: $`5x = 70`$. Then divide by $`5`$: $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 3x - 27`$. Add $`27`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
     },
     {
-      "id": "angle-letter-t-daa74691",
+      "id": "angle-letter-t-daa7518e",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 40) + (4x + 15) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 85) + (4x + 20) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "x = 15"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
+      "explanation": "Add like terms: $`5x + 105 = 180`$. Subtract $`105`$ from both sides: $`5x = 75`$. Then divide by $`5`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-t-78dec042",
+      "id": "angle-letter-t-78decb3f",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 126) + (4x + 4) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 111) + (3x + 9) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "x = 15"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
     },
     {
-      "id": "angle-letter-c-9e38532f",
+      "id": "angle-letter-c-9e385e2c",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 4 = 8x - 44`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 134) + (2x + 10) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 13`$"
+          "text": "$`x = 12`$"
         },
         {
           "id": "B",
-          "text": "$`x = 12`$"
+          "text": "$`x = 60`$"
         },
         {
           "id": "C",
@@ -92003,94 +96643,94 @@
         },
         {
           "id": "D",
-          "text": "$`x = \\frac{55}{3}`$"
+          "text": "$`x = 13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 144 = 180`$. Subtract $`144`$ from both sides: $`3x = 36`$. Then divide by $`3`$: $`x = 12`$."
+    },
+    {
+      "id": "angle-letter-c-3c6fd7dd",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 6 = 7x - 27`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\frac{201}{11}`$"
         }
       ],
       "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`4 = 4x - 44`$. Add $`44`$ to both sides: $`48 = 4x`$. So $`x = 12`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`6 = 3x - 27`$. Add $`27`$ to both sides: $`33 = 3x`$. So $`x = 11`$."
     },
     {
-      "id": "angle-letter-c-3c6fcce0",
+      "id": "angle-letter-c-daa7518e",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 91) + (4x + 19) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 85) + (4x + 20) = 180`$",
       "choices": [
         {
           "id": "A",
+          "text": "$`x = -3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 105 = 180`$. Subtract $`105`$ from both sides: $`5x = 75`$. Then divide by $`5`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-c-78decb3f",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 111) + (3x + 9) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "B",
           "text": "$`x = 14`$"
         },
         {
-          "id": "B",
-          "text": "$`x = 36`$"
-        },
-        {
           "id": "C",
-          "text": "$`x = 16`$"
+          "text": "$`x = -\\frac{15}{2}`$"
         },
         {
           "id": "D",
-          "text": "$`x = 13`$"
+          "text": "$`x = 24`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 110 = 180`$. Subtract $`110`$ from both sides: $`5x = 70`$. Then divide by $`5`$: $`x = 14`$."
-    },
-    {
-      "id": "angle-letter-c-daa74691",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 40) + (4x + 15) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 7`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 27`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 36`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 25`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 55 = 180`$. Subtract $`55`$ from both sides: $`5x = 125`$. Then divide by $`5`$: $`x = 25`$."
-    },
-    {
-      "id": "angle-letter-c-78dec042",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 126) + (4x + 4) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 9`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 11`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 36`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 130 = 180`$. Subtract $`130`$ from both sides: $`5x = 50`$. Then divide by $`5`$: $`x = 10`$."
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
     }
   ],
   "runs": [

@@ -3663,7 +3663,284 @@
       "result": {
         "typed": "\\operatorname{nullspace}\\left(\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}\\right)",
         "text": "[[-2, 1]]",
-        "tex": "\\begin{bmatrix}-2 & 1\\end{bmatrix}"
+        "tex": "\\begin{bmatrix}-2 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2], [2, 4]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 2 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2], [0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "There's no leading 1 in column 2, so its letter is free."
+          },
+          {
+            "say": "Set one free letter to 1 and the others to 0, and read off the rest. Do this for each free letter.",
+            "text": "[[-2, 1]]",
+            "tex": "\\begin{bmatrix}-2 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nullity([[1, 2, 3], [2, 4, 6]])",
+      "result": {
+        "typed": "\\operatorname{nullity}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 3], [2, 4, 6]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 3], [0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "1 row is left that isn't all zeros."
+          },
+          {
+            "say": "Take the rank away from the number of columns.",
+            "text": "3 - 1 = 2",
+            "tex": "3 - 1 = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "colspace([[1, 2, 0], [2, 4, 1]])",
+      "result": {
+        "typed": "\\operatorname{colspace}\\left(\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}\\right)",
+        "text": "[[1, 2], [0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 0], [2, 4, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 3. Take these from the matrix at the start.",
+            "text": "[[1, 2], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rowspace([[1, 2, 0], [2, 4, 1]])",
+      "result": {
+        "typed": "\\operatorname{rowspace}\\left(\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}\\right)",
+        "text": "[[1, 2, 0], [0, 0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 0], [2, 4, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Row moves don't change what the rows can reach. So take the rows that aren't all zeros.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "basis([1, 2], [2, 4], [0, 1])",
+      "result": {
+        "typed": "\\operatorname{basis}\\left(\\left[1, 2\\right], \\left[2, 4\\right], \\left[0, 1\\right]\\right)",
+        "text": "[[1, 2], [0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the vectors as columns.",
+            "text": "[[1, 2, 0], [2, 4, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 3, so keep vectors 1 and 3.",
+            "text": "[[1, 2], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "You can leave out vector 2."
+      }
+    },
+    {
+      "line": "coords([7, 4], [[1, 2], [3, 0]])",
+      "result": {
+        "typed": "\\operatorname{coords}\\left(\\left[7, 4\\right], \\begin{bmatrix}1 & 2 \\\\ 3 & 0\\end{bmatrix}\\right)",
+        "text": "[2, 5/3]",
+        "tex": "\\left[2, \\frac{5}{3}\\right]",
+        "decimal": "2, 1.666666667",
+        "steps": [
+          {
+            "say": "Write the vectors as columns, and the goal as the last one. Each row is an equation for the numbers that you look for.",
+            "text": "[[1, 3, 7], [2, 0, 4]]",
+            "tex": "\\begin{bmatrix}1 & 3 & 7 \\\\ 2 & 0 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 3, 7], [0, -6, -10]]",
+            "tex": "\\begin{bmatrix}1 & 3 & 7 \\\\ 0 & -6 & -10\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -6.",
+            "text": "[[1, 3, 7], [0, 1, 5/3]]",
+            "tex": "\\begin{bmatrix}1 & 3 & 7 \\\\ 0 & 1 & \\frac{5}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 2 from row 1.",
+            "text": "[[1, 0, 2], [0, 1, 5/3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 2 \\\\ 0 & 1 & \\frac{5}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers.",
+            "text": "[2, 5/3]",
+            "tex": "\\left[2, \\frac{5}{3}\\right]"
+          }
+        ],
+        "note": "These numbers belong to the basis vectors, in the same order."
+      }
+    },
+    {
+      "line": "inbasis([[2, 1], [1, 2]], [[1, 1], [1, -1]])",
+      "result": {
+        "typed": "\\operatorname{inbasis}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}, \\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix}\\right)",
+        "text": "[[3, 0], [0, 1]]",
+        "tex": "\\begin{bmatrix}3 & 0 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the basis vectors as the columns of P. It translates from the new numbers to the usual ones.",
+            "text": "P = [[1, 1], [1, -1]]",
+            "tex": "P = \\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Then let the matrix work.",
+            "text": "[[3, 1], [3, -1]]",
+            "tex": "\\begin{bmatrix}3 & 1 \\\\ 3 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "This is the inverse of P. It translates back.",
+            "text": "[[1/2, 1/2], [1/2, -1/2]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{2} & \\frac{1}{2} \\\\ \\frac{1}{2} & -\\frac{1}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply it from the left.",
+            "text": "[[3, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}3 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cr([[1, 2, 3], [2, 4, 6]])",
+      "result": {
+        "typed": "\\operatorname{cr}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}\\right)",
+        "text": "[[[1], [2]], [[1, 2, 3]]]",
+        "tex": "\\left[\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}, \\begin{bmatrix}1 & 2 & 3\\end{bmatrix}\\right]",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 3], [2, 4, 6]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 3], [0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in column 1. Take these from the matrix at the start.",
+            "text": "[[1], [2]]",
+            "tex": "\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}"
+          },
+          {
+            "say": "The rows that aren't all zeros say how each column is mixed from them.",
+            "text": "[[1, 2, 3]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3\\end{bmatrix}"
+          }
+        ],
+        "note": "That's 5 numbers instead of 6."
+      }
+    },
+    {
+      "line": "interpolate([1, 2], [2, 5], [3, 10])",
+      "result": {
+        "typed": "\\operatorname{interpolate}\\left(\\left[1, 2\\right], \\left[2, 5\\right], \\left[3, 10\\right]\\right)",
+        "text": "x^2 + 1",
+        "tex": "x^{2} + 1",
+        "steps": [
+          {
+            "say": "Each point gives one equation. The columns stand for 1, x, x^2 and so on, and the last one is y.",
+            "text": "[[1, 1, 1, 2], [1, 2, 4, 5], [1, 3, 9, 10]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 2 \\\\ 1 & 2 & 4 & 5 \\\\ 1 & 3 & 9 & 10\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1, 1, 2], [0, 1, 3, 3], [1, 3, 9, 10]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 2 \\\\ 0 & 1 & 3 & 3 \\\\ 1 & 3 & 9 & 10\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 3.",
+            "text": "[[1, 1, 1, 2], [0, 1, 3, 3], [0, 2, 8, 8]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 2 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 2 & 8 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0, -2, -1], [0, 1, 3, 3], [0, 2, 8, 8]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & -1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 2 & 8 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 2 from row 3.",
+            "text": "[[1, 0, -2, -1], [0, 1, 3, 3], [0, 0, 2, 2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & -1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 0 & 2 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by 2.",
+            "text": "[[1, 0, -2, -1], [0, 1, 3, 3], [0, 0, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & -1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 0 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 2 times row 3 to row 1.",
+            "text": "[[1, 0, 0, 1], [0, 1, 3, 3], [0, 0, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 0 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers in front of 1, x, x^2 and so on.",
+            "text": "x^2 + 1",
+            "tex": "x^{2} + 1"
+          }
+        ]
       }
     },
     {
@@ -61774,6 +62051,918 @@
         "text": "0",
         "tex": "0",
         "note": "Every number in it is 0."
+      }
+    },
+    {
+      "line": "nullspace([[1, 2, 3], [2, 4, 6]])",
+      "result": {
+        "typed": "\\operatorname{nullspace}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}\\right)",
+        "text": "[[-2, 1, 0], [-3, 0, 1]]",
+        "tex": "\\begin{bmatrix}-2 & 1 & 0 \\\\ -3 & 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 3], [2, 4, 6]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 3], [0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "There's no leading 1 in columns 2 and 3, so their letters are free."
+          },
+          {
+            "say": "Set one free letter to 1 and the others to 0, and read off the rest. Do this for each free letter.",
+            "text": "[[-2, 1, 0], [-3, 0, 1]]",
+            "tex": "\\begin{bmatrix}-2 & 1 & 0 \\\\ -3 & 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nullspace([[1, a], [0, 0]])",
+      "result": {
+        "typed": "\\operatorname{nullspace}\\left(\\begin{bmatrix}1 & a \\\\ 0 & 0\\end{bmatrix}\\right)",
+        "text": "[[-a, 1]]",
+        "tex": "\\begin{bmatrix}-a & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, a], [0, 0]]",
+            "tex": "\\begin{bmatrix}1 & a \\\\ 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "There's no leading 1 in column 2, so its letter is free."
+          },
+          {
+            "say": "Set one free letter to 1 and the others to 0, and read off the rest. Do this for each free letter.",
+            "text": "[[-a, 1]]",
+            "tex": "\\begin{bmatrix}-a & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nullspace([[0, 0]])",
+      "result": {
+        "typed": "\\operatorname{nullspace}\\left(\\begin{bmatrix}0 & 0\\end{bmatrix}\\right)",
+        "text": "[[1, 0], [0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[0, 0]]",
+            "tex": "\\begin{bmatrix}0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "There's no leading 1 in columns 1 and 2, so their letters are free."
+          },
+          {
+            "say": "Set one free letter to 1 and the others to 0, and read off the rest. Do this for each free letter.",
+            "text": "[[1, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nullity([[1, 2, 3], [2, 4, 6]])",
+      "result": {
+        "typed": "\\operatorname{nullity}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 3], [2, 4, 6]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 3], [0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "1 row is left that isn't all zeros."
+          },
+          {
+            "say": "Take the rank away from the number of columns.",
+            "text": "3 - 1 = 2",
+            "tex": "3 - 1 = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nullity([[0, 0]])",
+      "result": {
+        "typed": "\\operatorname{nullity}\\left(\\begin{bmatrix}0 & 0\\end{bmatrix}\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Take the rank away from the number of columns.",
+            "text": "2 - 0 = 2",
+            "tex": "2 - 0 = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "nullity([[1, 0], [0, 1]])",
+      "result": {
+        "typed": "\\operatorname{nullity}\\left(\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "2 rows are left that aren't all zeros."
+          },
+          {
+            "say": "Take the rank away from the number of columns.",
+            "text": "2 - 2 = 0",
+            "tex": "2 - 2 = 0"
+          }
+        ]
+      }
+    },
+    {
+      "line": "colspace([[1, 2, 0], [2, 4, 1]])",
+      "result": {
+        "typed": "\\operatorname{colspace}\\left(\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}\\right)",
+        "text": "[[1, 2], [0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 0], [2, 4, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 3. Take these from the matrix at the start.",
+            "text": "[[1, 2], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "colspace([[0, 0]])",
+      "result": {
+        "typed": "\\operatorname{colspace}\\left(\\begin{bmatrix}0 & 0\\end{bmatrix}\\right)",
+        "text": "[]",
+        "tex": "\\left[\\right]",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[0, 0]]",
+            "tex": "\\begin{bmatrix}0 & 0\\end{bmatrix}"
+          }
+        ],
+        "note": "Only the zero vector can come out."
+      }
+    },
+    {
+      "line": "colspace([[a, 1], [0, 1]])",
+      "result": {
+        "typed": "\\operatorname{colspace}\\left(\\begin{bmatrix}a & 1 \\\\ 0 & 1\\end{bmatrix}\\right)",
+        "text": "[[a, 0], [1, 1]]",
+        "tex": "\\begin{bmatrix}a & 0 \\\\ 1 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[a, 1], [0, 1]]",
+            "tex": "\\begin{bmatrix}a & 1 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by a.",
+            "text": "[[1, 1/a], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{a} \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/a times row 2 from row 1.",
+            "text": "[[1, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 2. Take these from the matrix at the start.",
+            "text": "[[a, 0], [1, 1]]",
+            "tex": "\\begin{bmatrix}a & 0 \\\\ 1 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rowspace([[1, 2, 0], [2, 4, 1]])",
+      "result": {
+        "typed": "\\operatorname{rowspace}\\left(\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}\\right)",
+        "text": "[[1, 2, 0], [0, 0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 0], [2, 4, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Row moves don't change what the rows can reach. So take the rows that aren't all zeros.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rowspace([[0, 0]])",
+      "result": {
+        "typed": "\\operatorname{rowspace}\\left(\\begin{bmatrix}0 & 0\\end{bmatrix}\\right)",
+        "text": "[]",
+        "tex": "\\left[\\right]",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[0, 0]]",
+            "tex": "\\begin{bmatrix}0 & 0\\end{bmatrix}"
+          }
+        ],
+        "note": "All rows are zero."
+      }
+    },
+    {
+      "line": "rowspace([1, 2])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "That is not a matrix.",
+        "hint": "Write one as rows in brackets: [[1, 2], [3, 4]]."
+      }
+    },
+    {
+      "line": "basis([1, 2], [2, 4], [0, 1])",
+      "result": {
+        "typed": "\\operatorname{basis}\\left(\\left[1, 2\\right], \\left[2, 4\\right], \\left[0, 1\\right]\\right)",
+        "text": "[[1, 2], [0, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the vectors as columns.",
+            "text": "[[1, 2, 0], [2, 4, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 2 & 4 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 0], [0, 0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 0 \\\\ 0 & 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 3, so keep vectors 1 and 3.",
+            "text": "[[1, 2], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "You can leave out vector 2."
+      }
+    },
+    {
+      "line": "basis([[1, 1, 0], [0, 1, 1], [1, 2, 1], [1, 0, -1]])",
+      "result": {
+        "typed": "\\operatorname{basis}\\left(\\begin{bmatrix}1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 0 & -1\\end{bmatrix}\\right)",
+        "text": "[[1, 1, 0], [0, 1, 1]]",
+        "tex": "\\begin{bmatrix}1 & 1 & 0 \\\\ 0 & 1 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the vectors as columns.",
+            "text": "[[1, 0, 1, 1], [1, 1, 2, 0], [0, 1, 1, -1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 1 & 1 \\\\ 1 & 1 & 2 & 0 \\\\ 0 & 1 & 1 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 0, 1, 1], [0, 1, 1, -1], [0, 1, 1, -1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 1 & 1 \\\\ 0 & 1 & 1 & -1 \\\\ 0 & 1 & 1 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 3.",
+            "text": "[[1, 0, 1, 1], [0, 1, 1, -1], [0, 0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 1 & 1 \\\\ 0 & 1 & 1 & -1 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 2, so keep vectors 1 and 2.",
+            "text": "[[1, 1, 0], [0, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 0 \\\\ 0 & 1 & 1\\end{bmatrix}"
+          }
+        ],
+        "note": "You can leave out vectors 3 and 4."
+      }
+    },
+    {
+      "line": "basis([0, 0])",
+      "result": {
+        "typed": "\\operatorname{basis}\\left(\\left[0, 0\\right]\\right)",
+        "text": "[]",
+        "tex": "\\left[\\right]",
+        "steps": [
+          {
+            "say": "Write the vectors as columns.",
+            "text": "[[0], [0]]",
+            "tex": "\\begin{bmatrix}0 \\\\ 0\\end{bmatrix}"
+          }
+        ],
+        "note": "They're all zero, so their span is only the zero vector."
+      }
+    },
+    {
+      "line": "basis([a, 1])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works only with numbers, not with letters.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "basis([1, 2], [3])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Both need the same number of values, and yours have 2 and 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "coords([7, 4], [[1, 2], [3, 0]])",
+      "result": {
+        "typed": "\\operatorname{coords}\\left(\\left[7, 4\\right], \\begin{bmatrix}1 & 2 \\\\ 3 & 0\\end{bmatrix}\\right)",
+        "text": "[2, 5/3]",
+        "tex": "\\left[2, \\frac{5}{3}\\right]",
+        "decimal": "2, 1.666666667",
+        "steps": [
+          {
+            "say": "Write the vectors as columns, and the goal as the last one. Each row is an equation for the numbers that you look for.",
+            "text": "[[1, 3, 7], [2, 0, 4]]",
+            "tex": "\\begin{bmatrix}1 & 3 & 7 \\\\ 2 & 0 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 3, 7], [0, -6, -10]]",
+            "tex": "\\begin{bmatrix}1 & 3 & 7 \\\\ 0 & -6 & -10\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -6.",
+            "text": "[[1, 3, 7], [0, 1, 5/3]]",
+            "tex": "\\begin{bmatrix}1 & 3 & 7 \\\\ 0 & 1 & \\frac{5}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 2 from row 1.",
+            "text": "[[1, 0, 2], [0, 1, 5/3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 2 \\\\ 0 & 1 & \\frac{5}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers.",
+            "text": "[2, 5/3]",
+            "tex": "\\left[2, \\frac{5}{3}\\right]"
+          }
+        ],
+        "note": "These numbers belong to the basis vectors, in the same order."
+      }
+    },
+    {
+      "line": "coords([1, 2], [[1, 2], [2, 4]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "These vectors depend on each other, so they aren't a basis.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "coords([1, 2, 3], [[1, 0, 0]])",
+      "result": {
+        "typed": "\\operatorname{coords}\\left(\\left[1, 2, 3\\right], \\begin{bmatrix}1 & 0 & 0\\end{bmatrix}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Write the vectors as columns, and the goal as the last one. Each row is an equation for the numbers that you look for.",
+            "text": "[[1, 1], [0, 2], [0, 3]]",
+            "tex": "\\begin{bmatrix}1 & 1 \\\\ 0 & 2 \\\\ 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by 2.",
+            "text": "[[1, 1], [0, 1], [0, 3]]",
+            "tex": "\\begin{bmatrix}1 & 1 \\\\ 0 & 1 \\\\ 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0], [0, 1], [0, 3]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1 \\\\ 0 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 2 from row 3.",
+            "text": "[[1, 0], [0, 1], [0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1 \\\\ 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Row 2 says 0 = 1, and that is never true."
+          }
+        ],
+        "note": "No mix of these vectors gives the goal. It isn't in their span."
+      }
+    },
+    {
+      "line": "coords([1, 1/2], [[2, 1], [1, sqrt(2)]])",
+      "result": {
+        "typed": "\\operatorname{coords}\\left(\\left[1, \\frac{1}{2}\\right], \\begin{bmatrix}2 & 1 \\\\ 1 & \\sqrt{2}\\end{bmatrix}\\right)",
+        "text": "[1/2, 0]",
+        "tex": "\\left[\\frac{1}{2}, 0\\right]",
+        "decimal": "0.5, 0",
+        "steps": [
+          {
+            "say": "Write the vectors as columns, and the goal as the last one. Each row is an equation for the numbers that you look for.",
+            "text": "[[2, 1, 1], [1, sqrt(2), 1/2]]",
+            "tex": "\\begin{bmatrix}2 & 1 & 1 \\\\ 1 & \\sqrt{2} & \\frac{1}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 1 by 2.",
+            "text": "[[1, 1/2, 1/2], [1, sqrt(2), 1/2]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{2} & \\frac{1}{2} \\\\ 1 & \\sqrt{2} & \\frac{1}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1/2, 1/2], [0, sqrt(2) - 1/2, 0]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{2} & \\frac{1}{2} \\\\ 0 & \\sqrt{2} - \\frac{1}{2} & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by sqrt(2) - 1/2.",
+            "text": "[[1, 1/2, 1/2], [0, 1, 0]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{2} & \\frac{1}{2} \\\\ 0 & 1 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/2 times row 2 from row 1.",
+            "text": "[[1, 0, 1/2], [0, 1, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{1}{2} \\\\ 0 & 1 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers.",
+            "text": "[1/2, 0]",
+            "tex": "\\left[\\frac{1}{2}, 0\\right]"
+          }
+        ],
+        "note": "These numbers belong to the basis vectors, in the same order."
+      }
+    },
+    {
+      "line": "inbasis([[2, 1], [1, 2]], [[1, 1], [1, -1]])",
+      "result": {
+        "typed": "\\operatorname{inbasis}\\left(\\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}, \\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix}\\right)",
+        "text": "[[3, 0], [0, 1]]",
+        "tex": "\\begin{bmatrix}3 & 0 \\\\ 0 & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the basis vectors as the columns of P. It translates from the new numbers to the usual ones.",
+            "text": "P = [[1, 1], [1, -1]]",
+            "tex": "P = \\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Then let the matrix work.",
+            "text": "[[3, 1], [3, -1]]",
+            "tex": "\\begin{bmatrix}3 & 1 \\\\ 3 & -1\\end{bmatrix}"
+          },
+          {
+            "say": "This is the inverse of P. It translates back.",
+            "text": "[[1/2, 1/2], [1/2, -1/2]]",
+            "tex": "\\begin{bmatrix}\\frac{1}{2} & \\frac{1}{2} \\\\ \\frac{1}{2} & -\\frac{1}{2}\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply it from the left.",
+            "text": "[[3, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}3 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inbasis([[a, 1], [0, 2]], [[1, 1], [0, 1]])",
+      "result": {
+        "typed": "\\operatorname{inbasis}\\left(\\begin{bmatrix}a & 1 \\\\ 0 & 2\\end{bmatrix}, \\begin{bmatrix}1 & 1 \\\\ 0 & 1\\end{bmatrix}\\right)",
+        "text": "[[a + 1, 1], [1 - a, 1]]",
+        "tex": "\\begin{bmatrix}a + 1 & 1 \\\\ 1 - a & 1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Write the basis vectors as the columns of P. It translates from the new numbers to the usual ones.",
+            "text": "P = [[1, 0], [1, 1]]",
+            "tex": "P = \\begin{bmatrix}1 & 0 \\\\ 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Then let the matrix work.",
+            "text": "[[a + 1, 1], [2, 2]]",
+            "tex": "\\begin{bmatrix}a + 1 & 1 \\\\ 2 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "This is the inverse of P. It translates back.",
+            "text": "[[1, 0], [-1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ -1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Multiply it from the left.",
+            "text": "[[a + 1, 1], [1 - a, 1]]",
+            "tex": "\\begin{bmatrix}a + 1 & 1 \\\\ 1 - a & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inbasis([[2, 1], [1, 2]], [[1, 1, 0], [1, -1, 0]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The matrix has 2 columns, so the basis needs 2 vectors with 2 numbers each.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "inbasis([[2, 1], [1, 2]], [[1, 1], [2, 2]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "These vectors depend on each other, so they aren't a basis.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "inbasis([[1, 2]], [[1]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a square matrix, and yours is 1 by 2.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cr([[1, 2, 3], [2, 4, 6]])",
+      "result": {
+        "typed": "\\operatorname{cr}\\left(\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}\\right)",
+        "text": "[[[1], [2]], [[1, 2, 3]]]",
+        "tex": "\\left[\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}, \\begin{bmatrix}1 & 2 & 3\\end{bmatrix}\\right]",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 3], [2, 4, 6]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 2 & 4 & 6\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 3], [0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in column 1. Take these from the matrix at the start.",
+            "text": "[[1], [2]]",
+            "tex": "\\begin{bmatrix}1 \\\\ 2\\end{bmatrix}"
+          },
+          {
+            "say": "The rows that aren't all zeros say how each column is mixed from them.",
+            "text": "[[1, 2, 3]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3\\end{bmatrix}"
+          }
+        ],
+        "note": "That's 5 numbers instead of 6."
+      }
+    },
+    {
+      "line": "cr([[1, 2, 3, 4], [2, 4, 6, 8], [1, 1, 1, 1]])",
+      "result": {
+        "typed": "\\operatorname{cr}\\left(\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 2 & 4 & 6 & 8 \\\\ 1 & 1 & 1 & 1\\end{bmatrix}\\right)",
+        "text": "[[[1, 2], [2, 4], [1, 1]], [[1, 0, -1, -2], [0, 1, 2, 3]]]",
+        "tex": "\\left[\\begin{bmatrix}1 & 2 \\\\ 2 & 4 \\\\ 1 & 1\\end{bmatrix}, \\begin{bmatrix}1 & 0 & -1 & -2 \\\\ 0 & 1 & 2 & 3\\end{bmatrix}\\right]",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2, 3, 4], [2, 4, 6, 8], [1, 1, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 2 & 4 & 6 & 8 \\\\ 1 & 1 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 1 from row 2.",
+            "text": "[[1, 2, 3, 4], [0, 0, 0, 0], [1, 1, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 0 & 0 & 0 \\\\ 1 & 1 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 3.",
+            "text": "[[1, 2, 3, 4], [0, 0, 0, 0], [0, -1, -2, -3]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & -1 & -2 & -3\\end{bmatrix}"
+          },
+          {
+            "say": "Swap row 2 and row 3.",
+            "text": "[[1, 2, 3, 4], [0, -1, -2, -3], [0, 0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & -1 & -2 & -3 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -1.",
+            "text": "[[1, 2, 3, 4], [0, 1, 2, 3], [0, 0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 0 & 1 & 2 & 3 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 2 from row 1.",
+            "text": "[[1, 0, -1, -2], [0, 1, 2, 3], [0, 0, 0, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -1 & -2 \\\\ 0 & 1 & 2 & 3 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 2. Take these from the matrix at the start.",
+            "text": "[[1, 2], [2, 4], [1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 2 & 4 \\\\ 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The rows that aren't all zeros say how each column is mixed from them.",
+            "text": "[[1, 0, -1, -2], [0, 1, 2, 3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -1 & -2 \\\\ 0 & 1 & 2 & 3\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "cr([[0, 0]])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Every number in it is 0, so there's nothing to take apart.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cr([[1, 2], [3, 4]])",
+      "result": {
+        "typed": "\\operatorname{cr}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
+        "text": "[[[1, 2], [3, 4]], [[1, 0], [0, 1]]]",
+        "tex": "\\begin{bmatrix}\\left[1, 2\\right] & \\left[3, 4\\right] \\\\ \\left[1, 0\\right] & \\left[0, 1\\right]\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "This is the matrix.",
+            "text": "[[1, 2], [3, 4]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 1 from row 2.",
+            "text": "[[1, 2], [0, -2]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & -2\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -2.",
+            "text": "[[1, 2], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 2 from row 1.",
+            "text": "[[1, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The leading ones are in columns 1 and 2. Take these from the matrix at the start.",
+            "text": "[[1, 2], [3, 4]]",
+            "tex": "\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}"
+          },
+          {
+            "say": "The rows that aren't all zeros say how each column is mixed from them.",
+            "text": "[[1, 0], [0, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "interpolate([1, 2], [2, 5], [3, 10])",
+      "result": {
+        "typed": "\\operatorname{interpolate}\\left(\\left[1, 2\\right], \\left[2, 5\\right], \\left[3, 10\\right]\\right)",
+        "text": "x^2 + 1",
+        "tex": "x^{2} + 1",
+        "steps": [
+          {
+            "say": "Each point gives one equation. The columns stand for 1, x, x^2 and so on, and the last one is y.",
+            "text": "[[1, 1, 1, 2], [1, 2, 4, 5], [1, 3, 9, 10]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 2 \\\\ 1 & 2 & 4 & 5 \\\\ 1 & 3 & 9 & 10\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1, 1, 2], [0, 1, 3, 3], [1, 3, 9, 10]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 2 \\\\ 0 & 1 & 3 & 3 \\\\ 1 & 3 & 9 & 10\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 3.",
+            "text": "[[1, 1, 1, 2], [0, 1, 3, 3], [0, 2, 8, 8]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 2 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 2 & 8 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0, -2, -1], [0, 1, 3, 3], [0, 2, 8, 8]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & -1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 2 & 8 & 8\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 2 from row 3.",
+            "text": "[[1, 0, -2, -1], [0, 1, 3, 3], [0, 0, 2, 2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & -1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 0 & 2 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by 2.",
+            "text": "[[1, 0, -2, -1], [0, 1, 3, 3], [0, 0, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & -1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 0 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Add 2 times row 3 to row 1.",
+            "text": "[[1, 0, 0, 1], [0, 1, 3, 3], [0, 0, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & 3 & 3 \\\\ 0 & 0 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 1]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 1\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers in front of 1, x, x^2 and so on.",
+            "text": "x^2 + 1",
+            "tex": "x^{2} + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "interpolate([1, 1], [2, 2], [3, 3])",
+      "result": {
+        "typed": "\\operatorname{interpolate}\\left(\\left[1, 1\\right], \\left[2, 2\\right], \\left[3, 3\\right]\\right)",
+        "text": "x",
+        "tex": "x",
+        "steps": [
+          {
+            "say": "Each point gives one equation. The columns stand for 1, x, x^2 and so on, and the last one is y.",
+            "text": "[[1, 1, 1, 1], [1, 2, 4, 2], [1, 3, 9, 3]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 1 \\\\ 1 & 2 & 4 & 2 \\\\ 1 & 3 & 9 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1, 1, 1], [0, 1, 3, 1], [1, 3, 9, 3]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 1 \\\\ 1 & 3 & 9 & 3\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 3.",
+            "text": "[[1, 1, 1, 1], [0, 1, 3, 1], [0, 2, 8, 2]]",
+            "tex": "\\begin{bmatrix}1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 2 & 8 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 2 from row 1.",
+            "text": "[[1, 0, -2, 0], [0, 1, 3, 1], [0, 2, 8, 2]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & 0 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 2 & 8 & 2\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 2 times row 2 from row 3.",
+            "text": "[[1, 0, -2, 0], [0, 1, 3, 1], [0, 0, 2, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & 0 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & 2 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 3 by 2.",
+            "text": "[[1, 0, -2, 0], [0, 1, 3, 1], [0, 0, 1, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & -2 & 0 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & 1 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Add 2 times row 3 to row 1.",
+            "text": "[[1, 0, 0, 0], [0, 1, 3, 1], [0, 0, 1, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 0 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & 1 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 3 times row 3 from row 2.",
+            "text": "[[1, 0, 0, 0], [0, 1, 0, 1], [0, 0, 1, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 1 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers in front of 1, x, x^2 and so on.",
+            "text": "x",
+            "tex": "x"
+          }
+        ],
+        "note": "3 points would allow the degree 2, but a lower one is enough here."
+      }
+    },
+    {
+      "line": "interpolate([1/2, 1], [-1, 0])",
+      "result": {
+        "typed": "\\operatorname{interpolate}\\left(\\left[\\frac{1}{2}, 1\\right], \\left[-1, 0\\right]\\right)",
+        "text": "2x/3 + 2/3",
+        "tex": "\\frac{2x}{3} + \\frac{2}{3}",
+        "steps": [
+          {
+            "say": "Each point gives one equation. The columns stand for 1, x, x^2 and so on, and the last one is y.",
+            "text": "[[1, 1/2, 1], [1, -1, 0]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{2} & 1 \\\\ 1 & -1 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 1/2, 1], [0, -3/2, -1]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{2} & 1 \\\\ 0 & -\\frac{3}{2} & -1\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by -3/2.",
+            "text": "[[1, 1/2, 1], [0, 1, 2/3]]",
+            "tex": "\\begin{bmatrix}1 & \\frac{1}{2} & 1 \\\\ 0 & 1 & \\frac{2}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract 1/2 times row 2 from row 1.",
+            "text": "[[1, 0, 2/3], [0, 1, 2/3]]",
+            "tex": "\\begin{bmatrix}1 & 0 & \\frac{2}{3} \\\\ 0 & 1 & \\frac{2}{3}\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers in front of 1, x, x^2 and so on.",
+            "text": "2x/3 + 2/3",
+            "tex": "\\frac{2x}{3} + \\frac{2}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "interpolate([1, 1], [1, 2])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "Two points have the same x, so no function goes through all of them.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "interpolate([1, 2, 3])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs points with two numbers each.",
+        "hint": "Write interpolate([1, 2], [2, 5], [3, 10])."
+      }
+    },
+    {
+      "line": "interpolate([[0, 5], [2, 5]])",
+      "result": {
+        "typed": "\\operatorname{interpolate}\\left(\\begin{bmatrix}0 & 5 \\\\ 2 & 5\\end{bmatrix}\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Each point gives one equation. The columns stand for 1, x, x^2 and so on, and the last one is y.",
+            "text": "[[1, 0, 5], [1, 2, 5]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 5 \\\\ 1 & 2 & 5\\end{bmatrix}"
+          },
+          {
+            "say": "Subtract row 1 from row 2.",
+            "text": "[[1, 0, 5], [0, 2, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 5 \\\\ 0 & 2 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "Divide row 2 by 2.",
+            "text": "[[1, 0, 5], [0, 1, 0]]",
+            "tex": "\\begin{bmatrix}1 & 0 & 5 \\\\ 0 & 1 & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers in front of 1, x, x^2 and so on.",
+            "text": "5",
+            "tex": "5"
+          }
+        ],
+        "note": "2 points would allow the degree 1, but a lower one is enough here."
+      }
+    },
+    {
+      "line": "interpolate([4, 7])",
+      "result": {
+        "typed": "\\operatorname{interpolate}\\left(\\left[4, 7\\right]\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Each point gives one equation. The columns stand for 1, x, x^2 and so on, and the last one is y.",
+            "text": "[[1, 7]]",
+            "tex": "\\begin{bmatrix}1 & 7\\end{bmatrix}"
+          },
+          {
+            "say": "The last column holds the numbers in front of 1, x, x^2 and so on.",
+            "text": "7",
+            "tex": "7"
+          }
+        ]
+      }
+    },
+    {
+      "line": "interpolate([a, 1])",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "This works only with numbers, not with letters.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "interpolate(1, 2)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs points with two numbers each.",
+        "hint": "Write interpolate([1, 2], [2, 5], [3, 10])."
       }
     },
     {
