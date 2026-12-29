@@ -23331,6 +23331,566 @@ function conStayRoot(rng) {
   return restIs(ask, n, [n * n, 2 * n, n + 1, 1], `${f('g(x) = x')} gives ${f(`x^2 = ${n * n}`)}.`);
 }
 
+const SLOPE_WORDS = { slope: 'a slope', corner: 'a corner', tip: 'a tip', upright: 'an upright tangent' };
+const SLOPES_AT_0 = {
+  slope: ['x|x|', 'x^2 + 3x', '\\sqrt[3]{x^4}', '|x|^3', 'x\\cos(x)', '|x|\\sin(x)'],
+  corner: ['|x|', '|x| + x', '3|x| - x', '|\\sin(x)|', 'x^2 + |x|', '|2x|'],
+  tip: ['\\sqrt{|x|}', '\\sqrt[3]{x^2}', '5\\sqrt{|x|}', '\\sqrt[5]{x^2}', 'x + \\sqrt{|x|}', '2 - \\sqrt[3]{x^2}'],
+  upright: ['\\sqrt[3]{x}', '\\sqrt[5]{x}', '4\\sqrt[3]{x}', 'x + \\sqrt[3]{x}', '\\sqrt[5]{x^3}', '1 - \\sqrt[3]{x}'],
+};
+const SLOPE_KINDS = Object.keys(SLOPES_AT_0);
+const SLOPE_WHYS = {
+  slope: 'From both sides, the lines from the point at 0 to a point close by have the same limit.',
+  corner: 'Both sides have a slope, but not the same one.',
+  tip: 'Close to 0, it gets as steep as you like, upward on one side and downward on the other.',
+  upright: 'Close to 0, it gets as steep as you like, in the same direction on both sides.',
+};
+const HAS_AREA = [
+  '\\text{a rising function with endlessly many jumps}',
+  "\\text{Thomae's function}",
+  '\\text{a continuous function without a slope anywhere}',
+  '\\text{0, but 1 on the Cantor set}',
+  '\\text{0, but 1000 at ten places}',
+  '\\text{a bounded function with gaps only at the places } \\frac{1}{n}',
+];
+const NO_AREA = [
+  "\\text{Dirichlet's function}",
+  '\\frac{1}{x} \\text{, and 0 at 0}',
+  '\\text{1 at the fractions, and } {-1} \\text{ elsewhere}',
+  'x \\text{ at the fractions, and 0 elsewhere}',
+  '\\frac{1}{\\sqrt{x}} \\text{, and 0 at 0}',
+  '\\text{0 at the fractions, and } x^2 \\text{ elsewhere}',
+];
+
+const integralTex = (a, b, inside, letter = 'x') => `\\int_{${a}}^{${b}} ${inside}\\,d${letter}`;
+const sizeOne = (m) => (m === 1 ? '' : String(m));
+const plusX = (k) => `${k < 0 ? '-' : '+'} ${poly([abs(k), 0])}`;
+
+function prfLine(rng) {
+  const [a, h] = [rng.int(-9, 9), rng.int(1, 9)];
+  const b = a + h;
+  const ask = `What's the slope of the line through the points of ${f('y = x^2')} at ${f(`x = ${a}`)} and at ${f(`x = ${b}`)}?`;
+  return numIs(ask, a + b, [2 * a, 2 * b, h, a * b, h + 2], `${f(`${tall(`${b * b} - ${a * a}`, h)} = ${a + b}`)}. It's the sum of the two places.`);
+}
+
+function prfSide(rng) {
+  const [m, k, c, isRight] = [rng.int(1, 9), nonzero(rng, -9, 9), rng.int(1, 9), rng.int(0, 1) === 1];
+  const out = isRight ? k + m : k - m;
+  const ask = `What's the slope of ${f(`${sizeOne(m)}|x - ${c}| ${plusX(k)}`)} at ${f(String(c))} from the ${isRight ? 'right' : 'left'}?`;
+  return numIs(ask, out, [2 * k - out, k, m, -m, 0], `On this side, the first part has the slope ${f(String(isRight ? m : -m))}.`);
+}
+
+function prfCorner(rng) {
+  const [m, k] = [rng.int(1, 12), nonzero(rng, -9, 9)];
+  const why = `From ${f(String(k - m))} on the left to ${f(String(k + m))} on the right.`;
+  return restIs(`By how much does the slope of ${f(`${sizeOne(m)}|x| ${plusX(k)}`)} change at 0?`, 2 * m, [m, abs(k), m + abs(k), 2 * m + 1, 0], why);
+}
+
+function prfGlue(rng) {
+  const [p, isFirst] = [nonzero(rng, -9, 9), rng.int(0, 1) === 1];
+  const both = isFirst ? [2 * p, -p * p] : [-p * p, 2 * p];
+  const ask = `${f('f(x) = x^2')} for ${f(`x ${LE} ${p}`)}, and ${f('f(x) = ax + b')} after that. There's no gap and no corner. What's ${f(isFirst ? 'a' : 'b')}?`;
+  const why = `The second piece is the tangent: the slope is ${f(String(2 * p))}, and it goes through ${f(`(${p}, ${p * p})`)}.`;
+  return numIs(ask, both[0], [both[1], p * p, p, -2 * p, 0], why);
+}
+
+function prfGlueDown(rng) {
+  const [k, m, p] = [rng.int(1, 12), rng.int(-9, 9), rng.int(1, 6)];
+  const ask = `${f('f(x) = ax^2 + b')} for ${f(`x ${LE} ${p}`)}, and ${f(`f(x) = ${poly([k, m])}`)} after that. For which ${f('a')} do the slopes agree?`;
+  return partIs(
+    ask,
+    k,
+    2 * p,
+    [
+      [k, p],
+      [2 * p, k],
+      [k, 2],
+      [k, p * p],
+      [2 * k, p],
+    ],
+    `The slopes are ${f(`${2 * p}a`)} and ${f(String(k))}.`,
+  );
+}
+
+function prfRest(rng) {
+  const [a, n] = [rng.int(-9, 9), rng.int(2, 20)];
+  const ask = `Take the tangent of ${f('y = x^2')} at ${f(`x = ${a}`)}. How far above it is the curve at a distance of ${f(frac(1, n))} from there?`;
+  return partIs(
+    ask,
+    1,
+    n * n,
+    [
+      [1, n],
+      [2, n],
+      [1, 2 * n * n],
+      [1, 2 * n],
+      [2, n * n],
+    ],
+    `The rest is ${f('(x - a)^2')}, at every place.`,
+  );
+}
+
+function prfKind(rng) {
+  const kind = rng.pick(SLOPE_KINDS);
+  return {
+    prompt: `What does ${f(rng.pick(SLOPES_AT_0[kind]))} have at 0?`,
+    right: SLOPE_WORDS[kind],
+    wrong: SLOPE_KINDS.filter((k) => k !== kind).map((k) => SLOPE_WORDS[k]),
+    why: SLOPE_WHYS[kind],
+  };
+}
+
+function prfWhich(rng) {
+  const kind = rng.pick(SLOPE_KINDS);
+  const right = f(rng.pick(SLOPES_AT_0[kind]));
+  const wrong = SLOPE_KINDS.filter((k) => k !== kind).map((k) => f(rng.pick(SLOPES_AT_0[k])));
+  return { prompt: `Which of these functions has ${SLOPE_WORDS[kind]} at 0?`, right, wrong, why: SLOPE_WHYS[kind] };
+}
+
+function prfProduct(rng) {
+  const p = rng.int(1, 9);
+  const [a, b, c, d] = upTo(4, () => nonzero(rng, -7, 7));
+  const given = `${f(`f(${p}) = ${a}`)}, ${f(`f'(${p}) = ${b}`)}, ${f(`g(${p}) = ${c}`)} and ${f(`g'(${p}) = ${d}`)}`;
+  const near = [b * d, b * c - a * d, a * c, a * b + c * d, b + d];
+  const why = `It's ${f(`f'g + fg' = ${b * c} ${nextTerm(a * d)}`)}.`;
+  return numIs(`${given}. What's the derivative of ${f(`f ${DOT} g`)} at ${f(String(p))}?`, b * c + a * d, near, why);
+}
+
+function prfQuotient(rng) {
+  const p = rng.int(1, 9);
+  const [a, b, c, d] = upTo(4, () => nonzero(rng, -6, 6));
+  const top = b * c - a * d;
+  const given = `${f(`f(${p}) = ${a}`)}, ${f(`f'(${p}) = ${b}`)}, ${f(`g(${p}) = ${c}`)} and ${f(`g'(${p}) = ${d}`)}`;
+  const near = [
+    [b, d],
+    [b * c + a * d, c * c],
+    [-top, c * c],
+    [top, c],
+    [a, c],
+  ];
+  const why = `It's ${f(tall("f'g - fg'", 'g^2'))}, and the top is ${f(`${b * c} ${nextTerm(-a * d)}`)}.`;
+  return partIs(`${given}. What's the derivative of ${f(tall('f', 'g'))} at ${f(String(p))}?`, top, c * c, near, why);
+}
+
+function prfChain(rng) {
+  const [p, q] = [rng.int(1, 5), rng.int(6, 9)];
+  const [r, s, w] = upTo(3, () => nonzero(rng, -9, 9));
+  const given = `${f(`g(${p}) = ${q}`)}, ${f(`g'(${p}) = ${r}`)}, ${f(`f'(${q}) = ${s}`)} and ${f(`f'(${p}) = ${w}`)}`;
+  const why = `It's ${f(`f'(g(${p})) ${DOT} g'(${p})`)}, and ${f(`g(${p}) = ${q}`)}.`;
+  return numIs(`${given}. What's the derivative of ${f('f(g(x))')} at ${f(String(p))}?`, r * s, [r * w, s, r + s, q * r, w * q], why);
+}
+
+function prfInverse(rng) {
+  const [a, k] = [rng.int(0, 5), rng.int(1, 9)];
+  const [y, slope] = [a ** 3 + k * a, 3 * a * a + k];
+  const ask = `${f(`f(x) = ${poly([1, 0, k, 0])}`)} is strictly rising, and ${f(`f(${a}) = ${y}`)}. What's the slope of its inverse at ${f(String(y))}?`;
+  const near = [
+    [slope, 1],
+    [-1, slope],
+    [1, 3 * y * y + k],
+    [1, slope + 1],
+    [1, k + a],
+  ];
+  return partIs(ask, 1, slope, near, `${f(`f'(${a}) = ${slope}`)}, and the inverse has the slope ${f(tall(1, slope))}.`);
+}
+
+function prfRoot(rng) {
+  const [first, n] = [rng.int(1, 12), rng.int(2, 3)];
+  const k = n === 3 ? 1 + (first % 5) : first;
+  const slope = n * k ** (n - 1);
+  const ask = `${f(`\\sqrt${n === 3 ? '[3]' : ''}{x}`)} is the way back of ${f(`x^${n}`)}. What's its slope at ${f(String(k ** n))}?`;
+  const near = [
+    [1, k],
+    [1, n * k ** n],
+    [slope, 1],
+    [1, slope + 1],
+    [1, 2 * slope],
+  ];
+  return partIs(ask, 1, slope, near, `${f(`x^${n}`)} has the slope ${f(String(slope))} at ${f(String(k))}.`);
+}
+
+function prfLevel(rng) {
+  const [s, p] = [rng.int(3, 20), rng.int(0, 1)];
+  const ask = `${f(`f(x) = ${poly([1, -s, 0])}`)} has the same value at ${f(String(p))} and at ${f(String(s - p))}. Where in between is it level?`;
+  return partIs(
+    ask,
+    s,
+    2,
+    [
+      [s, 1],
+      [s, 3],
+      [s - p, 1],
+      [s, 4],
+      [s + 1, 2],
+    ],
+    f(`2x - ${s} = 0`),
+  );
+}
+
+function prfLevelCubic(rng) {
+  const [k, m] = [rng.int(1, 9), rng.int(-9, 9)];
+  const ask = `${f(`f(x) = ${poly([1, 0, -3 * k * k, m])}`)} has the same value at 0 and at ${f(`${sizeOne(k)}\\sqrt{3}`)}. Where in between is it level?`;
+  return restIs(ask, k, [k * k, 2 * k, 3 * k, k + 1, 0], `${f(`3x^2 - ${3 * k * k} = 0`)}, and only the positive solution is in between.`);
+}
+
+function prfZeros(rng) {
+  const [n, isUp] = [rng.int(2, 20), rng.int(0, 1) === 1];
+  const slope = f("f'");
+  if (isUp) {
+    const ask = `On an interval, ${slope} has exactly ${f(String(n))} zeros. How many can ${f('f')} have at most?`;
+    return restIs(ask, n + 1, [n, n - 1, n + 2, 2 * n], `Between two zeros of ${f('f')}, there's a zero of ${slope}.`);
+  }
+  const ask = `${f('f')} is differentiable everywhere and has ${f(String(n))} zeros. How many does ${slope} have at least?`;
+  return restIs(ask, n - 1, [n, n + 1, n - 2, 0], `There are ${f(String(n - 1))} spaces between the zeros, and each has a level place.`);
+}
+
+function prfZerosTwice(rng) {
+  const [n, k] = [rng.int(5, 20), rng.int(2, 4)];
+  const ask = `${f('f')} has ${f(String(n))} zeros and as many derivatives as you like. How many zeros does the derivative number ${f(String(k))} have at least?`;
+  return restIs(ask, n - k, [n, n - k + 1, n - k - 1, n + k, k], "Each derivative can lose one zero, by Rolle's theorem.");
+}
+
+function prfMeanSquare(rng) {
+  const [a, h, m] = [rng.int(-9, 9), rng.int(1, 12), rng.int(1, 5)];
+  const b = a + h;
+  const ask = `Where between ${f(String(a))} and ${f(String(b))} is the slope of ${f(poly([m, 0, 0]))} as large as on average?`;
+  return partIs(
+    ask,
+    a + b,
+    2,
+    [
+      [a + b, 1],
+      [h, 2],
+      [a + b + 1, 2],
+      [a + 2 * b, 3],
+      [m * (a + b), 1],
+    ],
+    "For a parabola, it's always the middle.",
+  );
+}
+
+function prfMeanOver(rng) {
+  const [p, h, m] = [rng.int(1, 6), rng.int(1, 6), rng.int(1, 5)];
+  const q = p + h;
+  const [a, b, c] = [m * p * p, m * q * q, m * p * q];
+  const ask = `Where between ${f(String(a))} and ${f(String(b))} is the slope of ${f(tall(1, 'x'))} as large as on average?`;
+  return partIs(
+    ask,
+    c,
+    1,
+    [
+      [a + b, 2],
+      [a * b, 1],
+      [p * q, 1],
+      [b - a, 1],
+      [c + 1, 1],
+    ],
+    `The average slope is ${f(`-${tall(1, a * b)}`)}, so ${f(`c^2 = ${a * b}`)}.`,
+  );
+}
+
+function prfMeanRoot(rng) {
+  const [p, h] = [rng.int(0, 9), rng.int(1, 8)];
+  const q = p + h;
+  const s = p + q;
+  const ask = `Where between ${f(String(p * p))} and ${f(String(q * q))} is the slope of ${f('\\sqrt{x}')} as large as on average?`;
+  const why = `The average slope is ${f(tall(1, s))}, so ${f(`\\sqrt{c} = ${tall(s, 2)}`)}.`;
+  return partIs(
+    ask,
+    s * s,
+    4,
+    [
+      [p * p + q * q, 2],
+      [s, 2],
+      [s * s, 2],
+      [p * q, 1],
+      [q * q, 4],
+    ],
+    why,
+  );
+}
+
+function prfBound(rng) {
+  const [a, h, v, m, w, isUp] = [rng.int(0, 9), rng.int(1, 9), rng.int(-20, 20), rng.int(1, 9), rng.int(1, 9), rng.int(0, 1) === 1];
+  const [most, least] = [v + m * h, v - w * h];
+  const given = `${f(`f(${a}) = ${v}`)}, and ${f(`-${w} ${LE} f'(x) ${LE} ${m}`)} everywhere`;
+  const ask = `${given}. What's the ${isUp ? 'largest' : 'smallest'} value that ${f(`f(${a + h})`)} can have?`;
+  const near = [isUp ? least : most, isUp ? v + m : v - w, m * h, v + m * (a + h), v];
+  return numIs(ask, isUp ? most : least, near, `The change is a slope times the distance ${f(String(h))}.`);
+}
+
+function prfSpeed(rng) {
+  const t = rng.pick([2, 3, 4, 5, 6, 10, 12, 15]);
+  const first = rng.int(1, 2 * t);
+  const isWhole = (60 * first) % t === 0;
+  const [s, k] = isWhole ? [(60 * first) / t, first] : [60, t];
+  const ask = `A car passes two cameras that are ${f(String(k))} km apart, and it takes ${f(String(t))} minutes. Which speed, in km per hour, did it have at some moment for sure?`;
+  const why = `Its average speed is ${f(String(k))} km times ${f(tall(60, t))} per hour, and the mean value theorem says that it had exactly this speed at some moment.`;
+  return restIs(ask, s, [k * t, s + 10, abs(s - 10), 2 * s, k + t], why);
+}
+
+function prfCauchy(rng) {
+  const [b, n] = [rng.int(1, 12), rng.int(2, 5)];
+  const ask = `On ${f(`[0, ${b}]`)}, where do ${f(`x^${n + 1}`)} and ${f(`x^${n}`)} have slopes with the same ratio as their changes?`;
+  const near = [
+    [b, 2],
+    [b, n + 1],
+    [(n + 1) * b, n],
+    [b, 1],
+    [n * b, n + 2],
+  ];
+  return partIs(ask, n * b, n + 1, near, `The changes have the ratio ${f(String(b))}, and the slopes ${f(`${tall(n + 1, n)}c`)}.`);
+}
+
+const powerMinusOne = (n) => poly([1, ...upTo(n - 1, () => 0), -1]);
+
+function prfHospital(rng) {
+  const [low, h, isTurned] = [rng.int(1, 9), rng.int(1, 9), rng.int(0, 1) === 1];
+  const [m, n] = isTurned ? [low + h, low] : [low, low + h];
+  const near = [[n, m], [1, 1], [0, 1], n > 1 ? [m - 1, n - 1] : [m + 1, n], [m + 1, n + 1]];
+  const why = `Both parts go to 0. The slopes at 1 are ${f(String(m))} and ${f(String(n))}.`;
+  return partIs(`What does ${f(tall(powerMinusOne(m), powerMinusOne(n)))} go to at 1?`, m, n, near, why);
+}
+
+function prfTrap(rng) {
+  const [a, b, c] = [rng.int(2, 9), rng.int(1, 9), rng.int(2, 9)];
+  const why = `The bottom goes to ${f(String(c))}, not to 0. So L'Hôpital's rule isn't allowed here, and just put 0 in.`;
+  return partIs(
+    `What does ${f(tall(poly([a, b]), poly([1, c])))} go to at 0?`,
+    b,
+    c,
+    [
+      [a, 1],
+      [a, c],
+      [0, 1],
+      [a + b, 1 + c],
+      [c, b],
+    ],
+    why,
+  );
+}
+
+function prfSameSlope(rng) {
+  const [a, first, c, p] = [rng.int(-9, 9), rng.int(-9, 9), rng.int(-20, 20), rng.int(1, 50)];
+  const b = a === first ? first + 1 : first;
+  const ask = `${f("f' = g'")} everywhere, ${f(`f(0) = ${a}`)}, ${f(`g(0) = ${b}`)} and ${f(`f(${p}) = ${c}`)}. What's ${f(`g(${p})`)}?`;
+  return numIs(ask, c - a + b, [c + a - b, c, b, c + b, a - b], `The difference ${f('f - g')} is the same everywhere: ${f(String(a - b))}.`);
+}
+
+function prfRising(rng) {
+  const [p, m] = [rng.int(1, 9), rng.int(-9, 9)];
+  const ask = `What's the smallest ${f('k')} for which ${f(`${poly([1, -3 * p, 0, 0])} + kx${m ? ` ${nextTerm(m)}` : ''}`)} is rising everywhere?`;
+  const why = `The slope is ${f(`${poly([3, -6 * p, 0])} + k`)}. Its lowest value is ${f(`k - ${3 * p * p}`)}, at ${f(String(p))}.`;
+  return restIs(ask, 3 * p * p, [p * p, 3 * p, 6 * p, 9 * p * p, 0], why);
+}
+
+function prfWholeSlopes(rng) {
+  const [a, h] = [rng.int(-15, 10), rng.int(2, 20)];
+  const given = `${f('f')} is differentiable, ${f(`f'(0) = ${a}`)} and ${f(`f'(1) = ${a + h}`)}`;
+  const why = 'A derivative never skips a number, even if it has gaps. Both ends count, too.';
+  return restIs(`${given}. How many whole numbers does ${f("f'")} surely reach on ${f('[0, 1]')}?`, h + 1, [h, h - 1, 2, abs(2 * a + h), h + 2], why);
+}
+
+function prfWhere(rng) {
+  const [a, k, s] = [rng.int(1, 5), rng.int(-9, 9), rng.int(1, 12)];
+  const m = 2 * a * s + k;
+  const ask = `Where does ${f(poly([a, k, 0]))} have the slope ${f(String(m))}?`;
+  return restIs(ask, s, [2 * s, m, abs(s - k), s + 1, a * s], f(`${poly([2 * a, k])} = ${m}`));
+}
+
+function prfInBetween(rng) {
+  const [p, x] = [rng.int(2, 6), rng.int(1, 12)];
+  const ask = `Take ${f(`f(x) = x^${p}`)}, ${f('a = 0')}, and the Taylor polynomial of the degree ${f(String(p - 2))}. Which ${f('c')} gives the rest at ${f(`x = ${x}`)} exactly?`;
+  const why = `The derivative number ${f(String(p - 1))} is ${f(`${p}! ${DOT} x`)}. So the rest is ${f(`${p}c ${DOT} x^${p - 1}`)}, and it has to be ${f(`x^${p}`)}.`;
+  return partIs(
+    ask,
+    x,
+    p,
+    [
+      [x, p === 2 ? 3 : 2],
+      [x, p + 1],
+      [p, x],
+      [x, 1],
+      [x, p - 1],
+    ],
+    why,
+  );
+}
+
+function prfRestBound(rng) {
+  const [n, m, name] = [rng.int(1, 4), rng.int(2, 5), rng.pick(['sin', 'cos'])];
+  const down = m ** (n + 1) * factorial(n + 1);
+  const ask = `The Taylor polynomial of ${f(`\\${name}(x)`)} at 0 of the degree ${f(String(n))} is used at ${f(`x = ${frac(1, m)}`)}. All derivatives are at most 1 in size. What does Lagrange's rest give as a bound for the error?`;
+  const near = [
+    [1, m ** (n + 1)],
+    [1, factorial(n + 1)],
+    [1, m ** n * factorial(n)],
+    [1, m * down],
+    [n, down],
+  ];
+  return partIs(ask, 1, down, near, f(`\\frac{1}{${n + 1}!} ${DOT} (${frac(1, m)})^${n + 1}`));
+}
+
+function prfSums(rng) {
+  const [p, h, isLow] = [rng.int(1, 4), rng.int(1, 5), rng.int(0, 1) === 1];
+  const q = p + h;
+  const [under, over] = [p * p * h, p ** 3 + q * q * h];
+  const ask = `${f('f(x) = x^2')} on ${f(`[0, ${q}]`)} with the cuts ${f(`0, ${p}, ${q}`)}. What's the ${isLow ? 'lower' : 'upper'} sum?`;
+  const why = `The heights are ${f(isLow ? `0, ${p * p}` : `${p * p}, ${q * q}`)}, and the widths ${f(`${p}, ${h}`)}.`;
+  return restIs(ask, isLow ? under : over, [isLow ? over : under, p * p * q, q ** 3, p * p * p, under + 1], why);
+}
+
+function prfGap(rng) {
+  const [k, b, n] = [rng.int(1, 6), rng.int(1, 6), rng.int(2, 30)];
+  const ask = `${f(poly([k, 0]))} on ${f(`[0, ${b}]`)} with ${f(String(n))} pieces of the same width. How far are the upper and the lower sum apart?`;
+  const near = [
+    [k * b, n],
+    [k * b * b, 2],
+    [b * b, k * n],
+    [k * b * b, n * n],
+    [k * b * b + 1, n],
+  ];
+  return partIs(ask, k * b * b, n, near, `The differences pile up to one column with the width ${f(tall(b, n))} and the height ${f(String(k * b))}.`);
+}
+
+function prfPieces(rng) {
+  const [k, b, e] = [rng.int(1, 5), rng.int(1, 5), rng.pick([2, 5, 10, 20, 100])];
+  const room = k * b * b * e;
+  const sums = `the upper and the lower sum of ${f(poly([k, 0]))} on ${f(`[0, ${b}]`)}`;
+  const ask = `How many pieces of the same width do you need at least, so that ${sums} are less than ${f(frac(1, e))} apart?`;
+  const why = `With ${f('n')} pieces, they're ${f(tall(k * b * b, 'n'))} apart. With ${f(String(room))}, it's exactly ${f(frac(1, e))}, and that isn't less.`;
+  return restIs(ask, room + 1, [room, k * b * e, e + 1, 2 * room, b * e], why);
+}
+
+function prfSwing(rng) {
+  const [a, w, s] = [rng.int(-5, 9), rng.int(1, 12), rng.int(2, 50)];
+  const ask = `In each piece of ${f(`[${a}, ${a + w}]`)}, the values of ${f('f')} swing by at most ${f(frac(1, s))}. How far can the upper and the lower sum be apart at most?`;
+  return partIs(
+    ask,
+    w,
+    s,
+    [
+      [1, s],
+      [1, w * s],
+      [a + w, s],
+      [w, 1],
+      [w + 1, s],
+    ],
+    `It's ${f(frac(1, s))} times the whole width ${f(String(w))}.`,
+  );
+}
+
+function prfOwnPlaces(rng) {
+  const [p, h] = [rng.int(1, 3), rng.int(1, 4)];
+  const q = p + h;
+  const [s, t] = [rng.int(0, p), rng.int(p, q)];
+  const ask = `What's the Riemann sum of ${f('x^2')} with the cuts ${f(`0, ${p}, ${q}`)} and the places ${f(`${s}, ${t}`)}?`;
+  const near = [s * s + t * t, s * p + t * h, t * t * q, p ** 3 + q * q * h, p * p * h];
+  return restIs(ask, s * s * p + t * t * h, near, f(`${s * s} ${DOT} ${p} + ${t * t} ${DOT} ${h}`));
+}
+
+function prfOnePoint(rng) {
+  const [h, e] = [rng.int(2, 100), rng.pick([2, 5, 10, 100])];
+  const ask = `${f('f')} is 0 everywhere, but ${f(String(h))} at one place. How wide is the piece around it, if the upper sum is ${f(frac(1, e))}?`;
+  return partIs(
+    ask,
+    1,
+    h * e,
+    [
+      [1, h],
+      [1, e],
+      [h, e],
+      [e, h],
+      [1, h + e],
+    ],
+    `The width times ${f(String(h))} is ${f(frac(1, e))}.`,
+  );
+}
+
+const prfHasArea = oneOf(
+  `Which of these has a Riemann integral on ${f('[0, 1]')}?`,
+  HAS_AREA,
+  NO_AREA,
+  "A bounded function has an integral exactly if the set of its gaps has the length zero. The others aren't bounded, or have a gap nearly everywhere.",
+);
+
+function prfSteps(rng) {
+  const [a, b, p, h] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(1, 9), rng.int(1, 9)];
+  const given = `${f('f')} is ${f(String(a))} up to the place ${f(String(p))}, and ${f(String(b))} after that`;
+  const near = [a + b, a * h + b * p, (a + b) * (p + h), b * (p + h), a * (p + h)];
+  const why = `${f(`${inBrackets(a)} ${DOT} ${p} + ${inBrackets(b)} ${DOT} ${h}`)}. The height at the jump itself doesn't matter.`;
+  return numIs(`${given}. What's ${f(integralTex(0, p + h, 'f(x)'))}?`, a * p + b * h, near, why);
+}
+
+function prfSplit(rng) {
+  const [a, b, p, h] = [rng.int(-20, 20), rng.int(-20, 20), rng.int(1, 5), rng.int(1, 5)];
+  const whole = f(`${integralTex(0, p + h, 'f(x)')} = ${a}`);
+  const ask = `${whole} and ${f(`${integralTex(0, p, 'f(x)')} = ${b}`)}. What's ${f(integralTex(p, p + h, 'f(x)'))}?`;
+  return numIs(ask, a - b, [a + b, b - a, a, b, a * b], `The two parts add up to the whole, so it's ${f(`${a} ${nextTerm(-b)}`)}.`);
+}
+
+function prfSize(rng) {
+  const [m, a, w] = [rng.int(1, 12), rng.int(-9, 9), rng.int(2, 12)];
+  const ask = `${f(`|f(x)| ${LE} ${m}`)} on ${f(`[${a}, ${a + w}]`)}. How large can the integral of ${f('f')} over this interval be at most?`;
+  return restIs(ask, m * w, [m, w, m + w, 2 * m * w, abs(m * (a + w))], `It's the height ${f(String(m))} times the width ${f(String(w))}.`);
+}
+
+function prfAverage(rng) {
+  const [b, m] = [rng.int(1, 9), rng.int(1, 5)];
+  const [low, high] = [m * b * b, m * b ** 3];
+  const why = `The integral is ${f(frac(high, 3))}. Divide it by the width ${f(String(b))}.`;
+  return partIs(
+    `What's the average value of ${f(poly([m, 0, 0]))} on ${f(`[0, ${b}]`)}?`,
+    low,
+    3,
+    [
+      [high, 3],
+      [low, 2],
+      [m * b, 2],
+      [low, 1],
+      [low, 4],
+    ],
+    why,
+  );
+}
+
+function prfGrowing(rng) {
+  const [a, b, c, p, isTurned, s] = [rng.int(1, 4), rng.int(-6, 6), rng.int(1, 9), rng.int(1, 5), rng.int(0, 1) === 1, rng.int(6, 12)];
+  const value = a * p * p + b * p + c;
+  const ends = isTurned ? ['x', s] : [s, 'x'];
+  const out = isTurned ? -value : value;
+  const why = `It's the function under the integral at ${f(String(p))}${isTurned ? ', with a minus, because the area shrinks' : ''}. The fixed end doesn't matter.`;
+  const ask = `${f(`F(x) = ${integralTex(...ends, `(${poly([a, b, c], 't')})`, 't')}`)}. What's ${f(`F'(${p})`)}?`;
+  return numIs(ask, out, [-out, 2 * a * p + b, a * s * s + b * s + c, value + 1, 0], why);
+}
+
+function prfGrowingChain(rng) {
+  const [c, p] = [rng.int(-6, 9), rng.int(1, 5)];
+  const v = p * p + c;
+  const ask = `${f(`F(x) = ${integralTex(0, 'x^2', `(${poly([1, c], 't')})`, 't')}`)}. What's ${f(`F'(${p})`)}?`;
+  const why = `Put ${f('x^2')} in, and multiply by its derivative: ${f(`(${poly([1, 0, c])}) ${DOT} 2x`)}.`;
+  return numIs(ask, 2 * p * v, [v, 2 * p * (p + c), 2 * p, p + c, 2 * v], why);
+}
+
+function prfTwoValues(rng) {
+  const [a, h, u, v] = [rng.int(-5, 5), rng.int(1, 9), rng.int(-20, 20), rng.int(-20, 20)];
+  const given = `${f("G' = f")} on ${f(`[${a}, ${a + h}]`)}, ${f(`G(${a}) = ${u}`)} and ${f(`G(${a + h}) = ${v}`)}`;
+  const why = `${f(`${v} ${nextTerm(-u)}`)}. Two values are enough.`;
+  return numIs(`${given}. What's ${f(integralTex(a, a + h, 'f(x)'))}?`, v - u, [u - v, u + v, v, (v - u) * h, h], why);
+}
+
+const overAll = (bottoms) => [total(bottoms.map((b) => product(bottoms) / b)), product(bottoms)];
+
+function prfLogSum(rng) {
+  const [a, k, isLow] = [rng.int(1, 5), rng.int(2, 4), rng.int(0, 1) === 1];
+  const heights = (shift) => upTo(k, (i) => a + i + shift);
+  const bottoms = heights(isLow ? 1 : 0);
+  const [n, d] = lowest(...overAll(bottoms));
+  const near = [overAll(heights(isLow ? 0 : 1)), [k, a], [k, a + k], [n + 1, d], [n, d + 1]];
+  const ask = `${f(tall(1, 'x'))} on ${f(`[${a}, ${a + k}]`)} with pieces of the width 1. What's the ${isLow ? 'lower' : 'upper'} sum?`;
+  return partIs(ask, n, d, near, `${f(bottoms.map((b) => tall(1, b)).join(' + '))}, because the function falls.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -25388,6 +25948,52 @@ export const KINDS = Object.freeze({
   'con-stay-line': kind('continuity', 'Ways back and fixed points', 'intermediate', conStayLine),
   'con-stay-square': kind('continuity', 'Ways back and fixed points', 'intermediate', conStaySquare),
   'con-stay-root': kind('continuity', 'Ways back and fixed points', 'intermediate', conStayRoot),
+  'prf-line': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'entry', prfLine),
+  'prf-side': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'entry', prfSide),
+  'prf-corner': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'entry', prfCorner),
+  'prf-glue': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'intermediate', prfGlue),
+  'prf-glue-down': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'intermediate', prfGlueDown),
+  'prf-rest': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'entry', prfRest),
+  'prf-kind': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'intermediate', prfKind, false),
+  'prf-which': kind('slopes-and-areas-with-proof', 'Slopes from the definition', 'intermediate', prfWhich, false),
+  'prf-product': kind('slopes-and-areas-with-proof', 'The rules', 'entry', prfProduct),
+  'prf-quotient': kind('slopes-and-areas-with-proof', 'The rules', 'intermediate', prfQuotient),
+  'prf-chain': kind('slopes-and-areas-with-proof', 'The rules', 'intermediate', prfChain),
+  'prf-inverse': kind('slopes-and-areas-with-proof', 'The rules', 'intermediate', prfInverse),
+  'prf-root': kind('slopes-and-areas-with-proof', 'The rules', 'entry', prfRoot),
+  'prf-level': kind('slopes-and-areas-with-proof', 'Level places and averages', 'entry', prfLevel),
+  'prf-level-cubic': kind('slopes-and-areas-with-proof', 'Level places and averages', 'intermediate', prfLevelCubic),
+  'prf-zeros': kind('slopes-and-areas-with-proof', 'Level places and averages', 'entry', prfZeros),
+  'prf-zeros-twice': kind('slopes-and-areas-with-proof', 'Level places and averages', 'intermediate', prfZerosTwice),
+  'prf-mean-square': kind('slopes-and-areas-with-proof', 'Level places and averages', 'entry', prfMeanSquare),
+  'prf-mean-over': kind('slopes-and-areas-with-proof', 'Level places and averages', 'intermediate', prfMeanOver),
+  'prf-mean-root': kind('slopes-and-areas-with-proof', 'Level places and averages', 'intermediate', prfMeanRoot),
+  'prf-cauchy': kind('slopes-and-areas-with-proof', 'Level places and averages', 'intermediate', prfCauchy),
+  'prf-bound': kind('slopes-and-areas-with-proof', 'What slopes tell', 'entry', prfBound),
+  'prf-speed': kind('slopes-and-areas-with-proof', 'What slopes tell', 'entry', prfSpeed),
+  'prf-same-slope': kind('slopes-and-areas-with-proof', 'What slopes tell', 'entry', prfSameSlope),
+  'prf-rising': kind('slopes-and-areas-with-proof', 'What slopes tell', 'advanced', prfRising),
+  'prf-whole-slopes': kind('slopes-and-areas-with-proof', 'What slopes tell', 'entry', prfWholeSlopes),
+  'prf-where': kind('slopes-and-areas-with-proof', 'What slopes tell', 'entry', prfWhere),
+  'prf-hospital': kind('slopes-and-areas-with-proof', 'What slopes tell', 'intermediate', prfHospital),
+  'prf-trap': kind('slopes-and-areas-with-proof', 'What slopes tell', 'intermediate', prfTrap),
+  'prf-in-between': kind('slopes-and-areas-with-proof', 'The rest of a polynomial', 'intermediate', prfInBetween),
+  'prf-rest-bound': kind('slopes-and-areas-with-proof', 'The rest of a polynomial', 'intermediate', prfRestBound),
+  'prf-sums': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'entry', prfSums),
+  'prf-gap': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'intermediate', prfGap),
+  'prf-pieces': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'intermediate', prfPieces),
+  'prf-swing': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'entry', prfSwing),
+  'prf-own-places': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'intermediate', prfOwnPlaces),
+  'prf-one-point': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'intermediate', prfOnePoint),
+  'prf-has-area': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'intermediate', prfHasArea, false),
+  'prf-log-sum': kind('slopes-and-areas-with-proof', 'Sums from both sides', 'intermediate', prfLogSum),
+  'prf-steps': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'entry', prfSteps),
+  'prf-split': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'entry', prfSplit),
+  'prf-size': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'entry', prfSize),
+  'prf-average': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'intermediate', prfAverage),
+  'prf-growing': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'entry', prfGrowing),
+  'prf-growing-chain': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'intermediate', prfGrowingChain),
+  'prf-two-values': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'entry', prfTwoValues),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

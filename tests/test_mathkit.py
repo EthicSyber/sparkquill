@@ -3329,6 +3329,142 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_strict(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about slopes and areas with proof, answered again with points close by and thin strips."""
+    from . import test_strict_lessons as st
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    tex = re.findall(r"\$`(.+?)`\$", prompt)
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+    given = {m[0].strip(): m[1].strip() for m in (t.split("=", 1) for t in tex if "=" in t)}
+    rule = lambda t, x="x": lambda at: float(value(t, {x: at}))  # noqa: E731
+    exact = lambda t: Fraction(value(t)).limit_denominator(10 ** 6)  # noqa: E731
+    said = lambda t: int(re.search(rf"{t} = (-?\d+)", prompt.replace("(", "<").replace(")", ">"))[1])  # noqa: E731
+    ends = [int(x) for x in re.search(r"\[(-?\d+), (-?\d+)\]", prompt).groups()] if re.search(r"\[(-?\d+), (-?\d+)\]", prompt) else None
+    ok = true = None
+
+    if name == "line":
+        a, b = (int(t.split("=")[1]) for t in tex[1:3])
+        true = Fraction(b * b - a * a, b - a)
+    elif name == "side":
+        true = round(st.slope(rule(tex[0]), int(tex[1]), 1 if "right?" in prompt else -1), 5)
+    elif name == "corner":
+        true = round(st.slope(rule(tex[0]), 0, 1) - st.slope(rule(tex[0]), 0, -1), 5)
+    elif name == "glue":
+        p = int(tex[1].split("le")[1])
+        m = round(st.slope(lambda x: x * x, p), 6)
+        true = m if tex[3] == "a" else p * p - m * p
+    elif name == "glue-down":
+        p, line = int(tex[1].split("le")[1]), rule(tex[2].split("=")[1])
+        true = Fraction(round(line(1) - line(0)), 2 * p)
+    elif name == "rest":
+        a, h = int(tex[1].split("=")[1]), exact(tex[2])
+        true = (a + h) ** 2 - a * a - 2 * a * h
+    elif name == "kind":
+        ok = lambda t: t == st.kind_of_slope(st.with_roots(tex[0]))  # noqa: E731
+    elif name == "which":
+        word = re.search(r"has (an? .+?) at 0", prompt)[1]
+        ok = lambda t: st.kind_of_slope(st.with_roots(t)) == word  # noqa: E731
+    elif name in ("product", "quotient"):
+        a, b, c, d = v[1], v[3], v[5], v[7]
+        f, g = (lambda x: a + b * x), (lambda x: c + d * x)
+        true = round(st.slope(lambda x: f(x) * g(x) if name == "product" else f(x) / g(x), 0), 7)
+        ok = lambda t: float(value(t)) == pytest.approx(true, abs=1e-6)  # noqa: E731
+    elif name == "chain":
+        inside, first, right, _ = v[1], v[3], v[5], v[7]
+        true = round(st.slope(lambda x: right * (inside + first * x - inside), 0), 6)
+    elif name in ("inverse", "root"):
+        f = rule(given["f(x)"]) if name == "inverse" else rule(tex[1])
+        at = int(tex[-1])
+        a = next(k for k in range(0, 60) if round(f(k)) == at)
+        ok = lambda t: float(value(t)) == pytest.approx(1 / st.slope(f, a), rel=1e-6)  # noqa: E731
+    elif name in ("level", "level-cubic"):
+        f = rule(given["f(x)"])
+        low, high = (0 if name == "level-cubic" else int(tex[1])), float(value(tex[-1]))
+        assert f(low) == pytest.approx(f(high), abs=1e-9)
+        ok = lambda t: low < float(value(t)) < high and abs(st.slope(f, float(value(t)))) < 1e-6  # noqa: E731
+    elif name == "zeros":
+        true = v[0] + 1 if "at most?" in prompt else v[0] - 1
+    elif name == "zeros-twice":
+        true = len(range(v[1], v[0]))
+    elif name in ("mean-square", "mean-over", "mean-root"):
+        a, b, f = int(tex[0]), int(tex[1]), rule(tex[2])
+        average = (f(b) - f(a)) / (b - a)
+        ok = lambda t: a < (c := float(value(t))) < b and (f(c + 1e-4) - f(c - 1e-4)) / 2e-4 == pytest.approx(average, rel=1e-5, abs=1e-12)  # noqa: E731
+    elif name == "cauchy":
+        f, g = rule(tex[1]), rule(tex[2])
+        ok = lambda t: 0 < (c := float(value(t))) < ends[1] and st.slope(f, c) / st.slope(g, c) == pytest.approx(f(ends[1]) / g(ends[1]), rel=1e-6)  # noqa: E731
+    elif name == "bound":
+        a, y, low, high, b = v[0], v[1], v[2], v[3], v[4]
+        true = y + (high if "largest" in prompt else low) * (b - a)
+    elif name == "speed":
+        true = Fraction(v[0] * 60, v[1])
+    elif name == "same-slope":
+        true = said("f<" + tex[-1][2:-1] + ">") - said("f<0>") + said("g<0>")
+    elif name == "rising":
+        rises = lambda k: all(value(tex[1], {"x": x / 4 + 0.01, "k": k}) >= value(tex[1], {"x": x / 4, "k": k}) for x in range(-8, 60))  # noqa: E731
+        ok = lambda t: rises(int(t) + 0.05) and not rises(int(t) - 0.05)  # noqa: E731
+    elif name == "whole-slopes":
+        true = len(range(said("f'<0>"), said("f'<1>") + 1))
+    elif name == "where":
+        ok = lambda t: round(st.slope(rule(tex[0]), int(t)), 5) == int(tex[1])  # noqa: E731
+    elif name in ("hospital", "trap"):
+        f, at = rule(tex[0]), 1 if name == "hospital" else 0
+        true = Fraction((f(at + 1e-4) + f(at - 1e-4)) / 2).limit_denominator(60)
+    elif name == "in-between":
+        p, x = int(re.search(r"x\^(\d)", prompt)[1]), int(given["x"])
+        ok = lambda t: math.factorial(p) * exact(t) * Fraction(x) ** (p - 1) / math.factorial(p - 1) == x ** p  # noqa: E731
+    elif name == "rest-bound":
+        n, h = int(tex[1]), exact(tex[2].split("=")[1])
+        true = h ** (n + 1) / math.factorial(n + 1)
+    elif name == "sums":
+        low, high = st.sums(lambda x: x * x, [int(x) for x in tex[2].split(",")])
+        true = low if "lower" in prompt else high
+    elif name == "gap":
+        f, n = rule(tex[0]), int(tex[2])
+        low, high = st.sums(lambda x: exact(str(round(f(1)))) * x, st.even(0, ends[1], n))
+        true = high - low
+    elif name == "pieces":
+        k = round(rule(tex[0])(1))
+        ok = lambda t: Fraction(k * ends[1] ** 2, int(t)) < exact(tex[2]) <= Fraction(k * ends[1] ** 2, int(t) - 1)  # noqa: E731
+    elif name == "swing":
+        true = (ends[1] - ends[0]) * exact(tex[2])
+    elif name == "own-places":
+        cuts, tags = ([int(x) for x in t.split(",")] for t in tex[1:3])
+        true = sum((b - a) * t * t for a, b, t in zip(cuts, cuts[1:], tags))
+    elif name == "one-point":
+        ok = lambda t: exact(t) * int(tex[1]) == exact(tex[2])  # noqa: E731
+    elif name == "has-area":
+        ok = lambda t: not any(w in t for w in ("Dirichlet", "at the fractions", r"\frac{1}{x}", r"\sqrt{x}"))  # noqa: E731
+    elif name == "log-sum":
+        low, high = st.sums(lambda x: 1 / Fraction(x), list(range(ends[0], ends[1] + 1)))
+        true = low if "lower" in prompt else high
+    elif name == "steps":
+        a, p, b, to = int(tex[1]), int(tex[2]), int(tex[3]), int(re.search(r"\^\{(\d+)\}", tex[4])[1])
+        true = sum(a if x < p else b for x in range(to))
+    elif name == "split":
+        true = int(tex[0].split("=")[1]) - int(tex[1].split("=")[1])
+    elif name == "size":
+        true = int(tex[0].split("le")[1]) * (ends[1] - ends[0])
+    elif name == "average":
+        true = Fraction(st.area(rule(tex[0]), 0, ends[1], 50) / ends[1]).limit_denominator(9)
+    elif name in ("growing", "growing-chain"):
+        low, high, inside = re.search(r"\\int_\{(.+?)\}\^\{(.+?)\} \((.+)\)", tex[0]).groups()
+        at = int(re.search(r"\((\d+)\)", tex[1])[1])
+        end = lambda t, x: float(value(t, {"x": x}))  # noqa: E731
+        true = round(st.slope(lambda x: st.area(rule(inside, "t"), end(low, x), end(high, x), 20), at), 4)
+    elif name == "two-values":
+        true = said(f"G<{ends[1]}>") - said(f"G<{ends[0]}>")
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(float(value(t)) - float(true)) < 1e-9)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_gaps(kind: str, q: dict, asked: dict | None) -> None:
     """A question about continuity, answered again by trying many places."""
     from . import test_gap_lessons as gap
@@ -6292,6 +6428,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("sms-"):
             check_sums(kind, q, asked)
+            continue
+        if kind.startswith("prf-"):
+            check_strict(kind, q, asked)
             continue
         if kind.startswith("con-"):
             check_gaps(kind, q, asked)

@@ -169,13 +169,13 @@ export function bends(e) {
 const CORNER = said('The curve has a corner or a tip where the derivative has no value. Such a place counts, too.');
 
 /** Places where the slope has no value but the curve has one, between two ends if they are given. */
-function cornersOf(e, d, x, ...ends) {
+export function cornersOf(e, d, x, ...ends) {
   const found = borders([d], x).map(([p]) => p);
   const places = ends.length ? inRange(found, ...ends, false, false) : found.filter((p) => !letters(p).length);
   return places.filter((p) => !valueAt(d, x, p) && valueAt(e, x, p));
 }
 
-function turning(d, x) {
+export function turning(d, x) {
   const found = has(d, x) ? solve(d, ZERO, x) : new Solutions(x);
   if (found.everything || isZero(d)) throw new MathUnsolvedError('The curve is level everywhere, so every place would count.');
   return found;
@@ -220,7 +220,7 @@ export function turningPoints(e) {
 }
 
 /** Two ends in order, or an error if the curve breaks between them. */
-function stretch(e, x, from, to) {
+export function stretch(e, x, from, to) {
   if ([from, to].some((p) => letters(p).length || isEndless(p))) {
     throw new MathDomainError('The two ends have to be numbers.', { hint: 'An example: extremes(x^3 - 3x, -3, 2).' });
   }

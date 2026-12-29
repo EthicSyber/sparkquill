@@ -4,7 +4,7 @@ summary: "Why calculus works: numbers without holes, limits, continuity and proo
 project: every rule of calculus, proven from one single property of the numbers
 school: Mathematics
 order: 112
-decks: [limits-of-sequences, infinite-sums, continuity]
+decks: [limits-of-sequences, infinite-sums, continuity, slopes-and-areas-with-proof]
 quiz: real-analysis-quiz
 tags: [real-analysis]
 ---
@@ -31,7 +31,9 @@ For sums, `telescope` finds what cancels, `condense` looks only at the doubles, 
 
 For continuity, `delta` answers an epsilon, `kindofgap` names a gap, and `glue` closes one between two pieces. `openclosed` and `subcover` look at sets. `lipschitz` and `onedelta` find numbers that work at every place, and `farapart` shows where that's impossible. `thomae` and `stairs` are two strange functions, and `staysin` finds fixed points.
 
-After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences), [infinite sums](/decks/generate:infinite-sums) and [continuity](/decks/generate:continuity) have new questions on every run. In the decks [Limits of sequences](/decks/limits-of-sequences), [Infinite sums](/decks/infinite-sums) and [Continuity](/decks/continuity), you type your answers.
+For slopes and areas, `slopekind(abs(x), 0)` says whether there's a slope, a corner or an upright tangent, and `smoothglue(x^2, a*x + b, 1)` finds the numbers that join two pieces without a corner. `rolle(x^3 - x, 0, 1)` finds a level place, `cauchymean(x^3, x^2, 0, 3)` the place that works for two functions, and `whereslope(x^3, 12, 0, 3)` each place with a given slope. `restplace(e^x, 0, 2, 1)` finds the place in Lagrange's rest. `darboux(x^2, 0, 1, 4)` works out a lower and an upper sum, `enoughpieces(x^2, 0, 1, 1/50)` finds how many pieces are enough, `cutsum(x^2, [0, 1, 3], [1, 2])` is a sum with your own cuts, and `popcornsum(10)` shows how small an upper sum of Thomae's function can be.
+
+After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences), [infinite sums](/decks/generate:infinite-sums), [continuity](/decks/generate:continuity) and [slopes and areas with proof](/decks/generate:slopes-and-areas-with-proof) have new questions on every run. In the decks [Limits of sequences](/decks/limits-of-sequences), [Infinite sums](/decks/infinite-sums), [Continuity](/decks/continuity) and [Slopes and Areas with Proof](/decks/slopes-and-areas-with-proof), you type your answers.
 
 ## The path
 
@@ -97,3 +99,24 @@ After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:
 | RA45 | A limit on the steepness gives the simplest delta of all |
 | RA46 | The inverse of a climb without gaps has no gaps |
 | RA47 | A map of an interval into itself leaves a point where it is |
+
+### Unit 4: Derivatives and integrals
+
+| Lesson | The new idea |
+|---|---|
+| RA48 | The slope is the limit of a quotient, and it may not exist |
+| RA49 | A slope means that a line is so close that even the rest loses against the distance |
+| RA50 | The rules for slopes are theorems, and the short proof of the chain rule has a hole |
+| RA51 | At a peak inside, the slope has to be 0 |
+| RA52 | Between two equal heights, there's a level place |
+| RA53 | Somewhere, the slope is exactly the average slope |
+| RA54 | The sign of the slope decides, but only on an interval |
+| RA55 | One place can serve two functions, and that proves L'Hôpital's rule |
+| RA56 | The next derivative says how far a Taylor polynomial is off |
+| RA57 | Trap an area between a lower and an upper sum |
+| RA58 | The swing in each piece decides whether there's an area |
+| RA59 | Gaps are fine as long as they have the length 0 |
+| RA60 | Bounds for the function give bounds for its integral |
+| RA61 | The growing area has the function as its slope |
+| RA62 | A derivative can have gaps, but it can't skip a value |
+| RA63 | An area under 1/t is a logarithm, and everything follows from that |

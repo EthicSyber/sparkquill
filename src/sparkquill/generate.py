@@ -101,6 +101,7 @@ TOPICS = (
     Topic("limits-of-sequences", "Endless limits of sequences", "Upper and lower edges, fractions between numbers, distances, finding the place for epsilon, limit rules, recursive sequences and cluster points.", "math"),
     Topic("infinite-sums", "Endless infinite sums", "Partial sums, telescopes, which series converge, ratios and roots, changing signs, another order, products, digits that repeat and the Cantor set.", "math"),
     Topic("continuity", "Endless continuity", "Delta for an epsilon, limits at a place, kinds of gaps, strange functions, open and closed sets, covers, values in between, one delta for all places, inverses and points that stay.", "math"),
+    Topic("slopes-and-areas-with-proof", "Endless slopes and areas with proof", "Slopes from both sides, the rules, Rolle and the mean value theorem, rests of Taylor polynomials, lower and upper sums, and why areas and slopes undo each other.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -17479,6 +17480,309 @@ def _con_stay_root(rng: Rng) -> Made:
     return _rest_is(f"What's the positive fixed point of {_f('g(x) = ' + _frac(1, 2) + OPEN + 'x + ' + _tall(n * n, 'x') + SHUT)}?", n, [n * n, 2 * n, n + 1, 1], f"{_f('g(x) = x')} gives {_f(f'x^2 = {n * n}')}.")
 
 
+SLOPE_WORDS = {"slope": "a slope", "corner": "a corner", "tip": "a tip", "upright": "an upright tangent"}
+SLOPES_AT_0 = {
+    "slope": ("x|x|", "x^2 + 3x", "\\sqrt[3]{x^4}", "|x|^3", "x\\cos(x)", "|x|\\sin(x)"),
+    "corner": ("|x|", "|x| + x", "3|x| - x", "|\\sin(x)|", "x^2 + |x|", "|2x|"),
+    "tip": ("\\sqrt{|x|}", "\\sqrt[3]{x^2}", "5\\sqrt{|x|}", "\\sqrt[5]{x^2}", "x + \\sqrt{|x|}", "2 - \\sqrt[3]{x^2}"),
+    "upright": ("\\sqrt[3]{x}", "\\sqrt[5]{x}", "4\\sqrt[3]{x}", "x + \\sqrt[3]{x}", "\\sqrt[5]{x^3}", "1 - \\sqrt[3]{x}"),
+}
+SLOPE_WHYS = {
+    "slope": "From both sides, the lines from the point at 0 to a point close by have the same limit.",
+    "corner": "Both sides have a slope, but not the same one.",
+    "tip": "Close to 0, it gets as steep as you like, upward on one side and downward on the other.",
+    "upright": "Close to 0, it gets as steep as you like, in the same direction on both sides.",
+}
+HAS_AREA = ("\\text{a rising function with endlessly many jumps}", "\\text{Thomae's function}", "\\text{a continuous function without a slope anywhere}", "\\text{0, but 1 on the Cantor set}", "\\text{0, but 1000 at ten places}", "\\text{a bounded function with gaps only at the places } \\frac{1}{n}")
+NO_AREA = ("\\text{Dirichlet's function}", "\\frac{1}{x} \\text{, and 0 at 0}", "\\text{1 at the fractions, and } {-1} \\text{ elsewhere}", "x \\text{ at the fractions, and 0 elsewhere}", "\\frac{1}{\\sqrt{x}} \\text{, and 0 at 0}", "\\text{0 at the fractions, and } x^2 \\text{ elsewhere}")
+
+
+def _integral(a, b, inside: str, letter: str = "x") -> str:
+    return "\\int_{" + str(a) + "}^{" + str(b) + "} " + inside + "\\,d" + letter
+
+
+def _prf_line(rng: Rng) -> Made:
+    a, h = rng.int(-9, 9), rng.int(1, 9)
+    b = a + h
+    return _num_is(f"What's the slope of the line through the points of {_f('y = x^2')} at {_f(f'x = {a}')} and at {_f(f'x = {b}')}?", a + b, [2 * a, 2 * b, h, a * b, b - a + 2], f"{_f(_tall(f'{b * b} - {a * a}', str(h)) + f' = {a + b}')}. It's the sum of the two places.")
+
+
+def _prf_side(rng: Rng) -> Made:
+    m, k, c, right = rng.int(1, 9), _nonzero(rng, -9, 9), rng.int(1, 9), rng.int(0, 1) == 1
+    size = "" if m == 1 else str(m)
+    out = k + m if right else k - m
+    return _num_is(f"What's the slope of {_f(f'{size}|x - {c}| {_poly_next(k)}')} at {_f(str(c))} from the {'right' if right else 'left'}?", out, [2 * k - out, k, m, -m, 0], f"On this side, the first part has the slope {_f(str(m if right else -m))}.")
+
+
+def _prf_corner(rng: Rng) -> Made:
+    m, k = rng.int(1, 12), _nonzero(rng, -9, 9)
+    size = "" if m == 1 else str(m)
+    return _rest_is(f"By how much does the slope of {_f(f'{size}|x| {_poly_next(k)}')} change at 0?", 2 * m, [m, abs(k), m + abs(k), 2 * m + 1, 0], f"From {_f(str(k - m))} on the left to {_f(str(k + m))} on the right.")
+
+
+def _prf_glue(rng: Rng) -> Made:
+    p, first = _nonzero(rng, -9, 9), rng.int(0, 1) == 1
+    out = 2 * p if first else -p * p
+    return _num_is(f"{_f('f(x) = x^2')} for {_f(f'x {LE} {p}')}, and {_f('f(x) = ax + b')} after that. There's no gap and no corner. What's {_f('a' if first else 'b')}?", out, [2 * p if not first else -p * p, p * p, p, -2 * p, 0],
+                   f"The second piece is the tangent: the slope is {_f(str(2 * p))}, and it goes through {_f(f'({p}, {p * p})')}.")
+
+
+def _prf_glue_down(rng: Rng) -> Made:
+    k, m, p = rng.int(1, 12), rng.int(-9, 9), rng.int(1, 6)
+    return _part_is(f"{_f('f(x) = ax^2 + b')} for {_f(f'x {LE} {p}')}, and {_f('f(x) = ' + _poly(k, m))} after that. For which {_f('a')} do the slopes agree?", k, 2 * p, [(k, p), (2 * p, k), (k, 2), (k, p * p), (2 * k, p)], f"The slopes are {_f(f'{2 * p}a')} and {_f(str(k))}.")
+
+
+def _prf_rest(rng: Rng) -> Made:
+    a, n = rng.int(-9, 9), rng.int(2, 20)
+    return _part_is(f"Take the tangent of {_f('y = x^2')} at {_f(f'x = {a}')}. How far above it is the curve at a distance of {_f(_frac(1, n))} from there?", 1, n * n, [(1, n), (2, n), (1, 2 * n * n), (1, 2 * n), (2, n * n)], f"The rest is {_f('(x - a)^2')}, at every place.")
+
+
+def _prf_kind(rng: Rng) -> Made:
+    kind = rng.pick(tuple(SLOPES_AT_0))
+    return {"prompt": f"What does {_f(rng.pick(SLOPES_AT_0[kind]))} have at 0?", "right": SLOPE_WORDS[kind], "wrong": [w for k, w in SLOPE_WORDS.items() if k != kind], "why": SLOPE_WHYS[kind]}
+
+
+def _prf_which(rng: Rng) -> Made:
+    kind = rng.pick(tuple(SLOPES_AT_0))
+    right = rng.pick(SLOPES_AT_0[kind])
+    return {"prompt": f"Which of these functions has {SLOPE_WORDS[kind]} at 0?", "right": _f(right), "wrong": [_f(rng.pick(v)) for k, v in SLOPES_AT_0.items() if k != kind], "why": SLOPE_WHYS[kind]}
+
+
+def _prf_product(rng: Rng) -> Made:
+    p, (a, b, c, d) = rng.int(1, 9), [_nonzero(rng, -7, 7) for _ in range(4)]
+    return _num_is(f"{_f(f'f({p}) = {a}')}, {_f(f'''f'({p}) = {b}''')}, {_f(f'g({p}) = {c}')} and {_f(f'''g'({p}) = {d}''')}. What's the derivative of {_f('f ' + DOT + ' g')} at {_f(str(p))}?", b * c + a * d, [b * d, b * c - a * d, a * c, a * b + c * d, b + d],
+                   f"It's {_f(f'''f'g + fg' = {b * c} {_poly_next_number(a * d)}''')}.")
+
+
+def _prf_quotient(rng: Rng) -> Made:
+    p, a, b, c, d = rng.int(1, 9), *(_nonzero(rng, -6, 6) for _ in range(4))
+    top = b * c - a * d
+    return _part_is(f"{_f(f'f({p}) = {a}')}, {_f(f'''f'({p}) = {b}''')}, {_f(f'g({p}) = {c}')} and {_f(f'''g'({p}) = {d}''')}. What's the derivative of {_f(_tall('f', 'g'))} at {_f(str(p))}?", top, c * c, [(b, d), (b * c + a * d, c * c), (-top, c * c), (top, c), (a, c)],
+                    f"It's {_f(_tall('f' + chr(39) + 'g - fg' + chr(39), 'g^2'))}, and the top is {_f(f'{b * c} {_poly_next_number(-a * d)}')}.")
+
+
+def _prf_chain(rng: Rng) -> Made:
+    p, q, r, s, w = rng.int(1, 5), rng.int(6, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    return _num_is(f"{_f(f'g({p}) = {q}')}, {_f(f'''g'({p}) = {r}''')}, {_f(f'''f'({q}) = {s}''')} and {_f(f'''f'({p}) = {w}''')}. What's the derivative of {_f('f(g(x))')} at {_f(str(p))}?", r * s, [r * w, s, r + s, q * r, w * q],
+                   f"It's {_f(f'''f'(g({p})) {DOT} g'({p})''')}, and {_f(f'g({p}) = {q}')}.")
+
+
+def _prf_inverse(rng: Rng) -> Made:
+    a, k = rng.int(0, 5), rng.int(1, 9)
+    y, slope = a ** 3 + k * a, 3 * a * a + k
+    return _part_is(f"{_f('f(x) = ' + _poly(1, 0, k, 0))} is strictly rising, and {_f(f'f({a}) = {y}')}. What's the slope of its inverse at {_f(str(y))}?", 1, slope, [(slope, 1), (-1, slope), (1, 3 * y * y + k), (1, slope + 1), (1, k + a)], f"{_f(f'''f'({a}) = {slope}''')}, and the inverse has the slope {_f(_tall(1, slope))}.")
+
+
+def _prf_root(rng: Rng) -> Made:
+    k, n = rng.int(1, 12), rng.int(2, 3)
+    if n == 3:
+        k = 1 + k % 5
+    slope = n * k ** (n - 1)
+    root = f"\\sqrt{'[3]' if n == 3 else ''}{{x}}"
+    return _part_is(f"{_f(root)} is the way back of {_f(f'x^{n}')}. What's its slope at {_f(str(k ** n))}?", 1, slope, [(1, k), (1, n * k ** n), (slope, 1), (1, slope + 1), (1, 2 * slope)], f"{_f(f'x^{n}')} has the slope {_f(str(slope))} at {_f(str(k))}.")
+
+
+def _prf_level(rng: Rng) -> Made:
+    s, p = rng.int(3, 20), rng.int(0, 1)
+    return _part_is(f"{_f('f(x) = ' + _poly(1, -s, 0))} has the same value at {_f(str(p))} and at {_f(str(s - p))}. Where in between is it level?", s, 2, [(s, 1), (s, 3), (s - p, 1), (s, 4), (s + 1, 2)], f"{_f(f'2x - {s} = 0')}")
+
+
+def _prf_level_cubic(rng: Rng) -> Made:
+    k, m = rng.int(1, 9), rng.int(-9, 9)
+    return _rest_is(f"{_f('f(x) = ' + _poly(1, 0, -3 * k * k, m))} has the same value at 0 and at {_f(('' if k == 1 else str(k)) + ROOT + '{3}')}. Where in between is it level?", k, [k * k, 2 * k, 3 * k, k + 1, 0], f"{_f(f'3x^2 - {3 * k * k} = 0')}, and only the positive solution is in between.")
+
+
+def _prf_zeros(rng: Rng) -> Made:
+    n, up = rng.int(2, 20), rng.int(0, 1) == 1
+    if up:
+        return _rest_is(f"On an interval, {_f('f' + chr(39))} has exactly {_f(str(n))} zeros. How many can {_f('f')} have at most?", n + 1, [n, n - 1, n + 2, 2 * n], f"Between two zeros of {_f('f')}, there's a zero of {_f('f' + chr(39))}.")
+    return _rest_is(f"{_f('f')} is differentiable everywhere and has {_f(str(n))} zeros. How many does {_f('f' + chr(39))} have at least?", n - 1, [n, n + 1, n - 2, 0], f"There are {_f(str(n - 1))} spaces between the zeros, and each has a level place.")
+
+
+def _prf_zeros_twice(rng: Rng) -> Made:
+    n, k = rng.int(5, 20), rng.int(2, 4)
+    return _rest_is(f"{_f('f')} has {_f(str(n))} zeros and as many derivatives as you like. How many zeros does the derivative number {_f(str(k))} have at least?", n - k, [n, n - k + 1, n - k - 1, n + k, k], "Each derivative can lose one zero, by Rolle's theorem.")
+
+
+def _prf_mean_square(rng: Rng) -> Made:
+    a, h, m = rng.int(-9, 9), rng.int(1, 12), rng.int(1, 5)
+    b = a + h
+    return _part_is(f"Where between {_f(str(a))} and {_f(str(b))} is the slope of {_f(_poly(m, 0, 0))} as large as on average?", a + b, 2, [(a + b, 1), (h, 2), (a + b + 1, 2), (a + 2 * b, 3), (m * (a + b), 1)], "For a parabola, it's always the middle.")
+
+
+def _prf_mean_over(rng: Rng) -> Made:
+    p, h, m = rng.int(1, 6), rng.int(1, 6), rng.int(1, 5)
+    q = p + h
+    a, b = m * p * p, m * q * q
+    return _part_is(f"Where between {_f(str(a))} and {_f(str(b))} is the slope of {_f(_tall(1, 'x'))} as large as on average?", m * p * q, 1, [(a + b, 2), (a * b, 1), (p * q, 1), (b - a, 1), (m * p * q + 1, 1)], f"The average slope is {_f('-' + _tall(1, a * b))}, so {_f(f'c^2 = {a * b}')}.")
+
+
+def _prf_mean_root(rng: Rng) -> Made:
+    p, h = rng.int(0, 9), rng.int(1, 8)
+    q = p + h
+    return _part_is(f"Where between {_f(str(p * p))} and {_f(str(q * q))} is the slope of {_f(ROOT + '{x}')} as large as on average?", (p + q) ** 2, 4, [(p * p + q * q, 2), (p + q, 2), ((p + q) ** 2, 2), (p * q, 1), (q * q, 4)], f"The average slope is {_f(_tall(1, p + q))}, so {_f(ROOT + '{c} = ' + _tall(p + q, 2))}.")
+
+
+def _prf_bound(rng: Rng) -> Made:
+    a, h, v, m, w = rng.int(0, 9), rng.int(1, 9), rng.int(-20, 20), rng.int(1, 9), rng.int(1, 9)
+    up = rng.int(0, 1) == 1
+    out = v + m * h if up else v - w * h
+    return _num_is(f"{_f(f'f({a}) = {v}')}, and {_f(f'''-{w} {LE} f'(x) {LE} {m}''')} everywhere. What's the {'largest' if up else 'smallest'} value that {_f(f'f({a + h})')} can have?", out, [v - w * h if up else v + m * h, v + m if up else v - w, m * h, v + m * (a + h), v],
+                   f"The change is a slope times the distance {_f(str(h))}.")
+
+
+def _prf_speed(rng: Rng) -> Made:
+    t = rng.pick((2, 3, 4, 5, 6, 10, 12, 15))
+    k = rng.int(1, 2 * t)
+    s = 60 * k // t
+    if 60 * k % t:
+        s, k = 60, t
+    return _rest_is(f"A car passes two cameras that are {_f(str(k))} km apart, and it takes {_f(str(t))} minutes. Which speed, in km per hour, did it have at some moment for sure?", s, [k * t, s + 10, abs(s - 10), 2 * s, k + t], f"Its average speed is {_f(str(k))} km times {_f(_tall(60, t))} per hour, and the mean value theorem says that it had exactly this speed at some moment.")
+
+
+def _prf_cauchy(rng: Rng) -> Made:
+    b, n = rng.int(1, 12), rng.int(2, 5)
+    return _part_is(f"On {_f(f'[0, {b}]')}, where do {_f(f'x^{n + 1}')} and {_f(f'x^{n}')} have slopes with the same ratio as their changes?", n * b, n + 1, [(b, 2), (b, n + 1), ((n + 1) * b, n), (b, 1), (n * b, n + 2)], f"The changes have the ratio {_f(str(b))}, and the slopes {_f(_tall(n + 1, n) + 'c')}.")
+
+
+def _prf_hospital(rng: Rng) -> Made:
+    m, h = rng.int(1, 9), rng.int(1, 9)
+    n = m + h
+    if rng.int(0, 1) == 1:
+        m, n = n, m
+    return _part_is(f"What does {_f(_tall(_poly(*([1] + [0] * (m - 1) + [-1])), _poly(*([1] + [0] * (n - 1) + [-1]))))} go to at 1?", m, n, [(n, m), (1, 1), (0, 1), (m - 1, n - 1) if n > 1 else (m + 1, n), (m + 1, n + 1)], f"Both parts go to 0. The slopes at 1 are {_f(str(m))} and {_f(str(n))}.")
+
+
+def _prf_trap(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 9), rng.int(1, 9), rng.int(2, 9)
+    return _part_is(f"What does {_f(_tall(_poly(a, b), _poly(1, c)))} go to at 0?", b, c, [(a, 1), (a, c), (0, 1), (a + b, 1 + c), (c, b)], f"The bottom goes to {_f(str(c))}, not to 0. So L'Hôpital's rule isn't allowed here, and just put 0 in.")
+
+
+def _prf_same_slope(rng: Rng) -> Made:
+    a, b, c, p = rng.int(-9, 9), rng.int(-9, 9), rng.int(-20, 20), rng.int(1, 50)
+    if a == b:
+        b += 1
+    return _num_is(_f("f' = g'") + f" everywhere, {_f(f'f(0) = {a}')}, {_f(f'g(0) = {b}')} and {_f(f'f({p}) = {c}')}. What's {_f(f'g({p})')}?", c - a + b, [c + a - b, c, b, c + b, a - b], f"The difference {_f('f - g')} is the same everywhere: {_f(str(a - b))}.")
+
+
+def _prf_rising(rng: Rng) -> Made:
+    p, m = rng.int(1, 9), rng.int(-9, 9)
+    return _rest_is(f"What's the smallest {_f('k')} for which {_f(_poly(1, -3 * p, 0, 0) + ' + kx' + (' ' + _poly_next_number(m) if m else ''))} is rising everywhere?", 3 * p * p, [p * p, 3 * p, 6 * p, 9 * p * p, 0], f"The slope is {_f(_poly(3, -6 * p, 0) + ' + k')}. Its lowest value is {_f(f'k - {3 * p * p}')}, at {_f(str(p))}.")
+
+
+def _prf_whole_slopes(rng: Rng) -> Made:
+    a, h = rng.int(-15, 10), rng.int(2, 20)
+    return _rest_is(f"{_f('f')} is differentiable, {_f(f'''f'(0) = {a}''')} and {_f(f'''f'(1) = {a + h}''')}. How many whole numbers does {_f('f' + chr(39))} surely reach on {_f('[0, 1]')}?", h + 1, [h, h - 1, 2, abs(2 * a + h), h + 2], "A derivative never skips a number, even if it has gaps. Both ends count, too.")
+
+
+def _prf_where(rng: Rng) -> Made:
+    a, k, s = rng.int(1, 5), rng.int(-9, 9), rng.int(1, 12)
+    m = 2 * a * s + k
+    return _rest_is(f"Where does {_f(_poly(a, k, 0))} have the slope {_f(str(m))}?", s, [2 * s, m, abs(s - k), s + 1, a * s], f"{_f(f'{_poly(2 * a, k)} = {m}')}")
+
+
+def _prf_in_between(rng: Rng) -> Made:
+    p, x = rng.int(2, 6), rng.int(1, 12)
+    return _part_is(f"Take {_f(f'f(x) = x^{p}')}, {_f('a = 0')}, and the Taylor polynomial of the degree {_f(str(p - 2))}. Which {_f('c')} gives the rest at {_f(f'x = {x}')} exactly?", x, p, [(x, 2 if p != 2 else 3), (x, p + 1), (p, x), (x, 1), (x, p - 1)],
+                    f"The derivative number {_f(str(p - 1))} is {_f(f'{p}! {DOT} x')}. So the rest is {_f(f'{p}c {DOT} x^{p - 1}')}, and it has to be {_f(f'x^{p}')}.")
+
+
+def _prf_rest_bound(rng: Rng) -> Made:
+    n, m, name = rng.int(1, 4), rng.int(2, 5), rng.pick(("sin", "cos"))
+    down = m ** (n + 1) * math.factorial(n + 1)
+    return _part_is(f"The Taylor polynomial of {_f(chr(92) + name + '(x)')} at 0 of the degree {_f(str(n))} is used at {_f('x = ' + _frac(1, m))}. All derivatives are at most 1 in size. What does Lagrange's rest give as a bound for the error?", 1, down, [(1, m ** (n + 1)), (1, math.factorial(n + 1)), (1, m ** n * math.factorial(n)), (1, m * down), (n, down)],
+                    f"{_f(f'{chr(92)}frac{{1}}{{{n + 1}!}} {DOT} ({_frac(1, m)})^{n + 1}')}")
+
+
+def _prf_sums(rng: Rng) -> Made:
+    p, h, low = rng.int(1, 4), rng.int(1, 5), rng.int(0, 1) == 1
+    q = p + h
+    under, over = p * p * h, p ** 3 + q * q * h
+    return _rest_is(f"{_f('f(x) = x^2')} on {_f(f'[0, {q}]')} with the cuts {_f(f'0, {p}, {q}')}. What's the {'lower' if low else 'upper'} sum?", under if low else over, [over if low else under, p * p * q, q ** 3, p * p * p, under + 1], f"The heights are {_f(f'0, {p * p}' if low else f'{p * p}, {q * q}')}, and the widths {_f(f'{p}, {h}')}.")
+
+
+def _prf_gap(rng: Rng) -> Made:
+    k, b, n = rng.int(1, 6), rng.int(1, 6), rng.int(2, 30)
+    return _part_is(f"{_f(_poly(k, 0))} on {_f(f'[0, {b}]')} with {_f(str(n))} pieces of the same width. How far are the upper and the lower sum apart?", k * b * b, n, [(k * b, n), (k * b * b, 2), (b * b, k * n), (k * b * b, n * n), (k * b * b + 1, n)], f"The differences pile up to one column with the width {_f(_tall(b, n))} and the height {_f(str(k * b))}.")
+
+
+def _prf_pieces(rng: Rng) -> Made:
+    k, b, e = rng.int(1, 5), rng.int(1, 5), rng.pick((2, 5, 10, 20, 100))
+    room = k * b * b * e
+    return _rest_is(f"How many pieces of the same width do you need at least, so that the upper and the lower sum of {_f(_poly(k, 0))} on {_f(f'[0, {b}]')} are less than {_f(_frac(1, e))} apart?", room + 1, [room, k * b * e, e + 1, 2 * room, b * e], f"With {_f('n')} pieces, they're {_f(_tall(k * b * b, 'n'))} apart. With {_f(str(room))}, it's exactly {_f(_frac(1, e))}, and that isn't less.")
+
+
+def _prf_swing(rng: Rng) -> Made:
+    a, w, s = rng.int(-5, 9), rng.int(1, 12), rng.int(2, 50)
+    return _part_is(f"In each piece of {_f(f'[{a}, {a + w}]')}, the values of {_f('f')} swing by at most {_f(_frac(1, s))}. How far can the upper and the lower sum be apart at most?", w, s, [(1, s), (1, w * s), (a + w, s), (w, 1), (w + 1, s)], f"It's {_f(_frac(1, s))} times the whole width {_f(str(w))}.")
+
+
+def _prf_own_places(rng: Rng) -> Made:
+    p, h = rng.int(1, 3), rng.int(1, 4)
+    q = p + h
+    s, t = rng.int(0, p), rng.int(p, q)
+    return _rest_is(f"What's the Riemann sum of {_f('x^2')} with the cuts {_f(f'0, {p}, {q}')} and the places {_f(f'{s}, {t}')}?", s * s * p + t * t * h, [s * s + t * t, s * p + t * h, t * t * q, p ** 3 + q * q * h, p * p * h], f"{_f(f'{s * s} {DOT} {p} + {t * t} {DOT} {h}')}")
+
+
+def _prf_one_point(rng: Rng) -> Made:
+    h, e = rng.int(2, 100), rng.pick((2, 5, 10, 100))
+    return _part_is(f"{_f('f')} is 0 everywhere, but {_f(str(h))} at one place. How wide is the piece around it, if the upper sum is {_f(_frac(1, e))}?", 1, h * e, [(1, h), (1, e), (h, e), (e, h), (1, h + e)], f"The width times {_f(str(h))} is {_f(_frac(1, e))}.")
+
+
+def _prf_has_area(rng: Rng) -> Made:
+    return {"prompt": f"Which of these has a Riemann integral on {_f('[0, 1]')}?", "right": _f(rng.pick(HAS_AREA)), "wrong": [_f(t) for t in rng.shuffled(NO_AREA)[:3]], "why": "A bounded function has an integral exactly if the set of its gaps has the length zero. The others aren't bounded, or have a gap nearly everywhere."}
+
+
+def _prf_steps(rng: Rng) -> Made:
+    a, b, p, h = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(1, 9), rng.int(1, 9)
+    return _num_is(f"{_f('f')} is {_f(str(a))} up to the place {_f(str(p))}, and {_f(str(b))} after that. What's {_f(_integral(0, p + h, 'f(x)'))}?", a * p + b * h, [a + b, a * h + b * p, (a + b) * (p + h), b * (p + h), a * (p + h)], f"{_f(f'{_signed(a)} {DOT} {p} + {_signed(b)} {DOT} {h}')}. The height at the jump itself doesn't matter.")
+
+
+def _prf_split(rng: Rng) -> Made:
+    a, b, p, h = rng.int(-20, 20), rng.int(-20, 20), rng.int(1, 5), rng.int(1, 5)
+    return _num_is(f"{_f(_integral(0, p + h, 'f(x)') + f' = {a}')} and {_f(_integral(0, p, 'f(x)') + f' = {b}')}. What's {_f(_integral(p, p + h, 'f(x)'))}?", a - b, [a + b, b - a, a, b, a * b], f"The two parts add up to the whole, so it's {_f(f'{a} {_poly_next_number(-b)}')}.")
+
+
+def _prf_size(rng: Rng) -> Made:
+    m, a, w = rng.int(1, 12), rng.int(-9, 9), rng.int(2, 12)
+    return _rest_is(f"{_f(f'|f(x)| {LE} {m}')} on {_f(f'[{a}, {a + w}]')}. How large can the integral of {_f('f')} over this interval be at most?", m * w, [m, w, m + w, 2 * m * w, abs(m * (a + w))], f"It's the height {_f(str(m))} times the width {_f(str(w))}.")
+
+
+def _prf_average(rng: Rng) -> Made:
+    b, m = rng.int(1, 9), rng.int(1, 5)
+    return _part_is(f"What's the average value of {_f(_poly(m, 0, 0))} on {_f(f'[0, {b}]')}?", m * b * b, 3, [(m * b ** 3, 3), (m * b * b, 2), (m * b, 2), (m * b * b, 1), (m * b * b, 4)], f"The integral is {_f(_frac(m * b ** 3, 3))}. Divide it by the width {_f(str(b))}.")
+
+
+def _prf_growing(rng: Rng) -> Made:
+    a, b, c, p, turned = rng.int(1, 4), rng.int(-6, 6), rng.int(1, 9), rng.int(1, 5), rng.int(0, 1) == 1
+    s = rng.int(6, 12)
+    v = a * p * p + b * p + c
+    ends = ("x", s) if turned else (s, "x")
+    return _num_is(f"{_f('F(x) = ' + _integral(*ends, '(' + _poly(a, b, c, letter='t') + ')', 't'))}. What's {_f(f'''F'({p})''')}?", -v if turned else v, [v if turned else -v, 2 * a * p + b, a * s * s + b * s + c, v + 1, 0], f"It's the function under the integral at {_f(str(p))}{', with a minus, because the area shrinks' if turned else ''}. The fixed end doesn't matter.")
+
+
+def _prf_growing_chain(rng: Rng) -> Made:
+    c, p = rng.int(-6, 9), rng.int(1, 5)
+    v = p * p + c
+    return _num_is(f"{_f('F(x) = ' + _integral(0, 'x^2', '(' + _poly(1, c, letter='t') + ')', 't'))}. What's {_f(f'''F'({p})''')}?", 2 * p * v, [v, 2 * p * (p + c), 2 * p, p + c, 2 * v], f"Put {_f('x^2')} in, and multiply by its derivative: {_f(f'({_poly(1, 0, c)}) {DOT} 2x')}.")
+
+
+def _prf_two_values(rng: Rng) -> Made:
+    a, h, u, v = rng.int(-5, 5), rng.int(1, 9), rng.int(-20, 20), rng.int(-20, 20)
+    return _num_is(f"{_f(f'''G' = f''')} on {_f(f'[{a}, {a + h}]')}, {_f(f'G({a}) = {u}')} and {_f(f'G({a + h}) = {v}')}. What's {_f(_integral(a, a + h, 'f(x)'))}?", v - u, [u - v, u + v, v, (v - u) * h, h], f"{_f(f'{v} {_poly_next_number(-u)}')}. Two values are enough.")
+
+
+def _prf_log_sum(rng: Rng) -> Made:
+    a, k, low = rng.int(1, 5), rng.int(2, 4), rng.int(0, 1) == 1
+    bottoms = [a + i + (1 if low else 0) for i in range(k)]
+    whole = math.prod(bottoms)
+    top = sum(whole // b for b in bottoms)
+    n, d = _lowest(top, whole)
+    others = [a + i + (0 if low else 1) for i in range(k)]
+    side = math.prod(others)
+    return _part_is(f"{_f(_tall(1, 'x'))} on {_f(f'[{a}, {a + k}]')} with pieces of the width 1. What's the {'lower' if low else 'upper'} sum?", n, d, [(sum(side // b for b in others), side), (k, a), (k, a + k), (n + 1, d), (n, d + 1)], f"{_f(' + '.join(_tall(1, b) for b in bottoms))}, because the function falls.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -19452,6 +19756,52 @@ KINDS: dict[str, Kind] = {
     "con-stay-line": Kind("continuity", "Ways back and fixed points", "intermediate", _con_stay_line),
     "con-stay-square": Kind("continuity", "Ways back and fixed points", "intermediate", _con_stay_square),
     "con-stay-root": Kind("continuity", "Ways back and fixed points", "intermediate", _con_stay_root),
+    "prf-line": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "entry", _prf_line),
+    "prf-side": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "entry", _prf_side),
+    "prf-corner": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "entry", _prf_corner),
+    "prf-glue": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "intermediate", _prf_glue),
+    "prf-glue-down": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "intermediate", _prf_glue_down),
+    "prf-rest": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "entry", _prf_rest),
+    "prf-kind": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "intermediate", _prf_kind, typed=False),
+    "prf-which": Kind("slopes-and-areas-with-proof", "Slopes from the definition", "intermediate", _prf_which, typed=False),
+    "prf-product": Kind("slopes-and-areas-with-proof", "The rules", "entry", _prf_product),
+    "prf-quotient": Kind("slopes-and-areas-with-proof", "The rules", "intermediate", _prf_quotient),
+    "prf-chain": Kind("slopes-and-areas-with-proof", "The rules", "intermediate", _prf_chain),
+    "prf-inverse": Kind("slopes-and-areas-with-proof", "The rules", "intermediate", _prf_inverse),
+    "prf-root": Kind("slopes-and-areas-with-proof", "The rules", "entry", _prf_root),
+    "prf-level": Kind("slopes-and-areas-with-proof", "Level places and averages", "entry", _prf_level),
+    "prf-level-cubic": Kind("slopes-and-areas-with-proof", "Level places and averages", "intermediate", _prf_level_cubic),
+    "prf-zeros": Kind("slopes-and-areas-with-proof", "Level places and averages", "entry", _prf_zeros),
+    "prf-zeros-twice": Kind("slopes-and-areas-with-proof", "Level places and averages", "intermediate", _prf_zeros_twice),
+    "prf-mean-square": Kind("slopes-and-areas-with-proof", "Level places and averages", "entry", _prf_mean_square),
+    "prf-mean-over": Kind("slopes-and-areas-with-proof", "Level places and averages", "intermediate", _prf_mean_over),
+    "prf-mean-root": Kind("slopes-and-areas-with-proof", "Level places and averages", "intermediate", _prf_mean_root),
+    "prf-cauchy": Kind("slopes-and-areas-with-proof", "Level places and averages", "intermediate", _prf_cauchy),
+    "prf-bound": Kind("slopes-and-areas-with-proof", "What slopes tell", "entry", _prf_bound),
+    "prf-speed": Kind("slopes-and-areas-with-proof", "What slopes tell", "entry", _prf_speed),
+    "prf-same-slope": Kind("slopes-and-areas-with-proof", "What slopes tell", "entry", _prf_same_slope),
+    "prf-rising": Kind("slopes-and-areas-with-proof", "What slopes tell", "advanced", _prf_rising),
+    "prf-whole-slopes": Kind("slopes-and-areas-with-proof", "What slopes tell", "entry", _prf_whole_slopes),
+    "prf-where": Kind("slopes-and-areas-with-proof", "What slopes tell", "entry", _prf_where),
+    "prf-hospital": Kind("slopes-and-areas-with-proof", "What slopes tell", "intermediate", _prf_hospital),
+    "prf-trap": Kind("slopes-and-areas-with-proof", "What slopes tell", "intermediate", _prf_trap),
+    "prf-in-between": Kind("slopes-and-areas-with-proof", "The rest of a polynomial", "intermediate", _prf_in_between),
+    "prf-rest-bound": Kind("slopes-and-areas-with-proof", "The rest of a polynomial", "intermediate", _prf_rest_bound),
+    "prf-sums": Kind("slopes-and-areas-with-proof", "Sums from both sides", "entry", _prf_sums),
+    "prf-gap": Kind("slopes-and-areas-with-proof", "Sums from both sides", "intermediate", _prf_gap),
+    "prf-pieces": Kind("slopes-and-areas-with-proof", "Sums from both sides", "intermediate", _prf_pieces),
+    "prf-swing": Kind("slopes-and-areas-with-proof", "Sums from both sides", "entry", _prf_swing),
+    "prf-own-places": Kind("slopes-and-areas-with-proof", "Sums from both sides", "intermediate", _prf_own_places),
+    "prf-one-point": Kind("slopes-and-areas-with-proof", "Sums from both sides", "intermediate", _prf_one_point),
+    "prf-has-area": Kind("slopes-and-areas-with-proof", "Sums from both sides", "intermediate", _prf_has_area, typed=False),
+    "prf-log-sum": Kind("slopes-and-areas-with-proof", "Sums from both sides", "intermediate", _prf_log_sum),
+    "prf-steps": Kind("slopes-and-areas-with-proof", "Areas and slopes", "entry", _prf_steps),
+    "prf-split": Kind("slopes-and-areas-with-proof", "Areas and slopes", "entry", _prf_split),
+    "prf-size": Kind("slopes-and-areas-with-proof", "Areas and slopes", "entry", _prf_size),
+    "prf-average": Kind("slopes-and-areas-with-proof", "Areas and slopes", "intermediate", _prf_average),
+    "prf-growing": Kind("slopes-and-areas-with-proof", "Areas and slopes", "entry", _prf_growing),
+    "prf-growing-chain": Kind("slopes-and-areas-with-proof", "Areas and slopes", "intermediate", _prf_growing_chain),
+    "prf-two-values": Kind("slopes-and-areas-with-proof", "Areas and slopes", "entry", _prf_two_values),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

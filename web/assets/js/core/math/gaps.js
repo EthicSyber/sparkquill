@@ -28,13 +28,13 @@ const ORDER = 'The first end has to be the smaller one.';
 const PLACES = 'This works at every place between the two ends.';
 
 const { abs, max, min } = Math;
-const isExpr = (v) => v instanceof Expr;
-const isEndless = (v) => has(v, '#inf');
-const sizeOf = (v) => (isExpr(v) ? evalf(v) : v);
-const word = (text) => ['word', text];
+export const isExpr = (v) => v instanceof Expr;
+export const isEndless = (v) => has(v, '#inf');
+export const sizeOf = (v) => (isExpr(v) ? evalf(v) : v);
+export const word = (text) => ['word', text];
 
 /** The value of `make`, or null if one of these errors comes. */
-function attempt(make, ...classes) {
+export function attempt(make, ...classes) {
   try {
     return make();
   } catch (err) {
@@ -46,21 +46,21 @@ function attempt(make, ...classes) {
 /** Whether a number was found as a decimal only. */
 const isRounded = (v) => !isExpr(v) || (isNum(v) && v.q.d > LONG);
 /** A number in words, as a decimal if it isn't known exactly. */
-const show = (v) => (isRounded(v) ? decimal(sizeOf(v)) : say(v));
+export const show = (v) => (isRounded(v) ? decimal(sizeOf(v)) : say(v));
 const outOf = (v) => (isRounded(v) ? Number(decimal(evalf(v))) : v);
 const about = (v) => (!isExpr(v) || isNum(v) || isEndless(v) ? '' : ` That's about ${decimal(evalf(v), 6)}.`);
 
-function letterOf(e) {
+export function letterOf(e) {
   const names = letters(e);
   if (names.length > 1) throw new MathDomainError('This needs a function with one letter.', { hint: 'An example: x^2 - 3x.' });
   return names[0] ?? 'x';
 }
 
-function checkPlace(a) {
+export function checkPlace(a) {
   if (letters(a).length || isEndless(a) || has(a, '#i')) throw new MathDomainError('The place has to be a number.');
 }
 
-function valueAt(e, x, at) {
+export function valueAt(e, x, at) {
   return attempt(
     () => {
       const v = simplify(subs(e, { [x]: at }));
@@ -72,7 +72,7 @@ function valueAt(e, x, at) {
   );
 }
 
-const exists = (run, x, at) => attempt(() => (run({ [x]: at }), true), MathDomainError) ?? false;
+export const exists = (run, x, at) => attempt(() => (run({ [x]: at }), true), MathDomainError) ?? false;
 
 // --- one place ----------------------------------------------------------------
 
@@ -351,7 +351,7 @@ export function stairs(value) {
 
 // --- one delta for all places -------------------------------------------------
 
-function checkEnds(low, high) {
+export function checkEnds(low, high) {
   checkPlace(low);
   checkPlace(high);
   if (evalf(low) >= evalf(high)) throw new MathDomainError(ORDER);
@@ -376,7 +376,7 @@ function piecesOf(e, x, low, high) {
 }
 
 /** The largest size of the slope between two ends, also with the corners of `abs` in between: [number, steps, table]. */
-function steepest(e, low, high) {
+export function steepest(e, low, high) {
   const x = letterOf(e);
   checkEnds(low, high);
   const found = piecesOf(e, x, low, high).map((part) => steepestPart(x, ...part));

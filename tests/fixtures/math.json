@@ -16112,6 +16112,319 @@
       }
     },
     {
+      "line": "slopekind(abs(x), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\left|x\\right|, 0\\right)",
+        "text": "a corner",
+        "tex": "\\text{a corner}",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "abs(x)/x",
+            "tex": "\\frac{\\left|x\\right|}{x}"
+          }
+        ],
+        "note": "Both sides have a slope, but not the same one.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "smoothglue(x^2, a*x + b, 3)",
+      "result": {
+        "typed": "\\operatorname{smoothglue}\\left(x^{2}, a x + b, 3\\right)",
+        "text": "[6, -9]",
+        "tex": "\\left[6, -9\\right]",
+        "steps": [
+          {
+            "say": "The two values have to be the same:",
+            "text": "9 = 3a + b",
+            "tex": "9 = 3a + b"
+          },
+          {
+            "say": "The two slopes have to be the same, too:",
+            "text": "6 = a",
+            "tex": "6 = a"
+          },
+          {
+            "say": "Two equations and two letters: solve them together."
+          }
+        ],
+        "note": "a = 6 and b = -9. Now there's no gap and no corner."
+      }
+    },
+    {
+      "line": "rolle(x^3 - 3x, 0, sqrt(3))",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(x^{3} - 3x, 0, \\sqrt{3}\\right)",
+        "text": "x = 1",
+        "tex": "x = 1",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0. At x = sqrt(3), it's 0."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "3x^2 - 3 = 0",
+            "tex": "3x^{2} - 3 = 0"
+          }
+        ],
+        "note": "Between two places with the same value, a function with a slope everywhere is level somewhere."
+      }
+    },
+    {
+      "line": "cauchymean(x^3, x^2, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(x^{3}, x^{2}, 0, 2\\right)",
+        "text": "x = 4/3",
+        "tex": "x = \\frac{4}{3}",
+        "decimal": "1.333333333",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by 8, and the second one by 4."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "3x^2",
+            "tex": "3x^{2}"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "12x^2 = 16x",
+            "tex": "12x^{2} = 16x"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes. The changes have the ratio 2."
+      }
+    },
+    {
+      "line": "whereslope(x^3 - x, 2, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(x^{3} - x, 2, 0, 3\\right)",
+        "text": "x = 1",
+        "tex": "x = 1",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "3x^2 - 1",
+            "tex": "3x^{2} - 1"
+          },
+          {
+            "say": "At the two ends, the slope is -1 and 26. 2 is between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "3x^2 - 1 = 2",
+            "tex": "3x^{2} - 1 = 2"
+          }
+        ],
+        "note": "A derivative never skips a number, even if it has gaps. That's Darboux's theorem."
+      }
+    },
+    {
+      "line": "restplace(e^x, 0, 2, 1)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(e^{x}, 0, 2, 1\\right)",
+        "text": "x = ln(6e - 15)",
+        "tex": "x = \\ln\\left(6e - 15\\right)",
+        "decimal": "0.2697912092",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "x^2/2 + x + 1",
+            "tex": "\\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "At x = 1, it gives 5/2, and the function gives e. The rest is e - 5/2."
+          },
+          {
+            "say": "The rest is the derivative number 3 at a place in between, times (1)^3/3!. So that derivative has to be 6e - 15 there:",
+            "text": "e^x = 6e - 15",
+            "tex": "e^{x} = 6e - 15"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "darboux(x^2, 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(x^{2}, 0, 1, 4\\right)",
+        "text": "[7/32, 15/32]",
+        "tex": "\\left[\\frac{7}{32}, \\frac{15}{32}\\right]",
+        "decimal": "0.21875, 0.46875",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 4 pieces, the integral is from 7/32 to 15/32. The two sums are 1/4 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/4",
+              "0",
+              "1/16"
+            ],
+            [
+              "1/4",
+              "1/2",
+              "1/16",
+              "1/4"
+            ],
+            [
+              "1/2",
+              "3/4",
+              "1/4",
+              "9/16"
+            ],
+            [
+              "3/4",
+              "1",
+              "9/16",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "enoughpieces(x^2, 0, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(x^{2}, 0, 1, \\frac{1}{100}\\right)",
+        "text": "101",
+        "tex": "101",
+        "steps": [
+          {
+            "say": "The function only goes one way. In each piece, the lowest and the highest value are at the ends, so the differences add up to the whole change, 1."
+          },
+          {
+            "say": "With n pieces, the two sums are (1)/n apart. That has to be below 1/100."
+          }
+        ],
+        "note": "One less isn't enough."
+      }
+    },
+    {
+      "line": "cutsum(x^2, [0, 1, 3], [1/2, 2])",
+      "result": {
+        "typed": "\\operatorname{cutsum}\\left(x^{2}, \\left[0, 1, 3\\right], \\left[\\frac{1}{2}, 2\\right]\\right)",
+        "text": "33/4",
+        "tex": "\\frac{33}{4}",
+        "decimal": "8.25",
+        "steps": [
+          {
+            "say": "In each piece, take the width times the value at the place that you chose."
+          },
+          {
+            "say": "Add them up."
+          }
+        ],
+        "note": "The widest piece has the width 2. If the widest piece goes to 0, such sums go to the integral.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "place",
+            "value"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1/2",
+              "1/4"
+            ],
+            [
+              "1",
+              "3",
+              "2",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "popcornsum(10)",
+      "result": {
+        "typed": "\\operatorname{popcornsum}\\left(10\\right)",
+        "text": "137/300",
+        "tex": "\\frac{137}{300}",
+        "decimal": "0.4566666667",
+        "steps": [
+          {
+            "say": "In each piece, the highest value is 1/q, where q is the smallest number below the line of all fractions in the piece."
+          },
+          {
+            "say": "Add up these values, and divide by 10."
+          }
+        ],
+        "note": "The lower sum is always 0, because each piece has irrational numbers in it. The upper sum goes to 0, too, so the integral is 0.",
+        "table": {
+          "head": [
+            "highest value",
+            "pieces"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1/2",
+              "2"
+            ],
+            [
+              "1/3",
+              "2"
+            ],
+            [
+              "1/4",
+              "2"
+            ],
+            [
+              "1/5",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -32520,6 +32833,22 @@
             [
               "x = 0",
               "0"
+            ],
+            [
+              "y = x, from x > 0",
+              "sqrt(2)/2"
+            ],
+            [
+              "y = x, from x < 0",
+              "-sqrt(2)/2"
+            ],
+            [
+              "y = -x, from x > 0",
+              "sqrt(2)/2"
+            ],
+            [
+              "y = -x, from x < 0",
+              "-sqrt(2)/2"
             ]
           ]
         }
@@ -137698,6 +138027,3230 @@
           }
         ],
         "note": "The values leave the interval, so the theorem promises nothing here."
+      }
+    },
+    {
+      "line": "slopekind(abs(x), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\left|x\\right|, 0\\right)",
+        "text": "a corner",
+        "tex": "\\text{a corner}",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "abs(x)/x",
+            "tex": "\\frac{\\left|x\\right|}{x}"
+          }
+        ],
+        "note": "Both sides have a slope, but not the same one.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(x^2, 3)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(x^{2}, 3\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "At x = 3, the value is 9."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "(x^2 - 9)/(x - 3)",
+            "tex": "\\frac{x^{2} - 9}{x - 3}"
+          }
+        ],
+        "note": "Both sides agree.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "6",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(cbrt(x), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\sqrt[3]{x}, 0\\right)",
+        "text": "an upright tangent",
+        "tex": "\\text{an upright tangent}",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "cbrt(x)/x",
+            "tex": "\\frac{\\sqrt[3]{x}}{x}"
+          }
+        ],
+        "note": "The slopes grow without end, so there's no number for the slope.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "inf",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(sqrt(abs(x)), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\sqrt{\\left|x\\right|}, 0\\right)",
+        "text": "a tip",
+        "tex": "\\text{a tip}",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "sqrt(abs(x))/x",
+            "tex": "\\frac{\\sqrt{\\left|x\\right|}}{x}"
+          }
+        ],
+        "note": "The slopes grow without end on both sides, one up and one down.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-inf",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(x*abs(x), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(x \\left|x\\right|, 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "x*abs(x)/x",
+            "tex": "\\frac{x \\left|x\\right|}{x}"
+          }
+        ],
+        "note": "Both sides agree.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(x^2*sin(1/x), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(x^{2} \\sin\\left(\\frac{1}{x}\\right), 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "There is no value at x = 0. The limit there is 0, so take that as the value."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "x^2*sin(1/x)/x",
+            "tex": "\\frac{x^{2} \\sin\\left(\\frac{1}{x}\\right)}{x}"
+          }
+        ],
+        "note": "Both sides agree.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(x*sin(1/x), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(x \\sin\\left(\\frac{1}{x}\\right), 0\\right)",
+        "text": "no slope",
+        "tex": "\\text{no slope}",
+        "steps": [
+          {
+            "say": "There is no value at x = 0. The limit there is 0, so take that as the value."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "x*sin(1/x)/x",
+            "tex": "\\frac{x \\sin\\left(\\frac{1}{x}\\right)}{x}"
+          }
+        ],
+        "note": "From at least one side, the slopes of these lines never settle down.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "no limit",
+              "no limit"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(sqrt(x), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\sqrt{x}, 0\\right)",
+        "text": "an upright tangent",
+        "tex": "\\text{an upright tangent}",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "sqrt(x)/x",
+            "tex": "\\frac{\\sqrt{x}}{x}"
+          }
+        ],
+        "note": "The slopes grow without end, so there's no number for the slope.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "no values",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(abs(x - 2) + 3x, 2)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\left|x - 2\\right| + 3x, 2\\right)",
+        "text": "a corner",
+        "tex": "\\text{a corner}",
+        "steps": [
+          {
+            "say": "At x = 2, the value is 6."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "(3x + abs(x - 2) - 6)/(x - 2)",
+            "tex": "\\frac{3x + \\left|x - 2\\right| - 6}{x - 2}"
+          }
+        ],
+        "note": "Both sides have a slope, but not the same one.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "2",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(abs(x)/x, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: the two sides go to different values.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopekind(1/x, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: the two sides go to different values.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopekind(floor(x), 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no derivative for floor.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopekind(floor(x), 1/2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no derivative for floor.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopekind(x^(3/2), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(x^{\\frac{3}{2}}, 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "x*sqrt(x)/x",
+            "tex": "\\frac{x \\sqrt{x}}{x}"
+          }
+        ],
+        "note": "The function only has values on one side, and this is the slope from there.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "no values",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(abs(x^2 - 4), 2)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\left|x^{2} - 4\\right|, 2\\right)",
+        "text": "a corner",
+        "tex": "\\text{a corner}",
+        "steps": [
+          {
+            "say": "At x = 2, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "abs(x^2 - 4)/(x - 2)",
+            "tex": "\\frac{\\left|x^{2} - 4\\right|}{x - 2}"
+          }
+        ],
+        "note": "Both sides have a slope, but not the same one.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-4",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(x^(2/3), 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(x^{\\frac{2}{3}}, 0\\right)",
+        "text": "a tip",
+        "tex": "\\text{a tip}",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "cbrt(x^2)/x",
+            "tex": "\\frac{\\sqrt[3]{x^{2}}}{x}"
+          }
+        ],
+        "note": "The slopes grow without end on both sides, one up and one down.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-inf",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(sin(x)/x, 0)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\frac{\\sin\\left(x\\right)}{x}, 0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "There is no value at x = 0. The limit there is 1, so take that as the value."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "(sin(x)/x - 1)/x",
+            "tex": "\\frac{\\frac{\\sin\\left(x\\right)}{x} - 1}{x}"
+          }
+        ],
+        "note": "Both sides agree.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(ln(x), 1)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(\\ln\\left(x\\right), 1\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "At x = 1, the value is 0."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "ln(x)/(x - 1)",
+            "tex": "\\frac{\\ln\\left(x\\right)}{x - 1}"
+          }
+        ],
+        "note": "Both sides agree.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(5, 1)",
+      "result": {
+        "typed": "\\operatorname{slopekind}\\left(5, 1\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "At x = 1, the value is 5."
+          },
+          {
+            "say": "Look at the slope of the line from this point to a point close by, and let the other point come closer:",
+            "text": "0/(x - 1)",
+            "tex": "\\frac{0}{x - 1}"
+          }
+        ],
+        "note": "Both sides agree.",
+        "table": {
+          "head": [
+            "from the left",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "slopekind(ln(x), -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The logarithm of -1 is not defined: it needs a number above zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "slopekind(max(x, 0), 0)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "There is no function called \"max\".",
+        "hint": "Look it up in the list of tools, or put * between letters that are multiplied."
+      }
+    },
+    {
+      "line": "slopekind(a*x + b, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a function with one letter.",
+        "hint": "An example: x^2 - 3x."
+      }
+    },
+    {
+      "line": "smoothglue(x^2, a*x + b, 3)",
+      "result": {
+        "typed": "\\operatorname{smoothglue}\\left(x^{2}, a x + b, 3\\right)",
+        "text": "[6, -9]",
+        "tex": "\\left[6, -9\\right]",
+        "steps": [
+          {
+            "say": "The two values have to be the same:",
+            "text": "9 = 3a + b",
+            "tex": "9 = 3a + b"
+          },
+          {
+            "say": "The two slopes have to be the same, too:",
+            "text": "6 = a",
+            "tex": "6 = a"
+          },
+          {
+            "say": "Two equations and two letters: solve them together."
+          }
+        ],
+        "note": "a = 6 and b = -9. Now there's no gap and no corner."
+      }
+    },
+    {
+      "line": "smoothglue(a*x^2 + b, 4x - 1, 2)",
+      "result": {
+        "typed": "\\operatorname{smoothglue}\\left(a x^{2} + b, 4x - 1, 2\\right)",
+        "text": "[1, 3]",
+        "tex": "\\left[1, 3\\right]",
+        "steps": [
+          {
+            "say": "The two values have to be the same:",
+            "text": "4a + b = 7",
+            "tex": "4a + b = 7"
+          },
+          {
+            "say": "The two slopes have to be the same, too:",
+            "text": "4a = 4",
+            "tex": "4a = 4"
+          },
+          {
+            "say": "Two equations and two letters: solve them together."
+          }
+        ],
+        "note": "a = 1 and b = 3. Now there's no gap and no corner."
+      }
+    },
+    {
+      "line": "smoothglue(a*x^3 + b*x, x^2 + 4, 2)",
+      "result": {
+        "typed": "\\operatorname{smoothglue}\\left(a x^{3} + b x, x^{2} + 4, 2\\right)",
+        "text": "[0, 4]",
+        "tex": "\\left[0, 4\\right]",
+        "steps": [
+          {
+            "say": "The two values have to be the same:",
+            "text": "8a + 2b = 8",
+            "tex": "8a + 2b = 8"
+          },
+          {
+            "say": "The two slopes have to be the same, too:",
+            "text": "12a + b = 4",
+            "tex": "12a + b = 4"
+          },
+          {
+            "say": "Two equations and two letters: solve them together."
+          }
+        ],
+        "note": "a = 0 and b = 4. Now there's no gap and no corner."
+      }
+    },
+    {
+      "line": "smoothglue(sin(x), a*x + b, 0)",
+      "result": {
+        "typed": "\\operatorname{smoothglue}\\left(\\sin\\left(x\\right), a x + b, 0\\right)",
+        "text": "[1, 0]",
+        "tex": "\\left[1, 0\\right]",
+        "steps": [
+          {
+            "say": "The two values have to be the same:",
+            "text": "0 = b",
+            "tex": "0 = b"
+          },
+          {
+            "say": "The two slopes have to be the same, too:",
+            "text": "1 = a",
+            "tex": "1 = a"
+          },
+          {
+            "say": "Two equations and two letters: solve them together."
+          }
+        ],
+        "note": "a = 1 and b = 0. Now there's no gap and no corner."
+      }
+    },
+    {
+      "line": "smoothglue(e^x, a*x^2 + b*x + 1, 1)",
+      "result": {
+        "typed": "\\operatorname{smoothglue}\\left(e^{x}, a x^{2} + b x + 1, 1\\right)",
+        "text": "[1, e - 2]",
+        "tex": "\\left[1, e - 2\\right]",
+        "decimal": "1, 0.7182818285",
+        "steps": [
+          {
+            "say": "The two values have to be the same:",
+            "text": "e = a + b + 1",
+            "tex": "e = a + b + 1"
+          },
+          {
+            "say": "The two slopes have to be the same, too:",
+            "text": "e = 2a + b",
+            "tex": "e = 2a + b"
+          },
+          {
+            "say": "Two equations and two letters: solve them together."
+          }
+        ],
+        "note": "a = 1 and b = e - 2. Now there's no gap and no corner."
+      }
+    },
+    {
+      "line": "smoothglue(x^2, a*x, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs two more letters, for the numbers that you look for.",
+        "hint": "An example: smoothglue(x^2, a*x + b, 3)."
+      }
+    },
+    {
+      "line": "smoothglue(x^2, a*b*x + b, 3)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The two numbers may only be multiplied by something, and added.",
+        "hint": "An example: smoothglue(x^2, a*x + b, 3)."
+      }
+    },
+    {
+      "line": "smoothglue(1/x, a*x + b, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "One of the pieces has no value or no slope at x = 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "smoothglue(x^2, a + b, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "These two conditions don't fix the two numbers.",
+        "hint": "An example: smoothglue(x^2, a*x + b, 3)."
+      }
+    },
+    {
+      "line": "rolle(x^3 - 3x, 0, sqrt(3))",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(x^{3} - 3x, 0, \\sqrt{3}\\right)",
+        "text": "x = 1",
+        "tex": "x = 1",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0. At x = sqrt(3), it's 0."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "3x^2 - 3 = 0",
+            "tex": "3x^{2} - 3 = 0"
+          }
+        ],
+        "note": "Between two places with the same value, a function with a slope everywhere is level somewhere."
+      }
+    },
+    {
+      "line": "rolle(x^2 - 4x, 0, 4)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(x^{2} - 4x, 0, 4\\right)",
+        "text": "x = 2",
+        "tex": "x = 2",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0. At x = 4, it's 0."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "2x - 4",
+            "tex": "2x - 4"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "2x - 4 = 0",
+            "tex": "2x - 4 = 0"
+          }
+        ],
+        "note": "Between two places with the same value, a function with a slope everywhere is level somewhere."
+      }
+    },
+    {
+      "line": "rolle(sin(x), 0, pi)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(\\sin\\left(x\\right), 0, \\pi\\right)",
+        "text": "x = pi/2",
+        "tex": "x = \\frac{\\pi}{2}",
+        "decimal": "1.570796327",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0. At x = pi, it's 0."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "cos(x) = 0",
+            "tex": "\\cos\\left(x\\right) = 0"
+          }
+        ],
+        "note": "Between two places with the same value, a function with a slope everywhere is level somewhere."
+      }
+    },
+    {
+      "line": "rolle(abs(x), -1, 1)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(\\left|x\\right|, -1, 1\\right)",
+        "text": "no place",
+        "tex": "\\text{no place}",
+        "steps": [
+          {
+            "say": "At x = -1, the value is 1. At x = 1, it's 1."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "x/abs(x)",
+            "tex": "\\frac{x}{\\left|x\\right|}"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "x/abs(x) = 0",
+            "tex": "\\frac{x}{\\left|x\\right|} = 0"
+          }
+        ],
+        "note": "The theorem needs a slope at every place in between. There's no slope at x = 0."
+      }
+    },
+    {
+      "line": "rolle(x^2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(x^{2}, 0, 1\\right)",
+        "text": "no promise",
+        "tex": "\\text{no promise}",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0. At x = 1, it's 1."
+          }
+        ],
+        "note": "The two values are different, so Rolle's theorem says nothing. The mean value theorem does: try meanvalue."
+      }
+    },
+    {
+      "line": "rolle(x^3 - x, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(x^{3} - x, -1, 1\\right)",
+        "text": "x = -sqrt(3)/3 or x = sqrt(3)/3",
+        "tex": "x = -\\frac{\\sqrt{3}}{3} \\text{ or } x = \\frac{\\sqrt{3}}{3}",
+        "decimal": "-0.5773502692, 0.5773502692",
+        "steps": [
+          {
+            "say": "At x = -1, the value is 0. At x = 1, it's 0."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "3x^2 - 1",
+            "tex": "3x^{2} - 1"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "3x^2 - 1 = 0",
+            "tex": "3x^{2} - 1 = 0"
+          }
+        ],
+        "note": "Between two places with the same value, a function with a slope everywhere is level somewhere."
+      }
+    },
+    {
+      "line": "rolle(3, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(3, 0, 1\\right)",
+        "text": "0 < x < 1",
+        "tex": "0 < x < 1",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 3. At x = 1, it's 3."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "0 = 0",
+            "tex": "0 = 0"
+          }
+        ],
+        "note": "The function is level everywhere."
+      }
+    },
+    {
+      "line": "rolle(1/x, -1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rolle(x^2, 1, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first end has to be the smaller one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "rolle(x^4 - 2x^2, -2, 2)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(x^{4} - 2x^{2}, -2, 2\\right)",
+        "text": "x = -1 or x = 0 or x = 1",
+        "tex": "x = -1 \\text{ or } x = 0 \\text{ or } x = 1",
+        "steps": [
+          {
+            "say": "At x = -2, the value is 8. At x = 2, it's 8."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "4x^3 - 4x",
+            "tex": "4x^{3} - 4x"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "4x^3 - 4x = 0",
+            "tex": "4x^{3} - 4x = 0"
+          }
+        ],
+        "note": "Between two places with the same value, a function with a slope everywhere is level somewhere."
+      }
+    },
+    {
+      "line": "rolle(x*(1 - x)*e^x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{rolle}\\left(x \\left(1 - x\\right)e^{x}, 0, 1\\right)",
+        "text": "x = (sqrt(5) - 1)/2",
+        "tex": "x = \\frac{\\sqrt{5} - 1}{2}",
+        "decimal": "0.6180339887",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0. At x = 1, it's 0."
+          },
+          {
+            "say": "The two values are the same. Take the derivative:",
+            "text": "-e^x*(x^2 + x - 1)",
+            "tex": "-e^{x} \\left(x^{2} + x - 1\\right)"
+          },
+          {
+            "say": "Where is it 0?",
+            "text": "-e^x*(x^2 + x - 1) = 0",
+            "tex": "-e^{x} \\left(x^{2} + x - 1\\right) = 0"
+          }
+        ],
+        "note": "Between two places with the same value, a function with a slope everywhere is level somewhere."
+      }
+    },
+    {
+      "line": "cauchymean(x^3, x^2, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(x^{3}, x^{2}, 0, 2\\right)",
+        "text": "x = 4/3",
+        "tex": "x = \\frac{4}{3}",
+        "decimal": "1.333333333",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by 8, and the second one by 4."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "3x^2",
+            "tex": "3x^{2}"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "12x^2 = 16x",
+            "tex": "12x^{2} = 16x"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes. The changes have the ratio 2."
+      }
+    },
+    {
+      "line": "cauchymean(sin(x), cos(x), 0, pi/2)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(\\sin\\left(x\\right), \\cos\\left(x\\right), 0, \\frac{\\pi}{2}\\right)",
+        "text": "x = pi/4",
+        "tex": "x = \\frac{\\pi}{4}",
+        "decimal": "0.7853981634",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by 1, and the second one by -1."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "-sin(x)",
+            "tex": "-\\sin\\left(x\\right)"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "-cos(x) = -sin(x)",
+            "tex": "-\\cos\\left(x\\right) = -\\sin\\left(x\\right)"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes. The changes have the ratio -1."
+      }
+    },
+    {
+      "line": "cauchymean(x^2, x, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(x^{2}, x, 1, 5\\right)",
+        "text": "x = 3",
+        "tex": "x = 3",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by 24, and the second one by 4."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "8x = 24",
+            "tex": "8x = 24"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes. The changes have the ratio 6."
+      }
+    },
+    {
+      "line": "cauchymean(e^x, x^2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(e^{x}, x^{2}, 0, 1\\right)",
+        "text": "x = 0.4617582569",
+        "tex": "x = 0.4617582569",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by e - 1, and the second one by 1."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "e^x = 2e*x - 2x",
+            "tex": "e^{x} = 2e x - 2x"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes. The changes have the ratio e - 1."
+      }
+    },
+    {
+      "line": "cauchymean(x^3, x^2, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(x^{3}, x^{2}, -1, 1\\right)",
+        "text": "x = 0",
+        "tex": "x = 0",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by 2, and the second one by 0."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "3x^2",
+            "tex": "3x^{2}"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "0 = 4x",
+            "tex": "0 = 4x"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes."
+      }
+    },
+    {
+      "line": "cauchymean(x^2, y, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs two functions with the same letter.",
+        "hint": "An example: cauchymean(x^3, x^2, 0, 2)."
+      }
+    },
+    {
+      "line": "cauchymean(ln(x), 1/x, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(\\ln\\left(x\\right), \\frac{1}{x}, 1, 2\\right)",
+        "text": "x = 2ln(2)",
+        "tex": "x = 2 \\ln\\left(2\\right)",
+        "decimal": "1.386294361",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by ln(2), and the second one by -1/2."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "1/x",
+            "tex": "\\frac{1}{x}"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "-1/x^2",
+            "tex": "-\\frac{1}{x^{2}}"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "-1/(2x) = -ln(2)/x^2",
+            "tex": "-\\frac{1}{2x} = -\\frac{\\ln\\left(2\\right)}{x^{2}}"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes. The changes have the ratio -2ln(2)."
+      }
+    },
+    {
+      "line": "cauchymean(2x, 3x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(2x, 3x, 0, 1\\right)",
+        "text": "0 < x < 1",
+        "tex": "0 < x < 1",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by 2, and the second one by 3."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "6 = 6",
+            "tex": "6 = 6"
+          }
+        ],
+        "note": "Here it's true everywhere."
+      }
+    },
+    {
+      "line": "cauchymean(abs(x), x, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(\\left|x\\right|, x, -1, 1\\right)",
+        "text": "no place",
+        "tex": "\\text{no place}",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by 0, and the second one by 2."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "x/abs(x)",
+            "tex": "\\frac{x}{\\left|x\\right|}"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "2x/abs(x) = 0",
+            "tex": "\\frac{2x}{\\left|x\\right|} = 0"
+          }
+        ],
+        "note": "The theorem needs a slope of both functions at every place in between."
+      }
+    },
+    {
+      "line": "whereslope(x^3 - x, 2, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(x^{3} - x, 2, 0, 3\\right)",
+        "text": "x = 1",
+        "tex": "x = 1",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "3x^2 - 1",
+            "tex": "3x^{2} - 1"
+          },
+          {
+            "say": "At the two ends, the slope is -1 and 26. 2 is between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "3x^2 - 1 = 2",
+            "tex": "3x^{2} - 1 = 2"
+          }
+        ],
+        "note": "A derivative never skips a number, even if it has gaps. That's Darboux's theorem."
+      }
+    },
+    {
+      "line": "whereslope(x^2, 5, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(x^{2}, 5, 0, 1\\right)",
+        "text": "no place",
+        "tex": "\\text{no place}",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "At the two ends, the slope is 0 and 2. 5 is not between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "2x = 5",
+            "tex": "2x = 5"
+          }
+        ],
+        "note": "No theorem promised one."
+      }
+    },
+    {
+      "line": "whereslope(sin(x), 1/2, 0, pi)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(\\sin\\left(x\\right), \\frac{1}{2}, 0, \\pi\\right)",
+        "text": "x = pi/3",
+        "tex": "x = \\frac{\\pi}{3}",
+        "decimal": "1.047197551",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "At the two ends, the slope is 1 and -1. 1/2 is between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "cos(x) = 1/2",
+            "tex": "\\cos\\left(x\\right) = \\frac{1}{2}"
+          }
+        ],
+        "note": "A derivative never skips a number, even if it has gaps. That's Darboux's theorem."
+      }
+    },
+    {
+      "line": "whereslope(3x, 3, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(3x, 3, 0, 1\\right)",
+        "text": "0 < x < 1",
+        "tex": "0 < x < 1",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "At the two ends, the slope is 3 and 3. 3 is not between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "3 = 3",
+            "tex": "3 = 3"
+          }
+        ],
+        "note": "No theorem promised this place, but it's there."
+      }
+    },
+    {
+      "line": "whereslope(3x, 2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(3x, 2, 0, 1\\right)",
+        "text": "no place",
+        "tex": "\\text{no place}",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "At the two ends, the slope is 3 and 3. 2 is not between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "3 = 2",
+            "tex": "3 = 2"
+          }
+        ],
+        "note": "No theorem promised one."
+      }
+    },
+    {
+      "line": "whereslope(abs(x), 0, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(\\left|x\\right|, 0, -1, 1\\right)",
+        "text": "no place",
+        "tex": "\\text{no place}",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "x/abs(x)",
+            "tex": "\\frac{x}{\\left|x\\right|}"
+          },
+          {
+            "say": "At the two ends, the slope is -1 and 1. 0 is between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "x/abs(x) = 0",
+            "tex": "\\frac{x}{\\left|x\\right|} = 0"
+          }
+        ],
+        "note": "No theorem promised one."
+      }
+    },
+    {
+      "line": "whereslope(e^x, 2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(e^{x}, 2, 0, 1\\right)",
+        "text": "x = ln(2)",
+        "tex": "x = \\ln\\left(2\\right)",
+        "decimal": "0.6931471806",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "At the two ends, the slope is 1 and e. 2 is between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "e^x = 2",
+            "tex": "e^{x} = 2"
+          }
+        ],
+        "note": "A derivative never skips a number, even if it has gaps. That's Darboux's theorem."
+      }
+    },
+    {
+      "line": "whereslope(x^3, 3, -2, 2)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(x^{3}, 3, -2, 2\\right)",
+        "text": "x = -1 or x = 1",
+        "tex": "x = -1 \\text{ or } x = 1",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "3x^2",
+            "tex": "3x^{2}"
+          },
+          {
+            "say": "At the two ends, the slope is 12 and 12. 3 is not between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "3x^2 = 3",
+            "tex": "3x^{2} = 3"
+          }
+        ],
+        "note": "No theorem promised this place, but it's there."
+      }
+    },
+    {
+      "line": "whereslope(sqrt(x), 1, 0, 4)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(\\sqrt{x}, 1, 0, 4\\right)",
+        "text": "x = 1/4",
+        "tex": "x = \\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "1/(2sqrt(x))",
+            "tex": "\\frac{1}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "Solve this:",
+            "text": "1/(2sqrt(x)) = 1",
+            "tex": "\\frac{1}{2 \\sqrt{x}} = 1"
+          }
+        ],
+        "note": "No theorem promised this place, but it's there."
+      }
+    },
+    {
+      "line": "restplace(e^x, 0, 2, 1)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(e^{x}, 0, 2, 1\\right)",
+        "text": "x = ln(6e - 15)",
+        "tex": "x = \\ln\\left(6e - 15\\right)",
+        "decimal": "0.2697912092",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "x^2/2 + x + 1",
+            "tex": "\\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "At x = 1, it gives 5/2, and the function gives e. The rest is e - 5/2."
+          },
+          {
+            "say": "The rest is the derivative number 3 at a place in between, times (1)^3/3!. So that derivative has to be 6e - 15 there:",
+            "text": "e^x = 6e - 15",
+            "tex": "e^{x} = 6e - 15"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "restplace(x^3, 1, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(x^{3}, 1, 1, 2\\right)",
+        "text": "x = 4/3",
+        "tex": "x = \\frac{4}{3}",
+        "decimal": "1.333333333",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "3(x - 1) + 1",
+            "tex": "3 \\left(x - 1\\right) + 1"
+          },
+          {
+            "say": "At x = 2, it gives 4, and the function gives 8. The rest is 4."
+          },
+          {
+            "say": "The rest is the derivative number 2 at a place in between, times (1)^2/2!. So that derivative has to be 8 there:",
+            "text": "6x = 8",
+            "tex": "6x = 8"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "restplace(x^2, 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(x^{2}, 0, 1, 3\\right)",
+        "text": "0 < x < 3",
+        "tex": "0 < x < 3",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "At x = 3, it gives 0, and the function gives 9. The rest is 9."
+          },
+          {
+            "say": "The rest is the derivative number 2 at a place in between, times (3)^2/2!. So that derivative has to be 2 there:",
+            "text": "2 = 2",
+            "tex": "2 = 2"
+          }
+        ],
+        "note": "This derivative is the same everywhere, so every place in between works."
+      }
+    },
+    {
+      "line": "restplace(1/x, 1, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(\\frac{1}{x}, 1, 1, 2\\right)",
+        "text": "x = cbrt(2)",
+        "tex": "x = \\sqrt[3]{2}",
+        "decimal": "1.25992105",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "1 - (x - 1)",
+            "tex": "1 - \\left(x - 1\\right)"
+          },
+          {
+            "say": "At x = 2, it gives 0, and the function gives 1/2. The rest is 1/2."
+          },
+          {
+            "say": "The rest is the derivative number 2 at a place in between, times (1)^2/2!. So that derivative has to be 1 there:",
+            "text": "2/x^3 = 1",
+            "tex": "\\frac{2}{x^{3}} = 1"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "restplace(sin(x), 0, 2, 1)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(\\sin\\left(x\\right), 0, 2, 1\\right)",
+        "text": "x = acos(6 - 6sin(1))",
+        "tex": "x = \\cos^{-1}\\left(6 - 6 \\sin\\left(1\\right)\\right)",
+        "decimal": "0.3137785621",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "At x = 1, it gives 1, and the function gives sin(1). The rest is sin(1) - 1."
+          },
+          {
+            "say": "The rest is the derivative number 3 at a place in between, times (1)^3/3!. So that derivative has to be 6sin(1) - 6 there:",
+            "text": "-cos(x) = 6sin(1) - 6",
+            "tex": "-\\cos\\left(x\\right) = 6 \\sin\\left(1\\right) - 6"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "restplace(x^4, 0, 2, -1)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(x^{4}, 0, 2, -1\\right)",
+        "text": "x = -1/4",
+        "tex": "x = -\\frac{1}{4}",
+        "decimal": "-0.25",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "At x = -1, it gives 0, and the function gives 1. The rest is 1."
+          },
+          {
+            "say": "The rest is the derivative number 3 at a place in between, times (-1)^3/3!. So that derivative has to be -6 there:",
+            "text": "24x = -6",
+            "tex": "24x = -6"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "restplace(sqrt(x), 1, 0, 4)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(\\sqrt{x}, 1, 0, 4\\right)",
+        "text": "x = 9/4",
+        "tex": "x = \\frac{9}{4}",
+        "decimal": "2.25",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "At x = 4, it gives 1, and the function gives 2. The rest is 1."
+          },
+          {
+            "say": "The rest is the derivative number 1 at a place in between, times (3)^1/1!. So that derivative has to be 1/3 there:",
+            "text": "1/(2sqrt(x)) = 1/3",
+            "tex": "\\frac{1}{2 \\sqrt{x}} = \\frac{1}{3}"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "restplace(x^2, 1, 1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The two places have to be different.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "restplace(ln(x), 1, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(\\ln\\left(x\\right), 1, 1, 2\\right)",
+        "text": "x = sqrt(1/(2 - 2ln(2)))",
+        "tex": "x = \\sqrt{\\frac{1}{2 - 2 \\ln\\left(2\\right)}}",
+        "decimal": "1.276497425",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "x - 1",
+            "tex": "x - 1"
+          },
+          {
+            "say": "At x = 2, it gives 1, and the function gives ln(2). The rest is ln(2) - 1."
+          },
+          {
+            "say": "The rest is the derivative number 2 at a place in between, times (1)^2/2!. So that derivative has to be 2ln(2) - 2 there:",
+            "text": "-1/x^2 = 2ln(2) - 2",
+            "tex": "-\\frac{1}{x^{2}} = 2 \\ln\\left(2\\right) - 2"
+          }
+        ],
+        "note": "Taylor's theorem promises such a place between the two."
+      }
+    },
+    {
+      "line": "restplace(abs(x), -1, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{restplace}\\left(\\left|x\\right|, -1, 0, 1\\right)",
+        "text": "no place",
+        "tex": "\\text{no place}",
+        "steps": [
+          {
+            "say": "The Taylor polynomial:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "At x = 1, it gives 1, and the function gives 1. The rest is 0."
+          },
+          {
+            "say": "The rest is the derivative number 1 at a place in between, times (2)^1/1!. So that derivative has to be 0 there:",
+            "text": "x/abs(x) = 0",
+            "tex": "\\frac{x}{\\left|x\\right|} = 0"
+          }
+        ],
+        "note": "The theorem needs a derivative number 1 everywhere in between."
+      }
+    },
+    {
+      "line": "restplace(e^x, 0, 13, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The degree has to be a whole number from 0 to 12.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "restplace(1/x, 1, 1, -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "darboux(x^2, 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(x^{2}, 0, 1, 4\\right)",
+        "text": "[7/32, 15/32]",
+        "tex": "\\left[\\frac{7}{32}, \\frac{15}{32}\\right]",
+        "decimal": "0.21875, 0.46875",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 4 pieces, the integral is from 7/32 to 15/32. The two sums are 1/4 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/4",
+              "0",
+              "1/16"
+            ],
+            [
+              "1/4",
+              "1/2",
+              "1/16",
+              "1/4"
+            ],
+            [
+              "1/2",
+              "3/4",
+              "1/4",
+              "9/16"
+            ],
+            [
+              "3/4",
+              "1",
+              "9/16",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(x^2, [0, 1, 3])",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(x^{2}, \\left[0, 1, 3\\right]\\right)",
+        "text": "[2, 19]",
+        "tex": "\\left[2, 19\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 2 pieces, the integral is from 2 to 19. The two sums are 17 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "3",
+              "1",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(x^2 - 2x, 0, 3, 3)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(x^{2} - 2x, 0, 3, 3\\right)",
+        "text": "[-2, 3]",
+        "tex": "\\left[-2, 3\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 3 pieces, the integral is from -2 to 3. The two sums are 5 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "2",
+              "-1",
+              "0"
+            ],
+            [
+              "2",
+              "3",
+              "0",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(sin(x), 0, pi, 4)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(\\sin\\left(x\\right), 0, \\pi, 4\\right)",
+        "text": "[1.110720735, 2.681517061]",
+        "tex": "\\left[1.110720735, 2.681517061\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 4 pieces, the integral is from 1.110720735 to 2.681517061. The two sums are 1.570796327 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "pi/4",
+              "0",
+              "sqrt(2)/2"
+            ],
+            [
+              "pi/4",
+              "pi/2",
+              "sqrt(2)/2",
+              "1"
+            ],
+            [
+              "pi/2",
+              "3pi/4",
+              "sqrt(2)/2",
+              "1"
+            ],
+            [
+              "3pi/4",
+              "pi",
+              "0",
+              "sqrt(2)/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(1/x, 1, 2, 5)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(\\frac{1}{x}, 1, 2, 5\\right)",
+        "text": "[1627/2520, 1879/2520]",
+        "tex": "\\left[\\frac{1627}{2520}, \\frac{1879}{2520}\\right]",
+        "decimal": "0.6456349206, 0.7456349206",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 5 pieces, the integral is from 1627/2520 to 1879/2520. The two sums are 1/10 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "1",
+              "6/5",
+              "5/6",
+              "1"
+            ],
+            [
+              "6/5",
+              "7/5",
+              "5/7",
+              "5/6"
+            ],
+            [
+              "7/5",
+              "8/5",
+              "5/8",
+              "5/7"
+            ],
+            [
+              "8/5",
+              "9/5",
+              "5/9",
+              "5/8"
+            ],
+            [
+              "9/5",
+              "2",
+              "1/2",
+              "5/9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(1/x, 0, 1, 5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "darboux(5, 0, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(5, 0, 2, 3\\right)",
+        "text": "[10, 10]",
+        "tex": "\\left[10, 10\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 3 pieces, the integral is from 10 to 10. The two sums are 0 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "2/3",
+              "5",
+              "5"
+            ],
+            [
+              "2/3",
+              "4/3",
+              "5",
+              "5"
+            ],
+            [
+              "4/3",
+              "2",
+              "5",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(abs(x), -1, 2, 2)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(\\left|x\\right|, -1, 2, 2\\right)",
+        "text": "[3/4, 9/2]",
+        "tex": "\\left[\\frac{3}{4}, \\frac{9}{2}\\right]",
+        "decimal": "0.75, 4.5",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 2 pieces, the integral is from 3/4 to 9/2. The two sums are 15/4 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "-1",
+              "1/2",
+              "0",
+              "1"
+            ],
+            [
+              "1/2",
+              "2",
+              "1/2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(x^3 - x, -1, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(x^{3} - x, -1, 1, 5\\right)",
+        "text": "[-0.3075600718, 0.3075600718]",
+        "tex": "\\left[-0.3075600718, 0.3075600718\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 5 pieces, the integral is from -0.3075600718 to 0.3075600718. The two sums are 0.6151201436 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "-1",
+              "-3/5",
+              "0",
+              "48/125"
+            ],
+            [
+              "-3/5",
+              "-1/5",
+              "24/125",
+              "2sqrt(3)/9"
+            ],
+            [
+              "-1/5",
+              "1/5",
+              "-24/125",
+              "24/125"
+            ],
+            [
+              "1/5",
+              "3/5",
+              "-2sqrt(3)/9",
+              "-24/125"
+            ],
+            [
+              "3/5",
+              "1",
+              "-48/125",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(sqrt(x), 0, 4, 4)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(\\sqrt{x}, 0, 4, 4\\right)",
+        "text": "[4.14626437, 6.14626437]",
+        "tex": "\\left[4.14626437, 6.14626437\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 4 pieces, the integral is from 4.14626437 to 6.14626437. The two sums are 2 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "2",
+              "1",
+              "sqrt(2)"
+            ],
+            [
+              "2",
+              "3",
+              "sqrt(2)",
+              "sqrt(3)"
+            ],
+            [
+              "3",
+              "4",
+              "sqrt(3)",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(e^x, 0, 1, 10)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(e^{x}, 0, 1, 10\\right)",
+        "text": "[1.6337994, 1.805627583]",
+        "tex": "\\left[1.6337994, 1.805627583\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 10 pieces, the integral is from 1.6337994 to 1.805627583. The two sums are 0.1718281828 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/10",
+              "1",
+              "e^(1/10)"
+            ],
+            [
+              "1/10",
+              "1/5",
+              "e^(1/10)",
+              "e^(1/5)"
+            ],
+            [
+              "1/5",
+              "3/10",
+              "e^(1/5)",
+              "e^(3/10)"
+            ],
+            [
+              "3/10",
+              "2/5",
+              "e^(3/10)",
+              "e^(2/5)"
+            ],
+            [
+              "2/5",
+              "1/2",
+              "e^(2/5)",
+              "sqrt(e)"
+            ],
+            [
+              "1/2",
+              "3/5",
+              "sqrt(e)",
+              "e^(3/5)"
+            ],
+            [
+              "3/5",
+              "7/10",
+              "e^(3/5)",
+              "e^(7/10)"
+            ],
+            [
+              "7/10",
+              "4/5",
+              "e^(7/10)",
+              "e^(4/5)"
+            ],
+            [
+              "4/5",
+              "9/10",
+              "e^(4/5)",
+              "e^(9/10)"
+            ],
+            [
+              "9/10",
+              "1",
+              "e^(9/10)",
+              "e"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(x^2, 0, 1, 41)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of pieces has to be from 1 to 40.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "darboux(x^2, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs the number of pieces, too.",
+        "hint": "An example: darboux(x^2, 0, 1, 4)."
+      }
+    },
+    {
+      "line": "darboux(x^2, [0, 2, 1])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The places have to get larger from left to right.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "darboux(x^2, [0])",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This needs a list of 2 to 41 places.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "darboux(1/x, 1, 2, 40)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(\\frac{1}{x}, 1, 2, 40\\right)",
+        "text": "[0.68693624, 0.69943624]",
+        "tex": "\\left[0.68693624, 0.69943624\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 40 pieces, the integral is from 0.68693624 to 0.69943624. The two sums are 1/80 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "1",
+              "41/40",
+              "40/41",
+              "1"
+            ],
+            [
+              "41/40",
+              "21/20",
+              "20/21",
+              "40/41"
+            ],
+            [
+              "21/20",
+              "43/40",
+              "40/43",
+              "20/21"
+            ],
+            [
+              "43/40",
+              "11/10",
+              "10/11",
+              "40/43"
+            ],
+            [
+              "11/10",
+              "9/8",
+              "8/9",
+              "10/11"
+            ],
+            [
+              "9/8",
+              "23/20",
+              "20/23",
+              "8/9"
+            ],
+            [
+              "23/20",
+              "47/40",
+              "40/47",
+              "20/23"
+            ],
+            [
+              "47/40",
+              "6/5",
+              "5/6",
+              "40/47"
+            ],
+            [
+              "6/5",
+              "49/40",
+              "40/49",
+              "5/6"
+            ],
+            [
+              "49/40",
+              "5/4",
+              "4/5",
+              "40/49"
+            ],
+            [
+              "5/4",
+              "51/40",
+              "40/51",
+              "4/5"
+            ],
+            [
+              "51/40",
+              "13/10",
+              "10/13",
+              "40/51"
+            ],
+            [
+              "13/10",
+              "53/40",
+              "40/53",
+              "10/13"
+            ],
+            [
+              "53/40",
+              "27/20",
+              "20/27",
+              "40/53"
+            ],
+            [
+              "27/20",
+              "11/8",
+              "8/11",
+              "20/27"
+            ],
+            [
+              "11/8",
+              "7/5",
+              "5/7",
+              "8/11"
+            ],
+            [
+              "7/5",
+              "57/40",
+              "40/57",
+              "5/7"
+            ],
+            [
+              "57/40",
+              "29/20",
+              "20/29",
+              "40/57"
+            ],
+            [
+              "29/20",
+              "59/40",
+              "40/59",
+              "20/29"
+            ],
+            [
+              "59/40",
+              "3/2",
+              "2/3",
+              "40/59"
+            ],
+            [
+              "3/2",
+              "61/40",
+              "40/61",
+              "2/3"
+            ],
+            [
+              "61/40",
+              "31/20",
+              "20/31",
+              "40/61"
+            ],
+            [
+              "31/20",
+              "63/40",
+              "40/63",
+              "20/31"
+            ],
+            [
+              "63/40",
+              "8/5",
+              "5/8",
+              "40/63"
+            ],
+            [
+              "8/5",
+              "13/8",
+              "8/13",
+              "5/8"
+            ],
+            [
+              "13/8",
+              "33/20",
+              "20/33",
+              "8/13"
+            ],
+            [
+              "33/20",
+              "67/40",
+              "40/67",
+              "20/33"
+            ],
+            [
+              "67/40",
+              "17/10",
+              "10/17",
+              "40/67"
+            ],
+            [
+              "17/10",
+              "69/40",
+              "40/69",
+              "10/17"
+            ],
+            [
+              "69/40",
+              "7/4",
+              "4/7",
+              "40/69"
+            ],
+            [
+              "7/4",
+              "71/40",
+              "40/71",
+              "4/7"
+            ],
+            [
+              "71/40",
+              "9/5",
+              "5/9",
+              "40/71"
+            ],
+            [
+              "9/5",
+              "73/40",
+              "40/73",
+              "5/9"
+            ],
+            [
+              "73/40",
+              "37/20",
+              "20/37",
+              "40/73"
+            ],
+            [
+              "37/20",
+              "15/8",
+              "8/15",
+              "20/37"
+            ],
+            [
+              "15/8",
+              "19/10",
+              "10/19",
+              "8/15"
+            ],
+            [
+              "19/10",
+              "77/40",
+              "40/77",
+              "10/19"
+            ],
+            [
+              "77/40",
+              "39/20",
+              "20/39",
+              "40/77"
+            ],
+            [
+              "39/20",
+              "79/40",
+              "40/79",
+              "20/39"
+            ],
+            [
+              "79/40",
+              "2",
+              "1/2",
+              "40/79"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(x*e^(-x), 0, 3, 6)",
+      "result": {
+        "typed": "\\operatorname{darboux}\\left(x e^{-x}, 0, 3, 6\\right)",
+        "text": "[0.6316024191, 0.9248012577]",
+        "tex": "\\left[0.6316024191, 0.9248012577\\right]",
+        "steps": [
+          {
+            "say": "In each piece, find the lowest and the highest value."
+          },
+          {
+            "say": "Add up width times value, once with all the lowest and once with all the highest ones."
+          }
+        ],
+        "note": "With 6 pieces, the integral is from 0.6316024191 to 0.9248012577. The two sums are 0.2931988386 apart.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "lowest",
+            "highest"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/2",
+              "0",
+              "1/(2sqrt(e))"
+            ],
+            [
+              "1/2",
+              "1",
+              "1/(2sqrt(e))",
+              "1/e"
+            ],
+            [
+              "1",
+              "3/2",
+              "3/(2e*sqrt(e))",
+              "1/e"
+            ],
+            [
+              "3/2",
+              "2",
+              "2/e^2",
+              "3/(2e*sqrt(e))"
+            ],
+            [
+              "2",
+              "5/2",
+              "5/(2e^2*sqrt(e))",
+              "2/e^2"
+            ],
+            [
+              "5/2",
+              "3",
+              "3/e^3",
+              "5/(2e^2*sqrt(e))"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darboux(floor(x), 0, 3, 6)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no derivative for floor.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "enoughpieces(x^2, 0, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(x^{2}, 0, 1, \\frac{1}{100}\\right)",
+        "text": "101",
+        "tex": "101",
+        "steps": [
+          {
+            "say": "The function only goes one way. In each piece, the lowest and the highest value are at the ends, so the differences add up to the whole change, 1."
+          },
+          {
+            "say": "With n pieces, the two sums are (1)/n apart. That has to be below 1/100."
+          }
+        ],
+        "note": "One less isn't enough."
+      }
+    },
+    {
+      "line": "enoughpieces(x^2, -1, 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(x^{2}, -1, 1, \\frac{1}{10}\\right)",
+        "text": "81",
+        "tex": "81",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The smallest value is -2, at x = -1. The largest is 2, at x = 1."
+          },
+          {
+            "say": "The slope never has a larger size than 2. So in a piece of the width w, the lowest and the highest value are at most (2)*w apart."
+          },
+          {
+            "say": "With n pieces, the two sums are at most (8)/n apart. That has to be below 1/10."
+          }
+        ],
+        "note": "That's enough for sure. Often, fewer pieces do it, too."
+      }
+    },
+    {
+      "line": "enoughpieces(1/x, 1, 2, 1/1000)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(\\frac{1}{x}, 1, 2, \\frac{1}{1000}\\right)",
+        "text": "501",
+        "tex": "501",
+        "steps": [
+          {
+            "say": "The function only goes one way. In each piece, the lowest and the highest value are at the ends, so the differences add up to the whole change, 1/2."
+          },
+          {
+            "say": "With n pieces, the two sums are (1/2)/n apart. That has to be below 1/1000."
+          }
+        ],
+        "note": "One less isn't enough."
+      }
+    },
+    {
+      "line": "enoughpieces(sin(x), 0, pi, 1/10)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(\\sin\\left(x\\right), 0, \\pi, \\frac{1}{10}\\right)",
+        "text": "99",
+        "tex": "99",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "The smallest value is -1, at x = pi. The largest is 1, at x = 0."
+          },
+          {
+            "say": "The slope never has a larger size than 1. So in a piece of the width w, the lowest and the highest value are at most (1)*w apart."
+          },
+          {
+            "say": "With n pieces, the two sums are at most (pi^2)/n apart. That has to be below 1/10."
+          }
+        ],
+        "note": "That's enough for sure. Often, fewer pieces do it, too."
+      }
+    },
+    {
+      "line": "enoughpieces(e^x, 0, 1, 0.01)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(e^{x}, 0, 1, 0.01\\right)",
+        "text": "172",
+        "tex": "172",
+        "steps": [
+          {
+            "say": "The function only goes one way. In each piece, the lowest and the highest value are at the ends, so the differences add up to the whole change, e - 1."
+          },
+          {
+            "say": "With n pieces, the two sums are (e - 1)/n apart. That has to be below 1/100."
+          }
+        ],
+        "note": "One less isn't enough."
+      }
+    },
+    {
+      "line": "enoughpieces(sqrt(x), 0, 4, 1/2)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(\\sqrt{x}, 0, 4, \\frac{1}{2}\\right)",
+        "text": "17",
+        "tex": "17",
+        "steps": [
+          {
+            "say": "The function only goes one way. In each piece, the lowest and the highest value are at the ends, so the differences add up to the whole change, 2."
+          },
+          {
+            "say": "With n pieces, the two sums are (8)/n apart. That has to be below 1/2."
+          }
+        ],
+        "note": "One less isn't enough."
+      }
+    },
+    {
+      "line": "enoughpieces(5, 0, 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(5, 0, 1, \\frac{1}{10}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The function is level, so the two sums are the same."
+          }
+        ]
+      }
+    },
+    {
+      "line": "enoughpieces(x^3, -1, 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(x^{3}, -1, 1, \\frac{1}{10}\\right)",
+        "text": "41",
+        "tex": "41",
+        "steps": [
+          {
+            "say": "The function only goes one way. In each piece, the lowest and the highest value are at the ends, so the differences add up to the whole change, 2."
+          },
+          {
+            "say": "With n pieces, the two sums are (4)/n apart. That has to be below 1/10."
+          }
+        ],
+        "note": "One less isn't enough."
+      }
+    },
+    {
+      "line": "enoughpieces(1/x, 0, 1, 1/10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "enoughpieces(x, 0, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(x, 0, 1, 2\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The function only goes one way. In each piece, the lowest and the highest value are at the ends, so the differences add up to the whole change, 1."
+          },
+          {
+            "say": "With n pieces, the two sums are (1)/n apart. That has to be below 2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "enoughpieces(sqrt(abs(x)), -1, 1, 1/10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a slope that has a value everywhere between the two ends.",
+        "hint": "lipschitz(sqrt(x), 0, 1) can't work: the slope of the root has no bound at 0."
+      }
+    },
+    {
+      "line": "enoughpieces(abs(x), -1, 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{enoughpieces}\\left(\\left|x\\right|, -1, 1, \\frac{1}{10}\\right)",
+        "text": "41",
+        "tex": "41",
+        "steps": [
+          {
+            "say": "The slope is the same everywhere:",
+            "text": "-1",
+            "tex": "-1"
+          },
+          {
+            "say": "The slope is the same everywhere:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "The slope never has a larger size than 1. So in a piece of the width w, the lowest and the highest value are at most (1)*w apart."
+          },
+          {
+            "say": "With n pieces, the two sums are at most (4)/n apart. That has to be below 1/10."
+          }
+        ],
+        "note": "That's enough for sure. Often, fewer pieces do it, too."
+      }
+    },
+    {
+      "line": "cutsum(x^2, [0, 1, 3], [1/2, 2])",
+      "result": {
+        "typed": "\\operatorname{cutsum}\\left(x^{2}, \\left[0, 1, 3\\right], \\left[\\frac{1}{2}, 2\\right]\\right)",
+        "text": "33/4",
+        "tex": "\\frac{33}{4}",
+        "decimal": "8.25",
+        "steps": [
+          {
+            "say": "In each piece, take the width times the value at the place that you chose."
+          },
+          {
+            "say": "Add them up."
+          }
+        ],
+        "note": "The widest piece has the width 2. If the widest piece goes to 0, such sums go to the integral.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "place",
+            "value"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1/2",
+              "1/4"
+            ],
+            [
+              "1",
+              "3",
+              "2",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cutsum(1/x, [1, 3/2, 2], [1, 2])",
+      "result": {
+        "typed": "\\operatorname{cutsum}\\left(\\frac{1}{x}, \\left[1, \\frac{3}{2}, 2\\right], \\left[1, 2\\right]\\right)",
+        "text": "3/4",
+        "tex": "\\frac{3}{4}",
+        "decimal": "0.75",
+        "steps": [
+          {
+            "say": "In each piece, take the width times the value at the place that you chose."
+          },
+          {
+            "say": "Add them up."
+          }
+        ],
+        "note": "The widest piece has the width 1/2. If the widest piece goes to 0, such sums go to the integral.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "place",
+            "value"
+          ],
+          "rows": [
+            [
+              "1",
+              "3/2",
+              "1",
+              "1"
+            ],
+            [
+              "3/2",
+              "2",
+              "2",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cutsum(x^2, [0, 1, 3], [2, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "2 isn't between 0 and 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cutsum(x^2, [0, 1, 3], [1])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "3 cuts make 2 pieces, so this needs 2 places to look at.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cutsum(sin(x), [0, 1, 2], [0, 2])",
+      "result": {
+        "typed": "\\operatorname{cutsum}\\left(\\sin\\left(x\\right), \\left[0, 1, 2\\right], \\left[0, 2\\right]\\right)",
+        "text": "0.9092974268",
+        "tex": "0.9092974268",
+        "steps": [
+          {
+            "say": "In each piece, take the width times the value at the place that you chose."
+          },
+          {
+            "say": "Add them up."
+          }
+        ],
+        "note": "The widest piece has the width 1. If the widest piece goes to 0, such sums go to the integral.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "place",
+            "value"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2",
+              "2",
+              "sin(2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cutsum(1/x, [0, 1], [0])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no value at x = 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cutsum(5, [0, 1, 4], [0, 2])",
+      "result": {
+        "typed": "\\operatorname{cutsum}\\left(5, \\left[0, 1, 4\\right], \\left[0, 2\\right]\\right)",
+        "text": "20",
+        "tex": "20",
+        "steps": [
+          {
+            "say": "In each piece, take the width times the value at the place that you chose."
+          },
+          {
+            "say": "Add them up."
+          }
+        ],
+        "note": "The widest piece has the width 3. If the widest piece goes to 0, such sums go to the integral.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "place",
+            "value"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "5"
+            ],
+            [
+              "1",
+              "4",
+              "2",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cutsum(sqrt(x), [0, 1, 4], [1, 4])",
+      "result": {
+        "typed": "\\operatorname{cutsum}\\left(\\sqrt{x}, \\left[0, 1, 4\\right], \\left[1, 4\\right]\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "In each piece, take the width times the value at the place that you chose."
+          },
+          {
+            "say": "Add them up."
+          }
+        ],
+        "note": "The widest piece has the width 3. If the widest piece goes to 0, such sums go to the integral.",
+        "table": {
+          "head": [
+            "from",
+            "to",
+            "place",
+            "value"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "4",
+              "4",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "popcornsum(1)",
+      "result": {
+        "typed": "\\operatorname{popcornsum}\\left(1\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "In each piece, the highest value is 1/q, where q is the smallest number below the line of all fractions in the piece."
+          },
+          {
+            "say": "Add up these values, and divide by 1."
+          }
+        ],
+        "note": "The lower sum is always 0, because each piece has irrational numbers in it. The upper sum goes to 0, too, so the integral is 0.",
+        "table": {
+          "head": [
+            "highest value",
+            "pieces"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "popcornsum(2)",
+      "result": {
+        "typed": "\\operatorname{popcornsum}\\left(2\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "In each piece, the highest value is 1/q, where q is the smallest number below the line of all fractions in the piece."
+          },
+          {
+            "say": "Add up these values, and divide by 2."
+          }
+        ],
+        "note": "The lower sum is always 0, because each piece has irrational numbers in it. The upper sum goes to 0, too, so the integral is 0.",
+        "table": {
+          "head": [
+            "highest value",
+            "pieces"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "popcornsum(10)",
+      "result": {
+        "typed": "\\operatorname{popcornsum}\\left(10\\right)",
+        "text": "137/300",
+        "tex": "\\frac{137}{300}",
+        "decimal": "0.4566666667",
+        "steps": [
+          {
+            "say": "In each piece, the highest value is 1/q, where q is the smallest number below the line of all fractions in the piece."
+          },
+          {
+            "say": "Add up these values, and divide by 10."
+          }
+        ],
+        "note": "The lower sum is always 0, because each piece has irrational numbers in it. The upper sum goes to 0, too, so the integral is 0.",
+        "table": {
+          "head": [
+            "highest value",
+            "pieces"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1/2",
+              "2"
+            ],
+            [
+              "1/3",
+              "2"
+            ],
+            [
+              "1/4",
+              "2"
+            ],
+            [
+              "1/5",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "popcornsum(100)",
+      "result": {
+        "typed": "\\operatorname{popcornsum}\\left(100\\right)",
+        "text": "22260151/170170000",
+        "tex": "\\frac{22260151}{170170000}",
+        "decimal": "0.1308112535",
+        "steps": [
+          {
+            "say": "In each piece, the highest value is 1/q, where q is the smallest number below the line of all fractions in the piece."
+          },
+          {
+            "say": "Add up these values, and divide by 100."
+          }
+        ],
+        "note": "The lower sum is always 0, because each piece has irrational numbers in it. The upper sum goes to 0, too, so the integral is 0.",
+        "table": {
+          "head": [
+            "highest value",
+            "pieces"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1/2",
+              "2"
+            ],
+            [
+              "1/3",
+              "2"
+            ],
+            [
+              "1/4",
+              "4"
+            ],
+            [
+              "1/5",
+              "8"
+            ],
+            [
+              "1/6",
+              "2"
+            ],
+            [
+              "1/7",
+              "6"
+            ],
+            [
+              "1/8",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "popcornsum(2000)",
+      "result": {
+        "typed": "\\operatorname{popcornsum}\\left(2000\\right)",
+        "text": "0.02597639549",
+        "tex": "0.02597639549",
+        "steps": [
+          {
+            "say": "In each piece, the highest value is 1/q, where q is the smallest number below the line of all fractions in the piece."
+          },
+          {
+            "say": "Add up these values, and divide by 2000."
+          }
+        ],
+        "note": "The lower sum is always 0, because each piece has irrational numbers in it. The upper sum goes to 0, too, so the integral is 0.",
+        "table": {
+          "head": [
+            "highest value",
+            "pieces"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "1/2",
+              "2"
+            ],
+            [
+              "1/3",
+              "2"
+            ],
+            [
+              "1/4",
+              "4"
+            ],
+            [
+              "1/5",
+              "8"
+            ],
+            [
+              "1/6",
+              "2"
+            ],
+            [
+              "1/7",
+              "6"
+            ],
+            [
+              "1/8",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "popcornsum(2001)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of pieces has to be from 1 to 2000.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "popcornsum(0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of pieces has to be from 1 to 2000.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "cauchymean(e^x, x^2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{cauchymean}\\left(e^{x}, x^{2}, 0, 1\\right)",
+        "text": "x = 0.4617582569",
+        "tex": "x = 0.4617582569",
+        "steps": [
+          {
+            "say": "From end to end, the first function changes by e - 1, and the second one by 1."
+          },
+          {
+            "say": "The derivative of the first one:",
+            "text": "e^x",
+            "tex": "e^{x}"
+          },
+          {
+            "say": "The derivative of the second one:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "Now each derivative times the change of the other function:",
+            "text": "e^x = 2e*x - 2x",
+            "tex": "e^{x} = 2e x - 2x"
+          }
+        ],
+        "note": "There, the two slopes have the same ratio as the two changes. The changes have the ratio e - 1."
+      }
+    },
+    {
+      "line": "whereslope(x*exp(-x), 1/3, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{whereslope}\\left(x \\exp\\left(-x\\right), \\frac{1}{3}, 0, 1\\right)",
+        "text": "x = 0.4678265256",
+        "tex": "x = 0.4678265256",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "(1 - x)/e^x",
+            "tex": "\\frac{1 - x}{e^{x}}"
+          },
+          {
+            "say": "At the two ends, the slope is 1 and 0. 1/3 is between them."
+          },
+          {
+            "say": "Solve this:",
+            "text": "(1 - x)/e^x = 1/3",
+            "tex": "\\frac{1 - x}{e^{x}} = \\frac{1}{3}"
+          }
+        ],
+        "note": "A derivative never skips a number, even if it has gaps. That's Darboux's theorem."
       }
     }
   ],

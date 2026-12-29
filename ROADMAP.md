@@ -363,7 +363,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Real analysis, unit 1: numbers and limits** (v2.92.0): 16 lessons, from the holes between the fractions to Cauchy sequences, with every proof, a deck with typed answers, endless practice, and nine new math tools
 - ✅ **Real analysis, unit 2: infinite sums** (v2.93.0): 16 lessons, from partial sums to the Cantor set, with every proof, a deck with typed answers, endless practice, and 12 new math tools
 - ✅ **Real analysis, unit 3: continuity** (v2.94.0): 16 lessons, from epsilon and delta to fixed points, with every proof, a deck with typed answers, endless practice, and 11 new math tools
-- ⬜ **Real analysis, unit 4**: derivatives and integrals
+- ✅ **Real analysis, unit 4: derivatives and integrals** (v2.95.0): 16 lessons, from the exact slope to a logarithm made from an area, with every proof, a deck with typed answers, endless practice, and ten new math tools
 - ⬜ **Real analysis, unit 5**: sequences of functions
 - ⬜ **Beyond**: topology
 - 💭 A site of its own for mathematics, built on SparkQuill

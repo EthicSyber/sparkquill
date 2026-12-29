@@ -9,7 +9,7 @@ from ..errors import MathConvergenceError, MathDomainError, MathLimitError, Math
 from .algebra import (NEG_INF, as_fraction, coefficients, poly_div, poly_of,
                       simplify, together)
 from .expr import (E, HALF, INF, MINUS, ONE, TWO, ZERO, Expr, add, compile_real, div, evalf, expand, fn, has, is_int, is_num, is_zero, letters, mul, neg,
-                   num, power, split_coef, sub, subs, sym, walk)
+                   num, power, rebuild, same_value, split_coef, sub, subs, sym, walk)
 
 
 def diff(e: Expr, x: str) -> Expr:
@@ -113,8 +113,38 @@ def quad(run: Callable[[dict], float], x: str, a: float, b: float) -> float:
 
 # --- limits and series --------------------------------------------------------
 
+def without_bars(e: Expr, x: str, at: float, way: int) -> Expr:
+    """The formula without ``abs`` that holds right beside a place. Bars stay where the sign isn't clear."""
+    if e.kind not in ("+", "*", "^", "f") or not has(e, x):
+        return e
+    made = rebuild(e, [without_bars(k, x, at, way) for k in e.args])
+    if e.kind != "f" or e.name != "abs":
+        return made
+    inner = without_bars(e.args[0], x, at, way)
+    beside = _near(compile_real(inner), x, at, way)
+    return inner if beside and min(beside) > 0 else neg(inner) if beside and max(beside) < 0 else made
+
+
+def _by_sides(e: Expr, x: str, at: Expr, side: int) -> Expr | None:
+    """A limit of a formula with ``abs``: on each side, there's a formula without it."""
+    forms = [without_bars(e, x, evalf(at), s) for s in ([side] if side else [-1, 1])]
+    if forms[0].key == forms[-1].key:
+        return None if forms[0].key == e.key else limit(forms[0], x, at, side)
+    try:
+        left, right = (limit(f, x, at, s) for f, s in zip(forms, (-1, 1)))
+    except (MathDomainError, MathUnsolvedError):
+        return None
+    if left.key != right.key and (has(left, "#inf") or has(right, "#inf") or not same_value(left, right)):
+        raise MathDomainError(APART)
+    return left
+
+
 def limit(e: Expr, x: str, at: Expr, side: int = 0) -> Expr:
     """What ``e`` gets close to as ``x`` goes to ``at``: exact where it can be checked, or a MathUnsolvedError."""
+    if letters(e) == [x] and not letters(at) and not has(at, "#inf") and any(t.kind == "f" and t.name == "abs" and has(t, x) for t in walk(e)):
+        found = _by_sides(e, x, at, side)
+        if found is not None:
+            return found
     out = _limit(e, x, at, 0 if has(at, "#inf") else side, 0)
     if out is None:
         sides = [1 if split_coef(at)[0] > 0 else -1] if has(at, "#inf") else [side] if side else [-1, 1]

@@ -61,6 +61,7 @@ from . import space as sp
 from . import stepping as mo
 from . import spans as sn
 from . import stretches as st
+from . import strict as sx
 from . import surfaces as sf
 from . import symmetry as gr
 from . import systems as sy
@@ -1603,6 +1604,15 @@ def _side(v, *words):
 
 def t_near(e, at):
     return Answer(*li.near(_expr(e), _expr(at)))
+
+
+def t_darboux(e, low, high=None, pieces=None):
+    """Even pieces between two ends, or a list of cuts."""
+    if high is None:
+        return Answer(*sx.darboux(_expr(e), mx.vector(low)))
+    if pieces is None:
+        raise MathSyntaxError("This needs the number of pieces, too.", hint="An example: darboux(x^2, 0, 1, 4).")
+    return Answer(*sx.darboux_even(_expr(e), _expr(low), _expr(high), _int(pieces)))
 
 
 def t_bisect(e, low, high, times=num(5)):
@@ -3992,6 +4002,16 @@ TOOLS = (
     _t(16, "onedelta(function, from, to, error)", "One delta that works at all places between two ends.", "onedelta(x^2, 0, 3, 1/10)", lambda e, a, b, h: Answer(*gg.one_delta(_expr(e), _expr(a), _expr(b), _expr(h))), 4),
     _t(16, "farapart(function, error, delta)", "Two places close together with values that are far apart.", "farapart(x^2, 1, 1/100)", lambda e, h, d: Answer(*gg.far_apart(_expr(e), _expr(h), _expr(d))), 3),
     _t(16, "staysin(function, from, to)", "Whether a function sends an interval into itself, and which points stay.", "staysin(cos(x), 0, 1)", lambda g, a, b: Answer(*gg.stays_in(_expr(g), _expr(a), _expr(b))), 3),
+    _t(16, "slopekind(function, place)", "The slope at one place from both sides: a number, a corner, a tip, or none at all.", "slopekind(abs(x), 0)", lambda e, a: Answer(*sx.slope_kind(_expr(e), _expr(a))), 2),
+    _t(16, "smoothglue(left, right, place)", "The two numbers that make two pieces meet without a gap and without a corner.", "smoothglue(x^2, a*x + b, 3)", lambda f, g, a: Answer(*sx.smooth_glue(_expr(f), _expr(g), _expr(a))), 3),
+    _t(16, "rolle(function, from, to)", "Where a function with the same value at both ends is level in between.", "rolle(x^3 - 3x, 0, sqrt(3))", lambda e, a, b: Answer(*sx.rolle(_expr(e), _expr(a), _expr(b))), 3),
+    _t(16, "cauchymean(first, second, from, to)", "Where the slopes of two functions have the same ratio as their changes.", "cauchymean(x^3, x^2, 0, 2)", lambda f, g, a, b: Answer(*sx.cauchy_mean(_expr(f), _expr(g), _expr(a), _expr(b))), 4),
+    _t(16, "whereslope(function, slope, from, to)", "The places between two ends where a function has a certain slope.", "whereslope(x^3 - x, 2, 0, 3)", lambda e, m, a, b: Answer(*sx.where_slope(_expr(e), _expr(m), _expr(a), _expr(b))), 4),
+    _t(16, "restplace(function, at, degree, place)", "The place where the next derivative gives the rest of a Taylor polynomial exactly.", "restplace(e^x, 0, 2, 1)", lambda e, a, n, b: Answer(*sx.rest_place(_expr(e), _expr(a), _int(n), _expr(b))), 4),
+    _t(16, "darboux(function, from, to, pieces)", "The lower and the upper sum. A list of cuts works, too: darboux(x^2, [0, 1, 3]).", "darboux(x^2, 0, 1, 4)", t_darboux, 2, 4),
+    _t(16, "enoughpieces(function, from, to, error)", "How many pieces bring the upper and the lower sum closer together than the error.", "enoughpieces(x^2, 0, 1, 1/100)", lambda e, a, b, h: Answer(*sx.enough_pieces(_expr(e), _expr(a), _expr(b), _expr(h))), 4),
+    _t(16, "cutsum(function, cuts, places)", "A sum of areas with your own cuts, and your own place in each piece.", "cutsum(x^2, [0, 1, 3], [1/2, 2])", lambda e, p, q: Answer(*sx.cut_sum(_expr(e), mx.vector(p), mx.vector(q))), 3),
+    _t(16, "popcornsum(pieces)", "The upper sum of Thomae's function from 0 to 1.", "popcornsum(10)", lambda n: Answer(*sx.popcorn_sum(_int(n))), 1),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),

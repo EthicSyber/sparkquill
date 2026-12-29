@@ -182,6 +182,12 @@ export const TOPICS = Object.freeze([
     about:
       'Delta for an epsilon, limits at a place, kinds of gaps, strange functions, open and closed sets, covers, values in between, one delta for all places, inverses and points that stay.',
   },
+  {
+    id: 'slopes-and-areas-with-proof',
+    title: 'Endless slopes and areas with proof',
+    about:
+      'Slopes from both sides, the rules, Rolle and the mean value theorem, rests of Taylor polynomials, lower and upper sums, and why areas and slopes undo each other.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

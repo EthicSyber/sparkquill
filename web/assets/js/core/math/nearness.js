@@ -483,7 +483,7 @@ export function clusters(e) {
 }
 
 /** The fraction with the smallest number below the line between two numbers. */
-function simplest(a, b) {
+export function simplest(a, b) {
   if (a.n < 0n && b.n > 0n) return ZERO;
   if (b.n <= 0n) return simplest(b.neg(), a.neg()).neg();
   const f = new Q(a.floor());

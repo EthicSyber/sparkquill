@@ -9,7 +9,7 @@ import { NEG_INF, asFraction, coefficients, onlyThese, polyDiv, polyOf, simplify
   together } from './algebra.js';
 // prettier-ignore
 import { E, HALF, INF, MINUS, ONE, TWO, ZERO, add, compileReal, div, evalf, expand, fn, has, isInt, isNum, isZero, letters, mul, neg, num, power,
-  splitCoef, sub, subs, sym, walk } from './expr.js';
+  rebuild, sameValue, splitCoef, sub, subs, sym, walk } from './expr.js';
 
 const Q1 = new Q(1);
 const attempt = (make, ...classes) => {
@@ -136,8 +136,35 @@ export function quad(run, x, a, b) {
 
 // --- limits and series ------------------------------------------------------
 
+/** The formula without `abs` that holds right beside a place. Bars stay where the sign isn't clear. */
+export function withoutBars(e, x, at, way) {
+  if (!['+', '*', '^', 'f'].includes(e.kind) || !has(e, x)) return e;
+  const args = e.args.map((k) => withoutBars(k, x, at, way));
+  const made = rebuild(e, args);
+  if (e.kind !== 'f' || e.name !== 'abs') return made;
+  const beside = near(compileReal(args[0]), x, at, way);
+  if (beside.length && min(...beside) > 0) return args[0];
+  return beside.length && max(...beside) < 0 ? neg(args[0]) : made;
+}
+
+/** A limit of a formula with `abs`: on each side, there's a formula without it. */
+function bySides(e, x, at, side) {
+  const forms = (side ? [side] : [-1, 1]).map((s) => withoutBars(e, x, evalf(at), s));
+  if (forms[0].key === forms[forms.length - 1].key) return forms[0].key === e.key ? null : limit(forms[0], x, at, side);
+  const found = attempt(() => [limit(forms[0], x, at, -1), limit(forms[1], x, at, 1)], MathDomainError, MathUnsolvedError);
+  if (!found) return null;
+  const [left, right] = found;
+  if (left.key !== right.key && (has(left, '#inf') || has(right, '#inf') || !sameValue(left, right))) throw new MathDomainError(APART);
+  return left;
+}
+
 /** What `e` gets close to as `x` goes to `at`: exact where it can be checked, or a MathUnsolvedError. */
 export function limit(e, x, at, side = 0) {
+  const bars = (t) => t.kind === 'f' && t.name === 'abs' && has(t, x);
+  if (letters(e).join() === x && !letters(at).length && !has(at, '#inf') && [...walk(e)].some(bars)) {
+    const found = bySides(e, x, at, side);
+    if (found) return found;
+  }
   const out = limitOf(e, x, at, has(at, '#inf') ? 0 : side, 0);
   if (!out) {
     let sides = side ? [side] : [-1, 1];
@@ -173,7 +200,7 @@ function near(run, x, at, side) {
   return out;
 }
 
-const { abs, max } = Math;
+const { abs, max, min } = Math;
 
 export const APART = 'There is no limit: the two sides go to different values.';
 const WAVES = "This goes up and down without end, so it doesn't get close to one number.";

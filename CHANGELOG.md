@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.95.0] - 2026-12-29
+
+### Added
+
+- **Real analysis, unit 4: derivatives and integrals.** 16 lessons, RA48 to RA63: the slope exactly, smooth means no gaps, the rules with proof, flat at the top, level somewhere, the average is reached, what a slope tells, a race to zero, the rest of a polynomial, from above and from below, when both agree, what has an area, cut, add and compare, the two halves meet, slopes that jump, and a logarithm from an area. Every theorem comes with its proof.
+- **Slopes and Areas with Proof**, a deck of 62 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless slopes and areas with proof**: 46 kinds of questions with new numbers on every run, on the site and with `sparkquill generate slopes-and-areas-with-proof`.
+- **Ten math tools for slopes and areas**: `slopekind` says whether there's a slope, a corner or an upright tangent, `smoothglue` joins two pieces without a corner, `rolle`, `cauchymean` and `whereslope` find the places that the theorems promise, `restplace` finds the place in Lagrange's rest, `darboux`, `enoughpieces` and `cutsum` work with lower and upper sums, and `popcornsum` tames Thomae's function.
+
+### Fixed
+
+- `limit` from one side at a corner, such as the limit of (|x - 2| + 3x - 6)/(x - 2) at 2 from the left, gives the right number, and no longer infinity.
+
 ## [2.94.0] - 2026-12-29
 
 ### Added
@@ -3354,7 +3367,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.94.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.95.0...HEAD
+[2.95.0]: https://github.com/EthicSyber/sparkquill/compare/v2.94.0...v2.95.0
 [2.94.0]: https://github.com/EthicSyber/sparkquill/compare/v2.93.0...v2.94.0
 [2.93.0]: https://github.com/EthicSyber/sparkquill/compare/v2.92.0...v2.93.0
 [2.92.0]: https://github.com/EthicSyber/sparkquill/compare/v2.91.3...v2.92.0

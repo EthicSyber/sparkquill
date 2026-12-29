@@ -49,6 +49,7 @@ import * as sh from './shape.js';
 import * as sn from './spans.js';
 import * as mo from './stepping.js';
 import * as st from './stretches.js';
+import * as sx from './strict.js';
 import * as sf from './surfaces.js';
 import * as gi from './insides.js';
 import * as gr from './symmetry.js';
@@ -3368,6 +3369,20 @@ const RUN = {
   onedelta: (e, a, b, h) => explained(gg.oneDelta(expression(e), expression(a), expression(b), expression(h))),
   farapart: (e, h, d) => explained(gg.farApart(expression(e), expression(h), expression(d))),
   staysin: (g, a, b) => explained(gg.staysIn(expression(g), expression(a), expression(b))),
+  slopekind: (e, a) => explained(sx.slopeKind(expression(e), expression(a))),
+  smoothglue: (f, g, a) => explained(sx.smoothGlue(expression(f), expression(g), expression(a))),
+  rolle: (e, a, b) => explained(sx.rolle(expression(e), expression(a), expression(b))),
+  cauchymean: (f, g, a, b) => explained(sx.cauchyMean(expression(f), expression(g), expression(a), expression(b))),
+  whereslope: (e, m, a, b) => explained(sx.whereSlope(expression(e), expression(m), expression(a), expression(b))),
+  restplace: (e, a, n, b) => explained(sx.restPlace(expression(e), expression(a), small(n), expression(b))),
+  darboux: (e, low, high = null, pieces = null) => {
+    if (!high) return explained(sx.darboux(expression(e), mx.vector(low)));
+    if (!pieces) throw new MathSyntaxError('This needs the number of pieces, too.', { hint: 'An example: darboux(x^2, 0, 1, 4).' });
+    return explained(sx.darbouxEven(expression(e), expression(low), expression(high), small(pieces)));
+  },
+  enoughpieces: (e, a, b, h) => explained(sx.enoughPieces(expression(e), expression(a), expression(b), expression(h))),
+  cutsum: (e, p, q) => explained(sx.cutSum(expression(e), mx.vector(p), mx.vector(q))),
+  popcornsum: (n) => explained(sx.popcornSum(small(n))),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),

@@ -5001,6 +5001,1670 @@
       "answer": "C",
       "category": "RA47: A point that stays",
       "explanation": "That's compactness."
+    },
+    {
+      "id": "ra48-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`f'(a)`$, exactly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit of $`\\frac{f(x) - f(a)}{x - a}`$ for $`x \\to a`$"
+        },
+        {
+          "id": "B",
+          "text": "The value of $`\\frac{f(x) - f(a)}{x - a}`$ at the place $`x = a`$"
+        },
+        {
+          "id": "C",
+          "text": "The largest slope of all the lines through $`(a, f(a))`$"
+        },
+        {
+          "id": "D",
+          "text": "The slope of the line from $`(a, f(a))`$ to the next point of the graph"
+        }
+      ],
+      "answer": "A",
+      "category": "RA48: The slope, exactly",
+      "explanation": "At $`a`$ itself, the quotient is $`\\frac{0}{0}`$."
+    },
+    {
+      "id": "ra48-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\sqrt[3]{x}`$ have at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slope 0 on both sides"
+        },
+        {
+          "id": "B",
+          "text": "A corner"
+        },
+        {
+          "id": "C",
+          "text": "A gap"
+        },
+        {
+          "id": "D",
+          "text": "An upright tangent"
+        }
+      ],
+      "answer": "D",
+      "category": "RA48: The slope, exactly",
+      "explanation": "The quotients grow without end, on both sides upward."
+    },
+    {
+      "id": "ra48-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = x\\sin(\\frac{1}{x})`$, with 0 at 0. Why is there no slope at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The function has a wild gap at 0, so there's no limit"
+        },
+        {
+          "id": "B",
+          "text": "The function has a corner at 0"
+        },
+        {
+          "id": "C",
+          "text": "The quotient is $`\\sin(\\frac{1}{x})`$, and it never settles down"
+        },
+        {
+          "id": "D",
+          "text": "The quotient grows without end"
+        }
+      ],
+      "answer": "C",
+      "category": "RA48: The slope, exactly",
+      "explanation": "The function itself is continuous there."
+    },
+    {
+      "id": "ra48-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`x^2\\sin(\\frac{1}{x})`$, with 0 at 0, have the slope 0 at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The function has its lowest value there"
+        },
+        {
+          "id": "B",
+          "text": "The quotient has a size of at most $`|x|`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sin(0)`$ is 0, and $`\\cos(0)`$ is 1"
+        },
+        {
+          "id": "D",
+          "text": "The function is constant near 0"
+        }
+      ],
+      "answer": "B",
+      "category": "RA48: The slope, exactly",
+      "explanation": "By squeezing, it goes to 0."
+    },
+    {
+      "id": "ra49-q1",
+      "type": "multiple-choice",
+      "prompt": "What's true about slopes and gaps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If there's no gap, there's a slope"
+        },
+        {
+          "id": "B",
+          "text": "A gap can have a slope if both sides are level"
+        },
+        {
+          "id": "C",
+          "text": "A function without corners has no gaps"
+        },
+        {
+          "id": "D",
+          "text": "If there's a slope, there's no gap"
+        }
+      ],
+      "answer": "D",
+      "category": "RA49: Smooth means no gaps",
+      "explanation": "$`|x|`$ shows that the other direction is false."
+    },
+    {
+      "id": "ra49-q2",
+      "type": "multiple-choice",
+      "prompt": "What's special about the rest $`r(x) = f(x) - f(a) - m(x - a)`$ if $`m = f'(a)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's exactly 0 in a whole strip around $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "It's small even compared with $`x - a`$"
+        },
+        {
+          "id": "C",
+          "text": "It's always positive"
+        },
+        {
+          "id": "D",
+          "text": "It's at most $`(x - a)^2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA49: Smooth means no gaps",
+      "explanation": "$`\\frac{r(x)}{x - a}`$ goes to 0."
+    },
+    {
+      "id": "ra49-q3",
+      "type": "multiple-choice",
+      "prompt": "Two pieces of a curve meet at a place. What do you need for a slope there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the same slope from both sides"
+        },
+        {
+          "id": "B",
+          "text": "Only the same value"
+        },
+        {
+          "id": "C",
+          "text": "The same value and the same slope from both sides"
+        },
+        {
+          "id": "D",
+          "text": "The same value from both sides, and two slopes above 0"
+        }
+      ],
+      "answer": "C",
+      "category": "RA49: Smooth means no gaps",
+      "explanation": "The same slopes alone don't close a jump."
+    },
+    {
+      "id": "ra49-q4",
+      "type": "multiple-choice",
+      "prompt": "How many places with a slope can a continuous function have at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two, the ends"
+        },
+        {
+          "id": "B",
+          "text": "At least one"
+        },
+        {
+          "id": "C",
+          "text": "Endlessly many"
+        },
+        {
+          "id": "D",
+          "text": "None at all"
+        }
+      ],
+      "answer": "D",
+      "category": "RA49: Smooth means no gaps",
+      "explanation": "Weierstrass's function has no slope anywhere."
+    },
+    {
+      "id": "ra50-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the proof of the product rule use that $`g`$ is continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For $`g(x) \\to g(a)`$"
+        },
+        {
+          "id": "B",
+          "text": "For $`f(a) \\cdot g(a) \\ne 0`$"
+        },
+        {
+          "id": "C",
+          "text": "So that $`g`$ has a largest value"
+        },
+        {
+          "id": "D",
+          "text": "So that $`g'(a)`$ isn't 0"
+        }
+      ],
+      "answer": "A",
+      "category": "RA50: The rules, with proof",
+      "explanation": "And $`g`$ is continuous because it's differentiable."
+    },
+    {
+      "id": "ra50-q2",
+      "type": "multiple-choice",
+      "prompt": "What's wrong with the short proof of the chain rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ may not be continuous at the place $`g(a)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`g(a)`$ can be 0"
+        },
+        {
+          "id": "C",
+          "text": "$`x - a`$ can be 0"
+        },
+        {
+          "id": "D",
+          "text": "$`g(x) - g(a)`$ can be 0 for $`x`$ close to $`a`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA50: The rules, with proof",
+      "explanation": "You'd divide by 0."
+    },
+    {
+      "id": "ra50-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ has the slope 5 at 2, and $`f(2) = 7`$. Where does the inverse have the slope $`\\frac{1}{5}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At 7"
+        },
+        {
+          "id": "B",
+          "text": "At 2"
+        },
+        {
+          "id": "C",
+          "text": "At 5"
+        },
+        {
+          "id": "D",
+          "text": "At $`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA50: The rules, with proof",
+      "explanation": "The inverse starts at the values of $`f`$."
+    },
+    {
+      "id": "ra50-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens to the inverse of $`x^3`$ at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a jump"
+        },
+        {
+          "id": "B",
+          "text": "It has an upright tangent"
+        },
+        {
+          "id": "C",
+          "text": "It's level"
+        },
+        {
+          "id": "D",
+          "text": "It has a corner with two slopes"
+        }
+      ],
+      "answer": "B",
+      "category": "RA50: The rules, with proof",
+      "explanation": "$`x^3`$ is level there, and one over 0 isn't a slope."
+    },
+    {
+      "id": "ra51-q1",
+      "type": "multiple-choice",
+      "prompt": "How does the proof of Fermat's theorem work?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It cuts the interval in half"
+        },
+        {
+          "id": "B",
+          "text": "It uses that $`f'`$ is continuous and has no jump at the peak"
+        },
+        {
+          "id": "C",
+          "text": "The quotients have different signs on the two sides"
+        },
+        {
+          "id": "D",
+          "text": "It takes the derivative of $`f'`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA51: Flat at the top",
+      "explanation": "So the common limit can only be 0."
+    },
+    {
+      "id": "ra51-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can $`x`$ on $`[0, 1]`$ have its largest value at 1 without being level there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At an end, you can only look from one side"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$ isn't differentiable at the ends of an interval"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$ has no largest value"
+        },
+        {
+          "id": "D",
+          "text": "The slope at 1 is 0"
+        }
+      ],
+      "answer": "A",
+      "category": "RA51: Flat at the top",
+      "explanation": "Fermat's theorem is about places inside."
+    },
+    {
+      "id": "ra51-q3",
+      "type": "multiple-choice",
+      "prompt": "Which places do you compare for the largest value on $`[a, b]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the places with the slope 0"
+        },
+        {
+          "id": "B",
+          "text": "The ends and the middle"
+        },
+        {
+          "id": "C",
+          "text": "Ends, places with the slope 0, and places without a slope"
+        },
+        {
+          "id": "D",
+          "text": "All places with a positive slope"
+        }
+      ],
+      "answer": "C",
+      "category": "RA51: Flat at the top",
+      "explanation": "The proof shows that the list is complete."
+    },
+    {
+      "id": "ra51-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do you need the theorem about highest values first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise the derivative could be 0"
+        },
+        {
+          "id": "B",
+          "text": "Because it says where the peak is"
+        },
+        {
+          "id": "C",
+          "text": "Because it shows that there's only one peak"
+        },
+        {
+          "id": "D",
+          "text": "Otherwise you'd compare candidates for a peak that may not exist"
+        }
+      ],
+      "answer": "D",
+      "category": "RA51: Flat at the top",
+      "explanation": "$`x^3 - 3x`$ has a local peak, but no largest value."
+    },
+    {
+      "id": "ra52-q1",
+      "type": "multiple-choice",
+      "prompt": "Which condition of Rolle's theorem does $`|x|`$ on $`[-1, 1]`$ break?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ends have different heights"
+        },
+        {
+          "id": "B",
+          "text": "It isn't continuous"
+        },
+        {
+          "id": "C",
+          "text": "It has no slope at 0"
+        },
+        {
+          "id": "D",
+          "text": "The interval isn't closed"
+        }
+      ],
+      "answer": "C",
+      "category": "RA52: Level somewhere",
+      "explanation": "The corner is just where the level place would be."
+    },
+    {
+      "id": "ra52-q2",
+      "type": "multiple-choice",
+      "prompt": "Does Rolle's theorem need a slope at the two ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, at both"
+        },
+        {
+          "id": "B",
+          "text": "Only at the left one"
+        },
+        {
+          "id": "C",
+          "text": "Yes, and both have to be 0"
+        },
+        {
+          "id": "D",
+          "text": "No, only between them"
+        }
+      ],
+      "answer": "D",
+      "category": "RA52: Level somewhere",
+      "explanation": "Half a circle is upright at both ends, and that's fine."
+    },
+    {
+      "id": "ra52-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you prove that $`x^5 + 3x - 1`$ has exactly one zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its degree is odd, and that's always enough"
+        },
+        {
+          "id": "B",
+          "text": "It's continuous and has no peak"
+        },
+        {
+          "id": "C",
+          "text": "You find the zero with a formula"
+        },
+        {
+          "id": "D",
+          "text": "Its slope is never 0, and its sign changes"
+        }
+      ],
+      "answer": "D",
+      "category": "RA52: Level somewhere",
+      "explanation": "One half is Rolle, the other one the intermediate value theorem."
+    },
+    {
+      "id": "ra52-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Rolle's theorem tell you about the place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That it's in the middle of the interval"
+        },
+        {
+          "id": "B",
+          "text": "Only that there's at least one"
+        },
+        {
+          "id": "C",
+          "text": "That it's the only one"
+        },
+        {
+          "id": "D",
+          "text": "How to compute it"
+        }
+      ],
+      "answer": "B",
+      "category": "RA52: Level somewhere",
+      "explanation": "There can be many."
+    },
+    {
+      "id": "ra53-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get the mean value theorem from Rolle's?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the derivative of both sides and look for its zeros"
+        },
+        {
+          "id": "B",
+          "text": "Cut the interval at the place with the largest value"
+        },
+        {
+          "id": "C",
+          "text": "Turn the graph upside down and add it to itself"
+        },
+        {
+          "id": "D",
+          "text": "Subtract the slanted line, so that both ends have the same height"
+        }
+      ],
+      "answer": "D",
+      "category": "RA53: The average is reached",
+      "explanation": "Then a level place of the difference is what you want."
+    },
+    {
+      "id": "ra53-q2",
+      "type": "multiple-choice",
+      "prompt": "You know $`|f'(x)| \\le L`$ everywhere. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`|f(x)| \\le L`$"
+        },
+        {
+          "id": "B",
+          "text": "$`|f(x) - f(y)| \\le L|x - y|`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f(x) \\le L \\cdot x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`f`$ is rising"
+        }
+      ],
+      "answer": "B",
+      "category": "RA53: The average is reached",
+      "explanation": "The change is a slope times the distance."
+    },
+    {
+      "id": "ra53-q3",
+      "type": "multiple-choice",
+      "prompt": "In $`f(b) - f(a) = f'(c)(b - a)`$, what do you usually know about $`c`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That it's in the middle"
+        },
+        {
+          "id": "B",
+          "text": "Only that it's between $`a`$ and $`b`$"
+        },
+        {
+          "id": "C",
+          "text": "That it's the highest place"
+        },
+        {
+          "id": "D",
+          "text": "That $`f(c)`$ is the average of $`f(a)`$ and $`f(b)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA53: The average is reached",
+      "explanation": "A bound for all slopes is enough."
+    },
+    {
+      "id": "ra53-q4",
+      "type": "multiple-choice",
+      "prompt": "A train needs 2 hours for 200 km. What's certain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never went faster than 100 km per hour"
+        },
+        {
+          "id": "B",
+          "text": "At some moment, it went exactly 100 km per hour"
+        },
+        {
+          "id": "C",
+          "text": "It went exactly 100 km per hour for most of the way"
+        },
+        {
+          "id": "D",
+          "text": "It went 100 km per hour after one hour"
+        }
+      ],
+      "answer": "B",
+      "category": "RA53: The average is reached",
+      "explanation": "The average speed is reached."
+    },
+    {
+      "id": "ra54-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a function with the slope 0 everywhere constant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because its graph has no gaps, and it has no corners"
+        },
+        {
+          "id": "B",
+          "text": "Because its derivative is constant, too"
+        },
+        {
+          "id": "C",
+          "text": "By the mean value theorem, any two values are the same"
+        },
+        {
+          "id": "D",
+          "text": "Because it has no peaks and no valleys"
+        }
+      ],
+      "answer": "C",
+      "category": "RA54: What a slope tells",
+      "explanation": "$`f(x) - f(y) = 0 \\cdot (x - y)`$"
+    },
+    {
+      "id": "ra54-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does the $`+ C`$ of an antiderivative come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two functions with the same slope differ by a constant"
+        },
+        {
+          "id": "B",
+          "text": "The area could start at any height above the axis"
+        },
+        {
+          "id": "C",
+          "text": "The power rule loses a number"
+        },
+        {
+          "id": "D",
+          "text": "It's only a habit"
+        }
+      ],
+      "answer": "A",
+      "category": "RA54: What a slope tells",
+      "explanation": "Their difference has the slope 0."
+    },
+    {
+      "id": "ra54-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f'(x) > 0`$ wherever $`f`$ has a value. When is $`f`$ surely rising?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the set is an interval"
+        },
+        {
+          "id": "B",
+          "text": "Always"
+        },
+        {
+          "id": "C",
+          "text": "If $`f'`$ is continuous"
+        },
+        {
+          "id": "D",
+          "text": "If $`f`$ has no zeros in the set"
+        }
+      ],
+      "answer": "A",
+      "category": "RA54: What a slope tells",
+      "explanation": "$`-\\frac{1}{x}`$ shows what can happen otherwise."
+    },
+    {
+      "id": "ra54-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ is strictly rising and differentiable. What do you know about $`f'`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's never below 0"
+        },
+        {
+          "id": "B",
+          "text": "It's always above 0"
+        },
+        {
+          "id": "C",
+          "text": "It's rising, too"
+        },
+        {
+          "id": "D",
+          "text": "It's never 0"
+        }
+      ],
+      "answer": "A",
+      "category": "RA54: What a slope tells",
+      "explanation": "$`x^3`$ is level at 0."
+    },
+    {
+      "id": "ra55-q1",
+      "type": "multiple-choice",
+      "prompt": "What's stronger in Cauchy's mean value theorem than using the old one twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's always exactly one $`c`$"
+        },
+        {
+          "id": "B",
+          "text": "The same $`c`$ works for both functions"
+        },
+        {
+          "id": "C",
+          "text": "The functions don't have to be continuous"
+        },
+        {
+          "id": "D",
+          "text": "The ends may have any height"
+        }
+      ],
+      "answer": "B",
+      "category": "RA55: A race to zero",
+      "explanation": "Twice the old one gives two different places."
+    },
+    {
+      "id": "ra55-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you check first for L'Hôpital's rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That both parts are polynomials"
+        },
+        {
+          "id": "B",
+          "text": "That both parts go to 0, or both grow without end"
+        },
+        {
+          "id": "C",
+          "text": "That the quotient has a limit already"
+        },
+        {
+          "id": "D",
+          "text": "That the bottom doesn't go to 0"
+        }
+      ],
+      "answer": "B",
+      "category": "RA55: A race to zero",
+      "explanation": "Otherwise, it gives wrong answers."
+    },
+    {
+      "id": "ra55-q3",
+      "type": "multiple-choice",
+      "prompt": "The quotient of the slopes has no limit. What about the quotient of the functions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has none either"
+        },
+        {
+          "id": "B",
+          "text": "It goes to 1"
+        },
+        {
+          "id": "C",
+          "text": "It can still have one"
+        },
+        {
+          "id": "D",
+          "text": "It surely grows without end"
+        }
+      ],
+      "answer": "C",
+      "category": "RA55: A race to zero",
+      "explanation": "$`\\frac{x + \\sin(x)}{x}`$ goes to 1."
+    },
+    {
+      "id": "ra55-q4",
+      "type": "multiple-choice",
+      "prompt": "Which theorem is the proof of L'Hôpital's rule built on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fundamental theorem"
+        },
+        {
+          "id": "B",
+          "text": "Cauchy's mean value theorem"
+        },
+        {
+          "id": "C",
+          "text": "The theorem of Heine and Borel"
+        },
+        {
+          "id": "D",
+          "text": "The intermediate value theorem"
+        }
+      ],
+      "answer": "B",
+      "category": "RA55: A race to zero",
+      "explanation": "The place $`c`$ is squeezed to $`a`$."
+    },
+    {
+      "id": "ra56-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Lagrange's rest look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Like the last Taylor term, but with the opposite sign"
+        },
+        {
+          "id": "B",
+          "text": "Like the sum of all the terms that are missing"
+        },
+        {
+          "id": "C",
+          "text": "Like the first Taylor term, times the distance to $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "Like the next Taylor term, but with the derivative at some $`c`$ in between"
+        }
+      ],
+      "answer": "D",
+      "category": "RA56: The rest of a polynomial",
+      "explanation": "$`\\frac{f^{(n + 1)}(c)}{(n + 1)!}(x - a)^{n + 1}`$"
+    },
+    {
+      "id": "ra56-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\sin(x)`$ equal to its Taylor series everywhere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All its derivatives at 0 are 0 or 1 or $`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "The derivatives stay small, and the factorial beats any power"
+        },
+        {
+          "id": "C",
+          "text": "It's periodic, so a small part is enough"
+        },
+        {
+          "id": "D",
+          "text": "It's bounded, and every bounded function is"
+        }
+      ],
+      "answer": "B",
+      "category": "RA56: The rest of a polynomial",
+      "explanation": "So the rest goes to 0 for each fixed $`x`$."
+    },
+    {
+      "id": "ra56-q3",
+      "type": "multiple-choice",
+      "prompt": "Which theorem does the proof use again and again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "L'Hôpital's"
+        },
+        {
+          "id": "B",
+          "text": "Darboux's"
+        },
+        {
+          "id": "C",
+          "text": "Rolle's"
+        },
+        {
+          "id": "D",
+          "text": "Bolzano's"
+        }
+      ],
+      "answer": "C",
+      "category": "RA56: The rest of a polynomial",
+      "explanation": "Each derivative loses one zero."
+    },
+    {
+      "id": "ra56-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you get for $`n = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fundamental theorem"
+        },
+        {
+          "id": "B",
+          "text": "The mean value theorem"
+        },
+        {
+          "id": "C",
+          "text": "The definition of the derivative"
+        },
+        {
+          "id": "D",
+          "text": "Fermat's theorem"
+        }
+      ],
+      "answer": "B",
+      "category": "RA56: The rest of a polynomial",
+      "explanation": "$`f(x) = f(a) + f'(c)(x - a)`$"
+    },
+    {
+      "id": "ra57-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the definition use the infimum, and not the lowest value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The infimum is easier to compute for a parabola"
+        },
+        {
+          "id": "B",
+          "text": "With gaps, there may be no lowest value"
+        },
+        {
+          "id": "C",
+          "text": "The lowest value may be below 0"
+        },
+        {
+          "id": "D",
+          "text": "The infimum is always larger"
+        }
+      ],
+      "answer": "B",
+      "category": "RA57: From above and from below",
+      "explanation": "Every bounded function has an infimum on each piece."
+    },
+    {
+      "id": "ra57-q2",
+      "type": "multiple-choice",
+      "prompt": "You add a cut. What can happen to the lower sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays or gets smaller"
+        },
+        {
+          "id": "B",
+          "text": "It always gets larger"
+        },
+        {
+          "id": "C",
+          "text": "Anything"
+        },
+        {
+          "id": "D",
+          "text": "It stays or gets larger"
+        }
+      ],
+      "answer": "D",
+      "category": "RA57: From above and from below",
+      "explanation": "In a smaller piece, the infimum can only be higher."
+    },
+    {
+      "id": "ra57-q3",
+      "type": "multiple-choice",
+      "prompt": "$`P`$ and $`Q`$ are different partitions. How do $`L(P)`$ and $`U(Q)`$ compare?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`L(P) \\le U(Q)`$, only if $`P`$ has more cuts"
+        },
+        {
+          "id": "B",
+          "text": "$`L(P) = U(Q)`$, if $`f`$ is integrable"
+        },
+        {
+          "id": "C",
+          "text": "There's no rule"
+        },
+        {
+          "id": "D",
+          "text": "$`L(P) \\le U(Q)`$, always"
+        }
+      ],
+      "answer": "D",
+      "category": "RA57: From above and from below",
+      "explanation": "Use all cuts together."
+    },
+    {
+      "id": "ra57-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the integral, in Darboux's words?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one number between all lower and all upper sums"
+        },
+        {
+          "id": "B",
+          "text": "The average of a lower and an upper sum"
+        },
+        {
+          "id": "C",
+          "text": "The largest of all the upper sums"
+        },
+        {
+          "id": "D",
+          "text": "The area above the axis"
+        }
+      ],
+      "answer": "A",
+      "category": "RA57: From above and from below",
+      "explanation": "If there's only one such number."
+    },
+    {
+      "id": "ra58-q1",
+      "type": "multiple-choice",
+      "prompt": "What's enough to show that $`f`$ is integrable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One partition with $`U - L < 1`$"
+        },
+        {
+          "id": "B",
+          "text": "For each partition, $`U - L < \\varepsilon`$ for some $`\\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "For each $`\\varepsilon`$, one partition with $`U - L < \\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "A formula for all of the lower sums"
+        }
+      ],
+      "answer": "C",
+      "category": "RA58: When both agree",
+      "explanation": "That's Riemann's test."
+    },
+    {
+      "id": "ra58-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the proof for continuous functions need **uniform** continuity?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One width has to work for all pieces"
+        },
+        {
+          "id": "B",
+          "text": "The function has to be bounded on each of the pieces"
+        },
+        {
+          "id": "C",
+          "text": "The pieces must not overlap"
+        },
+        {
+          "id": "D",
+          "text": "The function needs a slope"
+        }
+      ],
+      "answer": "A",
+      "category": "RA58: When both agree",
+      "explanation": "A $`\\delta`$ that depends on the place doesn't tell you how to cut."
+    },
+    {
+      "id": "ra58-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is every rising function integrable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has no jumps"
+        },
+        {
+          "id": "B",
+          "text": "It's always continuous somewhere"
+        },
+        {
+          "id": "C",
+          "text": "It has a derivative at every place"
+        },
+        {
+          "id": "D",
+          "text": "The swings of the pieces add up to only $`f(b) - f(a)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA58: When both agree",
+      "explanation": "Multiply by the width of a piece, and it gets as small as you like."
+    },
+    {
+      "id": "ra58-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does Dirichlet's function have no integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every lower sum is 0, and every upper sum is 1"
+        },
+        {
+          "id": "B",
+          "text": "It isn't bounded"
+        },
+        {
+          "id": "C",
+          "text": "It has no largest value"
+        },
+        {
+          "id": "D",
+          "text": "There are too few fractions for a sum of areas"
+        }
+      ],
+      "answer": "A",
+      "category": "RA58: When both agree",
+      "explanation": "No number of cuts brings them together."
+    },
+    {
+      "id": "ra59-q1",
+      "type": "multiple-choice",
+      "prompt": "You change an integrable function at ten places. What happens to its integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It grows by the changes"
+        },
+        {
+          "id": "B",
+          "text": "It may not exist any more"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "It changes a little"
+        }
+      ],
+      "answer": "C",
+      "category": "RA59: What has an area",
+      "explanation": "Ten points fit into pieces as narrow as you like."
+    },
+    {
+      "id": "ra59-q2",
+      "type": "multiple-choice",
+      "prompt": "Which gaps may a bounded function have to be integrable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Finitely many, and not one more"
+        },
+        {
+          "id": "B",
+          "text": "Only jumps"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "A set of the length zero"
+        }
+      ],
+      "answer": "D",
+      "category": "RA59: What has an area",
+      "explanation": "That's Lebesgue's test."
+    },
+    {
+      "id": "ra59-q3",
+      "type": "multiple-choice",
+      "prompt": "Which theorem turns endlessly many intervals into finitely many cuts in the proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Heine and Borel's"
+        },
+        {
+          "id": "B",
+          "text": "Rolle's"
+        },
+        {
+          "id": "C",
+          "text": "The mean value theorem"
+        },
+        {
+          "id": "D",
+          "text": "Taylor's"
+        }
+      ],
+      "answer": "A",
+      "category": "RA59: What has an area",
+      "explanation": "$`[a, b]`$ is compact."
+    },
+    {
+      "id": "ra59-q4",
+      "type": "multiple-choice",
+      "prompt": "Thomae's function has a gap at every fraction. Why is it integrable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fractions have the length zero"
+        },
+        {
+          "id": "B",
+          "text": "The gaps are all holes, and the fractions aren't dense"
+        },
+        {
+          "id": "C",
+          "text": "It's rising between the fractions"
+        },
+        {
+          "id": "D",
+          "text": "Its values are fractions"
+        }
+      ],
+      "answer": "A",
+      "category": "RA59: What has an area",
+      "explanation": "They're countable."
+    },
+    {
+      "id": "ra60-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can $`L_f + L_g`$ be smaller than $`L_{f + g}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f + g`$ can have fewer gaps than $`f`$ and $`g`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f + g`$ needs more cuts than $`f`$ and $`g`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$ or $`g`$ can be negative"
+        },
+        {
+          "id": "D",
+          "text": "$`f`$ and $`g`$ can have their lowest values at different places"
+        }
+      ],
+      "answer": "D",
+      "category": "RA60: Cut, add and compare",
+      "explanation": "So the sum never gets as low as both infimums together."
+    },
+    {
+      "id": "ra60-q2",
+      "type": "multiple-choice",
+      "prompt": "How large can an integral over $`[a, b]`$ be if $`|f| \\le M`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most $`M`$"
+        },
+        {
+          "id": "B",
+          "text": "At most $`M + b - a`$"
+        },
+        {
+          "id": "C",
+          "text": "At most $`M(b - a)`$"
+        },
+        {
+          "id": "D",
+          "text": "There's no bound"
+        }
+      ],
+      "answer": "C",
+      "category": "RA60: Cut, add and compare",
+      "explanation": "It's the area of the box."
+    },
+    {
+      "id": "ra60-q3",
+      "type": "multiple-choice",
+      "prompt": "For which functions is the average value surely reached?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All integrable ones"
+        },
+        {
+          "id": "B",
+          "text": "Rising ones"
+        },
+        {
+          "id": "C",
+          "text": "Positive ones"
+        },
+        {
+          "id": "D",
+          "text": "Continuous ones"
+        }
+      ],
+      "answer": "D",
+      "category": "RA60: Cut, add and compare",
+      "explanation": "A function with a jump can skip its average."
+    },
+    {
+      "id": "ra60-q4",
+      "type": "multiple-choice",
+      "prompt": "$`|f|`$ is integrable. What about $`f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's integrable, too"
+        },
+        {
+          "id": "B",
+          "text": "It's integrable if it's bounded"
+        },
+        {
+          "id": "C",
+          "text": "It has the same integral"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't have to be"
+        }
+      ],
+      "answer": "D",
+      "category": "RA60: Cut, add and compare",
+      "explanation": "Take 1 at the fractions, and $`-1`$ elsewhere."
+    },
+    {
+      "id": "ra61-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the growing area $`F`$ have the slope $`f(x)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everywhere"
+        },
+        {
+          "id": "B",
+          "text": "Only where $`f`$ is positive and rising"
+        },
+        {
+          "id": "C",
+          "text": "Where $`f`$ has a slope"
+        },
+        {
+          "id": "D",
+          "text": "At each place where $`f`$ is continuous"
+        }
+      ],
+      "answer": "D",
+      "category": "RA61: The two halves meet",
+      "explanation": "At a jump, $`F`$ can have a corner."
+    },
+    {
+      "id": "ra61-q2",
+      "type": "multiple-choice",
+      "prompt": "Is $`F`$ continuous if $`f`$ has jumps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, it jumps at the same places"
+        },
+        {
+          "id": "B",
+          "text": "Only if the jumps are small"
+        },
+        {
+          "id": "C",
+          "text": "Only if $`f`$ is positive"
+        },
+        {
+          "id": "D",
+          "text": "Yes, always"
+        }
+      ],
+      "answer": "D",
+      "category": "RA61: The two halves meet",
+      "explanation": "$`|F(x) - F(y)| \\le M|x - y|`$"
+    },
+    {
+      "id": "ra61-q3",
+      "type": "multiple-choice",
+      "prompt": "Which theorem turns $`G(b) - G(a)`$ into a Riemann sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Taylor's theorem at the left end"
+        },
+        {
+          "id": "B",
+          "text": "The intermediate value theorem, once in each piece"
+        },
+        {
+          "id": "C",
+          "text": "The mean value theorem, once in each piece"
+        },
+        {
+          "id": "D",
+          "text": "Heine and Borel's theorem"
+        }
+      ],
+      "answer": "C",
+      "category": "RA61: The two halves meet",
+      "explanation": "Each change is a slope in the piece times its width."
+    },
+    {
+      "id": "ra61-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't you use $`-\\frac{1}{x}`$ for the area of $`\\frac{1}{x^2}`$ from $`-1`$ to 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a pole in between"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{x^2}`$ isn't positive"
+        },
+        {
+          "id": "C",
+          "text": "The derivative is wrong"
+        },
+        {
+          "id": "D",
+          "text": "The interval is too short"
+        }
+      ],
+      "answer": "A",
+      "category": "RA61: The two halves meet",
+      "explanation": "You'd get $`-2`$ for a positive function."
+    },
+    {
+      "id": "ra62-q1",
+      "type": "multiple-choice",
+      "prompt": "Which gaps can a derivative have inside an interval where it exists everywhere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only jumps"
+        },
+        {
+          "id": "B",
+          "text": "Only holes"
+        },
+        {
+          "id": "C",
+          "text": "Only wild ones"
+        },
+        {
+          "id": "D",
+          "text": "No gaps at all"
+        }
+      ],
+      "answer": "C",
+      "category": "RA62: Slopes that jump",
+      "explanation": "It never skips a value."
+    },
+    {
+      "id": "ra62-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Darboux's theorem say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A derivative reaches every value between two of its values"
+        },
+        {
+          "id": "B",
+          "text": "A derivative is always continuous on an interval"
+        },
+        {
+          "id": "C",
+          "text": "A continuous function has a derivative somewhere"
+        },
+        {
+          "id": "D",
+          "text": "A derivative has a largest value"
+        }
+      ],
+      "answer": "A",
+      "category": "RA62: Slopes that jump",
+      "explanation": "And it doesn't have to be continuous for that."
+    },
+    {
+      "id": "ra62-q3",
+      "type": "multiple-choice",
+      "prompt": "The slope is 0 everywhere but on a set of length zero, and there are no gaps. Is the function constant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, by the mean value theorem"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because sets of length zero don't count"
+        },
+        {
+          "id": "C",
+          "text": "Not always: the devil's staircase climbs"
+        },
+        {
+          "id": "D",
+          "text": "No, but it can only fall"
+        }
+      ],
+      "answer": "C",
+      "category": "RA62: Slopes that jump",
+      "explanation": "The mean value theorem needs a slope at **every** place in between."
+    },
+    {
+      "id": "ra62-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ jumps at 1. What does its growing area have there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A jump, too"
+        },
+        {
+          "id": "B",
+          "text": "A gap"
+        },
+        {
+          "id": "C",
+          "text": "A pole"
+        },
+        {
+          "id": "D",
+          "text": "A corner"
+        }
+      ],
+      "answer": "D",
+      "category": "RA62: Slopes that jump",
+      "explanation": "So it isn't an antiderivative around 1."
+    },
+    {
+      "id": "ra63-q1",
+      "type": "multiple-choice",
+      "prompt": "How can you prove $`L(ax) = L(a) + L(x)`$ for the area $`L`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put in many numbers for $`a`$ and $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "Both sides have the same second derivative"
+        },
+        {
+          "id": "C",
+          "text": "Both sides have the same slope in $`x`$, and agree at 1"
+        },
+        {
+          "id": "D",
+          "text": "Use $`e^{x + y} = e^x e^y`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA63: A logarithm from an area",
+      "explanation": "Functions with the same slope differ by a constant."
+    },
+    {
+      "id": "ra63-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`e`$, in the language of areas?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The area under $`\\frac{1}{t}`$ from 0 to 1"
+        },
+        {
+          "id": "B",
+          "text": "The place where $`\\frac{1}{t}`$ has the slope 1"
+        },
+        {
+          "id": "C",
+          "text": "The area under $`\\frac{1}{t}`$ from 1 to 2"
+        },
+        {
+          "id": "D",
+          "text": "The place where the area under $`\\frac{1}{t}`$ from 1 reaches 1"
+        }
+      ],
+      "answer": "D",
+      "category": "RA63: A logarithm from an area",
+      "explanation": "$`\\ln(e) = 1`$"
+    },
+    {
+      "id": "ra63-q3",
+      "type": "multiple-choice",
+      "prompt": "How is $`2^{\\pi}`$ defined?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As 2 times itself, $`\\pi`$ times"
+        },
+        {
+          "id": "B",
+          "text": "As $`\\pi^2`$"
+        },
+        {
+          "id": "C",
+          "text": "As $`e^{\\pi\\ln(2)}`$"
+        },
+        {
+          "id": "D",
+          "text": "As the area under $`2^t`$ up to $`\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA63: A logarithm from an area",
+      "explanation": "For fractions in the exponent, that's the old power."
+    },
+    {
+      "id": "ra63-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\frac{1}{n + 1} + \\dots + \\frac{1}{2n}`$ go to, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0, because each term goes to 0"
+        },
+        {
+          "id": "B",
+          "text": "$`\\infty`$, because it's a part of the harmonic series"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{2}`$, because each term is at least $`\\frac{1}{2n}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\ln(2)`$, because it's a lower sum of $`\\frac{1}{t}`$ on $`[1, 2]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA63: A logarithm from an area",
+      "explanation": "The upper sum is only $`\\frac{1}{2n}`$ larger."
     }
   ]
 }

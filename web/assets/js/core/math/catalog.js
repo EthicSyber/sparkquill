@@ -4600,6 +4600,96 @@ export const TOOLS = [
     "most": 3
   },
   {
+    "name": "slopekind",
+    "call": "slopekind(function, place)",
+    "topic": "Real analysis",
+    "about": "The slope at one place from both sides: a number, a corner, a tip, or none at all.",
+    "example": "slopekind(abs(x), 0)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "smoothglue",
+    "call": "smoothglue(left, right, place)",
+    "topic": "Real analysis",
+    "about": "The two numbers that make two pieces meet without a gap and without a corner.",
+    "example": "smoothglue(x^2, a*x + b, 3)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "rolle",
+    "call": "rolle(function, from, to)",
+    "topic": "Real analysis",
+    "about": "Where a function with the same value at both ends is level in between.",
+    "example": "rolle(x^3 - 3x, 0, sqrt(3))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "cauchymean",
+    "call": "cauchymean(first, second, from, to)",
+    "topic": "Real analysis",
+    "about": "Where the slopes of two functions have the same ratio as their changes.",
+    "example": "cauchymean(x^3, x^2, 0, 2)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "whereslope",
+    "call": "whereslope(function, slope, from, to)",
+    "topic": "Real analysis",
+    "about": "The places between two ends where a function has a certain slope.",
+    "example": "whereslope(x^3 - x, 2, 0, 3)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "restplace",
+    "call": "restplace(function, at, degree, place)",
+    "topic": "Real analysis",
+    "about": "The place where the next derivative gives the rest of a Taylor polynomial exactly.",
+    "example": "restplace(e^x, 0, 2, 1)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "darboux",
+    "call": "darboux(function, from, to, pieces)",
+    "topic": "Real analysis",
+    "about": "The lower and the upper sum. A list of cuts works, too: darboux(x^2, [0, 1, 3]).",
+    "example": "darboux(x^2, 0, 1, 4)",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "enoughpieces",
+    "call": "enoughpieces(function, from, to, error)",
+    "topic": "Real analysis",
+    "about": "How many pieces bring the upper and the lower sum closer together than the error.",
+    "example": "enoughpieces(x^2, 0, 1, 1/100)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "cutsum",
+    "call": "cutsum(function, cuts, places)",
+    "topic": "Real analysis",
+    "about": "A sum of areas with your own cuts, and your own place in each piece.",
+    "example": "cutsum(x^2, [0, 1, 3], [1/2, 2])",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "popcornsum",
+    "call": "popcornsum(pieces)",
+    "topic": "Real analysis",
+    "about": "The upper sum of Thomae's function from 0 to 1.",
+    "example": "popcornsum(10)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",
