@@ -4690,6 +4690,105 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "pointlimit",
+    "call": "pointlimit(functions, place)",
+    "topic": "Real analysis",
+    "about": "What a sequence of functions goes to at one place, or at a list of places. The letter n is the number of the function.",
+    "example": "pointlimit(x^n, [0, 1/2, 1])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "supnorm",
+    "call": "supnorm(function, from, to)",
+    "topic": "Real analysis",
+    "about": "The largest distance from 0, or between two functions: supnorm(x^2, x, 0, 1).",
+    "example": "supnorm(x^2 - x, 0, 1)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "distances",
+    "call": "distances(functions, limit, from, to)",
+    "topic": "Real analysis",
+    "about": "The largest distance from the limit, for the functions 1, 2, 4, 8, 16 and 32.",
+    "example": "distances(x/(1 + n*x^2), 0, 0, 2)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "uniformfrom",
+    "call": "uniformfrom(functions, limit, from, to, error)",
+    "topic": "Real analysis",
+    "about": "The first function that is that close to the limit at all places at once.",
+    "example": "uniformfrom(x/(1 + n*x^2), 0, 0, 2, 1/10)",
+    "least": 5,
+    "most": 5
+  },
+  {
+    "name": "limitareas",
+    "call": "limitareas(functions, limit, from, to)",
+    "topic": "Real analysis",
+    "about": "The areas under the functions 1, 2, 4, 8, 16 and 32, and the area under their limit.",
+    "example": "limitareas(n*x*(1 - x^2)^n, 0, 0, 1)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "mtest",
+    "call": "mtest(term, from, to)",
+    "topic": "Real analysis",
+    "about": "A roof of numbers over a series of functions, and whether the roofs add up to a number.",
+    "example": "mtest(x^n/n^2, -1, 1)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "bernstein",
+    "call": "bernstein(function, degree)",
+    "topic": "Real analysis",
+    "about": "A polynomial from the heights at evenly spaced places from 0 to 1.",
+    "example": "bernstein(x^2, 4)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "contraction",
+    "call": "contraction(function, from, to, error)",
+    "topic": "Real analysis",
+    "about": "How much a function shrinks all distances. With an error, how many rounds are enough.",
+    "example": "contraction(cos(x), 0, 1)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "picard",
+    "call": "picard(slope, at, value, rounds)",
+    "topic": "Real analysis",
+    "about": "The solution of y' = slope, built by integrating again and again.",
+    "example": "picard(y, 0, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "seriessolve",
+    "call": "seriessolve(factors, starts, degree)",
+    "topic": "Real analysis",
+    "about": "The power series of a function from an equation: the highest derivative is a mix of the lower ones.",
+    "example": "seriessolve([-1, 0], [0, 1], 7)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "blancmange",
+    "call": "blancmange(place, zigzags)",
+    "topic": "Real analysis",
+    "about": "A sum of endlessly many zigzags: a curve without a gap and without a slope.",
+    "example": "blancmange(1/3)",
+    "least": 1,
+    "most": 2
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",

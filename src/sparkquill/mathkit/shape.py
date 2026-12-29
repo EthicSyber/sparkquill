@@ -250,7 +250,7 @@ def highest_and_lowest(e: Expr, a: Expr, b: Expr) -> tuple:
     places = [(a, "end"), *((p, "slope 0") for p in [*found.exact, *found.rounded]), *((p, "corner") for p in corners), (b, "end")]
     rows = sorted(((_size(p), p, _height(e, x, p), what) for p, what in places), key=lambda r: r[0])
     sizes = [_size(v) for _, _, v, _ in rows]
-    near = 1e-9 * max(1.0, *(abs(s) for s in sizes))
+    near = 1e-9 * max(1e-6, *(abs(s) for s in sizes))
     small, large = min(sizes), max(sizes)
     is_low, is_high = ([s - small <= near for s in sizes], [large - s <= near for s in sizes])
     where = lambda marks: " and ".join(_say(r[1]) for r, m in zip(rows, marks) if m)  # noqa: E731

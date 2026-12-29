@@ -16425,6 +16425,498 @@
       }
     },
     {
+      "line": "pointlimit(x^n, [0, 1/2, 1])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(x^{n}, \\left[0, \\frac{1}{2}, 1\\right]\\right)",
+        "text": "[0, 0, 1]",
+        "tex": "\\left[0, 0, 1\\right]",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "1/4",
+              "1/16",
+              "1/256",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(x^2 - x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(x^{2} - x, 0, 1\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "The smallest value is -1/4, at x = 1/2. The largest is 0, at x = 0 and 1."
+          },
+          {
+            "say": "Of these two, take the one with the larger size."
+          }
+        ],
+        "note": "Between 0 and 1, the size is never above 1/4, and it gets there.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end, highest"
+            ],
+            [
+              "1/2",
+              "-1/4",
+              "slope 0, lowest"
+            ],
+            [
+              "1",
+              "0",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x/(1 + n*x^2), 0, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(\\frac{x}{1 + n x^{2}}, 0, 0, 2\\right)",
+        "text": "[1/2, sqrt(2)/4, 1/4, sqrt(2)/8, 1/8, sqrt(2)/16]",
+        "tex": "\\left[\\frac{1}{2}, \\frac{\\sqrt{2}}{4}, \\frac{1}{4}, \\frac{\\sqrt{2}}{8}, \\frac{1}{8}, \\frac{\\sqrt{2}}{16}\\right]",
+        "decimal": "0.5, 0.3535533906, 0.25, 0.1767766953, 0.125, 0.08838834765",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "2",
+              "sqrt(2)/4",
+              "0.353553"
+            ],
+            [
+              "4",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "8",
+              "sqrt(2)/8",
+              "0.176777"
+            ],
+            [
+              "16",
+              "1/8",
+              "0.125"
+            ],
+            [
+              "32",
+              "sqrt(2)/16",
+              "0.0883883"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x/(1 + n*x^2), 0, 0, 2, 1/10)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(\\frac{x}{1 + n x^{2}}, 0, 0, 2, \\frac{1}{10}\\right)",
+        "text": "26",
+        "tex": "26",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 26 on, it's below 1/10."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "25",
+              "0.1"
+            ],
+            [
+              "26",
+              "0.0980581"
+            ],
+            [
+              "27",
+              "0.096225"
+            ],
+            [
+              "52",
+              "0.0693375"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(n*x*(1 - x^2)^n, 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(n x \\left(1 - x^{2}\\right)^{n}, 0, 0, 1\\right)",
+        "text": "[1/4, 1/3, 2/5, 4/9, 8/17, 16/33]",
+        "tex": "\\left[\\frac{1}{4}, \\frac{1}{3}, \\frac{2}{5}, \\frac{4}{9}, \\frac{8}{17}, \\frac{16}{33}\\right]",
+        "decimal": "0.25, 0.3333333333, 0.4, 0.4444444444, 0.4705882353, 0.4848484848",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 0. The areas don't seem to go there, so here you can't swap the limit and the integral.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "2",
+              "1/3",
+              "0.333333"
+            ],
+            [
+              "4",
+              "2/5",
+              "0.4"
+            ],
+            [
+              "8",
+              "4/9",
+              "0.444444"
+            ],
+            [
+              "16",
+              "8/17",
+              "0.470588"
+            ],
+            [
+              "32",
+              "16/33",
+              "0.484848"
+            ],
+            [
+              "limit",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "mtest(x^n/n^2, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{x^{n}}{n^{2}}, -1, 1\\right)",
+        "text": "1/n^2",
+        "tex": "\\frac{1}{n^{2}}",
+        "steps": [
+          {
+            "say": "The size is largest at x = 1, for every n that was tried. Put that in:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "bernstein(x^2, 4)",
+      "result": {
+        "typed": "\\operatorname{bernstein}\\left(x^{2}, 4\\right)",
+        "text": "3x^2/4 + x/4",
+        "tex": "\\frac{3x^{2}}{4} + \\frac{x}{4}",
+        "steps": [
+          {
+            "say": "Look at the heights at the 5 places from 0 to 1."
+          },
+          {
+            "say": "Multiply each one by its count, by x^k and by (1 - x)^(4 - k), and add up."
+          },
+          {
+            "say": "Multiply out:",
+            "text": "3x^2/4 + x/4",
+            "tex": "\\frac{3x^{2}}{4} + \\frac{x}{4}"
+          }
+        ],
+        "note": "For a function without gaps, these polynomials converge uniformly to it from 0 to 1.",
+        "table": {
+          "head": [
+            "k/n",
+            "height",
+            "count"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "1/4",
+              "1/16",
+              "4"
+            ],
+            [
+              "1/2",
+              "1/4",
+              "6"
+            ],
+            [
+              "3/4",
+              "9/16",
+              "4"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "contraction(cos(x), 0, 1)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\cos\\left(x\\right), 0, 1\\right)",
+        "text": "sin(1)",
+        "tex": "\\sin\\left(1\\right)",
+        "decimal": "0.8414709848",
+        "steps": [
+          {
+            "say": "The smallest value is cos(1), at x = 1. The largest is 1, at x = 0."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than sin(1). So two places get sin(1) times as far apart, or closer. (Look at x from 0 to 1.)"
+          }
+        ],
+        "note": "It's below 1, so this is a contraction: exactly one point stays, and from every start you get there."
+      }
+    },
+    {
+      "line": "picard(y, 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(y, 0, 1, 4\\right)",
+        "text": "x^4/24 + x^3/6 + x^2/2 + x + 1",
+        "tex": "\\frac{x^{4}}{24} + \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 1",
+            "tex": "y = 1"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x + 1",
+            "tex": "y = x + 1"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^2/2 + x + 1",
+            "tex": "y = \\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "Round 3: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^3/6 + x^2/2 + x + 1",
+            "tex": "y = \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "Round 4: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^4/24 + x^3/6 + x^2/2 + x + 1",
+            "tex": "y = \\frac{x^{4}}{24} + \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "seriessolve([-1, 0], [0, 1], 7)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[-1, 0\\right], \\left[0, 1\\right], 7\\right)",
+        "text": "-x^7/5040 + x^5/120 - x^3/6 + x",
+        "tex": "-\\frac{x^{7}}{5040} + \\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "The full series goes on without end, and it converges for every x.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "-1",
+              "-1/6"
+            ],
+            [
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "1",
+              "1/120"
+            ],
+            [
+              "6",
+              "0",
+              "0"
+            ],
+            [
+              "7",
+              "-1",
+              "-1/5040"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/3)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{1}{3}\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "After 2 steps, the places repeat. So the rest is a geometric series, and the sum is exact."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            [
+              "1",
+              "1/3",
+              "1/6",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -141251,6 +141743,4551 @@
           }
         ],
         "note": "A derivative never skips a number, even if it has gaps. That's Darboux's theorem."
+      }
+    },
+    {
+      "line": "pointlimit(x^n, [0, 1/2, 1])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(x^{n}, \\left[0, \\frac{1}{2}, 1\\right]\\right)",
+        "text": "[0, 0, 1]",
+        "tex": "\\left[0, 0, 1\\right]",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "1/4",
+              "1/16",
+              "1/256",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(x^n, 1/2)",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(x^{n}, \\frac{1}{2}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "1/2",
+              "1/2",
+              "1/4",
+              "1/16",
+              "1/256",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(x^n, 2)",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(x^{n}, 2\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "At some place, the values grow without end, so there's no limit.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "2",
+              "2",
+              "4",
+              "16",
+              "256",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(x^n, -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The sign keeps changing, so this doesn't get close to one number.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "pointlimit(n*x/(1+n*x), [0, 1, 1/10])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(\\frac{n x}{1 + n x}, \\left[0, 1, \\frac{1}{10}\\right]\\right)",
+        "text": "[0, 1, 1]",
+        "tex": "\\left[0, 1, 1\\right]",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1/2",
+              "2/3",
+              "4/5",
+              "8/9",
+              "1"
+            ],
+            [
+              "1/10",
+              "1/11",
+              "1/6",
+              "2/7",
+              "4/9",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit((1+x/n)^n, [0, 1, 2, -1])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(\\left(1 + \\frac{x}{n}\\right)^{n}, \\left[0, 1, 2, -1\\right]\\right)",
+        "text": "[1, e, e^2, 1/e]",
+        "tex": "\\left[1, e, e^{2}, \\frac{1}{e}\\right]",
+        "decimal": "1, 2.718281828, 7.389056099, 0.3678794412",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "2",
+              "9/4",
+              "625/256",
+              "2.56578",
+              "e"
+            ],
+            [
+              "2",
+              "3",
+              "4",
+              "81/16",
+              "5.96046",
+              "e^2"
+            ],
+            [
+              "-1",
+              "0",
+              "1/4",
+              "81/256",
+              "0.343609",
+              "1/e"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(atan(n*x), [-1, 0, 1])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(\\tan^{-1}\\left(n x\\right), \\left[-1, 0, 1\\right]\\right)",
+        "text": "[-pi/2, 0, pi/2]",
+        "tex": "\\left[-\\frac{\\pi}{2}, 0, \\frac{\\pi}{2}\\right]",
+        "decimal": "-1.570796327, 0, 1.570796327",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "-1",
+              "-pi/4",
+              "-atan(2)",
+              "-atan(4)",
+              "-atan(8)",
+              "-pi/2"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "pi/4",
+              "atan(2)",
+              "atan(4)",
+              "atan(8)",
+              "pi/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(sin(n*x)/n, [0, 1, pi])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(\\frac{\\sin\\left(n x\\right)}{n}, \\left[0, 1, \\pi\\right]\\right)",
+        "text": "[0, 0, 0]",
+        "tex": "\\left[0, 0, 0\\right]",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "sin(1)",
+              "sin(2)/2",
+              "sin(4)/4",
+              "sin(8)/8",
+              "0"
+            ],
+            [
+              "pi",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(x + y, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs functions with one letter for the place, and n for the number of the function.",
+        "hint": "An example: x^n."
+      }
+    },
+    {
+      "line": "pointlimit(x^2, 3)",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(x^{2}, 3\\right)",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "3",
+              "9",
+              "9",
+              "9",
+              "9",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(sqrt(x^2+1/n), [0, 1, -2])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(\\sqrt{x^{2} + \\frac{1}{n}}, \\left[0, 1, -2\\right]\\right)",
+        "text": "[0, 1, 2]",
+        "tex": "\\left[0, 1, 2\\right]",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "sqrt(2)/2",
+              "1/2",
+              "sqrt(2)/4",
+              "0"
+            ],
+            [
+              "1",
+              "sqrt(2)",
+              "sqrt(6)/2",
+              "sqrt(5)/2",
+              "3sqrt(2)/4",
+              "1"
+            ],
+            [
+              "-2",
+              "sqrt(5)",
+              "3sqrt(2)/2",
+              "sqrt(17)/2",
+              "sqrt(66)/4",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pointlimit(n^2*x*(1-x)^n, [0, 1/2, 1])",
+      "result": {
+        "typed": "\\operatorname{pointlimit}\\left(n^{2}x \\left(1 - x\\right)^{n}, \\left[0, \\frac{1}{2}, 1\\right]\\right)",
+        "text": "[0, 0, 0]",
+        "tex": "\\left[0, 0, 0\\right]",
+        "steps": [
+          {
+            "say": "Put the place in for x. Then it's a sequence of numbers, with the letter n."
+          },
+          {
+            "say": "Find the limit of each of these sequences."
+          }
+        ],
+        "note": "This is the limit point by point. It says nothing yet about how far away the whole graphs are: try distances.",
+        "table": {
+          "head": [
+            "x",
+            "n = 1",
+            "n = 2",
+            "n = 4",
+            "n = 8",
+            "limit"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/4",
+              "1/2",
+              "1/2",
+              "1/8",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(x^2 - x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(x^{2} - x, 0, 1\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "The smallest value is -1/4, at x = 1/2. The largest is 0, at x = 0 and 1."
+          },
+          {
+            "say": "Of these two, take the one with the larger size."
+          }
+        ],
+        "note": "Between 0 and 1, the size is never above 1/4, and it gets there.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end, highest"
+            ],
+            [
+              "1/2",
+              "-1/4",
+              "slope 0, lowest"
+            ],
+            [
+              "1",
+              "0",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(x^2, x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(x^{2}, x, 0, 1\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "Look at the difference of the two functions:",
+            "text": "x^2 - x",
+            "tex": "x^{2} - x"
+          },
+          {
+            "say": "The smallest value is -1/4, at x = 1/2. The largest is 0, at x = 0 and 1."
+          },
+          {
+            "say": "Of these two, take the one with the larger size."
+          }
+        ],
+        "note": "Between 0 and 1, the two are never further apart than 1/4, and somewhere they are that far apart.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end, highest"
+            ],
+            [
+              "1/2",
+              "-1/4",
+              "slope 0, lowest"
+            ],
+            [
+              "1",
+              "0",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(sin(x), x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(\\sin\\left(x\\right), x, 0, 1\\right)",
+        "text": "1 - sin(1)",
+        "tex": "1 - \\sin\\left(1\\right)",
+        "decimal": "0.1585290152",
+        "steps": [
+          {
+            "say": "Look at the difference of the two functions:",
+            "text": "sin(x) - x",
+            "tex": "\\sin\\left(x\\right) - x"
+          },
+          {
+            "say": "The smallest value is sin(1) - 1, at x = 1. The largest is 0, at x = 0."
+          },
+          {
+            "say": "Of these two, take the one with the larger size."
+          }
+        ],
+        "note": "Between 0 and 1, the two are never further apart than 1 - sin(1), and somewhere they are that far apart.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end, highest"
+            ],
+            [
+              "1",
+              "sin(1) - 1",
+              "end, lowest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(x^3 - 3x, -2, 2)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(x^{3} - 3x, -2, 2\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The smallest value is -2, at x = -2 and 1. The largest is 2, at x = -1 and 2."
+          },
+          {
+            "say": "Of these two, take the one with the larger size."
+          }
+        ],
+        "note": "Between -2 and 2, the size is never above 2, and it gets there.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "-2",
+              "-2",
+              "end, lowest"
+            ],
+            [
+              "-1",
+              "2",
+              "slope 0, highest"
+            ],
+            [
+              "1",
+              "-2",
+              "slope 0, lowest"
+            ],
+            [
+              "2",
+              "2",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(abs(x), x^2, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(\\left|x\\right|, x^{2}, -1, 1\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "Look at the difference of the two functions:",
+            "text": "abs(x) - x^2",
+            "tex": "\\left|x\\right| - x^{2}"
+          },
+          {
+            "say": "The smallest value is 0, at x = -1 and 0 and 1. The largest is 1/4, at x = -1/2 and 1/2."
+          },
+          {
+            "say": "Of these two, take the one with the larger size."
+          }
+        ],
+        "note": "Between -1 and 1, the two are never further apart than 1/4, and somewhere they are that far apart.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "-1",
+              "0",
+              "end, lowest"
+            ],
+            [
+              "-1/2",
+              "1/4",
+              "slope 0, highest"
+            ],
+            [
+              "0",
+              "0",
+              "corner, lowest"
+            ],
+            [
+              "1/2",
+              "1/4",
+              "slope 0, highest"
+            ],
+            [
+              "1",
+              "0",
+              "end, lowest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(5, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(5, 0, 1\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "The distance is the same everywhere."
+          },
+          {
+            "say": "That's the largest size."
+          }
+        ],
+        "note": "Between 0 and 1, the size is never above 5, and it gets there."
+      }
+    },
+    {
+      "line": "supnorm(1/x, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The curve has no value at x = 0, so it breaks there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "supnorm(e^x, 1 + x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(e^{x}, 1 + x, 0, 1\\right)",
+        "text": "e - 2",
+        "tex": "e - 2",
+        "decimal": "0.7182818285",
+        "steps": [
+          {
+            "say": "Look at the difference of the two functions:",
+            "text": "-x + e^x - 1",
+            "tex": "-x + e^{x} - 1"
+          },
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is e - 2, at x = 1."
+          },
+          {
+            "say": "Of these two, take the one with the larger size."
+          }
+        ],
+        "note": "Between 0 and 1, the two are never further apart than e - 2, and somewhere they are that far apart.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end, lowest"
+            ],
+            [
+              "1",
+              "e - 2",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "supnorm(e^x, 1 + x + x^2/2, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(e^{x}, 1 + x + \\frac{x^{2}}{2}, -1, 1\\right)",
+        "text": "0.2182818285",
+        "tex": "0.2182818285",
+        "steps": [
+          {
+            "say": "Look at the difference of the two functions:",
+            "text": "-x^2/2 - x + e^x - 1",
+            "tex": "-\\frac{x^{2}}{2} - x + e^{x} - 1"
+          },
+          {
+            "say": "There's no exact way here, so look at many places, and then closer and closer around the best ones."
+          },
+          {
+            "say": "That's the largest size."
+          }
+        ],
+        "note": "Between -1 and 1, the two are never further apart than 0.2182818285, and somewhere they are that far apart."
+      }
+    },
+    {
+      "line": "supnorm(x^2, y, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs two functions with the same letter.",
+        "hint": "An example: supnorm(x^2, x, 0, 1)."
+      }
+    },
+    {
+      "line": "supnorm(cos(x) - x^2, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{supnorm}\\left(\\cos\\left(x\\right) - x^{2}, 0, 2\\right)",
+        "text": "4.416146837",
+        "tex": "4.416146837",
+        "steps": [
+          {
+            "say": "There's no exact way here, so look at many places, and then closer and closer around the best ones."
+          },
+          {
+            "say": "That's the largest size."
+          }
+        ],
+        "note": "Between 0 and 2, the size is never above 4.416146837, and it gets there."
+      }
+    },
+    {
+      "line": "distances(x/(1 + n*x^2), 0, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(\\frac{x}{1 + n x^{2}}, 0, 0, 2\\right)",
+        "text": "[1/2, sqrt(2)/4, 1/4, sqrt(2)/8, 1/8, sqrt(2)/16]",
+        "tex": "\\left[\\frac{1}{2}, \\frac{\\sqrt{2}}{4}, \\frac{1}{4}, \\frac{\\sqrt{2}}{8}, \\frac{1}{8}, \\frac{\\sqrt{2}}{16}\\right]",
+        "decimal": "0.5, 0.3535533906, 0.25, 0.1767766953, 0.125, 0.08838834765",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "2",
+              "sqrt(2)/4",
+              "0.353553"
+            ],
+            [
+              "4",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "8",
+              "sqrt(2)/8",
+              "0.176777"
+            ],
+            [
+              "16",
+              "1/8",
+              "0.125"
+            ],
+            [
+              "32",
+              "sqrt(2)/16",
+              "0.0883883"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x^n, 0, 0, 1/2)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(x^{n}, 0, 0, \\frac{1}{2}\\right)",
+        "text": "[1/2, 1/4, 1/16, 1/256, 1/65536, 2.328306437*10^(-10)]",
+        "tex": "\\left[\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{16}, \\frac{1}{256}, \\frac{1}{65536}, 2.328306437 \\cdot 10^{-10}\\right]",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "2",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "4",
+              "1/16",
+              "0.0625"
+            ],
+            [
+              "8",
+              "1/256",
+              "0.00390625"
+            ],
+            [
+              "16",
+              "1/65536",
+              "0.0000152588"
+            ],
+            [
+              "32",
+              "2.328306437e-10",
+              "2.32831e-10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x^n, 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(x^{n}, 0, 0, 1\\right)",
+        "text": "[1, 1, 1, 1, 1, 1]",
+        "tex": "\\left[1, 1, 1, 1, 1, 1\\right]",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They don't seem to go to 0 here, so the functions don't seem to converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1",
+              "1"
+            ],
+            [
+              "4",
+              "1",
+              "1"
+            ],
+            [
+              "8",
+              "1",
+              "1"
+            ],
+            [
+              "16",
+              "1",
+              "1"
+            ],
+            [
+              "32",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x^n*(1-x), 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(x^{n} \\left(1 - x\\right), 0, 0, 1\\right)",
+        "text": "[1/4, 4/27, 256/3125, 16777216/387420489, 0.02229913717, 0.01131981398]",
+        "tex": "\\left[\\frac{1}{4}, \\frac{4}{27}, \\frac{256}{3125}, \\frac{16777216}{387420489}, 0.02229913717, 0.01131981398\\right]",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "2",
+              "4/27",
+              "0.148148"
+            ],
+            [
+              "4",
+              "256/3125",
+              "0.08192"
+            ],
+            [
+              "8",
+              "0.04330492701",
+              "0.0433049"
+            ],
+            [
+              "16",
+              "0.02229913717",
+              "0.0222991"
+            ],
+            [
+              "32",
+              "0.01131981398",
+              "0.0113198"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(n*x*(1-x)^n, 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(n x \\left(1 - x\\right)^{n}, 0, 0, 1\\right)",
+        "text": "[1/4, 8/27, 1024/3125, 134217728/387420489, 0.3567861947, 0.3622340475]",
+        "tex": "\\left[\\frac{1}{4}, \\frac{8}{27}, \\frac{1024}{3125}, \\frac{134217728}{387420489}, 0.3567861947, 0.3622340475\\right]",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They don't seem to go to 0 here, so the functions don't seem to converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "2",
+              "8/27",
+              "0.296296"
+            ],
+            [
+              "4",
+              "1024/3125",
+              "0.32768"
+            ],
+            [
+              "8",
+              "0.3464394161",
+              "0.346439"
+            ],
+            [
+              "16",
+              "0.3567861947",
+              "0.356786"
+            ],
+            [
+              "32",
+              "0.3622340475",
+              "0.362234"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(sin(n*x)/n, 0, 0, pi)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(\\frac{\\sin\\left(n x\\right)}{n}, 0, 0, \\pi\\right)",
+        "text": "[1, 1/2, 1/4, 1/8, 1/16, 1/32]",
+        "tex": "\\left[1, \\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{16}, \\frac{1}{32}\\right]",
+        "decimal": "1, 0.5, 0.25, 0.125, 0.0625, 0.03125",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "4",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "8",
+              "1/8",
+              "0.125"
+            ],
+            [
+              "16",
+              "1/16",
+              "0.0625"
+            ],
+            [
+              "32",
+              "1/32",
+              "0.03125"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(sqrt(x^2+1/n), abs(x), -1, 1)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(\\sqrt{x^{2} + \\frac{1}{n}}, \\left|x\\right|, -1, 1\\right)",
+        "text": "[1, sqrt(2)/2, 1/2, sqrt(2)/4, 1/4, sqrt(2)/8]",
+        "tex": "\\left[1, \\frac{\\sqrt{2}}{2}, \\frac{1}{2}, \\frac{\\sqrt{2}}{4}, \\frac{1}{4}, \\frac{\\sqrt{2}}{8}\\right]",
+        "decimal": "1, 0.7071067812, 0.5, 0.3535533906, 0.25, 0.1767766953",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "sqrt(2)/2",
+              "0.707107"
+            ],
+            [
+              "4",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "8",
+              "sqrt(2)/4",
+              "0.353553"
+            ],
+            [
+              "16",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "32",
+              "sqrt(2)/8",
+              "0.176777"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances((1+x/n)^n, e^x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(\\left(1 + \\frac{x}{n}\\right)^{n}, e^{x}, 0, 1\\right)",
+        "text": "[e - 2, 0.4682818285, 0.2768755785, 0.1524973145, 0.08035333109, 0.04129169908]",
+        "tex": "\\left[e - 2, 0.4682818285, 0.2768755785, 0.1524973145, 0.08035333109, 0.04129169908\\right]",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "e - 2",
+              "0.718282"
+            ],
+            [
+              "2",
+              "0.4682818285",
+              "0.468282"
+            ],
+            [
+              "4",
+              "0.2768755785",
+              "0.276876"
+            ],
+            [
+              "8",
+              "0.1524973145",
+              "0.152497"
+            ],
+            [
+              "16",
+              "0.08035333109",
+              "0.0803533"
+            ],
+            [
+              "32",
+              "0.04129169908",
+              "0.0412917"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x/n, 0, 0, 10)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(\\frac{x}{n}, 0, 0, 10\\right)",
+        "text": "[10, 5, 5/2, 5/4, 5/8, 5/16]",
+        "tex": "\\left[10, 5, \\frac{5}{2}, \\frac{5}{4}, \\frac{5}{8}, \\frac{5}{16}\\right]",
+        "decimal": "10, 5, 2.5, 1.25, 0.625, 0.3125",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "10"
+            ],
+            [
+              "2",
+              "5",
+              "5"
+            ],
+            [
+              "4",
+              "5/2",
+              "2.5"
+            ],
+            [
+              "8",
+              "5/4",
+              "1.25"
+            ],
+            [
+              "16",
+              "5/8",
+              "0.625"
+            ],
+            [
+              "32",
+              "5/16",
+              "0.3125"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x*e^(-n*x), 0, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(x e^{-n x}, 0, 0, 2\\right)",
+        "text": "[1/e, 1/(2e), 1/(4e), 1/(8e), 1/(16e), 1/(32e)]",
+        "tex": "\\left[\\frac{1}{e}, \\frac{1}{2e}, \\frac{1}{4e}, \\frac{1}{8e}, \\frac{1}{16e}, \\frac{1}{32e}\\right]",
+        "decimal": "0.3678794412, 0.1839397206, 0.09196986029, 0.04598493015, 0.02299246507, 0.01149623254",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/e",
+              "0.367879"
+            ],
+            [
+              "2",
+              "1/(2e)",
+              "0.18394"
+            ],
+            [
+              "4",
+              "1/(4e)",
+              "0.0919699"
+            ],
+            [
+              "8",
+              "1/(8e)",
+              "0.0459849"
+            ],
+            [
+              "16",
+              "1/(16e)",
+              "0.0229925"
+            ],
+            [
+              "32",
+              "1/(32e)",
+              "0.0114962"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(n*x*e^(-n*x), 0, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(n x e^{-n x}, 0, 0, 2\\right)",
+        "text": "[1/e, 1/e, 1/e, 1/e, 1/e, 1/e]",
+        "tex": "\\left[\\frac{1}{e}, \\frac{1}{e}, \\frac{1}{e}, \\frac{1}{e}, \\frac{1}{e}, \\frac{1}{e}\\right]",
+        "decimal": "0.3678794412, 0.3678794412, 0.3678794412, 0.3678794412, 0.3678794412, 0.3678794412",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They don't seem to go to 0 here, so the functions don't seem to converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/e",
+              "0.367879"
+            ],
+            [
+              "2",
+              "1/e",
+              "0.367879"
+            ],
+            [
+              "4",
+              "1/e",
+              "0.367879"
+            ],
+            [
+              "8",
+              "1/e",
+              "0.367879"
+            ],
+            [
+              "16",
+              "1/e",
+              "0.367879"
+            ],
+            [
+              "32",
+              "1/e",
+              "0.367879"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x + 1/n, x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(x + \\frac{1}{n}, x, 0, 1\\right)",
+        "text": "[1, 1/2, 1/4, 1/8, 1/16, 1/32]",
+        "tex": "\\left[1, \\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{16}, \\frac{1}{32}\\right]",
+        "decimal": "1, 0.5, 0.25, 0.125, 0.0625, 0.03125",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "4",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "8",
+              "1/8",
+              "0.125"
+            ],
+            [
+              "16",
+              "1/16",
+              "0.0625"
+            ],
+            [
+              "32",
+              "1/32",
+              "0.03125"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "distances(x^n, n, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The limit can't have an n in it.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "distances(1/(1+n*x), 0, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{distances}\\left(\\frac{1}{1 + n x}, 0, 1, 2\\right)",
+        "text": "[1/2, 1/3, 1/5, 1/9, 1/17, 1/33]",
+        "tex": "\\left[\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{5}, \\frac{1}{9}, \\frac{1}{17}, \\frac{1}{33}\\right]",
+        "decimal": "0.5, 0.3333333333, 0.2, 0.1111111111, 0.05882352941, 0.0303030303",
+        "steps": [
+          {
+            "say": "Take the difference of each function and the limit, and find its largest size."
+          }
+        ],
+        "note": "They get smaller and smaller here, as they should if the functions converge uniformly. A table isn't a proof, but it shows what to prove.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "2",
+              "1/3",
+              "0.333333"
+            ],
+            [
+              "4",
+              "1/5",
+              "0.2"
+            ],
+            [
+              "8",
+              "1/9",
+              "0.111111"
+            ],
+            [
+              "16",
+              "1/17",
+              "0.0588235"
+            ],
+            [
+              "32",
+              "1/33",
+              "0.030303"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x/(1 + n*x^2), 0, 0, 2, 1/10)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(\\frac{x}{1 + n x^{2}}, 0, 0, 2, \\frac{1}{10}\\right)",
+        "text": "26",
+        "tex": "26",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 26 on, it's below 1/10."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "25",
+              "0.1"
+            ],
+            [
+              "26",
+              "0.0980581"
+            ],
+            [
+              "27",
+              "0.096225"
+            ],
+            [
+              "52",
+              "0.0693375"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x/n, 0, 0, 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(\\frac{x}{n}, 0, 0, 1, \\frac{1}{10}\\right)",
+        "text": "11",
+        "tex": "11",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 11 on, it's below 1/10."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "10",
+              "0.1"
+            ],
+            [
+              "11",
+              "0.0909091"
+            ],
+            [
+              "12",
+              "0.0833333"
+            ],
+            [
+              "22",
+              "0.0454545"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x/n, 0, 0, 1, 1/1000)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(\\frac{x}{n}, 0, 0, 1, \\frac{1}{1000}\\right)",
+        "text": "1001",
+        "tex": "1001",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 1001 on, it's below 1/1000."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "1000",
+              "0.001"
+            ],
+            [
+              "1001",
+              "0.000999001"
+            ],
+            [
+              "1002",
+              "0.000998004"
+            ],
+            [
+              "2002",
+              "0.0004995"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x^n, 0, 0, 1/2, 1/100)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(x^{n}, 0, 0, \\frac{1}{2}, \\frac{1}{100}\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 7 on, it's below 1/100."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "6",
+              "0.015625"
+            ],
+            [
+              "7",
+              "0.0078125"
+            ],
+            [
+              "8",
+              "0.00390625"
+            ],
+            [
+              "14",
+              "0.0000610352"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x^n, 0, 0, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(x^{n}, 0, 0, 1, \\frac{1}{100}\\right)",
+        "text": "none found",
+        "tex": "\\text{none found}",
+        "steps": [
+          {
+            "say": "Up to n = 1000000, no function is that close everywhere."
+          }
+        ],
+        "note": "So these functions don't seem to converge uniformly here."
+      }
+    },
+    {
+      "line": "uniformfrom(sin(n*x)/n, 0, 0, 1, 1/20)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(\\frac{\\sin\\left(n x\\right)}{n}, 0, 0, 1, \\frac{1}{20}\\right)",
+        "text": "21",
+        "tex": "21",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 21 on, it's below 1/20."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "20",
+              "0.05"
+            ],
+            [
+              "21",
+              "0.047619"
+            ],
+            [
+              "22",
+              "0.0454545"
+            ],
+            [
+              "42",
+              "0.0238095"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x*e^(-n*x), 0, 0, 2, 1/100)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(x e^{-n x}, 0, 0, 2, \\frac{1}{100}\\right)",
+        "text": "37",
+        "tex": "37",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 37 on, it's below 1/100."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "36",
+              "0.0102189"
+            ],
+            [
+              "37",
+              "0.00994269"
+            ],
+            [
+              "38",
+              "0.00968104"
+            ],
+            [
+              "74",
+              "0.00497134"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom((1+x/n)^n, e^x, 0, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(\\left(1 + \\frac{x}{n}\\right)^{n}, e^{x}, 0, 1, \\frac{1}{100}\\right)",
+        "text": "135",
+        "tex": "135",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 135 on, it's below 1/100."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "134",
+              "0.0100739"
+            ],
+            [
+              "135",
+              "0.00999983"
+            ],
+            [
+              "136",
+              "0.00992679"
+            ],
+            [
+              "270",
+              "0.00501683"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(sqrt(x^2+1/n), abs(x), -1, 1, 1/20)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(\\sqrt{x^{2} + \\frac{1}{n}}, \\left|x\\right|, -1, 1, \\frac{1}{20}\\right)",
+        "text": "401",
+        "tex": "401",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 401 on, it's below 1/20."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "400",
+              "0.05"
+            ],
+            [
+              "401",
+              "0.0499376"
+            ],
+            [
+              "402",
+              "0.0498755"
+            ],
+            [
+              "802",
+              "0.0353112"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x^n*(1-x), 0, 0, 1, 1/50)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(x^{n} \\left(1 - x\\right), 0, 0, 1, \\frac{1}{50}\\right)",
+        "text": "18",
+        "tex": "18",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 18 on, it's below 1/50."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "17",
+              "0.0210245"
+            ],
+            [
+              "18",
+              "0.0198878"
+            ],
+            [
+              "19",
+              "0.0188677"
+            ],
+            [
+              "36",
+              "0.0100792"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "uniformfrom(x, x, 0, 1, 1/50)",
+      "result": {
+        "typed": "\\operatorname{uniformfrom}\\left(x, x, 0, 1, \\frac{1}{50}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Look at the largest distance from the limit between the two ends."
+          },
+          {
+            "say": "From n = 1 on, it's below 1/50."
+          }
+        ],
+        "note": "One number that works for all places at once: that's what uniform means. It takes for granted that the distances only fall.",
+        "table": {
+          "head": [
+            "n",
+            "largest distance"
+          ],
+          "rows": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(n*x*(1 - x^2)^n, 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(n x \\left(1 - x^{2}\\right)^{n}, 0, 0, 1\\right)",
+        "text": "[1/4, 1/3, 2/5, 4/9, 8/17, 16/33]",
+        "tex": "\\left[\\frac{1}{4}, \\frac{1}{3}, \\frac{2}{5}, \\frac{4}{9}, \\frac{8}{17}, \\frac{16}{33}\\right]",
+        "decimal": "0.25, 0.3333333333, 0.4, 0.4444444444, 0.4705882353, 0.4848484848",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 0. The areas don't seem to go there, so here you can't swap the limit and the integral.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/4",
+              "0.25"
+            ],
+            [
+              "2",
+              "1/3",
+              "0.333333"
+            ],
+            [
+              "4",
+              "2/5",
+              "0.4"
+            ],
+            [
+              "8",
+              "4/9",
+              "0.444444"
+            ],
+            [
+              "16",
+              "8/17",
+              "0.470588"
+            ],
+            [
+              "32",
+              "16/33",
+              "0.484848"
+            ],
+            [
+              "limit",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(x^n, 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(x^{n}, 0, 0, 1\\right)",
+        "text": "[1/2, 1/3, 1/5, 1/9, 1/17, 1/33]",
+        "tex": "\\left[\\frac{1}{2}, \\frac{1}{3}, \\frac{1}{5}, \\frac{1}{9}, \\frac{1}{17}, \\frac{1}{33}\\right]",
+        "decimal": "0.5, 0.3333333333, 0.2, 0.1111111111, 0.05882352941, 0.0303030303",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 0. The areas come closer and closer to it.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "2",
+              "1/3",
+              "0.333333"
+            ],
+            [
+              "4",
+              "1/5",
+              "0.2"
+            ],
+            [
+              "8",
+              "1/9",
+              "0.111111"
+            ],
+            [
+              "16",
+              "1/17",
+              "0.0588235"
+            ],
+            [
+              "32",
+              "1/33",
+              "0.030303"
+            ],
+            [
+              "limit",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(n*x^n, 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(n x^{n}, 0, 0, 1\\right)",
+        "text": "[1/2, 2/3, 4/5, 8/9, 16/17, 32/33]",
+        "tex": "\\left[\\frac{1}{2}, \\frac{2}{3}, \\frac{4}{5}, \\frac{8}{9}, \\frac{16}{17}, \\frac{32}{33}\\right]",
+        "decimal": "0.5, 0.6666666667, 0.8, 0.8888888889, 0.9411764706, 0.9696969697",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 0. The areas don't seem to go there, so here you can't swap the limit and the integral.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/2",
+              "0.5"
+            ],
+            [
+              "2",
+              "2/3",
+              "0.666667"
+            ],
+            [
+              "4",
+              "4/5",
+              "0.8"
+            ],
+            [
+              "8",
+              "8/9",
+              "0.888889"
+            ],
+            [
+              "16",
+              "16/17",
+              "0.941176"
+            ],
+            [
+              "32",
+              "32/33",
+              "0.969697"
+            ],
+            [
+              "limit",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(n^2*x*e^(-n*x), 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(n^{2}x e^{-n x}, 0, 0, 1\\right)",
+        "text": "[1 - 2/e, 1 - 3/e^2, 1 - 5/e^4, 1 - 9/e^8, 1 - 17/e^16, 1 - 33/e^32]",
+        "tex": "\\left[1 - \\frac{2}{e}, 1 - \\frac{3}{e^{2}}, 1 - \\frac{5}{e^{4}}, 1 - \\frac{9}{e^{8}}, 1 - \\frac{17}{e^{16}}, 1 - \\frac{33}{e^{32}}\\right]",
+        "decimal": "0.2642411177, 0.5939941503, 0.9084218056, 0.9969808363, 0.9999980869, 1",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 0. The areas don't seem to go there, so here you can't swap the limit and the integral.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1 - 2/e",
+              "0.264241"
+            ],
+            [
+              "2",
+              "1 - 3/e^2",
+              "0.593994"
+            ],
+            [
+              "4",
+              "1 - 5/e^4",
+              "0.908422"
+            ],
+            [
+              "8",
+              "1 - 9/e^8",
+              "0.996981"
+            ],
+            [
+              "16",
+              "1 - 17/e^16",
+              "0.999998"
+            ],
+            [
+              "32",
+              "1 - 33/e^32",
+              "1"
+            ],
+            [
+              "limit",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(sqrt(x^2+1/n), abs(x), -1, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(\\sqrt{x^{2} + \\frac{1}{n}}, \\left|x\\right|, -1, 1\\right)",
+        "text": "[sqrt(2) - ln(sqrt(2) - 1)/2 + ln(1 + sqrt(2))/2, (2sqrt(6) - ln(sqrt(6)/2 - 1) + ln(1 + sqrt(6)/2))/4, (4sqrt(5) - ln(sqrt(5) - 2) + ln(2 + sqrt(5)))/8, (12sqrt(2) - ln(3sqrt(2)/4 - 1) + ln(1 + 3sqrt(2)/4))/16, (8sqrt(17) - ln(sqrt(17) - 4) + ln(4 + sqrt(17)))/32, (8sqrt(66) - ln(sqrt(66)/8 - 1) + ln(1 + sqrt(66)/8))/64]",
+        "tex": "\\left[\\sqrt{2} - \\frac{\\ln\\left(\\sqrt{2} - 1\\right)}{2} + \\frac{\\ln\\left(1 + \\sqrt{2}\\right)}{2}, \\frac{2 \\sqrt{6} - \\ln\\left(\\frac{\\sqrt{6}}{2} - 1\\right) + \\ln\\left(1 + \\frac{\\sqrt{6}}{2}\\right)}{4}, \\frac{4 \\sqrt{5} - \\ln\\left(\\sqrt{5} - 2\\right) + \\ln\\left(2 + \\sqrt{5}\\right)}{8}, \\frac{12 \\sqrt{2} - \\ln\\left(\\frac{3 \\sqrt{2}}{4} - 1\\right) + \\ln\\left(1 + \\frac{3 \\sqrt{2}}{4}\\right)}{16}, \\frac{8 \\sqrt{17} - \\ln\\left(\\sqrt{17} - 4\\right) + \\ln\\left(4 + \\sqrt{17}\\right)}{32}, \\frac{8 \\sqrt{66} - \\ln\\left(\\frac{\\sqrt{66}}{8} - 1\\right) + \\ln\\left(1 + \\frac{\\sqrt{66}}{8}\\right)}{64}\\right]",
+        "decimal": "2.295587149, 1.797852789, 1.478942858, 1.281003569, 1.161695941, 1.091559102",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 1. The areas come closer and closer to it.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "sqrt(2) - ln(sqrt(2) - 1)/2 + ln(1 + sqrt(2))/2",
+              "2.29559"
+            ],
+            [
+              "2",
+              "(2sqrt(6) - ln(sqrt(6)/2 - 1) + ln(1 + sqrt(6)/2))/4",
+              "1.79785"
+            ],
+            [
+              "4",
+              "(4sqrt(5) - ln(sqrt(5) - 2) + ln(2 + sqrt(5)))/8",
+              "1.47894"
+            ],
+            [
+              "8",
+              "(12sqrt(2) - ln(3sqrt(2)/4 - 1) + ln(1 + 3sqrt(2)/4))/16",
+              "1.281"
+            ],
+            [
+              "16",
+              "(8sqrt(17) - ln(sqrt(17) - 4) + ln(4 + sqrt(17)))/32",
+              "1.1617"
+            ],
+            [
+              "32",
+              "(8sqrt(66) - ln(sqrt(66)/8 - 1) + ln(1 + sqrt(66)/8))/64",
+              "1.09156"
+            ],
+            [
+              "limit",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(x + 1/n, x, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(x + \\frac{1}{n}, x, 0, 3\\right)",
+        "text": "[15/2, 6, 21/4, 39/8, 75/16, 147/32]",
+        "tex": "\\left[\\frac{15}{2}, 6, \\frac{21}{4}, \\frac{39}{8}, \\frac{75}{16}, \\frac{147}{32}\\right]",
+        "decimal": "7.5, 6, 5.25, 4.875, 4.6875, 4.59375",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 9/2. The areas come closer and closer to it.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "15/2",
+              "7.5"
+            ],
+            [
+              "2",
+              "6",
+              "6"
+            ],
+            [
+              "4",
+              "21/4",
+              "5.25"
+            ],
+            [
+              "8",
+              "39/8",
+              "4.875"
+            ],
+            [
+              "16",
+              "75/16",
+              "4.6875"
+            ],
+            [
+              "32",
+              "147/32",
+              "4.59375"
+            ],
+            [
+              "limit",
+              "9/2",
+              "4.5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(e^(-n*x^2), 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(e^{-n x^{2}}, 0, 0, 1\\right)",
+        "text": "[0.7468241328, 0.5981440067, 0.4410406954, 0.3133086873, 0.2215567279, 0.1566642672]",
+        "tex": "\\left[0.7468241328, 0.5981440067, 0.4410406954, 0.3133086873, 0.2215567279, 0.1566642672\\right]",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 0. The areas come closer and closer to it.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.7468241328",
+              "0.746824"
+            ],
+            [
+              "2",
+              "0.5981440067",
+              "0.598144"
+            ],
+            [
+              "4",
+              "0.4410406954",
+              "0.441041"
+            ],
+            [
+              "8",
+              "0.3133086873",
+              "0.313309"
+            ],
+            [
+              "16",
+              "0.2215567279",
+              "0.221557"
+            ],
+            [
+              "32",
+              "0.1566642672",
+              "0.156664"
+            ],
+            [
+              "limit",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(5, 5, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(5, 5, 0, 2\\right)",
+        "text": "[10, 10, 10, 10, 10, 10]",
+        "tex": "\\left[10, 10, 10, 10, 10, 10\\right]",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 10. The areas come closer and closer to it.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "10",
+              "10"
+            ],
+            [
+              "2",
+              "10",
+              "10"
+            ],
+            [
+              "4",
+              "10",
+              "10"
+            ],
+            [
+              "8",
+              "10",
+              "10"
+            ],
+            [
+              "16",
+              "10",
+              "10"
+            ],
+            [
+              "32",
+              "10",
+              "10"
+            ],
+            [
+              "limit",
+              "10",
+              "10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "limitareas(n^2*x*(1-x)^n, 0, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{limitareas}\\left(n^{2}x \\left(1 - x\\right)^{n}, 0, 0, 1\\right)",
+        "text": "[1/6, 1/3, 8/15, 32/45, 128/153, 512/561]",
+        "tex": "\\left[\\frac{1}{6}, \\frac{1}{3}, \\frac{8}{15}, \\frac{32}{45}, \\frac{128}{153}, \\frac{512}{561}\\right]",
+        "decimal": "0.1666666667, 0.3333333333, 0.5333333333, 0.7111111111, 0.8366013072, 0.9126559715",
+        "steps": [
+          {
+            "say": "Work out the integral of each function between the two ends, and the one of the limit."
+          }
+        ],
+        "note": "The area under the limit is 0. The areas don't seem to go there, so here you can't swap the limit and the integral.",
+        "table": {
+          "head": [
+            "n",
+            "area",
+            "about"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/6",
+              "0.166667"
+            ],
+            [
+              "2",
+              "1/3",
+              "0.333333"
+            ],
+            [
+              "4",
+              "8/15",
+              "0.533333"
+            ],
+            [
+              "8",
+              "32/45",
+              "0.711111"
+            ],
+            [
+              "16",
+              "128/153",
+              "0.836601"
+            ],
+            [
+              "32",
+              "512/561",
+              "0.912656"
+            ],
+            [
+              "limit",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "mtest(x^n/n^2, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{x^{n}}{n^{2}}, -1, 1\\right)",
+        "text": "1/n^2",
+        "tex": "\\frac{1}{n^{2}}",
+        "steps": [
+          {
+            "say": "The size is largest at x = 1, for every n that was tried. Put that in:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(x^n/n, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{x^{n}}{n}, -1, 1\\right)",
+        "text": "1/n",
+        "tex": "\\frac{1}{n}",
+        "steps": [
+          {
+            "say": "The size is largest at x = 1, for every n that was tried. Put that in:",
+            "text": "1/n",
+            "tex": "\\frac{1}{n}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n",
+            "tex": "\\frac{1}{n}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 1, not larger than 1, so it grows without end."
+          }
+        ],
+        "note": "The sum of the roofs grows without end, so this test says nothing. The series can still converge."
+      }
+    },
+    {
+      "line": "mtest(x^n, -1/2, 1/2)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(x^{n}, -\\frac{1}{2}, \\frac{1}{2}\\right)",
+        "text": "(1/2)^n",
+        "tex": "\\left(\\frac{1}{2}\\right)^{n}",
+        "steps": [
+          {
+            "say": "The size is largest at x = 1/2, for every n that was tried. Put that in:",
+            "text": "(1/2)^n",
+            "tex": "\\left(\\frac{1}{2}\\right)^{n}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "(1/2)^n",
+            "tex": "\\left(\\frac{1}{2}\\right)^{n}"
+          },
+          {
+            "say": "Each term is 1/2 times the one before. That is between -1 and 1, so this geometric series settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(x^n/(n!), -3, 3)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{x^{n}}{n!}, -3, 3\\right)",
+        "text": "3^n/n!",
+        "tex": "\\frac{3^{n}}{n!}",
+        "steps": [
+          {
+            "say": "The size is largest at x = 3, for every n that was tried. Put that in:",
+            "text": "3^n/n!",
+            "tex": "\\frac{3^{n}}{n!}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "3^n/n!",
+            "tex": "\\frac{3^{n}}{n!}"
+          },
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "3/(n + 1)",
+            "tex": "\\frac{3}{n + 1}"
+          },
+          {
+            "say": "It goes to 0. That is less than 1, so the series settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(sin(n*x)/n^2, 0, 10)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{\\sin\\left(n x\\right)}{n^{2}}, 0, 10\\right)",
+        "text": "1/n^2",
+        "tex": "\\frac{1}{n^{2}}",
+        "steps": [
+          {
+            "say": "The size of a sine or a cosine is never above 1, so leave it out."
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(cos(n^2*x)/2^n, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{\\cos\\left(n^{2}x\\right)}{2^{n}}, 0, 1\\right)",
+        "text": "1/2^n",
+        "tex": "\\frac{1}{2^{n}}",
+        "steps": [
+          {
+            "say": "The size of a sine or a cosine is never above 1, so leave it out."
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/2^n",
+            "tex": "\\frac{1}{2^{n}}"
+          },
+          {
+            "say": "Each term is 1/2 times the one before. That is between -1 and 1, so this geometric series settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(sin(n*x)/n, 0, 10)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{\\sin\\left(n x\\right)}{n}, 0, 10\\right)",
+        "text": "1/n",
+        "tex": "\\frac{1}{n}",
+        "steps": [
+          {
+            "say": "The size of a sine or a cosine is never above 1, so leave it out."
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n",
+            "tex": "\\frac{1}{n}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 1, not larger than 1, so it grows without end."
+          }
+        ],
+        "note": "The sum of the roofs grows without end, so this test says nothing. The series can still converge."
+      }
+    },
+    {
+      "line": "mtest((-1)^n*x^n/n^3, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{\\left(-1\\right)^{n}x^{n}}{n^{3}}, 0, 1\\right)",
+        "text": "1/n^3",
+        "tex": "\\frac{1}{n^{3}}",
+        "steps": [
+          {
+            "say": "Changing signs don't matter for the size."
+          },
+          {
+            "say": "The size is largest at x = 1, for every n that was tried. Put that in:",
+            "text": "1/n^3",
+            "tex": "\\frac{1}{n^{3}}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n^3",
+            "tex": "\\frac{1}{n^{3}}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 3, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(1/(n^2+x^2), 0, 5)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{1}{n^{2} + x^{2}}, 0, 5\\right)",
+        "text": "1/n^2",
+        "tex": "\\frac{1}{n^{2}}",
+        "steps": [
+          {
+            "say": "The size is largest at x = 0, for every n that was tried. Put that in:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(x/(n^2+x^2), 0, 5)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The terms are largest at a place that changes with n, so SparkQuill finds no simple roof.",
+        "hint": "Look for a roof yourself, or try supnorm for one term."
+      }
+    },
+    {
+      "line": "mtest(1/n^2, 0, 5)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{1}{n^{2}}, 0, 5\\right)",
+        "text": "1/n^2",
+        "tex": "\\frac{1}{n^{2}}",
+        "steps": [
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "This is a p-series. The exponent is 2, larger than 1, so it settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(x^n*(1-x), 0, 1)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "The terms are largest at a place that changes with n, so SparkQuill finds no simple roof.",
+        "hint": "Look for a roof yourself, or try supnorm for one term."
+      }
+    },
+    {
+      "line": "mtest(n*x^n, 0, 1/2)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(n x^{n}, 0, \\frac{1}{2}\\right)",
+        "text": "n*(1/2)^n",
+        "tex": "n \\left(\\frac{1}{2}\\right)^{n}",
+        "steps": [
+          {
+            "say": "The size is largest at x = 1/2, for every n that was tried. Put that in:",
+            "text": "n*(1/2)^n",
+            "tex": "n \\left(\\frac{1}{2}\\right)^{n}"
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "n*(1/2)^n",
+            "tex": "n \\left(\\frac{1}{2}\\right)^{n}"
+          },
+          {
+            "say": "The ratio test: divide the size of the next term by the size of this one.",
+            "text": "(n + 1)/(2n)",
+            "tex": "\\frac{n + 1}{2n}"
+          },
+          {
+            "say": "It goes to 1/2. That is less than 1, so the series settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "mtest(cos(3^n*x)/2^n, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{mtest}\\left(\\frac{\\cos\\left(3^{n}x\\right)}{2^{n}}, 0, 1\\right)",
+        "text": "1/2^n",
+        "tex": "\\frac{1}{2^{n}}",
+        "steps": [
+          {
+            "say": "The size of a sine or a cosine is never above 1, so leave it out."
+          },
+          {
+            "say": "Now ask whether the roofs add up to a number:",
+            "text": "1/2^n",
+            "tex": "\\frac{1}{2^{n}}"
+          },
+          {
+            "say": "Each term is 1/2 times the one before. That is between -1 and 1, so this geometric series settles."
+          }
+        ],
+        "note": "The sum of the roofs converges, so the series of functions converges uniformly between the two ends."
+      }
+    },
+    {
+      "line": "bernstein(x^2, 4)",
+      "result": {
+        "typed": "\\operatorname{bernstein}\\left(x^{2}, 4\\right)",
+        "text": "3x^2/4 + x/4",
+        "tex": "\\frac{3x^{2}}{4} + \\frac{x}{4}",
+        "steps": [
+          {
+            "say": "Look at the heights at the 5 places from 0 to 1."
+          },
+          {
+            "say": "Multiply each one by its count, by x^k and by (1 - x)^(4 - k), and add up."
+          },
+          {
+            "say": "Multiply out:",
+            "text": "3x^2/4 + x/4",
+            "tex": "\\frac{3x^{2}}{4} + \\frac{x}{4}"
+          }
+        ],
+        "note": "For a function without gaps, these polynomials converge uniformly to it from 0 to 1.",
+        "table": {
+          "head": [
+            "k/n",
+            "height",
+            "count"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "1/4",
+              "1/16",
+              "4"
+            ],
+            [
+              "1/2",
+              "1/4",
+              "6"
+            ],
+            [
+              "3/4",
+              "9/16",
+              "4"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bernstein(x, 5)",
+      "result": {
+        "typed": "\\operatorname{bernstein}\\left(x, 5\\right)",
+        "text": "x",
+        "tex": "x",
+        "steps": [
+          {
+            "say": "Look at the heights at the 6 places from 0 to 1."
+          },
+          {
+            "say": "Multiply each one by its count, by x^k and by (1 - x)^(5 - k), and add up."
+          },
+          {
+            "say": "Multiply out:",
+            "text": "x",
+            "tex": "x"
+          }
+        ],
+        "note": "For a function without gaps, these polynomials converge uniformly to it from 0 to 1.",
+        "table": {
+          "head": [
+            "k/n",
+            "height",
+            "count"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "1/5",
+              "1/5",
+              "5"
+            ],
+            [
+              "2/5",
+              "2/5",
+              "10"
+            ],
+            [
+              "3/5",
+              "3/5",
+              "10"
+            ],
+            [
+              "4/5",
+              "4/5",
+              "5"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bernstein(abs(x - 1/2), 4)",
+      "result": {
+        "typed": "\\operatorname{bernstein}\\left(\\left|x - \\frac{1}{2}\\right|, 4\\right)",
+        "text": "-x^4 + 2x^3 - x + 1/2",
+        "tex": "-x^{4} + 2x^{3} - x + \\frac{1}{2}",
+        "steps": [
+          {
+            "say": "Look at the heights at the 5 places from 0 to 1."
+          },
+          {
+            "say": "Multiply each one by its count, by x^k and by (1 - x)^(4 - k), and add up."
+          },
+          {
+            "say": "Multiply out:",
+            "text": "-x^4 + 2x^3 - x + 1/2",
+            "tex": "-x^{4} + 2x^{3} - x + \\frac{1}{2}"
+          }
+        ],
+        "note": "For a function without gaps, these polynomials converge uniformly to it from 0 to 1.",
+        "table": {
+          "head": [
+            "k/n",
+            "height",
+            "count"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/2",
+              "1"
+            ],
+            [
+              "1/4",
+              "1/4",
+              "4"
+            ],
+            [
+              "1/2",
+              "0",
+              "6"
+            ],
+            [
+              "3/4",
+              "1/4",
+              "4"
+            ],
+            [
+              "1",
+              "1/2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bernstein(sqrt(x), 3)",
+      "result": {
+        "typed": "\\operatorname{bernstein}\\left(\\sqrt{x}, 3\\right)",
+        "text": "-sqrt(6)*x^3 + sqrt(3)*x^3 + x^3 + sqrt(6)*x^2 - 2sqrt(3)*x^2 + sqrt(3)*x",
+        "tex": "-\\sqrt{6}x^{3} + \\sqrt{3}x^{3} + x^{3} + \\sqrt{6}x^{2} - 2 \\sqrt{3}x^{2} + \\sqrt{3}x",
+        "steps": [
+          {
+            "say": "Look at the heights at the 4 places from 0 to 1."
+          },
+          {
+            "say": "Multiply each one by its count, by x^k and by (1 - x)^(3 - k), and add up."
+          },
+          {
+            "say": "Multiply out:",
+            "text": "-sqrt(6)*x^3 + sqrt(3)*x^3 + x^3 + sqrt(6)*x^2 - 2sqrt(3)*x^2 + sqrt(3)*x",
+            "tex": "-\\sqrt{6}x^{3} + \\sqrt{3}x^{3} + x^{3} + \\sqrt{6}x^{2} - 2 \\sqrt{3}x^{2} + \\sqrt{3}x"
+          }
+        ],
+        "note": "For a function without gaps, these polynomials converge uniformly to it from 0 to 1.",
+        "table": {
+          "head": [
+            "k/n",
+            "height",
+            "count"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "1/3",
+              "sqrt(3)/3",
+              "3"
+            ],
+            [
+              "2/3",
+              "sqrt(6)/3",
+              "3"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bernstein(1/x, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no value at x = 0.",
+        "hint": "Bernstein's polynomials need a function with values from 0 to 1."
+      }
+    },
+    {
+      "line": "bernstein(x^3, 3)",
+      "result": {
+        "typed": "\\operatorname{bernstein}\\left(x^{3}, 3\\right)",
+        "text": "2x^3/9 + 2x^2/3 + x/9",
+        "tex": "\\frac{2x^{3}}{9} + \\frac{2x^{2}}{3} + \\frac{x}{9}",
+        "steps": [
+          {
+            "say": "Look at the heights at the 4 places from 0 to 1."
+          },
+          {
+            "say": "Multiply each one by its count, by x^k and by (1 - x)^(3 - k), and add up."
+          },
+          {
+            "say": "Multiply out:",
+            "text": "2x^3/9 + 2x^2/3 + x/9",
+            "tex": "\\frac{2x^{3}}{9} + \\frac{2x^{2}}{3} + \\frac{x}{9}"
+          }
+        ],
+        "note": "For a function without gaps, these polynomials converge uniformly to it from 0 to 1.",
+        "table": {
+          "head": [
+            "k/n",
+            "height",
+            "count"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "1/3",
+              "1/27",
+              "3"
+            ],
+            [
+              "2/3",
+              "8/27",
+              "3"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bernstein(x^2, 0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The degree has to be from 1 to 20.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "bernstein(sin(pi*x), 2)",
+      "result": {
+        "typed": "\\operatorname{bernstein}\\left(\\sin\\left(\\pi x\\right), 2\\right)",
+        "text": "2x - 2x^2",
+        "tex": "2x - 2x^{2}",
+        "steps": [
+          {
+            "say": "Look at the heights at the 3 places from 0 to 1."
+          },
+          {
+            "say": "Multiply each one by its count, by x^k and by (1 - x)^(2 - k), and add up."
+          },
+          {
+            "say": "Multiply out:",
+            "text": "2x - 2x^2",
+            "tex": "2x - 2x^{2}"
+          }
+        ],
+        "note": "For a function without gaps, these polynomials converge uniformly to it from 0 to 1.",
+        "table": {
+          "head": [
+            "k/n",
+            "height",
+            "count"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "1/2",
+              "1",
+              "2"
+            ],
+            [
+              "1",
+              "0",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "contraction(cos(x), 0, 1)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\cos\\left(x\\right), 0, 1\\right)",
+        "text": "sin(1)",
+        "tex": "\\sin\\left(1\\right)",
+        "decimal": "0.8414709848",
+        "steps": [
+          {
+            "say": "The smallest value is cos(1), at x = 1. The largest is 1, at x = 0."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than sin(1). So two places get sin(1) times as far apart, or closer. (Look at x from 0 to 1.)"
+          }
+        ],
+        "note": "It's below 1, so this is a contraction: exactly one point stays, and from every start you get there."
+      }
+    },
+    {
+      "line": "contraction(cos(x), 0, 1, 1/1000)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\cos\\left(x\\right), 0, 1, \\frac{1}{1000}\\right)",
+        "text": "41",
+        "tex": "41",
+        "steps": [
+          {
+            "say": "The smallest value is cos(1), at x = 1. The largest is 1, at x = 0."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than sin(1). So two places get sin(1) times as far apart, or closer. (Look at x from 0 to 1.)"
+          },
+          {
+            "say": "At the start, you're at most 1 away from the point that stays. After n rounds, it's at most 1 times (sin(1))^n. That has to be below 1/1000."
+          }
+        ],
+        "note": "That's enough for sure, from every start in the interval."
+      }
+    },
+    {
+      "line": "contraction(x/2 + 1, 0, 4)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\frac{x}{2} + 1, 0, 4\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The smallest value is 1, at x = 0. The largest is 3, at x = 4."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than 1/2. So two places get 1/2 times as far apart, or closer. (Look at x from 0 to 4.)"
+          }
+        ],
+        "note": "It's below 1, so this is a contraction: exactly one point stays, and from every start you get there."
+      }
+    },
+    {
+      "line": "contraction(x/2 + 1, 0, 4, 1/100)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\frac{x}{2} + 1, 0, 4, \\frac{1}{100}\\right)",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "The smallest value is 1, at x = 0. The largest is 3, at x = 4."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than 1/2. So two places get 1/2 times as far apart, or closer. (Look at x from 0 to 4.)"
+          },
+          {
+            "say": "At the start, you're at most 4 away from the point that stays. After n rounds, it's at most 4 times (1/2)^n. That has to be below 1/100."
+          }
+        ],
+        "note": "That's enough for sure, from every start in the interval."
+      }
+    },
+    {
+      "line": "contraction(x^2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(x^{2}, 0, 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 1, at x = 1."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than 2. So two places get 2 times as far apart, or closer. (Look at x from 0 to 1.)"
+          }
+        ],
+        "note": "It isn't below 1, so this isn't a contraction. A point that stays can still exist."
+      }
+    },
+    {
+      "line": "contraction(2x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(2x, 0, 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 2, at x = 1."
+          },
+          {
+            "say": "So the function leaves the interval."
+          },
+          {
+            "say": "The slope never has a larger size than 2. So two places get 2 times as far apart, or closer. (Look at x from 0 to 1.)"
+          }
+        ],
+        "note": "The values leave the interval, so the theorem promises nothing here."
+      }
+    },
+    {
+      "line": "contraction(2x, 0, 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(2x, 0, 1, \\frac{1}{10}\\right)",
+        "text": "no promise",
+        "tex": "\\text{no promise}",
+        "steps": [
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 2, at x = 1."
+          },
+          {
+            "say": "So the function leaves the interval."
+          },
+          {
+            "say": "The slope never has a larger size than 2. So two places get 2 times as far apart, or closer. (Look at x from 0 to 1.)"
+          }
+        ],
+        "note": "This only works for a contraction that sends the interval into itself."
+      }
+    },
+    {
+      "line": "contraction((x + 2/x)/2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\frac{x + \\frac{2}{x}}{2}, 1, 2\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The smallest value is sqrt(2), at x = sqrt(2). The largest is 3/2, at x = 1 and 2."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than 1/2. So two places get 1/2 times as far apart, or closer. (Look at x from 1 to 2.)"
+          }
+        ],
+        "note": "It's below 1, so this is a contraction: exactly one point stays, and from every start you get there."
+      }
+    },
+    {
+      "line": "contraction((x + 2/x)/2, 1, 2, 1/1000)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\frac{x + \\frac{2}{x}}{2}, 1, 2, \\frac{1}{1000}\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "The smallest value is sqrt(2), at x = sqrt(2). The largest is 3/2, at x = 1 and 2."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than 1/2. So two places get 1/2 times as far apart, or closer. (Look at x from 1 to 2.)"
+          },
+          {
+            "say": "At the start, you're at most 1 away from the point that stays. After n rounds, it's at most 1 times (1/2)^n. That has to be below 1/1000."
+          }
+        ],
+        "note": "That's enough for sure, from every start in the interval."
+      }
+    },
+    {
+      "line": "contraction(3, 0, 4)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(3, 0, 4\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The value is the same everywhere."
+          }
+        ],
+        "note": "It's below 1, so this is a contraction: exactly one point stays, and from every start you get there."
+      }
+    },
+    {
+      "line": "contraction(sqrt(x + 2), 0, 3)",
+      "result": {
+        "typed": "\\operatorname{contraction}\\left(\\sqrt{x + 2}, 0, 3\\right)",
+        "text": "sqrt(2)/4",
+        "tex": "\\frac{\\sqrt{2}}{4}",
+        "decimal": "0.3535533906",
+        "steps": [
+          {
+            "say": "The smallest value is sqrt(2), at x = 0. The largest is sqrt(5), at x = 3."
+          },
+          {
+            "say": "So the function sends the interval into itself."
+          },
+          {
+            "say": "The slope never has a larger size than sqrt(2)/4. So two places get sqrt(2)/4 times as far apart, or closer. (Look at x from 0 to 3.)"
+          }
+        ],
+        "note": "It's below 1, so this is a contraction: exactly one point stays, and from every start you get there."
+      }
+    },
+    {
+      "line": "picard(y, 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(y, 0, 1, 4\\right)",
+        "text": "x^4/24 + x^3/6 + x^2/2 + x + 1",
+        "tex": "\\frac{x^{4}}{24} + \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 1",
+            "tex": "y = 1"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x + 1",
+            "tex": "y = x + 1"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^2/2 + x + 1",
+            "tex": "y = \\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "Round 3: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^3/6 + x^2/2 + x + 1",
+            "tex": "y = \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "Round 4: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^4/24 + x^3/6 + x^2/2 + x + 1",
+            "tex": "y = \\frac{x^{4}}{24} + \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(x + y, 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(x + y, 0, 1, 3\\right)",
+        "text": "x^4/24 + x^3/3 + x^2 + x + 1",
+        "tex": "\\frac{x^{4}}{24} + \\frac{x^{3}}{3} + x^{2} + x + 1",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 1",
+            "tex": "y = 1"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^2/2 + x + 1",
+            "tex": "y = \\frac{x^{2}}{2} + x + 1"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^3/6 + x^2 + x + 1",
+            "tex": "y = \\frac{x^{3}}{6} + x^{2} + x + 1"
+          },
+          {
+            "say": "Round 3: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^4/24 + x^3/3 + x^2 + x + 1",
+            "tex": "y = \\frac{x^{4}}{24} + \\frac{x^{3}}{3} + x^{2} + x + 1"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(2x*y, 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(2x y, 0, 1, 3\\right)",
+        "text": "x^6/6 + x^4/2 + x^2 + 1",
+        "tex": "\\frac{x^{6}}{6} + \\frac{x^{4}}{2} + x^{2} + 1",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 1",
+            "tex": "y = 1"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^2 + 1",
+            "tex": "y = x^{2} + 1"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^4/2 + x^2 + 1",
+            "tex": "y = \\frac{x^{4}}{2} + x^{2} + 1"
+          },
+          {
+            "say": "Round 3: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^6/6 + x^4/2 + x^2 + 1",
+            "tex": "y = \\frac{x^{6}}{6} + \\frac{x^{4}}{2} + x^{2} + 1"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(y^2, 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(y^{2}, 0, 1, 3\\right)",
+        "text": "x^7/63 + x^6/9 + x^5/3 + 2x^4/3 + x^3 + x^2 + x + 1",
+        "tex": "\\frac{x^{7}}{63} + \\frac{x^{6}}{9} + \\frac{x^{5}}{3} + \\frac{2x^{4}}{3} + x^{3} + x^{2} + x + 1",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 1",
+            "tex": "y = 1"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x + 1",
+            "tex": "y = x + 1"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^3/3 + x^2 + x + 1",
+            "tex": "y = \\frac{x^{3}}{3} + x^{2} + x + 1"
+          },
+          {
+            "say": "Round 3: put it into the slope, integrate from 0, and add 1:",
+            "text": "y = x^7/63 + x^6/9 + x^5/3 + 2x^4/3 + x^3 + x^2 + x + 1",
+            "tex": "y = \\frac{x^{7}}{63} + \\frac{x^{6}}{9} + \\frac{x^{5}}{3} + \\frac{2x^{4}}{3} + x^{3} + x^{2} + x + 1"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(1 + y^2, 0, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(1 + y^{2}, 0, 0, 3\\right)",
+        "text": "x^7/63 + 2x^5/15 + x^3/3 + x",
+        "tex": "\\frac{x^{7}}{63} + \\frac{2x^{5}}{15} + \\frac{x^{3}}{3} + x",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 0",
+            "tex": "y = 0"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 0:",
+            "text": "y = x",
+            "tex": "y = x"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 0:",
+            "text": "y = x^3/3 + x",
+            "tex": "y = \\frac{x^{3}}{3} + x"
+          },
+          {
+            "say": "Round 3: put it into the slope, integrate from 0, and add 0:",
+            "text": "y = x^7/63 + 2x^5/15 + x^3/3 + x",
+            "tex": "y = \\frac{x^{7}}{63} + \\frac{2x^{5}}{15} + \\frac{x^{3}}{3} + x"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(x, 1, 2, 2)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(x, 1, 2, 2\\right)",
+        "text": "x^2/2 + 3/2",
+        "tex": "\\frac{x^{2}}{2} + \\frac{3}{2}",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 2",
+            "tex": "y = 2"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 1, and add 2:",
+            "text": "y = x^2/2 + 3/2",
+            "tex": "y = \\frac{x^{2}}{2} + \\frac{3}{2}"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 1, and add 2:",
+            "text": "y = x^2/2 + 3/2",
+            "tex": "y = \\frac{x^{2}}{2} + \\frac{3}{2}"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(-y, 0, 3, 3)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(-y, 0, 3, 3\\right)",
+        "text": "-x^3/2 + 3x^2/2 - 3x + 3",
+        "tex": "-\\frac{x^{3}}{2} + \\frac{3x^{2}}{2} - 3x + 3",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 3",
+            "tex": "y = 3"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 3:",
+            "text": "y = 3 - 3x",
+            "tex": "y = 3 - 3x"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 3:",
+            "text": "y = 3x^2/2 - 3x + 3",
+            "tex": "y = \\frac{3x^{2}}{2} - 3x + 3"
+          },
+          {
+            "say": "Round 3: put it into the slope, integrate from 0, and add 3:",
+            "text": "y = -x^3/2 + 3x^2/2 - 3x + 3",
+            "tex": "y = -\\frac{x^{3}}{2} + \\frac{3x^{2}}{2} - 3x + 3"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(a*y, 0, 3, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The slope can only have the letters x and y in it.",
+        "hint": "An example: picard(x + y, 0, 1, 3)."
+      }
+    },
+    {
+      "line": "picard(x*y, 1, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(x y, 1, 1, 2\\right)",
+        "text": "x^4/8 + x^2/4 + 5/8",
+        "tex": "\\frac{x^{4}}{8} + \\frac{x^{2}}{4} + \\frac{5}{8}",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 1",
+            "tex": "y = 1"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 1, and add 1:",
+            "text": "y = x^2/2 + 1/2",
+            "tex": "y = \\frac{x^{2}}{2} + \\frac{1}{2}"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 1, and add 1:",
+            "text": "y = x^4/8 + x^2/4 + 5/8",
+            "tex": "y = \\frac{x^{4}}{8} + \\frac{x^{2}}{4} + \\frac{5}{8}"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "picard(y, 0, 1, 9)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of rounds has to be from 1 to 6.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "picard(sin(x) + y, 0, 0, 2)",
+      "result": {
+        "typed": "\\operatorname{picard}\\left(\\sin\\left(x\\right) + y, 0, 0, 2\\right)",
+        "text": "x - cos(x) - sin(x) + 1",
+        "tex": "x - \\cos\\left(x\\right) - \\sin\\left(x\\right) + 1",
+        "steps": [
+          {
+            "say": "Start with the function that never changes:",
+            "text": "y = 0",
+            "tex": "y = 0"
+          },
+          {
+            "say": "Round 1: put it into the slope, integrate from 0, and add 0:",
+            "text": "y = 1 - cos(x)",
+            "tex": "y = 1 - \\cos\\left(x\\right)"
+          },
+          {
+            "say": "Round 2: put it into the slope, integrate from 0, and add 0:",
+            "text": "y = x - cos(x) - sin(x) + 1",
+            "tex": "y = x - \\cos\\left(x\\right) - \\sin\\left(x\\right) + 1"
+          }
+        ],
+        "note": "Each round is a function that comes closer to the solution, near the start."
+      }
+    },
+    {
+      "line": "seriessolve([-1, 0], [0, 1], 7)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[-1, 0\\right], \\left[0, 1\\right], 7\\right)",
+        "text": "-x^7/5040 + x^5/120 - x^3/6 + x",
+        "tex": "-\\frac{x^{7}}{5040} + \\frac{x^{5}}{120} - \\frac{x^{3}}{6} + x",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "The full series goes on without end, and it converges for every x.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "-1",
+              "-1/6"
+            ],
+            [
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "1",
+              "1/120"
+            ],
+            [
+              "6",
+              "0",
+              "0"
+            ],
+            [
+              "7",
+              "-1",
+              "-1/5040"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seriessolve([-1, 0], [1, 0], 6)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[-1, 0\\right], \\left[1, 0\\right], 6\\right)",
+        "text": "-x^6/720 + x^4/24 - x^2/2 + 1",
+        "tex": "-\\frac{x^{6}}{720} + \\frac{x^{4}}{24} - \\frac{x^{2}}{2} + 1",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "The full series goes on without end, and it converges for every x.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "-1",
+              "-1/2"
+            ],
+            [
+              "3",
+              "0",
+              "0"
+            ],
+            [
+              "4",
+              "1",
+              "1/24"
+            ],
+            [
+              "5",
+              "0",
+              "0"
+            ],
+            [
+              "6",
+              "-1",
+              "-1/720"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seriessolve([1], [1], 5)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[1\\right], \\left[1\\right], 5\\right)",
+        "text": "x^5/120 + x^4/24 + x^3/6 + x^2/2 + x + 1",
+        "tex": "\\frac{x^{5}}{120} + \\frac{x^{4}}{24} + \\frac{x^{3}}{6} + \\frac{x^{2}}{2} + x + 1",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "The full series goes on without end, and it converges for every x.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1",
+              "1/2"
+            ],
+            [
+              "3",
+              "1",
+              "1/6"
+            ],
+            [
+              "4",
+              "1",
+              "1/24"
+            ],
+            [
+              "5",
+              "1",
+              "1/120"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seriessolve([1, 1], [0, 1], 6)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[1, 1\\right], \\left[0, 1\\right], 6\\right)",
+        "text": "x^6/90 + x^5/24 + x^4/8 + x^3/3 + x^2/2 + x",
+        "tex": "\\frac{x^{6}}{90} + \\frac{x^{5}}{24} + \\frac{x^{4}}{8} + \\frac{x^{3}}{3} + \\frac{x^{2}}{2} + x",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "The full series goes on without end, and it converges for every x.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1",
+              "1/2"
+            ],
+            [
+              "3",
+              "2",
+              "1/3"
+            ],
+            [
+              "4",
+              "3",
+              "1/8"
+            ],
+            [
+              "5",
+              "5",
+              "1/24"
+            ],
+            [
+              "6",
+              "8",
+              "1/90"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seriessolve([2], [3], 4)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[2\\right], \\left[3\\right], 4\\right)",
+        "text": "2x^4 + 4x^3 + 6x^2 + 6x + 3",
+        "tex": "2x^{4} + 4x^{3} + 6x^{2} + 6x + 3",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "The full series goes on without end, and it converges for every x.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "3",
+              "3"
+            ],
+            [
+              "1",
+              "6",
+              "6"
+            ],
+            [
+              "2",
+              "12",
+              "6"
+            ],
+            [
+              "3",
+              "24",
+              "4"
+            ],
+            [
+              "4",
+              "48",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seriessolve([0, 0], [1, 2], 5)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[0, 0\\right], \\left[1, 2\\right], 5\\right)",
+        "text": "2x + 1",
+        "tex": "2x + 1",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "All the derivatives from here on are 0, so this is the whole function.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "0",
+              "0"
+            ],
+            [
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seriessolve([1], [1, 2], 5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "1 factor needs 1 start: the value at 0, then the slope at 0, and so on.",
+        "hint": "An example: seriessolve([-1, 0], [0, 1], 7) is y'' = -y with y(0) = 0 and y'(0) = 1."
+      }
+    },
+    {
+      "line": "seriessolve([-4, 0], [0, 2], 7)",
+      "result": {
+        "typed": "\\operatorname{seriessolve}\\left(\\left[-4, 0\\right], \\left[0, 2\\right], 7\\right)",
+        "text": "-8x^7/315 + 4x^5/15 - 4x^3/3 + 2x",
+        "tex": "-\\frac{8x^{7}}{315} + \\frac{4x^{5}}{15} - \\frac{4x^{3}}{3} + 2x",
+        "steps": [
+          {
+            "say": "The equation gives each derivative at 0 from the ones before it."
+          },
+          {
+            "say": "Divide the derivative number k by k!. That's the factor of x^k."
+          }
+        ],
+        "note": "The full series goes on without end, and it converges for every x.",
+        "table": {
+          "head": [
+            "k",
+            "derivative at 0",
+            "factor of x^k"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "-8",
+              "-4/3"
+            ],
+            [
+              "4",
+              "0",
+              "0"
+            ],
+            [
+              "5",
+              "32",
+              "4/15"
+            ],
+            [
+              "6",
+              "0",
+              "0"
+            ],
+            [
+              "7",
+              "-128",
+              "-8/315"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/3)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{1}{3}\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "After 2 steps, the places repeat. So the rest is a geometric series, and the sum is exact."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            [
+              "1",
+              "1/3",
+              "1/6",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/2)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{1}{2}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "From some k on, the place is a whole number, so all the other zigzags are 0 there."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/2",
+              "1/2",
+              "1/2"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/4)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{1}{4}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "From some k on, the place is a whole number, so all the other zigzags are 0 there."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/4",
+              "1/4",
+              "1/4"
+            ],
+            [
+              "1",
+              "1/2",
+              "1/4",
+              "1/2"
+            ],
+            [
+              "2",
+              "0",
+              "0",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(5/8)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{5}{8}\\right)",
+        "text": "5/8",
+        "tex": "\\frac{5}{8}",
+        "decimal": "0.625",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "From some k on, the place is a whole number, so all the other zigzags are 0 there."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "3/8",
+              "3/8",
+              "3/8"
+            ],
+            [
+              "1",
+              "1/4",
+              "1/8",
+              "1/2"
+            ],
+            [
+              "2",
+              "1/2",
+              "1/8",
+              "5/8"
+            ],
+            [
+              "3",
+              "0",
+              "0",
+              "5/8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/7)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{1}{7}\\right)",
+        "text": "22/49",
+        "tex": "\\frac{22}{49}",
+        "decimal": "0.4489795918",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "After 3 steps, the places repeat. So the rest is a geometric series, and the sum is exact."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/7",
+              "1/7",
+              "1/7"
+            ],
+            [
+              "1",
+              "2/7",
+              "1/7",
+              "2/7"
+            ],
+            [
+              "2",
+              "3/7",
+              "3/28",
+              "11/28"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/6)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{1}{6}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "After 3 steps, the places repeat. So the rest is a geometric series, and the sum is exact."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/6",
+              "1/6",
+              "1/6"
+            ],
+            [
+              "1",
+              "1/3",
+              "1/6",
+              "1/3"
+            ],
+            [
+              "2",
+              "1/3",
+              "1/12",
+              "5/12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/3, 4)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{1}{3}, 4\\right)",
+        "text": "5/8",
+        "tex": "\\frac{5}{8}",
+        "decimal": "0.625",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          }
+        ],
+        "note": "This is the sum of the first 4.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            [
+              "1",
+              "1/3",
+              "1/6",
+              "1/2"
+            ],
+            [
+              "2",
+              "1/3",
+              "1/12",
+              "7/12"
+            ],
+            [
+              "3",
+              "1/3",
+              "1/24",
+              "5/8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(sqrt(2)/2)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{\\sqrt{2}}{2}\\right)",
+        "text": "0.6253056843",
+        "tex": "0.6253056843",
+        "steps": [
+          {
+            "say": "Add up the zigzags. Each one is half as wide and half as high as the one before."
+          }
+        ]
+      }
+    },
+    {
+      "line": "blancmange(0)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "From some k on, the place is a whole number, so all the other zigzags are 0 there."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(-2/3)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(-\\frac{2}{3}\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "After 2 steps, the places repeat. So the rest is a geometric series, and the sum is exact."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            [
+              "1",
+              "1/3",
+              "1/6",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(7/3)",
+      "result": {
+        "typed": "\\operatorname{blancmange}\\left(\\frac{7}{3}\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "For each k, take 2^k times the place, and look how far that is from the nearest whole number. Divide by 2^k, and add up."
+          },
+          {
+            "say": "After 2 steps, the places repeat. So the rest is a geometric series, and the sum is exact."
+          }
+        ],
+        "note": "This curve has no gap, and it has no slope at any place.",
+        "table": {
+          "head": [
+            "k",
+            "zigzag at 2^k*x",
+            "divided by 2^k",
+            "sum so far"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            [
+              "1",
+              "1/3",
+              "1/6",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "blancmange(1/1009)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The zigzags of this fraction repeat too late.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "blancmange(x)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The place has to be a number.",
+        "hint": ""
       }
     }
   ],

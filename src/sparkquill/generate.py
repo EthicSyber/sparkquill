@@ -102,6 +102,7 @@ TOPICS = (
     Topic("infinite-sums", "Endless infinite sums", "Partial sums, telescopes, which series converge, ratios and roots, changing signs, another order, products, digits that repeat and the Cantor set.", "math"),
     Topic("continuity", "Endless continuity", "Delta for an epsilon, limits at a place, kinds of gaps, strange functions, open and closed sets, covers, values in between, one delta for all places, inverses and points that stay.", "math"),
     Topic("slopes-and-areas-with-proof", "Endless slopes and areas with proof", "Slopes from both sides, the rules, Rolle and the mean value theorem, rests of Taylor polynomials, lower and upper sums, and why areas and slopes undo each other.", "math"),
+    Topic("sequences-of-functions", "Endless sequences of functions", "Limits point by point and everywhere at once, largest distances, roofs, power series, the exponential function and the waves from nothing, and curves without a slope.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -17783,6 +17784,368 @@ def _prf_log_sum(rng: Rng) -> Made:
     return _part_is(f"{_f(_tall(1, 'x'))} on {_f(f'[{a}, {a + k}]')} with pieces of the width 1. What's the {'lower' if low else 'upper'} sum?", n, d, [(sum(side // b for b in others), side), (k, a), (k, a + k), (n + 1, d), (n, d + 1)], f"{_f(' + '.join(_tall(1, b) for b in bottoms))}, because the function falls.")
 
 
+EVEN_ON_01 = ("\\frac{x}{n}", "\\frac{\\sin(nx)}{n}", "\\frac{x^n}{n}", "x^n(1 - x)", "\\sqrt{x + \\frac{1}{n}}", "\\frac{x}{1 + nx^2}", "\\frac{1}{n + x}", "(1 + \\frac{x}{n})^n", "xe^{-nx}")
+UNEVEN_ON_01 = ("x^n", "\\frac{nx}{1 + n^2x^2}", "nx(1 - x)^n", "\\frac{1}{1 + nx}", "e^{-nx}", "nxe^{-nx}", "\\arctan(nx)", "(1 - x)^n", "\\sqrt[n]{x}", "\\frac{nx}{1 + nx}")
+ROOFED = ("\\frac{x^n}{n^2}", "\\frac{\\cos(nx)}{2^n}", "\\frac{x^n}{n!}", "\\frac{\\sin(nx)}{n^3}", "\\frac{1}{n^2 + x^2}", "(\\frac{x}{2})^n", "\\frac{nx^n}{3^n}", "\\frac{(-1)^n x^n}{n^4}")
+ROOFLESS = ("\\frac{x^n}{n}", "x^n", "\\frac{\\cos(nx)}{n}", "nx^n", "\\frac{1}{n + x^2}", "\\frac{x^n}{\\sqrt{n}}", "\\frac{(-1)^n}{n + x^2}", "\\frac{\\cos(x)}{n}")
+ANALYTIC = ("e^x", "\\sin(x)", "\\cos(3x)", "x^5 - 2x", "xe^x", "e^{-x^2}")
+SIDES_345 = ((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (9, 40, 41))
+FAR_OUT = "n \\to \\infty"
+SUM_N, NORM, SLOPE_F, BEND_F = "\\sum", "\\|", "f'", "f''"
+
+
+def _size_of(f: str) -> str:
+    return f"{NORM}{f}{NORM}"
+
+
+def _wave_top(c: int, name: str, inside: str = "nx") -> str:
+    return f"{'' if c == 1 else c}\\{name}({inside})"
+
+
+def _fam_power(rng: Rng) -> Made:
+    a, b, at_1 = rng.int(2, 9), _nonzero(rng, -9, 9), rng.int(0, 2) == 0
+    q = rng.int(2, 9)
+    p = q if at_1 else rng.int(0, q - 1)
+    right = a + b if at_1 else b
+    return _num_is(f"What does {_f(f'{a}x^n {_poly_next_number(b)}')} go to at {_f(f'x = {_frac(p, q)}')}, for {_f(FAR_OUT)}?", right, [2 * b + a - right, a, 0, a - b], f"There, {_f('x^n')} {'is always 1' if at_1 else 'goes to 0'}.")
+
+
+def _fam_over(rng: Rng) -> Made:
+    a, b, c, at_0 = rng.int(1, 9), rng.int(1, 9), rng.int(2, 5), rng.int(0, 1) == 1
+    p = 0 if at_0 else rng.int(1, 9)
+    rule = _tall(f"{_poly(a, 0, letter='n')}x + {b * c}", f"nx + {c}")
+    why = f"At 0, it's always {_f(_tall(str(b * c), str(c)))}." if at_0 else f"Divide above and below by {_f('n')}. What's left is {_f(_tall(str(a * p), str(p)))}."
+    return _num_is(f"What does {_f(rule)} go to at {_f(f'x = {p}')}, for {_f(FAR_OUT)}?", b if at_0 else a, [a if at_0 else b, a + b, b * c, 0], why)
+
+
+def _fam_e(rng: Rng) -> Made:
+    a, p = rng.int(1, 9), _nonzero(rng, -9, 9)
+    x = _poly(a, 0)
+    rule = f"(1 + {_tall(x, 'n')})^n"
+    return _num_is(f"{_f(rule)} goes to {_f('e^k')} at {_f(f'x = {p}')}. What's {_f('k')}?", a * p, [a + p, -a * p, p, a], f"The limit is {_f(f'e^{{{x}}}')}.")
+
+
+def _fam_where(rng: Rng) -> Made:
+    p, k = rng.int(2, 30), rng.int(2, 30)
+    return _rest_is(f"From which {_f('n')} on is {_f(_tall('x', 'n'))} below {_f(_frac(1, k))} at {_f(f'x = {p}')}?", p * k + 1, [p * k, k + 1, p + k, p * k - 1], f"{_f(f'n > {p} {DOT} {k} = {p * k}')}")
+
+
+def _fam_slow(rng: Rng) -> Made:
+    q, k = rng.int(2, 9), rng.int(10, 5000)
+    n = 1
+    while q ** n <= k:
+        n += 1
+    return _rest_is(f"From which {_f('n')} on is {_f('x^n')} below {_f(_frac(1, k))} at {_f(f'x = {_frac(1, q)}')}?", n, [n - 1, n + 1, 2 * n, k], f"{_f(f'{q}^{{{n}}} = {q ** n}')} is the first power above {k}.")
+
+
+def _fam_even(rng: Rng) -> Made:
+    right = rng.pick(EVEN_ON_01)
+    return {"prompt": f"Which sequence converges uniformly on {_f('[0, 1]')}?", "right": _f(right), "wrong": [_f(w) for w in rng.shuffled(UNEVEN_ON_01)[:3]], "why": "Its largest distance from the limit goes to 0. For the others, it doesn't."}
+
+
+def _fam_uneven(rng: Rng) -> Made:
+    right = rng.pick(UNEVEN_ON_01)
+    return {"prompt": f"Which sequence converges at each place of {_f('[0, 1]')}, but not uniformly?", "right": _f(right), "wrong": [_f(w) for w in rng.shuffled(EVEN_ON_01)[:3]], "why": "For every n, there's a place where it's far away from its limit."}
+
+
+def _fam_from(rng: Rng) -> Made:
+    b, c, k = rng.int(2, 20), rng.int(1, 6), rng.int(2, 20)
+    return _rest_is(f"From which {_f('n')} on is {_f(_tall(_poly(c, 0), 'n'))} below {_f(_frac(1, k))} at all places of {_f(f'[0, {b}]')} at once?", b * c * k + 1, [b * c * k, b * k + 1 if c > 1 else b * k - 1, k + 1, c * k + 1],
+                    f"The worst place is {_f(str(b))}: {_f(f'n > {b * c} {DOT} {k} = {b * c * k}')}")
+
+
+def _fam_wave(rng: Rng) -> Made:
+    c, k, name = rng.int(1, 12), rng.int(2, 30), rng.pick(("sin", "cos"))
+    return _rest_is(f"From which {_f('n')} on is the size of {_f(_tall(_wave_top(c, name), 'n'))} below {_f(_frac(1, k))} on the whole line, for sure?", c * k + 1, [c * k, k + 1 if c > 1 else k - 1, c + k, 2 * c * k],
+                    f"The size is at most {_f(_tall(str(c), 'n'))}, wherever you are.")
+
+
+def _fam_line(rng: Rng) -> Made:
+    a, b, low = _nonzero(rng, -9, 9), rng.int(-20, 20), rng.int(-6, 3)
+    high = low + rng.int(1, 6)
+    ends = [a * low + b, a * high + b]
+    right = max(abs(v) for v in ends)
+    return _rest_is(f"What's the size {_f(_size_of('f'))} of {_f(f'f(x) = {_poly(a, b)}')} on {_f(f'[{low}, {high}]')}?", right, [min(abs(v) for v in ends), abs(b), abs(ends[0] - ends[1]), right + 1], f"At the ends, the values are {_f(str(ends[0]))} and {_f(str(ends[1]))}. Take the larger size.")
+
+
+def _fam_apart(rng: Rng) -> Made:
+    k = rng.int(1, 20)
+    return _part_is(f"How far apart are {_f('x^2')} and {_f(_poly(k, 0))} on {_f(f'[0, {k}]')} at the worst place?", k * k, 4, [(k, 2), (k * k, 2), (k, 4), (k * k, 1)], f"The worst place is in the middle, at {_f(_frac(k, 2))}.")
+
+
+def _fam_top(rng: Rng) -> Made:
+    k, a, place = rng.int(2, 15), rng.int(1, 9), rng.int(0, 1) == 1
+    rule = _tall(_poly(a, 0), f"1 + {k * k}x^2")
+    why = f"The slope is 0 where {_f(f'{k * k}x^2 = 1')}, and there, the bottom is 2."
+    if place:
+        return _part_is(f"At which positive {_f('x')} is {_f(rule)} largest?", 1, k, [(1, k * k), (1, 2 * k), (k, 1), (a, k) if a > 1 else (2, k)], why)
+    return _part_is(f"What's the largest value of {_f(rule)}?", a, 2 * k, [(a, k), (a, k * k), (1, k), (a, 2 * k * k)], why)
+
+
+def _fam_bump(rng: Rng) -> Made:
+    a, n = rng.int(1, 15), rng.int(2, 40)
+    top = "nx" if a == 1 else f"{a}nx"
+    return _part_is(f"What's the largest value of {_f(_tall(top, '1 + n^2x^2'))} on {_f('[0, 1]')}, for {_f(f'n = {n}')}?", a, 2, [(a, n), (a, 1), (a, 2 * n), (a, 4)], f"The top is at {_f(_tall('1', 'n'))}, and its height is the same for every {_f('n')}.")
+
+
+def _fam_detour(rng: Rng) -> Made:
+    a, b, most = rng.int(1, 30), rng.int(1, 30), rng.int(0, 1) == 1
+    why = "Detours don't help: the size of a sum is at most the sum of the sizes." if most else "The larger one can't be canceled by more than the size of the smaller one."
+    return _rest_is(f"{_f(_size_of('f') + f' = {a}')} and {_f(_size_of('g') + f' = {b}')}. What's the {'largest' if most else 'smallest'} size that {_f('f + g')} can have?", a + b if most else abs(a - b), [a + b, abs(a - b), max(a, b), min(a, b)], why)
+
+
+def _fam_far_power(rng: Rng) -> Made:
+    q, n = rng.int(2, 6), rng.int(2, 4)
+    p = rng.int(1, q - 1)
+    return _part_is(f"How far is {_f(f'x^{n}')} from 0 on {_f(f'[0, {_frac(p, q)}]')} at the worst place?", p ** n, q ** n, [(p, q), (p * n, q * n + 1), (p, q ** n), (1, n)], f"The worst place is at the right end: {_f(f'({_frac(p, q)})^{n}')}")
+
+
+def _fam_area(rng: Rng) -> Made:
+    a, b, c = 2 * rng.int(1, 6), rng.int(1, 9), rng.int(1, 6)
+    right, line = a * c * c // 2, _poly(a, 0)
+    whole = _integral(0, c, f"({line} + {_tall(str(b), 'n')})")
+    return _rest_is(f"What does {_f(whole)} go to, for {_f(FAR_OUT)}?", right, [right + b, right + b * c, a * c, 2 * right], f"It converges uniformly to {_f(line)}, so take the area under that.")
+
+
+def _fam_block(rng: Rng) -> Made:
+    a, b = rng.int(1, 12), rng.int(1, 9)
+    height, wide = _poly(a, 0, letter="n"), _tall(str(b), "n")
+    return _rest_is(f"{_f('f_n')} is {_f(height)} from 0 to {_f(wide)}, and 0 after that. What do its areas over {_f(f'[0, {b}]')} go to?", a * b, [0, a, b, a + b], f"Each area is {_f(f'{height} {DOT} {wide} = {a * b}')}, though the limit is 0 at every {_f('x > 0')}.")
+
+
+def _fam_off(rng: Rng) -> Made:
+    low, w, k = rng.int(-9, 9), rng.int(1, 12), rng.int(2, 100)
+    return _part_is(f"{_f(_size_of('f_n - f') + f' = {_frac(1, k)}')} on {_f(f'[{low}, {low + w}]')}. How far off is the integral of {_f('f_n')} at most?", w, k, [(1, k), (low + w, k), (w, 2 * k), (1, w * k)], "Width times largest distance.")
+
+
+def _fam_slopes(rng: Rng) -> Made:
+    a, b, c = 2 * _nonzero(rng, -5, 5), rng.int(-9, 9), rng.int(1, 5)
+    right, slope, start = b + a * c * c // 2, f"f_n'(x) \\to {_poly(a, 0)}", f"f_n(0) \\to {b}"
+    return _num_is(f"{_f(slope)} uniformly on {_f(f'[0, {c}]')}, and {_f(start)}. What does {_f(f'f_n({c})')} go to?", right, [a * c + b, right - b, right - 2 * b, a * c, b], f"The limit is {_f(_poly(a // 2, 0, b))}.")
+
+
+def _fam_corner(rng: Rng) -> Made:
+    k, a = rng.int(2, 15), rng.int(1, 6)
+    n, over_n, at_0 = k * k, _tall(str(a * a), "n"), _tall(str(a * a), str(k * k))
+    return _part_is(f"How far is {_f(f'{ROOT}{{x^2 + {over_n}}}')} from {_f('|x|')} at the worst place, for {_f(f'n = {n}')}?", a, k, [(a, n), (a * a, n), (1, 2 * k), (a * a, k)], f"The worst place is 0: {_f(f'{ROOT}{{{at_0}}} = {_frac(a, k)}')}")
+
+
+def _fam_steep(rng: Rng) -> Made:
+    c, n = rng.int(1, 9), rng.int(2, 20)
+    rule = _tall(_wave_top(c, "sin", "n^2x"), "n")
+    return _rest_is(f"{_f(f'f_n(x) = {rule}')} goes to 0 uniformly. What's the slope of {_f(f'f_{{{n}}}')} at 0?", c * n, [c, 0, n * n, c * n * n, n], f"The slope at 0 is {_f(_tall(str(c * n * n), str(n)))}.")
+
+
+def _fam_roof(rng: Rng) -> Made:
+    c, p, n, name = rng.int(1, 9), rng.int(1, 3), rng.int(2, 9), rng.pick(("sin", "cos"))
+    term = _tall(_wave_top(1, name, _poly(c, 0, letter="n") + "x"), "n" if p == 1 else f"n^{p}")
+    return _part_is(f"What's the lowest roof {_f('M_n')} over {_f(term)} on the whole line, for {_f(f'n = {n}')}?", 1, n ** p, [(c, n ** p), (1, n), (1, n ** (p + 1)), (1, 2 * n ** p)], "A wave has the size 1 at its tops.")
+
+
+def _fam_roof_power(rng: Rng) -> Made:
+    r, n, p = rng.int(1, 4), rng.int(2, 4), rng.int(1, 2)
+    below = "n" if p == 1 else "n^2"
+    return _part_is(f"What's the lowest roof {_f('M_n')} over {_f(_tall('x^n', below))} on {_f(f'[-{r}, {r}]')}, for {_f(f'n = {n}')}?", r ** n, n ** p, [(r, n ** p), (r ** n, 1), (r ** n, n ** p + 1), (r * n, n ** p)], f"The size is largest at the ends: {_f(_tall(f'{r}^{n}', str(n ** p)))}.")
+
+
+def _fam_test(rng: Rng) -> Made:
+    works = rng.int(0, 1) == 1
+    good, bad = (ROOFED, ROOFLESS) if works else (ROOFLESS, ROOFED)
+    why = "Its roofs add up to a number." if works else "Even its lowest roofs grow without end when you add them."
+    return {"prompt": f"You add up terms like these on {_f('[-1, 1]')}, for all {_f('n')} from 1 on. Where does the M-test {'work' if works else 'fail'}?", "right": _f(rng.pick(good)), "wrong": [_f(w) for w in rng.shuffled(bad)[:3]], "why": why}
+
+
+def _fam_enough(rng: Rng) -> Made:
+    a, k = rng.int(1, 12), rng.int(2, 40)
+    term, rest = _tall(_wave_top(a, "sin"), "n^2"), _tall(str(a), "N")
+    return _rest_is(f"After {_f('N')} terms of {_f(f'{SUM_N} {term}')}, the rest is below {_f(rest)} everywhere. From which {_f('N')} on does that promise less than {_f(_frac(1, k))}?", a * k, [k, a + k, a * k // 2, 2 * a * k], f"{_f(f'{rest} {LE} {_frac(1, k)}')} is true from {_f(f'N = {a * k}')} on.")
+
+
+def _fam_radius(rng: Rng) -> Made:
+    a, b, p = rng.int(1, 9), rng.int(1, 9), rng.int(0, 3)
+    power = "" if p == 0 else "n" if p == 1 else f"n^{p}"
+    size = f"({_frac(a, b)})^n" if a % b else f"{a // b}^n"
+    return _part_is(f"What's the radius of {_f(f'{SUM_N} {power} {DOT} {size} x^n' if power else f'{SUM_N} {size} x^n')}?", b, a, [(a, b), (1, 1), (b, a + 1), (b * b, a * a), (p + 1, a)], f"The {_f('n')}-th roots go to {_f(_frac(a, b))}, and the radius is one over that.")
+
+
+def _fam_even_powers(rng: Rng) -> Made:
+    a, up = rng.int(2, 12), rng.int(0, 1) == 1
+    if up:
+        return _part_is(f"What's the radius of {_f(f'{SUM_N} {a * a}^n x^{{2n}}')}?", 1, a, [(1, a * a), (a, 1), (a * a, 1), (2, a)], f"{_f(f'{a * a}x^2 < 1')} means {_f(f'|x| < {_frac(1, a)}')}.")
+    term, square = _tall("x^{2n}", f"{a * a}^n"), _tall("x^2", str(a * a))
+    return _part_is(f"What's the radius of {_f(f'{SUM_N} {term}')}?", a, 1, [(a * a, 1), (1, a), (2 * a, 1), (a * a, 2)], f"{_f(f'{square} < 1')} means {_f(f'|x| < {a}')}.")
+
+
+def _fam_scaled(rng: Rng) -> Made:
+    r, k, over = rng.int(2, 30), rng.int(2, 9), rng.int(0, 1) == 1
+    x = _tall("x", str(k)) if over else f"{k}x"
+    n, d = (r * k, 1) if over else (r, k)
+    return _part_is(f"{_f(f'{SUM_N} a_n x^n')} has the radius {r}. What's the radius of {_f(f'{SUM_N} a_n ({x})^n')}?", n, d, [(r, 1), (r, k) if over else (r * k, 1), (r + k, 1), (k, r)], f"{_f(f'|{x}| < {r}')}")
+
+
+def _fam_sure(rng: Rng) -> Made:
+    c, below = rng.int(2, 30), rng.int(0, 1) == 1
+    at = -c if below else c
+    return _rest_is(f"A power series {_f(f'{SUM_N} a_n x^n')} converges at {_f(f'x = {at}')}. At how many whole numbers does it converge for sure?", 2 * c, [2 * c - 1, 2 * c + 1, c, c + 1], f"At all places with {_f(f'|x| < {c}')}, and at {_f(str(at))} itself.")
+
+
+def _fam_sum(rng: Rng) -> Made:
+    q, less = rng.int(2, 9), rng.int(0, 1) == 1
+    p = rng.int(1, q - 1)
+    g = math.gcd(p, q)
+    p, q = p // g, q // g
+    x = _frac(p, q)
+    power = "n - 1" if less else "n"
+    n, d = (q * q, (q - p) ** 2) if less else (p * q, (q - p) ** 2)
+    return _part_is(f"What's {_f(f'{SUM_N}_{{n = 1}}^{{{INFTY}}} n ({x})^{{{power}}}')}?", n, d, [(p * q, (q - p) ** 2) if less else (q * q, (q - p) ** 2), (q, q - p), (p, q - p), (p * p, (q - p) ** 2)], f"It's {_f(_tall('1' if less else 'x', '(1 - x)^2'))} at {_f(f'x = {x}')}.")
+
+
+def _fam_factor(rng: Rng) -> Made:
+    k, v, back = rng.int(2, 5), _nonzero(rng, -12, 12), rng.int(0, 1) == 1
+    fact = math.factorial(k)
+    if back:
+        return _num_is(f"In a power series, the factor of {_f(f'x^{k}')} is {_f(str(v))}. What's {_f(f'f^{{({k})}}(0)')}?", v * fact, [v, v * k, -v * fact, v * fact // k], f"Multiply by {_f(f'{k}! = {fact}')}.")
+    return _part_is(f"{_f(f'f^{{({k})}}(0) = {v}')}. What's the factor of {_f(f'x^{k}')} in the Taylor series at 0?", v, fact, [(v, k), (v, 1), (-v, fact), (v * fact, 1), (v, fact // k)], f"Divide by {_f(f'{k}! = {fact}')}.")
+
+
+def _fam_down(rng: Rng) -> Made:
+    k, v, up = rng.int(1, 9), _nonzero(rng, -9, 9), rng.int(0, 1) == 1
+    low, high = "x" if k == 1 else f"x^{{{k}}}", f"x^{{{k + 1}}}"
+    if up:
+        return _num_is(f"The factor of {_f(high)} in {_f('f')} is {_f(str(v))}. What's the factor of {_f(low)} in {_f(SLOPE_F)}?", v * (k + 1), [v * k, v, v + k + 1, -v * (k + 1)], f"The derivative of {_f(high)} is {_f(f'{k + 1}{low}')}.")
+    return _part_is(f"You integrate a power series {_f('f')} term by term. The factor of {_f(low)} in {_f('f')} is {_f(str(v))}. What's the factor of {_f(high)} in the new series?", v, k + 1, [(v, k), (v * (k + 1), 1), (v, 1), (-v, k + 1)], f"Divide by the new exponent, {k + 1}.")
+
+
+def _fam_law(rng: Rng) -> Made:
+    p, q, shape = rng.int(2, 12), rng.int(2, 12), rng.int(0, 2)
+    start = f"For the exponential series, {_f(f'E(a) = {p}')} and {_f(f'E(b) = {q}')}."
+    if shape == 0:
+        return _part_is(f"{start} What's {_f('E(a + b)')}?", p * q, 1, [(p + q, 1), (p, q), (1, p * q), (p * q + 1, 1)], f"{_f(f'{p} {DOT} {q}')}")
+    if shape == 1:
+        return _part_is(f"{start} What's {_f('E(a - b)')}?", p, q, [(p - q, 1), (q, p), (p * q, 1), (-p, q)], f"{_f(f'E(-b) = {_frac(1, q)}')}")
+    return _part_is(f"{start} What's {_f('E(2a - b)')}?", p * p, q, [(2 * p, q), (2 * p - q, 1), (p * p * q, 1), (p, q)], f"{_f(f'{p}^2 : {q}')}")
+
+
+def _fam_grow(rng: Rng) -> Made:
+    k, c, m = _nonzero(rng, -4, 4), rng.int(1, 6), rng.int(2, 3)
+    fact, rule = math.factorial(m), f"{SLOPE_F} = {_poly(k, 0, letter='f')}"
+    return _part_is(f"{_f(rule)} and {_f(f'f(0) = {c}')}. What's the factor of {_f(f'x^{m}')} in the series of {_f('f')}?", c * k ** m, fact, [(c * k, fact), (k ** m, fact) if c > 1 else (k ** m, 1), (c * k ** m, m + 2), (c * k ** m, 1), (-c * k ** m, fact)],
+                    f"Each derivative at 0 is {_f(str(k))} times the one before. Divide by {_f(f'{m}! = {fact}')}.")
+
+
+def _fam_at_ln(rng: Rng) -> Made:
+    c, k = _nonzero(rng, -9, 9), rng.int(2, 12)
+    log = f"\\ln({k})"
+    return _num_is(f"{_f(f'{SLOPE_F} = f')} everywhere, and {_f(f'f(0) = {c}')}. What's {_f(f'f({log})')}?", c * k, [c + k, k, c, -c * k], f"{_f(f'f(x) = {_poly(c, 0)[:-1]}e^x')}, and {_f(f'e^{{{log}}} = {k}')}.")
+
+
+def _fam_other(rng: Rng) -> Made:
+    (a, b, c), swap, shape = rng.pick(SIDES_345), rng.int(0, 1) == 1, rng.int(0, 2)
+    s, t = (b, a) if swap else (a, b)
+    start = f"{_f(f'S(a) = {_frac(s, c)}')}, and {_f('a')} is between 0 and {_f(_tall(PI, '2'))}."
+    if shape == 0:
+        return _part_is(f"{start} What's {_f('C(a)')}?", t, c, [(s, c), (c - s, c), (c, t), (-t, c)], f"{_f('S(a)^2 + C(a)^2 = 1')}")
+    if shape == 1:
+        return _part_is(f"{start} What's {_f('S(2a)')}?", 2 * s * t, c * c, [(2 * s, c), (s * t, c * c), (2 * s * s, c * c), (t * t - s * s, c * c)], f"{_f('S(2a) = 2S(a)C(a)')}, and {_f(f'C(a) = {_frac(t, c)}')}.")
+    return _part_is(f"{start} What's {_f('C(2a)')}?", t * t - s * s, c * c, [(s * s - t * t, c * c), (2 * t, c), (2 * s * t, c * c), (t - s, c)], f"{_f('C(2a) = C(a)^2 - S(a)^2')}")
+
+
+def _fam_mix(rng: Rng) -> Made:
+    a, b, turn = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(0, 3)
+    at, right = (_tall(PI, "2"), PI, _tall("3" + PI, "2"), "2" + PI)[turn], (b, -a, -b, a)[turn]
+    return _num_is(f"{_f(BEND_F + ' = -f')}, {_f(f'f(0) = {a}')} and {_f(f'{SLOPE_F}(0) = {b}')}. What's {_f(f'f({at})')}?", right, [a, b, -a, -b, a + b, 0], f"It's {_f('aC(x) + bS(x)')} with {_f(f'a = {a}')} and {_f(f'b = {b}')}.")
+
+
+def _fam_waves(rng: Rng) -> Made:
+    m, k = rng.int(1, 4), rng.int(2, 5)
+    name, sign, fact = "S" if k % 2 else "C", 1 if k in (4, 5) else -1, math.factorial(k)
+    return _part_is(f"What's the factor of {_f(f'x^{k}')} in the series of {_f(f'{name}({_poly(m, 0)})')}?", sign * m ** k, fact, [(-sign * m ** k, fact), (sign * m, fact) if m > 1 else (1, k), (sign * m ** k, k), (sign * m ** k, 1)], f"The factor of {_f(f'u^{k}')} in {_f(f'{name}(u)')} is {_f(_frac(sign, fact))}, with {_f(f'u = {_poly(m, 0)}')}.")
+
+
+def _fam_flat(rng: Rng) -> Made:
+    n, p, others = rng.int(1, 30), rng.pick((2, 4, 6)), rng.shuffled(ANALYTIC)[:3]
+    return {"prompt": "Which of these functions isn't equal to its Taylor series around 0? (If there's a hole at 0, fill it.)", "right": _f(f"{'' if n == 1 else n}e^{{-1/x^{p}}}"), "wrong": [_f(w) for w in others],
+            "why": "All its derivatives at 0 are 0, so its Taylor series is 0. But the function isn't."}
+
+
+def _pudding(p: int, q: int) -> tuple[int, int]:
+    """The height of the blancmange curve at p/q, as a fraction."""
+    seen: dict[int, tuple[int, int]] = {}
+    r, k, total = p % q, 0, 0      # total counts parts of 1/(q*2^k)
+    while r not in seen:
+        seen[r] = (k, total)
+        total = 2 * total + min(r, q - r) * 2
+        r, k = 2 * r % q, k + 1
+    first, before = seen[r]
+    if r == 0:
+        return total, q * 2 ** k
+    # one round adds "block", and then everything repeats, 2^(k - first) times smaller
+    block = total - before * 2 ** (k - first)
+    return before * (2 ** (k - first) - 1) + block, q * 2 ** first * (2 ** (k - first) - 1)
+
+
+def _fam_pudding(rng: Rng) -> Made:
+    q = rng.pick((2, 3, 4, 5, 6, 7, 8, 12, 16))
+    p = rng.int(1, q - 1)
+    n, d = _lowest(*_pudding(p, q))
+    a, b = _lowest(p, q)
+    places = f"{_frac(a, b)}, {_frac(2 * a, b)}, {_frac(4 * a, b)}"
+    return _part_is(f"What's the height of the blancmange curve at {_f(f'x = {_frac(p, q)}')}?", n, d, [(min(a, b - a), b), (2 * n, d), (1, 2), (2, 3), (n + 1, d)], f"How far are {_f(places)} and so on from the nearest whole number? Divide these by 1, 2, 4 and so on, and add up.")
+
+
+def _fam_rest_zigzag(rng: Rng) -> Made:
+    n = rng.int(1, 9)
+    tops = f"{_frac(1, 2 ** (n + 1))}, {_frac(1, 2 ** (n + 2))}"
+    return _part_is(f"You only take {'the largest zigzag' if n == 1 else f'the first {n} zigzags'} of the blancmange curve. How far off are you at most?", 1, 2 ** n, [(1, 2 ** (n + 1)), (1, 2 ** (n - 1)), (1, 2 * n + 1), (1, n + 2)], f"The heights of the others are {_f(tops)} and so on, and that adds up to {_f(_frac(1, 2 ** n))}.")
+
+
+def _fam_coins(rng: Rng) -> Made:
+    n, q = rng.int(2, 12), rng.int(2, 5)
+    p = rng.int(1, q - 1)
+    top, low, more = p * p * n + p * (q - p), q * q * n, _tall("x(1 - x)", "n")
+    return _part_is(f"{_f('B_n')} is Bernstein's polynomial for {_f('x^2')}. What's {_f(f'B_{{{n}}}({_frac(p, q)})')}?", top, low, [(p * p, q * q), (p * (q - p), low), (p, q), (top + 1, low)], _f(f"B_n(x) = x^2 + {more}"))
+
+
+def _fam_coins_off(rng: Rng) -> Made:
+    k = 4 * rng.int(1, 100)
+    return _rest_is(f"{_f('B_n')} is Bernstein's polynomial for {_f('x^2')}. What's the smallest {_f('n')} that keeps it at most {_f(_frac(1, k))} away on all of {_f('[0, 1]')}?", k // 4, [k, k // 2, k // 4 + 1, 2], f"The largest distance is {_f(_tall('1', '4n'))}, at {_f(_frac(1, 2))}.")
+
+
+def _fam_shrink(rng: Rng) -> Made:
+    k, b, m = rng.int(3, 20), rng.int(1, 5), rng.int(1, 9)
+    rule = f"g(x) = {_tall('x^2', str(k))} + {m}"
+    return _part_is(f"What's the smallest {_f('q')} with {_f(f'|g(u) - g(v)| {LE} q|u - v|')} on {_f(f'[0, {b}]')}, for {_f(rule)}?", 2 * b, k, [(b, k), (b * b, k), (1, k), (2, k) if b > 1 else (3, k)], f"The steepest place is at {_f(str(b))}, and the slope is {_f(_tall('2x', str(k)))}.")
+
+
+def _fam_stays(rng: Rng) -> Made:
+    k, m, down = rng.int(2, 9), _nonzero(rng, -9, 9), rng.int(0, 1) == 1
+    c, right = m * (k + 1) if down else m * (k - 1), m * k
+    rule = f"{'-' if down else ''}{_tall('x', str(k))} {_poly_next_number(c)}"
+    return _num_is(f"Which point stays, if you use {_f(f'g(x) = {rule}')} again and again?", right, [c, c * k, m, -right], f"There, {_f('g(x)')} and {_f('x')} are the same: {_f(f'x = {right}')}.")
+
+
+def _fam_rounds(rng: Rng) -> Made:
+    q, w, k = rng.int(2, 5), rng.int(1, 20), rng.int(5, 1000)
+    n = 0
+    while q ** n <= w * k:
+        n += 1
+    return _rest_is(f"A map shrinks all distances to {_f(_frac(1, q))} or less. You start at most {w} away from the point that stays. After how many rounds are you less than {_f(_frac(1, k))} away for sure, at the earliest?", n, [n - 1, n + 1, n + 3, 2 * n], f"{_f(f'{w} {DOT} {k} = {w * k}')}, and {_f(f'{q}^{{{n}}} = {q ** n}')} is the first power above that.")
+
+
+def _fam_first(rng: Rng) -> Made:
+    a, b, c, p = 2 * rng.int(0, 4), _nonzero(rng, -5, 5), _nonzero(rng, -6, 6), rng.int(1, 3)
+    right, more = c + a * p * p // 2 + b * c * p, _poly(b, 0, letter="y")
+    rule = f"y' = {more}" if a == 0 else f"y' = {_poly(a, 0)} {'-' if b < 0 else '+'} {_poly(abs(b), 0, letter='y')}"
+    return _num_is(f"{_f(rule)} with {_f(f'y(0) = {c}')}. What's Picard's first round at {_f(f'x = {p}')}?", right, [right - c, c, b * c, c + b * c, right + b], f"Put {_f(f'y = {c}')} into the slope, integrate from 0, and add {_f(str(c))}. That gives {_f(_poly(a // 2, b * c, c))}.")
+
+
+def _fam_dream(rng: Rng) -> Made:
+    n, k = rng.int(1, 5), rng.int(1, 3)
+    inside = ("x" if n == 1 else f"x^{n}") + "(-\\ln(x))" + ("" if k == 1 else f"^{k}")
+    fact, why = math.factorial(k), _tall(f"{k}!", f"{n + 1}^{k + 1}")
+    return _part_is(f"What's {_f(_integral(0, 1, inside))}?", fact, (n + 1) ** (k + 1), [(1, (n + 1) ** (k + 1)) if k > 1 else (1, n + 1), (fact, (n + 1) ** k), (fact, n ** (k + 1)), (k, n + 2)], f"Integrate by parts, once for each logarithm: {_f(why)}")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -19802,6 +20165,54 @@ KINDS: dict[str, Kind] = {
     "prf-growing": Kind("slopes-and-areas-with-proof", "Areas and slopes", "entry", _prf_growing),
     "prf-growing-chain": Kind("slopes-and-areas-with-proof", "Areas and slopes", "intermediate", _prf_growing_chain),
     "prf-two-values": Kind("slopes-and-areas-with-proof", "Areas and slopes", "entry", _prf_two_values),
+    "fam-power": Kind("sequences-of-functions", "Point by point", "entry", _fam_power),
+    "fam-over": Kind("sequences-of-functions", "Point by point", "intermediate", _fam_over),
+    "fam-e": Kind("sequences-of-functions", "Point by point", "entry", _fam_e),
+    "fam-where": Kind("sequences-of-functions", "Point by point", "entry", _fam_where),
+    "fam-slow": Kind("sequences-of-functions", "Point by point", "entry", _fam_slow),
+    "fam-even": Kind("sequences-of-functions", "Everywhere at once", "intermediate", _fam_even, typed=False),
+    "fam-uneven": Kind("sequences-of-functions", "Everywhere at once", "intermediate", _fam_uneven, typed=False),
+    "fam-from": Kind("sequences-of-functions", "Everywhere at once", "entry", _fam_from),
+    "fam-wave": Kind("sequences-of-functions", "Everywhere at once", "entry", _fam_wave),
+    "fam-line": Kind("sequences-of-functions", "The largest distance", "entry", _fam_line),
+    "fam-apart": Kind("sequences-of-functions", "The largest distance", "intermediate", _fam_apart),
+    "fam-top": Kind("sequences-of-functions", "The largest distance", "intermediate", _fam_top),
+    "fam-bump": Kind("sequences-of-functions", "The largest distance", "intermediate", _fam_bump),
+    "fam-detour": Kind("sequences-of-functions", "The largest distance", "entry", _fam_detour),
+    "fam-far-power": Kind("sequences-of-functions", "The largest distance", "entry", _fam_far_power),
+    "fam-area": Kind("sequences-of-functions", "First the limit or the area", "entry", _fam_area),
+    "fam-block": Kind("sequences-of-functions", "First the limit or the area", "entry", _fam_block),
+    "fam-off": Kind("sequences-of-functions", "First the limit or the area", "entry", _fam_off),
+    "fam-slopes": Kind("sequences-of-functions", "First the limit or the area", "intermediate", _fam_slopes),
+    "fam-corner": Kind("sequences-of-functions", "First the limit or the area", "intermediate", _fam_corner),
+    "fam-steep": Kind("sequences-of-functions", "First the limit or the area", "intermediate", _fam_steep),
+    "fam-roof": Kind("sequences-of-functions", "Roofs", "entry", _fam_roof),
+    "fam-roof-power": Kind("sequences-of-functions", "Roofs", "entry", _fam_roof_power),
+    "fam-test": Kind("sequences-of-functions", "Roofs", "intermediate", _fam_test, typed=False),
+    "fam-enough": Kind("sequences-of-functions", "Roofs", "entry", _fam_enough),
+    "fam-radius": Kind("sequences-of-functions", "Power series", "entry", _fam_radius),
+    "fam-even-powers": Kind("sequences-of-functions", "Power series", "intermediate", _fam_even_powers),
+    "fam-scaled": Kind("sequences-of-functions", "Power series", "intermediate", _fam_scaled),
+    "fam-sure": Kind("sequences-of-functions", "Power series", "entry", _fam_sure),
+    "fam-sum": Kind("sequences-of-functions", "Power series", "advanced", _fam_sum),
+    "fam-factor": Kind("sequences-of-functions", "Power series", "entry", _fam_factor),
+    "fam-down": Kind("sequences-of-functions", "Power series", "entry", _fam_down),
+    "fam-law": Kind("sequences-of-functions", "Exponential and waves", "entry", _fam_law),
+    "fam-grow": Kind("sequences-of-functions", "Exponential and waves", "intermediate", _fam_grow),
+    "fam-at-ln": Kind("sequences-of-functions", "Exponential and waves", "entry", _fam_at_ln),
+    "fam-other": Kind("sequences-of-functions", "Exponential and waves", "intermediate", _fam_other),
+    "fam-mix": Kind("sequences-of-functions", "Exponential and waves", "intermediate", _fam_mix),
+    "fam-waves": Kind("sequences-of-functions", "Exponential and waves", "intermediate", _fam_waves),
+    "fam-flat": Kind("sequences-of-functions", "Exponential and waves", "intermediate", _fam_flat, typed=False),
+    "fam-pudding": Kind("sequences-of-functions", "Strange and strong", "advanced", _fam_pudding),
+    "fam-rest-zigzag": Kind("sequences-of-functions", "Strange and strong", "entry", _fam_rest_zigzag),
+    "fam-coins": Kind("sequences-of-functions", "Strange and strong", "intermediate", _fam_coins),
+    "fam-coins-off": Kind("sequences-of-functions", "Strange and strong", "intermediate", _fam_coins_off),
+    "fam-shrink": Kind("sequences-of-functions", "Strange and strong", "intermediate", _fam_shrink),
+    "fam-stays": Kind("sequences-of-functions", "Strange and strong", "entry", _fam_stays),
+    "fam-rounds": Kind("sequences-of-functions", "Strange and strong", "entry", _fam_rounds),
+    "fam-first": Kind("sequences-of-functions", "Strange and strong", "intermediate", _fam_first),
+    "fam-dream": Kind("sequences-of-functions", "Strange and strong", "advanced", _fam_dream),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -6665,6 +6665,1670 @@
       "answer": "D",
       "category": "RA63: A logarithm from an area",
       "explanation": "The upper sum is only $`\\frac{1}{2n}`$ larger."
+    },
+    {
+      "id": "ra64-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`x^n`$ go to on $`[0, 1]`$, point by point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0 at every place, 1 included"
+        },
+        {
+          "id": "B",
+          "text": "0 up to 1, and 1 at the place 1"
+        },
+        {
+          "id": "C",
+          "text": "1 at every place except for 0"
+        },
+        {
+          "id": "D",
+          "text": "$`x`$ at every place, 0 and 1 included"
+        }
+      ],
+      "answer": "B",
+      "category": "RA64: Point by point",
+      "explanation": "Each curve is smooth, and the limit has a jump."
+    },
+    {
+      "id": "ra64-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f_n \\to f`$ point by point. What may $`N`$ depend on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only on $`\\varepsilon`$, not on the place"
+        },
+        {
+          "id": "B",
+          "text": "Only on the place, not on $`\\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "On the place and on $`\\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "On neither of the two, it's fixed"
+        }
+      ],
+      "answer": "C",
+      "category": "RA64: Point by point",
+      "explanation": "The place comes first, then $`N`$."
+    },
+    {
+      "id": "ra64-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`(1 + \\frac{x}{n})^n`$ go to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "$`e`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + x`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA64: Point by point",
+      "explanation": "For $`x = 1`$, it's the number $`e`$."
+    },
+    {
+      "id": "ra64-q4",
+      "type": "multiple-choice",
+      "prompt": "You wonder where $`x^n`$ ends up at 0.99. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Let $`n`$ grow, then put in 0.99 as $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "Let $`x`$ go to 0.99 while $`n`$ grows"
+        },
+        {
+          "id": "C",
+          "text": "Put in 0.99, then let $`n`$ grow"
+        },
+        {
+          "id": "D",
+          "text": "Put in $`1 - \\frac{1}{n}`$ and let $`n`$ grow"
+        }
+      ],
+      "answer": "C",
+      "category": "RA64: Point by point",
+      "explanation": "One place at a time. With $`x = 1 - \\frac{1}{n}`$, you'd find $`\\frac{1}{e}`$."
+    },
+    {
+      "id": "ra65-q1",
+      "type": "multiple-choice",
+      "prompt": "What's different in the definition of uniform convergence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The place is chosen before $`N`$"
+        },
+        {
+          "id": "B",
+          "text": "$`N`$ is chosen before the place"
+        },
+        {
+          "id": "C",
+          "text": "$`\\varepsilon`$ is chosen after $`N`$"
+        },
+        {
+          "id": "D",
+          "text": "There's no $`\\varepsilon`$ in it any more"
+        }
+      ],
+      "answer": "B",
+      "category": "RA65: Everywhere at once",
+      "explanation": "So one $`N`$ has to work everywhere."
+    },
+    {
+      "id": "ra65-q2",
+      "type": "multiple-choice",
+      "prompt": "On which set does $`\\frac{x}{n}`$ go to 0 uniformly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On $`[0, \\infty)`$"
+        },
+        {
+          "id": "B",
+          "text": "On the whole line"
+        },
+        {
+          "id": "C",
+          "text": "On $`[0, 1000]`$"
+        },
+        {
+          "id": "D",
+          "text": "On $`(-\\infty, 0]`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA65: Everywhere at once",
+      "explanation": "There, the size is at most $`\\frac{1000}{n}`$."
+    },
+    {
+      "id": "ra65-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you show that $`f_n \\to f`$ isn't uniform?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find one $`n`$ and one place where $`f_n`$ is at least 1 away from $`f`$"
+        },
+        {
+          "id": "B",
+          "text": "Find one place where the numbers $`f_n(x)`$ need a very large $`N`$"
+        },
+        {
+          "id": "C",
+          "text": "Find an $`\\varepsilon`$ and, for every $`n`$, a place that's at least $`\\varepsilon`$ off"
+        },
+        {
+          "id": "D",
+          "text": "Show that $`f_n(x)`$ gets close to $`f(x)`$ faster at some places than at others"
+        }
+      ],
+      "answer": "C",
+      "category": "RA65: Everywhere at once",
+      "explanation": "The bad place may be another one for each $`n`$."
+    },
+    {
+      "id": "ra65-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Cauchy's test for functions leave out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number $`N`$"
+        },
+        {
+          "id": "B",
+          "text": "The number $`\\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "The set of places"
+        },
+        {
+          "id": "D",
+          "text": "The limit function"
+        }
+      ],
+      "answer": "D",
+      "category": "RA65: Everywhere at once",
+      "explanation": "It only compares the $`f_n`$ with each other."
+    },
+    {
+      "id": "ra66-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\|f - g\\|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The average distance over all places"
+        },
+        {
+          "id": "B",
+          "text": "The area between the two graphs"
+        },
+        {
+          "id": "C",
+          "text": "The distance at the worst place"
+        },
+        {
+          "id": "D",
+          "text": "The distance at the left end"
+        }
+      ],
+      "answer": "C",
+      "category": "RA66: The largest distance",
+      "explanation": "It's a supremum over all places."
+    },
+    {
+      "id": "ra66-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f_n(x) = \\frac{nx}{1 + n^2 x^2}`$ on $`[0, 1]`$. What does the bump do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It moves to 0 and gets lower and lower"
+        },
+        {
+          "id": "B",
+          "text": "It moves to 0 and stays $`\\frac{1}{2}`$ high"
+        },
+        {
+          "id": "C",
+          "text": "It stays where it is and gets lower"
+        },
+        {
+          "id": "D",
+          "text": "It moves to 1 and gets higher and higher"
+        }
+      ],
+      "answer": "B",
+      "category": "RA66: The largest distance",
+      "explanation": "So it isn't uniform, though every place sees 0 in the end."
+    },
+    {
+      "id": "ra66-q3",
+      "type": "multiple-choice",
+      "prompt": "Which one is the same as uniform convergence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\|f_n\\| - \\|f\\| \\to 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\|f_n - f\\| \\to 0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f_n(x) \\to f(x)`$ at each place"
+        },
+        {
+          "id": "D",
+          "text": "$`\\|f_n\\| \\le \\|f\\|`$ for all $`n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA66: The largest distance",
+      "explanation": "Endlessly many places have turned into one sequence of numbers."
+    },
+    {
+      "id": "ra66-q4",
+      "type": "multiple-choice",
+      "prompt": "How large can $`\\|f + g\\|`$ be, if $`\\|f\\| = 4`$ and $`\\|g\\| = 9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only exactly 13"
+        },
+        {
+          "id": "B",
+          "text": "From 0 up to 9"
+        },
+        {
+          "id": "C",
+          "text": "From 5 up to 13"
+        },
+        {
+          "id": "D",
+          "text": "From 4 up to 36"
+        }
+      ],
+      "answer": "C",
+      "category": "RA66: The largest distance",
+      "explanation": "The largest places of the two may be far apart, or have different signs."
+    },
+    {
+      "id": "ra67-q1",
+      "type": "multiple-choice",
+      "prompt": "Continuous functions converge uniformly. What do you know about the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's differentiable"
+        },
+        {
+          "id": "B",
+          "text": "It has a jump"
+        },
+        {
+          "id": "C",
+          "text": "It's a polynomial"
+        },
+        {
+          "id": "D",
+          "text": "It's continuous"
+        }
+      ],
+      "answer": "D",
+      "category": "RA67: Gaps can't appear",
+      "explanation": "The detour over one good $`f_n`$ proves it."
+    },
+    {
+      "id": "ra67-q2",
+      "type": "multiple-choice",
+      "prompt": "The limit of continuous functions has a jump. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some of the functions had a jump, too"
+        },
+        {
+          "id": "B",
+          "text": "The convergence wasn't uniform"
+        },
+        {
+          "id": "C",
+          "text": "The functions weren't bounded"
+        },
+        {
+          "id": "D",
+          "text": "The convergence was uniform after all"
+        }
+      ],
+      "answer": "B",
+      "category": "RA67: Gaps can't appear",
+      "explanation": "It's the theorem turned around, and you don't need to calculate."
+    },
+    {
+      "id": "ra67-q3",
+      "type": "multiple-choice",
+      "prompt": "Into how many parts does the proof cut $`|f(x) - f(a)|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two"
+        },
+        {
+          "id": "B",
+          "text": "Three"
+        },
+        {
+          "id": "C",
+          "text": "Four"
+        },
+        {
+          "id": "D",
+          "text": "$`n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA67: Gaps can't appear",
+      "explanation": "Up to $`f_n(x)`$, on to $`f_n(a)`$, and back to $`f(a)`$."
+    },
+    {
+      "id": "ra67-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Dini's theorem need, besides continuous functions on $`[a, b]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A continuous limit, and values that only fall or only rise"
+        },
+        {
+          "id": "B",
+          "text": "A continuous limit, and slopes that are never larger than 1"
+        },
+        {
+          "id": "C",
+          "text": "Values that only fall, and a limit that may have a jump at an end"
+        },
+        {
+          "id": "D",
+          "text": "A limit that's 0 everywhere, and functions that are never negative"
+        }
+      ],
+      "answer": "A",
+      "category": "RA67: Gaps can't appear",
+      "explanation": "$`x^n`$ on $`[0, 1]`$ falls, but its limit has a gap."
+    },
+    {
+      "id": "ra68-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f_n`$ goes to 0 at each place of $`[0, 1]`$. What do the areas do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They always go to 0, just like the values"
+        },
+        {
+          "id": "B",
+          "text": "They always go to 0 if each $`f_n`$ is continuous"
+        },
+        {
+          "id": "C",
+          "text": "They can go to 1, or to anything else"
+        },
+        {
+          "id": "D",
+          "text": "They always grow without end, and never have a limit"
+        }
+      ],
+      "answer": "C",
+      "category": "RA68: First the limit or the area",
+      "explanation": "A bump can get thinner and higher at once."
+    },
+    {
+      "id": "ra68-q2",
+      "type": "multiple-choice",
+      "prompt": "Uniform convergence on $`[a, b]`$ with $`\\|f_n - f\\| = d`$. How far off is the area at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`d`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{d}{b - a}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`d^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(b - a) \\cdot d`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA68: First the limit or the area",
+      "explanation": "Width times largest distance."
+    },
+    {
+      "id": "ra68-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the interval have to be bounded?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Uniform convergence doesn't exist on endless intervals"
+        },
+        {
+          "id": "B",
+          "text": "Continuous functions have no largest value there"
+        },
+        {
+          "id": "C",
+          "text": "An endless interval never has an area, not even for 0"
+        },
+        {
+          "id": "D",
+          "text": "A thin layer over an endless width can hold an area"
+        }
+      ],
+      "answer": "D",
+      "category": "RA68: First the limit or the area",
+      "explanation": "$`\\frac{1}{n}`$ on $`[0, n]`$ always has the area 1."
+    },
+    {
+      "id": "ra68-q4",
+      "type": "multiple-choice",
+      "prompt": "$`x^n`$ on $`[0, 1]`$ isn't uniform. What do its areas do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They go to 1, and the limit has the area 0"
+        },
+        {
+          "id": "B",
+          "text": "They have no limit, because it isn't uniform"
+        },
+        {
+          "id": "C",
+          "text": "They go to 0, the area of the limit"
+        },
+        {
+          "id": "D",
+          "text": "They go to 0, and the limit has the area 1"
+        }
+      ],
+      "answer": "C",
+      "category": "RA68: First the limit or the area",
+      "explanation": "Uniform is enough, but it isn't needed."
+    },
+    {
+      "id": "ra69-q1",
+      "type": "multiple-choice",
+      "prompt": "What can a uniform limit of smooth curves have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A jump"
+        },
+        {
+          "id": "B",
+          "text": "A hole"
+        },
+        {
+          "id": "C",
+          "text": "An upright gap"
+        },
+        {
+          "id": "D",
+          "text": "A corner"
+        }
+      ],
+      "answer": "D",
+      "category": "RA69: Limits and slopes",
+      "explanation": "$`\\sqrt{x^2 + \\frac{1}{n}}`$ goes to $`|x|`$."
+    },
+    {
+      "id": "ra69-q2",
+      "type": "multiple-choice",
+      "prompt": "Which condition lets you swap limit and slope?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The functions converge uniformly, and so do their areas"
+        },
+        {
+          "id": "B",
+          "text": "The slopes converge at one place, and the functions uniformly"
+        },
+        {
+          "id": "C",
+          "text": "The functions converge point by point, and each has a slope"
+        },
+        {
+          "id": "D",
+          "text": "The slopes converge uniformly, and the values at one place"
+        }
+      ],
+      "answer": "D",
+      "category": "RA69: Limits and slopes",
+      "explanation": "Look at the slopes, not at the functions."
+    },
+    {
+      "id": "ra69-q3",
+      "type": "multiple-choice",
+      "prompt": "What do the slopes of $`\\frac{\\sin(nx)}{n}`$ do at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They go to 0"
+        },
+        {
+          "id": "B",
+          "text": "They're always 1"
+        },
+        {
+          "id": "C",
+          "text": "They grow without end"
+        },
+        {
+          "id": "D",
+          "text": "They jump from 1 to $`-1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA69: Limits and slopes",
+      "explanation": "$`f_n'(x) = \\cos(nx)`$, though the functions go to 0."
+    },
+    {
+      "id": "ra69-q4",
+      "type": "multiple-choice",
+      "prompt": "Which theorem carries the proof about slopes and limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rolle's theorem"
+        },
+        {
+          "id": "B",
+          "text": "The theorem of Heine and Borel"
+        },
+        {
+          "id": "C",
+          "text": "The squeeze theorem"
+        },
+        {
+          "id": "D",
+          "text": "The fundamental theorem"
+        }
+      ],
+      "answer": "D",
+      "category": "RA69: Limits and slopes",
+      "explanation": "Each function is built out of its slope with an integral."
+    },
+    {
+      "id": "ra70-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a roof in the M-test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number that no size of the term gets above"
+        },
+        {
+          "id": "B",
+          "text": "A function that's above the term at each place"
+        },
+        {
+          "id": "C",
+          "text": "The sum of all the terms at the worst place"
+        },
+        {
+          "id": "D",
+          "text": "The largest place where the term has a value"
+        }
+      ],
+      "answer": "A",
+      "category": "RA70: A roof of numbers",
+      "explanation": "There's no $`x`$ in it."
+    },
+    {
+      "id": "ra70-q2",
+      "type": "multiple-choice",
+      "prompt": "Which roof works for $`\\frac{\\cos(nx)}{n^2}`$ on the whole line, and has a finite sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{n^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{x}{n^2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{n}{n + 1}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA70: A roof of numbers",
+      "explanation": "A cosine has a size of at most 1."
+    },
+    {
+      "id": "ra70-q3",
+      "type": "multiple-choice",
+      "prompt": "The lowest roofs have no finite sum. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing yet: the test is silent"
+        },
+        {
+          "id": "B",
+          "text": "The series doesn't converge anywhere"
+        },
+        {
+          "id": "C",
+          "text": "The series converges, but not uniformly"
+        },
+        {
+          "id": "D",
+          "text": "The sum has a gap somewhere"
+        }
+      ],
+      "answer": "A",
+      "category": "RA70: A roof of numbers",
+      "explanation": "$`\\sum \\frac{(-1)^n}{n + x^2}`$ converges uniformly all the same."
+    },
+    {
+      "id": "ra70-q4",
+      "type": "multiple-choice",
+      "prompt": "You want to take the derivative of a series term by term. What needs a roof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The terms themselves"
+        },
+        {
+          "id": "B",
+          "text": "The areas under the terms"
+        },
+        {
+          "id": "C",
+          "text": "The partial sums"
+        },
+        {
+          "id": "D",
+          "text": "The slopes of the terms"
+        }
+      ],
+      "answer": "D",
+      "category": "RA70: A roof of numbers",
+      "explanation": "It's the theorem about slopes from the lesson before."
+    },
+    {
+      "id": "ra71-q1",
+      "type": "multiple-choice",
+      "prompt": "A power series converges at $`x = -4`$. Where else for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At every $`x`$ with $`|x| < 4`$"
+        },
+        {
+          "id": "B",
+          "text": "At $`x = 4`$, but maybe not in between"
+        },
+        {
+          "id": "C",
+          "text": "At every negative $`x`$"
+        },
+        {
+          "id": "D",
+          "text": "Only at 0"
+        }
+      ],
+      "answer": "A",
+      "category": "RA71: How far a power series reaches",
+      "explanation": "One good place helps all places closer to 0."
+    },
+    {
+      "id": "ra71-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the radius of $`\\sum n!\\,x^n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "$`\\infty`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{e}`$"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "RA71: How far a power series reaches",
+      "explanation": "The terms grow for every $`x \\ne 0`$."
+    },
+    {
+      "id": "ra71-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the radius $`R`$ say about the places $`R`$ and $`-R`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing: look at each one by itself"
+        },
+        {
+          "id": "B",
+          "text": "It converges at both of them"
+        },
+        {
+          "id": "C",
+          "text": "It diverges at both of them"
+        },
+        {
+          "id": "D",
+          "text": "It does the same at both of them"
+        }
+      ],
+      "answer": "A",
+      "category": "RA71: How far a power series reaches",
+      "explanation": "$`\\sum \\frac{x^n}{n}`$ converges at $`-1`$ and diverges at 1."
+    },
+    {
+      "id": "ra71-q4",
+      "type": "multiple-choice",
+      "prompt": "How does $`\\sum n^3 a_n x^n`$ compare with $`\\sum a_n x^n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has the same radius"
+        },
+        {
+          "id": "B",
+          "text": "Its radius is 3 times smaller"
+        },
+        {
+          "id": "C",
+          "text": "Its radius is always 1"
+        },
+        {
+          "id": "D",
+          "text": "Its radius is 0"
+        }
+      ],
+      "answer": "A",
+      "category": "RA71: How far a power series reaches",
+      "explanation": "$`\\sqrt[n]{n^3}`$ goes to 1."
+    },
+    {
+      "id": "ra72-q1",
+      "type": "multiple-choice",
+      "prompt": "How often can you take the derivative of a power series inside its radius?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only once"
+        },
+        {
+          "id": "B",
+          "text": "As often as it has terms that aren't 0"
+        },
+        {
+          "id": "C",
+          "text": "Until the radius gets too small"
+        },
+        {
+          "id": "D",
+          "text": "As often as you like"
+        }
+      ],
+      "answer": "D",
+      "category": "RA72: Power series are smooth",
+      "explanation": "The derivative is a power series with the same radius."
+    },
+    {
+      "id": "ra72-q2",
+      "type": "multiple-choice",
+      "prompt": "Two power series have the same sum close to 0. What's true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All their factors are the same"
+        },
+        {
+          "id": "B",
+          "text": "Only their first factors are the same"
+        },
+        {
+          "id": "C",
+          "text": "They may differ at the even powers"
+        },
+        {
+          "id": "D",
+          "text": "Their radii differ, but not their sums"
+        }
+      ],
+      "answer": "A",
+      "category": "RA72: Power series are smooth",
+      "explanation": "Each factor is $`\\frac{f^{(n)}(0)}{n!}`$."
+    },
+    {
+      "id": "ra72-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Abel's theorem do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It makes each series converge at the edge of its interval"
+        },
+        {
+          "id": "B",
+          "text": "It finds the radius of a series from the sum at the edge"
+        },
+        {
+          "id": "C",
+          "text": "It shows that the sum has a gap at the edge of its interval"
+        },
+        {
+          "id": "D",
+          "text": "It carries the sum to the edge, if the series converges there"
+        }
+      ],
+      "answer": "D",
+      "category": "RA72: Power series are smooth",
+      "explanation": "That's how $`1 - \\frac{1}{2} + \\frac{1}{3} - \\dots`$ becomes $`\\ln(2)`$."
+    },
+    {
+      "id": "ra72-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does $`\\sum n x^n = \\frac{x}{(1 - x)^2}`$ come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the area of the geometric series"
+        },
+        {
+          "id": "B",
+          "text": "From the square of the logarithm"
+        },
+        {
+          "id": "C",
+          "text": "From the series of the exponential"
+        },
+        {
+          "id": "D",
+          "text": "From the slope of the geometric series"
+        }
+      ],
+      "answer": "D",
+      "category": "RA72: Power series are smooth",
+      "explanation": "Take the derivative, then multiply by $`x`$."
+    },
+    {
+      "id": "ra73-q1",
+      "type": "multiple-choice",
+      "prompt": "How does the lesson define $`e^x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As $`e`$ times itself, $`x`$ times"
+        },
+        {
+          "id": "B",
+          "text": "As the inverse of $`\\frac{1}{x}`$"
+        },
+        {
+          "id": "C",
+          "text": "As the largest function with slope 1"
+        },
+        {
+          "id": "D",
+          "text": "As the sum of all $`\\frac{x^n}{n!}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA73: The exponential from nothing",
+      "explanation": "No power is needed for that."
+    },
+    {
+      "id": "ra73-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`E(x)`$ never 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because $`E(0) = 1`$"
+        },
+        {
+          "id": "B",
+          "text": "Because its slope is never negative"
+        },
+        {
+          "id": "C",
+          "text": "Because all terms are above 0"
+        },
+        {
+          "id": "D",
+          "text": "Because $`E(x) \\cdot E(-x) = 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA73: The exponential from nothing",
+      "explanation": "A product with a factor 0 can't be 1."
+    },
+    {
+      "id": "ra73-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f' = f`$ everywhere. What does $`f`$ look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^x + f(0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f(0) \\cdot e^x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{f(0) \\cdot x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{f(0)}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA73: The exponential from nothing",
+      "explanation": "The derivative of $`f(x) \\cdot e^{-x}`$ is 0."
+    },
+    {
+      "id": "ra73-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one wins for large $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10^{10} \\cdot x^{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^{10000}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA73: The exponential from nothing",
+      "explanation": "One single term of the series is already enough."
+    },
+    {
+      "id": "ra74-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you see that $`S^2 + C^2`$ is always 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Square both series and add them up"
+        },
+        {
+          "id": "B",
+          "text": "By the theorem of Pythagoras"
+        },
+        {
+          "id": "C",
+          "text": "It's 1 at 0 and at $`\\frac{\\pi}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "Its slope is 0, and at 0 it's 1"
+        }
+      ],
+      "answer": "D",
+      "category": "RA74: Waves without triangles",
+      "explanation": "Pythagoras would need a triangle, and there's none here."
+    },
+    {
+      "id": "ra74-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\pi`$ in this lesson?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The way around half a circle"
+        },
+        {
+          "id": "B",
+          "text": "The first positive zero of $`C`$"
+        },
+        {
+          "id": "C",
+          "text": "Twice the largest value of $`S`$"
+        },
+        {
+          "id": "D",
+          "text": "Twice the first positive zero of $`C`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA74: Waves without triangles",
+      "explanation": "The circle comes out later."
+    },
+    {
+      "id": "ra74-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f'' = -f`$, $`f(0) = 0`$ and $`f'(0) = 0`$. What's $`f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin(x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos(x) - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "0 everywhere"
+        },
+        {
+          "id": "D",
+          "text": "Any wave with small heights"
+        }
+      ],
+      "answer": "C",
+      "category": "RA74: Waves without triangles",
+      "explanation": "$`f^2 + (f')^2`$ is constant, and it starts with 0."
+    },
+    {
+      "id": "ra74-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`e^{ix}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`C(x) + iS(x)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`S(x) + iC(x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`C(x) \\cdot iS(x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`C(ix) + S(ix)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA74: Waves without triangles",
+      "explanation": "Sort the terms of the series by even and odd."
+    },
+    {
+      "id": "ra75-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the Taylor series of $`e^{-\\frac{1}{x^2}}`$ at 0, with 0 at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 - x^2 + \\frac{x^4}{2} - \\dots`$"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "$`1 - \\frac{1}{x^2} + \\dots`$"
+        },
+        {
+          "id": "D",
+          "text": "There's none"
+        }
+      ],
+      "answer": "B",
+      "category": "RA75: Flat but not zero",
+      "explanation": "All derivatives at 0 are 0."
+    },
+    {
+      "id": "ra75-q2",
+      "type": "multiple-choice",
+      "prompt": "What does \"analytic\" mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has derivatives of every order at each place"
+        },
+        {
+          "id": "B",
+          "text": "Its Taylor series converges around each place"
+        },
+        {
+          "id": "C",
+          "text": "It can be written down with a single formula"
+        },
+        {
+          "id": "D",
+          "text": "Equal to its Taylor series around each place"
+        }
+      ],
+      "answer": "D",
+      "category": "RA75: Flat but not zero",
+      "explanation": "That's more than smooth."
+    },
+    {
+      "id": "ra75-q3",
+      "type": "multiple-choice",
+      "prompt": "You know an analytic function on a tiny interval around 0. What else do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing outside of the interval"
+        },
+        {
+          "id": "B",
+          "text": "Only its values close to the interval"
+        },
+        {
+          "id": "C",
+          "text": "Everything about it"
+        },
+        {
+          "id": "D",
+          "text": "Only its first derivative elsewhere"
+        }
+      ],
+      "answer": "C",
+      "category": "RA75: Flat but not zero",
+      "explanation": "The derivatives at 0 give the whole series."
+    },
+    {
+      "id": "ra75-q4",
+      "type": "multiple-choice",
+      "prompt": "What's a smooth ramp good for?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It joins two smooth curves, and all derivatives fit"
+        },
+        {
+          "id": "B",
+          "text": "It turns each corner into a jump that you can't see"
+        },
+        {
+          "id": "C",
+          "text": "It makes the Taylor series of a curve converge faster"
+        },
+        {
+          "id": "D",
+          "text": "It joins two curves, but only the first derivative fits"
+        }
+      ],
+      "answer": "A",
+      "category": "RA75: Flat but not zero",
+      "explanation": "It's built from functions that are flat at the ends."
+    },
+    {
+      "id": "ra76-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the blancmange curve have no gap?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every zigzag has a slope at nearly every place"
+        },
+        {
+          "id": "B",
+          "text": "The curve only touches 0 at the whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "The zigzags have no corners at the fractions"
+        },
+        {
+          "id": "D",
+          "text": "The heights of the zigzags have a finite sum"
+        }
+      ],
+      "answer": "D",
+      "category": "RA76: No slope anywhere",
+      "explanation": "That's the M-test, with continuous terms."
+    },
+    {
+      "id": "ra76-q2",
+      "type": "multiple-choice",
+      "prompt": "What do the slopes over smaller and smaller pieces do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're whole numbers and change by 1 each time"
+        },
+        {
+          "id": "B",
+          "text": "They get closer and closer to 0 each time"
+        },
+        {
+          "id": "C",
+          "text": "They grow without end, always in the same direction"
+        },
+        {
+          "id": "D",
+          "text": "They stay the same from the second piece on"
+        }
+      ],
+      "answer": "A",
+      "category": "RA76: No slope anywhere",
+      "explanation": "So they can't have a limit."
+    },
+    {
+      "id": "ra76-q3",
+      "type": "multiple-choice",
+      "prompt": "How high is the blancmange curve at its top?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA76: No slope anywhere",
+      "explanation": "For example at $`\\frac{1}{3}`$."
+    },
+    {
+      "id": "ra76-q4",
+      "type": "multiple-choice",
+      "prompt": "The partial sums have slopes nearly everywhere. Why not the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Uniform convergence promises nothing about slopes"
+        },
+        {
+          "id": "B",
+          "text": "The partial sums don't converge uniformly in this case"
+        },
+        {
+          "id": "C",
+          "text": "The partial sums have more and more gaps along the way"
+        },
+        {
+          "id": "D",
+          "text": "The limit has a jump at each of the corners"
+        }
+      ],
+      "answer": "A",
+      "category": "RA76: No slope anywhere",
+      "explanation": "It takes slopes that converge uniformly."
+    },
+    {
+      "id": "ra77-q1",
+      "type": "multiple-choice",
+      "prompt": "Which functions on $`[a, b]`$ can polynomials copy as closely as you like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only those with a Taylor series"
+        },
+        {
+          "id": "B",
+          "text": "Only those without a corner"
+        },
+        {
+          "id": "C",
+          "text": "All that are bounded"
+        },
+        {
+          "id": "D",
+          "text": "All continuous ones"
+        }
+      ],
+      "answer": "D",
+      "category": "RA77: Polynomials get everywhere",
+      "explanation": "Even $`|x|`$, and even the blancmange curve."
+    },
+    {
+      "id": "ra77-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Bernstein's polynomial take from $`f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its first $`n`$ derivatives at 0"
+        },
+        {
+          "id": "B",
+          "text": "Its areas over $`n`$ pieces"
+        },
+        {
+          "id": "C",
+          "text": "Its values at $`n + 1`$ places"
+        },
+        {
+          "id": "D",
+          "text": "Its largest and its lowest value"
+        }
+      ],
+      "answer": "C",
+      "category": "RA77: Polynomials get everywhere",
+      "explanation": "The places are $`\\frac{k}{n}`$."
+    },
+    {
+      "id": "ra77-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the coin good for in the proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its share of heads is close to $`x`$, so few tosses fall far away"
+        },
+        {
+          "id": "B",
+          "text": "It picks the places at which the polynomial has the value of $`f`$"
+        },
+        {
+          "id": "C",
+          "text": "It decides by chance which of two polynomials is the closer one"
+        },
+        {
+          "id": "D",
+          "text": "Its share of heads is exactly $`x`$, so the polynomial is exact"
+        }
+      ],
+      "answer": "A",
+      "category": "RA77: Polynomials get everywhere",
+      "explanation": "The chance of heads is $`x`$."
+    },
+    {
+      "id": "ra77-q4",
+      "type": "multiple-choice",
+      "prompt": "Why isn't the Taylor polynomial good enough here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has too many terms, and it can't be worked out"
+        },
+        {
+          "id": "B",
+          "text": "It only works for functions that are positive"
+        },
+        {
+          "id": "C",
+          "text": "It's never exact at the place where it's made"
+        },
+        {
+          "id": "D",
+          "text": "It needs derivatives, and it can be wrong far away"
+        }
+      ],
+      "answer": "D",
+      "category": "RA77: Polynomials get everywhere",
+      "explanation": "Bernstein's polynomials only need values."
+    },
+    {
+      "id": "ra78-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a contraction do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It brings any two points closer by a fixed factor below 1"
+        },
+        {
+          "id": "B",
+          "text": "It moves each point closer to 0 by a fixed distance"
+        },
+        {
+          "id": "C",
+          "text": "It brings any two points closer, by a factor that may go to 1"
+        },
+        {
+          "id": "D",
+          "text": "It keeps the distance of any two points and moves them both"
+        }
+      ],
+      "answer": "A",
+      "category": "RA78: Every start has a future",
+      "explanation": "Again and again, all points end up at one place."
+    },
+    {
+      "id": "ra78-q2",
+      "type": "multiple-choice",
+      "prompt": "How many points stay where they are under a contraction of a closed interval into itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None or one"
+        },
+        {
+          "id": "B",
+          "text": "At least one, maybe more"
+        },
+        {
+          "id": "C",
+          "text": "Exactly one"
+        },
+        {
+          "id": "D",
+          "text": "Two, the ends"
+        }
+      ],
+      "answer": "C",
+      "category": "RA78: Every start has a future",
+      "explanation": "Two of them would have to get closer to each other."
+    },
+    {
+      "id": "ra78-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Picard's recipe do in each round?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It puts the last curve into the slope, and takes the derivative"
+        },
+        {
+          "id": "B",
+          "text": "It walks one small step along the tangent of the last curve"
+        },
+        {
+          "id": "C",
+          "text": "It puts the last curve into the slope, and integrates"
+        },
+        {
+          "id": "D",
+          "text": "It takes the average of the last two curves at each place"
+        }
+      ],
+      "answer": "C",
+      "category": "RA78: Every start has a future",
+      "explanation": "The rounds converge uniformly to the solution."
+    },
+    {
+      "id": "ra78-q4",
+      "type": "multiple-choice",
+      "prompt": "$`y' = 3\\sqrt[3]{y^2}`$ with $`y(0) = 0`$ has two solutions, 0 and $`x^3`$. Why is that allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slope isn't Lipschitz in $`y`$ close to 0"
+        },
+        {
+          "id": "B",
+          "text": "The slope has a gap at $`y = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "The equation has no start at 0"
+        },
+        {
+          "id": "D",
+          "text": "Every equation has at least two solutions"
+        }
+      ],
+      "answer": "A",
+      "category": "RA78: Every start has a future",
+      "explanation": "Without that condition, the theorem promises nothing."
+    },
+    {
+      "id": "ra79-q1",
+      "type": "multiple-choice",
+      "prompt": "Which property of the real numbers does everything rest on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between any two numbers, there's a fraction"
+        },
+        {
+          "id": "B",
+          "text": "There are no holes: bounded sets have a supremum"
+        },
+        {
+          "id": "C",
+          "text": "Each number has a decimal that ends or repeats"
+        },
+        {
+          "id": "D",
+          "text": "There's a next number after each number"
+        }
+      ],
+      "answer": "B",
+      "category": "RA79: Why calculus works",
+      "explanation": "The fractions have all the other rules, too."
+    },
+    {
+      "id": "ra79-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does the largest value of a continuous function on $`[a, b]`$ come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From a place with the slope 0"
+        },
+        {
+          "id": "B",
+          "text": "From the mean value theorem"
+        },
+        {
+          "id": "C",
+          "text": "From the fundamental theorem"
+        },
+        {
+          "id": "D",
+          "text": "From a subsequence that converges"
+        }
+      ],
+      "answer": "D",
+      "category": "RA79: Why calculus works",
+      "explanation": "That's Bolzano and Weierstrass, and it needs no slope."
+    },
+    {
+      "id": "ra79-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the mean value theorem need from below?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The fundamental theorem, and that needs an area"
+        },
+        {
+          "id": "B",
+          "text": "Rolle's theorem, and that needs a largest value"
+        },
+        {
+          "id": "C",
+          "text": "The M-test, and that needs a sum that converges"
+        },
+        {
+          "id": "D",
+          "text": "A uniform limit, and that needs functions"
+        }
+      ],
+      "answer": "B",
+      "category": "RA79: Why calculus works",
+      "explanation": "Each floor of the building stands on the one below."
+    },
+    {
+      "id": "ra79-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\int_0^1 x^{-x}\\,dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\dots`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - \\frac{1}{2^2} + \\frac{1}{3^3} - \\frac{1}{4^4} + \\dots`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 + \\frac{1}{2!} + \\frac{1}{3!} + \\frac{1}{4!} + \\dots`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + \\frac{1}{2^2} + \\frac{1}{3^3} + \\frac{1}{4^4} + \\dots`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA79: Why calculus works",
+      "explanation": "It's called the sophomore's dream, and term by term integration proves it."
     }
   ]
 }

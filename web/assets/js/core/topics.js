@@ -188,6 +188,12 @@ export const TOPICS = Object.freeze([
     about:
       'Slopes from both sides, the rules, Rolle and the mean value theorem, rests of Taylor polynomials, lower and upper sums, and why areas and slopes undo each other.',
   },
+  {
+    id: 'sequences-of-functions',
+    title: 'Endless sequences of functions',
+    about:
+      'Limits point by point and everywhere at once, largest distances, roofs, power series, the exponential function and the waves from nothing, and curves without a slope.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

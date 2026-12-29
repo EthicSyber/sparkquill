@@ -3329,6 +3329,163 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_families(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about sequences of functions, answered again with large numbers, many places and thin strips."""
+    from . import test_family_lessons as fa
+    from . import test_strict_lessons as st
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    tex = re.findall(r"\$`(.+?)`\$", prompt)
+    rule = lambda t: lambda n, x=0: float(value(t, {"n": n, "x": x}))  # noqa: E731
+    exact = lambda t, **at: Fraction(value(t, at)).limit_denominator(10 ** 8)  # noqa: E731
+    after = lambda t: t.split("=", 1)[1].strip()  # noqa: E731
+    last = lambda t: exact(re.search(r", (.+)\]", t)[1])  # noqa: E731
+    first = lambda good: (lambda t: good(int(t)) and not good(int(t) - 1))  # noqa: E731
+    near = lambda v, room=1e-6: (lambda t: abs(float(value(t)) - float(v)) < room * max(1, abs(v)))  # noqa: E731
+    ends, ok, true = (0, 1), None, None
+    if m := re.search(r"\[(-?\d+), (-?\d+)\]", prompt):
+        ends = int(m[1]), int(m[2])
+    edge = [10.0 ** -k for k in (*range(1, 5), *range(20, 300, 40))]
+    places = sorted({0.0, 1.0, *(i / 50 for i in range(51)), 1 / 300, 1 / 600, 1 / 1200, *edge, *(1 - x for x in edge)})
+
+    if name in ("power", "over"):
+        true = round(rule(tex[0])(10 ** 9, float(exact(after(tex[1])))), 5)
+    elif name == "e":
+        ok = near(math.log(rule(tex[0])(10 ** 6, float(after(tex[2])))), 1e-3)
+    elif name in ("where", "slow", "from", "wave"):
+        f, below, t = tex[1], float(exact(tex[2])), tex[3] if len(tex) > 3 else ""
+        if name == "wave":
+            f = re.sub(r"\\(sin|cos)\(nx\)", "1", re.sub(r"(\d)\\(sin|cos)\(nx\)", r"\1", f))
+        at = {"where": 0, "slow": 0, "from": ends[1], "wave": 0}[name] or (float(exact(after(t))) if "=" in t else 0)
+        ok = first(lambda n: rule(f)(n, at) < below * (1 - 1e-12))
+    elif name in ("even", "uneven"):
+        def apart(t):
+            f = {r"\sqrt[n]{x}": lambda n, x: x ** (1 / n), r"\arctan(nx)": lambda n, x: math.atan(n * x)}.get(t, rule(t))
+            return max(abs(f(300, x) - f(1200, x)) for x in places)
+        ok = lambda t: (apart(t) < 0.1) == (name == "even")  # noqa: E731
+    elif name == "line":
+        f = rule(after(tex[1]))
+        true = max(abs(f(0, x)) for x in range(ends[0], ends[1] + 1))
+    elif name == "apart":
+        true = Fraction(max(abs(Fraction(x, 2) ** 2 - Fraction(x, 2) * ends[1]) for x in range(2 * ends[1] + 1)))
+    elif name == "top":
+        f = rule(tex[1] if "At which" in prompt else tex[0])
+        best = max((*(1 / k for k in range(1, 40)), *(k / 100 for k in range(1, 100))), key=lambda x: f(0, x))
+        ok = near(best, 1e-3) if "At which" in prompt else near(f(0, best))
+    elif name == "bump":
+        f, n = rule(tex[0]), int(after(tex[2]))
+        true = max(f(n, x / n / 4) for x in range(4 * n + 1))
+    elif name == "detour":
+        a, b = (int(after(t)) for t in tex[:2])
+        sizes = [abs(x + y) for x in (a, -a) for y in (b, -b)]
+        true = max(sizes) if "largest" in prompt else min(sizes)
+    elif name == "far-power":
+        true = exact(tex[0], x=last(tex[1]))
+    elif name == "area":
+        inside = re.search(r"\} \((.+)\)", tex[0])[1]
+        high = int(re.search(r"\^\{(\d+)\}", tex[0])[1])
+        ok = near(st.area(lambda x: rule(inside)(10 ** 9, x), 0, high, 20), 1e-6)
+    elif name == "block":
+        true = exact(tex[1], n=10) * exact(tex[2], n=10)
+    elif name == "off":
+        true = exact(after(tex[0])) * (ends[1] - ends[0])
+    elif name == "slopes":
+        slope, start = rule(tex[0].split(r"\to")[1]), int(tex[2].split(r"\to")[1])
+        ok = near(start + st.area(lambda x: slope(0, x), 0, ends[1], 20))
+    elif name == "corner":
+        f, n = rule(tex[0]), int(after(tex[2]))
+        ok = near(max(f(n, x / 50) - abs(x / 50) for x in range(-100, 101)))
+    elif name == "steep":
+        f, n = rule(after(tex[0])), int(re.search(r"\d+", tex[1])[0])
+        ok = near((f(n, 1e-7) - f(n, -1e-7)) / 2e-7)
+    elif name in ("roof", "roof-power"):
+        f, n = rule(tex[1]), int(after(tex[-1]))
+        spots = [ends[1], -ends[1]] if name == "roof-power" else [math.pi * k / c / n / 2 for c in range(1, 10) for k in range(-2, 3)]
+        ok = near(max(abs(f(n, x)) for x in spots))
+    elif name == "test":
+        def works(t):
+            roof = lambda n: max(abs(rule(t)(n, x / 20)) for x in range(-20, 21))  # noqa: E731
+            return roof(80) < roof(20) / 10
+        ok = lambda t: works(t) == ("work?" in prompt)  # noqa: E731
+    elif name == "enough":
+        ok = first(lambda k: k and exact(tex[2], N=k) <= exact(tex[4]))
+    elif name in ("radius", "even-powers", "scaled"):
+        if name == "scaled":
+            inside = re.search(r"a_n \((.+)\)\^n", tex[1])[1]
+            ok = near(int(re.search(r"radius (\d+)", prompt)[1]) / rule(inside)(0, 1))
+        else:
+            term = lambda n: value(tex[0].replace(r"\sum", ""), {"n": n, "x": 1})  # noqa: E731
+            size = (float(Fraction(term(41)) / Fraction(term(40))) / (41 / 40) ** int((re.search(r"n\^(\d) ", tex[0]) or [0, 1 if r"n \cdot" in tex[0] else 0])[1]))
+            ok = near(size ** (-0.5 if name == "even-powers" else -1))
+    elif name == "sure":
+        at = int(after(tex[1]))
+        true = sum(abs(x) < abs(at) or x == at for x in range(-40, 41))
+    elif name == "sum":
+        x = float(exact(re.search(r"n \((.+?)\)\^", tex[0])[1]))
+        ok = near(sum(n * x ** (n - ("n - 1" in tex[0])) for n in range(1, 2000)))
+    elif name in ("factor", "down"):
+        given, k = int(tex[-2] if "What's $`f^" in prompt else after(tex[0]) if name == "factor" else tex[3] if "integrate" in prompt else tex[2]), int(re.search(r"\^\{?\(?(\d+)", prompt)[1])
+        if name == "factor":
+            true = Fraction(given) * math.factorial(k) if "What's $`f^" in prompt else Fraction(given, math.factorial(k))
+        else:
+            k = int(re.search(r"\d+", tex[1])[0]) if "integrate" in prompt and "^" in tex[1] else 1 if "integrate" in prompt else k
+            true = Fraction(given, k + 1) if "integrate" in prompt else given * k
+    elif name == "law":
+        a, b = (math.log(int(after(t))) for t in tex[:2])
+        ok = near(math.exp({"a + b": a + b, "a - b": a - b, "2a - b": 2 * a - b}[tex[2][2:-1]]))
+    elif name == "grow":
+        k, m = round(value(after(tex[0]), {"f": 1})), int(tex[2][2:])
+        terms = [Fraction(int(after(tex[1])))]
+        for n in range(m):
+            terms.append(terms[-1] * k / (n + 1))
+        true = terms[m]
+    elif name == "at-ln":
+        ok = near(int(after(tex[1])) * math.exp(math.log(int(re.search(r"ln\((\d+)\)", tex[2])[1]))))
+    elif name == "other":
+        a = math.asin(exact(after(tex[0])))
+        ok = near({"C(a)": math.cos(a), "S(2a)": math.sin(2 * a), "C(2a)": math.cos(2 * a)}[tex[-1]])
+    elif name == "mix":
+        a, b, x = int(after(tex[1])), int(after(tex[2])), float(value(tex[3][2:-1]))
+        true = round(a * math.cos(x) + b * math.sin(x), 6)
+    elif name == "waves":
+        k, m = int(tex[0][2:]), round(value(tex[1][2:-1], {"x": 1}))
+        ok = near(Fraction((-1) ** (k // 2) * m ** k, math.factorial(k)))
+    elif name == "flat":
+        ok = lambda t: abs(rule(t)(0, 1e-2)) < 1e-300  # noqa: E731
+    elif name == "pudding":
+        ok = near(fa.pudding(exact(after(tex[0]))), 1e-9)
+    elif name == "rest-zigzag":
+        n = int((re.search(r"first (\d)", prompt) or [0, 1])[1])
+        true = sum(Fraction(1, 2 ** (k + 1)) for k in range(n, n + 60))
+    elif name == "coins":
+        n, x = int(re.search(r"\d+", tex[2])[0]), exact(tex[2].split("(", 1)[1][:-1])
+        true = fa.coins(lambda t: t * t, n, x)
+    elif name == "coins-off":
+        ok = first(lambda n: n and fa.coins(lambda t: t * t, n, Fraction(1, 2)) - Fraction(1, 4) <= exact(tex[3]))
+    elif name == "shrink":
+        f = rule(after(tex[3]))
+        ok = near((f(0, ends[1]) - f(0, ends[1] - 1e-5)) / 1e-5, 1e-4)
+    elif name == "stays":
+        ok = near(fa.stays(lambda x: rule(after(tex[0]))(0, x), 1.0), 1e-5)
+    elif name == "rounds":
+        far = int(re.search(r"most (\d+)", prompt)[1])
+        ok = first(lambda n: far * exact(tex[0]) ** n < exact(tex[1]))
+    elif name == "first":
+        start, at = int(after(tex[1])), int(after(tex[2]))
+        ok = near(start + st.area(lambda x: float(value(after(tex[0]), {"x": x, "y": start})), 0, at, 20))
+    elif name == "dream":
+        n, k = int((re.search(r"x\^(\d)\(", tex[0]) or [0, 1])[1]), int((re.search(r"\)\)?\^(\d)", tex[0]) or [0, 1])[1])
+        ok = near(st.area(lambda u: u ** k * math.exp(-(n + 1) * u), 0, 20, 400), 1e-5)
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(float(value(t)) - float(true)) < 1e-9)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_strict(kind: str, q: dict, asked: dict | None) -> None:
     """A question about slopes and areas with proof, answered again with points close by and thin strips."""
     from . import test_strict_lessons as st
@@ -6428,6 +6585,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("sms-"):
             check_sums(kind, q, asked)
+            continue
+        if kind.startswith("fam-"):
+            check_families(kind, q, asked)
             continue
         if kind.startswith("prf-"):
             check_strict(kind, q, asked)

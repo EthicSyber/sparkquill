@@ -26,6 +26,7 @@ import * as de from './derivatives.js';
 import * as di from './distributions.js';
 import * as dq from './diffeq.js';
 import * as en from './endless.js';
+import * as fm from './families.js';
 import * as fi from './fields.js';
 import * as fl from './flows.js';
 import * as it from './integrals.js';
@@ -3383,6 +3384,17 @@ const RUN = {
   enoughpieces: (e, a, b, h) => explained(sx.enoughPieces(expression(e), expression(a), expression(b), expression(h))),
   cutsum: (e, p, q) => explained(sx.cutSum(expression(e), mx.vector(p), mx.vector(q))),
   popcornsum: (n) => explained(sx.popcornSum(small(n))),
+  pointlimit: (e, places) => explained(fm.pointLimit(expression(e), Array.isArray(places) ? mx.vector(places) : [expression(places)])),
+  supnorm: (...parts) => explained((parts.length === 3 ? fm.supNorm : fm.supDistance)(...parts.map((p) => expression(p)))),
+  distances: (...parts) => explained(fm.distances(...parts.map((p) => expression(p)))),
+  uniformfrom: (...parts) => explained(fm.uniformFrom(...parts.map((p) => expression(p)))),
+  limitareas: (...parts) => explained(fm.limitAreas(...parts.map((p) => expression(p)))),
+  mtest: (...parts) => explained(fm.mTest(...parts.map((p) => expression(p)))),
+  bernstein: (e, n) => explained(fm.bernstein(expression(e), small(n))),
+  contraction: (...parts) => explained(fm.contraction(...parts.map((p) => expression(p)))),
+  picard: (e, a, b, n) => explained(fm.picard(expression(e), expression(a), expression(b), small(n))),
+  seriessolve: (f, s, n) => explained(fm.seriesSolve(mx.vector(f), mx.vector(s), small(n))),
+  blancmange: (x, n = null) => explained(fm.blancmange(expression(x), n && small(n))),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),

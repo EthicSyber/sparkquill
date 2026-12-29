@@ -253,7 +253,7 @@ export function highestAndLowest(e, from, to) {
   const places = [[a, 'end'], ...zeros.map((p) => [p, 'slope 0']), ...corners.map((p) => [p, 'corner']), [b, 'end']]; // prettier-ignore
   const rows = sortBy(places, ([p]) => [sizeOf(p)]).map(([p, what]) => [p, heightAt(e, x, p), what]);
   const sizes = rows.map((r) => sizeOf(r[1]));
-  const near = 1e-9 * max(1, ...sizes.map(abs));
+  const near = 1e-9 * max(1e-6, ...sizes.map(abs));
   const [small, large] = [min(...sizes), max(...sizes)];
   const [isLow, isHigh] = [sizes.map((s) => s - small <= near), sizes.map((s) => large - s <= near)];
   const where = (marks) =>

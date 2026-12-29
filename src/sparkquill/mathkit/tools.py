@@ -31,6 +31,7 @@ from . import diffeq as dq
 from . import distributions as di
 from . import endless as en
 from . import fields as fi
+from . import families as fm
 from . import flows as fl
 from . import gaps as gg
 from . import guesses as gu
@@ -1613,6 +1614,16 @@ def t_darboux(e, low, high=None, pieces=None):
     if pieces is None:
         raise MathSyntaxError("This needs the number of pieces, too.", hint="An example: darboux(x^2, 0, 1, 4).")
     return Answer(*sx.darboux_even(_expr(e), _expr(low), _expr(high), _int(pieces)))
+
+
+def t_supnorm(f, *rest):
+    """One function between two ends, or the distance of two functions."""
+    es_ = [_expr(e) for e in (f, *rest)]
+    return Answer(*(fm.sup_norm if len(es_) == 3 else fm.sup_distance)(*es_))
+
+
+def t_pointlimit(e, places):
+    return Answer(*fm.point_limit(_expr(e), mx.vector(places) if isinstance(places, list) else [_expr(places)]))
 
 
 def t_bisect(e, low, high, times=num(5)):
@@ -4012,6 +4023,17 @@ TOOLS = (
     _t(16, "enoughpieces(function, from, to, error)", "How many pieces bring the upper and the lower sum closer together than the error.", "enoughpieces(x^2, 0, 1, 1/100)", lambda e, a, b, h: Answer(*sx.enough_pieces(_expr(e), _expr(a), _expr(b), _expr(h))), 4),
     _t(16, "cutsum(function, cuts, places)", "A sum of areas with your own cuts, and your own place in each piece.", "cutsum(x^2, [0, 1, 3], [1/2, 2])", lambda e, p, q: Answer(*sx.cut_sum(_expr(e), mx.vector(p), mx.vector(q))), 3),
     _t(16, "popcornsum(pieces)", "The upper sum of Thomae's function from 0 to 1.", "popcornsum(10)", lambda n: Answer(*sx.popcorn_sum(_int(n))), 1),
+    _t(16, "pointlimit(functions, place)", "What a sequence of functions goes to at one place, or at a list of places. The letter n is the number of the function.", "pointlimit(x^n, [0, 1/2, 1])", t_pointlimit, 2),
+    _t(16, "supnorm(function, from, to)", "The largest distance from 0, or between two functions: supnorm(x^2, x, 0, 1).", "supnorm(x^2 - x, 0, 1)", t_supnorm, 3, 4),
+    _t(16, "distances(functions, limit, from, to)", "The largest distance from the limit, for the functions 1, 2, 4, 8, 16 and 32.", "distances(x/(1 + n*x^2), 0, 0, 2)", lambda *a: Answer(*fm.distances(*map(_expr, a))), 4),
+    _t(16, "uniformfrom(functions, limit, from, to, error)", "The first function that is that close to the limit at all places at once.", "uniformfrom(x/(1 + n*x^2), 0, 0, 2, 1/10)", lambda *a: Answer(*fm.uniform_from(*map(_expr, a))), 5),
+    _t(16, "limitareas(functions, limit, from, to)", "The areas under the functions 1, 2, 4, 8, 16 and 32, and the area under their limit.", "limitareas(n*x*(1 - x^2)^n, 0, 0, 1)", lambda *a: Answer(*fm.limit_areas(*map(_expr, a))), 4),
+    _t(16, "mtest(term, from, to)", "A roof of numbers over a series of functions, and whether the roofs add up to a number.", "mtest(x^n/n^2, -1, 1)", lambda *a: Answer(*fm.m_test(*map(_expr, a))), 3),
+    _t(16, "bernstein(function, degree)", "A polynomial from the heights at evenly spaced places from 0 to 1.", "bernstein(x^2, 4)", lambda e, n: Answer(*fm.bernstein(_expr(e), _int(n))), 2),
+    _t(16, "contraction(function, from, to, error)", "How much a function shrinks all distances. With an error, how many rounds are enough.", "contraction(cos(x), 0, 1)", lambda *a: Answer(*fm.contraction(*map(_expr, a))), 3, 4),
+    _t(16, "picard(slope, at, value, rounds)", "The solution of y' = slope, built by integrating again and again.", "picard(y, 0, 1, 4)", lambda e, a, b, n: Answer(*fm.picard(_expr(e), _expr(a), _expr(b), _int(n))), 4),
+    _t(16, "seriessolve(factors, starts, degree)", "The power series of a function from an equation: the highest derivative is a mix of the lower ones.", "seriessolve([-1, 0], [0, 1], 7)", lambda f, s, n: Answer(*fm.series_solve(mx.vector(f), mx.vector(s), _int(n))), 3),
+    _t(16, "blancmange(place, zigzags)", "A sum of endlessly many zigzags: a curve without a gap and without a slope.", "blancmange(1/3)", lambda x, n=None: Answer(*fm.blancmange(_expr(x), None if n is None else _int(n))), 1, 2),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),

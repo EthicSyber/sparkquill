@@ -23891,6 +23891,639 @@ function prfLogSum(rng) {
   return partIs(ask, n, d, near, `${f(bottoms.map((b) => tall(1, b)).join(' + '))}, because the function falls.`);
 }
 
+const FAR_OUT = 'n \\to \\infty';
+const SUM_N = '\\sum';
+const EVEN_ON_01 = [
+  '\\frac{x}{n}',
+  '\\frac{\\sin(nx)}{n}',
+  '\\frac{x^n}{n}',
+  'x^n(1 - x)',
+  '\\sqrt{x + \\frac{1}{n}}',
+  '\\frac{x}{1 + nx^2}',
+  '\\frac{1}{n + x}',
+  '(1 + \\frac{x}{n})^n',
+  'xe^{-nx}',
+];
+const UNEVEN_ON_01 = [
+  'x^n',
+  '\\frac{nx}{1 + n^2x^2}',
+  'nx(1 - x)^n',
+  '\\frac{1}{1 + nx}',
+  'e^{-nx}',
+  'nxe^{-nx}',
+  '\\arctan(nx)',
+  '(1 - x)^n',
+  '\\sqrt[n]{x}',
+  '\\frac{nx}{1 + nx}',
+];
+const ROOFED = [
+  '\\frac{x^n}{n^2}',
+  '\\frac{\\cos(nx)}{2^n}',
+  '\\frac{x^n}{n!}',
+  '\\frac{\\sin(nx)}{n^3}',
+  '\\frac{1}{n^2 + x^2}',
+  '(\\frac{x}{2})^n',
+  '\\frac{nx^n}{3^n}',
+  '\\frac{(-1)^n x^n}{n^4}',
+];
+const ROOFLESS = [
+  '\\frac{x^n}{n}',
+  'x^n',
+  '\\frac{\\cos(nx)}{n}',
+  'nx^n',
+  '\\frac{1}{n + x^2}',
+  '\\frac{x^n}{\\sqrt{n}}',
+  '\\frac{(-1)^n}{n + x^2}',
+  '\\frac{\\cos(x)}{n}',
+];
+const ANALYTIC = ['e^x', '\\sin(x)', '\\cos(3x)', 'x^5 - 2x', 'xe^x', 'e^{-x^2}'];
+const SIDES_345 = [
+  [3, 4, 5],
+  [5, 12, 13],
+  [8, 15, 17],
+  [7, 24, 25],
+  [20, 21, 29],
+  [9, 40, 41],
+];
+const normOf = (inside) => `\\|${inside}\\|`;
+const waveTop = (c, name, inside = 'nx') => `${sizeOne(c)}\\${name}(${inside})`;
+/** The first power of q above a number. */
+function firstAbove(q, most, n = 0) {
+  return q ** n > most ? n : firstAbove(q, most, n + 1);
+}
+
+function famPower(rng) {
+  const [a, b, at1, q] = [rng.int(2, 9), nonzero(rng, -9, 9), rng.int(0, 2) === 0, rng.int(2, 9)];
+  const p = at1 ? q : rng.int(0, q - 1);
+  const right = at1 ? a + b : b;
+  const ask = `What does ${f(`${a}x^n ${nextNumber(b)}`)} go to at ${f(`x = ${frac(p, q)}`)}, for ${f(FAR_OUT)}?`;
+  return numIs(ask, right, [2 * b + a - right, a, 0, a - b], `There, ${f('x^n')} ${at1 ? 'is always 1' : 'goes to 0'}.`);
+}
+
+function famOver(rng) {
+  const [a, b, c, at0] = [rng.int(1, 9), rng.int(1, 9), rng.int(2, 5), rng.int(0, 1) === 1];
+  const p = at0 ? 0 : rng.int(1, 9);
+  const rule = tall(`${poly([a, 0], 'n')}x + ${b * c}`, `nx + ${c}`);
+  const far = `Divide above and below by ${f('n')}. What's left is ${f(tall(a * p, p))}.`;
+  const why = at0 ? `At 0, it's always ${f(tall(b * c, c))}.` : far;
+  const wrong = [at0 ? a : b, a + b, b * c, 0];
+  return numIs(`What does ${f(rule)} go to at ${f(`x = ${p}`)}, for ${f(FAR_OUT)}?`, at0 ? b : a, wrong, why);
+}
+
+function famE(rng) {
+  const [a, p] = [rng.int(1, 9), nonzero(rng, -9, 9)];
+  const x = poly([a, 0]);
+  const ask = `${f(`(1 + ${tall(x, 'n')})^n`)} goes to ${f('e^k')} at ${f(`x = ${p}`)}. What's ${f('k')}?`;
+  return numIs(ask, a * p, [a + p, -a * p, p, a], `The limit is ${f(`e^{${x}}`)}.`);
+}
+
+function famWhere(rng) {
+  const [p, k] = [rng.int(2, 30), rng.int(2, 30)];
+  const ask = `From which ${f('n')} on is ${f(tall('x', 'n'))} below ${f(frac(1, k))} at ${f(`x = ${p}`)}?`;
+  return restIs(ask, p * k + 1, [p * k, k + 1, p + k, p * k - 1], f(`n > ${p} ${DOT} ${k} = ${p * k}`));
+}
+
+function famSlow(rng) {
+  const [q, k] = [rng.int(2, 9), rng.int(10, 5000)];
+  const n = firstAbove(q, k);
+  const ask = `From which ${f('n')} on is ${f('x^n')} below ${f(frac(1, k))} at ${f(`x = ${frac(1, q)}`)}?`;
+  return restIs(ask, n, [n - 1, n + 1, 2 * n, k], `${f(`${q}^{${n}} = ${q ** n}`)} is the first power above ${k}.`);
+}
+
+const famEven = oneOf(
+  `Which sequence converges uniformly on ${f('[0, 1]')}?`,
+  EVEN_ON_01,
+  UNEVEN_ON_01,
+  "Its largest distance from the limit goes to 0. For the others, it doesn't.",
+);
+const famUneven = oneOf(
+  `Which sequence converges at each place of ${f('[0, 1]')}, but not uniformly?`,
+  UNEVEN_ON_01,
+  EVEN_ON_01,
+  "For every n, there's a place where it's far away from its limit.",
+);
+
+function famFrom(rng) {
+  const [b, c, k] = [rng.int(2, 20), rng.int(1, 6), rng.int(2, 20)];
+  const right = b * c * k + 1;
+  const rule = tall(poly([c, 0]), 'n');
+  const ask = `From which ${f('n')} on is ${f(rule)} below ${f(frac(1, k))} at all places of ${f(`[0, ${b}]`)} at once?`;
+  const why = `The worst place is ${f(String(b))}: ${f(`n > ${b * c} ${DOT} ${k} = ${b * c * k}`)}`;
+  return restIs(ask, right, [right - 1, c > 1 ? b * k + 1 : b * k - 1, k + 1, c * k + 1], why);
+}
+
+function famWave(rng) {
+  const [c, k, name] = [rng.int(1, 12), rng.int(2, 30), rng.pick(['sin', 'cos'])];
+  const rule = tall(waveTop(c, name), 'n');
+  const ask = `From which ${f('n')} on is the size of ${f(rule)} below ${f(frac(1, k))} on the whole line, for sure?`;
+  const why = `The size is at most ${f(tall(c, 'n'))}, wherever you are.`;
+  return restIs(ask, c * k + 1, [c * k, c > 1 ? k + 1 : k - 1, c + k, 2 * c * k], why);
+}
+
+function famLine(rng) {
+  const [a, b, low] = [nonzero(rng, -9, 9), rng.int(-20, 20), rng.int(-6, 3)];
+  const high = low + rng.int(1, 6);
+  const [first, last] = [a * low + b + 0, a * high + b + 0];
+  const [large, small] = [Math.max(abs(first), abs(last)), Math.min(abs(first), abs(last))];
+  const ask = `What's the size ${f(normOf('f'))} of ${f(`f(x) = ${poly([a, b])}`)} on ${f(`[${low}, ${high}]`)}?`;
+  const why = `At the ends, the values are ${f(String(first))} and ${f(String(last))}. Take the larger size.`;
+  return restIs(ask, large, [small, abs(b), abs(first - last), large + 1], why);
+}
+
+function famApart(rng) {
+  const k = rng.int(1, 20);
+  const near = [
+    [k, 2],
+    [k * k, 2],
+    [k, 4],
+    [k * k, 1],
+  ];
+  const ask = `How far apart are ${f('x^2')} and ${f(poly([k, 0]))} on ${f(`[0, ${k}]`)} at the worst place?`;
+  return partIs(ask, k * k, 4, near, `The worst place is in the middle, at ${f(frac(k, 2))}.`);
+}
+
+function famTop(rng) {
+  const [k, a, place] = [rng.int(2, 15), rng.int(1, 9), rng.int(0, 1) === 1];
+  const square = k * k;
+  const rule = f(tall(poly([a, 0]), `1 + ${square}x^2`));
+  const why = `The slope is 0 where ${f(`${square}x^2 = 1`)}, and there, the bottom is 2.`;
+  if (place) {
+    const near = [[1, square], [1, 2 * k], [k, 1], a > 1 ? [a, k] : [2, k]];
+    return partIs(`At which positive ${f('x')} is ${rule} largest?`, 1, k, near, why);
+  }
+  const near = [
+    [a, k],
+    [a, square],
+    [1, k],
+    [a, 2 * square],
+  ];
+  return partIs(`What's the largest value of ${rule}?`, a, 2 * k, near, why);
+}
+
+function famBump(rng) {
+  const [a, n] = [rng.int(1, 15), rng.int(2, 40)];
+  const rule = tall(`${sizeOne(a)}nx`, '1 + n^2x^2');
+  const near = [
+    [a, n],
+    [a, 1],
+    [a, 2 * n],
+    [a, 4],
+  ];
+  const why = `The top is at ${f(tall(1, 'n'))}, and its height is the same for every ${f('n')}.`;
+  return partIs(`What's the largest value of ${f(rule)} on ${f('[0, 1]')}, for ${f(`n = ${n}`)}?`, a, 2, near, why);
+}
+
+function famDetour(rng) {
+  const [a, b, most] = [rng.int(1, 30), rng.int(1, 30), rng.int(0, 1) === 1];
+  const given = `${f(`${normOf('f')} = ${a}`)} and ${f(`${normOf('g')} = ${b}`)}`;
+  const ask = `${given}. What's the ${most ? 'largest' : 'smallest'} size that ${f('f + g')} can have?`;
+  const why = most
+    ? "Detours don't help: the size of a sum is at most the sum of the sizes."
+    : "The larger one can't be canceled by more than the size of the smaller one.";
+  return restIs(ask, most ? a + b : abs(a - b), [a + b, abs(a - b), Math.max(a, b), Math.min(a, b)], why);
+}
+
+function famFarPower(rng) {
+  const [q, n] = [rng.int(2, 6), rng.int(2, 4)];
+  const p = rng.int(1, q - 1);
+  const near = [
+    [p, q],
+    [p * n, q * n + 1],
+    [p, q ** n],
+    [1, n],
+  ];
+  const ask = `How far is ${f(`x^${n}`)} from 0 on ${f(`[0, ${frac(p, q)}]`)} at the worst place?`;
+  return partIs(ask, p ** n, q ** n, near, `The worst place is at the right end: ${f(`(${frac(p, q)})^${n}`)}`);
+}
+
+function famArea(rng) {
+  const [a, b, c] = [2 * rng.int(1, 6), rng.int(1, 9), rng.int(1, 6)];
+  const [right, line] = [(a * c * c) / 2, poly([a, 0])];
+  const whole = integralTex(0, c, `(${line} + ${tall(b, 'n')})`);
+  const why = `It converges uniformly to ${f(line)}, so take the area under that.`;
+  return restIs(`What does ${f(whole)} go to, for ${f(FAR_OUT)}?`, right, [right + b, right + b * c, a * c, 2 * right], why);
+}
+
+function famBlock(rng) {
+  const [a, b] = [rng.int(1, 12), rng.int(1, 9)];
+  const [height, wide] = [poly([a, 0], 'n'), tall(b, 'n')];
+  const start = `${f('f_n')} is ${f(height)} from 0 to ${f(wide)}, and 0 after that.`;
+  const why = `Each area is ${f(`${height} ${DOT} ${wide} = ${a * b}`)}, though the limit is 0 at every ${f('x > 0')}.`;
+  return restIs(`${start} What do its areas over ${f(`[0, ${b}]`)} go to?`, a * b, [0, a, b, a + b], why);
+}
+
+function famOff(rng) {
+  const [low, w, k] = [rng.int(-9, 9), rng.int(1, 12), rng.int(2, 100)];
+  const given = `${f(`${normOf('f_n - f')} = ${frac(1, k)}`)} on ${f(`[${low}, ${low + w}]`)}`;
+  const near = [
+    [1, k],
+    [low + w, k],
+    [w, 2 * k],
+    [1, w * k],
+  ];
+  return partIs(`${given}. How far off is the integral of ${f('f_n')} at most?`, w, k, near, 'Width times largest distance.');
+}
+
+function famSlopes(rng) {
+  const [a, b, c] = [2 * nonzero(rng, -5, 5), rng.int(-9, 9), rng.int(1, 5)];
+  const right = b + (a * c * c) / 2;
+  const given = `${f(`f_n'(x) \\to ${poly([a, 0])}`)} uniformly on ${f(`[0, ${c}]`)}, and ${f(`f_n(0) \\to ${b}`)}`;
+  const wrong = [a * c + b, right - b, right - 2 * b, a * c, b];
+  return numIs(`${given}. What does ${f(`f_n(${c})`)} go to?`, right, wrong, `The limit is ${f(poly([a / 2, 0, b]))}.`);
+}
+
+function famCorner(rng) {
+  const [k, a] = [rng.int(2, 15), rng.int(1, 6)];
+  const n = k * k;
+  const near = [
+    [a, n],
+    [a * a, n],
+    [1, 2 * k],
+    [a * a, k],
+  ];
+  const rule = `\\sqrt{x^2 + ${tall(a * a, 'n')}}`;
+  const why = `The worst place is 0: ${f(`\\sqrt{${tall(a * a, n)}} = ${frac(a, k)}`)}`;
+  return partIs(`How far is ${f(rule)} from ${f('|x|')} at the worst place, for ${f(`n = ${n}`)}?`, a, k, near, why);
+}
+
+function famSteep(rng) {
+  const [c, n] = [rng.int(1, 9), rng.int(2, 20)];
+  const rule = tall(waveTop(c, 'sin', 'n^2x'), 'n');
+  const ask = `${f(`f_n(x) = ${rule}`)} goes to 0 uniformly. What's the slope of ${f(`f_{${n}}`)} at 0?`;
+  return restIs(ask, c * n, [c, 0, n * n, c * n * n, n], `The slope at 0 is ${f(tall(c * n * n, n))}.`);
+}
+
+function famRoof(rng) {
+  const [c, p, n, name] = [rng.int(1, 9), rng.int(1, 3), rng.int(2, 9), rng.pick(['sin', 'cos'])];
+  const term = tall(waveTop(1, name, `${poly([c, 0], 'n')}x`), p === 1 ? 'n' : `n^${p}`);
+  const near = [
+    [c, n ** p],
+    [1, n],
+    [1, n ** (p + 1)],
+    [1, 2 * n ** p],
+  ];
+  const ask = `What's the lowest roof ${f('M_n')} over ${f(term)} on the whole line, for ${f(`n = ${n}`)}?`;
+  return partIs(ask, 1, n ** p, near, 'A wave has the size 1 at its tops.');
+}
+
+function famRoofPower(rng) {
+  const [r, n, p] = [rng.int(1, 4), rng.int(2, 4), rng.int(1, 2)];
+  const [top, low] = [r ** n, n ** p];
+  const near = [
+    [r, low],
+    [top, 1],
+    [top, low + 1],
+    [r * n, low],
+  ];
+  const rule = tall('x^n', p === 1 ? 'n' : 'n^2');
+  const ask = `What's the lowest roof ${f('M_n')} over ${f(rule)} on ${f(`[-${r}, ${r}]`)}, for ${f(`n = ${n}`)}?`;
+  return partIs(ask, top, low, near, `The size is largest at the ends: ${f(tall(`${r}^${n}`, low))}.`);
+}
+
+function famTest(rng) {
+  const works = rng.int(0, 1) === 1;
+  const [good, bad] = works ? [ROOFED, ROOFLESS] : [ROOFLESS, ROOFED];
+  const why = works ? 'Its roofs add up to a number.' : 'Even its lowest roofs grow without end when you add them.';
+  const start = `You add up terms like these on ${f('[-1, 1]')}, for all ${f('n')} from 1 on.`;
+  return oneOf(`${start} Where does the M-test ${works ? 'work' : 'fail'}?`, good, bad, why)(rng);
+}
+
+function famEnough(rng) {
+  const [a, k] = [rng.int(1, 12), rng.int(2, 40)];
+  const [term, rest, right] = [tall(waveTop(a, 'sin'), 'n^2'), tall(a, 'N'), a * k];
+  const start = `After ${f('N')} terms of ${f(`${SUM_N} ${term}`)}, the rest is below ${f(rest)} everywhere.`;
+  const why = `${f(`${rest} ${LE} ${frac(1, k)}`)} is true from ${f(`N = ${right}`)} on.`;
+  const wrong = [k, a + k, div(right, 2), 2 * right];
+  return restIs(`${start} From which ${f('N')} on does that promise less than ${f(frac(1, k))}?`, right, wrong, why);
+}
+
+function famRadius(rng) {
+  const [a, b, p] = [rng.int(1, 9), rng.int(1, 9), rng.int(0, 3)];
+  const power = ['', `n ${DOT} `, `n^2 ${DOT} `, `n^3 ${DOT} `][p];
+  const size = a % b ? `(${frac(a, b)})^n` : `${a / b}^n`;
+  const near = [
+    [a, b],
+    [1, 1],
+    [b, a + 1],
+    [b * b, a * a],
+    [p + 1, a],
+  ];
+  const why = `The ${f('n')}-th roots go to ${f(frac(a, b))}, and the radius is one over that.`;
+  return partIs(`What's the radius of ${f(`${SUM_N} ${power}${size} x^n`)}?`, b, a, near, why);
+}
+
+function famEvenPowers(rng) {
+  const [a, up] = [rng.int(2, 12), rng.int(0, 1) === 1];
+  const square = a * a;
+  if (up) {
+    const near = [
+      [1, square],
+      [a, 1],
+      [square, 1],
+      [2, a],
+    ];
+    const why = `${f(`${square}x^2 < 1`)} means ${f(`|x| < ${frac(1, a)}`)}.`;
+    return partIs(`What's the radius of ${f(`${SUM_N} ${square}^n x^{2n}`)}?`, 1, a, near, why);
+  }
+  const near = [
+    [square, 1],
+    [1, a],
+    [2 * a, 1],
+    [square, 2],
+  ];
+  const why = `${f(`${tall('x^2', square)} < 1`)} means ${f(`|x| < ${a}`)}.`;
+  return partIs(`What's the radius of ${f(`${SUM_N} ${tall('x^{2n}', `${square}^n`)}`)}?`, a, 1, near, why);
+}
+
+function famScaled(rng) {
+  const [r, k, down] = [rng.int(2, 30), rng.int(2, 9), rng.int(0, 1) === 1];
+  const x = down ? tall('x', k) : `${k}x`;
+  const [n, d] = down ? [r * k, 1] : [r, k];
+  const near = [[r, 1], down ? [r, k] : [r * k, 1], [r + k, 1], [k, r]];
+  const ask = `${f(`${SUM_N} a_n x^n`)} has the radius ${r}. What's the radius of ${f(`${SUM_N} a_n (${x})^n`)}?`;
+  return partIs(ask, n, d, near, f(`|${x}| < ${r}`));
+}
+
+function famSure(rng) {
+  const [c, below] = [rng.int(2, 30), rng.int(0, 1) === 1];
+  const at = below ? -c : c;
+  const start = `A power series ${f(`${SUM_N} a_n x^n`)} converges at ${f(`x = ${at}`)}.`;
+  const why = `At all places with ${f(`|x| < ${c}`)}, and at ${f(String(at))} itself.`;
+  return restIs(`${start} At how many whole numbers does it converge for sure?`, 2 * c, [2 * c - 1, 2 * c + 1, c, c + 1], why);
+}
+
+function famSum(rng) {
+  const [q0, less] = [rng.int(2, 9), rng.int(0, 1) === 1];
+  const [p, q] = lowest(rng.int(1, q0 - 1), q0);
+  const [x, square] = [frac(p, q), (q - p) ** 2];
+  const [n, other] = less ? [q * q, p * q] : [p * q, q * q];
+  const near = [
+    [other, square],
+    [q, q - p],
+    [p, q - p],
+    [p * p, square],
+  ];
+  const ask = `What's ${f(`${SUM_N}_{n = 1}^{\\infty} n (${x})^{${less ? 'n - 1' : 'n'}}`)}?`;
+  return partIs(ask, n, square, near, `It's ${f(tall(less ? 1 : 'x', '(1 - x)^2'))} at ${f(`x = ${x}`)}.`);
+}
+
+function famFactor(rng) {
+  const [k, v, back] = [rng.int(2, 5), nonzero(rng, -12, 12), rng.int(0, 1) === 1];
+  const [fact, x, at0] = [factorial(k), f(`x^${k}`), `f^{(${k})}(0)`];
+  if (back) {
+    const wrong = [v, v * k, -v * fact, (v * fact) / k];
+    const ask = `In a power series, the factor of ${x} is ${f(String(v))}. What's ${f(at0)}?`;
+    return numIs(ask, v * fact, wrong, `Multiply by ${f(`${k}! = ${fact}`)}.`);
+  }
+  const near = [
+    [v, k],
+    [v, 1],
+    [-v, fact],
+    [v * fact, 1],
+    [v, fact / k],
+  ];
+  const ask = `${f(`${at0} = ${v}`)}. What's the factor of ${x} in the Taylor series at 0?`;
+  return partIs(ask, v, fact, near, `Divide by ${f(`${k}! = ${fact}`)}.`);
+}
+
+function famDown(rng) {
+  const [k, v, up] = [rng.int(1, 9), nonzero(rng, -9, 9), rng.int(0, 1) === 1];
+  const [low, high, next] = [k === 1 ? 'x' : `x^{${k}}`, `x^{${k + 1}}`, k + 1];
+  if (up) {
+    const ask = `The factor of ${f(high)} in ${f('f')} is ${f(String(v))}. What's the factor of ${f(low)} in ${f("f'")}?`;
+    return numIs(ask, v * next, [v * k, v, v + next, -v * next], `The derivative of ${f(high)} is ${f(`${next}${low}`)}.`);
+  }
+  const near = [
+    [v, k],
+    [v * next, 1],
+    [v, 1],
+    [-v, next],
+  ];
+  const start = `You integrate a power series ${f('f')} term by term. The factor of ${f(low)} in ${f('f')} is ${f(String(v))}.`;
+  return partIs(`${start} What's the factor of ${f(high)} in the new series?`, v, next, near, `Divide by the new exponent, ${next}.`);
+}
+
+function famLaw(rng) {
+  const [p, q, shape] = [rng.int(2, 12), rng.int(2, 12), rng.int(0, 2)];
+  const start = `For the exponential series, ${f(`E(a) = ${p}`)} and ${f(`E(b) = ${q}`)}.`;
+  if (shape === 0) {
+    const near = [
+      [p + q, 1],
+      [p, q],
+      [1, p * q],
+      [p * q + 1, 1],
+    ];
+    return partIs(`${start} What's ${f('E(a + b)')}?`, p * q, 1, near, f(`${p} ${DOT} ${q}`));
+  }
+  if (shape === 1) {
+    const near = [
+      [p - q, 1],
+      [q, p],
+      [p * q, 1],
+      [-p, q],
+    ];
+    return partIs(`${start} What's ${f('E(a - b)')}?`, p, q, near, f(`E(-b) = ${frac(1, q)}`));
+  }
+  const near = [
+    [2 * p, q],
+    [2 * p - q, 1],
+    [p * p * q, 1],
+    [p, q],
+  ];
+  return partIs(`${start} What's ${f('E(2a - b)')}?`, p * p, q, near, f(`${p}^2 : ${q}`));
+}
+
+function famGrow(rng) {
+  const [k, c, m] = [nonzero(rng, -4, 4), rng.int(1, 6), rng.int(2, 3)];
+  const [fact, top] = [factorial(m), c * k ** m];
+  const near = [[c * k, fact], c > 1 ? [k ** m, fact] : [k ** m, 1], [top, m + 2], [top, 1], [-top, fact]];
+  const given = `${f(`f' = ${poly([k, 0], 'f')}`)} and ${f(`f(0) = ${c}`)}`;
+  const why = `Each derivative at 0 is ${f(String(k))} times the one before. Divide by ${f(`${m}! = ${fact}`)}.`;
+  return partIs(`${given}. What's the factor of ${f(`x^${m}`)} in the series of ${f('f')}?`, top, fact, near, why);
+}
+
+function famAtLn(rng) {
+  const [c, k] = [nonzero(rng, -9, 9), rng.int(2, 12)];
+  const log = `\\ln(${k})`;
+  const start = `${f("f' = f")} everywhere, and ${f(`f(0) = ${c}`)}.`;
+  const why = `${f(`f(x) = ${poly([c, 0]).slice(0, -1)}e^x`)}, and ${f(`e^{${log}} = ${k}`)}.`;
+  return numIs(`${start} What's ${f(`f(${log})`)}?`, c * k, [c + k, k, c, -c * k], why);
+}
+
+function famOther(rng) {
+  const [sides, swap, shape] = [rng.pick(SIDES_345), rng.int(0, 1) === 1, rng.int(0, 2)];
+  const [s, t, c] = swap ? [sides[1], sides[0], sides[2]] : sides;
+  const start = `${f(`S(a) = ${frac(s, c)}`)}, and ${f('a')} is between 0 and ${f(tall(PI, 2))}.`;
+  if (shape === 0) {
+    const near = [
+      [s, c],
+      [c - s, c],
+      [c, t],
+      [-t, c],
+    ];
+    return partIs(`${start} What's ${f('C(a)')}?`, t, c, near, f('S(a)^2 + C(a)^2 = 1'));
+  }
+  const [square, gap, twice] = [c * c, t * t - s * s, 2 * s * t];
+  if (shape === 1) {
+    const near = [
+      [2 * s, c],
+      [s * t, square],
+      [2 * s * s, square],
+      [gap, square],
+    ];
+    const why = `${f('S(2a) = 2S(a)C(a)')}, and ${f(`C(a) = ${frac(t, c)}`)}.`;
+    return partIs(`${start} What's ${f('S(2a)')}?`, twice, square, near, why);
+  }
+  const near = [
+    [-gap, square],
+    [2 * t, c],
+    [twice, square],
+    [t - s, c],
+  ];
+  return partIs(`${start} What's ${f('C(2a)')}?`, gap, square, near, f('C(2a) = C(a)^2 - S(a)^2'));
+}
+
+function famMix(rng) {
+  const [a, b, turn] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(0, 3)];
+  const at = [tall(PI, 2), PI, tall(`3${PI}`, 2), `2${PI}`][turn];
+  const right = [b, -a, -b, a][turn];
+  const given = `${f("f'' = -f")}, ${f(`f(0) = ${a}`)} and ${f(`f'(0) = ${b}`)}`;
+  const why = `It's ${f('aC(x) + bS(x)')} with ${f(`a = ${a}`)} and ${f(`b = ${b}`)}.`;
+  return numIs(`${given}. What's ${f(`f(${at})`)}?`, right, [a, b, -a, -b, a + b, 0], why);
+}
+
+function famWaves(rng) {
+  const [m, k] = [rng.int(1, 4), rng.int(2, 5)];
+  const [name, sign, fact] = [k % 2 ? 'S' : 'C', k > 3 ? 1 : -1, factorial(k)];
+  const top = sign * m ** k;
+  const near = [[-top, fact], m > 1 ? [sign * m, fact] : [1, k], [top, k], [top, 1]];
+  const why = `The factor of ${f(`u^${k}`)} in ${f(`${name}(u)`)} is ${f(frac(sign, fact))}, with ${f(`u = ${poly([m, 0])}`)}.`;
+  return partIs(`What's the factor of ${f(`x^${k}`)} in the series of ${f(`${name}(${poly([m, 0])})`)}?`, top, fact, near, why);
+}
+
+function famFlat(rng) {
+  const [n, p, wrong] = [rng.int(1, 30), rng.pick([2, 4, 6]), rng.shuffled(ANALYTIC).slice(0, 3).map(f)];
+  return {
+    prompt: "Which of these functions isn't equal to its Taylor series around 0? (If there's a hole at 0, fill it.)",
+    right: f(`${sizeOne(n)}e^{-1/x^${p}}`),
+    wrong,
+    why: "All its derivatives at 0 are 0, so its Taylor series is 0. But the function isn't.",
+  };
+}
+
+/** The height of the blancmange curve at p/q, as a fraction. */
+function puddingHeight(p, q) {
+  const seen = new Map();
+  let [r, k, sum] = [p % q, 0, 0]; // sum counts parts of 1/(q*2^k)
+  while (!seen.has(r)) {
+    seen.set(r, [k, sum]);
+    sum = 2 * sum + 2 * Math.min(r, q - r);
+    [r, k] = [(2 * r) % q, k + 1];
+  }
+  if (r === 0) return [sum, q * 2 ** k];
+  const [first, before] = seen.get(r);
+  const times = 2 ** (k - first);
+  // one round adds "block", and then everything repeats, "times" times smaller
+  const block = sum - before * times;
+  return [before * (times - 1) + block, q * 2 ** first * (times - 1)];
+}
+
+function famPudding(rng) {
+  const q = rng.pick([2, 3, 4, 5, 6, 7, 8, 12, 16]);
+  const p = rng.int(1, q - 1);
+  const [n, d] = lowest(...puddingHeight(p, q));
+  const [a, b] = lowest(p, q);
+  const near = [
+    [Math.min(a, b - a), b],
+    [2 * n, d],
+    [1, 2],
+    [2, 3],
+    [n + 1, d],
+  ];
+  const places = f([a, 2 * a, 4 * a].map((top) => frac(top, b)).join(', '));
+  const why = `How far are ${places} and so on from the nearest whole number? Divide these by 1, 2, 4 and so on, and add up.`;
+  return partIs(`What's the height of the blancmange curve at ${f(`x = ${frac(p, q)}`)}?`, n, d, near, why);
+}
+
+function famRestZigzag(rng) {
+  const n = rng.int(1, 9);
+  const near = [
+    [1, 2 ** (n + 1)],
+    [1, 2 ** (n - 1)],
+    [1, 2 * n + 1],
+    [1, n + 2],
+  ];
+  const taken = n === 1 ? 'the largest zigzag' : `the first ${n} zigzags`;
+  const tops = f(`${frac(1, 2 ** (n + 1))}, ${frac(1, 2 ** (n + 2))}`);
+  const why = `The heights of the others are ${tops} and so on, and that adds up to ${f(frac(1, 2 ** n))}.`;
+  return partIs(`You only take ${taken} of the blancmange curve. How far off are you at most?`, 1, 2 ** n, near, why);
+}
+
+function famCoins(rng) {
+  const [n, q] = [rng.int(2, 12), rng.int(2, 5)];
+  const p = rng.int(1, q - 1);
+  const [top, low] = [p * p * n + p * (q - p), q * q * n];
+  const near = [
+    [p * p, q * q],
+    [p * (q - p), low],
+    [p, q],
+    [top + 1, low],
+  ];
+  const ask = `${f('B_n')} is Bernstein's polynomial for ${f('x^2')}. What's ${f(`B_{${n}}(${frac(p, q)})`)}?`;
+  return partIs(ask, top, low, near, f(`B_n(x) = x^2 + ${tall('x(1 - x)', 'n')}`));
+}
+
+function famCoinsOff(rng) {
+  const m = rng.int(1, 100);
+  const start = `${f('B_n')} is Bernstein's polynomial for ${f('x^2')}.`;
+  const ask = `${start} What's the smallest ${f('n')} that keeps it at most ${f(frac(1, 4 * m))} away on all of ${f('[0, 1]')}?`;
+  return restIs(ask, m, [4 * m, 2 * m, m + 1, 2], `The largest distance is ${f(tall(1, '4n'))}, at ${f(frac(1, 2))}.`);
+}
+
+function famShrink(rng) {
+  const [k, b, m] = [rng.int(3, 20), rng.int(1, 5), rng.int(1, 9)];
+  const near = [[b, k], [b * b, k], [1, k], b > 1 ? [2, k] : [3, k]];
+  const rule = f(`g(x) = ${tall('x^2', k)} + ${m}`);
+  const ask = `What's the smallest ${f('q')} with ${f(`|g(u) - g(v)| ${LE} q|u - v|`)} on ${f(`[0, ${b}]`)}, for ${rule}?`;
+  return partIs(ask, 2 * b, k, near, `The steepest place is at ${f(String(b))}, and the slope is ${f(tall('2x', k))}.`);
+}
+
+function famStays(rng) {
+  const [k, m, down] = [rng.int(2, 9), nonzero(rng, -9, 9), rng.int(0, 1) === 1];
+  const [c, right] = [down ? m * (k + 1) : m * (k - 1), m * k];
+  const rule = `${down ? '-' : ''}${tall('x', k)} ${nextNumber(c)}`;
+  const why = `There, ${f('g(x)')} and ${f('x')} are the same: ${f(`x = ${right}`)}.`;
+  return numIs(`Which point stays, if you use ${f(`g(x) = ${rule}`)} again and again?`, right, [c, c * k, m, -right], why);
+}
+
+function famRounds(rng) {
+  const [q, w, k] = [rng.int(2, 5), rng.int(1, 20), rng.int(5, 1000)];
+  const n = firstAbove(q, w * k);
+  const start = `A map shrinks all distances to ${f(frac(1, q))} or less. You start at most ${w} away from the point that stays.`;
+  const why = `${f(`${w} ${DOT} ${k} = ${w * k}`)}, and ${f(`${q}^{${n}} = ${q ** n}`)} is the first power above that.`;
+  const ask = `${start} After how many rounds are you less than ${f(frac(1, k))} away for sure, at the earliest?`;
+  return restIs(ask, n, [n - 1, n + 1, n + 3, 2 * n], why);
+}
+
+function famFirst(rng) {
+  const [a, b, c, p] = [2 * rng.int(0, 4), nonzero(rng, -5, 5), nonzero(rng, -6, 6), rng.int(1, 3)];
+  const right = c + (a * p * p) / 2 + b * c * p;
+  const rule = a ? `${poly([a, 0])} ${b < 0 ? '-' : '+'} ${poly([abs(b), 0], 'y')}` : poly([b, 0], 'y');
+  const ask = `${f(`y' = ${rule}`)} with ${f(`y(0) = ${c}`)}. What's Picard's first round at ${f(`x = ${p}`)}?`;
+  const steps = `Put ${f(`y = ${c}`)} into the slope, integrate from 0, and add ${f(String(c))}.`;
+  const why = `${steps} That gives ${f(poly([a / 2, b * c, c]))}.`;
+  return numIs(ask, right, [right - c, c, b * c, c + b * c, right + b], why);
+}
+
+function famDream(rng) {
+  const [n, k] = [rng.int(1, 5), rng.int(1, 3)];
+  const inside = `${n === 1 ? 'x' : `x^${n}`}(-\\ln(x))${k === 1 ? '' : `^${k}`}`;
+  const [fact, bottom] = [factorial(k), (n + 1) ** (k + 1)];
+  const near = [k > 1 ? [1, bottom] : [1, n + 1], [fact, (n + 1) ** k], [fact, n ** (k + 1)], [k, n + 2]];
+  const why = `Integrate by parts, once for each logarithm: ${f(tall(`${k}!`, `${n + 1}^${k + 1}`))}`;
+  return partIs(`What's ${f(integralTex(0, 1, inside))}?`, fact, bottom, near, why);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -25994,6 +26627,54 @@ export const KINDS = Object.freeze({
   'prf-growing': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'entry', prfGrowing),
   'prf-growing-chain': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'intermediate', prfGrowingChain),
   'prf-two-values': kind('slopes-and-areas-with-proof', 'Areas and slopes', 'entry', prfTwoValues),
+  'fam-power': kind('sequences-of-functions', 'Point by point', 'entry', famPower),
+  'fam-over': kind('sequences-of-functions', 'Point by point', 'intermediate', famOver),
+  'fam-e': kind('sequences-of-functions', 'Point by point', 'entry', famE),
+  'fam-where': kind('sequences-of-functions', 'Point by point', 'entry', famWhere),
+  'fam-slow': kind('sequences-of-functions', 'Point by point', 'entry', famSlow),
+  'fam-even': kind('sequences-of-functions', 'Everywhere at once', 'intermediate', famEven, false),
+  'fam-uneven': kind('sequences-of-functions', 'Everywhere at once', 'intermediate', famUneven, false),
+  'fam-from': kind('sequences-of-functions', 'Everywhere at once', 'entry', famFrom),
+  'fam-wave': kind('sequences-of-functions', 'Everywhere at once', 'entry', famWave),
+  'fam-line': kind('sequences-of-functions', 'The largest distance', 'entry', famLine),
+  'fam-apart': kind('sequences-of-functions', 'The largest distance', 'intermediate', famApart),
+  'fam-top': kind('sequences-of-functions', 'The largest distance', 'intermediate', famTop),
+  'fam-bump': kind('sequences-of-functions', 'The largest distance', 'intermediate', famBump),
+  'fam-detour': kind('sequences-of-functions', 'The largest distance', 'entry', famDetour),
+  'fam-far-power': kind('sequences-of-functions', 'The largest distance', 'entry', famFarPower),
+  'fam-area': kind('sequences-of-functions', 'First the limit or the area', 'entry', famArea),
+  'fam-block': kind('sequences-of-functions', 'First the limit or the area', 'entry', famBlock),
+  'fam-off': kind('sequences-of-functions', 'First the limit or the area', 'entry', famOff),
+  'fam-slopes': kind('sequences-of-functions', 'First the limit or the area', 'intermediate', famSlopes),
+  'fam-corner': kind('sequences-of-functions', 'First the limit or the area', 'intermediate', famCorner),
+  'fam-steep': kind('sequences-of-functions', 'First the limit or the area', 'intermediate', famSteep),
+  'fam-roof': kind('sequences-of-functions', 'Roofs', 'entry', famRoof),
+  'fam-roof-power': kind('sequences-of-functions', 'Roofs', 'entry', famRoofPower),
+  'fam-test': kind('sequences-of-functions', 'Roofs', 'intermediate', famTest, false),
+  'fam-enough': kind('sequences-of-functions', 'Roofs', 'entry', famEnough),
+  'fam-radius': kind('sequences-of-functions', 'Power series', 'entry', famRadius),
+  'fam-even-powers': kind('sequences-of-functions', 'Power series', 'intermediate', famEvenPowers),
+  'fam-scaled': kind('sequences-of-functions', 'Power series', 'intermediate', famScaled),
+  'fam-sure': kind('sequences-of-functions', 'Power series', 'entry', famSure),
+  'fam-sum': kind('sequences-of-functions', 'Power series', 'advanced', famSum),
+  'fam-factor': kind('sequences-of-functions', 'Power series', 'entry', famFactor),
+  'fam-down': kind('sequences-of-functions', 'Power series', 'entry', famDown),
+  'fam-law': kind('sequences-of-functions', 'Exponential and waves', 'entry', famLaw),
+  'fam-grow': kind('sequences-of-functions', 'Exponential and waves', 'intermediate', famGrow),
+  'fam-at-ln': kind('sequences-of-functions', 'Exponential and waves', 'entry', famAtLn),
+  'fam-other': kind('sequences-of-functions', 'Exponential and waves', 'intermediate', famOther),
+  'fam-mix': kind('sequences-of-functions', 'Exponential and waves', 'intermediate', famMix),
+  'fam-waves': kind('sequences-of-functions', 'Exponential and waves', 'intermediate', famWaves),
+  'fam-flat': kind('sequences-of-functions', 'Exponential and waves', 'intermediate', famFlat, false),
+  'fam-pudding': kind('sequences-of-functions', 'Strange and strong', 'advanced', famPudding),
+  'fam-rest-zigzag': kind('sequences-of-functions', 'Strange and strong', 'entry', famRestZigzag),
+  'fam-coins': kind('sequences-of-functions', 'Strange and strong', 'intermediate', famCoins),
+  'fam-coins-off': kind('sequences-of-functions', 'Strange and strong', 'intermediate', famCoinsOff),
+  'fam-shrink': kind('sequences-of-functions', 'Strange and strong', 'intermediate', famShrink),
+  'fam-stays': kind('sequences-of-functions', 'Strange and strong', 'entry', famStays),
+  'fam-rounds': kind('sequences-of-functions', 'Strange and strong', 'entry', famRounds),
+  'fam-first': kind('sequences-of-functions', 'Strange and strong', 'intermediate', famFirst),
+  'fam-dream': kind('sequences-of-functions', 'Strange and strong', 'advanced', famDream),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

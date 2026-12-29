@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.96.0] - 2026-12-29
+
+### Added
+
+- **Real analysis, unit 5: sequences of functions.** 16 lessons, RA64 to RA79: point by point, everywhere at once, the largest distance, gaps can't appear, first the limit or the area, limits and slopes, a roof of numbers, how far a power series reaches, power series are smooth, the exponential from nothing, waves without triangles, flat but not zero, no slope anywhere, polynomials get everywhere, every start has a future, and why calculus works. The track is complete: 80 lessons, from the holes between the fractions to the solutions of differential equations, and every theorem comes with its proof.
+- **Sequences of Functions**, a deck of 64 questions with typed answers, 64 more questions in the lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless sequences of functions**: 48 kinds of questions with new numbers on every run, on the site and with `sparkquill generate sequences-of-functions`.
+- **Eleven math tools for sequences of functions**: `pointlimit` finds limits place by place, `supnorm`, `distances` and `uniformfrom` measure how far apart functions are, `limitareas` compares areas, `mtest` looks for a roof over each term, `seriessolve` finds a power series from an equation, `blancmange` works out heights of a curve without a slope anywhere, `bernstein` copies a curve with a polynomial, `contraction` counts the rounds to a point that stays, and `picard` builds the solution of a differential equation.
+
+### Fixed
+
+- `extremes` and the tools built on it compare very small values correctly, such as those of x^32 between 0 and 1/2.
+
 ## [2.95.0] - 2026-12-29
 
 ### Added
@@ -3367,7 +3380,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.95.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.96.0...HEAD
+[2.96.0]: https://github.com/EthicSyber/sparkquill/compare/v2.95.0...v2.96.0
 [2.95.0]: https://github.com/EthicSyber/sparkquill/compare/v2.94.0...v2.95.0
 [2.94.0]: https://github.com/EthicSyber/sparkquill/compare/v2.93.0...v2.94.0
 [2.93.0]: https://github.com/EthicSyber/sparkquill/compare/v2.92.0...v2.93.0

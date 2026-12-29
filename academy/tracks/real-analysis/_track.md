@@ -4,7 +4,7 @@ summary: "Why calculus works: numbers without holes, limits, continuity and proo
 project: every rule of calculus, proven from one single property of the numbers
 school: Mathematics
 order: 112
-decks: [limits-of-sequences, infinite-sums, continuity, slopes-and-areas-with-proof]
+decks: [limits-of-sequences, infinite-sums, continuity, slopes-and-areas-with-proof, sequences-of-functions]
 quiz: real-analysis-quiz
 tags: [real-analysis]
 ---
@@ -33,7 +33,9 @@ For continuity, `delta` answers an epsilon, `kindofgap` names a gap, and `glue` 
 
 For slopes and areas, `slopekind(abs(x), 0)` says whether there's a slope, a corner or an upright tangent, and `smoothglue(x^2, a*x + b, 1)` finds the numbers that join two pieces without a corner. `rolle(x^3 - x, 0, 1)` finds a level place, `cauchymean(x^3, x^2, 0, 3)` the place that works for two functions, and `whereslope(x^3, 12, 0, 3)` each place with a given slope. `restplace(e^x, 0, 2, 1)` finds the place in Lagrange's rest. `darboux(x^2, 0, 1, 4)` works out a lower and an upper sum, `enoughpieces(x^2, 0, 1, 1/50)` finds how many pieces are enough, `cutsum(x^2, [0, 1, 3], [1, 2])` is a sum with your own cuts, and `popcornsum(10)` shows how small an upper sum of Thomae's function can be.
 
-After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences), [infinite sums](/decks/generate:infinite-sums), [continuity](/decks/generate:continuity) and [slopes and areas with proof](/decks/generate:slopes-and-areas-with-proof) have new questions on every run. In the decks [Limits of sequences](/decks/limits-of-sequences), [Infinite sums](/decks/infinite-sums), [Continuity](/decks/continuity) and [Slopes and Areas with Proof](/decks/slopes-and-areas-with-proof), you type your answers.
+For sequences of functions, `pointlimit(x^n, [0, 1/2, 1])` finds the limit place by place, `supnorm(x^2, x, 0, 1)` the largest distance of two functions, and `distances(x^n, 0, 0, 1/2)` how the distance from the limit goes on. `uniformfrom(sin(n*x)/n, 0, 0, 1, 1/20)` says from when on the whole graph is close, `limitareas(x^n, 0, 0, 1)` compares the areas with the area of the limit, and `mtest(x^n/n^2, -1, 1)` looks for a roof over each term. `seriessolve([-1, 0], [0, 1], 7)` finds a wave from an equation, `blancmange(1/3)` is a height of a curve without a slope anywhere, `bernstein(x^2, 4)` copies a curve with coins, `contraction(cos(x), 0, 1, 1/1000)` counts the rounds to a point that stays, and `picard(y, 0, 1, 4)` builds the solution of a differential equation.
+
+After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences), [infinite sums](/decks/generate:infinite-sums), [continuity](/decks/generate:continuity), [slopes and areas with proof](/decks/generate:slopes-and-areas-with-proof) and [sequences of functions](/decks/generate:sequences-of-functions) have new questions on every run. In the decks [Limits of sequences](/decks/limits-of-sequences), [Infinite sums](/decks/infinite-sums), [Continuity](/decks/continuity), [Slopes and Areas with Proof](/decks/slopes-and-areas-with-proof) and [Sequences of Functions](/decks/sequences-of-functions), you type your answers.
 
 ## The path
 
@@ -120,3 +122,28 @@ After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:
 | RA61 | The growing area has the function as its slope |
 | RA62 | A derivative can have gaps, but it can't skip a value |
 | RA63 | An area under 1/t is a logarithm, and everything follows from that |
+
+### Unit 5: Sequences of functions
+
+| Lesson | The new idea |
+|---|---|
+| RA64 | Smooth functions can have a limit with a jump |
+| RA65 | Uniform means one N for all places |
+| RA66 | The largest distance turns endlessly many limits into one |
+| RA67 | A uniform limit of continuous functions has no gaps |
+| RA68 | Uniform limits and areas may be swapped |
+| RA69 | For slopes, it's the slopes that have to converge uniformly |
+| RA70 | One number on top of each function is enough |
+| RA71 | A power series converges in an interval around 0, and evenly inside of it |
+| RA72 | Inside its radius, a power series can be treated like a polynomial |
+| RA73 | One series, and all the laws of powers follow |
+| RA74 | Two series, and the circle and pi come out at the end |
+| RA75 | A smooth function doesn't have to be equal to its Taylor series |
+| RA76 | A curve can have no gap and no slope anywhere |
+| RA77 | Polynomials come as close as you like to every continuous function |
+| RA78 | A map that shrinks distances has one point that stays, and equations get one solution |
+| RA79 | Everything rests on one property: the line has no holes |
+
+### Where to go from here
+
+That's the whole track, and the last stone in a long road of mathematics that begins with [counting and adding](/tracks/arithmetic). If you'd like to see the theorems at work, [numerical methods](/tracks/numerical-methods) uses contractions, rests and polynomials on every page. [Abstract algebra](/tracks/abstract-algebra) proves things in the same spirit, with symmetry in place of distance. And if a rule from [calculus](/tracks/calculus) ever looked like magic, go back to it now. You know why it's true.

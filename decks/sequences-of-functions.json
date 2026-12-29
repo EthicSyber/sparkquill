@@ -1,0 +1,772 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "sequences-of-functions",
+  "title": "Sequences of Functions",
+  "description": "Real analysis, unit 5: limits point by point and everywhere at once, largest distances, swapping limits, power series, the exponential function and the waves from nothing, and curves without a slope. You type every answer.",
+  "tags": [
+    "real-analysis"
+  ],
+  "questions": [
+    {
+      "id": "sqp-power",
+      "type": "command",
+      "prompt": "What does $`x^n`$ go to at $`x = 0.97`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Point by point",
+      "difficulty": "entry",
+      "explanation": "A power of a number below 1 goes to 0, though it takes a while."
+    },
+    {
+      "id": "sqp-one",
+      "type": "command",
+      "prompt": "What does $`6x^n + 2`$ go to at $`x = 1`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Point by point",
+      "difficulty": "entry",
+      "explanation": "$`x^n`$ is always 1 there."
+    },
+    {
+      "id": "sqp-over",
+      "type": "command",
+      "prompt": "What does $`\\frac{5nx + 1}{nx + 1}`$ go to at $`x = \\frac{1}{1000}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Point by point",
+      "difficulty": "intermediate",
+      "explanation": "Divide above and below by $`n`$."
+    },
+    {
+      "id": "sqp-zero",
+      "type": "command",
+      "prompt": "What does $`\\frac{5nx + 1}{nx + 1}`$ go to at $`x = 0`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Point by point",
+      "difficulty": "entry",
+      "explanation": "It's always 1 there. So the limit has a jump."
+    },
+    {
+      "id": "sqp-e",
+      "type": "command",
+      "prompt": "What function does $`(1 + \\frac{x}{n})^n`$ go to?",
+      "accept": [
+        "e^x"
+      ],
+      "match": "math",
+      "category": "Point by point",
+      "difficulty": "intermediate",
+      "explanation": "At $`x = 1`$, you get the number $`e`$."
+    },
+    {
+      "id": "sqp-wait",
+      "type": "command",
+      "prompt": "From which $`n`$ on is $`(\\frac{1}{3})^n`$ below $`\\frac{1}{100}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Point by point",
+      "difficulty": "entry",
+      "explanation": "$`3^5 = 243`$, and $`3^4`$ is only 81."
+    },
+    {
+      "id": "sqp-smooth",
+      "type": "command",
+      "prompt": "Smooth curves have a limit at each place. Does the limit have to be continuous? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Point by point",
+      "difficulty": "entry",
+      "explanation": "$`x^n`$ on $`[0, 1]`$ shows it."
+    },
+    {
+      "id": "squ-word",
+      "type": "command",
+      "prompt": "The whole graph of $`f_n`$ is in the tube around $`f`$, from some $`n`$ on, for every tube. What's this kind of convergence called?",
+      "accept": [
+        "uniform",
+        "uniform convergence",
+        "uniformly"
+      ],
+      "category": "Everywhere at once",
+      "difficulty": "entry",
+      "explanation": "One $`N`$ works for all places."
+    },
+    {
+      "id": "squ-from",
+      "type": "command",
+      "prompt": "From which $`n`$ on is $`\\frac{x}{n}`$ below $`\\frac{1}{4}`$ on all of $`[0, 25]`$?",
+      "accept": [
+        "101"
+      ],
+      "match": "math",
+      "category": "Everywhere at once",
+      "difficulty": "entry",
+      "explanation": "At the worst place, 25, you need $`n > 100`$."
+    },
+    {
+      "id": "squ-wave",
+      "type": "command",
+      "prompt": "From which $`n`$ on is the size of $`\\frac{3\\cos(nx)}{n}`$ below $`\\frac{1}{20}`$ everywhere?",
+      "accept": [
+        "61"
+      ],
+      "match": "math",
+      "category": "Everywhere at once",
+      "difficulty": "entry",
+      "explanation": "The size is $`\\frac{3}{n}`$ at the tops."
+    },
+    {
+      "id": "squ-line",
+      "type": "command",
+      "prompt": "Does $`\\frac{x}{n}`$ go to 0 uniformly on the whole line? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Everywhere at once",
+      "difficulty": "entry",
+      "explanation": "At $`x = n`$, it's 1."
+    },
+    {
+      "id": "squ-most",
+      "type": "command",
+      "prompt": "Does $`x^n`$ go to 0 uniformly on $`[0, 0.99]`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Everywhere at once",
+      "difficulty": "intermediate",
+      "explanation": "The size is $`0.99^n`$, and that goes to 0."
+    },
+    {
+      "id": "squ-open",
+      "type": "command",
+      "prompt": "Does $`x^n`$ go to 0 uniformly on $`[0, 1)`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Everywhere at once",
+      "difficulty": "intermediate",
+      "explanation": "Each graph gets as close to 1 as you like."
+    },
+    {
+      "id": "squ-gives",
+      "type": "command",
+      "prompt": "A sequence converges uniformly. Does it converge at each single place, too? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Everywhere at once",
+      "difficulty": "entry",
+      "explanation": "The other direction is false."
+    },
+    {
+      "id": "sqd-line",
+      "type": "command",
+      "prompt": "What's the size $`\\|f\\|`$ of $`f(x) = 3x - 7`$ on $`[0, 4]`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "The largest distance",
+      "difficulty": "entry",
+      "explanation": "The values go from $`-7`$ to 5."
+    },
+    {
+      "id": "sqd-apart",
+      "type": "command",
+      "prompt": "How far apart are $`x^2`$ and $`5x`$ on $`[0, 5]`$ at the worst place? Give a fraction or a decimal.",
+      "accept": [
+        "25/4"
+      ],
+      "match": "math",
+      "category": "The largest distance",
+      "difficulty": "intermediate",
+      "explanation": "In the middle, at $`\\frac{5}{2}`$."
+    },
+    {
+      "id": "sqd-bump",
+      "type": "command",
+      "prompt": "How high is $`\\frac{nx}{1 + n^2 x^2}`$ at its top, for every $`n`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "The largest distance",
+      "difficulty": "intermediate",
+      "explanation": "The top is at $`\\frac{1}{n}`$."
+    },
+    {
+      "id": "sqd-top",
+      "type": "command",
+      "prompt": "What's the largest value of $`\\frac{x}{1 + 9x^2}`$?",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "category": "The largest distance",
+      "difficulty": "intermediate",
+      "explanation": "It's at $`x = \\frac{1}{3}`$."
+    },
+    {
+      "id": "sqd-most",
+      "type": "command",
+      "prompt": "$`\\|f\\| = 11`$ and $`\\|g\\| = 6`$. What's the largest size that $`f + g`$ can have?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "The largest distance",
+      "difficulty": "entry",
+      "explanation": "A detour never makes it larger than the sum."
+    },
+    {
+      "id": "sqd-least",
+      "type": "command",
+      "prompt": "$`\\|f\\| = 11`$ and $`\\|g\\| = 6`$. What's the smallest size that $`f + g`$ can have?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "The largest distance",
+      "difficulty": "intermediate",
+      "explanation": "$`g`$ can't cancel more than 6."
+    },
+    {
+      "id": "sqd-power",
+      "type": "command",
+      "prompt": "What's the distance of $`x^3`$ from 0 on $`[0, \\frac{2}{5}]`$?",
+      "accept": [
+        "8/125"
+      ],
+      "match": "math",
+      "category": "The largest distance",
+      "difficulty": "entry",
+      "explanation": "The worst place is the right end."
+    },
+    {
+      "id": "sqd-dini",
+      "type": "command",
+      "prompt": "Continuous functions fall at each place of $`[a, b]`$ and go to a continuous limit. Whose theorem says that it's uniform?",
+      "accept": [
+        "Dini",
+        "Dini's",
+        "Dini's theorem"
+      ],
+      "category": "The largest distance",
+      "difficulty": "advanced",
+      "explanation": "Without the continuous limit, $`x^n`$ would be a counterexample."
+    },
+    {
+      "id": "sqa-uniform",
+      "type": "command",
+      "prompt": "What do the areas under $`6x + \\frac{1}{n}`$ over $`[0, 2]`$ go to?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "First the limit or the area",
+      "difficulty": "entry",
+      "explanation": "It's uniform, so take the area under $`6x`$."
+    },
+    {
+      "id": "sqa-block",
+      "type": "command",
+      "prompt": "$`f_n`$ is $`7n`$ from 0 to $`\\frac{2}{n}`$, and 0 after that. What do its areas go to?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "First the limit or the area",
+      "difficulty": "entry",
+      "explanation": "$`7n \\cdot \\frac{2}{n}`$, though the values go to 0 at every $`x > 0`$."
+    },
+    {
+      "id": "sqa-off",
+      "type": "command",
+      "prompt": "$`\\|f_n - f\\| = \\frac{1}{50}`$ on $`[1, 9]`$. How far off is the area at most? Give a fraction.",
+      "accept": [
+        "4/25"
+      ],
+      "match": "math",
+      "category": "First the limit or the area",
+      "difficulty": "entry",
+      "explanation": "The width is 8."
+    },
+    {
+      "id": "sqa-flat",
+      "type": "command",
+      "prompt": "$`f_n`$ is $`\\frac{4}{n}`$ on $`[0, n]`$, and 0 after that. It goes to 0 uniformly. What do its areas go to?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "First the limit or the area",
+      "difficulty": "intermediate",
+      "explanation": "The interval has no end, so the theorem doesn't help."
+    },
+    {
+      "id": "sqa-slopes",
+      "type": "command",
+      "prompt": "$`f_n' \\to 4x`$ uniformly on $`[0, 3]`$, and $`f_n(0) \\to 1`$. What does $`f_n(3)`$ go to?",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "First the limit or the area",
+      "difficulty": "intermediate",
+      "explanation": "The limit is $`2x^2 + 1`$."
+    },
+    {
+      "id": "sqa-steep",
+      "type": "command",
+      "prompt": "$`f_n(x) = \\frac{\\sin(n^2 x)}{n}`$. What's the slope of $`f_7`$ at 0?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "First the limit or the area",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{n^2}{n} = n`$, though the functions go to 0."
+    },
+    {
+      "id": "sqa-corner",
+      "type": "command",
+      "prompt": "What function does $`\\sqrt{x^2 + \\frac{1}{n}}`$ go to?",
+      "accept": [
+        "|x|"
+      ],
+      "match": "math",
+      "category": "First the limit or the area",
+      "difficulty": "entry",
+      "explanation": "Smooth curves, and a limit with a corner."
+    },
+    {
+      "id": "sqr-who",
+      "type": "command",
+      "prompt": "Whose M-test puts a number on top of each function?",
+      "accept": [
+        "Weierstrass",
+        "Weierstrass's",
+        "Weierstraß"
+      ],
+      "category": "Roofs",
+      "difficulty": "entry",
+      "explanation": "He also found a curve without a slope anywhere."
+    },
+    {
+      "id": "sqr-roof",
+      "type": "command",
+      "prompt": "What's the lowest roof over $`\\frac{\\sin(nx)}{n^2}`$ on the whole line, for $`n = 9`$?",
+      "accept": [
+        "1/81"
+      ],
+      "match": "math",
+      "category": "Roofs",
+      "difficulty": "entry",
+      "explanation": "A sine reaches 1."
+    },
+    {
+      "id": "sqr-power",
+      "type": "command",
+      "prompt": "What's the lowest roof over $`\\frac{x^n}{n}`$ on $`[-3, 3]`$, for $`n = 4`$?",
+      "accept": [
+        "81/4"
+      ],
+      "match": "math",
+      "category": "Roofs",
+      "difficulty": "entry",
+      "explanation": "At the ends."
+    },
+    {
+      "id": "sqr-test",
+      "type": "command",
+      "prompt": "Does the M-test work for $`\\sum x^n`$ on $`[-\\frac{9}{10}, \\frac{9}{10}]`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Roofs",
+      "difficulty": "intermediate",
+      "explanation": "The roofs are $`(\\frac{9}{10})^n`$, and they add up."
+    },
+    {
+      "id": "sqr-silent",
+      "type": "command",
+      "prompt": "The lowest roofs don't add up. Is it certain that the series doesn't converge uniformly? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Roofs",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sum \\frac{(-1)^n}{n + x^2}`$ does."
+    },
+    {
+      "id": "sqs-radius",
+      "type": "command",
+      "prompt": "What's the radius of $`\\sum 8^n x^n`$?",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "One over the limit of the roots."
+    },
+    {
+      "id": "sqs-holes",
+      "type": "command",
+      "prompt": "What's the radius of $`\\sum \\frac{x^{2n}}{49^n}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x^2}{49} < 1`$"
+    },
+    {
+      "id": "sqs-scaled",
+      "type": "command",
+      "prompt": "$`\\sum a_n x^n`$ has the radius 12. What's the radius of $`\\sum a_n (4x)^n`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`|4x| < 12`$"
+    },
+    {
+      "id": "sqs-same",
+      "type": "command",
+      "prompt": "What's the radius of $`\\sum n^5 x^n`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "The roots of $`n^5`$ go to 1."
+    },
+    {
+      "id": "sqs-half",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n = 1}^{\\infty} n (\\frac{1}{4})^n`$?",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{x}{(1 - x)^2}`$ at $`\\frac{1}{4}`$."
+    },
+    {
+      "id": "sqs-factor",
+      "type": "command",
+      "prompt": "$`f^{(4)}(0) = 6`$. What's the factor of $`x^4`$ in the Taylor series at 0?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "Divide by $`4! = 24`$."
+    },
+    {
+      "id": "sqs-abel",
+      "type": "command",
+      "prompt": "Whose theorem carries the sum of a power series to its edge?",
+      "accept": [
+        "Abel",
+        "Abel's",
+        "Abel's theorem"
+      ],
+      "category": "Power series",
+      "difficulty": "entry",
+      "explanation": "If the series converges there."
+    },
+    {
+      "id": "sqs-ln",
+      "type": "command",
+      "prompt": "What's $`1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots`$?",
+      "accept": [
+        "ln(2)"
+      ],
+      "match": "math",
+      "category": "Power series",
+      "difficulty": "intermediate",
+      "explanation": "It's the series of $`\\ln(1 + x)`$, carried to the edge at 1."
+    },
+    {
+      "id": "sqe-law",
+      "type": "command",
+      "prompt": "$`E`$ is the exponential series. $`E(a) = 3`$ and $`E(b) = 5`$. What's $`E(a + b)`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Exponential and waves",
+      "difficulty": "entry",
+      "explanation": "Sums turn into products."
+    },
+    {
+      "id": "sqe-minus",
+      "type": "command",
+      "prompt": "$`E`$ is the exponential series, and $`E(a) = 9`$. What's $`E(-a)`$?",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "category": "Exponential and waves",
+      "difficulty": "entry",
+      "explanation": "$`E(a) \\cdot E(-a) = 1`$"
+    },
+    {
+      "id": "sqe-ln",
+      "type": "command",
+      "prompt": "$`f' = f`$ everywhere, and $`f(0) = 4`$. What's $`f(\\ln(5))`$?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Exponential and waves",
+      "difficulty": "intermediate",
+      "explanation": "$`f(x) = 4e^x`$"
+    },
+    {
+      "id": "sqe-factor",
+      "type": "command",
+      "prompt": "$`f' = 3f`$ and $`f(0) = 1`$. What's the factor of $`x^2`$ in the series of $`f`$?",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "category": "Exponential and waves",
+      "difficulty": "intermediate",
+      "explanation": "The second derivative at 0 is 9."
+    },
+    {
+      "id": "sqe-one",
+      "type": "command",
+      "prompt": "$`S`$ and $`C`$ are the two wave series, and $`S(a) = \\frac{3}{5}`$ with $`C(a) > 0`$. What's $`C(a)`$?",
+      "accept": [
+        "4/5"
+      ],
+      "match": "math",
+      "category": "Exponential and waves",
+      "difficulty": "entry",
+      "explanation": "$`S^2 + C^2 = 1`$"
+    },
+    {
+      "id": "sqe-wave",
+      "type": "command",
+      "prompt": "$`f'' = -f`$, $`f(0) = 8`$ and $`f'(0) = 5`$. What's $`f(\\frac{\\pi}{2})`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Exponential and waves",
+      "difficulty": "intermediate",
+      "explanation": "$`8C(x) + 5S(x)`$"
+    },
+    {
+      "id": "sqe-pi",
+      "type": "command",
+      "prompt": "What's the first positive zero of the series $`C(x) = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots`$?",
+      "accept": [
+        "pi/2"
+      ],
+      "match": "math",
+      "category": "Exponential and waves",
+      "difficulty": "intermediate",
+      "explanation": "That's how $`\\pi`$ is defined here."
+    },
+    {
+      "id": "sqz-flat",
+      "type": "command",
+      "prompt": "What's the tenth derivative of $`e^{-\\frac{1}{x^2}}`$ (with 0 at 0) at the place 0?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Strange and strong",
+      "difficulty": "entry",
+      "explanation": "All of its derivatives are 0 there."
+    },
+    {
+      "id": "sqz-word",
+      "type": "command",
+      "prompt": "A function is equal to its Taylor series around each place. What's the word for that?",
+      "accept": [
+        "analytic"
+      ],
+      "category": "Strange and strong",
+      "difficulty": "intermediate",
+      "explanation": "That's more than smooth."
+    },
+    {
+      "id": "sqz-top",
+      "type": "command",
+      "prompt": "What's the height of the blancmange curve at $`\\frac{1}{3}`$?",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "category": "Strange and strong",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{3}(1 + \\frac{1}{2} + \\frac{1}{4} + \\dots)`$"
+    },
+    {
+      "id": "sqz-eighth",
+      "type": "command",
+      "prompt": "What's the height of the blancmange curve at $`\\frac{1}{8}`$?",
+      "accept": [
+        "3/8"
+      ],
+      "match": "math",
+      "category": "Strange and strong",
+      "difficulty": "intermediate",
+      "explanation": "Three zigzags add $`\\frac{1}{8}`$ each."
+    },
+    {
+      "id": "sqz-slope",
+      "type": "command",
+      "prompt": "Does the blancmange curve have a slope anywhere? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Strange and strong",
+      "difficulty": "entry",
+      "explanation": "The slopes of shorter and shorter lines never settle down."
+    },
+    {
+      "id": "sqz-coins",
+      "type": "command",
+      "prompt": "$`B_n(x) = x^2 + \\frac{x(1 - x)}{n}`$ is Bernstein's polynomial for $`x^2`$. What's $`B_5(\\frac{1}{2})`$?",
+      "accept": [
+        "3/10"
+      ],
+      "match": "math",
+      "category": "Strange and strong",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{4} + \\frac{1}{20}`$"
+    },
+    {
+      "id": "sqz-copy",
+      "type": "command",
+      "prompt": "Can polynomials get as close as you like to $`|x|`$ on $`[-1, 1]`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Strange and strong",
+      "difficulty": "entry",
+      "explanation": "That's Weierstrass's theorem."
+    },
+    {
+      "id": "sqz-taylor",
+      "type": "command",
+      "prompt": "Can the Taylor polynomials of a smooth function stay far away from it? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Strange and strong",
+      "difficulty": "intermediate",
+      "explanation": "All those of $`e^{-\\frac{1}{x^2}}`$ at 0 are 0."
+    },
+    {
+      "id": "sqc-stays",
+      "type": "command",
+      "prompt": "Which point stays, if you use $`g(x) = \\frac{x}{3} + 4`$ again and again?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Points that stay",
+      "difficulty": "entry",
+      "explanation": "$`6 = 2 + 4`$"
+    },
+    {
+      "id": "sqc-factor",
+      "type": "command",
+      "prompt": "What's the smallest $`q`$ with $`|g(u) - g(v)| \\le q|u - v|`$ on $`[0, 2]`$, for $`g(x) = \\frac{x^2}{9}`$?",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "category": "Points that stay",
+      "difficulty": "intermediate",
+      "explanation": "The largest slope is at 2."
+    },
+    {
+      "id": "sqc-rounds",
+      "type": "command",
+      "prompt": "Each round halves the distance from the point that stays, and you start 1 away. After how many rounds are you less than $`\\frac{1}{100}`$ away for the first time?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Points that stay",
+      "difficulty": "intermediate",
+      "explanation": "$`2^7 = 128`$"
+    },
+    {
+      "id": "sqc-two",
+      "type": "command",
+      "prompt": "Can a map that shrinks all distances to half have two points that stay? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Points that stay",
+      "difficulty": "entry",
+      "explanation": "They'd have to move closer to each other."
+    },
+    {
+      "id": "sqc-picard",
+      "type": "command",
+      "prompt": "$`y' = 2y`$ with $`y(0) = 3`$. What's Picard's first round at $`x = 1`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Points that stay",
+      "difficulty": "intermediate",
+      "explanation": "$`3 + \\int_0^1 2 \\cdot 3\\,dx`$"
+    },
+    {
+      "id": "sqc-second",
+      "type": "command",
+      "prompt": "$`y' = y`$ with $`y(0) = 1`$. What's Picard's second round at $`x = 2`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Points that stay",
+      "difficulty": "advanced",
+      "explanation": "$`1 + x + \\frac{x^2}{2}`$"
+    },
+    {
+      "id": "sqc-dream",
+      "type": "command",
+      "prompt": "What's $`\\int_0^1 x(-\\ln(x))\\,dx`$?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Points that stay",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1!}{2^2}`$, a term of the sophomore's dream."
+    }
+  ]
+}
