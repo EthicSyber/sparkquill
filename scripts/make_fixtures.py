@@ -1402,6 +1402,17 @@ sigfigs(5, 0) | sigfigs(-0.000000123456, 2) | fewdigits(sin(0.5)/0.3 + 10%, 5) |
 fewdigits(sqrt(1 - 2), 3) | addup([1, -1, 0.0005], 3) | addup(3, 2) | orderof(3) | orderof([1, 1]) | orderof([1, 0.5], 1)
 horner(x^2 + a*x, 1) | horner(x + 1, 1/3) | tinysteps(1/x, 3, 8) | tinysteps(x^2, a, 4) | condition(1 - cos(x), 0.01) | condition(5x)
 precisely(10^30 + 1/3, 45) | precisely(2, 60) | frombinary(111111111111111111) | frombinary(x) | 2*sigfigs(pi, 3) | decimal(condition(x^3, 1.5)) | sigfigs(offby(3.14, pi), 2)
+signchanges(x^3 - 4x + 1, -3, 3, 6) | signchanges(1/x, -1, 1, 2) | signchanges(x^2 + 1, -1, 1, 4) | cuts(1, 2, 0.001) | cuts(0, 1, 2) | falseposition(x^2 = 2, 1, 2)
+falseposition(x^2 = 2, 3, 4) | secant(x^2 = 2, 1, 2) | secant(x^2 + 1, 1, -1) | safenewton(x^3 - 2x + 2, -3, 0) | safenewton(atan(x), -3, 5) | fixedpoint(x = cos(x), 1)
+fixedpoint(x = x^2, 2) | fixedpoint(4 - x^2, 1, 5) | fixedpoint((x + 2/x)/2, 1) | settles(cos(x), 0.739) | settles(x^2, 1) | settles(3x, 0)
+speedup([1, 0.54, 0.858, 0.654]) | speedup([1, 2, 3]) | pace([1.5, 1.41667, 1.4142157], sqrt(2)) | pace([1, 1/2, 1/4, 1/8], 0) | deflate(x^3 - 6x^2 + 11x - 6, 1) | deflate(x^2 - 2, 1)
+deflate(x^2 - 2, sqrt(2)) | newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5)) | newtonsystem((x + y = 3, x - y = 1), (0, 0)) | newtonsystem((x^2 + y^2 - 4, x*y - 1), (0, 0)) | jacobi([[4, 1], [1, 3]], [9, 5]) | seidel([[4, 1], [1, 3]], [9, 5])
+jacobi([[1, 4], [3, 1]], [9, 5]) | dominant([[4, 1], [1, 3]]) | dominant([[1, 4], [3, 1]]) | fixedpoint(cos(x), 1, 60) | fixedpoint(2x = 3, 1) | fixedpoint(ln(x), 1)
+settles(-x, 0) | settles(3, 1) | speedup([1, 1, 1]) | speedup([1, 2]) | pace([1, 1, 1], 0) | pace([1, 2, 5], 0)
+pace([1, 0.1, 0.02], 0) | deflate(sin(x), 1) | deflate(x^2 - a, 1) | newtonsystem(x^2, (1, 1)) | newtonsystem((x + y + z = 6, x - y = 0, x*y*z = 6), (1, 2, 4), 3) | jacobi([[0, 1], [1, 0]], [1, 2])
+jacobi([[1, 9], [9, 1]], [1, 2], 30) | seidel([[4, 1], [1, 3]], [9, 5], 30) | jacobi([[4, a], [1, 3]], [9, 5]) | dominant([[1, 2, 3]]) | signchanges(x^2 - 4, 2, 1) | signchanges(x^2 - 4, 0, 4, 101)
+signchanges(x^2 - 4, 0, 4, 4) | cuts(2, 1, 1) | secant(x^2, 1, 1) | secant(ln(x), 3, 4) | safenewton(x^21 - 2, 0, 40, 30) | falseposition(x - 1, 1, 2) | safenewton(x^3, -1, 2, 5)
+newton(x^2 = 2, 1) | cuts(0, 1, 0.001) + 1
 """
 
 #: (typed, right, form, tolerance)

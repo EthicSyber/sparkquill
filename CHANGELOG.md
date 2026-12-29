@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.83.0] - 2026-12-29
+
+### Added
+
+- **Numerical methods, unit 2: solving equations step by step.** 16 lessons, NM16 to NM31: is there a zero at all, cut it in half, aim with a line, twice as many digits, when Newton gets lost, two points and no slope, how fast is fast, what goes in comes out, will it settle, jump ahead, one zero at a time, swap before you divide, round by round, Newton for two, when to stop, and which way.
+- **Solving step by step**, a deck of 62 questions with typed answers, 64 more questions in the lesson quiz, and 16 achievements.
+- **Endless solving step by step**: 40 kinds of questions with new numbers on every run, on the site and with `sparkquill generate solving-step-by-step`.
+- **Fourteen math tools for solving step by step**, all with a table of the steps: `signchanges` and `cuts` find a bracket and count the steps, `falseposition`, `secant` and `safenewton` find a zero, `fixedpoint` and `settles` go round and round, `speedup` jumps ahead, `pace` measures the order of a method, `deflate` takes a zero out of a polynomial, `newtonsystem` solves up to four equations at once, and `jacobi`, `seidel` and `dominant` work on linear systems round by round.
+
 ## [2.82.0] - 2026-12-29
 
 ### Added
@@ -3205,7 +3214,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.82.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.83.0...HEAD
+[2.83.0]: https://github.com/EthicSyber/sparkquill/compare/v2.82.0...v2.83.0
 [2.82.0]: https://github.com/EthicSyber/sparkquill/compare/v2.81.0...v2.82.0
 [2.81.0]: https://github.com/EthicSyber/sparkquill/compare/v2.80.0...v2.81.0
 [2.80.0]: https://github.com/EthicSyber/sparkquill/compare/v2.79.0...v2.80.0

@@ -120,6 +120,12 @@ export const TOPICS = Object.freeze([
     title: 'Endless rounding and errors',
     about: 'Absolute and relative errors, digits that count, base 2, the numbers in a computer, a machine with few digits, cancellation, condition and order.',
   },
+  {
+    id: 'solving-step-by-step',
+    title: 'Endless solving step by step',
+    about:
+      'Brackets and bisection, tangents and secants, the order of a method, fixed points, polynomials without a zero, pivots, and systems solved round by round.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

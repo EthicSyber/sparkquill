@@ -17624,6 +17624,341 @@ function rndFaster(rng) {
   return restIs(ask, k ** p, [k * p, k, k ** (p + 1), k + p, k ** (p - 1)], f(`${k}^${p}`));
 }
 
+const PRIMED = "f'";
+const KEPT_ROWS = [[5, 2, -1], [-7, 3, 3], [4, -1, 2], [9, 4, -4], [-6, -2, 1], [8, 0, 7], [3, 1, -1]]; // prettier-ignore
+const LOST_ROWS = [[3, 2, -2], [-5, 4, 1], [2, 1, 1], [6, -3, 5], [1, 0, -4], [-4, -4, 2], [7, 5, 3]]; // prettier-ignore
+const powerOfTen = (k) => f(`10^{-${k}}`);
+
+function slvValue(rng) {
+  const [a, b, c, k] = [rng.int(1, 3), nonzero(rng, -6, 6), nonzero(rng, -9, 9), rng.int(2, 4)];
+  const v = a * k ** 3 + b * k + c;
+  const why = f(`${a > 1 ? `${a} ${DOT} ` : ''}${k}^3 ${nextNumber(b * k)} ${nextNumber(c)}`);
+  const wrong = [[a * k ** 3 - b * k + c, 1], [3 * a * k + b * k + c, 1], [a * k ** 2 + b * k + c, 1], [v - 2 * c, 1]]; // prettier-ignore
+  return volIs(`You make a table of signs for ${f(`f(x) = ${poly([a, 0, b, c])}`)}. What's ${f(`f(${k})`)}?`, [v, 1], wrong, why);
+}
+
+function slvBetween(rng) {
+  const [p, k] = [rng.int(2, 3), rng.int(2, 9)];
+  const n = rng.int(k ** p + 1, (k + 1) ** p - 1);
+  const why = `${f(`${k}^${p} = ${k ** p}`)} is below ${n}, and ${f(`${k + 1}^${p} = ${(k + 1) ** p}`)} is above it.`;
+  const ask = `${f(`x^${p} = ${n}`)} has a solution between two neighboring positive whole numbers. What's the smaller one?`;
+  return restIs(ask, k, [k - 1, k + 1, div(n, p), k + 2], why);
+}
+
+function slvChanges(rng) {
+  const ways = upTo(6, () => rng.pick([1, -1]));
+  const values = ways.map((w) => w * rng.int(1, 9));
+  const right = ways.slice(1).filter((w, i) => w !== ways[i]).length;
+  const minus = ways.filter((w) => w < 0).length;
+  const ask = `A function without jumps has these values at 0, 1, 2, 3, 4 and 5: ${values.map((v) => f(String(v))).join(', ')}. How many zeros do you find by the changes of the sign?`;
+  return restIs(ask, right, [minus, 5 - right, right + 1, right - 1], 'Count how often a plus stands next to a minus.');
+}
+
+function slvMiddle(rng) {
+  const [a, w] = [rng.int(1, 80), rng.pick([1, 2, 3, 5, 6])];
+  const right = 2 * a + w;
+  const [low, high] = [decimal(a, 1), decimal(a + w, 1)];
+  const wrong = [[5 * w, 2], [right, 1], [5 * right + 5, 2], [5 * right - 5, 2]]; // prettier-ignore
+  return decimalIs(`A bracket goes from ${low} to ${high}. Where does bisection look next?`, 5 * right, 2, wrong, f(`\\frac{${low} + ${high}}{2}`));
+}
+
+function slvHalf(rng) {
+  const [a, w, up, first] = [rng.int(-6, 6), 2 * rng.int(1, 4), rng.pick([1, -1]), rng.int(0, 1)];
+  const [m, b] = [a + w / 2, a + w];
+  const [fa, fb, fm] = [-up * rng.int(1, 9), up * rng.int(1, 9), (first ? up : -up) * rng.int(1, 9)];
+  const parts = [`From ${a} to ${m}`, `From ${m} to ${b}`, `From ${a} to ${b}`, `From ${m} to ${m + w}`];
+  const [right] = parts.splice(first ? 0 : 1, 1);
+  const prompt = `${f(`f(${a}) = ${fa}`)}, ${f(`f(${m}) = ${fm}`)} and ${f(`f(${b}) = ${fb}`)}. Which bracket does bisection keep?`;
+  return { prompt, right, wrong: parts, why: 'It keeps the half where the sign changes.' };
+}
+
+function slvCuts(rng) {
+  const [size, m] = [rng.int(1, 9), rng.pick([10, 20, 50, 100, 200, 500, 1000])];
+  let n = 0;
+  while (size * m > 2 ** n) n += 1;
+  const need = size > 1 ? `${size} ${DOT} ${m} = ${size * m}` : String(m);
+  const ask = `A bracket is ${size} long. How often do you have to cut it in half until it's at most ${decimal(1000 / m, 3)} long?`;
+  return restIs(ask, n, [n - 1, n + 1, 2 * n, n + 2], `${f(`2^{${n}} = ${2 ** n}`)} is the first power of 2 that's at least ${f(need)}.`);
+}
+
+function slvLength(rng) {
+  const [size, n] = [rng.int(1, 12), rng.int(3, 7)];
+  const wrong = [[size, 2 * n], [size, 2 ** (n - 1)], [size, 2 ** (n + 1)], [size, n]]; // prettier-ignore
+  return volIs(`A bracket is ${size} long. How long is it after ${n} cuts in half?`, [size, 2 ** n], wrong, f(over(size, `2^${n}`)));
+}
+
+function slvLine(rng) {
+  const [a, w, p, some] = [rng.int(-3, 4), rng.int(1, 4), rng.int(1, 9), rng.int(1, 9)];
+  const b = a + w;
+  const q = a * some + b * p ? some : some + 1;
+  const ask = `${f(`f(${a}) = ${-p}`)} and ${f(`f(${b}) = ${q}`)}. Where does the line through these two points meet the axis?`;
+  const wrong = [[a * p + b * q, p + q], [a + b, 2], [a * q + b * p, p + q + 1], [b * p - a * q, p + q]]; // prettier-ignore
+  const why = f(`\\frac{${inBrackets(a)} ${DOT} ${q} - ${inBrackets(b)} ${DOT} (${-p})}{${q} - (${-p})}`);
+  return volIs(ask, [a * q + b * p, p + q], wrong, why);
+}
+
+function slvRoot(rng) {
+  const s = rng.int(2, 9);
+  let n = rng.int(s * s - s + 1, s * s + s);
+  if (n === s * s) n += 1;
+  const ask = `You look for ${f(`${ROOT}{${n}}`)} with Newton's method and start at ${s}. What's the next guess?`;
+  const wrong = [[s * s + n, s], [n, s], [s * s + n, 4 * s], [s * s + n + 1, 2 * s]]; // prettier-ignore
+  return volIs(ask, [s * s + n, 2 * s], wrong, `The mean of ${s} and ${f(over(n, s))}`);
+}
+
+function slvTangent(rng) {
+  const [x, v, m] = [rng.int(-5, 9), nonzero(rng, -8, 8), nonzero(rng, -6, 6)];
+  const ask = `${f(`f(${x}) = ${v}`)} and ${f(`${PRIMED}(${x}) = ${m}`)}. Where does Newton's method go next?`;
+  const wrong = [[x * m + v, m], [x * v - m, v], [v, m], [x * m - 2 * v, m]]; // prettier-ignore
+  return volIs(ask, [x * m - v, m], wrong, f(`${x} - \\frac{${v}}{${m}}`));
+}
+
+function slvCube(rng) {
+  const s = rng.int(1, 4);
+  let n = rng.int(2, 70);
+  if (n === s ** 3) n += 1;
+  const top = 2 * s ** 3 + n;
+  const ask = `One step of Newton's method for ${f(`x^3 - ${n} = 0`)}, starting at ${s}: where does it lead?`;
+  const wrong = [[4 * s ** 3 - n, 3 * s * s], [n, s * s], [s ** 3 + n, 2 * s], [top + 1, 3 * s * s]]; // prettier-ignore
+  return volIs(ask, [top, 3 * s * s], wrong, f(`${s} - \\frac{${s}^3 - ${n}}{3 ${DOT} ${s}^2}`));
+}
+
+function slvDivide(rng) {
+  const n = rng.int(3, 9);
+  const p = div(100, n) + rng.int(-2, 2);
+  const right = p * (200 - n * p);
+  const ask = `A chip works out ${f(frac(1, n))} with the rule ${f(`x ${DOT} (2 - ${n}x)`)}. It starts at ${decimal(p, 2)}. What comes next?`;
+  const wrong = [[p * 200 + n * p * p, 4], [p * (100 - n * p) + 1, 4], [right + 100, 4], [2 * right, 4]]; // prettier-ignore
+  return decimalIs(ask, right, 4, wrong, f(`${decimal(p, 2)} ${DOT} (2 - ${decimal(n * p, 2)})`));
+}
+
+function slvSecant(rng) {
+  const [a, w, p, d] = [rng.int(0, 5), rng.int(1, 3), nonzero(rng, -6, 6), nonzero(rng, -5, 5)];
+  const [b, old] = [a + w, p + d];
+  const ask = `The last two guesses are ${a} and ${b}, with ${f(`f(${a}) = ${old}`)} and ${f(`f(${b}) = ${p}`)}. What's the next guess of the secant method?`;
+  const wrong = [[-b * d + p * w, -d], [a + b, 2], [-a * d - p * w, -d], [b * d - p, d]]; // prettier-ignore
+  return volIs(ask, [-b * d - p * w, -d], wrong, f(`${b} - ${inBrackets(p)} ${DOT} \\frac{${b} - ${a}}{${p} - ${inBrackets(old)}}`));
+}
+
+function slvSecantRoot(rng) {
+  const [a, w] = [rng.int(1, 6), rng.int(1, 2)];
+  const b = a + w;
+  const n = rng.int(a * a + 1, b * b - 1);
+  const ask = `One step of the secant method for ${f(`x^2 - ${n} = 0`)}, with the guesses ${a} and ${b}: where does it lead?`;
+  const wrong = [[a * a + n, 2 * a], [b * b + n, 2 * b], [a * b - n, a + b], [a + b, 2]]; // prettier-ignore
+  return volIs(ask, [a * b + n, a + b], wrong, `The values are ${f(String(a * a - n))} and ${f(String(b * b - n))}.`);
+}
+
+function slvLevel(rng) {
+  const [a, h, c] = [rng.int(1, 4), nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const ask = `Newton's method for ${f(`${poly([a, -2 * a * h, c])} = 0`)} can't start at one place, because the tangent is level there. Which place is it?`;
+  const wrong = [[-h, 1], [2 * h, 1], [a * h, 1], [c, 1]]; // prettier-ignore
+  return volIs(ask, [h, 1], wrong, `The slope is ${f(poly([2 * a, -2 * a * h]))}, and there it's 0.`);
+}
+
+function slvDouble(rng) {
+  const [p, gap] = [rng.int(-5, 6), 2 * nonzero(rng, -5, 5)];
+  const s = p + gap;
+  const rule = p ? `${bracket(1, -p)}^2` : 'x^2';
+  const wrong = [[p, 1], [s - 2 * gap, 1], [s + gap / 2, 1], [s - 1, 1]]; // prettier-ignore
+  const why = 'At a zero where the curve only touches the axis, it goes only half of the way.';
+  return volIs(`Newton's method looks for the zero of ${f(rule)}, and it starts at ${s}. What's the next guess?`, [p + gap / 2, 1], wrong, why);
+}
+
+function slvDigits(rng) {
+  const [d, n] = [rng.int(1, 5), rng.int(1, 3)];
+  const ask = `A guess of Newton's method has ${d} good digit${plural(d)} and is close to a simple zero. About how many does it have after ${n} more step${plural(n)}?`;
+  return restIs(ask, d * 2 ** n, [d + n, 2 * d * n + 1, d ** 2 + n, d * 2 ** (n + 1)], 'They double with each step.');
+}
+
+function slvSquare(rng) {
+  const [k, n] = [rng.int(1, 5), rng.int(1, 3)];
+  const ask = `Each step squares the error. It's ${powerOfTen(k)} now, and ${powerOfTen('m')} after ${n} step${plural(n)}. What's m?`;
+  return restIs(ask, k * 2 ** n, [k + n, 2 * k * n + 1, k * 2 ** (n + 1), k * 2 ** n + 1], 'Squaring doubles the exponent.');
+}
+
+function slvOrder(rng) {
+  const [k, p] = [rng.int(1, 3), rng.int(2, 4)];
+  const ask = `Three errors in a row are ${powerOfTen(k)}, ${powerOfTen(k * p)} and ${powerOfTen(k * p * p)}. What's the order of the method?`;
+  return restIs(ask, p, [k, 1, k * p, p + 1, p + 2], `Each time, the exponent gets ${p} times as large.`);
+}
+
+function slvPart(rng) {
+  const [e, places, q, n] = [rng.int(1, 9), rng.int(1, 3), rng.int(2, 9), rng.int(2, 3)];
+  const right = e * q ** n;
+  const ask = `A linear method leaves ${decimal(q, 1)} of the error at each step. The error is ${decimal(e, places)}. How large is it after ${n} steps?`;
+  const wrong = [[e * q * n, places + 1], [e * q, places + 1], [right * q, places + n + 1], [right, places + n - 1]]; // prettier-ignore
+  return decimalIs(ask, right, places + n, wrong, f(`${decimal(e, places)} ${DOT} ${decimal(q, 1)}^${n}`));
+}
+
+function slvSteps(rng) {
+  const [q, k] = [rng.pick([2, 3, 4, 5, 10]), rng.int(1, 5)];
+  let n = 0;
+  while (q ** n < 10 ** k) n += 1;
+  const ask = `A method leaves ${f(frac(1, q))} of the error at each step. How many steps make the error at least ${10 ** k} times smaller?`;
+  return restIs(ask, n, [n - 1, n + 1, n + 2, 2 * n + 1], `${f(`${q}^{${n}} = ${q ** n}`)} is the first power that's large enough.`);
+}
+
+function slvRound(rng) {
+  const [a, b, s] = [rng.int(2, 5), rng.int(1, 6), rng.int(0, 5)];
+  const ask = `You go round and round with ${f(`g(x) = \\frac{x}{${a}} + ${b}`)}, starting at ${s}. Which number do you have after two rounds?`;
+  const wrong = [[s + a * b, a], [s + 2 * a * b, a * a], [s + a * a * b, a * a], [s + a * b + a * a * b, a]]; // prettier-ignore
+  return volIs(ask, [s + a * b + a * a * b, a * a], wrong, `After one round, it's ${f(frac(s + a * b, a))}.`);
+}
+
+function slvFixed(rng) {
+  const [a, b] = [rng.int(2, 6), rng.int(1, 9)];
+  const top = a > 2 ? rng.int(1, a - 1) : 1;
+  const rule = `${beforeLetter(top, a)}x + ${b}`;
+  const wrong = [[a * b, a + top], [b, a], [a * b, top], [top * b, a - top]]; // prettier-ignore
+  const why = `${f(`x = ${rule}`)} says ${f(`${beforeLetter(a - top, a)}x = ${b}`)}.`;
+  return volIs(`What's the fixed point of ${f(`g(x) = ${rule}`)}?`, [a * b, a - top], wrong, why);
+}
+
+function slvSettles(rng) {
+  const calm = rng.int(0, 1) === 1;
+  const right = f(rng.pick(calm ? CALM_FACTORS : WILD_FACTORS));
+  const wrong = rng
+    .shuffled(calm ? WILD_FACTORS : CALM_FACTORS)
+    .slice(0, 3)
+    .map(f);
+  const prompt = `Four rules have the same fixed point, but different slopes there. With which slope do the steps ${calm ? 'settle' : 'run away'}?`;
+  return { prompt, right, wrong, why: "They settle if the slope is between -1 and 1, and they run away if it's outside." };
+}
+
+function slvOtherWay(rng) {
+  const [first, b] = [rng.int(3, 19), rng.int(2, 12)];
+  const way = rng.pick([1, -1]);
+  const size = Math.max(first, b + 1);
+  const ask = `A rule runs away, because its slope at the fixed point is ${f(frac(way * size, b))}. You use its inverse function instead. Which slope does that one have there?`;
+  const wrong = [[-way * b, size], [-way * size, b], [way * size, b * 2], [size - b, size]]; // prettier-ignore
+  return volIs(ask, [way * b, size], wrong, "It's the reciprocal, and now its size is below 1.");
+}
+
+function slvDamp(rng) {
+  const k = rng.int(11, 29);
+  const slope = f(`-${decimal(k, 1)}`);
+  const ask = `A rule has the slope ${slope} at its fixed point, so it runs away. You go only half of the way at each step. Which slope does the new rule have? Give a fraction.`;
+  const wrong = [[-k, 20], [10 + k, 20], [k - 10, 20], [10 - k, 10]]; // prettier-ignore
+  return volIs(ask, [10 - k, 20], wrong, `It's the mean of 1 and ${slope}.`);
+}
+
+function slvJump(rng) {
+  const [a, s, m, way] = [rng.int(0, 20), nonzero(rng, -6, 6), rng.int(2, 5), rng.pick([1, -1])];
+  const [b, c] = [a + s * m, a + s * m + way * s];
+  const ask = `A chain goes ${[a, b, c].map((v) => f(String(v))).join(', ')}, and each step is the same part of the one before. Where does it end?`;
+  const wrong = [[c + way * s, 1], [a * (m + way) + s * m * m, m + way], [a + b + c, 3], [c * m + s, m]]; // prettier-ignore
+  const why = `The steps are ${f(String(s * m))} and ${f(String(way * s))}, so each one is ${f(frac(way, m))} of the one before.`;
+  return volIs(ask, [a * (m - way) + s * m * m, m - way], wrong, why);
+}
+
+function slvRest(rng) {
+  const [q, s, places] = [rng.pick([5, 6, 8, 9]), rng.int(1, 9), rng.int(2, 4)];
+  const [top, low] = { 5: [1, 1], 6: [3, 2], 8: [4, 1], 9: [9, 1] }[q];
+  const n = div(10 * s * top, low);
+  const ask = `A slow method leaves ${decimal(q, 1)} of the error at each step. The last step was ${decimal(s, places)} long. About how large is the error that's left?`;
+  const wrong = [[s * q, places + 1], [10 * s, places], [n * 10, places + 1], [n + 10 * s, places + 1]]; // prettier-ignore
+  return decimalIs(ask, n, places + 1, wrong, f(`\\frac{${decimal(q, 1)}}{${decimal(10 - q, 1)}} ${DOT} ${decimal(s, places)}`));
+}
+
+function slvGolden(rng) {
+  const b = rng.int(2, 9);
+  const a = b + rng.int(1, 9);
+  const ask = `You go round and round with ${f('x = 1 + \\frac{1}{x}')}, and you're at ${f(frac(a, b))}. What comes next?`;
+  const wrong = [[a + b, b], [a, a + b], [b, a], [a + 1, b]]; // prettier-ignore
+  return volIs(ask, [a + b, a], wrong, f(`1 + ${frac(b, a)}`));
+}
+
+function slvDeflate(rng) {
+  const [r, p, q] = [nonzero(rng, -4, 4), nonzero(rng, -6, 6), nonzero(rng, -9, 9)];
+  const wrong = [[1, -p, q], [1, p, -q], [1, p + r, q], [1, p - r, q], [1, p, q + 1]].map((cs) => poly(cs)); // prettier-ignore
+  const ask = `${f(poly([1, p - r, q - r * p, -r * q]))} has the zero ${f(String(r))}. Divide by ${f(bracket(1, -r))}. What's left?`;
+  return formulaIs(ask, poly([1, p, q]), wrong, `The sums in Horner's way are 1, ${p}, ${q} and 0.`);
+}
+
+function slvOtherZero(rng) {
+  const [a, r, s] = [rng.int(1, 4), nonzero(rng, -7, 7), nonzero(rng, -9, 9)];
+  const ask = `${f(poly([a, -(a * r + s), r * s]))} has the zero ${f(String(r))}. What's the other one?`;
+  const wrong = [[-s, a], [a, s], [s + r, a], [s, a + 1]]; // prettier-ignore
+  return volIs(ask, [s, a], wrong, `What's left after the division is ${f(poly([a, -s]))}.`);
+}
+
+function slvRemainder(rng) {
+  const [a, b, c, r] = [rng.int(1, 5), nonzero(rng, -9, 9), nonzero(rng, -9, 9), nonzero(rng, -4, 4)];
+  const v = a * r * r + b * r + c;
+  const wrong = [[a * r * r - b * r + c, 1], [a * r + b, 1], [c, 1], [v + r, 1]]; // prettier-ignore
+  return volIs(`You divide ${f(poly([a, b, c]))} by ${f(bracket(1, -r))}. What's the remainder?`, [v, 1], wrong, `It's the value at ${f(String(r))}.`);
+}
+
+function slvPivot(rng) {
+  const column = rng
+    .shuffled(upTo(12, (i) => i + 1))
+    .slice(0, 4)
+    .map((v) => v * rng.pick([1, -1]));
+  const size = Math.max(...column.map(abs));
+  const right = rng.int(0, 2) ? -size : size;
+  column[column.findIndex((v) => abs(v) === size)] = right;
+  const ask = `The first column of a system is ${column.map((v) => f(String(v))).join(', ')}. Which number does partial pivoting take?`;
+  return formulaIs(ask, String(right), column.map(String), "It's the one with the largest size, whatever its sign is.");
+}
+
+function slvFactor(rng) {
+  const [a, b] = [nonzero(rng, -12, 12), nonzero(rng, -9, 9)];
+  const ask = `The pivot is ${f(String(a))}, and the number below it is ${f(String(b))}. How many times the pivot's row do you take away from the row below?`;
+  const wrong = [[a, b], [-b, a], [b, 1], [b, a + 13]]; // prettier-ignore
+  return volIs(ask, [b, a], wrong, f(`\\frac{${b}}{${a}}`));
+}
+
+function slvWork(rng) {
+  const [n, k, t] = [100 * rng.int(1, 9), rng.pick([2, 3, 4, 5, 10]), rng.int(1, 9)];
+  const ask = `Elimination takes ${t} second${plural(t)} for ${n} equations. About how many seconds does it take for ${k * n}?`;
+  const why = `The work grows with the third power: ${f(`${k}^3 = ${k ** 3}`)}`;
+  return restIs(ask, t * k ** 3, [t * k, t * k * k, t + k ** 3, t * k ** 3 + k], why);
+}
+
+function slvSystem(rng) {
+  const [a, b, d, e, c, g] = [rng.int(3, 9), rng.int(1, 2), rng.int(1, 2), rng.int(3, 9), rng.int(5, 30), rng.int(5, 30)];
+  const said = `${f(`${a}x + ${inFront(b)}y = ${c}`)} and ${f(`${inFront(d)}x + ${e}y = ${g}`)}, starting with zeros.`;
+  return [said, a, b, c, d, e, g];
+}
+
+function slvJacobi(rng) {
+  const [said, a, b, c, , e, g] = slvSystem(rng);
+  const wrong = [[c, a], [c * e + b * g, a * e], [c - b * g, a], [c * e - b * g, a * e + 1]]; // prettier-ignore
+  const why = `After the first round, ${f(`y = ${frac(g, e)}`)}. Put it into the first equation.`;
+  return volIs(`Jacobi's method solves ${said} What's ${f('x')} after the second round?`, [c * e - b * g, a * e], wrong, why);
+}
+
+function slvSeidel(rng) {
+  const [said, a, , c, d, e, g] = slvSystem(rng);
+  const wrong = [[g, e], [g * a + d * c, a * e], [g - d * c, e], [g * a - d * c, a * e + 1]]; // prettier-ignore
+  const why = `First, ${f(`x = ${frac(c, a)}`)}, and it's used at once.`;
+  return volIs(`The Gauss-Seidel method solves ${said} What's ${f('y')} after the first round?`, [g * a - d * c, a * e], wrong, why);
+}
+
+function slvStrong(rng) {
+  const row = (r) => f(`(${r.join(', ')})`);
+  const right = row(rng.pick(KEPT_ROWS));
+  const wrong = rng.shuffled(LOST_ROWS).slice(0, 3).map(row);
+  const prompt = "In four rows of a system, the first number is the one on the diagonal. Which row passes the test for Jacobi's method?";
+  const why = 'The size of the number on the diagonal has to be larger than the sizes of all the others together.';
+  return { prompt, right, wrong, why };
+}
+
+function slvTolerance(rng) {
+  const [k, n] = [rng.int(2, 5), rng.int(2, 90) * 10];
+  const ask = `The relative tolerance is ${powerOfTen(k)}, and the solution is near ${n}. How short does a step have to be, so that the program stops?`;
+  return decimalIs(ask, n, k, [[n, k + 1], [n, k - 1], [1, k], [2 * n, k]], f(`${n} ${DOT} 10^{-${k}}`)); // prettier-ignore
+}
+
+function slvFlat(rng) {
+  const [e, places, m] = [rng.int(1, 9), rng.int(2, 4), rng.pick([2, 3, 4, 5, 20, 30, 50])];
+  const height = decimal(e * m, places);
+  const ask = `The value at your guess is ${height}, and the slope there is ${m}. About how far are you from the zero?`;
+  const wrong = [[e * m * m, places], [e * m, places], [e, places + 1], [e, places - 1]]; // prettier-ignore
+  return decimalIs(ask, e, places, wrong, f(`\\frac{${height}}{${m}}`));
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -19171,6 +19506,46 @@ export const KINDS = Object.freeze({
   'rnd-best': kind('rounding-and-errors', 'How errors grow', 'advanced', rndBest),
   'rnd-order': kind('rounding-and-errors', 'How errors grow', 'intermediate', rndOrder),
   'rnd-faster': kind('rounding-and-errors', 'How errors grow', 'entry', rndFaster),
+  'slv-value': kind('solving-step-by-step', 'Find the bracket', 'entry', slvValue),
+  'slv-between': kind('solving-step-by-step', 'Find the bracket', 'entry', slvBetween),
+  'slv-changes': kind('solving-step-by-step', 'Find the bracket', 'entry', slvChanges),
+  'slv-middle': kind('solving-step-by-step', 'Cut in half', 'entry', slvMiddle),
+  'slv-half': kind('solving-step-by-step', 'Cut in half', 'entry', slvHalf, false),
+  'slv-cuts': kind('solving-step-by-step', 'Cut in half', 'intermediate', slvCuts),
+  'slv-length': kind('solving-step-by-step', 'Cut in half', 'entry', slvLength),
+  'slv-line': kind('solving-step-by-step', 'Lines and tangents', 'intermediate', slvLine),
+  'slv-root': kind('solving-step-by-step', 'Lines and tangents', 'entry', slvRoot),
+  'slv-tangent': kind('solving-step-by-step', 'Lines and tangents', 'entry', slvTangent),
+  'slv-cube': kind('solving-step-by-step', 'Lines and tangents', 'intermediate', slvCube),
+  'slv-divide': kind('solving-step-by-step', 'Lines and tangents', 'intermediate', slvDivide),
+  'slv-secant': kind('solving-step-by-step', 'Lines and tangents', 'intermediate', slvSecant),
+  'slv-secant-root': kind('solving-step-by-step', 'Lines and tangents', 'intermediate', slvSecantRoot),
+  'slv-level': kind('solving-step-by-step', 'Lines and tangents', 'intermediate', slvLevel),
+  'slv-double': kind('solving-step-by-step', 'Lines and tangents', 'intermediate', slvDouble),
+  'slv-digits': kind('solving-step-by-step', 'How fast?', 'entry', slvDigits),
+  'slv-square': kind('solving-step-by-step', 'How fast?', 'intermediate', slvSquare),
+  'slv-order': kind('solving-step-by-step', 'How fast?', 'intermediate', slvOrder),
+  'slv-part': kind('solving-step-by-step', 'How fast?', 'intermediate', slvPart),
+  'slv-steps': kind('solving-step-by-step', 'How fast?', 'intermediate', slvSteps),
+  'slv-rest': kind('solving-step-by-step', 'How fast?', 'advanced', slvRest),
+  'slv-tolerance': kind('solving-step-by-step', 'How fast?', 'entry', slvTolerance),
+  'slv-flat': kind('solving-step-by-step', 'How fast?', 'intermediate', slvFlat),
+  'slv-round': kind('solving-step-by-step', 'Round and round', 'entry', slvRound),
+  'slv-fixed': kind('solving-step-by-step', 'Round and round', 'intermediate', slvFixed),
+  'slv-settles': kind('solving-step-by-step', 'Round and round', 'entry', slvSettles, false),
+  'slv-other-way': kind('solving-step-by-step', 'Round and round', 'intermediate', slvOtherWay),
+  'slv-damp': kind('solving-step-by-step', 'Round and round', 'advanced', slvDamp),
+  'slv-jump': kind('solving-step-by-step', 'Round and round', 'advanced', slvJump),
+  'slv-golden': kind('solving-step-by-step', 'Round and round', 'entry', slvGolden),
+  'slv-deflate': kind('solving-step-by-step', 'Polynomials and systems', 'intermediate', slvDeflate),
+  'slv-other-zero': kind('solving-step-by-step', 'Polynomials and systems', 'intermediate', slvOtherZero),
+  'slv-remainder': kind('solving-step-by-step', 'Polynomials and systems', 'entry', slvRemainder),
+  'slv-pivot': kind('solving-step-by-step', 'Polynomials and systems', 'entry', slvPivot),
+  'slv-factor': kind('solving-step-by-step', 'Polynomials and systems', 'entry', slvFactor),
+  'slv-work': kind('solving-step-by-step', 'Polynomials and systems', 'intermediate', slvWork),
+  'slv-jacobi': kind('solving-step-by-step', 'Polynomials and systems', 'intermediate', slvJacobi),
+  'slv-seidel': kind('solving-step-by-step', 'Polynomials and systems', 'intermediate', slvSeidel),
+  'slv-strong': kind('solving-step-by-step', 'Polynomials and systems', 'entry', slvStrong, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

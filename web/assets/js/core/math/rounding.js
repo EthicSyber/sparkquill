@@ -29,7 +29,7 @@ const total = (vs) => vs.reduce((a, b) => a.add(b), Q0);
 // --- how numbers are written -----------------------------------------------------------
 
 /** Rounded to so many figures, such as 0.00314 or 3.14e-9. `zeros` keeps the zeros at the end. */
-function figuresOf(v, figures, zeros = false) {
+export function figuresOf(v, figures, zeros = false) {
   if (!v.n) return '0';
   v = pr.nearest(v, figures);
   const exp = pr.lead(v);
@@ -48,7 +48,7 @@ function figuresOf(v, figures, zeros = false) {
 
 /** In a sentence, 3.14e-9 is 3.14*10^-9. */
 const words = (text) => text.replaceAll('e', '*10^');
-const short = (v, figures = 4) => words(figuresOf(v, figures));
+export const short = (v, figures = 4) => words(figuresOf(v, figures));
 
 /** How many digits a number has after the point, or null if they never end. */
 function ends(v) {
@@ -86,7 +86,7 @@ const rough = (e) => (isNum(e) && e.q.d > 1000n ? numberTree(figuresOf(e.q, 6)) 
 /** A sentence that ends with a number. After dots, there's no other one. */
 const ended = (text) => (text.endsWith('…') ? text : `${text}.`);
 const say = (e) => toText(treeOf(e));
-const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+export const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const held = (text) => (text.startsWith('-') ? `(${text})` : text);
 
 function kept(n) {

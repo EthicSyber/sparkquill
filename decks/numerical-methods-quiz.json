@@ -1673,6 +1673,1670 @@
       "answer": "C",
       "category": "NM15: Check what you get",
       "explanation": "After 100 hours, a tiny error had become a third of a second."
+    },
+    {
+      "id": "nm16-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you bring everything in an equation to one side first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Then the equation gets linear"
+        },
+        {
+          "id": "B",
+          "text": "It makes the numbers smaller"
+        },
+        {
+          "id": "C",
+          "text": "The other side can be forgotten, whatever it was"
+        },
+        {
+          "id": "D",
+          "text": "Then you only have to look for a zero"
+        }
+      ],
+      "answer": "D",
+      "category": "NM16: Is there a zero at all?",
+      "explanation": "One function and one question: where is it 0?"
+    },
+    {
+      "id": "nm16-q2",
+      "type": "multiple-choice",
+      "prompt": "A function without jumps is negative at 2 and positive at 3. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its zero is at 2.5"
+        },
+        {
+          "id": "B",
+          "text": "It has a zero between 2 and 3"
+        },
+        {
+          "id": "C",
+          "text": "It has exactly one zero"
+        },
+        {
+          "id": "D",
+          "text": "It rises everywhere"
+        }
+      ],
+      "answer": "B",
+      "category": "NM16: Is there a zero at all?",
+      "explanation": "There may be three of them, but at least one."
+    },
+    {
+      "id": "nm16-q3",
+      "type": "multiple-choice",
+      "prompt": "The sign is the same at every place in your table. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's no zero"
+        },
+        {
+          "id": "B",
+          "text": "There's exactly one zero"
+        },
+        {
+          "id": "C",
+          "text": "The table has a mistake"
+        },
+        {
+          "id": "D",
+          "text": "Nothing for sure"
+        }
+      ],
+      "answer": "D",
+      "category": "NM16: Is there a zero at all?",
+      "explanation": "Two zeros can hide between two places, or a zero can only touch the axis."
+    },
+    {
+      "id": "nm16-q4",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{1}{x - 1}`$ changes its sign between 0 and 2. Why is there no zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a pole at 1 and jumps"
+        },
+        {
+          "id": "B",
+          "text": "It's too small to see"
+        },
+        {
+          "id": "C",
+          "text": "Fractions never have zeros"
+        },
+        {
+          "id": "D",
+          "text": "The zero is at infinity, so it's outside"
+        }
+      ],
+      "answer": "A",
+      "category": "NM16: Is there a zero at all?",
+      "explanation": "The rule needs a function without jumps."
+    },
+    {
+      "id": "nm17-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f(a) < 0`$, $`f(b) > 0`$, and the value in the middle is positive. Which part do you keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $`a`$ to the middle"
+        },
+        {
+          "id": "B",
+          "text": "From the middle to $`b`$"
+        },
+        {
+          "id": "C",
+          "text": "Both parts"
+        },
+        {
+          "id": "D",
+          "text": "The part with the smaller values"
+        }
+      ],
+      "answer": "A",
+      "category": "NM17: Cut it in half",
+      "explanation": "That's where the sign changes."
+    },
+    {
+      "id": "nm17-q2",
+      "type": "multiple-choice",
+      "prompt": "What does bisection need to know about the function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its derivative"
+        },
+        {
+          "id": "B",
+          "text": "Its formula"
+        },
+        {
+          "id": "C",
+          "text": "Its largest value"
+        },
+        {
+          "id": "D",
+          "text": "Only its sign at each place"
+        }
+      ],
+      "answer": "D",
+      "category": "NM17: Cut it in half",
+      "explanation": "That's why it works even for measurements that only say too high or too low."
+    },
+    {
+      "id": "nm17-q3",
+      "type": "multiple-choice",
+      "prompt": "How much shorter is a bracket after ten cuts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10 times"
+        },
+        {
+          "id": "B",
+          "text": "20 times"
+        },
+        {
+          "id": "C",
+          "text": "100 times"
+        },
+        {
+          "id": "D",
+          "text": "About 1000 times"
+        }
+      ],
+      "answer": "D",
+      "category": "NM17: Cut it in half",
+      "explanation": "$`2^{10} = 1024`$"
+    },
+    {
+      "id": "nm17-q4",
+      "type": "multiple-choice",
+      "prompt": "Why should a program with bisection also count its steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The zero may move away"
+        },
+        {
+          "id": "B",
+          "text": "The bracket may stop shrinking when no number is left in between"
+        },
+        {
+          "id": "C",
+          "text": "Python needs a number for each loop"
+        },
+        {
+          "id": "D",
+          "text": "Bisection fails after 100 steps"
+        }
+      ],
+      "answer": "B",
+      "category": "NM17: Cut it in half",
+      "explanation": "The numbers in a computer have gaps."
+    },
+    {
+      "id": "nm18-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does false position cut the bracket?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the line between both ends of the curve meets the axis"
+        },
+        {
+          "id": "B",
+          "text": "In the middle between the two ends of the bracket"
+        },
+        {
+          "id": "C",
+          "text": "Where the tangent at the left end meets the axis"
+        },
+        {
+          "id": "D",
+          "text": "Where the curve between the two ends is steepest"
+        }
+      ],
+      "answer": "A",
+      "category": "NM18: Aim with a line",
+      "explanation": "If one value is close to 0, the cut is close to that end."
+    },
+    {
+      "id": "nm18-q2",
+      "type": "multiple-choice",
+      "prompt": "What can happen to a bracket with false position?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It loses the zero"
+        },
+        {
+          "id": "B",
+          "text": "One end gets stuck and never moves"
+        },
+        {
+          "id": "C",
+          "text": "It gets longer"
+        },
+        {
+          "id": "D",
+          "text": "It jumps to another zero"
+        }
+      ],
+      "answer": "B",
+      "category": "NM18: Aim with a line",
+      "explanation": "So its length says nothing about the error."
+    },
+    {
+      "id": "nm18-q3",
+      "type": "multiple-choice",
+      "prompt": "For $`x^{10} - 1`$ from 0 to 1.3, bisection beats false position. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The power is even, so there are two zeros at the same time"
+        },
+        {
+          "id": "B",
+          "text": "The zero isn't in the bracket, so the line can't find it"
+        },
+        {
+          "id": "C",
+          "text": "The curve is flat first and then shoots up, so the line is a bad guess"
+        },
+        {
+          "id": "D",
+          "text": "The values at both ends have the same sign, so it can't start"
+        }
+      ],
+      "answer": "C",
+      "category": "NM18: Aim with a line",
+      "explanation": "The line meets the axis far on the left, again and again."
+    },
+    {
+      "id": "nm18-q4",
+      "type": "multiple-choice",
+      "prompt": "What do bisection and false position have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both cut in the middle"
+        },
+        {
+          "id": "B",
+          "text": "The zero always stays in the bracket"
+        },
+        {
+          "id": "C",
+          "text": "Both need the slope"
+        },
+        {
+          "id": "D",
+          "text": "Both are equally fast"
+        }
+      ],
+      "answer": "B",
+      "category": "NM18: Aim with a line",
+      "explanation": "That makes both of them safe."
+    },
+    {
+      "id": "nm19-q1",
+      "type": "multiple-choice",
+      "prompt": "You're close to a zero, and a guess has 5 good digits. How many does the next Newton step have, about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "50"
+        }
+      ],
+      "answer": "C",
+      "category": "NM19: Twice as many digits",
+      "explanation": "The error is squared."
+    },
+    {
+      "id": "nm19-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a computer usually find $`\\sqrt{10}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes the mean of $`x`$ and $`\\frac{10}{x}`$, a few times"
+        },
+        {
+          "id": "B",
+          "text": "It looks it up in a huge table of square roots"
+        },
+        {
+          "id": "C",
+          "text": "It tries all the numbers from 3 to 4, one by one"
+        },
+        {
+          "id": "D",
+          "text": "It divides 10 by 2 again and again until it fits"
+        }
+      ],
+      "answer": "A",
+      "category": "NM19: Twice as many digits",
+      "explanation": "That's Newton's method for $`x^2 - 10`$."
+    },
+    {
+      "id": "nm19-q3",
+      "type": "multiple-choice",
+      "prompt": "What's special about the rule $`x \\cdot (2 - 7x)`$ for $`\\frac{1}{7}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It needs only one step"
+        },
+        {
+          "id": "B",
+          "text": "It works from every start"
+        },
+        {
+          "id": "C",
+          "text": "It has no error at all"
+        },
+        {
+          "id": "D",
+          "text": "It needs no division"
+        }
+      ],
+      "answer": "D",
+      "category": "NM19: Twice as many digits",
+      "explanation": "Many chips divide in just this way."
+    },
+    {
+      "id": "nm19-q4",
+      "type": "multiple-choice",
+      "prompt": "When do the digits of Newton's method double?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always, from the first step on"
+        },
+        {
+          "id": "B",
+          "text": "Only for square roots"
+        },
+        {
+          "id": "C",
+          "text": "When the guess is already close"
+        },
+        {
+          "id": "D",
+          "text": "Only if the start is a whole number"
+        }
+      ],
+      "answer": "C",
+      "category": "NM19: Twice as many digits",
+      "explanation": "Far away, the first steps can be slow or go wrong."
+    },
+    {
+      "id": "nm20-q1",
+      "type": "multiple-choice",
+      "prompt": "The tangent at your guess is level. What happens in Newton's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You'd have to divide by 0"
+        },
+        {
+          "id": "B",
+          "text": "You've found the zero"
+        },
+        {
+          "id": "C",
+          "text": "The guess stays where it is"
+        },
+        {
+          "id": "D",
+          "text": "The next step is half as long"
+        }
+      ],
+      "answer": "A",
+      "category": "NM20: When Newton gets lost",
+      "explanation": "A level line never meets the axis."
+    },
+    {
+      "id": "nm20-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a sign that Newton's method runs around in a circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The values get smaller"
+        },
+        {
+          "id": "B",
+          "text": "The same guesses come back"
+        },
+        {
+          "id": "C",
+          "text": "The guesses are all negative"
+        },
+        {
+          "id": "D",
+          "text": "The steps get shorter and shorter"
+        }
+      ],
+      "answer": "B",
+      "category": "NM20: When Newton gets lost",
+      "explanation": "As in 0, 1, 0, 1 for $`x^3 - 2x + 2`$."
+    },
+    {
+      "id": "nm20-q3",
+      "type": "multiple-choice",
+      "prompt": "How fast is Newton's method at a zero where the curve only touches the axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice as fast as usual"
+        },
+        {
+          "id": "B",
+          "text": "As fast as always"
+        },
+        {
+          "id": "C",
+          "text": "As slow as bisection"
+        },
+        {
+          "id": "D",
+          "text": "It never gets closer"
+        }
+      ],
+      "answer": "C",
+      "category": "NM20: When Newton gets lost",
+      "explanation": "For a double zero, half of the error is left each time."
+    },
+    {
+      "id": "nm20-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you keep Newton's method on a leash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Keep a bracket, and cut it in half if a step leads out of it"
+        },
+        {
+          "id": "B",
+          "text": "Start at 0 each time, and take only steps to the right"
+        },
+        {
+          "id": "C",
+          "text": "Round every guess to a whole number before the next step"
+        },
+        {
+          "id": "D",
+          "text": "Use only tangents with a positive slope, and skip all others"
+        }
+      ],
+      "answer": "A",
+      "category": "NM20: When Newton gets lost",
+      "explanation": "Then it's fast and safe."
+    },
+    {
+      "id": "nm21-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the secant method use instead of a tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The line from the origin"
+        },
+        {
+          "id": "B",
+          "text": "The line through the last two points"
+        },
+        {
+          "id": "C",
+          "text": "A level line"
+        },
+        {
+          "id": "D",
+          "text": "The tangent of the inverse function"
+        }
+      ],
+      "answer": "B",
+      "category": "NM21: Two points, no slope",
+      "explanation": "So it needs no derivative."
+    },
+    {
+      "id": "nm21-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between the secant method and false position?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The secant method needs the slope, and false position doesn't"
+        },
+        {
+          "id": "B",
+          "text": "The secant method takes the last two points, even without a change of sign"
+        },
+        {
+          "id": "C",
+          "text": "False position cuts in the middle and doesn't use any lines at all"
+        },
+        {
+          "id": "D",
+          "text": "There's none, these are two names for the same method"
+        }
+      ],
+      "answer": "B",
+      "category": "NM21: Two points, no slope",
+      "explanation": "It gives up the bracket and gets faster."
+    },
+    {
+      "id": "nm21-q3",
+      "type": "multiple-choice",
+      "prompt": "By about how much does the number of good digits grow with each secant step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A factor of 2"
+        },
+        {
+          "id": "B",
+          "text": "One digit"
+        },
+        {
+          "id": "C",
+          "text": "A factor of 10"
+        },
+        {
+          "id": "D",
+          "text": "A factor of 1.6"
+        }
+      ],
+      "answer": "D",
+      "category": "NM21: Two points, no slope",
+      "explanation": "It's the golden ratio."
+    },
+    {
+      "id": "nm21-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the secant method beat Newton's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the function is a line"
+        },
+        {
+          "id": "B",
+          "text": "Always"
+        },
+        {
+          "id": "C",
+          "text": "If you need more than 16 digits"
+        },
+        {
+          "id": "D",
+          "text": "If a slope costs as much work as a value"
+        }
+      ],
+      "answer": "D",
+      "category": "NM21: Two points, no slope",
+      "explanation": "Two secant steps cost as much as one Newton step, and they do more."
+    },
+    {
+      "id": "nm22-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a method of order 2 do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It cuts the error in half"
+        },
+        {
+          "id": "B",
+          "text": "It squares the error, about"
+        },
+        {
+          "id": "C",
+          "text": "It needs exactly 2 steps"
+        },
+        {
+          "id": "D",
+          "text": "It finds 2 digits with each step"
+        }
+      ],
+      "answer": "B",
+      "category": "NM22: How fast is fast?",
+      "explanation": "So the good digits double."
+    },
+    {
+      "id": "nm22-q2",
+      "type": "multiple-choice",
+      "prompt": "The errors are 0.3, 0.09, 0.0081. Which order is that?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "0.3"
+        }
+      ],
+      "answer": "C",
+      "category": "NM22: How fast is fast?",
+      "explanation": "$`0.3^2 = 0.09`$ and $`0.09^2 = 0.0081`$"
+    },
+    {
+      "id": "nm22-q3",
+      "type": "multiple-choice",
+      "prompt": "How many errors in a row do you need to measure the order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "D",
+      "category": "NM22: How fast is fast?",
+      "explanation": "You compare two quotients."
+    },
+    {
+      "id": "nm22-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the order not tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How fast the error melts away close to the goal"
+        },
+        {
+          "id": "B",
+          "text": "How a method behaves far from the goal"
+        },
+        {
+          "id": "C",
+          "text": "Whether the good digits double"
+        },
+        {
+          "id": "D",
+          "text": "Which of two methods wins in the end"
+        }
+      ],
+      "answer": "B",
+      "category": "NM22: How fast is fast?",
+      "explanation": "Far away, a method of order 2 can still get lost."
+    },
+    {
+      "id": "nm23-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a fixed point of $`g`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number with $`g(x) = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "The highest point of $`g`$"
+        },
+        {
+          "id": "C",
+          "text": "A number with $`g(x) = x`$"
+        },
+        {
+          "id": "D",
+          "text": "The number where you start"
+        }
+      ],
+      "answer": "C",
+      "category": "NM23: What goes in comes out",
+      "explanation": "What goes in comes out again."
+    },
+    {
+      "id": "nm23-q2",
+      "type": "multiple-choice",
+      "prompt": "You press the cosine key until nothing changes. Which equation have you solved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\cos x = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\cos x = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = \\cos 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = \\cos x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "NM23: What goes in comes out",
+      "explanation": "The number that stays is its own cosine."
+    },
+    {
+      "id": "nm23-q3",
+      "type": "multiple-choice",
+      "prompt": "Where in the drawing is the fixed point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where $`y = g(x)`$ crosses the horizontal axis"
+        },
+        {
+          "id": "B",
+          "text": "Where $`y = g(x)`$ crosses the line $`y = x`$"
+        },
+        {
+          "id": "C",
+          "text": "Where $`y = g(x)`$ is level"
+        },
+        {
+          "id": "D",
+          "text": "At the origin"
+        }
+      ],
+      "answer": "B",
+      "category": "NM23: What goes in comes out",
+      "explanation": "There, height and place are the same."
+    },
+    {
+      "id": "nm23-q4",
+      "type": "multiple-choice",
+      "prompt": "Which mode does the calculator need for the cosine trick to give 0.739?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Degrees"
+        },
+        {
+          "id": "B",
+          "text": "Radians"
+        },
+        {
+          "id": "C",
+          "text": "Both give the same"
+        },
+        {
+          "id": "D",
+          "text": "Scientific notation"
+        }
+      ],
+      "answer": "B",
+      "category": "NM23: What goes in comes out",
+      "explanation": "In degrees, you'd get the fixed point of another function."
+    },
+    {
+      "id": "nm24-q1",
+      "type": "multiple-choice",
+      "prompt": "The slope of $`g`$ at its fixed point is $`-0.4`$. What do the steps do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They settle, from alternating sides"
+        },
+        {
+          "id": "B",
+          "text": "They run away"
+        },
+        {
+          "id": "C",
+          "text": "They settle, always from the same side"
+        },
+        {
+          "id": "D",
+          "text": "They go back and forth forever"
+        }
+      ],
+      "answer": "A",
+      "category": "NM24: Will it settle?",
+      "explanation": "The size is below 1, and the minus changes the side each time."
+    },
+    {
+      "id": "nm24-q2",
+      "type": "multiple-choice",
+      "prompt": "What can you do if a rule runs away?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take more steps"
+        },
+        {
+          "id": "B",
+          "text": "Start a bit farther away"
+        },
+        {
+          "id": "C",
+          "text": "Write the equation in another way"
+        },
+        {
+          "id": "D",
+          "text": "Round the numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "NM24: Will it settle?",
+      "explanation": "Another rule has another slope at the same solution."
+    },
+    {
+      "id": "nm24-q3",
+      "type": "multiple-choice",
+      "prompt": "What does damping mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You round down"
+        },
+        {
+          "id": "B",
+          "text": "You leave out every second step"
+        },
+        {
+          "id": "C",
+          "text": "You go only part of the way to the new number"
+        },
+        {
+          "id": "D",
+          "text": "You start at 0"
+        }
+      ],
+      "answer": "C",
+      "category": "NM24: Will it settle?",
+      "explanation": "It keeps a rule from jumping too far."
+    },
+    {
+      "id": "nm24-q4",
+      "type": "multiple-choice",
+      "prompt": "Which slope at the fixed point is the best one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "-1"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "0.5"
+        }
+      ],
+      "answer": "C",
+      "category": "NM24: Will it settle?",
+      "explanation": "Then the error is squared, as in Newton's method."
+    },
+    {
+      "id": "nm25-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Aitken's trick assume about the steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're all equally long"
+        },
+        {
+          "id": "B",
+          "text": "They're all positive"
+        },
+        {
+          "id": "C",
+          "text": "They get twice as long each time"
+        },
+        {
+          "id": "D",
+          "text": "Each one is the same part of the one before"
+        }
+      ],
+      "answer": "D",
+      "category": "NM25: Jump ahead",
+      "explanation": "Then the rest of the way is a geometric series."
+    },
+    {
+      "id": "nm25-q2",
+      "type": "multiple-choice",
+      "prompt": "How many numbers of a chain do you need for one jump?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "C",
+      "category": "NM25: Jump ahead",
+      "explanation": "Two steps show the quotient."
+    },
+    {
+      "id": "nm25-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Steffensen's method do after a jump?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stops"
+        },
+        {
+          "id": "B",
+          "text": "It goes on from where it landed"
+        },
+        {
+          "id": "C",
+          "text": "It goes back to the start"
+        },
+        {
+          "id": "D",
+          "text": "It jumps twice as far"
+        }
+      ],
+      "answer": "B",
+      "category": "NM25: Jump ahead",
+      "explanation": "That makes it as fast as Newton's method, without a derivative."
+    },
+    {
+      "id": "nm25-q4",
+      "type": "multiple-choice",
+      "prompt": "Why should you stop jumping when nothing changes anymore?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chain runs away as soon as it's there"
+        },
+        {
+          "id": "B",
+          "text": "The jump would be too long for the computer"
+        },
+        {
+          "id": "C",
+          "text": "The goal starts to move if you look too often"
+        },
+        {
+          "id": "D",
+          "text": "The formula divides by a difference that's nearly 0"
+        }
+      ],
+      "answer": "D",
+      "category": "NM25: Jump ahead",
+      "explanation": "Nearly equal numbers cancel, and only noise is left."
+    },
+    {
+      "id": "nm26-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you divide a polynomial by $`x - r`$ after finding the zero $`r`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make the other zeros positive"
+        },
+        {
+          "id": "B",
+          "text": "To check the sign of $`r`$"
+        },
+        {
+          "id": "C",
+          "text": "So that you don't find $`r`$ again"
+        },
+        {
+          "id": "D",
+          "text": "So that all the coefficients become whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "NM26: One zero at a time",
+      "explanation": "What's left has all the other zeros."
+    },
+    {
+      "id": "nm26-q2",
+      "type": "multiple-choice",
+      "prompt": "In Horner's way, the last sum is 0. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The polynomial has no other zero"
+        },
+        {
+          "id": "B",
+          "text": "You made a mistake"
+        },
+        {
+          "id": "C",
+          "text": "The number is a zero"
+        },
+        {
+          "id": "D",
+          "text": "The polynomial is a line"
+        }
+      ],
+      "answer": "C",
+      "category": "NM26: One zero at a time",
+      "explanation": "The last sum is the value."
+    },
+    {
+      "id": "nm26-q3",
+      "type": "multiple-choice",
+      "prompt": "What's polishing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rounding the zeros"
+        },
+        {
+          "id": "B",
+          "text": "Dividing by the largest coefficient"
+        },
+        {
+          "id": "C",
+          "text": "One or two Newton steps with the original polynomial"
+        },
+        {
+          "id": "D",
+          "text": "Sorting the zeros by size"
+        }
+      ],
+      "answer": "C",
+      "category": "NM26: One zero at a time",
+      "explanation": "The small polynomials carry errors, and the original doesn't."
+    },
+    {
+      "id": "nm26-q4",
+      "type": "multiple-choice",
+      "prompt": "What did Wilkinson change to move the zeros 16 and 17 off the real line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the coefficients, by 1%"
+        },
+        {
+          "id": "B",
+          "text": "The degree of the polynomial"
+        },
+        {
+          "id": "C",
+          "text": "The number of digits in the computer"
+        },
+        {
+          "id": "D",
+          "text": "One coefficient, by about 0.0000001"
+        }
+      ],
+      "answer": "D",
+      "category": "NM26: One zero at a time",
+      "explanation": "It was the question that was touchy, not the method."
+    },
+    {
+      "id": "nm27-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a pivot?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The last unknown"
+        },
+        {
+          "id": "B",
+          "text": "The largest number on the right side"
+        },
+        {
+          "id": "C",
+          "text": "The number that you divide by in elimination"
+        },
+        {
+          "id": "D",
+          "text": "The number of rows"
+        }
+      ],
+      "answer": "C",
+      "category": "NM27: Swap before you divide",
+      "explanation": "A tiny one makes a huge factor."
+    },
+    {
+      "id": "nm27-q2",
+      "type": "multiple-choice",
+      "prompt": "What does partial pivoting do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sorts the unknowns by size before you start"
+        },
+        {
+          "id": "B",
+          "text": "It leaves out the rows with the smallest entries"
+        },
+        {
+          "id": "C",
+          "text": "It swaps the row with the largest entry of the column to the top"
+        },
+        {
+          "id": "D",
+          "text": "It divides every row by the sum of all its entries"
+        }
+      ],
+      "answer": "C",
+      "category": "NM27: Swap before you divide",
+      "explanation": "Then no factor is larger than 1."
+    },
+    {
+      "id": "nm27-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a huge factor bad?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The computer can't multiply by numbers above 1000"
+        },
+        {
+          "id": "B",
+          "text": "It changes the exact solution of the system"
+        },
+        {
+          "id": "C",
+          "text": "The numbers of the other row fall off when you round"
+        },
+        {
+          "id": "D",
+          "text": "It turns the linear system into another kind"
+        }
+      ],
+      "answer": "C",
+      "category": "NM27: Swap before you divide",
+      "explanation": "The row is wiped out, and what it knew is lost."
+    },
+    {
+      "id": "nm27-q4",
+      "type": "multiple-choice",
+      "prompt": "Twice as many equations: how much more work is elimination?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 times"
+        },
+        {
+          "id": "B",
+          "text": "4 times"
+        },
+        {
+          "id": "C",
+          "text": "16 times"
+        },
+        {
+          "id": "D",
+          "text": "8 times"
+        }
+      ],
+      "answer": "D",
+      "category": "NM27: Swap before you divide",
+      "explanation": "The work grows with $`n^3`$."
+    },
+    {
+      "id": "nm28-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do with each row in Jacobi's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solve it for its own unknown, and put in the old numbers"
+        },
+        {
+          "id": "B",
+          "text": "Divide it by the row above"
+        },
+        {
+          "id": "C",
+          "text": "Swap it with the next one"
+        },
+        {
+          "id": "D",
+          "text": "Leave it out if it's small"
+        }
+      ],
+      "answer": "A",
+      "category": "NM28: Round by round",
+      "explanation": "Then do it again with the new numbers."
+    },
+    {
+      "id": "nm28-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the Gauss-Seidel method do differently?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses each new number at once"
+        },
+        {
+          "id": "B",
+          "text": "It starts with ones"
+        },
+        {
+          "id": "C",
+          "text": "It works from the last row to the first"
+        },
+        {
+          "id": "D",
+          "text": "It needs the slope"
+        }
+      ],
+      "answer": "A",
+      "category": "NM28: Round by round",
+      "explanation": "That often saves about half of the rounds."
+    },
+    {
+      "id": "nm28-q3",
+      "type": "multiple-choice",
+      "prompt": "When do both methods settle for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If each diagonal number is larger than the rest of its row together"
+        },
+        {
+          "id": "B",
+          "text": "If all numbers are positive"
+        },
+        {
+          "id": "C",
+          "text": "If the matrix is small"
+        },
+        {
+          "id": "D",
+          "text": "If the right side is 0"
+        }
+      ],
+      "answer": "A",
+      "category": "NM28: Round by round",
+      "explanation": "Larger in size: the signs don't matter."
+    },
+    {
+      "id": "nm28-q4",
+      "type": "multiple-choice",
+      "prompt": "For which systems do you use them instead of elimination?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Small ones with two unknowns"
+        },
+        {
+          "id": "B",
+          "text": "Huge ones where most numbers are 0"
+        },
+        {
+          "id": "C",
+          "text": "Ones without a solution"
+        },
+        {
+          "id": "D",
+          "text": "Ones with whole numbers"
+        }
+      ],
+      "answer": "B",
+      "category": "NM28: Round by round",
+      "explanation": "Each round only touches the numbers that aren't 0."
+    },
+    {
+      "id": "nm29-q1",
+      "type": "multiple-choice",
+      "prompt": "What takes the place of the tangent if there are two letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "A steeper tangent"
+        },
+        {
+          "id": "C",
+          "text": "The line $`y = x`$"
+        },
+        {
+          "id": "D",
+          "text": "A plane that touches"
+        }
+      ],
+      "answer": "D",
+      "category": "NM29: Newton for two",
+      "explanation": "The partial derivatives are its slopes."
+    },
+    {
+      "id": "nm29-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you solve in every step of Newton's method for several equations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A quadratic equation"
+        },
+        {
+          "id": "B",
+          "text": "A small linear system"
+        },
+        {
+          "id": "C",
+          "text": "A differential equation"
+        },
+        {
+          "id": "D",
+          "text": "The original system"
+        }
+      ],
+      "answer": "B",
+      "category": "NM29: Newton for two",
+      "explanation": "It gives you the step in every direction."
+    },
+    {
+      "id": "nm29-q3",
+      "type": "multiple-choice",
+      "prompt": "What's in the Jacobian matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the guesses so far"
+        },
+        {
+          "id": "B",
+          "text": "The values of the functions"
+        },
+        {
+          "id": "C",
+          "text": "All the partial derivatives"
+        },
+        {
+          "id": "D",
+          "text": "The squares of the errors"
+        }
+      ],
+      "answer": "C",
+      "category": "NM29: Newton for two",
+      "explanation": "One row for each equation, one column for each letter."
+    },
+    {
+      "id": "nm29-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a phone need four satellites?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has four unknowns: three for the place, and the error of its clock"
+        },
+        {
+          "id": "B",
+          "text": "It has three unknowns, and one satellite is a spare for bad weather"
+        },
+        {
+          "id": "C",
+          "text": "Each one covers a quarter of the sky, so that no direction is left out"
+        },
+        {
+          "id": "D",
+          "text": "It takes the mean of four places, so that the errors cancel"
+        }
+      ],
+      "answer": "A",
+      "category": "NM29: Newton for two",
+      "explanation": "Four unknowns need four equations."
+    },
+    {
+      "id": "nm30-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f(x)`$ is tiny, but the curve is very flat. What do you know about the error of $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's tiny, too"
+        },
+        {
+          "id": "B",
+          "text": "It can still be large"
+        },
+        {
+          "id": "C",
+          "text": "It's exactly 0"
+        },
+        {
+          "id": "D",
+          "text": "It's as large as $`f(x)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "NM30: When to stop",
+      "explanation": "The error is about the value divided by the slope."
+    },
+    {
+      "id": "nm30-q2",
+      "type": "multiple-choice",
+      "prompt": "A slow method takes a very small step. What does it mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's done"
+        },
+        {
+          "id": "B",
+          "text": "It has gone wrong"
+        },
+        {
+          "id": "C",
+          "text": "The next step will be large"
+        },
+        {
+          "id": "D",
+          "text": "Maybe only that it's slow"
+        }
+      ],
+      "answer": "D",
+      "category": "NM30: When to stop",
+      "explanation": "If 90% of the error is left each time, the rest is 9 times as long as the last step."
+    },
+    {
+      "id": "nm30-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does every loop need a largest number of steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the result gets more exact with each round of the loop"
+        },
+        {
+          "id": "B",
+          "text": "So that the user can count along and knows how long it takes"
+        },
+        {
+          "id": "C",
+          "text": "Because a computer can't count higher than its largest number"
+        },
+        {
+          "id": "D",
+          "text": "So that the program stops even if the method never settles"
+        }
+      ],
+      "answer": "D",
+      "category": "NM30: When to stop",
+      "explanation": "It's an emergency brake, not a success."
+    },
+    {
+      "id": "nm30-q4",
+      "type": "multiple-choice",
+      "prompt": "Why shouldn't you wait until $`f(x)`$ is exactly 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With rounding, that may never happen"
+        },
+        {
+          "id": "B",
+          "text": "It takes only one step"
+        },
+        {
+          "id": "C",
+          "text": "0 isn't a number for a computer"
+        },
+        {
+          "id": "D",
+          "text": "Then the slope would be 0, too"
+        }
+      ],
+      "answer": "A",
+      "category": "NM30: When to stop",
+      "explanation": "Use a tolerance."
+    },
+    {
+      "id": "nm31-q1",
+      "type": "multiple-choice",
+      "prompt": "You have a bracket and a formula for the slope. What's the best choice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bisection only, without any use of the slope"
+        },
+        {
+          "id": "B",
+          "text": "Newton without a look at the bracket"
+        },
+        {
+          "id": "C",
+          "text": "Trying random numbers in the bracket"
+        },
+        {
+          "id": "D",
+          "text": "Newton steps that may not leave the bracket"
+        }
+      ],
+      "answer": "D",
+      "category": "NM31: Which way?",
+      "explanation": "Fast near the zero, and safe everywhere."
+    },
+    {
+      "id": "nm31-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Brent's method do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses only tangents, and starts again if one of them is level"
+        },
+        {
+          "id": "B",
+          "text": "It solves large linear systems round by round, without any swaps"
+        },
+        {
+          "id": "C",
+          "text": "It finds all the zeros of a polynomial at once with a matrix"
+        },
+        {
+          "id": "D",
+          "text": "It keeps a bracket, tries fast steps, and cuts in half if they don't help"
+        }
+      ],
+      "answer": "D",
+      "category": "NM31: Which way?",
+      "explanation": "That's why it's the usual choice for one equation."
+    },
+    {
+      "id": "nm31-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does Kepler's equation $`E = M + k \\cdot \\sin E`$ settle so well for the Earth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Earth is close to the sun"
+        },
+        {
+          "id": "B",
+          "text": "$`M`$ is a whole number"
+        },
+        {
+          "id": "C",
+          "text": "The sine is always positive"
+        },
+        {
+          "id": "D",
+          "text": "$`k`$ is small, so the slope is small"
+        }
+      ],
+      "answer": "D",
+      "category": "NM31: Which way?",
+      "explanation": "The slope is $`k \\cdot \\cos E`$, and $`k`$ is only 0.0167."
+    },
+    {
+      "id": "nm31-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the last thing to do with a solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Round it to a whole number"
+        },
+        {
+          "id": "B",
+          "text": "Start again from the same guess"
+        },
+        {
+          "id": "C",
+          "text": "Take its square root"
+        },
+        {
+          "id": "D",
+          "text": "Put it back into the equation"
+        }
+      ],
+      "answer": "D",
+      "category": "NM31: Which way?",
+      "explanation": "It costs almost nothing and catches most mistakes."
     }
   ]
 }

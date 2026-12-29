@@ -1,0 +1,757 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "solving-step-by-step",
+  "title": "Solving step by step",
+  "description": "Brackets and bisection, false position, Newton's method and the secant method, the order of a method, fixed points, polynomials, and systems solved round by round. You type every answer.",
+  "tags": [
+    "numerical-methods"
+  ],
+  "questions": [
+    {
+      "id": "slv-side",
+      "type": "command",
+      "prompt": "Write $`x^3 = 5x + 2`$ as $`f(x) = 0`$, with $`x^3`$ in front and a plus. What's $`f(3)`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Find the bracket",
+      "difficulty": "entry",
+      "explanation": "$`f(x) = x^3 - 5x - 2`$"
+    },
+    {
+      "id": "slv-seventy",
+      "type": "command",
+      "prompt": "$`x^2 = 70`$ has a solution between two neighboring positive whole numbers. What's the smaller one?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Find the bracket",
+      "difficulty": "entry",
+      "explanation": "$`8^2 = 64`$ and $`9^2 = 81`$"
+    },
+    {
+      "id": "slv-exp",
+      "type": "command",
+      "prompt": "$`e^x = 30`$ has a solution between two neighboring whole numbers. What's the smaller one?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Find the bracket",
+      "difficulty": "intermediate",
+      "explanation": "$`e^3 \\approx 20.1`$ and $`e^4 \\approx 54.6`$"
+    },
+    {
+      "id": "slv-signs",
+      "type": "command",
+      "prompt": "A table shows the values 3, 1, -2, -5, -1, 4, 6. How many zeros do you find by the changes of the sign?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Find the bracket",
+      "difficulty": "entry",
+      "explanation": "One between 1 and -2, one between -1 and 4"
+    },
+    {
+      "id": "slv-cubic-count",
+      "type": "command",
+      "prompt": "You make a table of $`x^3 - 7x + 3`$ from -3 to 3 with whole numbers. How often does the sign change?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Find the bracket",
+      "difficulty": "intermediate",
+      "explanation": "The values are -3, 9, 9, 3, -3, -3 and 9."
+    },
+    {
+      "id": "slv-pole",
+      "type": "command",
+      "prompt": "$`\\frac{1}{x - 4}`$ has different signs at 3 and at 5. Is there a zero in between? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Find the bracket",
+      "difficulty": "intermediate",
+      "explanation": "There's a pole at 4, and the function jumps."
+    },
+    {
+      "id": "slv-touch",
+      "type": "command",
+      "prompt": "$`(x - 1)^2`$ has the same sign at 0 and at 3. Can there be a zero in between? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Find the bracket",
+      "difficulty": "intermediate",
+      "explanation": "At 1, the curve only touches the axis."
+    },
+    {
+      "id": "slv-mid",
+      "type": "command",
+      "prompt": "A bracket goes from 1.4 to 1.5. Where does bisection look next?",
+      "accept": [
+        "1.45"
+      ],
+      "match": "math",
+      "category": "Cut in half",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1.4 + 1.5}{2}`$"
+    },
+    {
+      "id": "slv-second",
+      "type": "command",
+      "prompt": "Bisection looks for $`\\sqrt{7}`$ and starts with the bracket from 2 to 3. What's the second middle?",
+      "accept": [
+        "2.75"
+      ],
+      "match": "math",
+      "category": "Cut in half",
+      "difficulty": "intermediate",
+      "explanation": "$`2.5^2 = 6.25`$ is too small, so the bracket goes from 2.5 to 3."
+    },
+    {
+      "id": "slv-shorter",
+      "type": "command",
+      "prompt": "A bracket is 6 long. How long is it after 4 cuts in half?",
+      "accept": [
+        "0.375"
+      ],
+      "match": "math",
+      "category": "Cut in half",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6}{2^4}`$"
+    },
+    {
+      "id": "slv-count",
+      "type": "command",
+      "prompt": "A bracket is 2 long. How many cuts in half does it take until it's at most 0.001 long?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Cut in half",
+      "difficulty": "intermediate",
+      "explanation": "$`2^{11} = 2048`$, and you need at least 2000."
+    },
+    {
+      "id": "slv-count-more",
+      "type": "command",
+      "prompt": "You already have a bracket of 0.001 and want one of at most 0.000001. How many more cuts does that take?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Cut in half",
+      "difficulty": "advanced",
+      "explanation": "1000 times shorter takes 10 cuts, wherever you start."
+    },
+    {
+      "id": "slv-off",
+      "type": "command",
+      "prompt": "You stop at a bracket from 3.140 to 3.148 and take the middle. By how much can you be off at most?",
+      "accept": [
+        "0.004"
+      ],
+      "match": "math",
+      "category": "Cut in half",
+      "difficulty": "intermediate",
+      "explanation": "Half of the length"
+    },
+    {
+      "id": "slv-false",
+      "type": "command",
+      "prompt": "$`f(0) = -3`$ and $`f(1) = 9`$. Where does the line through these points meet the axis?",
+      "accept": [
+        "0.25"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{0 \\cdot 9 - 1 \\cdot (-3)}{9 - (-3)}`$"
+    },
+    {
+      "id": "slv-false-two",
+      "type": "command",
+      "prompt": "$`f(2) = -6`$ and $`f(5) = 3`$. Where does false position cut?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2 \\cdot 3 - 5 \\cdot (-6)}{3 - (-6)} = \\frac{36}{9}`$"
+    },
+    {
+      "id": "slv-babylon",
+      "type": "command",
+      "prompt": "You look for $`\\sqrt{30}`$ and guess 5. What's the mean of your guess and $`\\frac{30}{5}`$?",
+      "accept": [
+        "5.5"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{5 + 6}{2}`$, and that's one step of Newton's method."
+    },
+    {
+      "id": "slv-newton",
+      "type": "command",
+      "prompt": "$`f(4) = 6`$ and $`f'(4) = 3`$. What's the next guess in Newton's method?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "entry",
+      "explanation": "$`4 - \\frac{6}{3}`$"
+    },
+    {
+      "id": "slv-newton-poly",
+      "type": "command",
+      "prompt": "$`f(x) = x^3 - 2x - 5`$. Start at 2, and take one step of Newton's method.",
+      "accept": [
+        "2.1"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "intermediate",
+      "explanation": "$`2 - \\frac{-1}{10}`$. Newton used this very equation."
+    },
+    {
+      "id": "slv-newton-log",
+      "type": "command",
+      "prompt": "$`f(x) = \\ln x - 1`$. Start at 1, and take one step of Newton's method.",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "advanced",
+      "explanation": "$`1 - \\frac{-1}{1}`$"
+    },
+    {
+      "id": "slv-chip",
+      "type": "command",
+      "prompt": "A chip finds $`\\frac{1}{8}`$ with $`x \\cdot (2 - 8x)`$ and starts at 0.1. What comes next?",
+      "accept": [
+        "0.12"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "intermediate",
+      "explanation": "$`0.1 \\cdot 1.2`$"
+    },
+    {
+      "id": "slv-start",
+      "type": "command",
+      "prompt": "The tangent of $`x^2 - 10x + 3`$ is level at one place, and Newton's method can't start there. Which place is it?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`2x - 10`$."
+    },
+    {
+      "id": "slv-circle",
+      "type": "command",
+      "prompt": "$`f(x) = x^3 - 5x`$. Newton's method starts at 1. Where is it after one step?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "advanced",
+      "explanation": "$`1 - \\frac{-4}{-2}`$. The next step leads back to 1, so it runs in a circle."
+    },
+    {
+      "id": "slv-touching",
+      "type": "command",
+      "prompt": "Newton's method looks for the zero of $`(x - 7)^2`$ and starts at 15. Where is it after two steps?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "intermediate",
+      "explanation": "Each step goes half of the way: 11, then 9."
+    },
+    {
+      "id": "slv-chord",
+      "type": "command",
+      "prompt": "The last two guesses are 1 and 3, with $`f(1) = 8`$ and $`f(3) = 4`$. What's the next guess of the secant method?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "intermediate",
+      "explanation": "$`3 - 4 \\cdot \\frac{3 - 1}{4 - 8}`$"
+    },
+    {
+      "id": "slv-chord-root",
+      "type": "command",
+      "prompt": "One step of the secant method for $`x^2 = 12`$ with the guesses 3 and 4: where does it lead? Give a fraction.",
+      "accept": [
+        "24/7"
+      ],
+      "match": "math",
+      "category": "Lines and tangents",
+      "difficulty": "intermediate",
+      "explanation": "$`4 - 4 \\cdot \\frac{1}{7}`$"
+    },
+    {
+      "id": "slv-double",
+      "type": "command",
+      "prompt": "A guess has 4 good digits and is close to a simple zero. About how many does it have after one step of Newton's method?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "entry",
+      "explanation": "They double."
+    },
+    {
+      "id": "slv-doubles",
+      "type": "command",
+      "prompt": "A chip starts with 5 good digits, and each step doubles them. How many steps does it take to at least 50?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "intermediate",
+      "explanation": "5, 10, 20, 40, 80"
+    },
+    {
+      "id": "slv-order-two",
+      "type": "command",
+      "prompt": "Three errors in a row are 0.01, 0.0001 and 0.00000001. What's the order?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "entry",
+      "explanation": "The exponents are 2, 4 and 8, so they double."
+    },
+    {
+      "id": "slv-order-one",
+      "type": "command",
+      "prompt": "Three errors in a row are 0.8, 0.2 and 0.05. What's the order?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "entry",
+      "explanation": "A quarter is left each time, so it's linear."
+    },
+    {
+      "id": "slv-linear",
+      "type": "command",
+      "prompt": "A linear method leaves 0.1 of the error at each step. It's 0.03 now. How large is it after 2 steps?",
+      "accept": [
+        "0.0003"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "entry",
+      "explanation": "$`0.03 \\cdot 0.1^2`$"
+    },
+    {
+      "id": "slv-linear-steps",
+      "type": "command",
+      "prompt": "A linear method leaves a quarter of the error at each step. How many steps make it at least 1000 times smaller?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "intermediate",
+      "explanation": "$`4^5 = 1024`$"
+    },
+    {
+      "id": "slv-left",
+      "type": "command",
+      "prompt": "A method leaves 0.75 of the error at each step. The last step was 0.02 long. About how large is the error that's left?",
+      "accept": [
+        "0.06"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{0.75}{0.25} \\cdot 0.02`$"
+    },
+    {
+      "id": "slv-by-slope",
+      "type": "command",
+      "prompt": "The value at your guess is 0.006, and the slope there is 0.1. About how far are you from the zero?",
+      "accept": [
+        "0.06"
+      ],
+      "match": "math",
+      "category": "How fast?",
+      "difficulty": "intermediate",
+      "explanation": "The value, divided by the slope. The curve is flat, so a small value doesn't say much."
+    },
+    {
+      "id": "slv-round-one",
+      "type": "command",
+      "prompt": "$`g(x) = \\frac{x + 6}{4}`$. Start at 2. What do you have after two rounds?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "entry",
+      "explanation": "2 is already a fixed point: $`\\frac{8}{4} = 2`$"
+    },
+    {
+      "id": "slv-round-two",
+      "type": "command",
+      "prompt": "$`g(x) = 10 - \\frac{x}{2}`$. Start at 0. What do you have after three rounds?",
+      "accept": [
+        "7.5"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "entry",
+      "explanation": "10, 5, 7.5"
+    },
+    {
+      "id": "slv-fixed-line",
+      "type": "command",
+      "prompt": "What's the fixed point of $`g(x) = 10 - \\frac{x}{2}`$?",
+      "accept": [
+        "20/3"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{3}{2}x = 10`$"
+    },
+    {
+      "id": "slv-fixed-root",
+      "type": "command",
+      "prompt": "What's the positive fixed point of $`g(x) = \\sqrt{2x + 15}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 = 2x + 15`$, and $`25 = 10 + 15`$"
+    },
+    {
+      "id": "slv-key",
+      "type": "command",
+      "prompt": "You type 81 and press the root key again and again. Where do the numbers settle?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "intermediate",
+      "explanation": "9, 3, 1.73, 1.32 and so on"
+    },
+    {
+      "id": "slv-slope",
+      "type": "command",
+      "prompt": "What's the slope of $`g(x) = \\frac{6}{x + 1}`$ at its fixed point 2? Give a fraction.",
+      "accept": [
+        "-2/3"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "intermediate",
+      "explanation": "$`-\\frac{6}{(x + 1)^2}`$"
+    },
+    {
+      "id": "slv-settle",
+      "type": "command",
+      "prompt": "The fixed point of $`g(x) = x^2 - 6`$ is 3. If you start close to it, do the steps settle there? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Round and round",
+      "difficulty": "intermediate",
+      "explanation": "The slope is $`2 \\cdot 3 = 6`$."
+    },
+    {
+      "id": "slv-inverse",
+      "type": "command",
+      "prompt": "A rule has the slope -5 at its fixed point. Which slope does its inverse function have there?",
+      "accept": [
+        "-0.2"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "intermediate",
+      "explanation": "The reciprocal"
+    },
+    {
+      "id": "slv-damped",
+      "type": "command",
+      "prompt": "A rule has the slope -1.8 at its fixed point. You go only half of the way each time. Which slope does the new rule have?",
+      "accept": [
+        "-0.4"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "advanced",
+      "explanation": "The mean of 1 and -1.8"
+    },
+    {
+      "id": "slv-jump-up",
+      "type": "command",
+      "prompt": "A chain goes 2, 6, 8, and each step is half of the one before. Where does it end?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "intermediate",
+      "explanation": "$`8 + 1 + 0.5 + 0.25`$ and so on"
+    },
+    {
+      "id": "slv-jump-web",
+      "type": "command",
+      "prompt": "A chain goes 9, 3, 5, and each step is the same part of the one before. Where does it end?",
+      "accept": [
+        "4.5"
+      ],
+      "match": "math",
+      "category": "Round and round",
+      "difficulty": "advanced",
+      "explanation": "$`9 - \\frac{(-6)^2}{5 - 6 + 9} = 9 - \\frac{36}{8}`$"
+    },
+    {
+      "id": "slv-deflate",
+      "type": "command",
+      "prompt": "$`x^2 - 11x + 24`$ has the zero 3. What's left after you divide by $`x - 3`$?",
+      "accept": [
+        "x - 8"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 8 = 24`$"
+    },
+    {
+      "id": "slv-deflate-three",
+      "type": "command",
+      "prompt": "$`x^3 - 2x^2 - 5x + 6`$ has the zero 1. What's left after you divide by $`x - 1`$?",
+      "accept": [
+        "x^2 - x - 6"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "intermediate",
+      "explanation": "The sums are 1, -1, -6 and 0."
+    },
+    {
+      "id": "slv-last-zero",
+      "type": "command",
+      "prompt": "$`x^3 - 2x^2 - 5x + 6`$ has the zeros 1 and 3. What's the third one?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 - x - 6 = (x - 3)(x + 2)`$"
+    },
+    {
+      "id": "slv-remainder",
+      "type": "command",
+      "prompt": "What's the remainder of $`x^3 + 1`$, divided by $`x - 2`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Polynomials",
+      "difficulty": "entry",
+      "explanation": "It's the value at 2."
+    },
+    {
+      "id": "slv-pivot",
+      "type": "command",
+      "prompt": "The first column of a system is 2, -9, 7, 0. Which number does partial pivoting take?",
+      "accept": [
+        "-9"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "The one with the largest size"
+    },
+    {
+      "id": "slv-factor",
+      "type": "command",
+      "prompt": "The pivot is 8, and the number below it is -2. How many times the pivot's row do you take away?",
+      "accept": [
+        "-0.25"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{-2}{8}`$"
+    },
+    {
+      "id": "slv-work",
+      "type": "command",
+      "prompt": "A system takes 4 seconds with elimination. How many seconds does one with three times as many equations take, about?",
+      "accept": [
+        "108"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 3^3`$"
+    },
+    {
+      "id": "slv-wiped",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. What does it make of $`5 - 20000`$?",
+      "accept": [
+        "-20000"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "advanced",
+      "explanation": "$`-19995`$ needs five digits, and it's rounded. The 5 is wiped out."
+    },
+    {
+      "id": "slv-jacobi",
+      "type": "command",
+      "prompt": "$`4x + y = 6`$ and $`x + 2y = 5`$. Start Jacobi's method with zeros. What's $`(x, y)`$ after one round?",
+      "accept": [
+        "(3/2, 5/2)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6}{4}`$ and $`\\frac{5}{2}`$"
+    },
+    {
+      "id": "slv-seidel",
+      "type": "command",
+      "prompt": "$`4x + y = 6`$ and $`x + 2y = 5`$. Start the Gauss-Seidel method with zeros. What's $`y`$ after one round?",
+      "accept": [
+        "1.75"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "$`x = 1.5`$ is used at once: $`\\frac{5 - 1.5}{2}`$"
+    },
+    {
+      "id": "slv-dominant",
+      "type": "command",
+      "prompt": "The rows of a matrix are 6, 2, 3 and 1, 4, 2 and 3, 3, 7. Is it diagonally dominant? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "$`6 > 5`$, $`4 > 3`$ and $`7 > 6`$"
+    },
+    {
+      "id": "slv-rod",
+      "type": "command",
+      "prompt": "A rod is 0 degrees at one end and 80 at the other, with three points in between, equally far apart. What temperature does the middle one settle at?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Each point is the mean of its neighbors, so the temperature rises evenly."
+    },
+    {
+      "id": "slv-newton-two",
+      "type": "command",
+      "prompt": "$`f`$ and $`g`$ are 0 where you want to go. At your guess $`(1, 1)`$, the step $`(p, q)`$ solves $`2p + q = 3`$ and $`p - q = 0`$. Where do you go next?",
+      "accept": [
+        "(2, 2)"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "advanced",
+      "explanation": "$`p = q = 1`$, so add 1 to both."
+    },
+    {
+      "id": "slv-jacobian",
+      "type": "command",
+      "prompt": "Newton's method solves 5 equations with 5 letters. How many partial derivatives does it need in each step?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Systems",
+      "difficulty": "intermediate",
+      "explanation": "Each of the 5 equations has 5 slopes."
+    },
+    {
+      "id": "slv-tolerance",
+      "type": "command",
+      "prompt": "The relative tolerance is $`10^{-4}`$, and the solution is near 700. How short does a step have to be, so that the program stops?",
+      "accept": [
+        "0.07"
+      ],
+      "match": "math",
+      "category": "Stop and choose",
+      "difficulty": "intermediate",
+      "explanation": "$`700 \\cdot 10^{-4}`$"
+    },
+    {
+      "id": "slv-choose-sign",
+      "type": "command",
+      "prompt": "You only learn whether a value is too high or too low, and you have a bracket. Which method do you use?",
+      "accept": [
+        "bisection",
+        "bisect",
+        "the bisection method",
+        "cut in half",
+        "halving"
+      ],
+      "category": "Stop and choose",
+      "difficulty": "intermediate",
+      "explanation": "It needs nothing but the sign."
+    },
+    {
+      "id": "slv-choose-values",
+      "type": "command",
+      "prompt": "You have two good guesses but no derivative. Which method gives you about 1.6 times as many digits with each step?",
+      "accept": [
+        "secant",
+        "the secant method",
+        "secant method",
+        "secants"
+      ],
+      "category": "Stop and choose",
+      "difficulty": "intermediate",
+      "explanation": "It takes the line through the last two points."
+    },
+    {
+      "id": "slv-kepler",
+      "type": "command",
+      "prompt": "Kepler's equation is $`E = M + k \\sin E`$. The largest slope of the right side is k. What's the largest part of the error that's left after 2 rounds, for $`k = 0.2`$?",
+      "accept": [
+        "0.04"
+      ],
+      "match": "math",
+      "category": "Stop and choose",
+      "difficulty": "advanced",
+      "explanation": "$`0.2^2`$"
+    }
+  ]
+}

@@ -3205,6 +3205,134 @@ def check_fields(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_guesses(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about solving step by step, answered again with the methods of the lesson test, in fractions."""
+    from .test_guess_lessons import WILD, changes, chord, cuts, out_of, rounds, strong
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    v = [Fraction(x) for x in re.findall(r"-?\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    whole = lambda tex: [Fraction(x) for x in re.findall(r"-?\d+(?:\.\d+)?", tex)]  # noqa: E731
+    points = [(whole(t.split("=")[0])[0], Fraction(t.split("=")[1])) for t in lines if re.match(r"f\(-?\d+\) =", t)]
+    rule = lambda tex: lambda x: value(tex.split("=")[-1] if "g(x)" in tex or tex.startswith(("x =", "f(x)")) else tex.split("=")[0], {"x": x})  # noqa: E731
+    slope = lambda f, x: (f(x + 1e-4) - f(x - 1e-4)) / 2e-4  # noqa: E731
+    newton = lambda f, x: x - f(x) / slope(f, x)  # noqa: E731
+    exponent = lambda tex: -int(re.search(r"10\^\{(-?\d+)\}", tex)[1])  # noqa: E731
+    ok, room = None, 1e-9
+    if name == "value":
+        true = rule(lines[0])(float(whole(lines[1])[0]))
+    elif name == "between":
+        p, n = whole(lines[0].replace("^", " "))
+        true = next(k for k in range(99) if k ** p < n < (k + 1) ** p)
+    elif name == "changes":
+        true = changes(lambda k: int(lines[k]), range(6))
+    elif name == "middle":
+        true = (v[0] + v[1]) / 2
+    elif name == "half":
+        at = dict(points)
+        a, m, b = sorted(at)
+        ok = lambda t: whole(t) in [[p, r] for p, r in ((a, m), (m, b)) if at[p] * at[r] < 0]  # noqa: E731
+    elif name == "cuts":
+        true = cuts(v[0], v[1])
+    elif name == "length":
+        true = v[0]
+        for _ in range(int(v[1])):
+            true /= 2
+    elif name in ("line", "secant"):
+        true = chord(dict(points).get, *(x for x, _ in points))
+    elif name == "secant-root":
+        n = whole(lines[0].split(" - ")[1])[0]
+        true = chord(lambda x: x * x - n, v[0], v[1])
+    elif name == "root":
+        true, room = newton(lambda x: x * x - whole(lines[0])[0], float(v[0])), 1e-6
+    elif name == "cube":
+        true, room = newton(rule(lines[0]), float(v[0])), 1e-5
+    elif name == "tangent":
+        true = points[0][0] - points[0][1] / Fraction(lines[1].split("=")[1])
+    elif name == "divide":
+        true = rule(lines[1])(float(v[0]))
+        assert abs(newton(lambda x: 1 / x - 1 / value(lines[0]), float(v[0])) - true) < 1e-5
+    elif name == "level":
+        ok = lambda t: abs(slope(rule(lines[0]), value(t))) < 1e-6  # noqa: E731
+    elif name == "double":
+        true, room = newton(rule(lines[0]), float(v[0])), 1e-6
+    elif name in ("digits", "square"):
+        true, times = (v[0], v[1]) if name == "digits" else (exponent(lines[0]), v[0])
+        for _ in range(int(times)):
+            true += true
+    elif name == "order":
+        a, b, c = map(exponent, lines)
+        true = Fraction(c - b, b - a)
+    elif name == "part":
+        true = v[1]
+        for _ in range(int(v[2])):
+            true *= v[0]
+    elif name == "steps":
+        part = Fraction(*map(int, re.findall(r"\d+", lines[0])))
+        true = next(n for n in range(99) if part ** n * v[0] <= 1)
+    elif name == "rest":
+        true, step = 0, v[1]
+        for _ in range(400):
+            step *= float(v[0])
+            true += step
+    elif name == "tolerance":
+        true = v[0] / 10 ** exponent(lines[0])
+    elif name == "flat":
+        true = v[0] / v[1]
+    elif name == "round":
+        g = rule(lines[0])
+        true = g(g(float(v[0])))
+    elif name == "fixed":
+        ok = lambda t: abs(rule(lines[0])(value(t)) - value(t)) < 1e-9  # noqa: E731
+    elif name == "golden":
+        true = rule(lines[0])(value(lines[1]))
+    elif name == "settles":
+        ok = lambda t: (abs(float(t)) ** 500 < 1) != ("run away" in prompt)  # noqa: E731
+        assert all(abs(float(w)) > 1 for w in WILD)
+    elif name == "other-way":
+        true = 1 / value(lines[0])
+    elif name == "damp":
+        m = float(lines[0])
+        true = (1 + m) / 2
+    elif name == "jump":
+        a, b, c = map(Fraction, lines[:3])
+        true, step = c, c - b
+        for _ in range(300):
+            step = float(step * (c - b) / (b - a))
+            true += step
+    elif name in ("deflate", "other-zero", "remainder"):
+        f, r = rule(lines[0]), float(lines[1]) if name != "remainder" else -float(re.sub(r"[x() ]", "", lines[1]))
+        if name == "deflate":
+            ok = lambda t: all(abs(value(t, {"x": x}) * (x - r) - f(x)) < 1e-6 for x in (0.3, 1.7, -2.6, 5.1))  # noqa: E731
+        elif name == "remainder":
+            true = f(r)
+            a, b, c = (f(1) + f(-1)) / 2 - f(0), (f(1) - f(-1)) / 2, f(0)
+            assert abs(out_of([a, b, c], r)[-1] - true) < 1e-9
+        else:
+            ok = lambda t: abs(f(value(t))) < 1e-6 and abs(value(t) - r) > 1e-9 or abs(value(t) - r) < 1e-9 and abs(slope(f, r)) < 1e-3  # noqa: E731
+    elif name == "pivot":
+        true = sorted(map(int, lines), key=abs)[-1]
+    elif name == "factor":
+        true = Fraction(int(lines[1]), int(lines[0]))
+    elif name == "work":
+        true = v[0] * (v[2] / v[1]) ** 3
+    elif name in ("jacobi", "seidel"):
+        rows = [[value(t.split("=")[0], {"x": x, "y": y}) for x, y in ((1, 0), (0, 1))] for t in lines[:2]]
+        sides = [Fraction(t.split("=")[1]) for t in lines[:2]]
+        m = [[Fraction(round(c)) for c in r] for r in rows]
+        true = rounds(m, sides, 2, True)[1][0] if name == "jacobi" else rounds(m, sides, 1, False)[0][1]
+    elif name == "strong":
+        ok = lambda t: strong([whole(t)]) == "Yes"  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(value(t) - float(true)) < room * max(1, abs(float(true))))
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_rounding(kind: str, q: dict, asked: dict | None) -> None:
     """A question about rounding and errors, answered again with Python's decimals and with its own numbers in 64 bits."""
     from .test_rounding_lessons import D, Machine, ends_in_two, from_two, horner, touchy
@@ -4662,6 +4790,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("fld-"):
             check_fields(kind, q, asked)
+            continue
+        if kind.startswith("slv-"):
+            check_guesses(kind, q, asked)
             continue
         if kind.startswith("rnd-"):
             check_rounding(kind, q, asked)

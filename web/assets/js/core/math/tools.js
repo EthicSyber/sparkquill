@@ -32,6 +32,7 @@ import * as mc from './machines.js';
 import * as mx from './matrix.js';
 import * as me from './measures.js';
 import * as nt from './numbers.js';
+import * as gu from './guesses.js';
 import * as hy from './hypotheses.js';
 import * as pt from './parts.js';
 import * as pk from './peaks.js';
@@ -1604,6 +1605,35 @@ function newtonTool(e, start, times) {
   return explained(sh.newton(f, expression(start), times ? small(times) : 6));
 }
 
+/** An equation with everything on one side. */
+const asZero = (e) => (e instanceof Rel && e.op === '=' ? sub(e.left, e.right) : expression(e));
+
+/** A tool for an equation, one or two starting places, and a number of steps. */
+const guessing =
+  (tool, starts) =>
+  (e, ...rest) =>
+    explained(tool(asZero(e), ...rest.slice(0, starts).map(expression), ...rest.slice(starts).map((n) => small(n))));
+
+function fixedPointTool(e, start, ...times) {
+  const isEquation = e instanceof Rel && e.op === '=';
+  if (isEquation && e.left.kind !== 's') {
+    throw new MathSyntaxError('On the left side, the letter has to stand alone.', { hint: 'An example: fixedpoint(x = cos(x), 1).' });
+  }
+  return explained(gu.fixedPoint(expression(isEquation ? e.right : e), expression(start), ...times.map((n) => small(n))));
+}
+
+function bundle(v) {
+  if (isList(v)) return v;
+  throw new MathShapeError('This needs several equations in brackets.', {
+    hint: 'An example: newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5)).',
+  });
+}
+
+const rowByRow =
+  (tool) =>
+  (m, b, ...times) =>
+    explained(tool(mx.check(m), mx.vector(b), ...times.map((n) => small(n))));
+
 function lhopitalTool(e, x, at, side) {
   expression(e);
   if (!at || (!side && !(isExpr(x) && x.kind === 's'))) [x, at, side] = [sym(al.pickLetter(e)), x, at];
@@ -2534,6 +2564,20 @@ const RUN = {
     return explained(rd.orderOf(data([errors]), by ? expression(by) : null));
   },
   tinysteps: (e, at, n) => explained(rd.tinySteps(expression(e), expression(at), small(n))),
+  signchanges: guessing(gu.signChanges, 2),
+  cuts: (...vs) => explained(gu.cuts(...vs.map(expression))),
+  falseposition: guessing(gu.falsePosition, 2),
+  secant: guessing(gu.secant, 2),
+  safenewton: guessing(gu.safeNewton, 2),
+  fixedpoint: fixedPointTool,
+  settles: (e, at) => explained(gu.settles(expression(e), expression(at))),
+  speedup: (vs) => explained(gu.speedUp(numbers([vs]))),
+  pace: (vs, goal) => explained(gu.pace(numbers([vs]), expression(goal))),
+  deflate: (e, zero) => explained(gu.deflate(expression(e), expression(zero))),
+  newtonsystem: (es, start, ...times) => explained(gu.newtonSystem(bundle(es).map(asZero), mx.vector(start), ...times.map((n) => small(n)))),
+  jacobi: rowByRow(gu.jacobi),
+  seidel: rowByRow(gu.seidel),
+  dominant: (m) => explained(gu.dominant(mx.check(m))),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),

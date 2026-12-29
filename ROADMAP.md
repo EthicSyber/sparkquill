@@ -351,7 +351,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Discrete math, unit 5: whole numbers and primes** (v2.70.0): 16 lessons, from divisors to the theorems of Fermat and Euler, a deck with typed answers, endless practice, ten new math tools, and steps for thirteen older ones
 - ✅ **Discrete math, unit 6: the math behind encryption** (v2.71.0): 16 lessons, from Caesar's alphabet to RSA, elliptic curves and proofs that give nothing away, a deck with typed answers, endless practice, and seventeen new math tools. The track is complete
 - ✅ **Numerical methods, unit 1: rounding and errors** (v2.82.0): 16 lessons, from 0.1 + 0.2 to the best step, a deck with typed answers, endless practice, and fourteen new math tools with values of up to 50 digits
-- ⬜ **Numerical methods, unit 2**: solving equations step by step
+- ✅ **Numerical methods, unit 2: solving equations step by step** (v2.83.0): 16 lessons, from the first bracket to Kepler's equation, a deck with typed answers, endless practice, and fourteen new math tools
 - ⬜ **Numerical methods, unit 3**: curves through points
 - ⬜ **Numerical methods, unit 4**: slopes and areas from numbers
 - ⬜ **Numerical methods, unit 5**: simulating motion

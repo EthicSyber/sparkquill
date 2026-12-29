@@ -29,6 +29,7 @@ from . import distributions as di
 from . import endless as en
 from . import fields as fi
 from . import flows as fl
+from . import guesses as gu
 from . import hypotheses as hy
 from . import integrals as it
 from . import limits as li
@@ -2977,6 +2978,34 @@ def t_orderof(errors, by=None):
     return Answer(*rd.order_of(_data([errors]), None if by is None else _expr(by)))
 
 
+def _as_zero(e) -> Expr:
+    """An equation with everything on one side."""
+    return sub(e.left, e.right) if isinstance(e, Rel) and e.op == "=" else _expr(e)
+
+
+def _guessing(work: Callable, starts: int) -> Callable:
+    """A tool for an equation, one or two starting places, and a number of steps."""
+    return lambda e, *rest: Answer(*work(_as_zero(e), *map(_expr, rest[:starts]), *map(_int, rest[starts:])))
+
+
+def t_fixedpoint(e, start, *times):
+    if isinstance(e, Rel) and e.op == "=":
+        if e.left.kind != "s":
+            raise MathSyntaxError("On the left side, the letter has to stand alone.", hint="An example: fixedpoint(x = cos(x), 1).")
+        e = e.right
+    return Answer(*gu.fixed_point(_expr(e), _expr(start), *map(_int, times)))
+
+
+def _bundle(v) -> list:
+    if not isinstance(v, list):
+        raise MathShapeError("This needs several equations in brackets.", hint="An example: newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5)).")
+    return v
+
+
+def _row_by_row(work: Callable) -> Callable:
+    return lambda m, b, *times: Answer(*work(mx.check(m), mx.vector(b), *map(_int, times)))
+
+
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
           "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption", "Arithmetic", "Several variables",
           "Numerical methods")
@@ -3450,6 +3479,20 @@ TOOLS = (
     _t(15, "horner(polynomial, value)", "The value of a polynomial with as few multiplications as possible.", "horner(2x^3 - 6x^2 + 2x - 1, 3)", lambda e, at: Answer(*rd.horner(_expr(e), _expr(at))), 2),
     _t(15, "orderof([errors], factor)", "The order of a method, from its errors while the step shrinks. The factor is 2 if you leave it out.", "orderof([0.1, 0.025, 0.00625])", t_orderof, 1, 2),
     _t(15, "tinysteps(expression, value, digits)", "A slope from two values with few digits, for smaller and smaller steps.", "tinysteps(x^2, 1, 6)", lambda e, at, n: Answer(*rd.tiny_steps(_expr(e), _expr(at), _int(n))), 3),
+    _t(15, "signchanges(expression, from, to, parts)", "A table of values that shows where the zeros are.", "signchanges(x^3 - 4x + 1, -3, 3, 6)", _guessing(gu.sign_changes, 2), 3, 4),
+    _t(15, "cuts(from, to, length)", "How often an interval has to be cut in half until it's short enough.", "cuts(1, 2, 0.001)", lambda *vs: Answer(*gu.cuts(*map(_expr, vs))), 3),
+    _t(15, "falseposition(equation, from, to, times)", "A zero between two ends, with the line from end to end.", "falseposition(x^2 = 2, 1, 2)", _guessing(gu.false_position, 2), 3, 4),
+    _t(15, "secant(equation, start, start, times)", "Newton's method without a derivative.", "secant(x^2 = 2, 1, 2)", _guessing(gu.secant, 2), 3, 4),
+    _t(15, "safenewton(equation, from, to, times)", "Newton's method, with two ends that it can't leave.", "safenewton(x^3 - 2x + 2, -3, 0)", _guessing(gu.safe_newton, 2), 3, 4),
+    _t(15, "fixedpoint(equation, start, times)", "Puts what comes out in again, until nothing changes.", "fixedpoint(x = cos(x), 1)", t_fixedpoint, 2, 3),
+    _t(15, "settles(expression, place)", "Whether going round and round gets closer to a fixed point.", "settles(cos(x), 0.739)", lambda g, at: Answer(*gu.settles(_expr(g), _expr(at))), 2),
+    _t(15, "speedup([numbers])", "Guesses the goal from numbers that get closer to it: Aitken's trick.", "speedup([1, 0.54, 0.858, 0.654])", lambda vs: Answer(*gu.speed_up(_numbers([vs]))), 1),
+    _t(15, "pace([numbers], goal)", "How fast numbers get closer to their goal: the order.", "pace([1.5, 1.41667, 1.4142157], sqrt(2))", lambda vs, goal: Answer(*gu.pace(_numbers([vs]), _expr(goal))), 2),
+    _t(15, "deflate(polynomial, zero)", "A polynomial without one of its zeros.", "deflate(x^3 - 6x^2 + 11x - 6, 1)", lambda e, z: Answer(*gu.deflate(_expr(e), _expr(z))), 2),
+    _t(15, "newtonsystem((expressions), (start), times)", "Newton's method for several equations at once.", "newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5))", lambda es, start, *n: Answer(*gu.newton_system([_as_zero(e) for e in _bundle(es)], _point(start), *map(_int, n))), 2, 3),
+    _t(15, "jacobi(matrix, right side, times)", "A linear system, round by round, with the numbers of the round before.", "jacobi([[4, 1], [1, 3]], [9, 5])", _row_by_row(gu.jacobi), 2, 3),
+    _t(15, "seidel(matrix, right side, times)", "A linear system, round by round, with each new number used at once.", "seidel([[4, 1], [1, 3]], [9, 5])", _row_by_row(gu.seidel), 2, 3),
+    _t(15, "dominant(matrix)", "Whether the diagonal is strong enough for jacobi and seidel.", "dominant([[4, 1], [1, 3]])", lambda m: Answer(*gu.dominant(mx.check(m))), 1),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)

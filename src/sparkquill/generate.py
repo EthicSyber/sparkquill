@@ -89,6 +89,7 @@ TOPICS = (
     Topic("curves-and-vector-fields", "Endless curves and vector fields", "Velocity and speed in space, lengths and bends, integrals along a wire and through a field, potentials, energy, divergence and curl.", "math"),
     Topic("flux-and-the-big-theorems", "Endless flux and the big theorems", "Flux across curves and through surfaces, areas from an edge, normals, the size and weight of surfaces, and the theorems of Green, Stokes and Gauss.", "math"),
     Topic("rounding-and-errors", "Endless rounding and errors", "Absolute and relative errors, digits that count, base 2, the numbers in a computer, a machine with few digits, cancellation, condition and order.", "math"),
+    Topic("solving-step-by-step", "Endless solving step by step", "Brackets and bisection, tangents and secants, the order of a method, fixed points, polynomials without a zero, pivots, and systems solved round by round.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -13321,6 +13322,265 @@ def _rnd_faster(rng: Rng) -> Made:
     return _rest_is(f"A method has order {p}. You make the step {k} times smaller. How many times smaller does the error get?", k ** p, [k * p, k, k ** (p + 1), k + p, k ** (p - 1)], _f(f"{k}^{p}"))
 
 
+PRIMED = "f'"
+KEPT_ROWS = ((5, 2, -1), (-7, 3, 3), (4, -1, 2), (9, 4, -4), (-6, -2, 1), (8, 0, 7), (3, 1, -1))
+LOST_ROWS = ((3, 2, -2), (-5, 4, 1), (2, 1, 1), (6, -3, 5), (1, 0, -4), (-4, -4, 2), (7, 5, 3))
+
+
+def _slv_value(rng: Rng) -> Made:
+    a, b, c, k = rng.int(1, 3), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), rng.int(2, 4)
+    v = a * k ** 3 + b * k + c
+    return _vol_is(f"You make a table of signs for {_f(f'f(x) = {_poly(a, 0, b, c)}')}. What's {_f(f'f({k})')}?", (v, 1), [(a * k ** 3 - b * k + c, 1), (3 * a * k + b * k + c, 1), (a * k ** 2 + b * k + c, 1), (v - 2 * c, 1)], _f(f"{_in_front(a) + (f' {DOT} ' if a > 1 else '')}{k}^3 {_poly_next_number(b * k)} {_poly_next_number(c)}"))
+
+
+def _slv_between(rng: Rng) -> Made:
+    p, k = rng.int(2, 3), rng.int(2, 9)
+    n = rng.int(k ** p + 1, (k + 1) ** p - 1)
+    return _rest_is(f"{_f(f'x^{p} = {n}')} has a solution between two neighboring positive whole numbers. What's the smaller one?", k, [k - 1, k + 1, n // p, k + 2], f"{_f(f'{k}^{p} = {k ** p}')} is below {n}, and {_f(f'{k + 1}^{p} = {(k + 1) ** p}')} is above it.")
+
+
+def _slv_changes(rng: Rng) -> Made:
+    ways = [rng.pick((1, -1)) for _ in range(6)]
+    values = [w * rng.int(1, 9) for w in ways]
+    right = sum(a != b for a, b in zip(ways, ways[1:]))
+    return _rest_is(f"A function without jumps has these values at 0, 1, 2, 3, 4 and 5: {', '.join(_f(str(v)) for v in values)}. How many zeros do you find by the changes of the sign?", right, [ways.count(-1), 5 - right, right + 1, right - 1], "Count how often a plus stands next to a minus.")
+
+
+def _slv_middle(rng: Rng) -> Made:
+    a, w = rng.int(1, 80), rng.pick((1, 2, 3, 5, 6))
+    right = 2 * a + w
+    return _decimal_is(f"A bracket goes from {_decimal(a, 1)} to {_decimal(a + w, 1)}. Where does bisection look next?", 5 * right, 2, [(5 * w, 2), (right, 1), (5 * right + 5, 2), (5 * right - 5, 2)], _f(f"{FRAC}{{{_decimal(a, 1)} + {_decimal(a + w, 1)}}}{{2}}"))
+
+
+def _slv_half(rng: Rng) -> Made:
+    a, w, up, first = rng.int(-6, 6), 2 * rng.int(1, 4), rng.pick((1, -1)), rng.int(0, 1)
+    m, b = a + w // 2, a + w
+    fa, fb, fm = -up * rng.int(1, 9), up * rng.int(1, 9), (up if first else -up) * rng.int(1, 9)
+    parts = [f"From {a} to {m}", f"From {m} to {b}", f"From {a} to {b}", f"From {m} to {m + w}"]
+    right = parts.pop(0 if first else 1)
+    return {"prompt": f"{_f(f'f({a}) = {fa}')}, {_f(f'f({m}) = {fm}')} and {_f(f'f({b}) = {fb}')}. Which bracket does bisection keep?", "right": right, "wrong": parts, "why": "It keeps the half where the sign changes."}
+
+
+def _slv_cuts(rng: Rng) -> Made:
+    length, m = rng.int(1, 9), rng.pick((10, 20, 50, 100, 200, 500, 1000))
+    n = 0
+    while length * m > 2 ** n:
+        n += 1
+    return _rest_is(f"A bracket is {length} long. How often do you have to cut it in half until it's at most {_decimal(1000 // m, 3)} long?", n, [n - 1, n + 1, 2 * n, n + 2], f"{_f(f'2^{{{n}}} = {2 ** n}')} is the first power of 2 that's at least {_f(f'{length} {DOT} {m} = {length * m}' if length > 1 else str(m))}.")
+
+
+def _slv_length(rng: Rng) -> Made:
+    length, n = rng.int(1, 12), rng.int(3, 7)
+    return _vol_is(f"A bracket is {length} long. How long is it after {n} cuts in half?", (length, 2 ** n), [(length, 2 * n), (length, 2 ** (n - 1)), (length, 2 ** (n + 1)), (length, n)], _f(_over(length, f"2^{n}")))
+
+
+def _slv_line(rng: Rng) -> Made:
+    a, w, p, q = rng.int(-3, 4), rng.int(1, 4), rng.int(1, 9), rng.int(1, 9)
+    b = a + w
+    q += a * q + b * p == 0
+    return _vol_is(f"{_f(f'f({a}) = {-p}')} and {_f(f'f({b}) = {q}')}. Where does the line through these two points meet the axis?", (a * q + b * p, p + q), [(a * p + b * q, p + q), (a + b, 2), (a * q + b * p, p + q + 1), (b * p - a * q, p + q)],
+                   _f(f"{FRAC}{{{_held(a)} {DOT} {q} - {_held(b)} {DOT} ({-p})}}{{{q} - ({-p})}}"))
+
+
+def _slv_root(rng: Rng) -> Made:
+    s = rng.int(2, 9)
+    n = rng.int(s * s - s + 1, s * s + s)
+    n += n == s * s
+    return _vol_is(f"You look for {_f(f'{ROOT}{{{n}}}')} with Newton's method and start at {s}. What's the next guess?", (s * s + n, 2 * s), [(s * s + n, s), (n, s), (s * s + n, 4 * s), (s * s + n + 1, 2 * s)], f"The mean of {s} and {_f(_over(n, s))}")
+
+
+def _slv_tangent(rng: Rng) -> Made:
+    x, v, m = rng.int(-5, 9), _nonzero(rng, -8, 8), _nonzero(rng, -6, 6)
+    return _vol_is(f"{_f(f'f({x}) = {v}')} and {_f(PRIMED + f'({x}) = {m}')}. Where does Newton's method go next?", (x * m - v, m), [(x * m + v, m), (x * v - m, v), (v, m), (x * m - 2 * v, m)], _f(f"{x} - {FRAC}{{{v}}}{{{m}}}"))
+
+
+def _slv_cube(rng: Rng) -> Made:
+    s, n = rng.int(1, 4), rng.int(2, 70)
+    n += n == s ** 3
+    top = 2 * s ** 3 + n
+    return _vol_is(f"One step of Newton's method for {_f(f'x^3 - {n} = 0')}, starting at {s}: where does it lead?", (top, 3 * s * s), [(4 * s ** 3 - n, 3 * s * s), (n, s * s), (s ** 3 + n, 2 * s), (top + 1, 3 * s * s)], _f(f"{s} - {FRAC}{{{s}^3 - {n}}}{{3 {DOT} {s}^2}}"))
+
+
+def _slv_divide(rng: Rng) -> Made:
+    n = rng.int(3, 9)
+    p = 100 // n + rng.int(-2, 2)
+    right = p * (200 - n * p)
+    return _decimal_is(f"A chip works out {_f(_frac(1, n))} with the rule {_f(f'x {DOT} (2 - {n}x)')}. It starts at {_decimal(p, 2)}. What comes next?", right, 4, [(p * 200 + n * p * p, 4), (p * (100 - n * p) + 1, 4), (right + 100, 4), (2 * right, 4)], _f(f"{_decimal(p, 2)} {DOT} (2 - {_decimal(n * p, 2)})"))
+
+
+def _slv_secant(rng: Rng) -> Made:
+    a, w, p, d = rng.int(0, 5), rng.int(1, 3), _nonzero(rng, -6, 6), _nonzero(rng, -5, 5)
+    b, old = a + w, p + d
+    return _vol_is(f"The last two guesses are {a} and {b}, with {_f(f'f({a}) = {old}')} and {_f(f'f({b}) = {p}')}. What's the next guess of the secant method?", (-b * d - p * w, -d), [(-b * d + p * w, -d), (a + b, 2), (-a * d - p * w, -d), (b * d - p, d)],
+                   _f(f"{b} - {_held(p)} {DOT} {FRAC}{{{b} - {a}}}{{{p} - {_held(old)}}}"))
+
+
+def _slv_secant_root(rng: Rng) -> Made:
+    a, w = rng.int(1, 6), rng.int(1, 2)
+    b = a + w
+    n = rng.int(a * a + 1, b * b - 1)
+    return _vol_is(f"One step of the secant method for {_f(f'x^2 - {n} = 0')}, with the guesses {a} and {b}: where does it lead?", (a * b + n, a + b), [(a * a + n, 2 * a), (b * b + n, 2 * b), (a * b - n, a + b), (a + b, 2)], f"The values are {_f(str(a * a - n))} and {_f(str(b * b - n))}.")
+
+
+def _slv_level(rng: Rng) -> Made:
+    a, h, c = rng.int(1, 4), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    return _vol_is(f"Newton's method for {_f(f'{_poly(a, -2 * a * h, c)} = 0')} can't start at one place, because the tangent is level there. Which place is it?", (h, 1), [(-h, 1), (2 * h, 1), (a * h, 1), (c, 1)], f"The slope is {_f(_poly(2 * a, -2 * a * h))}, and there it's 0.")
+
+
+def _slv_double(rng: Rng) -> Made:
+    p, gap = rng.int(-5, 6), 2 * _nonzero(rng, -5, 5)
+    s = p + gap
+    return _vol_is(f"Newton's method looks for the zero of {_f(f'{_bracket(1, -p)}^2' if p else 'x^2')}, and it starts at {s}. What's the next guess?", (p + gap // 2, 1), [(p, 1), (s - 2 * gap, 1), (s + gap // 2, 1), (s - 1, 1)], "At a zero where the curve only touches the axis, it goes only half of the way.")
+
+
+def _slv_digits(rng: Rng) -> Made:
+    d, n = rng.int(1, 5), rng.int(1, 3)
+    return _rest_is(f"A guess of Newton's method has {d} good digit{'' if d == 1 else 's'} and is close to a simple zero. About how many does it have after {n} more step{'' if n == 1 else 's'}?", d * 2 ** n, [d + n, 2 * d * n + 1, d ** 2 + n, d * 2 ** (n + 1)], "They double with each step.")
+
+
+def _slv_square(rng: Rng) -> Made:
+    k, n = rng.int(1, 5), rng.int(1, 3)
+    return _rest_is(f"Each step squares the error. It's {_f(f'10^{{-{k}}}')} now, and {_f('10^{-m}')} after {n} step{'' if n == 1 else 's'}. What's m?", k * 2 ** n, [k + n, 2 * k * n + 1, k * 2 ** (n + 1), k * 2 ** n + 1], "Squaring doubles the exponent.")
+
+
+def _slv_order(rng: Rng) -> Made:
+    k, p = rng.int(1, 3), rng.int(2, 4)
+    return _rest_is(f"Three errors in a row are {_f(f'10^{{-{k}}}')}, {_f(f'10^{{-{k * p}}}')} and {_f(f'10^{{-{k * p * p}}}')}. What's the order of the method?", p, [k, 1, k * p, p + 1, p + 2], f"Each time, the exponent gets {p} times as large.")
+
+
+def _slv_part(rng: Rng) -> Made:
+    e, places, q, n = rng.int(1, 9), rng.int(1, 3), rng.int(2, 9), rng.int(2, 3)
+    right = e * q ** n
+    return _decimal_is(f"A linear method leaves {_decimal(q, 1)} of the error at each step. The error is {_decimal(e, places)}. How large is it after {n} steps?", right, places + n, [(e * q * n, places + 1), (e * q, places + 1), (right * q, places + n + 1), (right, places + n - 1)], _f(f"{_decimal(e, places)} {DOT} {_decimal(q, 1)}^{n}"))
+
+
+def _slv_steps(rng: Rng) -> Made:
+    q, k = rng.pick((2, 3, 4, 5, 10)), rng.int(1, 5)
+    n = 0
+    while q ** n < 10 ** k:
+        n += 1
+    return _rest_is(f"A method leaves {_f(_frac(1, q))} of the error at each step. How many steps make the error at least {10 ** k} times smaller?", n, [n - 1, n + 1, n + 2, 2 * n + 1], f"{_f(f'{q}^{{{n}}} = {q ** n}')} is the first power that's large enough.")
+
+
+def _slv_round(rng: Rng) -> Made:
+    a, b, s = rng.int(2, 5), rng.int(1, 6), rng.int(0, 5)
+    return _vol_is(f"You go round and round with {_f(f'g(x) = {FRAC}{{x}}{{{a}}} + {b}')}, starting at {s}. Which number do you have after two rounds?", (s + a * b + a * a * b, a * a), [(s + a * b, a), (s + 2 * a * b, a * a), (s + a * a * b, a * a), (s + a * b + a * a * b, a)], f"After one round, it's {_f(_frac(s + a * b, a))}.")
+
+
+def _slv_fixed(rng: Rng) -> Made:
+    a, top, b = rng.int(2, 6), 1, rng.int(1, 9)
+    if a > 2:
+        top = rng.int(1, a - 1)
+    return _vol_is(f"What's the fixed point of {_f(f'g(x) = {_before(top, a)}x + {b}')}?", (a * b, a - top), [(a * b, a + top), (b, a), (a * b, top), (top * b, a - top)], f"{_f(f'x = {_before(top, a)}x + {b}')} says {_f(f'{_before(a - top, a)}x = {b}')}.")
+
+
+def _slv_settles(rng: Rng) -> Made:
+    calm = rng.int(0, 1) == 1
+    right = rng.pick(CALM_FACTORS if calm else WILD_FACTORS)
+    wrong = rng.shuffled(WILD_FACTORS if calm else CALM_FACTORS)[:3]
+    return {"prompt": f"Four rules have the same fixed point, but different slopes there. With which slope do the steps {'settle' if calm else 'run away'}?", "right": _f(right), "wrong": [_f(w) for w in wrong], "why": "They settle if the slope is between -1 and 1, and they run away if it's outside."}
+
+
+def _slv_other_way(rng: Rng) -> Made:
+    a, b = rng.int(3, 19), rng.int(2, 12)
+    way = rng.pick((1, -1))
+    a, b = way * max(a, b + 1), b
+    return _vol_is(f"A rule runs away, because its slope at the fixed point is {_f(_frac(a, b))}. You use its inverse function instead. Which slope does that one have there?", (way * b, abs(a)), [(-way * b, abs(a)), (-a, b), (a, b * 2), (abs(a) - b, abs(a))], "It's the reciprocal, and now its size is below 1.")
+
+
+def _slv_damp(rng: Rng) -> Made:
+    k = rng.int(11, 29)
+    return _vol_is(f"A rule has the slope {_f(f'-{_decimal(k, 1)}')} at its fixed point, so it runs away. You go only half of the way at each step. Which slope does the new rule have? Give a fraction.", (10 - k, 20), [(-k, 20), (10 + k, 20), (k - 10, 20), (10 - k, 10)], f"It's the mean of 1 and {_f(f'-{_decimal(k, 1)}')}.")
+
+
+def _slv_jump(rng: Rng) -> Made:
+    a, s, m, way = rng.int(0, 20), _nonzero(rng, -6, 6), rng.int(2, 5), rng.pick((1, -1))
+    b, c = a + s * m, a + s * m + way * s
+    return _vol_is(f"A chain goes {_f(str(a))}, {_f(str(b))}, {_f(str(c))}, and each step is the same part of the one before. Where does it end?", (a * (m - way) + s * m * m, m - way), [(c + way * s, 1), (a * (m + way) + s * m * m, m + way), (a + b + c, 3), (c * m + s, m)],
+                   f"The steps are {_f(str(s * m))} and {_f(str(way * s))}, so each one is {_f(_frac(way, m))} of the one before.")
+
+
+def _slv_rest(rng: Rng) -> Made:
+    q, s, places = rng.pick((5, 6, 8, 9)), rng.int(1, 9), rng.int(2, 4)
+    top, low = {5: (1, 1), 6: (3, 2), 8: (4, 1), 9: (9, 1)}[q]
+    n = 10 * s * top // low
+    return _decimal_is(f"A slow method leaves {_decimal(q, 1)} of the error at each step. The last step was {_decimal(s, places)} long. About how large is the error that's left?", n, places + 1, [(s * q, places + 1), (10 * s, places), (n * 10, places + 1), (n + 10 * s, places + 1)],
+                       _f(f"{FRAC}{{{_decimal(q, 1)}}}{{{_decimal(10 - q, 1)}}} {DOT} {_decimal(s, places)}"))
+
+
+def _slv_golden(rng: Rng) -> Made:
+    b = rng.int(2, 9)
+    a = b + rng.int(1, 9)
+    return _vol_is(f"You go round and round with {_f(f'x = 1 + {FRAC}{{1}}{{x}}')}, and you're at {_f(_frac(a, b))}. What comes next?", (a + b, a), [(a + b, b), (a, a + b), (b, a), (a + 1, b)], _f(f"1 + {_frac(b, a)}"))
+
+
+def _slv_deflate(rng: Rng) -> Made:
+    r, p, q = _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9)
+    left = _poly(1, p, q)
+    wrong = [_poly(1, -p, q), _poly(1, p, -q), _poly(1, p + r, q), _poly(1, p - r, q), _poly(1, p, q + 1)]
+    return _formula_is(f"{_f(_poly(1, p - r, q - r * p, -r * q))} has the zero {_f(str(r))}. Divide by {_f(_bracket(1, -r))}. What's left?", left, wrong, f"The sums in Horner's way are 1, {p}, {q} and 0.")
+
+
+def _slv_other_zero(rng: Rng) -> Made:
+    a, r, s = rng.int(1, 4), _nonzero(rng, -7, 7), _nonzero(rng, -9, 9)
+    return _vol_is(f"{_f(_poly(a, -(a * r + s), r * s))} has the zero {_f(str(r))}. What's the other one?", (s, a), [(-s, a), (a, s), (s + r, a), (s, a + 1)], f"What's left after the division is {_f(_poly(a, -s))}.")
+
+
+def _slv_remainder(rng: Rng) -> Made:
+    a, b, c, r = rng.int(1, 5), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -4, 4)
+    v = a * r * r + b * r + c
+    return _vol_is(f"You divide {_f(_poly(a, b, c))} by {_f(_bracket(1, -r))}. What's the remainder?", (v, 1), [(a * r * r - b * r + c, 1), (a * r + b, 1), (c, 1), (v + r, 1)], f"It's the value at {_f(str(r))}.")
+
+
+def _slv_pivot(rng: Rng) -> Made:
+    sizes = rng.shuffled(range(1, 13))[:4]
+    column = [v * rng.pick((1, -1)) for v in sizes]
+    right = max(column, key=abs)
+    column[column.index(right)] = right = -abs(right) if rng.int(0, 2) else abs(right)
+    return _formula_is(f"The first column of a system is {', '.join(_f(str(v)) for v in column)}. Which number does partial pivoting take?", str(right), [str(v) for v in column], "It's the one with the largest size, whatever its sign is.")
+
+
+def _slv_factor(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -12, 12), _nonzero(rng, -9, 9)
+    return _vol_is(f"The pivot is {_f(str(a))}, and the number below it is {_f(str(b))}. How many times the pivot's row do you take away from the row below?", (b, a), [(a, b), (-b, a), (b, 1), (b, a + 13)], _f(f"{FRAC}{{{b}}}{{{a}}}"))
+
+
+def _slv_work(rng: Rng) -> Made:
+    n, k, t = 100 * rng.int(1, 9), rng.pick((2, 3, 4, 5, 10)), rng.int(1, 9)
+    return _rest_is(f"Elimination takes {t} second{'' if t == 1 else 's'} for {n} equations. About how many seconds does it take for {k * n}?", t * k ** 3, [t * k, t * k * k, t + k ** 3, t * k ** 3 + k], f"The work grows with the third power: {_f(f'{k}^3 = {k ** 3}')}")
+
+
+def _slv_system(rng: Rng) -> tuple[str, tuple]:
+    a, b, d, e, c, g = rng.int(3, 9), rng.int(1, 2), rng.int(1, 2), rng.int(3, 9), rng.int(5, 30), rng.int(5, 30)
+    return f"{_f(f'{a}x + {_in_front(b)}y = {c}')} and {_f(f'{_in_front(d)}x + {e}y = {g}')}, starting with zeros.", (a, b, c, d, e, g)
+
+
+def _slv_jacobi(rng: Rng) -> Made:
+    said, (a, b, c, _, e, g) = _slv_system(rng)
+    return _vol_is(f"Jacobi's method solves {said} What's {_f('x')} after the second round?", (c * e - b * g, a * e), [(c, a), (c * e + b * g, a * e), (c - b * g, a), (c * e - b * g, a * e + 1)], f"After the first round, {_f(f'y = {_frac(g, e)}')}. Put it into the first equation.")
+
+
+def _slv_seidel(rng: Rng) -> Made:
+    said, (a, _, c, d, e, g) = _slv_system(rng)
+    return _vol_is(f"The Gauss-Seidel method solves {said} What's {_f('y')} after the first round?", (g * a - d * c, a * e), [(g, e), (g * a + d * c, a * e), (g - d * c, e), (g * a - d * c, a * e + 1)], f"First, {_f(f'x = {_frac(c, a)}')}, and it's used at once.")
+
+
+def _slv_strong(rng: Rng) -> Made:
+    row = lambda r: _f(f"({', '.join(map(str, r))})")  # noqa: E731
+    return {"prompt": "In four rows of a system, the first number is the one on the diagonal. Which row passes the test for Jacobi's method?", "right": row(rng.pick(KEPT_ROWS)), "wrong": [row(r) for r in rng.shuffled(LOST_ROWS)[:3]],
+            "why": "The size of the number on the diagonal has to be larger than the sizes of all the others together."}
+
+
+def _slv_tolerance(rng: Rng) -> Made:
+    k, n = rng.int(2, 5), rng.int(2, 90) * 10
+    return _decimal_is(f"The relative tolerance is {_f(f'10^{{-{k}}}')}, and the solution is near {n}. How short does a step have to be, so that the program stops?", n, k, [(n, k + 1), (n, k - 1), (1, k), (2 * n, k)], _f(f"{n} {DOT} 10^{{-{k}}}"))
+
+
+def _slv_flat(rng: Rng) -> Made:
+    e, places, m = rng.int(1, 9), rng.int(2, 4), rng.pick((2, 3, 4, 5, 20, 30, 50))
+    return _decimal_is(f"The value at your guess is {_decimal(e * m, places)}, and the slope there is {m}. About how far are you from the zero?", e, places, [(e * m * m, places), (e * m, places), (e, places + 1), (e, places - 1)], _f(f"{FRAC}{{{_decimal(e * m, places)}}}{{{m}}}"))
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -14784,6 +15044,46 @@ KINDS: dict[str, Kind] = {
     "rnd-best": Kind("rounding-and-errors", "How errors grow", "advanced", _rnd_best),
     "rnd-order": Kind("rounding-and-errors", "How errors grow", "intermediate", _rnd_order),
     "rnd-faster": Kind("rounding-and-errors", "How errors grow", "entry", _rnd_faster),
+    "slv-value": Kind("solving-step-by-step", "Find the bracket", "entry", _slv_value),
+    "slv-between": Kind("solving-step-by-step", "Find the bracket", "entry", _slv_between),
+    "slv-changes": Kind("solving-step-by-step", "Find the bracket", "entry", _slv_changes),
+    "slv-middle": Kind("solving-step-by-step", "Cut in half", "entry", _slv_middle),
+    "slv-half": Kind("solving-step-by-step", "Cut in half", "entry", _slv_half, typed=False),
+    "slv-cuts": Kind("solving-step-by-step", "Cut in half", "intermediate", _slv_cuts),
+    "slv-length": Kind("solving-step-by-step", "Cut in half", "entry", _slv_length),
+    "slv-line": Kind("solving-step-by-step", "Lines and tangents", "intermediate", _slv_line),
+    "slv-root": Kind("solving-step-by-step", "Lines and tangents", "entry", _slv_root),
+    "slv-tangent": Kind("solving-step-by-step", "Lines and tangents", "entry", _slv_tangent),
+    "slv-cube": Kind("solving-step-by-step", "Lines and tangents", "intermediate", _slv_cube),
+    "slv-divide": Kind("solving-step-by-step", "Lines and tangents", "intermediate", _slv_divide),
+    "slv-secant": Kind("solving-step-by-step", "Lines and tangents", "intermediate", _slv_secant),
+    "slv-secant-root": Kind("solving-step-by-step", "Lines and tangents", "intermediate", _slv_secant_root),
+    "slv-level": Kind("solving-step-by-step", "Lines and tangents", "intermediate", _slv_level),
+    "slv-double": Kind("solving-step-by-step", "Lines and tangents", "intermediate", _slv_double),
+    "slv-digits": Kind("solving-step-by-step", "How fast?", "entry", _slv_digits),
+    "slv-square": Kind("solving-step-by-step", "How fast?", "intermediate", _slv_square),
+    "slv-order": Kind("solving-step-by-step", "How fast?", "intermediate", _slv_order),
+    "slv-part": Kind("solving-step-by-step", "How fast?", "intermediate", _slv_part),
+    "slv-steps": Kind("solving-step-by-step", "How fast?", "intermediate", _slv_steps),
+    "slv-rest": Kind("solving-step-by-step", "How fast?", "advanced", _slv_rest),
+    "slv-tolerance": Kind("solving-step-by-step", "How fast?", "entry", _slv_tolerance),
+    "slv-flat": Kind("solving-step-by-step", "How fast?", "intermediate", _slv_flat),
+    "slv-round": Kind("solving-step-by-step", "Round and round", "entry", _slv_round),
+    "slv-fixed": Kind("solving-step-by-step", "Round and round", "intermediate", _slv_fixed),
+    "slv-settles": Kind("solving-step-by-step", "Round and round", "entry", _slv_settles, typed=False),
+    "slv-other-way": Kind("solving-step-by-step", "Round and round", "intermediate", _slv_other_way),
+    "slv-damp": Kind("solving-step-by-step", "Round and round", "advanced", _slv_damp),
+    "slv-jump": Kind("solving-step-by-step", "Round and round", "advanced", _slv_jump),
+    "slv-golden": Kind("solving-step-by-step", "Round and round", "entry", _slv_golden),
+    "slv-deflate": Kind("solving-step-by-step", "Polynomials and systems", "intermediate", _slv_deflate),
+    "slv-other-zero": Kind("solving-step-by-step", "Polynomials and systems", "intermediate", _slv_other_zero),
+    "slv-remainder": Kind("solving-step-by-step", "Polynomials and systems", "entry", _slv_remainder),
+    "slv-pivot": Kind("solving-step-by-step", "Polynomials and systems", "entry", _slv_pivot),
+    "slv-factor": Kind("solving-step-by-step", "Polynomials and systems", "entry", _slv_factor),
+    "slv-work": Kind("solving-step-by-step", "Polynomials and systems", "intermediate", _slv_work),
+    "slv-jacobi": Kind("solving-step-by-step", "Polynomials and systems", "intermediate", _slv_jacobi),
+    "slv-seidel": Kind("solving-step-by-step", "Polynomials and systems", "intermediate", _slv_seidel),
+    "slv-strong": Kind("solving-step-by-step", "Polynomials and systems", "entry", _slv_strong, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

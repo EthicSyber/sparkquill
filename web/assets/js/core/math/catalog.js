@@ -4157,5 +4157,131 @@ export const TOOLS = [
     "example": "tinysteps(x^2, 1, 6)",
     "least": 3,
     "most": 3
+  },
+  {
+    "name": "signchanges",
+    "call": "signchanges(expression, from, to, parts)",
+    "topic": "Numerical methods",
+    "about": "A table of values that shows where the zeros are.",
+    "example": "signchanges(x^3 - 4x + 1, -3, 3, 6)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "cuts",
+    "call": "cuts(from, to, length)",
+    "topic": "Numerical methods",
+    "about": "How often an interval has to be cut in half until it's short enough.",
+    "example": "cuts(1, 2, 0.001)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "falseposition",
+    "call": "falseposition(equation, from, to, times)",
+    "topic": "Numerical methods",
+    "about": "A zero between two ends, with the line from end to end.",
+    "example": "falseposition(x^2 = 2, 1, 2)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "secant",
+    "call": "secant(equation, start, start, times)",
+    "topic": "Numerical methods",
+    "about": "Newton's method without a derivative.",
+    "example": "secant(x^2 = 2, 1, 2)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "safenewton",
+    "call": "safenewton(equation, from, to, times)",
+    "topic": "Numerical methods",
+    "about": "Newton's method, with two ends that it can't leave.",
+    "example": "safenewton(x^3 - 2x + 2, -3, 0)",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "fixedpoint",
+    "call": "fixedpoint(equation, start, times)",
+    "topic": "Numerical methods",
+    "about": "Puts what comes out in again, until nothing changes.",
+    "example": "fixedpoint(x = cos(x), 1)",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "settles",
+    "call": "settles(expression, place)",
+    "topic": "Numerical methods",
+    "about": "Whether going round and round gets closer to a fixed point.",
+    "example": "settles(cos(x), 0.739)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "speedup",
+    "call": "speedup([numbers])",
+    "topic": "Numerical methods",
+    "about": "Guesses the goal from numbers that get closer to it: Aitken's trick.",
+    "example": "speedup([1, 0.54, 0.858, 0.654])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "pace",
+    "call": "pace([numbers], goal)",
+    "topic": "Numerical methods",
+    "about": "How fast numbers get closer to their goal: the order.",
+    "example": "pace([1.5, 1.41667, 1.4142157], sqrt(2))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "deflate",
+    "call": "deflate(polynomial, zero)",
+    "topic": "Numerical methods",
+    "about": "A polynomial without one of its zeros.",
+    "example": "deflate(x^3 - 6x^2 + 11x - 6, 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "newtonsystem",
+    "call": "newtonsystem((expressions), (start), times)",
+    "topic": "Numerical methods",
+    "about": "Newton's method for several equations at once.",
+    "example": "newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5))",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "jacobi",
+    "call": "jacobi(matrix, right side, times)",
+    "topic": "Numerical methods",
+    "about": "A linear system, round by round, with the numbers of the round before.",
+    "example": "jacobi([[4, 1], [1, 3]], [9, 5])",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "seidel",
+    "call": "seidel(matrix, right side, times)",
+    "topic": "Numerical methods",
+    "about": "A linear system, round by round, with each new number used at once.",
+    "example": "seidel([[4, 1], [1, 3]], [9, 5])",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "dominant",
+    "call": "dominant(matrix)",
+    "topic": "Numerical methods",
+    "about": "Whether the diagonal is strong enough for jacobi and seidel.",
+    "example": "dominant([[4, 1], [1, 3]])",
+    "least": 1,
+    "most": 1
   }
 ];

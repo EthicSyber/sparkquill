@@ -14655,6 +14655,898 @@
       }
     },
     {
+      "line": "signchanges(x^3 - 4x + 1, -3, 3, 6)",
+      "result": {
+        "typed": "\\operatorname{signchanges}\\left(x^{3} - 4x + 1, -3, 3, 6\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Work out the value at 7 places, and look for a change of the sign. In between, a curve without a jump has to cross the axis."
+          }
+        ],
+        "note": "There's a zero between -3 and -2, between 0 and 1 and between 1 and 2. A pole changes the sign, too, so check that there's no jump.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Sign"
+          ],
+          "rows": [
+            [
+              "-3",
+              "-14",
+              "-"
+            ],
+            [
+              "-2",
+              "1",
+              "+"
+            ],
+            [
+              "-1",
+              "4",
+              "+"
+            ],
+            [
+              "0",
+              "1",
+              "+"
+            ],
+            [
+              "1",
+              "-2",
+              "-"
+            ],
+            [
+              "2",
+              "1",
+              "+"
+            ],
+            [
+              "3",
+              "16",
+              "+"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cuts(1, 2, 0.001)",
+      "result": {
+        "typed": "\\operatorname{cuts}\\left(1, 2, 0.001\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "The interval is 1 long. After n cuts, it's 1/2^n."
+          },
+          {
+            "say": "1/2^9 = 0.001953 is still too long, and 1/2^10 = 0.0009766 isn't."
+          }
+        ],
+        "note": "Ten cuts make it about 1000 times shorter."
+      }
+    },
+    {
+      "line": "falseposition(x^2 = 2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{falseposition}\\left(x^{2} = 2, 1, 2\\right)",
+        "text": "1.41421355165",
+        "tex": "1.41421355165",
+        "steps": [
+          {
+            "say": "Draw a line between the two ends of the curve. Where it meets the axis is the next cut:",
+            "text": "(a*f(b) - b*f(a))/(f(b) - f(a))",
+            "tex": "\\frac{a f\\left(b\\right) - b f\\left(a\\right)}{f\\left(b\\right) - f\\left(a\\right)}"
+          },
+          {
+            "say": "Keep the part where the sign changes."
+          }
+        ],
+        "note": "The places still move a little. Take more steps to get closer.",
+        "table": {
+          "head": [
+            "Step",
+            "a",
+            "b",
+            "Next",
+            "Value"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "1.333333333",
+              "-0.222"
+            ],
+            [
+              "2",
+              "1.333333333",
+              "2",
+              "1.4",
+              "-0.04"
+            ],
+            [
+              "3",
+              "1.4",
+              "2",
+              "1.411764706",
+              "-0.00692"
+            ],
+            [
+              "4",
+              "1.411764706",
+              "2",
+              "1.413793103",
+              "-0.00119"
+            ],
+            [
+              "5",
+              "1.413793103",
+              "2",
+              "1.414141414",
+              "-0.000204"
+            ],
+            [
+              "6",
+              "1.414141414",
+              "2",
+              "1.414201183",
+              "-0.000035"
+            ],
+            [
+              "7",
+              "1.414201183",
+              "2",
+              "1.414211438",
+              "-0.00000601"
+            ],
+            [
+              "8",
+              "1.414211438",
+              "2",
+              "1.414213198",
+              "-0.00000103"
+            ],
+            [
+              "9",
+              "1.414213198",
+              "2",
+              "1.4142135",
+              "-1.77*10^-7"
+            ],
+            [
+              "10",
+              "1.4142135",
+              "2",
+              "1.414213552",
+              "-3.03*10^-8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "secant(x^2 = 2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{secant}\\left(x^{2} = 2, 1, 2\\right)",
+        "text": "1.41421356237",
+        "tex": "1.41421356237",
+        "steps": [
+          {
+            "say": "Take the line through the last two points instead of the tangent, and go to where it meets the axis:",
+            "text": "b - f(b)(b - a)/(f(b) - f(a))",
+            "tex": "b - \\frac{f\\left(b\\right) \\left(b - a\\right)}{f\\left(b\\right) - f\\left(a\\right)}"
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "Step",
+            "a",
+            "b",
+            "Next",
+            "Value"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "1.333333333",
+              "-0.222"
+            ],
+            [
+              "2",
+              "2",
+              "1.333333333",
+              "1.4",
+              "-0.04"
+            ],
+            [
+              "3",
+              "1.333333333",
+              "1.4",
+              "1.414634146",
+              "0.00119"
+            ],
+            [
+              "4",
+              "1.4",
+              "1.414634146",
+              "1.414211438",
+              "-0.00000601"
+            ],
+            [
+              "5",
+              "1.414634146",
+              "1.414211438",
+              "1.414213562",
+              "-8.93*10^-10"
+            ],
+            [
+              "6",
+              "1.414211438",
+              "1.414213562",
+              "1.414213562",
+              "6.71*10^-16"
+            ],
+            [
+              "7",
+              "1.414213562",
+              "1.414213562",
+              "1.414213562",
+              "-7.49*10^-26"
+            ],
+            [
+              "8",
+              "1.414213562",
+              "1.414213562",
+              "1.414213562",
+              "9.28*10^-40"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "safenewton(x^3 - 2x + 2, -3, 0)",
+      "result": {
+        "typed": "\\operatorname{safenewton}\\left(x^{3} - 2x + 2, -3, 0\\right)",
+        "text": "-1.76929235424",
+        "tex": "-1.76929235424",
+        "steps": [
+          {
+            "say": "Go down the tangent, as in Newton's method. If that leads out of the interval, or if the steps hardly get shorter, cut it in half instead."
+          },
+          {
+            "say": "After each step, keep the part where the sign changes. So the zero can't get lost."
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Value",
+            "Way",
+            "Next"
+          ],
+          "rows": [
+            [
+              "1",
+              "-1.5",
+              "1.63",
+              "tangent",
+              "-1.842105263"
+            ],
+            [
+              "2",
+              "-1.842105263",
+              "-0.567",
+              "tangent",
+              "-1.77282692"
+            ],
+            [
+              "3",
+              "-1.77282692",
+              "-0.0262",
+              "tangent",
+              "-1.769301293"
+            ],
+            [
+              "4",
+              "-1.769301293",
+              "-0.0000661",
+              "tangent",
+              "-1.769292354"
+            ],
+            [
+              "5",
+              "-1.769292354",
+              "-4.24*10^-10",
+              "tangent",
+              "-1.769292354"
+            ],
+            [
+              "6",
+              "-1.769292354",
+              "-1.75*10^-20",
+              "tangent",
+              "-1.769292354"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fixedpoint(x = cos(x), 1)",
+      "result": {
+        "typed": "\\operatorname{fixedpoint}\\left(x = \\cos\\left(x\\right), 1\\right)",
+        "text": "0.739184399771",
+        "tex": "0.739184399771",
+        "steps": [
+          {
+            "say": "Put in x, and take what comes out as the next x:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          }
+        ],
+        "note": "It gets closer, but it's still moving. Take more steps. Each step leaves about 0.674 of the error.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Comes out",
+            "Change"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0.5403023059",
+              "0.46"
+            ],
+            [
+              "2",
+              "0.5403023059",
+              "0.8575532158",
+              "0.317"
+            ],
+            [
+              "3",
+              "0.8575532158",
+              "0.6542897905",
+              "0.203"
+            ],
+            [
+              "4",
+              "0.6542897905",
+              "0.7934803587",
+              "0.139"
+            ],
+            [
+              "5",
+              "0.7934803587",
+              "0.7013687736",
+              "0.0921"
+            ],
+            [
+              "6",
+              "0.7013687736",
+              "0.7639596829",
+              "0.0626"
+            ],
+            [
+              "7",
+              "0.7639596829",
+              "0.722102425",
+              "0.0419"
+            ],
+            [
+              "8",
+              "0.722102425",
+              "0.7504177618",
+              "0.0283"
+            ],
+            [
+              "9",
+              "0.7504177618",
+              "0.7314040424",
+              "0.019"
+            ],
+            [
+              "10",
+              "0.7314040424",
+              "0.7442373549",
+              "0.0128"
+            ],
+            [
+              "11",
+              "0.7442373549",
+              "0.7356047404",
+              "0.00863"
+            ],
+            [
+              "12",
+              "0.7356047404",
+              "0.7414250866",
+              "0.00582"
+            ],
+            [
+              "13",
+              "0.7414250866",
+              "0.7375068905",
+              "0.00392"
+            ],
+            [
+              "14",
+              "0.7375068905",
+              "0.7401473356",
+              "0.00264"
+            ],
+            [
+              "15",
+              "0.7401473356",
+              "0.7383692041",
+              "0.00178"
+            ],
+            [
+              "16",
+              "0.7383692041",
+              "0.7395672022",
+              "0.0012"
+            ],
+            [
+              "17",
+              "0.7395672022",
+              "0.7387603199",
+              "0.000807"
+            ],
+            [
+              "18",
+              "0.7387603199",
+              "0.7393038924",
+              "0.000544"
+            ],
+            [
+              "19",
+              "0.7393038924",
+              "0.7389377567",
+              "0.000366"
+            ],
+            [
+              "20",
+              "0.7389377567",
+              "0.7391843998",
+              "0.000247"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "settles(cos(x), 0.739)",
+      "result": {
+        "typed": "\\operatorname{settles}\\left(\\cos\\left(x\\right), 0.739\\right)",
+        "text": "yes",
+        "tex": "\\text{yes}",
+        "steps": [
+          {
+            "say": "The slope says what happens to a small error:",
+            "text": "-sin(x)",
+            "tex": "-\\sin\\left(x\\right)"
+          },
+          {
+            "say": "At x = 0.739, that's -0.674."
+          }
+        ],
+        "note": "That's between -1 and 1, so it settles. Each step leaves about 0.674 of the error. The error changes its sign each time."
+      }
+    },
+    {
+      "line": "speedup([1, 0.54, 0.858, 0.654])",
+      "result": {
+        "typed": "\\operatorname{speedup}\\left(\\left[1, 0.54, 0.858, 0.654\\right]\\right)",
+        "text": "0.733724137931",
+        "tex": "0.733724137931",
+        "steps": [
+          {
+            "say": "If each step leaves the same part of the error, three numbers in a row are enough to find the goal:",
+            "text": "a - (b - a)^2/(c - 2b + a)",
+            "tex": "a - \\frac{\\left(b - a\\right)^{2}}{c - 2b + a}"
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Number",
+            "Guess of the goal"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              ""
+            ],
+            [
+              "2",
+              "0.54",
+              ""
+            ],
+            [
+              "3",
+              "0.858",
+              "0.7280205656"
+            ],
+            [
+              "4",
+              "0.654",
+              "0.7337241379"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pace([1.5, 1.41667, 1.4142157], sqrt(2))",
+      "result": {
+        "typed": "\\operatorname{pace}\\left(\\left[1.5, 1.41667, 1.4142157\\right], \\sqrt{2}\\right)",
+        "text": "1.98",
+        "tex": "1.98",
+        "steps": [
+          {
+            "say": "Look at the errors, and divide each one by the one before."
+          },
+          {
+            "say": "The order is the logarithm of the last quotient, divided by the logarithm of the one before."
+          }
+        ],
+        "note": "The order is about 2: each step doubles the number of good digits.",
+        "table": {
+          "head": [
+            "Step",
+            "Error",
+            "Error ÷ the one before",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.0858",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.00246",
+              "0.0286",
+              ""
+            ],
+            [
+              "3",
+              "0.00000214",
+              "0.00087",
+              "1.98"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "deflate(x^3 - 6x^2 + 11x - 6, 1)",
+      "result": {
+        "typed": "\\operatorname{deflate}\\left(x^{3} - 6x^{2} + 11x - 6, 1\\right)",
+        "text": "x^2 - 5x + 6",
+        "tex": "x^{2} - 5x + 6",
+        "steps": [
+          {
+            "say": "Work out the value at 1 in Horner's way. The sums on the way are the coefficients of what's left."
+          }
+        ],
+        "note": "The last sum is 0, so 1 is a zero. The other zeros of the polynomial are the zeros of this one.",
+        "table": {
+          "head": [
+            "Coefficient",
+            "Times 1",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "1",
+              "",
+              "1"
+            ],
+            [
+              "-6",
+              "1",
+              "-5"
+            ],
+            [
+              "11",
+              "-5",
+              "6"
+            ],
+            [
+              "-6",
+              "6",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5))",
+      "result": {
+        "typed": "\\operatorname{newtonsystem}\\left(\\left(x^{2} + y^{2} - 4, x y - 1\\right), \\left(2, 0.5\\right)\\right)",
+        "text": "(1.93185165258, 0.517638090205)",
+        "tex": "\\left(1.93185165258, 0.517638090205\\right)",
+        "steps": [
+          {
+            "say": "Near a point, each equation is almost a plane. Its slopes are the derivatives, one for each letter:"
+          },
+          {
+            "say": "x^2 + y^2 - 4: 2x, 2y"
+          },
+          {
+            "say": "x*y - 1: y, x"
+          },
+          {
+            "say": "Solve the system of the planes. That's the way to the next point."
+          }
+        ],
+        "note": "The point has settled, so all the equations are true there.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "y",
+            "Largest value"
+          ],
+          "rows": [
+            [
+              "0",
+              "2",
+              "0.5",
+              "0.25"
+            ],
+            [
+              "1",
+              "1.933333333",
+              "0.5166666667",
+              "0.00472"
+            ],
+            [
+              "2",
+              "1.931852741",
+              "0.5176370548",
+              "0.00000313"
+            ],
+            [
+              "3",
+              "1.931851653",
+              "0.5176380902",
+              "2.26*10^-12"
+            ],
+            [
+              "4",
+              "1.931851653",
+              "0.5176380902",
+              "1.27*10^-24"
+            ],
+            [
+              "5",
+              "1.931851653",
+              "0.5176380902",
+              "about 0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "jacobi([[4, 1], [1, 3]], [9, 5])",
+      "result": {
+        "typed": "\\operatorname{jacobi}\\left(\\begin{bmatrix}4 & 1 \\\\ 1 & 3\\end{bmatrix}, \\left[9, 5\\right]\\right)",
+        "text": "(1.99999196245, 0.999995981224)",
+        "tex": "\\left(1.99999196245, 0.999995981224\\right)",
+        "steps": [
+          {
+            "say": "Solve each row for its own letter, the one on the diagonal."
+          },
+          {
+            "say": "Start with zeros. Put the old numbers into every row, and only then take over the new ones."
+          }
+        ],
+        "note": "The numbers still move a little. Take more steps. In each row, the number on the diagonal is larger than all the others together, so this always works.",
+        "table": {
+          "head": [
+            "Round",
+            "x1",
+            "x2"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2.25",
+              "1.666666667"
+            ],
+            [
+              "2",
+              "1.833333333",
+              "0.9166666667"
+            ],
+            [
+              "3",
+              "2.020833333",
+              "1.055555556"
+            ],
+            [
+              "4",
+              "1.986111111",
+              "0.9930555556"
+            ],
+            [
+              "5",
+              "2.001736111",
+              "1.00462963"
+            ],
+            [
+              "6",
+              "1.998842593",
+              "0.9994212963"
+            ],
+            [
+              "7",
+              "2.000144676",
+              "1.000385802"
+            ],
+            [
+              "8",
+              "1.999903549",
+              "0.9999517747"
+            ],
+            [
+              "9",
+              "2.000012056",
+              "1.00003215"
+            ],
+            [
+              "10",
+              "1.999991962",
+              "0.9999959812"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seidel([[4, 1], [1, 3]], [9, 5])",
+      "result": {
+        "typed": "\\operatorname{seidel}\\left(\\begin{bmatrix}4 & 1 \\\\ 1 & 3\\end{bmatrix}, \\left[9, 5\\right]\\right)",
+        "text": "(2.00000000005, 0.999999999984)",
+        "tex": "\\left(2.00000000005, 0.999999999984\\right)",
+        "steps": [
+          {
+            "say": "Solve each row for its own letter, the one on the diagonal."
+          },
+          {
+            "say": "Start with zeros. Go through the rows, and use each new number at once."
+          }
+        ],
+        "note": "The numbers still move a little. Take more steps. In each row, the number on the diagonal is larger than all the others together, so this always works.",
+        "table": {
+          "head": [
+            "Round",
+            "x1",
+            "x2"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2.25",
+              "0.9166666667"
+            ],
+            [
+              "2",
+              "2.020833333",
+              "0.9930555556"
+            ],
+            [
+              "3",
+              "2.001736111",
+              "0.9994212963"
+            ],
+            [
+              "4",
+              "2.000144676",
+              "0.9999517747"
+            ],
+            [
+              "5",
+              "2.000012056",
+              "0.9999959812"
+            ],
+            [
+              "6",
+              "2.000001005",
+              "0.9999996651"
+            ],
+            [
+              "7",
+              "2.000000084",
+              "0.9999999721"
+            ],
+            [
+              "8",
+              "2.000000007",
+              "0.9999999977"
+            ],
+            [
+              "9",
+              "2.000000001",
+              "0.9999999998"
+            ],
+            [
+              "10",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dominant([[4, 1], [1, 3]])",
+      "result": {
+        "typed": "\\operatorname{dominant}\\left(\\begin{bmatrix}4 & 1 \\\\ 1 & 3\\end{bmatrix}\\right)",
+        "text": "yes",
+        "tex": "\\text{yes}",
+        "steps": [
+          {
+            "say": "In each row, compare the size of the number on the diagonal with the sizes of all the others together."
+          }
+        ],
+        "note": "So jacobi and seidel settle, wherever they start.",
+        "table": {
+          "head": [
+            "Row",
+            "Diagonal",
+            "The others together",
+            "Larger?"
+          ],
+          "rows": [
+            [
+              "1",
+              "4",
+              "1",
+              "yes"
+            ],
+            [
+              "2",
+              "3",
+              "1",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "critical(x^3 + y^3 - 3x*y)",
       "result": {
         "typed": "\\operatorname{critical}\\left(x^{3} + y^{3} - 3x y\\right)",
@@ -101022,6 +101914,2806 @@
             "say": "Keep 2 digits: 15. The next one is 9, so round up."
           }
         ]
+      }
+    },
+    {
+      "line": "signchanges(x^3 - 4x + 1, -3, 3, 6)",
+      "result": {
+        "typed": "\\operatorname{signchanges}\\left(x^{3} - 4x + 1, -3, 3, 6\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Work out the value at 7 places, and look for a change of the sign. In between, a curve without a jump has to cross the axis."
+          }
+        ],
+        "note": "There's a zero between -3 and -2, between 0 and 1 and between 1 and 2. A pole changes the sign, too, so check that there's no jump.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Sign"
+          ],
+          "rows": [
+            [
+              "-3",
+              "-14",
+              "-"
+            ],
+            [
+              "-2",
+              "1",
+              "+"
+            ],
+            [
+              "-1",
+              "4",
+              "+"
+            ],
+            [
+              "0",
+              "1",
+              "+"
+            ],
+            [
+              "1",
+              "-2",
+              "-"
+            ],
+            [
+              "2",
+              "1",
+              "+"
+            ],
+            [
+              "3",
+              "16",
+              "+"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "signchanges(1/x, -1, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{signchanges}\\left(\\frac{1}{x}, -1, 1, 2\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Work out the value at 3 places, and look for a change of the sign. In between, a curve without a jump has to cross the axis."
+          }
+        ],
+        "note": "The sign never changes here. There can still be two zeros close together, or one that only touches the axis.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Sign"
+          ],
+          "rows": [
+            [
+              "-1",
+              "-1",
+              "-"
+            ],
+            [
+              "0",
+              "no value",
+              ""
+            ],
+            [
+              "1",
+              "1",
+              "+"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "signchanges(x^2 + 1, -1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{signchanges}\\left(x^{2} + 1, -1, 1, 4\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Work out the value at 5 places, and look for a change of the sign. In between, a curve without a jump has to cross the axis."
+          }
+        ],
+        "note": "The sign never changes here. There can still be two zeros close together, or one that only touches the axis.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Sign"
+          ],
+          "rows": [
+            [
+              "-1",
+              "2",
+              "+"
+            ],
+            [
+              "-0.5",
+              "1.25",
+              "+"
+            ],
+            [
+              "0",
+              "1",
+              "+"
+            ],
+            [
+              "0.5",
+              "1.25",
+              "+"
+            ],
+            [
+              "1",
+              "2",
+              "+"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cuts(1, 2, 0.001)",
+      "result": {
+        "typed": "\\operatorname{cuts}\\left(1, 2, 0.001\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "The interval is 1 long. After n cuts, it's 1/2^n."
+          },
+          {
+            "say": "1/2^9 = 0.001953 is still too long, and 1/2^10 = 0.0009766 isn't."
+          }
+        ],
+        "note": "Ten cuts make it about 1000 times shorter."
+      }
+    },
+    {
+      "line": "cuts(0, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{cuts}\\left(0, 1, 2\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The interval is 1 long. After n cuts, it's 1/2^n."
+          }
+        ]
+      }
+    },
+    {
+      "line": "falseposition(x^2 = 2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{falseposition}\\left(x^{2} = 2, 1, 2\\right)",
+        "text": "1.41421355165",
+        "tex": "1.41421355165",
+        "steps": [
+          {
+            "say": "Draw a line between the two ends of the curve. Where it meets the axis is the next cut:",
+            "text": "(a*f(b) - b*f(a))/(f(b) - f(a))",
+            "tex": "\\frac{a f\\left(b\\right) - b f\\left(a\\right)}{f\\left(b\\right) - f\\left(a\\right)}"
+          },
+          {
+            "say": "Keep the part where the sign changes."
+          }
+        ],
+        "note": "The places still move a little. Take more steps to get closer.",
+        "table": {
+          "head": [
+            "Step",
+            "a",
+            "b",
+            "Next",
+            "Value"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "1.333333333",
+              "-0.222"
+            ],
+            [
+              "2",
+              "1.333333333",
+              "2",
+              "1.4",
+              "-0.04"
+            ],
+            [
+              "3",
+              "1.4",
+              "2",
+              "1.411764706",
+              "-0.00692"
+            ],
+            [
+              "4",
+              "1.411764706",
+              "2",
+              "1.413793103",
+              "-0.00119"
+            ],
+            [
+              "5",
+              "1.413793103",
+              "2",
+              "1.414141414",
+              "-0.000204"
+            ],
+            [
+              "6",
+              "1.414141414",
+              "2",
+              "1.414201183",
+              "-0.000035"
+            ],
+            [
+              "7",
+              "1.414201183",
+              "2",
+              "1.414211438",
+              "-0.00000601"
+            ],
+            [
+              "8",
+              "1.414211438",
+              "2",
+              "1.414213198",
+              "-0.00000103"
+            ],
+            [
+              "9",
+              "1.414213198",
+              "2",
+              "1.4142135",
+              "-1.77*10^-7"
+            ],
+            [
+              "10",
+              "1.4142135",
+              "2",
+              "1.414213552",
+              "-3.03*10^-8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "falseposition(x^2 = 2, 3, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The values at both ends have the same sign: 7 and 14.",
+        "hint": "Look for two places with different signs. signchanges finds them."
+      }
+    },
+    {
+      "line": "secant(x^2 = 2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{secant}\\left(x^{2} = 2, 1, 2\\right)",
+        "text": "1.41421356237",
+        "tex": "1.41421356237",
+        "steps": [
+          {
+            "say": "Take the line through the last two points instead of the tangent, and go to where it meets the axis:",
+            "text": "b - f(b)(b - a)/(f(b) - f(a))",
+            "tex": "b - \\frac{f\\left(b\\right) \\left(b - a\\right)}{f\\left(b\\right) - f\\left(a\\right)}"
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "Step",
+            "a",
+            "b",
+            "Next",
+            "Value"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "1.333333333",
+              "-0.222"
+            ],
+            [
+              "2",
+              "2",
+              "1.333333333",
+              "1.4",
+              "-0.04"
+            ],
+            [
+              "3",
+              "1.333333333",
+              "1.4",
+              "1.414634146",
+              "0.00119"
+            ],
+            [
+              "4",
+              "1.4",
+              "1.414634146",
+              "1.414211438",
+              "-0.00000601"
+            ],
+            [
+              "5",
+              "1.414634146",
+              "1.414211438",
+              "1.414213562",
+              "-8.93*10^-10"
+            ],
+            [
+              "6",
+              "1.414211438",
+              "1.414213562",
+              "1.414213562",
+              "6.71*10^-16"
+            ],
+            [
+              "7",
+              "1.414213562",
+              "1.414213562",
+              "1.414213562",
+              "-7.49*10^-26"
+            ],
+            [
+              "8",
+              "1.414213562",
+              "1.414213562",
+              "1.414213562",
+              "9.28*10^-40"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "secant(x^2 + 1, 1, -1)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The line through the two points is level, so it never meets the axis.",
+        "hint": "Start at other places."
+      }
+    },
+    {
+      "line": "safenewton(x^3 - 2x + 2, -3, 0)",
+      "result": {
+        "typed": "\\operatorname{safenewton}\\left(x^{3} - 2x + 2, -3, 0\\right)",
+        "text": "-1.76929235424",
+        "tex": "-1.76929235424",
+        "steps": [
+          {
+            "say": "Go down the tangent, as in Newton's method. If that leads out of the interval, or if the steps hardly get shorter, cut it in half instead."
+          },
+          {
+            "say": "After each step, keep the part where the sign changes. So the zero can't get lost."
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Value",
+            "Way",
+            "Next"
+          ],
+          "rows": [
+            [
+              "1",
+              "-1.5",
+              "1.63",
+              "tangent",
+              "-1.842105263"
+            ],
+            [
+              "2",
+              "-1.842105263",
+              "-0.567",
+              "tangent",
+              "-1.77282692"
+            ],
+            [
+              "3",
+              "-1.77282692",
+              "-0.0262",
+              "tangent",
+              "-1.769301293"
+            ],
+            [
+              "4",
+              "-1.769301293",
+              "-0.0000661",
+              "tangent",
+              "-1.769292354"
+            ],
+            [
+              "5",
+              "-1.769292354",
+              "-4.24*10^-10",
+              "tangent",
+              "-1.769292354"
+            ],
+            [
+              "6",
+              "-1.769292354",
+              "-1.75*10^-20",
+              "tangent",
+              "-1.769292354"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "safenewton(atan(x), -3, 5)",
+      "result": {
+        "typed": "\\operatorname{safenewton}\\left(\\tan^{-1}\\left(x\\right), -3, 5\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Go down the tangent, as in Newton's method. If that leads out of the interval, or if the steps hardly get shorter, cut it in half instead."
+          },
+          {
+            "say": "After each step, keep the part where the sign changes. So the zero can't get lost."
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Value",
+            "Way",
+            "Next"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0.785",
+              "tangent",
+              "-0.5707963268"
+            ],
+            [
+              "2",
+              "-0.5707963268",
+              "-0.519",
+              "tangent",
+              "0.116859904"
+            ],
+            [
+              "3",
+              "0.116859904",
+              "0.116",
+              "tangent",
+              "-0.001061022117"
+            ],
+            [
+              "4",
+              "-0.001061022117",
+              "-0.00106",
+              "tangent",
+              "7.963096043*10^-10"
+            ],
+            [
+              "5",
+              "7.963096043*10^-10",
+              "7.96*10^-10",
+              "tangent",
+              "-3.366313838*10^-28"
+            ],
+            [
+              "6",
+              "-3.366313838*10^-28",
+              "-3.37*10^-28",
+              "tangent",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fixedpoint(x = cos(x), 1)",
+      "result": {
+        "typed": "\\operatorname{fixedpoint}\\left(x = \\cos\\left(x\\right), 1\\right)",
+        "text": "0.739184399771",
+        "tex": "0.739184399771",
+        "steps": [
+          {
+            "say": "Put in x, and take what comes out as the next x:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          }
+        ],
+        "note": "It gets closer, but it's still moving. Take more steps. Each step leaves about 0.674 of the error.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Comes out",
+            "Change"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0.5403023059",
+              "0.46"
+            ],
+            [
+              "2",
+              "0.5403023059",
+              "0.8575532158",
+              "0.317"
+            ],
+            [
+              "3",
+              "0.8575532158",
+              "0.6542897905",
+              "0.203"
+            ],
+            [
+              "4",
+              "0.6542897905",
+              "0.7934803587",
+              "0.139"
+            ],
+            [
+              "5",
+              "0.7934803587",
+              "0.7013687736",
+              "0.0921"
+            ],
+            [
+              "6",
+              "0.7013687736",
+              "0.7639596829",
+              "0.0626"
+            ],
+            [
+              "7",
+              "0.7639596829",
+              "0.722102425",
+              "0.0419"
+            ],
+            [
+              "8",
+              "0.722102425",
+              "0.7504177618",
+              "0.0283"
+            ],
+            [
+              "9",
+              "0.7504177618",
+              "0.7314040424",
+              "0.019"
+            ],
+            [
+              "10",
+              "0.7314040424",
+              "0.7442373549",
+              "0.0128"
+            ],
+            [
+              "11",
+              "0.7442373549",
+              "0.7356047404",
+              "0.00863"
+            ],
+            [
+              "12",
+              "0.7356047404",
+              "0.7414250866",
+              "0.00582"
+            ],
+            [
+              "13",
+              "0.7414250866",
+              "0.7375068905",
+              "0.00392"
+            ],
+            [
+              "14",
+              "0.7375068905",
+              "0.7401473356",
+              "0.00264"
+            ],
+            [
+              "15",
+              "0.7401473356",
+              "0.7383692041",
+              "0.00178"
+            ],
+            [
+              "16",
+              "0.7383692041",
+              "0.7395672022",
+              "0.0012"
+            ],
+            [
+              "17",
+              "0.7395672022",
+              "0.7387603199",
+              "0.000807"
+            ],
+            [
+              "18",
+              "0.7387603199",
+              "0.7393038924",
+              "0.000544"
+            ],
+            [
+              "19",
+              "0.7393038924",
+              "0.7389377567",
+              "0.000366"
+            ],
+            [
+              "20",
+              "0.7389377567",
+              "0.7391843998",
+              "0.000247"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fixedpoint(x = x^2, 2)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The numbers run away without end.",
+        "hint": "Write the equation in another way, with x on its own on one side."
+      }
+    },
+    {
+      "line": "fixedpoint(4 - x^2, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{fixedpoint}\\left(4 - x^{2}, 1, 5\\right)",
+        "text": "-190965",
+        "tex": "-190965",
+        "steps": [
+          {
+            "say": "Put in x, and take what comes out as the next x:",
+            "text": "4 - x^2",
+            "tex": "4 - x^{2}"
+          }
+        ],
+        "note": "It isn't getting closer.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Comes out",
+            "Change"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "3",
+              "2"
+            ],
+            [
+              "2",
+              "3",
+              "-5",
+              "8"
+            ],
+            [
+              "3",
+              "-5",
+              "-21",
+              "16"
+            ],
+            [
+              "4",
+              "-21",
+              "-437",
+              "416"
+            ],
+            [
+              "5",
+              "-437",
+              "-190965",
+              "191000"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fixedpoint((x + 2/x)/2, 1)",
+      "result": {
+        "typed": "\\operatorname{fixedpoint}\\left(\\frac{x + \\frac{2}{x}}{2}, 1\\right)",
+        "text": "1.41421356237",
+        "tex": "1.41421356237",
+        "steps": [
+          {
+            "say": "Put in x, and take what comes out as the next x:",
+            "text": "(x + 2/x)/2",
+            "tex": "\\frac{x + \\frac{2}{x}}{2}"
+          }
+        ],
+        "note": "It has settled: what goes in comes out again.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Comes out",
+            "Change"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1.5",
+              "0.5"
+            ],
+            [
+              "2",
+              "1.5",
+              "1.416666667",
+              "0.0833"
+            ],
+            [
+              "3",
+              "1.416666667",
+              "1.414215686",
+              "0.00245"
+            ],
+            [
+              "4",
+              "1.414215686",
+              "1.414213562",
+              "0.00000212"
+            ],
+            [
+              "5",
+              "1.414213562",
+              "1.414213562",
+              "1.59*10^-12"
+            ],
+            [
+              "6",
+              "1.414213562",
+              "1.414213562",
+              "8.99*10^-25"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "settles(cos(x), 0.739)",
+      "result": {
+        "typed": "\\operatorname{settles}\\left(\\cos\\left(x\\right), 0.739\\right)",
+        "text": "yes",
+        "tex": "\\text{yes}",
+        "steps": [
+          {
+            "say": "The slope says what happens to a small error:",
+            "text": "-sin(x)",
+            "tex": "-\\sin\\left(x\\right)"
+          },
+          {
+            "say": "At x = 0.739, that's -0.674."
+          }
+        ],
+        "note": "That's between -1 and 1, so it settles. Each step leaves about 0.674 of the error. The error changes its sign each time."
+      }
+    },
+    {
+      "line": "settles(x^2, 1)",
+      "result": {
+        "typed": "\\operatorname{settles}\\left(x^{2}, 1\\right)",
+        "text": "no",
+        "tex": "\\text{no}",
+        "steps": [
+          {
+            "say": "The slope says what happens to a small error:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "At x = 1, that's 2."
+          }
+        ],
+        "note": "That's outside of -1 and 1. Each step makes the error about 2 times as large, so it runs away."
+      }
+    },
+    {
+      "line": "settles(3x, 0)",
+      "result": {
+        "typed": "\\operatorname{settles}\\left(3x, 0\\right)",
+        "text": "no",
+        "tex": "\\text{no}",
+        "steps": [
+          {
+            "say": "The slope says what happens to a small error:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "At x = 0, that's 3."
+          }
+        ],
+        "note": "That's outside of -1 and 1. Each step makes the error about 3 times as large, so it runs away."
+      }
+    },
+    {
+      "line": "speedup([1, 0.54, 0.858, 0.654])",
+      "result": {
+        "typed": "\\operatorname{speedup}\\left(\\left[1, 0.54, 0.858, 0.654\\right]\\right)",
+        "text": "0.733724137931",
+        "tex": "0.733724137931",
+        "steps": [
+          {
+            "say": "If each step leaves the same part of the error, three numbers in a row are enough to find the goal:",
+            "text": "a - (b - a)^2/(c - 2b + a)",
+            "tex": "a - \\frac{\\left(b - a\\right)^{2}}{c - 2b + a}"
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Number",
+            "Guess of the goal"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              ""
+            ],
+            [
+              "2",
+              "0.54",
+              ""
+            ],
+            [
+              "3",
+              "0.858",
+              "0.7280205656"
+            ],
+            [
+              "4",
+              "0.654",
+              "0.7337241379"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "speedup([1, 2, 3])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "These numbers go on in equal steps, so they're not getting closer to anything.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "pace([1.5, 1.41667, 1.4142157], sqrt(2))",
+      "result": {
+        "typed": "\\operatorname{pace}\\left(\\left[1.5, 1.41667, 1.4142157\\right], \\sqrt{2}\\right)",
+        "text": "1.98",
+        "tex": "1.98",
+        "steps": [
+          {
+            "say": "Look at the errors, and divide each one by the one before."
+          },
+          {
+            "say": "The order is the logarithm of the last quotient, divided by the logarithm of the one before."
+          }
+        ],
+        "note": "The order is about 2: each step doubles the number of good digits.",
+        "table": {
+          "head": [
+            "Step",
+            "Error",
+            "Error ÷ the one before",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.0858",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.00246",
+              "0.0286",
+              ""
+            ],
+            [
+              "3",
+              "0.00000214",
+              "0.00087",
+              "1.98"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pace([1, 1/2, 1/4, 1/8], 0)",
+      "result": {
+        "typed": "\\operatorname{pace}\\left(\\left[1, \\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}\\right], 0\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Look at the errors, and divide each one by the one before."
+          },
+          {
+            "say": "The order is the logarithm of the last quotient, divided by the logarithm of the one before."
+          }
+        ],
+        "note": "The order is about 1: each step leaves about 0.5 of the error.",
+        "table": {
+          "head": [
+            "Step",
+            "Error",
+            "Error ÷ the one before",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.5",
+              "0.5",
+              ""
+            ],
+            [
+              "3",
+              "0.25",
+              "0.5",
+              "1"
+            ],
+            [
+              "4",
+              "0.125",
+              "0.5",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "deflate(x^3 - 6x^2 + 11x - 6, 1)",
+      "result": {
+        "typed": "\\operatorname{deflate}\\left(x^{3} - 6x^{2} + 11x - 6, 1\\right)",
+        "text": "x^2 - 5x + 6",
+        "tex": "x^{2} - 5x + 6",
+        "steps": [
+          {
+            "say": "Work out the value at 1 in Horner's way. The sums on the way are the coefficients of what's left."
+          }
+        ],
+        "note": "The last sum is 0, so 1 is a zero. The other zeros of the polynomial are the zeros of this one.",
+        "table": {
+          "head": [
+            "Coefficient",
+            "Times 1",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "1",
+              "",
+              "1"
+            ],
+            [
+              "-6",
+              "1",
+              "-5"
+            ],
+            [
+              "11",
+              "-5",
+              "6"
+            ],
+            [
+              "-6",
+              "6",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "deflate(x^2 - 2, 1)",
+      "result": {
+        "typed": "\\operatorname{deflate}\\left(x^{2} - 2, 1\\right)",
+        "text": "x + 1",
+        "tex": "x + 1",
+        "steps": [
+          {
+            "say": "Work out the value at 1 in Horner's way. The sums on the way are the coefficients of what's left."
+          }
+        ],
+        "note": "The last sum is -1, and not 0. So 1 isn't a zero, and that's the rest of the division.",
+        "table": {
+          "head": [
+            "Coefficient",
+            "Times 1",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "1",
+              "",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "-2",
+              "1",
+              "-1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "deflate(x^2 - 2, sqrt(2))",
+      "result": {
+        "typed": "\\operatorname{deflate}\\left(x^{2} - 2, \\sqrt{2}\\right)",
+        "text": "x + sqrt(2)",
+        "tex": "x + \\sqrt{2}",
+        "steps": [
+          {
+            "say": "Work out the value at sqrt(2) in Horner's way. The sums on the way are the coefficients of what's left."
+          }
+        ],
+        "note": "The last sum is 0, so sqrt(2) is a zero. The other zeros of the polynomial are the zeros of this one.",
+        "table": {
+          "head": [
+            "Coefficient",
+            "Times sqrt(2)",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "1",
+              "",
+              "1"
+            ],
+            [
+              "0",
+              "sqrt(2)",
+              "sqrt(2)"
+            ],
+            [
+              "-2",
+              "2",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5))",
+      "result": {
+        "typed": "\\operatorname{newtonsystem}\\left(\\left(x^{2} + y^{2} - 4, x y - 1\\right), \\left(2, 0.5\\right)\\right)",
+        "text": "(1.93185165258, 0.517638090205)",
+        "tex": "\\left(1.93185165258, 0.517638090205\\right)",
+        "steps": [
+          {
+            "say": "Near a point, each equation is almost a plane. Its slopes are the derivatives, one for each letter:"
+          },
+          {
+            "say": "x^2 + y^2 - 4: 2x, 2y"
+          },
+          {
+            "say": "x*y - 1: y, x"
+          },
+          {
+            "say": "Solve the system of the planes. That's the way to the next point."
+          }
+        ],
+        "note": "The point has settled, so all the equations are true there.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "y",
+            "Largest value"
+          ],
+          "rows": [
+            [
+              "0",
+              "2",
+              "0.5",
+              "0.25"
+            ],
+            [
+              "1",
+              "1.933333333",
+              "0.5166666667",
+              "0.00472"
+            ],
+            [
+              "2",
+              "1.931852741",
+              "0.5176370548",
+              "0.00000313"
+            ],
+            [
+              "3",
+              "1.931851653",
+              "0.5176380902",
+              "2.26*10^-12"
+            ],
+            [
+              "4",
+              "1.931851653",
+              "0.5176380902",
+              "1.27*10^-24"
+            ],
+            [
+              "5",
+              "1.931851653",
+              "0.5176380902",
+              "about 0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newtonsystem((x + y = 3, x - y = 1), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{newtonsystem}\\left(\\left(x + y = 3, x - y = 1\\right), \\left(0, 0\\right)\\right)",
+        "text": "(2, 1)",
+        "tex": "\\left(2, 1\\right)",
+        "steps": [
+          {
+            "say": "Near a point, each equation is almost a plane. Its slopes are the derivatives, one for each letter:"
+          },
+          {
+            "say": "x + y - 3: 1, 1"
+          },
+          {
+            "say": "x - y - 1: 1, -1"
+          },
+          {
+            "say": "Solve the system of the planes. That's the way to the next point."
+          }
+        ],
+        "note": "The point has settled, so all the equations are true there.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "y",
+            "Largest value"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "3"
+            ],
+            [
+              "1",
+              "2",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newtonsystem((x^2 + y^2 - 4, x*y - 1), (0, 0))",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The planes that touch here don't meet in one point.",
+        "hint": "Start at another place."
+      }
+    },
+    {
+      "line": "jacobi([[4, 1], [1, 3]], [9, 5])",
+      "result": {
+        "typed": "\\operatorname{jacobi}\\left(\\begin{bmatrix}4 & 1 \\\\ 1 & 3\\end{bmatrix}, \\left[9, 5\\right]\\right)",
+        "text": "(1.99999196245, 0.999995981224)",
+        "tex": "\\left(1.99999196245, 0.999995981224\\right)",
+        "steps": [
+          {
+            "say": "Solve each row for its own letter, the one on the diagonal."
+          },
+          {
+            "say": "Start with zeros. Put the old numbers into every row, and only then take over the new ones."
+          }
+        ],
+        "note": "The numbers still move a little. Take more steps. In each row, the number on the diagonal is larger than all the others together, so this always works.",
+        "table": {
+          "head": [
+            "Round",
+            "x1",
+            "x2"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2.25",
+              "1.666666667"
+            ],
+            [
+              "2",
+              "1.833333333",
+              "0.9166666667"
+            ],
+            [
+              "3",
+              "2.020833333",
+              "1.055555556"
+            ],
+            [
+              "4",
+              "1.986111111",
+              "0.9930555556"
+            ],
+            [
+              "5",
+              "2.001736111",
+              "1.00462963"
+            ],
+            [
+              "6",
+              "1.998842593",
+              "0.9994212963"
+            ],
+            [
+              "7",
+              "2.000144676",
+              "1.000385802"
+            ],
+            [
+              "8",
+              "1.999903549",
+              "0.9999517747"
+            ],
+            [
+              "9",
+              "2.000012056",
+              "1.00003215"
+            ],
+            [
+              "10",
+              "1.999991962",
+              "0.9999959812"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "seidel([[4, 1], [1, 3]], [9, 5])",
+      "result": {
+        "typed": "\\operatorname{seidel}\\left(\\begin{bmatrix}4 & 1 \\\\ 1 & 3\\end{bmatrix}, \\left[9, 5\\right]\\right)",
+        "text": "(2.00000000005, 0.999999999984)",
+        "tex": "\\left(2.00000000005, 0.999999999984\\right)",
+        "steps": [
+          {
+            "say": "Solve each row for its own letter, the one on the diagonal."
+          },
+          {
+            "say": "Start with zeros. Go through the rows, and use each new number at once."
+          }
+        ],
+        "note": "The numbers still move a little. Take more steps. In each row, the number on the diagonal is larger than all the others together, so this always works.",
+        "table": {
+          "head": [
+            "Round",
+            "x1",
+            "x2"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2.25",
+              "0.9166666667"
+            ],
+            [
+              "2",
+              "2.020833333",
+              "0.9930555556"
+            ],
+            [
+              "3",
+              "2.001736111",
+              "0.9994212963"
+            ],
+            [
+              "4",
+              "2.000144676",
+              "0.9999517747"
+            ],
+            [
+              "5",
+              "2.000012056",
+              "0.9999959812"
+            ],
+            [
+              "6",
+              "2.000001005",
+              "0.9999996651"
+            ],
+            [
+              "7",
+              "2.000000084",
+              "0.9999999721"
+            ],
+            [
+              "8",
+              "2.000000007",
+              "0.9999999977"
+            ],
+            [
+              "9",
+              "2.000000001",
+              "0.9999999998"
+            ],
+            [
+              "10",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "jacobi([[1, 4], [3, 1]], [9, 5])",
+      "result": {
+        "typed": "\\operatorname{jacobi}\\left(\\begin{bmatrix}1 & 4 \\\\ 3 & 1\\end{bmatrix}, \\left[9, 5\\right]\\right)",
+        "text": "(-248831, -497662)",
+        "tex": "\\left(-248831, -497662\\right)",
+        "steps": [
+          {
+            "say": "Solve each row for its own letter, the one on the diagonal."
+          },
+          {
+            "say": "Start with zeros. Put the old numbers into every row, and only then take over the new ones."
+          }
+        ],
+        "note": "The numbers don't get any closer.",
+        "table": {
+          "head": [
+            "Round",
+            "x1",
+            "x2"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "9",
+              "5"
+            ],
+            [
+              "2",
+              "-11",
+              "-22"
+            ],
+            [
+              "3",
+              "97",
+              "38"
+            ],
+            [
+              "4",
+              "-143",
+              "-286"
+            ],
+            [
+              "5",
+              "1153",
+              "434"
+            ],
+            [
+              "6",
+              "-1727",
+              "-3454"
+            ],
+            [
+              "7",
+              "13825",
+              "5186"
+            ],
+            [
+              "8",
+              "-20735",
+              "-41470"
+            ],
+            [
+              "9",
+              "165889",
+              "62210"
+            ],
+            [
+              "10",
+              "-248831",
+              "-497662"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dominant([[4, 1], [1, 3]])",
+      "result": {
+        "typed": "\\operatorname{dominant}\\left(\\begin{bmatrix}4 & 1 \\\\ 1 & 3\\end{bmatrix}\\right)",
+        "text": "yes",
+        "tex": "\\text{yes}",
+        "steps": [
+          {
+            "say": "In each row, compare the size of the number on the diagonal with the sizes of all the others together."
+          }
+        ],
+        "note": "So jacobi and seidel settle, wherever they start.",
+        "table": {
+          "head": [
+            "Row",
+            "Diagonal",
+            "The others together",
+            "Larger?"
+          ],
+          "rows": [
+            [
+              "1",
+              "4",
+              "1",
+              "yes"
+            ],
+            [
+              "2",
+              "3",
+              "1",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "dominant([[1, 4], [3, 1]])",
+      "result": {
+        "typed": "\\operatorname{dominant}\\left(\\begin{bmatrix}1 & 4 \\\\ 3 & 1\\end{bmatrix}\\right)",
+        "text": "no",
+        "tex": "\\text{no}",
+        "steps": [
+          {
+            "say": "In each row, compare the size of the number on the diagonal with the sizes of all the others together."
+          }
+        ],
+        "note": "So nobody promises that jacobi and seidel settle. They still may.",
+        "table": {
+          "head": [
+            "Row",
+            "Diagonal",
+            "The others together",
+            "Larger?"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "4",
+              "no"
+            ],
+            [
+              "2",
+              "1",
+              "3",
+              "no"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fixedpoint(cos(x), 1, 60)",
+      "result": {
+        "typed": "\\operatorname{fixedpoint}\\left(\\cos\\left(x\\right), 1, 60\\right)",
+        "text": "0.739085133229",
+        "tex": "0.739085133229",
+        "steps": [
+          {
+            "say": "Put in x, and take what comes out as the next x:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          }
+        ],
+        "note": "It gets closer, but it's still moving. Take more steps. Each step leaves about 0.674 of the error.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Comes out",
+            "Change"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0.5403023059",
+              "0.46"
+            ],
+            [
+              "2",
+              "0.5403023059",
+              "0.8575532158",
+              "0.317"
+            ],
+            [
+              "3",
+              "0.8575532158",
+              "0.6542897905",
+              "0.203"
+            ],
+            [
+              "4",
+              "0.6542897905",
+              "0.7934803587",
+              "0.139"
+            ],
+            [
+              "5",
+              "0.7934803587",
+              "0.7013687736",
+              "0.0921"
+            ],
+            [
+              "6",
+              "0.7013687736",
+              "0.7639596829",
+              "0.0626"
+            ],
+            [
+              "7",
+              "0.7639596829",
+              "0.722102425",
+              "0.0419"
+            ],
+            [
+              "8",
+              "0.722102425",
+              "0.7504177618",
+              "0.0283"
+            ],
+            [
+              "9",
+              "0.7504177618",
+              "0.7314040424",
+              "0.019"
+            ],
+            [
+              "10",
+              "0.7314040424",
+              "0.7442373549",
+              "0.0128"
+            ],
+            [
+              "11",
+              "0.7442373549",
+              "0.7356047404",
+              "0.00863"
+            ],
+            [
+              "12",
+              "0.7356047404",
+              "0.7414250866",
+              "0.00582"
+            ],
+            [
+              "13",
+              "0.7414250866",
+              "0.7375068905",
+              "0.00392"
+            ],
+            [
+              "14",
+              "0.7375068905",
+              "0.7401473356",
+              "0.00264"
+            ],
+            [
+              "15",
+              "0.7401473356",
+              "0.7383692041",
+              "0.00178"
+            ],
+            [
+              "16",
+              "0.7383692041",
+              "0.7395672022",
+              "0.0012"
+            ],
+            [
+              "17",
+              "0.7395672022",
+              "0.7387603199",
+              "0.000807"
+            ],
+            [
+              "18",
+              "0.7387603199",
+              "0.7393038924",
+              "0.000544"
+            ],
+            [
+              "19",
+              "0.7393038924",
+              "0.7389377567",
+              "0.000366"
+            ],
+            [
+              "20",
+              "0.7389377567",
+              "0.7391843998",
+              "0.000247"
+            ],
+            [
+              "21",
+              "0.7391843998",
+              "0.7390182624",
+              "0.000166"
+            ],
+            [
+              "22",
+              "0.7390182624",
+              "0.7391301765",
+              "0.000112"
+            ],
+            [
+              "23",
+              "0.7391301765",
+              "0.7390547907",
+              "0.0000754"
+            ],
+            [
+              "24",
+              "0.7390547907",
+              "0.7391055719",
+              "0.0000508"
+            ],
+            [
+              "25",
+              "0.7391055719",
+              "0.7390713653",
+              "0.0000342"
+            ],
+            [
+              "26",
+              "0.7390713653",
+              "0.7390944074",
+              "0.000023"
+            ],
+            [
+              "27",
+              "0.7390944074",
+              "0.739078886",
+              "0.0000155"
+            ],
+            [
+              "28",
+              "0.739078886",
+              "0.7390893414",
+              "0.0000105"
+            ],
+            [
+              "29",
+              "0.7390893414",
+              "0.7390822985",
+              "0.00000704"
+            ],
+            [
+              "30",
+              "0.7390822985",
+              "0.7390870427",
+              "0.00000474"
+            ],
+            [
+              "31",
+              "0.7390870427",
+              "0.739083847",
+              "0.0000032"
+            ],
+            [
+              "32",
+              "0.739083847",
+              "0.7390859996",
+              "0.00000215"
+            ],
+            [
+              "33",
+              "0.7390859996",
+              "0.7390845496",
+              "0.00000145"
+            ],
+            [
+              "34",
+              "0.7390845496",
+              "0.7390855264",
+              "9.77*10^-7"
+            ],
+            [
+              "35",
+              "0.7390855264",
+              "0.7390848684",
+              "6.58*10^-7"
+            ],
+            [
+              "36",
+              "0.7390848684",
+              "0.7390853116",
+              "4.43*10^-7"
+            ],
+            [
+              "37",
+              "0.7390853116",
+              "0.739085013",
+              "2.99*10^-7"
+            ],
+            [
+              "38",
+              "0.739085013",
+              "0.7390852142",
+              "2.01*10^-7"
+            ],
+            [
+              "39",
+              "0.7390852142",
+              "0.7390850787",
+              "1.35*10^-7"
+            ],
+            [
+              "40",
+              "0.7390850787",
+              "0.7390851699",
+              "9.13*10^-8"
+            ],
+            [
+              "41",
+              "0.7390851699",
+              "0.7390851085",
+              "6.15*10^-8"
+            ],
+            [
+              "42",
+              "0.7390851085",
+              "0.7390851499",
+              "4.14*10^-8"
+            ],
+            [
+              "43",
+              "0.7390851499",
+              "0.739085122",
+              "2.79*10^-8"
+            ],
+            [
+              "44",
+              "0.739085122",
+              "0.7390851408",
+              "1.88*10^-8"
+            ],
+            [
+              "45",
+              "0.7390851408",
+              "0.7390851281",
+              "1.27*10^-8"
+            ],
+            [
+              "46",
+              "0.7390851281",
+              "0.7390851366",
+              "8.53*10^-9"
+            ],
+            [
+              "47",
+              "0.7390851366",
+              "0.7390851309",
+              "5.74*10^-9"
+            ],
+            [
+              "48",
+              "0.7390851309",
+              "0.7390851348",
+              "3.87*10^-9"
+            ],
+            [
+              "49",
+              "0.7390851348",
+              "0.7390851322",
+              "2.61*10^-9"
+            ],
+            [
+              "50",
+              "0.7390851322",
+              "0.7390851339",
+              "1.76*10^-9"
+            ],
+            [
+              "51",
+              "0.7390851339",
+              "0.7390851327",
+              "1.18*10^-9"
+            ],
+            [
+              "52",
+              "0.7390851327",
+              "0.7390851335",
+              "7.96*10^-10"
+            ],
+            [
+              "53",
+              "0.7390851335",
+              "0.739085133",
+              "5.37*10^-10"
+            ],
+            [
+              "54",
+              "0.739085133",
+              "0.7390851334",
+              "3.61*10^-10"
+            ],
+            [
+              "55",
+              "0.7390851334",
+              "0.7390851331",
+              "2.43*10^-10"
+            ],
+            [
+              "56",
+              "0.7390851331",
+              "0.7390851333",
+              "1.64*10^-10"
+            ],
+            [
+              "57",
+              "0.7390851333",
+              "0.7390851332",
+              "1.1*10^-10"
+            ],
+            [
+              "58",
+              "0.7390851332",
+              "0.7390851332",
+              "7.44*10^-11"
+            ],
+            [
+              "59",
+              "0.7390851332",
+              "0.7390851332",
+              "5.01*10^-11"
+            ],
+            [
+              "60",
+              "0.7390851332",
+              "0.7390851332",
+              "3.38*10^-11"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fixedpoint(2x = 3, 1)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "On the left side, the letter has to stand alone.",
+        "hint": "An example: fixedpoint(x = cos(x), 1)."
+      }
+    },
+    {
+      "line": "fixedpoint(ln(x), 1)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "Step 2 leads to a place where the function has no value.",
+        "hint": "Start at another place."
+      }
+    },
+    {
+      "line": "settles(-x, 0)",
+      "result": {
+        "typed": "\\operatorname{settles}\\left(-x, 0\\right)",
+        "text": "no",
+        "tex": "\\text{no}",
+        "steps": [
+          {
+            "say": "The slope says what happens to a small error:",
+            "text": "-1",
+            "tex": "-1"
+          },
+          {
+            "say": "At x = 0, that's -1."
+          }
+        ],
+        "note": "That's exactly on the edge, so the slope alone doesn't tell."
+      }
+    },
+    {
+      "line": "settles(3, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs an equation with one letter.",
+        "hint": "An example: x^3 + x - 1."
+      }
+    },
+    {
+      "line": "speedup([1, 1, 1])",
+      "result": {
+        "typed": "\\operatorname{speedup}\\left(\\left[1, 1, 1\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "If each step leaves the same part of the error, three numbers in a row are enough to find the goal:",
+            "text": "a - (b - a)^2/(c - 2b + a)",
+            "tex": "a - \\frac{\\left(b - a\\right)^{2}}{c - 2b + a}"
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Number",
+            "Guess of the goal"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              ""
+            ],
+            [
+              "2",
+              "1",
+              ""
+            ],
+            [
+              "3",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "speedup([1, 2])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs at least three numbers in a row.",
+        "hint": "An example: speedup([1, 0.5, 0.75])."
+      }
+    },
+    {
+      "line": "pace([1, 1, 1], 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Two of these numbers are equally far away, so there's no pace.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "pace([1, 2, 5], 0)",
+      "result": {
+        "typed": "\\operatorname{pace}\\left(\\left[1, 2, 5\\right], 0\\right)",
+        "text": "1.32",
+        "tex": "1.32",
+        "steps": [
+          {
+            "say": "Look at the errors, and divide each one by the one before."
+          },
+          {
+            "say": "The order is the logarithm of the last quotient, divided by the logarithm of the one before."
+          }
+        ],
+        "note": "The numbers aren't getting closer.",
+        "table": {
+          "head": [
+            "Step",
+            "Error",
+            "Error ÷ the one before",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "2",
+              "2",
+              ""
+            ],
+            [
+              "3",
+              "5",
+              "2.5",
+              "1.32"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pace([1, 0.1, 0.02], 0)",
+      "result": {
+        "typed": "\\operatorname{pace}\\left(\\left[1, 0.1, 0.02\\right], 0\\right)",
+        "text": "0.699",
+        "tex": "0.699",
+        "steps": [
+          {
+            "say": "Look at the errors, and divide each one by the one before."
+          },
+          {
+            "say": "The order is the logarithm of the last quotient, divided by the logarithm of the one before."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Error",
+            "Error ÷ the one before",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.1",
+              "0.1",
+              ""
+            ],
+            [
+              "3",
+              "0.02",
+              "0.2",
+              "0.699"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "deflate(sin(x), 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a polynomial with one letter.",
+        "hint": "An example: deflate(x^3 - 6x^2 + 11x - 6, 1)."
+      }
+    },
+    {
+      "line": "deflate(x^2 - a, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs an equation with one letter.",
+        "hint": "An example: x^3 + x - 1."
+      }
+    },
+    {
+      "line": "newtonsystem(x^2, (1, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs several equations in brackets.",
+        "hint": "An example: newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5))."
+      }
+    },
+    {
+      "line": "newtonsystem((x + y + z = 6, x - y = 0, x*y*z = 6), (1, 2, 4), 3)",
+      "result": {
+        "typed": "\\operatorname{newtonsystem}\\left(\\left(x + y + z = 6, x - y = 0, x y z = 6\\right), \\left(1, 2, 4\\right), 3\\right)",
+        "text": "(1.34729316794, 1.34729316794, 3.30541366412)",
+        "tex": "\\left(1.34729316794, 1.34729316794, 3.30541366412\\right)",
+        "steps": [
+          {
+            "say": "Near a point, each equation is almost a plane. Its slopes are the derivatives, one for each letter:"
+          },
+          {
+            "say": "x + y + z - 6: 1, 1, 1"
+          },
+          {
+            "say": "x - y: 1, -1, 0"
+          },
+          {
+            "say": "x*y*z - 6: y*z, x*z, x*y"
+          },
+          {
+            "say": "Solve the system of the planes. That's the way to the next point."
+          }
+        ],
+        "note": "The point still moves a little. Take more steps.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "y",
+            "z",
+            "Largest value"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "2",
+              "4",
+              "2"
+            ],
+            [
+              "1",
+              "1.25",
+              "1.25",
+              "3.5",
+              "0.531"
+            ],
+            [
+              "2",
+              "1.344444444",
+              "1.344444444",
+              "3.311111111",
+              "0.0151"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "jacobi([[0, 1], [1, 0]], [1, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's a 0 on the diagonal, so one row can't be solved for its own letter.",
+        "hint": "Swap two rows."
+      }
+    },
+    {
+      "line": "jacobi([[1, 9], [9, 1]], [1, 2], 30)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The numbers run away without end.",
+        "hint": "Swap the rows so that the largest number of each row is on the diagonal."
+      }
+    },
+    {
+      "line": "seidel([[4, 1], [1, 3]], [9, 5], 30)",
+      "result": {
+        "typed": "\\operatorname{seidel}\\left(\\begin{bmatrix}4 & 1 \\\\ 1 & 3\\end{bmatrix}, \\left[9, 5\\right], 30\\right)",
+        "text": "(2, 1)",
+        "tex": "\\left(2, 1\\right)",
+        "steps": [
+          {
+            "say": "Solve each row for its own letter, the one on the diagonal."
+          },
+          {
+            "say": "Start with zeros. Go through the rows, and use each new number at once."
+          }
+        ],
+        "note": "The numbers have settled. In each row, the number on the diagonal is larger than all the others together, so this always works.",
+        "table": {
+          "head": [
+            "Round",
+            "x1",
+            "x2"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2.25",
+              "0.9166666667"
+            ],
+            [
+              "2",
+              "2.020833333",
+              "0.9930555556"
+            ],
+            [
+              "3",
+              "2.001736111",
+              "0.9994212963"
+            ],
+            [
+              "4",
+              "2.000144676",
+              "0.9999517747"
+            ],
+            [
+              "5",
+              "2.000012056",
+              "0.9999959812"
+            ],
+            [
+              "6",
+              "2.000001005",
+              "0.9999996651"
+            ],
+            [
+              "7",
+              "2.000000084",
+              "0.9999999721"
+            ],
+            [
+              "8",
+              "2.000000007",
+              "0.9999999977"
+            ],
+            [
+              "9",
+              "2.000000001",
+              "0.9999999998"
+            ],
+            [
+              "10",
+              "2",
+              "1"
+            ],
+            [
+              "11",
+              "2",
+              "1"
+            ],
+            [
+              "12",
+              "2",
+              "1"
+            ],
+            [
+              "13",
+              "2",
+              "1"
+            ],
+            [
+              "14",
+              "2",
+              "1"
+            ],
+            [
+              "15",
+              "2",
+              "1"
+            ],
+            [
+              "16",
+              "2",
+              "1"
+            ],
+            [
+              "17",
+              "2",
+              "1"
+            ],
+            [
+              "18",
+              "2",
+              "1"
+            ],
+            [
+              "19",
+              "2",
+              "1"
+            ],
+            [
+              "20",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "jacobi([[4, a], [1, 3]], [9, 5])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs numbers, not letters.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "dominant([[1, 2, 3]])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a square matrix with 2 to 8 rows, and a number for each row.",
+        "hint": "An example: jacobi([[4, 1], [1, 3]], [9, 5])."
+      }
+    },
+    {
+      "line": "signchanges(x^2 - 4, 2, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first end has to be smaller than the second one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "signchanges(x^2 - 4, 0, 4, 101)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of parts has to be from 1 to 100.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "signchanges(x^2 - 4, 0, 4, 4)",
+      "result": {
+        "typed": "\\operatorname{signchanges}\\left(x^{2} - 4, 0, 4, 4\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Work out the value at 5 places, and look for a change of the sign. In between, a curve without a jump has to cross the axis."
+          }
+        ],
+        "note": "There's a zero at 2. A pole changes the sign, too, so check that there's no jump.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Sign"
+          ],
+          "rows": [
+            [
+              "0",
+              "-4",
+              "-"
+            ],
+            [
+              "1",
+              "-3",
+              "-"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "5",
+              "+"
+            ],
+            [
+              "4",
+              "12",
+              "+"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cuts(2, 1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs two ends, and a length above 0.",
+        "hint": "An example: cuts(1, 2, 0.001)."
+      }
+    },
+    {
+      "line": "secant(x^2, 1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs two different places to start.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "secant(ln(x), 3, 4)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "Step 1 leads to a place where the function has no value.",
+        "hint": "Start at another place."
+      }
+    },
+    {
+      "line": "safenewton(x^21 - 2, 0, 40, 30)",
+      "result": {
+        "typed": "\\operatorname{safenewton}\\left(x^{21} - 2, 0, 40, 30\\right)",
+        "text": "1.03355778301",
+        "tex": "1.03355778301",
+        "steps": [
+          {
+            "say": "Go down the tangent, as in Newton's method. If that leads out of the interval, or if the steps hardly get shorter, cut it in half instead."
+          },
+          {
+            "say": "After each step, keep the part where the sign changes. So the zero can't get lost."
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Value",
+            "Way",
+            "Next"
+          ],
+          "rows": [
+            [
+              "1",
+              "20",
+              "2.1*10^27",
+              "tangent",
+              "19.04761905"
+            ],
+            [
+              "2",
+              "19.04761905",
+              "7.53*10^26",
+              "tangent",
+              "18.14058957"
+            ],
+            [
+              "3",
+              "18.14058957",
+              "2.7*10^26",
+              "cut in half",
+              "9.070294785"
+            ],
+            [
+              "4",
+              "9.070294785",
+              "1.29*10^20",
+              "tangent",
+              "8.638375985"
+            ],
+            [
+              "5",
+              "8.638375985",
+              "4.62*10^19",
+              "tangent",
+              "8.227024748"
+            ],
+            [
+              "6",
+              "8.227024748",
+              "1.66*10^19",
+              "cut in half",
+              "4.113512374"
+            ],
+            [
+              "7",
+              "4.113512374",
+              "7920000000000",
+              "tangent",
+              "3.917630832"
+            ],
+            [
+              "8",
+              "3.917630832",
+              "2840000000000",
+              "tangent",
+              "3.731076983"
+            ],
+            [
+              "9",
+              "3.731076983",
+              "1020000000000",
+              "cut in half",
+              "1.865538492"
+            ],
+            [
+              "10",
+              "1.865538492",
+              "486000",
+              "tangent",
+              "1.776703691"
+            ],
+            [
+              "11",
+              "1.776703691",
+              "175000",
+              "tangent",
+              "1.692099722"
+            ],
+            [
+              "12",
+              "1.692099722",
+              "62700",
+              "cut in half",
+              "0.8460498612"
+            ],
+            [
+              "13",
+              "0.8460498612",
+              "-1.97",
+              "cut in half",
+              "1.269074792"
+            ],
+            [
+              "14",
+              "1.269074792",
+              "147",
+              "tangent",
+              "1.209453744"
+            ],
+            [
+              "15",
+              "1.209453744",
+              "52.2",
+              "tangent",
+              "1.153984077"
+            ],
+            [
+              "16",
+              "1.153984077",
+              "18.2",
+              "cut in half",
+              "1.000016969"
+            ],
+            [
+              "17",
+              "1.000016969",
+              "-1",
+              "cut in half",
+              "1.077000523"
+            ],
+            [
+              "18",
+              "1.077000523",
+              "2.75",
+              "tangent",
+              "1.047316707"
+            ],
+            [
+              "19",
+              "1.047316707",
+              "0.64",
+              "tangent",
+              "1.035223449"
+            ],
+            [
+              "20",
+              "1.035223449",
+              "0.0688",
+              "tangent",
+              "1.033584312"
+            ],
+            [
+              "21",
+              "1.033584312",
+              "0.00108",
+              "tangent",
+              "1.03355779"
+            ],
+            [
+              "22",
+              "1.03355779",
+              "2.77*10^-7",
+              "tangent",
+              "1.033557783"
+            ],
+            [
+              "23",
+              "1.033557783",
+              "1.82*10^-14",
+              "tangent",
+              "1.033557783"
+            ],
+            [
+              "24",
+              "1.033557783",
+              "7.91*10^-29",
+              "tangent",
+              "1.033557783"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "falseposition(x - 1, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{falseposition}\\left(x - 1, 1, 2\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Draw a line between the two ends of the curve. Where it meets the axis is the next cut:",
+            "text": "(a*f(b) - b*f(a))/(f(b) - f(a))",
+            "tex": "\\frac{a f\\left(b\\right) - b f\\left(a\\right)}{f\\left(b\\right) - f\\left(a\\right)}"
+          },
+          {
+            "say": "Keep the part where the sign changes."
+          }
+        ],
+        "note": "The places have settled, so this is a zero."
+      }
+    },
+    {
+      "line": "safenewton(x^3, -1, 2, 5)",
+      "result": {
+        "typed": "\\operatorname{safenewton}\\left(x^{3}, -1, 2, 5\\right)",
+        "text": "0.0658436213992",
+        "tex": "0.0658436213992",
+        "steps": [
+          {
+            "say": "Go down the tangent, as in Newton's method. If that leads out of the interval, or if the steps hardly get shorter, cut it in half instead."
+          },
+          {
+            "say": "After each step, keep the part where the sign changes. So the zero can't get lost."
+          }
+        ],
+        "note": "The places still move a little. Take more steps to get closer.",
+        "table": {
+          "head": [
+            "Step",
+            "x",
+            "Value",
+            "Way",
+            "Next"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.5",
+              "0.125",
+              "tangent",
+              "0.3333333333"
+            ],
+            [
+              "2",
+              "0.3333333333",
+              "0.037",
+              "tangent",
+              "0.2222222222"
+            ],
+            [
+              "3",
+              "0.2222222222",
+              "0.011",
+              "tangent",
+              "0.1481481481"
+            ],
+            [
+              "4",
+              "0.1481481481",
+              "0.00325",
+              "tangent",
+              "0.0987654321"
+            ],
+            [
+              "5",
+              "0.0987654321",
+              "0.000963",
+              "tangent",
+              "0.0658436214"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "newton(x^2 = 2, 1)",
+      "result": {
+        "typed": "\\operatorname{newton}\\left(x^{2} = 2, 1\\right)",
+        "text": "1.414213562",
+        "tex": "1.414213562",
+        "steps": [
+          {
+            "say": "Each step goes down the tangent to the axis: take away the value divided by the slope.",
+            "text": "x - (x^2 - 2)/(2x)",
+            "tex": "x - \\frac{x^{2} - 2}{2x}"
+          }
+        ],
+        "note": "The places have settled, so this is a zero.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "value",
+            "slope",
+            "next"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "-1",
+              "2",
+              "1.5"
+            ],
+            [
+              "2",
+              "1.5",
+              "0.25",
+              "3",
+              "1.416666667"
+            ],
+            [
+              "3",
+              "1.416666667",
+              "0.006944444",
+              "2.833333",
+              "1.414215686"
+            ],
+            [
+              "4",
+              "1.414215686",
+              "0.000006007305",
+              "2.828431",
+              "1.414213562"
+            ],
+            [
+              "5",
+              "1.414213562",
+              "about 0",
+              "2.828427",
+              "1.414213562"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cuts(0, 1, 0.001) + 1",
+      "result": {
+        "typed": "\\operatorname{cuts}\\left(0, 1, 0.001\\right) + 1",
+        "text": "11",
+        "tex": "11"
       }
     }
   ],
