@@ -141,6 +141,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless simulating motion',
     about: 'Steps by Euler, Heun, Runge and Kutta, springs, planets, pendulums, stiff problems, animals, epidemics, heat and chaos.',
   },
+  {
+    id: 'symmetry-and-groups',
+    title: 'Endless symmetry and groups',
+    about: 'Symmetries, permutations and their loops, even and odd, the rules of a group, clocks that add and multiply, and clocks side by side.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

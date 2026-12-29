@@ -93,6 +93,7 @@ TOPICS = (
     Topic("curves-through-points", "Endless curves through points", "Lines between two points, polynomials through many and their errors, broken lines, splines, Bézier curves, and the right degree for noisy data.", "math"),
     Topic("slopes-and-areas-from-numbers", "Endless slopes and areas from numbers", "Slopes from both sides, bends from three points, noise, better mixes, trapezoids, Simpson, Romberg, Gauss, and random points.", "math"),
     Topic("simulating-motion", "Endless simulating motion", "Steps by Euler, Heun, Runge and Kutta, springs, planets, pendulums, stiff problems, animals, epidemics, heat and chaos.", "math"),
+    Topic("symmetry-and-groups", "Endless symmetry and groups", "Symmetries, permutations and their loops, even and odd, the rules of a group, clocks that add and multiply, and clocks side by side.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -14606,6 +14607,461 @@ def _mot_which(rng: Rng) -> Made:
     return {"prompt": f"{text.replace('{n}', str(rng.int(11, 40)))} Which method fits best?", "right": STEP_NAMES[i], "wrong": others, "why": why}
 
 
+def _moved_by(n: int) -> str:
+    return f"{'-' if n < 0 else '+'} {abs(n)}"
+
+
+def _after(p: list[int], q: list[int]) -> list[int]:
+    """First q, then p."""
+    return [p[k - 1] for k in q]
+
+
+def _turned_back(p: list[int]) -> list[int]:
+    return [p.index(k) + 1 for k in range(1, len(p) + 1)]
+
+
+def _loops_of(p: list[int]) -> list[list[int]]:
+    """The loops with more than one member, each from its smallest one."""
+    out: list[list[int]] = []
+    for start in range(1, len(p) + 1):
+        c, k = [start], p[start - 1]
+        while k != start:
+            c.append(k)
+            k = p[k - 1]
+        if len(c) > 1 and start == min(c):
+            out.append(c)
+    return out
+
+
+def _in_loop(c: list[int], between: str = " ") -> str:
+    return f"({between.join(map(str, c))})"
+
+
+def _said_loops(p: list[int]) -> str:
+    return "".join(map(_in_loop, _loops_of(p)))
+
+
+def _a_mix(rng: Rng, n: int, least: int = 2) -> list[int]:
+    """A permutation of n things that moves at least so many of them."""
+    while True:
+        p = rng.shuffled(list(range(1, n + 1)))
+        if sum(k != i for i, k in enumerate(p, 1)) >= least:
+            return p
+
+
+def _swaps_of(p: list[int]) -> int:
+    return sum(len(c) - 1 for c in _loops_of(p))
+
+
+def _as_list(p: list[int]) -> str:
+    return f"[{', '.join(map(str, p))}]"
+
+
+def _row_is(ask: str, right: list[int], wrong: list[list[int]], why: str) -> Made:
+    """A question with a permutation as its answer, written as a list."""
+    a, b, *more = right
+    near = [[b, a, *more], [*right[1:], right[0]], [right[-1], *right[:-1]], [*right[:-2], right[-1], right[-2]]]
+    said = _as_list(right)
+    return {"prompt": ask, "right": _f(said), "accept": [said], "match": "math", "wrong": [_f(w) for w in _without(map(_as_list, wrong), said)], "more": [_f(_as_list(p)) for p in near], "why": why}
+
+
+def _loops_is(ask: str, right: list[int], wrong: list[list[int]], why: str) -> Made:
+    """The same with loops. Each one can start anywhere, and their order doesn't matter."""
+    loops, said = _loops_of(right), _said_loops(right)
+    ways = [""]
+    for c in loops:
+        ways = [w + _in_loop(c[i:] + c[:i]) for w in ways for i in range(len(c))]
+    ways += [w.replace(" ", ", ") for w in ways[:4]]
+    if len(loops) == 2:
+        ways += [_in_loop(loops[1][i:] + loops[1][:i]) + _in_loop(loops[0]) for i in range(len(loops[1]))]
+    k = len(right)
+    near = [_after(right, [2, 1, *range(3, k + 1)]), _after([*range(1, k - 1), k, k - 1], right), _after(right, [3, 1, 2, *range(4, k + 1)]), _after([1, 3, 2, *range(4, k + 1)], right)]
+    return {"prompt": ask, "right": said, "accept": _apart_from([said, *ways])[:20], "wrong": [w for w in _without(map(_said_loops, wrong), said) if w], "more": [w for w in map(_said_loops, near) if w], "why": why}
+
+
+def _apart_from(words: list[str]) -> list[str]:
+    return list(dict.fromkeys(words))
+
+
+def _num_is(ask: str, right: int, wrong: list[int], why: str) -> Made:
+    """A question with a whole number as its answer, also below zero."""
+    return {"prompt": ask, "right": _f(str(right)), "accept": [str(right)], "match": "math", "wrong": [_f(str(w)) for w in _without(wrong, right)], "more": [_f(str(right + k)) for k in (1, -1, 2, -2, 3)], "why": why}
+
+
+def _order_on(k: int, n: int) -> int:
+    return n // math.gcd(k, n)
+
+
+def _power_order(a: int, n: int) -> int:
+    k, x = 1, a % n
+    while x != 1:
+        k, x = k + 1, x * a % n
+    return k
+
+
+def _coprime_to(n: int) -> list[int]:
+    return [k for k in range(1, n) if math.gcd(k, n) == 1]
+
+
+def _side_by_side(ns) -> str:
+    return " \\times ".join(f"Z_{{{n}}}" if n > 9 else f"Z_{n}" for n in ns)
+
+
+def _named_group(letter: str, n: int) -> str:
+    return _f(f"{letter}_{{{n}}}" if n > 9 else f"{letter}_{n}")
+
+
+def _grp_corners(rng: Rng) -> Made:
+    n = rng.int(3, 40)
+    return _rest_is(f"How many symmetries does a regular polygon with {n} corners have? Turns and flips both count.", 2 * n, [n, n * n, 2 * n + 2, n + 2, 4 * n], f"{n} turns and {n} flips.")
+
+
+def _grp_back(rng: Rng) -> Made:
+    n = rng.int(3, 40)
+    return _rest_is(f"A regular polygon has {2 * n} symmetries. How many corners does it have?", n, [2 * n, 4 * n, n + 1, n - 1, 2 * n - 2], "Half of them are turns, one for each corner.")
+
+
+def _grp_angle(rng: Rng) -> Made:
+    n = rng.pick((5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36))
+    return _rest_is(f"By how many degrees is the smallest turn that puts a regular polygon with {n} corners back into its outline?", 360 // n, [180 // n, 180 - 360 // n, 720 // n, n, 90], _f(_over(360, n)))
+
+
+def _grp_turns(rng: Rng) -> Made:
+    n, k = rng.int(3, 12), rng.int(20, 200)
+    ask = f"{_f('t')} is the smallest turn of a regular polygon with {n} corners. Which exponent from 0 to {n - 1} has the same effect as {_f(f't^{{{k}}}')}?"
+    return _rest_is(ask, k % n, [k // n, (k + 1) % n, (k - 1) % n, n - k % n, k % (n + 1)], f"{_f(f'{k} = {n} {DOT} {k // n} + {k % n}')}, and {n} turns do nothing.")
+
+
+def _grp_jump(rng: Rng) -> Made:
+    n = rng.int(4, 15)
+    k = rng.int(1, n - 1)
+    ask = f"In {_named_group('D', n)}, {_f('t')} is the smallest turn and {_f('f')} is a flip. Which exponent {_f('m')} from 0 to {n - 1} fits {_f(f'f t^{{{k}}} = t^m f')}?"
+    return _rest_is(ask, n - k, [k, n - k + 1, n - k - 1, (2 * k) % n, 1], f"When a turn jumps over a flip, it changes its direction: {_f(f'{n} - {k} = {n - k}')}.")
+
+
+def _grp_from(rng: Rng) -> Made:
+    p = _a_mix(rng, rng.int(5, 7), 4)
+    k = rng.int(1, len(p))
+    i = p.index(k) + 1
+    return _rest_is(f"A permutation is written as {_f(_as_list(p))}. From which place does something come to place {k}?", i, [p[k - 1], k, i % len(p) + 1, len(p) + 1 - i], f"The {k} is number {i} in the list.")
+
+
+def _grp_then(rng: Rng) -> Made:
+    p, q = _a_mix(rng, 4), _a_mix(rng, 4)
+    r = _after(q, p)
+    return _row_is(f"First {_f(_as_list(p))}, then {_f(_as_list(q))}. What's the result?", r, [_after(p, q), _turned_back(r), p, q], f"Follow each number. 1 goes to {p[0]} and on to {r[0]}.")
+
+
+def _grp_product(rng: Rng) -> Made:
+    a, b = _a_mix(rng, 3), _a_mix(rng, 3)
+    r = _after(a, b)
+    ask = f"{_f('a')} is {_f(_as_list(a))}, and {_f('b')} is {_f(_as_list(b))}. What's {_f('ab')}?"
+    return _row_is(ask, r, [_after(b, a), _turned_back(r), a, b], f"The right one is first. 1 goes to {b[0]} and on to {r[0]}.")
+
+
+def _grp_undo(rng: Rng) -> Made:
+    p = _a_mix(rng, rng.int(4, 5), 3)
+    b = _turned_back(p)
+    return _row_is(f"Which permutation undoes {_f(_as_list(p))}?", b, [p, p[::-1], _after(p, p), [len(p) + 1 - k for k in p]], f"Place 1 gets what's at place {b[0]}, so 1 has to go back to {b[0]}.")
+
+
+def _grp_twice(rng: Rng) -> Made:
+    p = _a_mix(rng, 5, 3)
+    r = _after(p, p)
+    return _row_is(f"What's {_f(_as_list(p))}, done twice?", r, [_turned_back(p), p, _after(p, r), p[::-1]], f"1 goes to {p[0]} and on to {r[0]}, and so on.")
+
+
+def _grp_alone(rng: Rng) -> Made:
+    n = rng.int(4, 9)
+    m = rng.int(max(1, n - 6), n - 2)
+    right = math.factorial(n - m)
+    ask = f"How many permutations of {n} things leave the first {m} of them alone?" if m > 1 else f"How many permutations of {n} things leave the first one alone?"
+    return _rest_is(ask, right, [math.factorial(n - m + 1), (n - m) ** 2, right + 1, math.factorial(n - m - 1), n * m], f"The other {n - m} can go anywhere: {_f(f'{n - m}! = {right}')}.")
+
+
+def _grp_loops(rng: Rng) -> Made:
+    p = _a_mix(rng, 5, 3)
+    first = _loops_of(p)[0]
+    return _loops_is(f"What are the loops of {_f(_as_list(p))}?", p, [_turned_back(p), _after(p, p), p[::-1]], f"Follow {first[0]}: it goes to {', then to '.join(map(str, first[1:]))}, and back to {first[0]}.")
+
+
+def _grp_list(rng: Rng) -> Made:
+    p = _a_mix(rng, 5, 3)
+    c = _loops_of(p)[0]
+    return _row_is(f"Write the permutation {_said_loops(p)} of 5 things as a list.", p, [_turned_back(p), _after(p, p), p[::-1]], f"{c[0]} goes to {c[1]}, so {c[1]} is at place {c[0]} of the list, and so on.")
+
+
+def _grp_both(rng: Rng) -> Made:
+    a, b, c, d = rng.shuffled([1, 2, 3, 4])
+    x, y = rng.pick(((a, b), (b, d), (a, d), (c, d)))
+    p, q = [1, 2, 3, 4], [1, 2, 3, 4]
+    p[a - 1], p[b - 1], p[c - 1] = b, c, a
+    q[x - 1], q[y - 1] = y, x
+    r = _after(q, p)
+    start = _loops_of(r)[0][0]
+    ask = f"First {_said_loops(p)}, then {_said_loops(q)}. Write the result with loops."
+    return _loops_is(ask, r, [_after(p, q), _turned_back(r), p], f"{start} goes to {p[start - 1]} and on to {r[start - 1]}." if p[start - 1] not in (start, r[start - 1]) else f"Follow each number through both. {start} ends at {r[start - 1]}.")
+
+
+def _grp_reverse(rng: Rng) -> Made:
+    n = rng.int(4, 5)
+    c = rng.shuffled(list(range(1, n + 1)))
+    p = [0] * n
+    for i, k in enumerate(c):
+        p[k - 1] = c[(i + 1) % n]
+    b = _turned_back(p)
+    return _loops_is(f"Which loop undoes {_in_loop(_loops_of(p)[0])}?", b, [p, _after(p, p), _after(b, b)] if n > 4 else [p, _after([2, 1, 3, 4], b), _after([1, 2, 4, 3], b)], "Read it backward.")
+
+
+def _grp_lengths(rng: Rng) -> Made:
+    ns = [rng.int(2, 10) for _ in range(rng.int(2, 3))]
+    right, words = math.lcm(*ns), f"{', '.join(map(str, ns[:-1]))} and {ns[-1]}"
+    return _rest_is(f"A permutation has loops with the lengths {words}. What's its order?", right, [math.prod(ns), sum(ns), max(ns), 2 * right, sum(ns) - len(ns)], f"It's the smallest number that {words} divide.")
+
+
+def _grp_order(rng: Rng) -> Made:
+    p = _a_mix(rng, 6, 4)
+    sizes = [len(c) for c in _loops_of(p)]
+    right = math.lcm(*sizes)
+    return _rest_is(f"What's the order of {_f(_as_list(p))}?", right, [math.prod(sizes), sum(sizes), max(sizes), 2 * right, 6], f"The loops are {_said_loops(p)}.")
+
+
+def _grp_hundred(rng: Rng) -> Made:
+    n, many = rng.int(3, 6), rng.int(20, 200)
+    c = rng.shuffled(list(range(1, n + 1)))
+    i = rng.int(0, n - 1)
+    right = c[(i + many) % n]
+    ask = f"The loop {_in_loop(c)} is done {many} times. To which place does the thing at place {c[i]} go?"
+    return _rest_is(ask, right, [k for k in c if k != right], f"{_f(f'{many} = {n} {DOT} {many // n} + {many % n}')}, so it goes {many % n} place{'' if many % n == 1 else 's'} on." if many % n else f"{n} divides {many}, so everything is home.")
+
+
+def _grp_cards(rng: Rng) -> Made:
+    n = 2 * rng.int(3, 20)
+    right = _power_order(2, n - 1)
+    ask = f"In a perfect shuffle of {n} cards, the card at the place {_f('k')} goes to the rest of {_f('2k')} divided by {n - 1}, counted from 0, and the last card stays. How many shuffles bring all cards back?"
+    return _rest_is(ask, right, [_power_order(2, n + 1), n // 2, n - 1, n - 2, right + 2], f"{_f(f'2^{{{right}}}')} is the first power of 2 that leaves the rest 1, divided by {n - 1}.")
+
+
+def _grp_swaps(rng: Rng) -> Made:
+    p = _a_mix(rng, rng.int(5, 7), 4)
+    sizes = [len(c) for c in _loops_of(p)]
+    return _rest_is(f"How many swaps does {_said_loops(p)} take at least?", _swaps_of(p), [sum(sizes), sum(sizes) + 1, len(sizes), max(sizes), math.prod(sizes)], f"Each loop takes one swap less than its length: {_f(' + '.join(str(k - 1) for k in sizes))}.")
+
+
+def _grp_kind(rng: Rng) -> Made:
+    odd = rng.int(0, 1)
+    found: list[str] = []
+    others: list[str] = []
+    while not found or len(others) < 3:
+        p = _a_mix(rng, 5)
+        goal = found if _swaps_of(p) % 2 == odd else others
+        if _said_loops(p) not in goal and len(goal) < 3:
+            goal.append(_said_loops(p))
+    return {"prompt": f"Which of these permutations is {'odd' if odd else 'even'}?", "right": found[0], "wrong": others, "why": f"A loop takes one swap less than its length. Here, that's an {'odd' if odd else 'even'} number of swaps in all."}
+
+
+def _grp_even(rng: Rng) -> Made:
+    n, kind = rng.int(3, 7), rng.pick(("even", "odd"))
+    right = math.factorial(n) // 2
+    return _rest_is(f"How many of all permutations of {n} things are {kind}?", right, [2 * right, right + 1, right - 1, math.factorial(n - 1), 2 ** n], f"Half of {_f(f'{n}! = {2 * right}')}.")
+
+
+def _tile_rows(t: list[int]) -> str:
+    return " / ".join(" ".join("_" if k == 0 else str(k) for k in t[i:i + 3]) for i in (0, 3, 6))
+
+
+def _slides(t: list[int]) -> bool:
+    gap = t.index(0)
+    return (_swaps_of([k or 9 for k in t]) + 4 - gap // 3 - gap % 3) % 2 == 0
+
+
+def _grp_tiles(rng: Rng) -> Made:
+    good: list[str] = []
+    bad: list[str] = []
+    while not good or len(bad) < 3:
+        t = [1, 2, 3, 4, 5, 6, 7, 8, 0]
+        for _ in range(rng.int(1, 3)):
+            i, j = rng.int(0, 8), rng.int(0, 8)
+            t[i], t[j] = t[j], t[i]
+        goal = good if _slides(t) else bad
+        if _tile_rows(t) not in goal and t != [1, 2, 3, 4, 5, 6, 7, 8, 0] and len(goal) < 3:
+            goal.append(_tile_rows(t))
+    ask = "Only one of these sliding puzzles can be solved, so that the numbers are in order and the gap is at the end. Which one? The rows are written after each other, and _ is the gap."
+    return {"prompt": ask, "right": good[0], "wrong": bad, "why": "Count the swaps that put everything in its place, with the gap as number 9, and the steps from the gap to its corner. Both have to be even, or both odd."}
+
+
+def _grp_neutral(rng: Rng) -> Made:
+    c = _nonzero(rng, -12, 12)
+    return _num_is(f"In a group of whole numbers, {_f(f'a * b = a + b {_moved_by(-c)}')}. Which number does nothing?", c, [0, 1, -c, 2 * c, c + 1], f"{_f(f'a + ({c}) {_moved_by(-c)} = a')}")
+
+
+def _grp_way(rng: Rng) -> Made:
+    c, x = _nonzero(rng, -9, 9), rng.int(1, 20)
+    ask = f"In a group of whole numbers, {_f(f'a * b = a + b {_moved_by(-c)}')}. The number that does nothing is {_f(str(c))}. What undoes {x}?"
+    return _num_is(ask, 2 * c - x, [-x, c - x, x, 2 * c + x, c - x + 1], f"{_f(f'{x} + ({2 * c - x}) {_moved_by(-c)} = {c}')}")
+
+
+def _grp_solve(rng: Rng) -> Made:
+    c, a, x = _nonzero(rng, -9, 9), rng.int(1, 20), rng.int(-12, 20)
+    right = x
+    b = a + x - c
+    ask = f"In a group of whole numbers, {_f(f'a * b = a + b {_moved_by(-c)}')}. What's {_f('x')}, if {_f(f'{a} * x = {b}')}?"
+    return _num_is(ask, right, [b - a, b - a - c, -x, b + a, b], f"{_f(f'{a} + x {_moved_by(-c)} = {b}')}")
+
+
+GROUP_RULES = ("The result isn't always in the set", "The brackets matter", "Nothing in the set does nothing", "Something can't be undone")
+NOT_GROUPS = (
+    ("the odd numbers with $`+`$", 0, "$`1 + 3 = 4`$ is even."),
+    ("the whole numbers with $`-`$", 1, "$`(5 - 3) - 1 = 1`$, but $`5 - (3 - 1) = 3`$."),
+    ("the numbers 1, 2, 3 and so on with $`+`$", 2, "It would have to be 0, and 0 isn't there."),
+    ("the numbers 0, 1, 2 and so on with $`+`$", 3, "3 would need $`-3`$."),
+    ("the whole numbers with $`\\cdot`$", 3, "2 would need $`\\frac{1}{2}`$."),
+    ("the numbers from 0 to 9 with $`+`$", 0, "$`5 + 6 = 11`$ is too large."),
+    ("the three flips of a triangle, one after the other", 0, "Two flips make a turn."),
+    ("the even numbers with $`\\cdot`$", 2, "It would have to be 1, and 1 is odd."),
+    ("the numbers from 0 to 5, multiplied on the clock with 6 numbers", 3, "No multiple of 2 is 1 there."),
+    ("the fractions with $`\\cdot`$", 3, "0 times anything is 0, so there's no way back to 1."),
+    ("the positive fractions with $`:`$", 1, "$`(8 : 4) : 2 = 1`$, but $`8 : (4 : 2) = 4`$."),
+    ("the numbers 1, 2, 3, 4 and 5, multiplied on the clock with 6 numbers", 0, "$`2 \\cdot 3`$ is 0 there."),
+)
+
+
+def _grp_broken(rng: Rng) -> Made:
+    what, rule, why = rng.pick(NOT_GROUPS)
+    return {"prompt": f"Why aren't {what} a group? Which rule breaks first, if you check them in the order of the lesson?", "right": GROUP_RULES[rule], "wrong": [r for r in GROUP_RULES if r != GROUP_RULES[rule]], "why": why}
+
+
+def _grp_clock(rng: Rng) -> Made:
+    n = rng.int(6, 40)
+    k = rng.int(2, n - 1)
+    right, g = _order_on(k, n), math.gcd(k, n)
+    ask = f"You add on the clock with {n} numbers. What's the order of {k}?"
+    return _rest_is(ask, right, [n, k, g, n - k, right + 1], f"{k} and {n} share the factor {g}. {_f(f'{_over(n, g)} = {right}')}" if g > 1 else f"{k} and {n} share no factor.")
+
+
+def _grp_clock_undo(rng: Rng) -> Made:
+    n = rng.int(8, 60)
+    k = rng.int(1, n - 1)
+    return _rest_is(f"You add on the clock with {n} numbers. What undoes {k}?", n - k, [k, n - k + 1, n - k - 1, n + k, 1], _f(f"{k} + {n - k} = {n}"))
+
+
+def _grp_reach(rng: Rng) -> Made:
+    n = rng.int(5, 40)
+    right = len(_coprime_to(n))
+    ask = f"How many numbers on the clock with {n} numbers reach all the others, if you add them again and again?"
+    return _rest_is(ask, right, [n - 1, n // 2, n, right + 2, right - 1], f"They're the ones that share no factor with {n}: {_f(f'{PHI}({n}) = {right}')}.")
+
+
+def _grp_members(rng: Rng) -> Made:
+    n = rng.int(5, 40)
+    right = len(_coprime_to(n))
+    ask = f"How many members does {_named_group('U', n)} have, the numbers that can be undone when you multiply on the clock with {n} numbers?"
+    return _rest_is(ask, right, [n - 1, n, n // 2, right + 1, right - 1], f"They're the ones that share no factor with {n}: {_f(f'{PHI}({n}) = {right}')}.")
+
+
+def _grp_inverse(rng: Rng) -> Made:
+    n = rng.int(5, 24)
+    a = rng.pick(_coprime_to(n)[1:])
+    right = next(b for b in range(1, n) if a * b % n == 1)
+    return _rest_is(f"You multiply on the clock with {n} numbers. What undoes {a}?", right, [n - a, n - right, a, 1, right + 1], f"{_f(_same_rest(f'{a} {DOT} {right} = {a * right}', 1, n))}")
+
+
+def _grp_power(rng: Rng) -> Made:
+    n = rng.int(5, 20)
+    a = rng.pick(_coprime_to(n)[1:])
+    right = _power_order(a, n)
+    way = [a ** k % n for k in range(1, right + 1)]
+    return _rest_is(f"What's the order of {a} in {_named_group('U', n)}, if you multiply on the clock with {n} numbers?", right, [len(_coprime_to(n)), n - 1, right + 1, 2 * right, a], f"The powers are {', '.join(map(str, way))}.")
+
+
+def _grp_digit(rng: Rng) -> Made:
+    a, k = 10 * rng.int(0, 4) + rng.pick((3, 7)), rng.int(20, 400)
+    right = pow(a, k, 10)
+    ask = f"What's the last digit of {_f(f'{a}^{{{k}}}')}?"
+    return _rest_is(ask, right, [d for d in (1, 3, 7, 9) if d != right], f"The last digits repeat after 4 steps, and {k} leaves the rest {k % 4}, divided by 4.")
+
+
+def _grp_member(rng: Rng) -> Made:
+    n = rng.int(6, 40)
+    k = rng.int(2, n - 1)
+    right, g = _order_on(k, n), math.gcd(k, n)
+    ask = f"A cyclic group with {n} members has the generator {_f('a')}. What's the order of {_f(f'a^{{{k}}}')}?"
+    return _rest_is(ask, right, [k, n, g, n - k, right + 2], f"{k} and {n} share the factor {g}. {_f(f'{_over(n, g)} = {right}')}" if g > 1 else f"{k} and {n} share no factor.")
+
+
+def _grp_add(rng: Rng) -> Made:
+    n = rng.int(5, 30)
+    i, j = rng.int(2, n - 1), rng.int(2, n - 1)
+    ask = f"A cyclic group with {n} members has the generator {_f('a')}. Which exponent from 0 to {n - 1} belongs to {_f(f'a^{{{i}}} a^{{{j}}}')}?"
+    return _rest_is(ask, (i + j) % n, [i * j % n, i + j, abs(i - j), (i + j + 1) % n, n - 1], f"Add the exponents, and leave out every {n}.")
+
+
+def _grp_pair(rng: Rng) -> Made:
+    m, n = rng.int(2, 12), rng.int(2, 12)
+    a, b = rng.int(1, m - 1), rng.int(1, n - 1)
+    p, q = _order_on(a, m), _order_on(b, n)
+    right = math.lcm(p, q)
+    return _rest_is(f"What's the order of ({a}, {b}) in {_f(_side_by_side((m, n)))}?", right, [p * q, p + q, m * n, max(p, q), right + 1], f"The orders of the parts are {p} and {q}. It's the smallest number that both divide.")
+
+
+def _grp_sum(rng: Rng) -> Made:
+    m, n = rng.int(3, 12), rng.int(3, 12)
+    a, c, b, d = rng.int(1, m - 1), rng.int(1, m - 1), rng.int(1, n - 1), rng.int(1, n - 1)
+    r, s = (a + c) % m, (b + d) % n
+    said = f"({r}, {s})"
+    wrong = [f"({x}, {y})" for x, y in ((a + c, b + d), (s, r), ((a + c) % n, (b + d) % m), ((r + 1) % m, s), (r, (s + 1) % n), (a * c % m, b * d % n))]
+    return {"prompt": f"What's ({a}, {b}) and ({c}, {d}) together in {_f(_side_by_side((m, n)))}?", "right": said, "accept": [said], "match": "math", "wrong": _without(wrong, said), "why": f"Add on each clock by itself. {_f(f'{a} + {c}')} is {r} on the first one, and {_f(f'{b} + {d}')} is {s} on the second one."}
+
+
+def _grp_one(rng: Rng) -> Made:
+    found: list[str] = []
+    others: list[str] = []
+    while not found or len(others) < 3:
+        m, n = rng.int(2, 12), rng.int(2, 12)
+        goal = found if math.gcd(m, n) == 1 else others
+        if _side_by_side((m, n)) not in goal and len(goal) < 3:
+            goal.append(_side_by_side((m, n)))
+    return {"prompt": "Which of these is the same as one large clock?", "right": _f(found[0]), "wrong": [_f(w) for w in others], "why": "Two clocks are one if their sizes share no factor."}
+
+
+def _grp_largest(rng: Rng) -> Made:
+    m, n = rng.int(2, 20), rng.int(2, 20)
+    right = math.lcm(m, n)
+    return _rest_is(f"What's the largest order that a pair in {_f(_side_by_side((m, n)))} can have?", right, [m * n, m + n, max(m, n), math.gcd(m, n), 2 * right], f"It's the smallest number that {m} and {n} divide. (1, 1) has it.")
+
+
+def _grp_twos(rng: Rng) -> Made:
+    ns = [rng.int(2, 9) for _ in range(3)]
+    right = math.prod(math.gcd(2, n) for n in ns) - 1
+    even = sum(n % 2 == 0 for n in ns)
+    return _rest_is(f"How many members of {_f(_side_by_side(ns))} have the order 2?", right, [k for k in (0, 1, 3, 7) if k != right], "No clock has an even size, so nothing but doing nothing is undone by itself." if not even else f"{even} of the clocks {'has' if even == 1 else 'have'} an even size, and there, 0 or the half works. Leave out the case that every part is 0.")
+
+
+SPLITS = (1, 1, 2, 3, 5, 7)
+
+
+def _grp_kinds(rng: Rng) -> Made:
+    (p, a), (q, b) = rng.pick(((2, 1), (2, 2), (2, 3), (2, 4), (2, 5))), rng.pick(((3, 1), (3, 2), (5, 1), (5, 2), (3, 3), (7, 1)))
+    n, right = p ** a * q ** b, SPLITS[a] * SPLITS[b]
+    tex = " \\cdot ".join(f"{x}^{k}" if k > 1 else str(x) for x, k in ((p, a), (q, b)))
+    ask = f"How many different commutative groups with {n} members are there? {_f(f'{n} = {tex}')}"
+    return _rest_is(ask, right, [a * b, a + b, right + 1, SPLITS[a] + SPLITS[b], n], f"Split each exponent into a sum. That works in {SPLITS[a]} way{'' if SPLITS[a] == 1 else 's'} for the {p} and in {SPLITS[b]} way{'' if SPLITS[b] == 1 else 's'} for the {q}.")
+
+
+SAME_CLOCKS = (
+    ((4, 6), (2, 12), ((24,), (3, 8), (2, 2, 6))), ((6, 10), (2, 30), ((60,), (4, 15), (3, 20))), ((9, 12), (3, 36), ((108,), (4, 27), (6, 18))), ((8, 6), (2, 24), ((48,), (4, 12), (3, 16))),
+    ((9, 6), (3, 18), ((54,), (2, 27), (3, 3, 6))), ((10, 4), (2, 20), ((40,), (5, 8), (2, 2, 10))), ((5, 8), (40,), ((2, 20), (4, 10), (2, 2, 10))), ((4, 9), (36,), ((6, 6), (3, 12), (2, 18))),
+    ((6, 15), (3, 30), ((90,), (9, 10), (5, 18))), ((14, 4), (2, 28), ((56,), (7, 8), (2, 2, 14))), ((12, 10), (2, 60), ((120,), (2, 2, 30), (8, 15))), ((3, 20), (60,), ((2, 30), (6, 10), (2, 2, 15))),
+)
+
+
+def _grp_same(rng: Rng) -> Made:
+    one, two, others = rng.pick(SAME_CLOCKS)
+    if len(two) > 1 and rng.int(0, 1):
+        one, two = two, one
+    return {"prompt": f"Which group is the same as {_f(_side_by_side(one))}?", "right": _f(_side_by_side(two)), "wrong": [_f(_side_by_side(w)) for w in others], "why": "Cut every clock into powers of primes. Only the same pieces make the same group."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -16242,6 +16698,49 @@ KINDS: dict[str, Kind] = {
     "mot-chaos": Kind("simulating-motion", "Living things and heat", "entry", _mot_chaos),
     "mot-time": Kind("simulating-motion", "Living things and heat", "intermediate", _mot_time),
     "mot-which": Kind("simulating-motion", "Living things and heat", "entry", _mot_which, typed=False),
+    "grp-corners": Kind("symmetry-and-groups", "Symmetries and permutations", "entry", _grp_corners),
+    "grp-back": Kind("symmetry-and-groups", "Symmetries and permutations", "entry", _grp_back),
+    "grp-angle": Kind("symmetry-and-groups", "Symmetries and permutations", "entry", _grp_angle),
+    "grp-turns": Kind("symmetry-and-groups", "Symmetries and permutations", "entry", _grp_turns),
+    "grp-jump": Kind("symmetry-and-groups", "Symmetries and permutations", "intermediate", _grp_jump),
+    "grp-from": Kind("symmetry-and-groups", "Symmetries and permutations", "entry", _grp_from),
+    "grp-then": Kind("symmetry-and-groups", "Symmetries and permutations", "intermediate", _grp_then),
+    "grp-product": Kind("symmetry-and-groups", "Symmetries and permutations", "intermediate", _grp_product),
+    "grp-undo": Kind("symmetry-and-groups", "Symmetries and permutations", "intermediate", _grp_undo),
+    "grp-twice": Kind("symmetry-and-groups", "Symmetries and permutations", "intermediate", _grp_twice),
+    "grp-alone": Kind("symmetry-and-groups", "Symmetries and permutations", "entry", _grp_alone),
+    "grp-loops": Kind("symmetry-and-groups", "Loops and swaps", "entry", _grp_loops),
+    "grp-list": Kind("symmetry-and-groups", "Loops and swaps", "intermediate", _grp_list),
+    "grp-both": Kind("symmetry-and-groups", "Loops and swaps", "advanced", _grp_both),
+    "grp-reverse": Kind("symmetry-and-groups", "Loops and swaps", "entry", _grp_reverse),
+    "grp-lengths": Kind("symmetry-and-groups", "Loops and swaps", "entry", _grp_lengths),
+    "grp-order": Kind("symmetry-and-groups", "Loops and swaps", "intermediate", _grp_order),
+    "grp-hundred": Kind("symmetry-and-groups", "Loops and swaps", "intermediate", _grp_hundred),
+    "grp-cards": Kind("symmetry-and-groups", "Loops and swaps", "advanced", _grp_cards),
+    "grp-swaps": Kind("symmetry-and-groups", "Loops and swaps", "entry", _grp_swaps),
+    "grp-kind": Kind("symmetry-and-groups", "Loops and swaps", "intermediate", _grp_kind, typed=False),
+    "grp-even": Kind("symmetry-and-groups", "Loops and swaps", "entry", _grp_even),
+    "grp-tiles": Kind("symmetry-and-groups", "Loops and swaps", "advanced", _grp_tiles, typed=False),
+    "grp-neutral": Kind("symmetry-and-groups", "Rules of a group", "intermediate", _grp_neutral),
+    "grp-way": Kind("symmetry-and-groups", "Rules of a group", "advanced", _grp_way),
+    "grp-solve": Kind("symmetry-and-groups", "Rules of a group", "advanced", _grp_solve),
+    "grp-broken": Kind("symmetry-and-groups", "Rules of a group", "entry", _grp_broken, typed=False),
+    "grp-clock": Kind("symmetry-and-groups", "Clocks", "entry", _grp_clock),
+    "grp-clock-undo": Kind("symmetry-and-groups", "Clocks", "entry", _grp_clock_undo),
+    "grp-reach": Kind("symmetry-and-groups", "Clocks", "intermediate", _grp_reach),
+    "grp-members": Kind("symmetry-and-groups", "Clocks", "entry", _grp_members),
+    "grp-inverse": Kind("symmetry-and-groups", "Clocks", "intermediate", _grp_inverse),
+    "grp-power": Kind("symmetry-and-groups", "Clocks", "intermediate", _grp_power),
+    "grp-digit": Kind("symmetry-and-groups", "Clocks", "intermediate", _grp_digit),
+    "grp-member": Kind("symmetry-and-groups", "Cyclic groups and pairs", "intermediate", _grp_member),
+    "grp-add": Kind("symmetry-and-groups", "Cyclic groups and pairs", "entry", _grp_add),
+    "grp-pair": Kind("symmetry-and-groups", "Cyclic groups and pairs", "intermediate", _grp_pair),
+    "grp-sum": Kind("symmetry-and-groups", "Cyclic groups and pairs", "entry", _grp_sum),
+    "grp-one": Kind("symmetry-and-groups", "Cyclic groups and pairs", "entry", _grp_one, typed=False),
+    "grp-largest": Kind("symmetry-and-groups", "Cyclic groups and pairs", "entry", _grp_largest),
+    "grp-twos": Kind("symmetry-and-groups", "Cyclic groups and pairs", "advanced", _grp_twos),
+    "grp-kinds": Kind("symmetry-and-groups", "Cyclic groups and pairs", "advanced", _grp_kinds),
+    "grp-same": Kind("symmetry-and-groups", "Cyclic groups and pairs", "advanced", _grp_same, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

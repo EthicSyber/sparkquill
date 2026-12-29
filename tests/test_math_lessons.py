@@ -48,7 +48,9 @@ ARITHMETIC = [p for p in LESSONS if p.parent.name == "arithmetic"]
 MULTIVARIABLE = [p for p in LESSONS if p.parent.name == "multivariable-calculus"]
 #: And the ones about numerical methods, from test_rounding_lessons.py on.
 NUMERICAL = [p for p in LESSONS if p.parent.name == "numerical-methods"]
-SOLVED = [p for p in LESSONS if p not in FUNCTIONS + COMPLEX + RATIONAL + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS + CALCULUS + STATISTICS + LINEAR_ALGEBRA + DISCRETE_MATH + ARITHMETIC + MULTIVARIABLE + NUMERICAL]
+#: And abstract algebra, from test_symmetry_lessons.py on.
+ABSTRACT = [p for p in LESSONS if p.parent.name == "abstract-algebra"]
+SOLVED = [p for p in LESSONS if p not in FUNCTIONS + COMPLEX + RATIONAL + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS + CALCULUS + STATISTICS + LINEAR_ALGEBRA + DISCRETE_MATH + ARITHMETIC + MULTIVARIABLE + NUMERICAL + ABSTRACT]
 #: What a lesson calls false.
 FALSE = {"3 = 5", "6 = 5", "7 > 7", "10 < 10", "6 < 1", "1 \\ge 9", "1 < -4", "0 > 3", "3 > 4", "1 > 3 - 2"}
 
@@ -554,7 +556,7 @@ def test_every_answer_solves_its_problem(path):
                     assert check_answer(said[0], said[0], "factored") == "right", where
 
 
-@pytest.mark.parametrize("path", [p for p in LESSONS if p not in COMPLEX + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS + CALCULUS + STATISTICS + LINEAR_ALGEBRA + DISCRETE_MATH + ARITHMETIC + MULTIVARIABLE + NUMERICAL], ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", [p for p in LESSONS if p not in COMPLEX + EXPONENTIAL + SEQUENCES + TRIGONOMETRY + PRECALCULUS + CALCULUS + STATISTICS + LINEAR_ALGEBRA + DISCRETE_MATH + ARITHMETIC + MULTIVARIABLE + NUMERICAL + ABSTRACT], ids=lambda p: p.stem)
 def test_formulas_with_numbers_are_true(path):
     text = BLOCK.sub("", path.read_text(encoding="utf-8"))
     for tex in INLINE.findall(text):

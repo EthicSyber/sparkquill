@@ -232432,9 +232432,6697 @@
       "explanation": "Long steps where it's calm, and short ones where it's wild."
     },
     {
-      "id": "angle-letter-t-9e39a58c",
+      "id": "grp-corners-t-9e39a58c",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 5x - 61`$",
+      "prompt": "How many symmetries does a regular polygon with 31 corners have? Turns and flips both count.",
+      "shell": "answer>",
+      "accept": [
+        "62"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "31 turns and 31 flips."
+    },
+    {
+      "id": "grp-corners-t-3c711f3d",
+      "type": "command",
+      "prompt": "How many symmetries does a regular polygon with 14 corners have? Turns and flips both count.",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "14 turns and 14 flips."
+    },
+    {
+      "id": "grp-corners-t-daa898ee",
+      "type": "command",
+      "prompt": "How many symmetries does a regular polygon with 26 corners have? Turns and flips both count.",
+      "shell": "answer>",
+      "accept": [
+        "52"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "26 turns and 26 flips."
+    },
+    {
+      "id": "grp-corners-t-78e0129f",
+      "type": "command",
+      "prompt": "How many symmetries does a regular polygon with 4 corners have? Turns and flips both count.",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "4 turns and 4 flips."
+    },
+    {
+      "id": "grp-corners-c-9e39a58c",
+      "type": "multiple-choice",
+      "prompt": "How many symmetries does a regular polygon with 31 corners have? Turns and flips both count.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`961`$"
+        },
+        {
+          "id": "C",
+          "text": "$`33`$"
+        },
+        {
+          "id": "D",
+          "text": "$`62`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "31 turns and 31 flips."
+    },
+    {
+      "id": "grp-corners-c-3c711f3d",
+      "type": "multiple-choice",
+      "prompt": "How many symmetries does a regular polygon with 14 corners have? Turns and flips both count.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`196`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "14 turns and 14 flips."
+    },
+    {
+      "id": "grp-corners-c-daa898ee",
+      "type": "multiple-choice",
+      "prompt": "How many symmetries does a regular polygon with 26 corners have? Turns and flips both count.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`52`$"
+        },
+        {
+          "id": "B",
+          "text": "$`676`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "26 turns and 26 flips."
+    },
+    {
+      "id": "grp-corners-c-78e0129f",
+      "type": "multiple-choice",
+      "prompt": "How many symmetries does a regular polygon with 4 corners have? Turns and flips both count.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "4 turns and 4 flips."
+    },
+    {
+      "id": "grp-back-t-9e39a5ed",
+      "type": "command",
+      "prompt": "A regular polygon has 20 symmetries. How many corners does it have?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-back-t-3c711f9e",
+      "type": "command",
+      "prompt": "A regular polygon has 54 symmetries. How many corners does it have?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-back-t-daa8994f",
+      "type": "command",
+      "prompt": "A regular polygon has 48 symmetries. How many corners does it have?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-back-t-78e01300",
+      "type": "command",
+      "prompt": "A regular polygon has 76 symmetries. How many corners does it have?",
+      "shell": "answer>",
+      "accept": [
+        "38"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-back-c-9e39a5ed",
+      "type": "multiple-choice",
+      "prompt": "A regular polygon has 20 symmetries. How many corners does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-back-c-3c711f9e",
+      "type": "multiple-choice",
+      "prompt": "A regular polygon has 54 symmetries. How many corners does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`52`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-back-c-daa8994f",
+      "type": "multiple-choice",
+      "prompt": "A regular polygon has 48 symmetries. How many corners does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-back-c-78e01300",
+      "type": "multiple-choice",
+      "prompt": "A regular polygon has 76 symmetries. How many corners does it have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`38`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`74`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "grp-angle-t-9e39a64e",
+      "type": "command",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 5 corners back into its outline?",
+      "shell": "answer>",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{5}`$"
+    },
+    {
+      "id": "grp-angle-t-3c711fff",
+      "type": "command",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 30 corners back into its outline?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{30}`$"
+    },
+    {
+      "id": "grp-angle-t-daa899b0",
+      "type": "command",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 9 corners back into its outline?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{9}`$"
+    },
+    {
+      "id": "grp-angle-t-78e01361",
+      "type": "command",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 12 corners back into its outline?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{12}`$"
+    },
+    {
+      "id": "grp-angle-c-9e39a64e",
+      "type": "multiple-choice",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 5 corners back into its outline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`90`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`108`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{5}`$"
+    },
+    {
+      "id": "grp-angle-c-3c711fff",
+      "type": "multiple-choice",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 30 corners back into its outline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`90`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{30}`$"
+    },
+    {
+      "id": "grp-angle-c-daa899b0",
+      "type": "multiple-choice",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 9 corners back into its outline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`90`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`140`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{9}`$"
+    },
+    {
+      "id": "grp-angle-c-78e01361",
+      "type": "multiple-choice",
+      "prompt": "By how many degrees is the smallest turn that puts a regular polygon with 12 corners back into its outline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`90`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{12}`$"
+    },
+    {
+      "id": "grp-turns-t-9e39a6af",
+      "type": "command",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 10 corners. Which exponent from 0 to 9 has the same effect as $`t^{93}`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`93 = 10 \\cdot 9 + 3`$, and 10 turns do nothing."
+    },
+    {
+      "id": "grp-turns-t-3c712060",
+      "type": "command",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 8 corners. Which exponent from 0 to 7 has the same effect as $`t^{47}`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`47 = 8 \\cdot 5 + 7`$, and 8 turns do nothing."
+    },
+    {
+      "id": "grp-turns-t-daa89a11",
+      "type": "command",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 3 corners. Which exponent from 0 to 2 has the same effect as $`t^{181}`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`181 = 3 \\cdot 60 + 1`$, and 3 turns do nothing."
+    },
+    {
+      "id": "grp-turns-t-78e013c2",
+      "type": "command",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 5 corners. Which exponent from 0 to 4 has the same effect as $`t^{148}`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`148 = 5 \\cdot 29 + 3`$, and 5 turns do nothing."
+    },
+    {
+      "id": "grp-turns-c-9e39a6af",
+      "type": "multiple-choice",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 10 corners. Which exponent from 0 to 9 has the same effect as $`t^{93}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`93 = 10 \\cdot 9 + 3`$, and 10 turns do nothing."
+    },
+    {
+      "id": "grp-turns-c-3c712060",
+      "type": "multiple-choice",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 8 corners. Which exponent from 0 to 7 has the same effect as $`t^{47}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`47 = 8 \\cdot 5 + 7`$, and 8 turns do nothing."
+    },
+    {
+      "id": "grp-turns-c-daa89a11",
+      "type": "multiple-choice",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 3 corners. Which exponent from 0 to 2 has the same effect as $`t^{181}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`181 = 3 \\cdot 60 + 1`$, and 3 turns do nothing."
+    },
+    {
+      "id": "grp-turns-c-78e013c2",
+      "type": "multiple-choice",
+      "prompt": "$`t`$ is the smallest turn of a regular polygon with 5 corners. Which exponent from 0 to 4 has the same effect as $`t^{148}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "$`148 = 5 \\cdot 29 + 3`$, and 5 turns do nothing."
+    },
+    {
+      "id": "grp-jump-t-9e39a710",
+      "type": "command",
+      "prompt": "In $`D_{12}`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 11 fits $`f t^{6} = t^m f`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`12 - 6 = 6`$."
+    },
+    {
+      "id": "grp-jump-t-3c7120c1",
+      "type": "command",
+      "prompt": "In $`D_5`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 4 fits $`f t^{2} = t^m f`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`5 - 2 = 3`$."
+    },
+    {
+      "id": "grp-jump-t-daa89a72",
+      "type": "command",
+      "prompt": "In $`D_7`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 6 fits $`f t^{2} = t^m f`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`7 - 2 = 5`$."
+    },
+    {
+      "id": "grp-jump-t-78e01423",
+      "type": "command",
+      "prompt": "In $`D_5`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 4 fits $`f t^{1} = t^m f`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`5 - 1 = 4`$."
+    },
+    {
+      "id": "grp-jump-c-9e39a710",
+      "type": "multiple-choice",
+      "prompt": "In $`D_{12}`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 11 fits $`f t^{6} = t^m f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`12 - 6 = 6`$."
+    },
+    {
+      "id": "grp-jump-c-3c7120c1",
+      "type": "multiple-choice",
+      "prompt": "In $`D_5`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 4 fits $`f t^{2} = t^m f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`5 - 2 = 3`$."
+    },
+    {
+      "id": "grp-jump-c-daa89a72",
+      "type": "multiple-choice",
+      "prompt": "In $`D_7`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 6 fits $`f t^{2} = t^m f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`7 - 2 = 5`$."
+    },
+    {
+      "id": "grp-jump-c-78e01423",
+      "type": "multiple-choice",
+      "prompt": "In $`D_5`$, $`t`$ is the smallest turn and $`f`$ is a flip. Which exponent $`m`$ from 0 to 4 fits $`f t^{1} = t^m f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "When a turn jumps over a flip, it changes its direction: $`5 - 1 = 4`$."
+    },
+    {
+      "id": "grp-from-t-9e39a771",
+      "type": "command",
+      "prompt": "A permutation is written as $`[3, 5, 4, 7, 6, 1, 2]`$. From which place does something come to place 3?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 3 is number 1 in the list."
+    },
+    {
+      "id": "grp-from-t-3c712122",
+      "type": "command",
+      "prompt": "A permutation is written as $`[5, 4, 1, 2, 3]`$. From which place does something come to place 4?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 4 is number 2 in the list."
+    },
+    {
+      "id": "grp-from-t-daa89ad3",
+      "type": "command",
+      "prompt": "A permutation is written as $`[4, 3, 1, 5, 2]`$. From which place does something come to place 1?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 1 is number 3 in the list."
+    },
+    {
+      "id": "grp-from-t-78e01484",
+      "type": "command",
+      "prompt": "A permutation is written as $`[3, 2, 5, 1, 4]`$. From which place does something come to place 4?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 4 is number 5 in the list."
+    },
+    {
+      "id": "grp-from-c-9e39a771",
+      "type": "multiple-choice",
+      "prompt": "A permutation is written as $`[3, 5, 4, 7, 6, 1, 2]`$. From which place does something come to place 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 3 is number 1 in the list."
+    },
+    {
+      "id": "grp-from-c-3c712122",
+      "type": "multiple-choice",
+      "prompt": "A permutation is written as $`[5, 4, 1, 2, 3]`$. From which place does something come to place 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 4 is number 2 in the list."
+    },
+    {
+      "id": "grp-from-c-daa89ad3",
+      "type": "multiple-choice",
+      "prompt": "A permutation is written as $`[4, 3, 1, 5, 2]`$. From which place does something come to place 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 1 is number 3 in the list."
+    },
+    {
+      "id": "grp-from-c-78e01484",
+      "type": "multiple-choice",
+      "prompt": "A permutation is written as $`[3, 2, 5, 1, 4]`$. From which place does something come to place 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The 4 is number 5 in the list."
+    },
+    {
+      "id": "grp-then-t-9e39a7d2",
+      "type": "command",
+      "prompt": "First $`[3, 4, 1, 2]`$, then $`[3, 4, 1, 2]`$. What's the result?",
+      "shell": "answer>",
+      "accept": [
+        "[1, 2, 3, 4]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 3 and on to 1."
+    },
+    {
+      "id": "grp-then-t-3c712183",
+      "type": "command",
+      "prompt": "First $`[3, 1, 4, 2]`$, then $`[4, 2, 3, 1]`$. What's the result?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 4, 1, 2]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 3 and on to 3."
+    },
+    {
+      "id": "grp-then-t-daa89b34",
+      "type": "command",
+      "prompt": "First $`[1, 4, 2, 3]`$, then $`[3, 2, 4, 1]`$. What's the result?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 1, 2, 4]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 1 and on to 3."
+    },
+    {
+      "id": "grp-then-t-78e014e5",
+      "type": "command",
+      "prompt": "First $`[2, 3, 1, 4]`$, then $`[2, 3, 4, 1]`$. What's the result?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 4, 2, 1]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 2 and on to 3."
+    },
+    {
+      "id": "grp-then-c-9e39a7d2",
+      "type": "multiple-choice",
+      "prompt": "First $`[3, 4, 1, 2]`$, then $`[3, 4, 1, 2]`$. What's the result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 4, 1, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[2, 3, 4, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 1, 3, 4]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[1, 2, 3, 4]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 3 and on to 1."
+    },
+    {
+      "id": "grp-then-c-3c712183",
+      "type": "multiple-choice",
+      "prompt": "First $`[3, 1, 4, 2]`$, then $`[4, 2, 3, 1]`$. What's the result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[2, 1, 4, 3]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[4, 2, 3, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[3, 4, 1, 2]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[3, 1, 4, 2]`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 3 and on to 3."
+    },
+    {
+      "id": "grp-then-c-daa89b34",
+      "type": "multiple-choice",
+      "prompt": "First $`[1, 4, 2, 3]`$, then $`[3, 2, 4, 1]`$. What's the result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 2, 4, 1]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[1, 4, 2, 3]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[3, 1, 2, 4]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[2, 4, 3, 1]`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 1 and on to 3."
+    },
+    {
+      "id": "grp-then-c-78e014e5",
+      "type": "multiple-choice",
+      "prompt": "First $`[2, 3, 1, 4]`$, then $`[2, 3, 4, 1]`$. What's the result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 1, 4, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[2, 3, 4, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 3, 1, 4]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[3, 4, 2, 1]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number. 1 goes to 2 and on to 3."
+    },
+    {
+      "id": "grp-product-t-9e39a833",
+      "type": "command",
+      "prompt": "$`a`$ is $`[2, 1, 3]`$, and $`b`$ is $`[3, 1, 2]`$. What's $`ab`$?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 2, 1]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 3 and on to 3."
+    },
+    {
+      "id": "grp-product-t-3c7121e4",
+      "type": "command",
+      "prompt": "$`a`$ is $`[2, 3, 1]`$, and $`b`$ is $`[2, 1, 3]`$. What's $`ab`$?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 2, 1]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 2 and on to 3."
+    },
+    {
+      "id": "grp-product-t-daa89b95",
+      "type": "command",
+      "prompt": "$`a`$ is $`[1, 3, 2]`$, and $`b`$ is $`[2, 1, 3]`$. What's $`ab`$?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 1, 2]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 2 and on to 3."
+    },
+    {
+      "id": "grp-product-t-78e01546",
+      "type": "command",
+      "prompt": "$`a`$ is $`[3, 1, 2]`$, and $`b`$ is $`[1, 3, 2]`$. What's $`ab`$?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 2, 1]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 1 and on to 3."
+    },
+    {
+      "id": "grp-product-c-9e39a833",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is $`[2, 1, 3]`$, and $`b`$ is $`[3, 1, 2]`$. What's $`ab`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 1, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[3, 2, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 1, 3]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[1, 3, 2]`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 3 and on to 3."
+    },
+    {
+      "id": "grp-product-c-3c7121e4",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is $`[2, 3, 1]`$, and $`b`$ is $`[2, 1, 3]`$. What's $`ab`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 2, 1]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[2, 3, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 1, 3]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[1, 3, 2]`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 2 and on to 3."
+    },
+    {
+      "id": "grp-product-c-daa89b95",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is $`[1, 3, 2]`$, and $`b`$ is $`[2, 1, 3]`$. What's $`ab`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[2, 1, 3]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[2, 3, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[3, 1, 2]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[1, 3, 2]`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 2 and on to 3."
+    },
+    {
+      "id": "grp-product-c-78e01546",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is $`[3, 1, 2]`$, and $`b`$ is $`[1, 3, 2]`$. What's $`ab`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 1, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[1, 3, 2]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 1, 3]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[3, 2, 1]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "The right one is first. 1 goes to 1 and on to 3."
+    },
+    {
+      "id": "grp-undo-t-9e39a894",
+      "type": "command",
+      "prompt": "Which permutation undoes $`[4, 3, 1, 2]`$?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 4, 2, 1]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 3, so 1 has to go back to 3."
+    },
+    {
+      "id": "grp-undo-t-3c712245",
+      "type": "command",
+      "prompt": "Which permutation undoes $`[2, 3, 1, 4]`$?",
+      "shell": "answer>",
+      "accept": [
+        "[3, 1, 2, 4]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 3, so 1 has to go back to 3."
+    },
+    {
+      "id": "grp-undo-t-daa89bf6",
+      "type": "command",
+      "prompt": "Which permutation undoes $`[1, 4, 2, 3]`$?",
+      "shell": "answer>",
+      "accept": [
+        "[1, 3, 4, 2]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 1, so 1 has to go back to 1."
+    },
+    {
+      "id": "grp-undo-t-78e015a7",
+      "type": "command",
+      "prompt": "Which permutation undoes $`[4, 1, 2, 3]`$?",
+      "shell": "answer>",
+      "accept": [
+        "[2, 3, 4, 1]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 2, so 1 has to go back to 2."
+    },
+    {
+      "id": "grp-undo-c-9e39a894",
+      "type": "multiple-choice",
+      "prompt": "Which permutation undoes $`[4, 3, 1, 2]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[2, 1, 3, 4]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[1, 2, 4, 3]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 1, 4, 3]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[3, 4, 2, 1]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 3, so 1 has to go back to 3."
+    },
+    {
+      "id": "grp-undo-c-3c712245",
+      "type": "multiple-choice",
+      "prompt": "Which permutation undoes $`[2, 3, 1, 4]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[4, 1, 3, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[3, 1, 2, 4]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 3, 1, 4]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[3, 2, 4, 1]`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 3, so 1 has to go back to 3."
+    },
+    {
+      "id": "grp-undo-c-daa89bf6",
+      "type": "multiple-choice",
+      "prompt": "Which permutation undoes $`[1, 4, 2, 3]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[1, 3, 4, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[1, 4, 2, 3]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[4, 1, 3, 2]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[3, 2, 4, 1]`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 1, so 1 has to go back to 1."
+    },
+    {
+      "id": "grp-undo-c-78e015a7",
+      "type": "multiple-choice",
+      "prompt": "Which permutation undoes $`[4, 1, 2, 3]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 2, 1, 4]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[1, 4, 3, 2]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[3, 4, 1, 2]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[2, 3, 4, 1]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "Place 1 gets what's at place 2, so 1 has to go back to 2."
+    },
+    {
+      "id": "grp-twice-t-9e39a8f5",
+      "type": "command",
+      "prompt": "What's $`[3, 2, 5, 4, 1]`$, done twice?",
+      "shell": "answer>",
+      "accept": [
+        "[5, 2, 1, 4, 3]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 3 and on to 5, and so on."
+    },
+    {
+      "id": "grp-twice-t-3c7122a6",
+      "type": "command",
+      "prompt": "What's $`[2, 5, 4, 1, 3]`$, done twice?",
+      "shell": "answer>",
+      "accept": [
+        "[5, 3, 1, 2, 4]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2 and on to 5, and so on."
+    },
+    {
+      "id": "grp-twice-t-daa89c57",
+      "type": "command",
+      "prompt": "What's $`[4, 3, 2, 1, 5]`$, done twice?",
+      "shell": "answer>",
+      "accept": [
+        "[1, 2, 3, 4, 5]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 4 and on to 1, and so on."
+    },
+    {
+      "id": "grp-twice-t-78e01608",
+      "type": "command",
+      "prompt": "What's $`[3, 4, 5, 1, 2]`$, done twice?",
+      "shell": "answer>",
+      "accept": [
+        "[5, 1, 2, 3, 4]"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 3 and on to 5, and so on."
+    },
+    {
+      "id": "grp-twice-c-9e39a8f5",
+      "type": "multiple-choice",
+      "prompt": "What's $`[3, 2, 5, 4, 1]`$, done twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 2, 5, 4, 1]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[1, 2, 3, 4, 5]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[1, 4, 5, 2, 3]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[5, 2, 1, 4, 3]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 3 and on to 5, and so on."
+    },
+    {
+      "id": "grp-twice-c-3c7122a6",
+      "type": "multiple-choice",
+      "prompt": "What's $`[2, 5, 4, 1, 3]`$, done twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[3, 4, 2, 5, 1]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[3, 1, 4, 5, 2]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[5, 3, 1, 2, 4]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[2, 5, 4, 1, 3]`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2 and on to 5, and so on."
+    },
+    {
+      "id": "grp-twice-c-daa89c57",
+      "type": "multiple-choice",
+      "prompt": "What's $`[4, 3, 2, 1, 5]`$, done twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[4, 3, 2, 1, 5]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[5, 1, 2, 3, 4]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[1, 2, 3, 4, 5]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[2, 1, 3, 4, 5]`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 4 and on to 1, and so on."
+    },
+    {
+      "id": "grp-twice-c-78e01608",
+      "type": "multiple-choice",
+      "prompt": "What's $`[3, 4, 5, 1, 2]`$, done twice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[5, 1, 2, 3, 4]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[4, 5, 1, 2, 3]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 3, 4, 5, 1]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[2, 1, 5, 4, 3]`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Symmetries and permutations",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 3 and on to 5, and so on."
+    },
+    {
+      "id": "grp-alone-t-9e39a956",
+      "type": "command",
+      "prompt": "How many permutations of 5 things leave the first one alone?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 4 can go anywhere: $`4! = 24`$."
+    },
+    {
+      "id": "grp-alone-t-3c712307",
+      "type": "command",
+      "prompt": "How many permutations of 7 things leave the first one alone?",
+      "shell": "answer>",
+      "accept": [
+        "720"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 6 can go anywhere: $`6! = 720`$."
+    },
+    {
+      "id": "grp-alone-t-daa89cb8",
+      "type": "command",
+      "prompt": "How many permutations of 9 things leave the first 3 of them alone?",
+      "shell": "answer>",
+      "accept": [
+        "720"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 6 can go anywhere: $`6! = 720`$."
+    },
+    {
+      "id": "grp-alone-t-78e01669",
+      "type": "command",
+      "prompt": "How many permutations of 4 things leave the first 2 of them alone?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 2 can go anywhere: $`2! = 2`$."
+    },
+    {
+      "id": "grp-alone-c-9e39a956",
+      "type": "multiple-choice",
+      "prompt": "How many permutations of 5 things leave the first one alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 4 can go anywhere: $`4! = 24`$."
+    },
+    {
+      "id": "grp-alone-c-3c712307",
+      "type": "multiple-choice",
+      "prompt": "How many permutations of 7 things leave the first one alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`720`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`721`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 6 can go anywhere: $`6! = 720`$."
+    },
+    {
+      "id": "grp-alone-c-daa89cb8",
+      "type": "multiple-choice",
+      "prompt": "How many permutations of 9 things leave the first 3 of them alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`720`$"
+        },
+        {
+          "id": "D",
+          "text": "$`721`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 6 can go anywhere: $`6! = 720`$."
+    },
+    {
+      "id": "grp-alone-c-78e01669",
+      "type": "multiple-choice",
+      "prompt": "How many permutations of 4 things leave the first 2 of them alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Symmetries and permutations",
+      "difficulty": "entry",
+      "explanation": "The other 2 can go anywhere: $`2! = 2`$."
+    },
+    {
+      "id": "grp-loops-t-9e39a9b7",
+      "type": "command",
+      "prompt": "What are the loops of $`[1, 4, 2, 3, 5]`$?",
+      "shell": "answer>",
+      "accept": [
+        "(2 4 3)",
+        "(4 3 2)",
+        "(3 2 4)",
+        "(2, 4, 3)",
+        "(4, 3, 2)",
+        "(3, 2, 4)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 2: it goes to 4, then to 3, and back to 2."
+    },
+    {
+      "id": "grp-loops-t-3c712368",
+      "type": "command",
+      "prompt": "What are the loops of $`[3, 2, 4, 1, 5]`$?",
+      "shell": "answer>",
+      "accept": [
+        "(1 3 4)",
+        "(3 4 1)",
+        "(4 1 3)",
+        "(1, 3, 4)",
+        "(3, 4, 1)",
+        "(4, 1, 3)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 1: it goes to 3, then to 4, and back to 1."
+    },
+    {
+      "id": "grp-loops-t-daa89d19",
+      "type": "command",
+      "prompt": "What are the loops of $`[4, 3, 5, 1, 2]`$?",
+      "shell": "answer>",
+      "accept": [
+        "(1 4)(2 3 5)",
+        "(1 4)(3 5 2)",
+        "(1 4)(5 2 3)",
+        "(4 1)(2 3 5)",
+        "(4 1)(3 5 2)",
+        "(4 1)(5 2 3)",
+        "(1, 4)(2, 3, 5)",
+        "(1, 4)(3, 5, 2)",
+        "(1, 4)(5, 2, 3)",
+        "(4, 1)(2, 3, 5)",
+        "(2 3 5)(1 4)",
+        "(3 5 2)(1 4)",
+        "(5 2 3)(1 4)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 1: it goes to 4, and back to 1."
+    },
+    {
+      "id": "grp-loops-t-78e016ca",
+      "type": "command",
+      "prompt": "What are the loops of $`[5, 1, 2, 3, 4]`$?",
+      "shell": "answer>",
+      "accept": [
+        "(1 5 4 3 2)",
+        "(5 4 3 2 1)",
+        "(4 3 2 1 5)",
+        "(3 2 1 5 4)",
+        "(2 1 5 4 3)",
+        "(1, 5, 4, 3, 2)",
+        "(5, 4, 3, 2, 1)",
+        "(4, 3, 2, 1, 5)",
+        "(3, 2, 1, 5, 4)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 1: it goes to 5, then to 4, then to 3, then to 2, and back to 1."
+    },
+    {
+      "id": "grp-loops-c-9e39a9b7",
+      "type": "multiple-choice",
+      "prompt": "What are the loops of $`[1, 4, 2, 3, 5]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 5)(2 3)"
+        },
+        {
+          "id": "B",
+          "text": "(1 4 3 2)"
+        },
+        {
+          "id": "C",
+          "text": "(2 4 3)"
+        },
+        {
+          "id": "D",
+          "text": "(2 3 4)"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 2: it goes to 4, then to 3, and back to 2."
+    },
+    {
+      "id": "grp-loops-c-3c712368",
+      "type": "multiple-choice",
+      "prompt": "What are the loops of $`[3, 2, 4, 1, 5]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 3 4)"
+        },
+        {
+          "id": "B",
+          "text": "(1 5 3 4 2)"
+        },
+        {
+          "id": "C",
+          "text": "(1 3 4)"
+        },
+        {
+          "id": "D",
+          "text": "(1 4 3)"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 1: it goes to 3, then to 4, and back to 1."
+    },
+    {
+      "id": "grp-loops-c-daa89d19",
+      "type": "multiple-choice",
+      "prompt": "What are the loops of $`[4, 3, 5, 1, 2]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 4)(2 3 5)"
+        },
+        {
+          "id": "B",
+          "text": "(1 4)(2 5 3)"
+        },
+        {
+          "id": "C",
+          "text": "(2 5 3)"
+        },
+        {
+          "id": "D",
+          "text": "(1 2)(3 5 4)"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 1: it goes to 4, and back to 1."
+    },
+    {
+      "id": "grp-loops-c-78e016ca",
+      "type": "multiple-choice",
+      "prompt": "What are the loops of $`[5, 1, 2, 3, 4]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 4 2 5 3)"
+        },
+        {
+          "id": "B",
+          "text": "(1 5 4 3 2)"
+        },
+        {
+          "id": "C",
+          "text": "(1 4)(2 3)"
+        },
+        {
+          "id": "D",
+          "text": "(1 2 3 4 5)"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Follow 1: it goes to 5, then to 4, then to 3, then to 2, and back to 1."
+    },
+    {
+      "id": "grp-list-t-9e39aa18",
+      "type": "command",
+      "prompt": "Write the permutation (1 2 5 3 4) of 5 things as a list.",
+      "shell": "answer>",
+      "accept": [
+        "[2, 5, 4, 1, 3]"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2, so 2 is at place 1 of the list, and so on."
+    },
+    {
+      "id": "grp-list-t-3c7123c9",
+      "type": "command",
+      "prompt": "Write the permutation (1 2 5) of 5 things as a list.",
+      "shell": "answer>",
+      "accept": [
+        "[2, 5, 3, 4, 1]"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2, so 2 is at place 1 of the list, and so on."
+    },
+    {
+      "id": "grp-list-t-daa89d7a",
+      "type": "command",
+      "prompt": "Write the permutation (3 4 5) of 5 things as a list.",
+      "shell": "answer>",
+      "accept": [
+        "[1, 2, 4, 5, 3]"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "3 goes to 4, so 4 is at place 3 of the list, and so on."
+    },
+    {
+      "id": "grp-list-t-78e0172b",
+      "type": "command",
+      "prompt": "Write the permutation (1 5 2 3) of 5 things as a list.",
+      "shell": "answer>",
+      "accept": [
+        "[5, 3, 1, 4, 2]"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 5, so 5 is at place 1 of the list, and so on."
+    },
+    {
+      "id": "grp-list-c-9e39aa18",
+      "type": "multiple-choice",
+      "prompt": "Write the permutation (1 2 5 3 4) of 5 things as a list.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[4, 1, 5, 3, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[5, 3, 1, 2, 4]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[3, 1, 4, 5, 2]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[2, 5, 4, 1, 3]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2, so 2 is at place 1 of the list, and so on."
+    },
+    {
+      "id": "grp-list-c-3c7123c9",
+      "type": "multiple-choice",
+      "prompt": "Write the permutation (1 2 5) of 5 things as a list.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[2, 5, 3, 4, 1]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[5, 2, 3, 4, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[1, 4, 3, 5, 2]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[5, 1, 3, 4, 2]`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2, so 2 is at place 1 of the list, and so on."
+    },
+    {
+      "id": "grp-list-c-daa89d7a",
+      "type": "multiple-choice",
+      "prompt": "Write the permutation (3 4 5) of 5 things as a list.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[1, 2, 4, 5, 3]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[3, 5, 4, 2, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[1, 2, 5, 3, 4]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[2, 1, 4, 5, 3]`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "3 goes to 4, so 4 is at place 3 of the list, and so on."
+    },
+    {
+      "id": "grp-list-c-78e0172b",
+      "type": "multiple-choice",
+      "prompt": "Write the permutation (1 5 2 3) of 5 things as a list.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[2, 4, 1, 3, 5]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[3, 5, 2, 4, 1]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[2, 1, 5, 4, 3]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[5, 3, 1, 4, 2]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 5, so 5 is at place 1 of the list, and so on."
+    },
+    {
+      "id": "grp-both-t-9e39aa79",
+      "type": "command",
+      "prompt": "First (1 3 4), then (3 4). Write the result with loops.",
+      "shell": "answer>",
+      "accept": [
+        "(1 4)",
+        "(4 1)",
+        "(1, 4)",
+        "(4, 1)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "1 goes to 3 and on to 4."
+    },
+    {
+      "id": "grp-both-t-3c71242a",
+      "type": "command",
+      "prompt": "First (1 4 2), then (3 4). Write the result with loops.",
+      "shell": "answer>",
+      "accept": [
+        "(1 3 4 2)",
+        "(3 4 2 1)",
+        "(4 2 1 3)",
+        "(2 1 3 4)",
+        "(1, 3, 4, 2)",
+        "(3, 4, 2, 1)",
+        "(4, 2, 1, 3)",
+        "(2, 1, 3, 4)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "1 goes to 4 and on to 3."
+    },
+    {
+      "id": "grp-both-t-daa89ddb",
+      "type": "command",
+      "prompt": "First (1 2 3), then (3 4). Write the result with loops.",
+      "shell": "answer>",
+      "accept": [
+        "(1 2 4 3)",
+        "(2 4 3 1)",
+        "(4 3 1 2)",
+        "(3 1 2 4)",
+        "(1, 2, 4, 3)",
+        "(2, 4, 3, 1)",
+        "(4, 3, 1, 2)",
+        "(3, 1, 2, 4)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Follow each number through both. 1 ends at 2."
+    },
+    {
+      "id": "grp-both-t-78e0178c",
+      "type": "command",
+      "prompt": "First (2 4 3), then (2 3). Write the result with loops.",
+      "shell": "answer>",
+      "accept": [
+        "(2 4)",
+        "(4 2)",
+        "(2, 4)",
+        "(4, 2)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Follow each number through both. 2 ends at 4."
+    },
+    {
+      "id": "grp-both-c-9e39aa79",
+      "type": "multiple-choice",
+      "prompt": "First (1 3 4), then (3 4). Write the result with loops.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 3)"
+        },
+        {
+          "id": "B",
+          "text": "(1 2 4)"
+        },
+        {
+          "id": "C",
+          "text": "(1 3 4)"
+        },
+        {
+          "id": "D",
+          "text": "(1 4)"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "1 goes to 3 and on to 4."
+    },
+    {
+      "id": "grp-both-c-3c71242a",
+      "type": "multiple-choice",
+      "prompt": "First (1 4 2), then (3 4). Write the result with loops.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 4 3)"
+        },
+        {
+          "id": "B",
+          "text": "(1 4 3 2)"
+        },
+        {
+          "id": "C",
+          "text": "(1 3 4 2)"
+        },
+        {
+          "id": "D",
+          "text": "(1 4 2)"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "1 goes to 4 and on to 3."
+    },
+    {
+      "id": "grp-both-c-daa89ddb",
+      "type": "multiple-choice",
+      "prompt": "First (1 2 3), then (3 4). Write the result with loops.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 3 4)"
+        },
+        {
+          "id": "B",
+          "text": "(1 2 4 3)"
+        },
+        {
+          "id": "C",
+          "text": "(1 3 4 2)"
+        },
+        {
+          "id": "D",
+          "text": "(1 2 3)"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Follow each number through both. 1 ends at 2."
+    },
+    {
+      "id": "grp-both-c-78e0178c",
+      "type": "multiple-choice",
+      "prompt": "First (2 4 3), then (2 3). Write the result with loops.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(2 4 3)"
+        },
+        {
+          "id": "B",
+          "text": "(1 4 2)"
+        },
+        {
+          "id": "C",
+          "text": "(2 4)"
+        },
+        {
+          "id": "D",
+          "text": "(3 4)"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Follow each number through both. 2 ends at 4."
+    },
+    {
+      "id": "grp-reverse-t-9e39aada",
+      "type": "command",
+      "prompt": "Which loop undoes (1 5 4 3 2)?",
+      "shell": "answer>",
+      "accept": [
+        "(1 2 3 4 5)",
+        "(2 3 4 5 1)",
+        "(3 4 5 1 2)",
+        "(4 5 1 2 3)",
+        "(5 1 2 3 4)",
+        "(1, 2, 3, 4, 5)",
+        "(2, 3, 4, 5, 1)",
+        "(3, 4, 5, 1, 2)",
+        "(4, 5, 1, 2, 3)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-reverse-t-3c71248b",
+      "type": "command",
+      "prompt": "Which loop undoes (1 2 4 3)?",
+      "shell": "answer>",
+      "accept": [
+        "(1 3 4 2)",
+        "(3 4 2 1)",
+        "(4 2 1 3)",
+        "(2 1 3 4)",
+        "(1, 3, 4, 2)",
+        "(3, 4, 2, 1)",
+        "(4, 2, 1, 3)",
+        "(2, 1, 3, 4)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-reverse-t-daa89e3c",
+      "type": "command",
+      "prompt": "Which loop undoes (1 5 2 4 3)?",
+      "shell": "answer>",
+      "accept": [
+        "(1 3 4 2 5)",
+        "(3 4 2 5 1)",
+        "(4 2 5 1 3)",
+        "(2 5 1 3 4)",
+        "(5 1 3 4 2)",
+        "(1, 3, 4, 2, 5)",
+        "(3, 4, 2, 5, 1)",
+        "(4, 2, 5, 1, 3)",
+        "(2, 5, 1, 3, 4)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-reverse-t-78e017ed",
+      "type": "command",
+      "prompt": "Which loop undoes (1 4 3 2)?",
+      "shell": "answer>",
+      "accept": [
+        "(1 2 3 4)",
+        "(2 3 4 1)",
+        "(3 4 1 2)",
+        "(4 1 2 3)",
+        "(1, 2, 3, 4)",
+        "(2, 3, 4, 1)",
+        "(3, 4, 1, 2)",
+        "(4, 1, 2, 3)"
+      ],
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-reverse-c-9e39aada",
+      "type": "multiple-choice",
+      "prompt": "Which loop undoes (1 5 4 3 2)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 5 4 3 2)"
+        },
+        {
+          "id": "B",
+          "text": "(1 3 5 2 4)"
+        },
+        {
+          "id": "C",
+          "text": "(1 2 3 4 5)"
+        },
+        {
+          "id": "D",
+          "text": "(1 4 2 5 3)"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-reverse-c-3c71248b",
+      "type": "multiple-choice",
+      "prompt": "Which loop undoes (1 2 4 3)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 3 4 2)"
+        },
+        {
+          "id": "B",
+          "text": "(1 3 4)"
+        },
+        {
+          "id": "C",
+          "text": "(1 2 4 3)"
+        },
+        {
+          "id": "D",
+          "text": "(1 4 2)"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-reverse-c-daa89e3c",
+      "type": "multiple-choice",
+      "prompt": "Which loop undoes (1 5 2 4 3)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 3 5 4)"
+        },
+        {
+          "id": "B",
+          "text": "(1 3 4 2 5)"
+        },
+        {
+          "id": "C",
+          "text": "(1 5 2 4 3)"
+        },
+        {
+          "id": "D",
+          "text": "(1 4 5 3 2)"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-reverse-c-78e017ed",
+      "type": "multiple-choice",
+      "prompt": "Which loop undoes (1 4 3 2)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 4 3 2)"
+        },
+        {
+          "id": "B",
+          "text": "(1 2 3 4)"
+        },
+        {
+          "id": "C",
+          "text": "(1 2 4)"
+        },
+        {
+          "id": "D",
+          "text": "(2 3 4)"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "grp-lengths-t-9e39ab3b",
+      "type": "command",
+      "prompt": "A permutation has loops with the lengths 10, 7 and 4. What's its order?",
+      "shell": "answer>",
+      "accept": [
+        "140"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 10, 7 and 4 divide."
+    },
+    {
+      "id": "grp-lengths-t-3c7124ec",
+      "type": "command",
+      "prompt": "A permutation has loops with the lengths 7 and 9. What's its order?",
+      "shell": "answer>",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 7 and 9 divide."
+    },
+    {
+      "id": "grp-lengths-t-daa89e9d",
+      "type": "command",
+      "prompt": "A permutation has loops with the lengths 6 and 5. What's its order?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 6 and 5 divide."
+    },
+    {
+      "id": "grp-lengths-t-78e0184e",
+      "type": "command",
+      "prompt": "A permutation has loops with the lengths 6, 10 and 7. What's its order?",
+      "shell": "answer>",
+      "accept": [
+        "210"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 6, 10 and 7 divide."
+    },
+    {
+      "id": "grp-lengths-c-9e39ab3b",
+      "type": "multiple-choice",
+      "prompt": "A permutation has loops with the lengths 10, 7 and 4. What's its order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`140`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 10, 7 and 4 divide."
+    },
+    {
+      "id": "grp-lengths-c-3c7124ec",
+      "type": "multiple-choice",
+      "prompt": "A permutation has loops with the lengths 7 and 9. What's its order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`126`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`63`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 7 and 9 divide."
+    },
+    {
+      "id": "grp-lengths-c-daa89e9d",
+      "type": "multiple-choice",
+      "prompt": "A permutation has loops with the lengths 6 and 5. What's its order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 6 and 5 divide."
+    },
+    {
+      "id": "grp-lengths-c-78e0184e",
+      "type": "multiple-choice",
+      "prompt": "A permutation has loops with the lengths 6, 10 and 7. What's its order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`420`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`210`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 6, 10 and 7 divide."
+    },
+    {
+      "id": "grp-order-t-9e39ab9c",
+      "type": "command",
+      "prompt": "What's the order of $`[6, 5, 4, 1, 2, 3]`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 6 3 4)(2 5)."
+    },
+    {
+      "id": "grp-order-t-3c71254d",
+      "type": "command",
+      "prompt": "What's the order of $`[2, 1, 6, 5, 3, 4]`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 2)(3 6 4 5)."
+    },
+    {
+      "id": "grp-order-t-daa89efe",
+      "type": "command",
+      "prompt": "What's the order of $`[1, 5, 4, 2, 3, 6]`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (2 5 3 4)."
+    },
+    {
+      "id": "grp-order-t-78e018af",
+      "type": "command",
+      "prompt": "What's the order of $`[5, 6, 3, 2, 1, 4]`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 5)(2 6 4)."
+    },
+    {
+      "id": "grp-order-c-9e39ab9c",
+      "type": "multiple-choice",
+      "prompt": "What's the order of $`[6, 5, 4, 1, 2, 3]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 6 3 4)(2 5)."
+    },
+    {
+      "id": "grp-order-c-3c71254d",
+      "type": "multiple-choice",
+      "prompt": "What's the order of $`[2, 1, 6, 5, 3, 4]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 2)(3 6 4 5)."
+    },
+    {
+      "id": "grp-order-c-daa89efe",
+      "type": "multiple-choice",
+      "prompt": "What's the order of $`[1, 5, 4, 2, 3, 6]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (2 5 3 4)."
+    },
+    {
+      "id": "grp-order-c-78e018af",
+      "type": "multiple-choice",
+      "prompt": "What's the order of $`[5, 6, 3, 2, 1, 4]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 5)(2 6 4)."
+    },
+    {
+      "id": "grp-hundred-t-9e39abfd",
+      "type": "command",
+      "prompt": "The loop (1 2 3) is done 32 times. To which place does the thing at place 1 go?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`32 = 3 \\cdot 10 + 2`$, so it goes 2 places on."
+    },
+    {
+      "id": "grp-hundred-t-3c7125ae",
+      "type": "command",
+      "prompt": "The loop (4 2 1 3) is done 87 times. To which place does the thing at place 4 go?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`87 = 4 \\cdot 21 + 3`$, so it goes 3 places on."
+    },
+    {
+      "id": "grp-hundred-t-daa89f5f",
+      "type": "command",
+      "prompt": "The loop (2 3 1) is done 175 times. To which place does the thing at place 3 go?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`175 = 3 \\cdot 58 + 1`$, so it goes 1 place on."
+    },
+    {
+      "id": "grp-hundred-t-78e01910",
+      "type": "command",
+      "prompt": "The loop (3 1 2) is done 143 times. To which place does the thing at place 1 go?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`143 = 3 \\cdot 47 + 2`$, so it goes 2 places on."
+    },
+    {
+      "id": "grp-hundred-c-9e39abfd",
+      "type": "multiple-choice",
+      "prompt": "The loop (1 2 3) is done 32 times. To which place does the thing at place 1 go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`32 = 3 \\cdot 10 + 2`$, so it goes 2 places on."
+    },
+    {
+      "id": "grp-hundred-c-3c7125ae",
+      "type": "multiple-choice",
+      "prompt": "The loop (4 2 1 3) is done 87 times. To which place does the thing at place 4 go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`87 = 4 \\cdot 21 + 3`$, so it goes 3 places on."
+    },
+    {
+      "id": "grp-hundred-c-daa89f5f",
+      "type": "multiple-choice",
+      "prompt": "The loop (2 3 1) is done 175 times. To which place does the thing at place 3 go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`175 = 3 \\cdot 58 + 1`$, so it goes 1 place on."
+    },
+    {
+      "id": "grp-hundred-c-78e01910",
+      "type": "multiple-choice",
+      "prompt": "The loop (3 1 2) is done 143 times. To which place does the thing at place 1 go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "$`143 = 3 \\cdot 47 + 2`$, so it goes 2 places on."
+    },
+    {
+      "id": "grp-cards-t-9e39ac5e",
+      "type": "command",
+      "prompt": "In a perfect shuffle of 10 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 9, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{6}`$ is the first power of 2 that leaves the rest 1, divided by 9."
+    },
+    {
+      "id": "grp-cards-t-3c71260f",
+      "type": "command",
+      "prompt": "In a perfect shuffle of 20 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 19, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{18}`$ is the first power of 2 that leaves the rest 1, divided by 19."
+    },
+    {
+      "id": "grp-cards-t-daa89fc0",
+      "type": "command",
+      "prompt": "In a perfect shuffle of 6 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 5, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{4}`$ is the first power of 2 that leaves the rest 1, divided by 5."
+    },
+    {
+      "id": "grp-cards-t-78e01971",
+      "type": "command",
+      "prompt": "In a perfect shuffle of 24 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 23, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{11}`$ is the first power of 2 that leaves the rest 1, divided by 23."
+    },
+    {
+      "id": "grp-cards-c-9e39ac5e",
+      "type": "multiple-choice",
+      "prompt": "In a perfect shuffle of 10 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 9, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{6}`$ is the first power of 2 that leaves the rest 1, divided by 9."
+    },
+    {
+      "id": "grp-cards-c-3c71260f",
+      "type": "multiple-choice",
+      "prompt": "In a perfect shuffle of 20 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 19, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{18}`$ is the first power of 2 that leaves the rest 1, divided by 19."
+    },
+    {
+      "id": "grp-cards-c-daa89fc0",
+      "type": "multiple-choice",
+      "prompt": "In a perfect shuffle of 6 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 5, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{4}`$ is the first power of 2 that leaves the rest 1, divided by 5."
+    },
+    {
+      "id": "grp-cards-c-78e01971",
+      "type": "multiple-choice",
+      "prompt": "In a perfect shuffle of 24 cards, the card at the place $`k`$ goes to the rest of $`2k`$ divided by 23, counted from 0, and the last card stays. How many shuffles bring all cards back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "$`2^{11}`$ is the first power of 2 that leaves the rest 1, divided by 23."
+    },
+    {
+      "id": "grp-swaps-t-9e39acbf",
+      "type": "command",
+      "prompt": "How many swaps does (2 3 6)(4 5 7) take at least?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`2 + 2`$."
+    },
+    {
+      "id": "grp-swaps-t-3c712670",
+      "type": "command",
+      "prompt": "How many swaps does (3 4 7 5) take at least?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`3`$."
+    },
+    {
+      "id": "grp-swaps-t-daa8a021",
+      "type": "command",
+      "prompt": "How many swaps does (1 4 5 3)(2 6) take at least?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`3 + 1`$."
+    },
+    {
+      "id": "grp-swaps-t-78e019d2",
+      "type": "command",
+      "prompt": "How many swaps does (1 3 2 4 5) take at least?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`4`$."
+    },
+    {
+      "id": "grp-swaps-c-9e39acbf",
+      "type": "multiple-choice",
+      "prompt": "How many swaps does (2 3 6)(4 5 7) take at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`2 + 2`$."
+    },
+    {
+      "id": "grp-swaps-c-3c712670",
+      "type": "multiple-choice",
+      "prompt": "How many swaps does (3 4 7 5) take at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`3`$."
+    },
+    {
+      "id": "grp-swaps-c-daa8a021",
+      "type": "multiple-choice",
+      "prompt": "How many swaps does (1 4 5 3)(2 6) take at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`3 + 1`$."
+    },
+    {
+      "id": "grp-swaps-c-78e019d2",
+      "type": "multiple-choice",
+      "prompt": "How many swaps does (1 3 2 4 5) take at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Each loop takes one swap less than its length: $`4`$."
+    },
+    {
+      "id": "grp-kind-c-9e39ad20",
+      "type": "multiple-choice",
+      "prompt": "Which of these permutations is even?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 4)"
+        },
+        {
+          "id": "B",
+          "text": "(1 5 4 2)"
+        },
+        {
+          "id": "C",
+          "text": "(1 4 5 3)"
+        },
+        {
+          "id": "D",
+          "text": "(1 5 2 3 4)"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "A loop takes one swap less than its length. Here, that's an even number of swaps in all."
+    },
+    {
+      "id": "grp-kind-c-3c7126d1",
+      "type": "multiple-choice",
+      "prompt": "Which of these permutations is even?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 5 4 3 2)"
+        },
+        {
+          "id": "B",
+          "text": "(1 2 3)(4 5)"
+        },
+        {
+          "id": "C",
+          "text": "(1 3)"
+        },
+        {
+          "id": "D",
+          "text": "(3 4)"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "A loop takes one swap less than its length. Here, that's an even number of swaps in all."
+    },
+    {
+      "id": "grp-kind-c-daa8a082",
+      "type": "multiple-choice",
+      "prompt": "Which of these permutations is even?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 4 3)"
+        },
+        {
+          "id": "B",
+          "text": "(1 4 3)(2 5)"
+        },
+        {
+          "id": "C",
+          "text": "(1 5)(2 4)"
+        },
+        {
+          "id": "D",
+          "text": "(1 5 3 4)"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "A loop takes one swap less than its length. Here, that's an even number of swaps in all."
+    },
+    {
+      "id": "grp-kind-c-78e01a33",
+      "type": "multiple-choice",
+      "prompt": "Which of these permutations is odd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 4)"
+        },
+        {
+          "id": "B",
+          "text": "(1 2)(3 5)"
+        },
+        {
+          "id": "C",
+          "text": "(3 4)"
+        },
+        {
+          "id": "D",
+          "text": "(1 3 5)"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "intermediate",
+      "explanation": "A loop takes one swap less than its length. Here, that's an odd number of swaps in all."
+    },
+    {
+      "id": "grp-even-t-9e39ad81",
+      "type": "command",
+      "prompt": "How many of all permutations of 6 things are odd?",
+      "shell": "answer>",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`6! = 720`$."
+    },
+    {
+      "id": "grp-even-t-3c712732",
+      "type": "command",
+      "prompt": "How many of all permutations of 6 things are odd?",
+      "shell": "answer>",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`6! = 720`$."
+    },
+    {
+      "id": "grp-even-t-daa8a0e3",
+      "type": "command",
+      "prompt": "How many of all permutations of 4 things are odd?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`4! = 24`$."
+    },
+    {
+      "id": "grp-even-t-78e01a94",
+      "type": "command",
+      "prompt": "How many of all permutations of 3 things are even?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`3! = 6`$."
+    },
+    {
+      "id": "grp-even-c-9e39ad81",
+      "type": "multiple-choice",
+      "prompt": "How many of all permutations of 6 things are odd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`360`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`359`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`6! = 720`$."
+    },
+    {
+      "id": "grp-even-c-3c712732",
+      "type": "multiple-choice",
+      "prompt": "How many of all permutations of 6 things are odd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`720`$"
+        },
+        {
+          "id": "B",
+          "text": "$`360`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64`$"
+        },
+        {
+          "id": "D",
+          "text": "$`359`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`6! = 720`$."
+    },
+    {
+      "id": "grp-even-c-daa8a0e3",
+      "type": "multiple-choice",
+      "prompt": "How many of all permutations of 4 things are odd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`4! = 24`$."
+    },
+    {
+      "id": "grp-even-c-78e01a94",
+      "type": "multiple-choice",
+      "prompt": "How many of all permutations of 3 things are even?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "entry",
+      "explanation": "Half of $`3! = 6`$."
+    },
+    {
+      "id": "grp-tiles-c-9e39ade2",
+      "type": "multiple-choice",
+      "prompt": "Only one of these sliding puzzles can be solved, so that the numbers are in order and the gap is at the end. Which one? The rows are written after each other, and _ is the gap.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "_ 2 3 / 4 5 6 / 7 8 1"
+        },
+        {
+          "id": "B",
+          "text": "1 7 8 / 4 3 6 / 2 5 _"
+        },
+        {
+          "id": "C",
+          "text": "8 2 3 / 4 5 6 / 7 1 _"
+        },
+        {
+          "id": "D",
+          "text": "8 2 3 / 4 1 6 / 7 5 _"
+        }
+      ],
+      "answer": "D",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Count the swaps that put everything in its place, with the gap as number 9, and the steps from the gap to its corner. Both have to be even, or both odd."
+    },
+    {
+      "id": "grp-tiles-c-3c712793",
+      "type": "multiple-choice",
+      "prompt": "Only one of these sliding puzzles can be solved, so that the numbers are in order and the gap is at the end. Which one? The rows are written after each other, and _ is the gap.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 7 3 / 4 5 6 / 2 8 _"
+        },
+        {
+          "id": "B",
+          "text": "_ 2 3 / 4 5 6 / 7 8 1"
+        },
+        {
+          "id": "C",
+          "text": "6 2 5 / 4 3 1 / 7 8 _"
+        },
+        {
+          "id": "D",
+          "text": "1 2 3 / 7 5 6 / 4 8 _"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Count the swaps that put everything in its place, with the gap as number 9, and the steps from the gap to its corner. Both have to be even, or both odd."
+    },
+    {
+      "id": "grp-tiles-c-daa8a144",
+      "type": "multiple-choice",
+      "prompt": "Only one of these sliding puzzles can be solved, so that the numbers are in order and the gap is at the end. Which one? The rows are written after each other, and _ is the gap.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 4 3 / 2 5 6 / 7 8 _"
+        },
+        {
+          "id": "B",
+          "text": "7 4 3 / 2 5 6 / 1 8 _"
+        },
+        {
+          "id": "C",
+          "text": "_ 2 3 / 4 1 8 / 7 6 5"
+        },
+        {
+          "id": "D",
+          "text": "1 2 3 / 7 5 6 / 4 8 _"
+        }
+      ],
+      "answer": "B",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Count the swaps that put everything in its place, with the gap as number 9, and the steps from the gap to its corner. Both have to be even, or both odd."
+    },
+    {
+      "id": "grp-tiles-c-78e01af5",
+      "type": "multiple-choice",
+      "prompt": "Only one of these sliding puzzles can be solved, so that the numbers are in order and the gap is at the end. Which one? The rows are written after each other, and _ is the gap.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 4 3 / 2 5 6 / 7 8 _"
+        },
+        {
+          "id": "B",
+          "text": "1 6 5 / 4 2 3 / 7 8 _"
+        },
+        {
+          "id": "C",
+          "text": "1 6 3 / 2 5 4 / 7 8 _"
+        },
+        {
+          "id": "D",
+          "text": "1 2 _ / 4 5 6 / 7 8 3"
+        }
+      ],
+      "answer": "C",
+      "category": "Loops and swaps",
+      "difficulty": "advanced",
+      "explanation": "Count the swaps that put everything in its place, with the gap as number 9, and the steps from the gap to its corner. Both have to be even, or both odd."
+    },
+    {
+      "id": "grp-neutral-t-9e39ae43",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 11`$. Which number does nothing?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (11) - 11 = a`$"
+    },
+    {
+      "id": "grp-neutral-t-3c7127f4",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 8`$. Which number does nothing?",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (-8) + 8 = a`$"
+    },
+    {
+      "id": "grp-neutral-t-daa8a1a5",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 2`$. Which number does nothing?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (2) - 2 = a`$"
+    },
+    {
+      "id": "grp-neutral-t-78e01b56",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 10`$. Which number does nothing?",
+      "shell": "answer>",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (-10) + 10 = a`$"
+    },
+    {
+      "id": "grp-neutral-c-9e39ae43",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 11`$. Which number does nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (11) - 11 = a`$"
+    },
+    {
+      "id": "grp-neutral-c-3c7127f4",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 8`$. Which number does nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (-8) + 8 = a`$"
+    },
+    {
+      "id": "grp-neutral-c-daa8a1a5",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 2`$. Which number does nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (2) - 2 = a`$"
+    },
+    {
+      "id": "grp-neutral-c-78e01b56",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 10`$. Which number does nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules of a group",
+      "difficulty": "intermediate",
+      "explanation": "$`a + (-10) + 10 = a`$"
+    },
+    {
+      "id": "grp-way-t-9e39aea4",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 7`$. The number that does nothing is $`7`$. What undoes 7?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`7 + (7) - 7 = 7`$"
+    },
+    {
+      "id": "grp-way-t-3c712855",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 4`$. The number that does nothing is $`-4`$. What undoes 9?",
+      "shell": "answer>",
+      "accept": [
+        "-17"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`9 + (-17) + 4 = -4`$"
+    },
+    {
+      "id": "grp-way-t-daa8a206",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 4`$. The number that does nothing is $`4`$. What undoes 12?",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`12 + (-4) - 4 = 4`$"
+    },
+    {
+      "id": "grp-way-t-78e01bb7",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 8`$. The number that does nothing is $`8`$. What undoes 7?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`7 + (9) - 8 = 8`$"
+    },
+    {
+      "id": "grp-way-c-9e39aea4",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 7`$. The number that does nothing is $`7`$. What undoes 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`7 + (7) - 7 = 7`$"
+    },
+    {
+      "id": "grp-way-c-3c712855",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 4`$. The number that does nothing is $`-4`$. What undoes 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`9 + (-17) + 4 = -4`$"
+    },
+    {
+      "id": "grp-way-c-daa8a206",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 4`$. The number that does nothing is $`4`$. What undoes 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`12 + (-4) - 4 = 4`$"
+    },
+    {
+      "id": "grp-way-c-78e01bb7",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 8`$. The number that does nothing is $`8`$. What undoes 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`7 + (9) - 8 = 8`$"
+    },
+    {
+      "id": "grp-solve-t-9e39af05",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 8`$. What's $`x`$, if $`9 * x = 17`$?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`9 + x + 8 = 17`$"
+    },
+    {
+      "id": "grp-solve-t-3c7128b6",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 2`$. What's $`x`$, if $`10 * x = 13`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`10 + x - 2 = 13`$"
+    },
+    {
+      "id": "grp-solve-t-daa8a267",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 7`$. What's $`x`$, if $`3 * x = 26`$?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`3 + x + 7 = 26`$"
+    },
+    {
+      "id": "grp-solve-t-78e01c18",
+      "type": "command",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 4`$. What's $`x`$, if $`7 * x = 30`$?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`7 + x + 4 = 30`$"
+    },
+    {
+      "id": "grp-solve-c-9e39af05",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 8`$. What's $`x`$, if $`9 * x = 17`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`9 + x + 8 = 17`$"
+    },
+    {
+      "id": "grp-solve-c-3c7128b6",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b - 2`$. What's $`x`$, if $`10 * x = 13`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`10 + x - 2 = 13`$"
+    },
+    {
+      "id": "grp-solve-c-daa8a267",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 7`$. What's $`x`$, if $`3 * x = 26`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`3 + x + 7 = 26`$"
+    },
+    {
+      "id": "grp-solve-c-78e01c18",
+      "type": "multiple-choice",
+      "prompt": "In a group of whole numbers, $`a * b = a + b + 4`$. What's $`x`$, if $`7 * x = 30`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules of a group",
+      "difficulty": "advanced",
+      "explanation": "$`7 + x + 4 = 30`$"
+    },
+    {
+      "id": "grp-broken-c-9e39af66",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the numbers from 0 to 9 with $`+`$ a group? Which rule breaks first, if you check them in the order of the lesson?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The brackets matter"
+        },
+        {
+          "id": "B",
+          "text": "Something can't be undone"
+        },
+        {
+          "id": "C",
+          "text": "The result isn't always in the set"
+        },
+        {
+          "id": "D",
+          "text": "Nothing in the set does nothing"
+        }
+      ],
+      "answer": "C",
+      "category": "Rules of a group",
+      "difficulty": "entry",
+      "explanation": "$`5 + 6 = 11`$ is too large."
+    },
+    {
+      "id": "grp-broken-c-3c712917",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the numbers from 0 to 9 with $`+`$ a group? Which rule breaks first, if you check them in the order of the lesson?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing in the set does nothing"
+        },
+        {
+          "id": "B",
+          "text": "Something can't be undone"
+        },
+        {
+          "id": "C",
+          "text": "The brackets matter"
+        },
+        {
+          "id": "D",
+          "text": "The result isn't always in the set"
+        }
+      ],
+      "answer": "D",
+      "category": "Rules of a group",
+      "difficulty": "entry",
+      "explanation": "$`5 + 6 = 11`$ is too large."
+    },
+    {
+      "id": "grp-broken-c-daa8a2c8",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the numbers from 0 to 5, multiplied on the clock with 6 numbers a group? Which rule breaks first, if you check them in the order of the lesson?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing in the set does nothing"
+        },
+        {
+          "id": "B",
+          "text": "Something can't be undone"
+        },
+        {
+          "id": "C",
+          "text": "The result isn't always in the set"
+        },
+        {
+          "id": "D",
+          "text": "The brackets matter"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules of a group",
+      "difficulty": "entry",
+      "explanation": "No multiple of 2 is 1 there."
+    },
+    {
+      "id": "grp-broken-c-78e01c79",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the three flips of a triangle, one after the other a group? Which rule breaks first, if you check them in the order of the lesson?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing in the set does nothing"
+        },
+        {
+          "id": "B",
+          "text": "The result isn't always in the set"
+        },
+        {
+          "id": "C",
+          "text": "The brackets matter"
+        },
+        {
+          "id": "D",
+          "text": "Something can't be undone"
+        }
+      ],
+      "answer": "B",
+      "category": "Rules of a group",
+      "difficulty": "entry",
+      "explanation": "Two flips make a turn."
+    },
+    {
+      "id": "grp-clock-t-9e39afc7",
+      "type": "command",
+      "prompt": "You add on the clock with 20 numbers. What's the order of 15?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "15 and 20 share the factor 5. $`\\frac{20}{5} = 4`$"
+    },
+    {
+      "id": "grp-clock-t-3c712978",
+      "type": "command",
+      "prompt": "You add on the clock with 35 numbers. What's the order of 10?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "10 and 35 share the factor 5. $`\\frac{35}{5} = 7`$"
+    },
+    {
+      "id": "grp-clock-t-daa8a329",
+      "type": "command",
+      "prompt": "You add on the clock with 14 numbers. What's the order of 2?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "2 and 14 share the factor 2. $`\\frac{14}{2} = 7`$"
+    },
+    {
+      "id": "grp-clock-t-78e01cda",
+      "type": "command",
+      "prompt": "You add on the clock with 16 numbers. What's the order of 5?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "5 and 16 share no factor."
+    },
+    {
+      "id": "grp-clock-c-9e39afc7",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 20 numbers. What's the order of 15?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "15 and 20 share the factor 5. $`\\frac{20}{5} = 4`$"
+    },
+    {
+      "id": "grp-clock-c-3c712978",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 35 numbers. What's the order of 10?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "10 and 35 share the factor 5. $`\\frac{35}{5} = 7`$"
+    },
+    {
+      "id": "grp-clock-c-daa8a329",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 14 numbers. What's the order of 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "2 and 14 share the factor 2. $`\\frac{14}{2} = 7`$"
+    },
+    {
+      "id": "grp-clock-c-78e01cda",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 16 numbers. What's the order of 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "5 and 16 share no factor."
+    },
+    {
+      "id": "grp-clock-undo-t-9e39b028",
+      "type": "command",
+      "prompt": "You add on the clock with 52 numbers. What undoes 18?",
+      "shell": "answer>",
+      "accept": [
+        "34"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`18 + 34 = 52`$"
+    },
+    {
+      "id": "grp-clock-undo-t-3c7129d9",
+      "type": "command",
+      "prompt": "You add on the clock with 34 numbers. What undoes 13?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`13 + 21 = 34`$"
+    },
+    {
+      "id": "grp-clock-undo-t-daa8a38a",
+      "type": "command",
+      "prompt": "You add on the clock with 31 numbers. What undoes 7?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`7 + 24 = 31`$"
+    },
+    {
+      "id": "grp-clock-undo-t-78e01d3b",
+      "type": "command",
+      "prompt": "You add on the clock with 51 numbers. What undoes 32?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`32 + 19 = 51`$"
+    },
+    {
+      "id": "grp-clock-undo-c-9e39b028",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 52 numbers. What undoes 18?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`70`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`18 + 34 = 52`$"
+    },
+    {
+      "id": "grp-clock-undo-c-3c7129d9",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 34 numbers. What undoes 13?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`13 + 21 = 34`$"
+    },
+    {
+      "id": "grp-clock-undo-c-daa8a38a",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 31 numbers. What undoes 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`7 + 24 = 31`$"
+    },
+    {
+      "id": "grp-clock-undo-c-78e01d3b",
+      "type": "multiple-choice",
+      "prompt": "You add on the clock with 51 numbers. What undoes 32?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`32 + 19 = 51`$"
+    },
+    {
+      "id": "grp-reach-t-9e39b089",
+      "type": "command",
+      "prompt": "How many numbers on the clock with 20 numbers reach all the others, if you add them again and again?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 20: $`\\varphi(20) = 8`$."
+    },
+    {
+      "id": "grp-reach-t-3c712a3a",
+      "type": "command",
+      "prompt": "How many numbers on the clock with 14 numbers reach all the others, if you add them again and again?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 14: $`\\varphi(14) = 6`$."
+    },
+    {
+      "id": "grp-reach-t-daa8a3eb",
+      "type": "command",
+      "prompt": "How many numbers on the clock with 18 numbers reach all the others, if you add them again and again?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 18: $`\\varphi(18) = 6`$."
+    },
+    {
+      "id": "grp-reach-t-78e01d9c",
+      "type": "command",
+      "prompt": "How many numbers on the clock with 13 numbers reach all the others, if you add them again and again?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 13: $`\\varphi(13) = 12`$."
+    },
+    {
+      "id": "grp-reach-c-9e39b089",
+      "type": "multiple-choice",
+      "prompt": "How many numbers on the clock with 20 numbers reach all the others, if you add them again and again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 20: $`\\varphi(20) = 8`$."
+    },
+    {
+      "id": "grp-reach-c-3c712a3a",
+      "type": "multiple-choice",
+      "prompt": "How many numbers on the clock with 14 numbers reach all the others, if you add them again and again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 14: $`\\varphi(14) = 6`$."
+    },
+    {
+      "id": "grp-reach-c-daa8a3eb",
+      "type": "multiple-choice",
+      "prompt": "How many numbers on the clock with 18 numbers reach all the others, if you add them again and again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 18: $`\\varphi(18) = 6`$."
+    },
+    {
+      "id": "grp-reach-c-78e01d9c",
+      "type": "multiple-choice",
+      "prompt": "How many numbers on the clock with 13 numbers reach all the others, if you add them again and again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "They're the ones that share no factor with 13: $`\\varphi(13) = 12`$."
+    },
+    {
+      "id": "grp-members-t-9e39b0ea",
+      "type": "command",
+      "prompt": "How many members does $`U_{28}`$ have, the numbers that can be undone when you multiply on the clock with 28 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 28: $`\\varphi(28) = 12`$."
+    },
+    {
+      "id": "grp-members-t-3c712a9b",
+      "type": "command",
+      "prompt": "How many members does $`U_8`$ have, the numbers that can be undone when you multiply on the clock with 8 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 8: $`\\varphi(8) = 4`$."
+    },
+    {
+      "id": "grp-members-t-daa8a44c",
+      "type": "command",
+      "prompt": "How many members does $`U_{17}`$ have, the numbers that can be undone when you multiply on the clock with 17 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 17: $`\\varphi(17) = 16`$."
+    },
+    {
+      "id": "grp-members-t-78e01dfd",
+      "type": "command",
+      "prompt": "How many members does $`U_{31}`$ have, the numbers that can be undone when you multiply on the clock with 31 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 31: $`\\varphi(31) = 30`$."
+    },
+    {
+      "id": "grp-members-c-9e39b0ea",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`U_{28}`$ have, the numbers that can be undone when you multiply on the clock with 28 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 28: $`\\varphi(28) = 12`$."
+    },
+    {
+      "id": "grp-members-c-3c712a9b",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`U_8`$ have, the numbers that can be undone when you multiply on the clock with 8 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 8: $`\\varphi(8) = 4`$."
+    },
+    {
+      "id": "grp-members-c-daa8a44c",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`U_{17}`$ have, the numbers that can be undone when you multiply on the clock with 17 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 17: $`\\varphi(17) = 16`$."
+    },
+    {
+      "id": "grp-members-c-78e01dfd",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`U_{31}`$ have, the numbers that can be undone when you multiply on the clock with 31 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They're the ones that share no factor with 31: $`\\varphi(31) = 30`$."
+    },
+    {
+      "id": "grp-inverse-t-9e39b14b",
+      "type": "command",
+      "prompt": "You multiply on the clock with 11 numbers. What undoes 7?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 8 = 56 \\equiv 1 \\pmod{11}`$"
+    },
+    {
+      "id": "grp-inverse-t-3c712afc",
+      "type": "command",
+      "prompt": "You multiply on the clock with 5 numbers. What undoes 3?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot 2 = 6 \\equiv 1 \\pmod{5}`$"
+    },
+    {
+      "id": "grp-inverse-t-daa8a4ad",
+      "type": "command",
+      "prompt": "You multiply on the clock with 5 numbers. What undoes 2?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 3 = 6 \\equiv 1 \\pmod{5}`$"
+    },
+    {
+      "id": "grp-inverse-t-78e01e5e",
+      "type": "command",
+      "prompt": "You multiply on the clock with 19 numbers. What undoes 6?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`6 \\cdot 16 = 96 \\equiv 1 \\pmod{19}`$"
+    },
+    {
+      "id": "grp-inverse-c-9e39b14b",
+      "type": "multiple-choice",
+      "prompt": "You multiply on the clock with 11 numbers. What undoes 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 8 = 56 \\equiv 1 \\pmod{11}`$"
+    },
+    {
+      "id": "grp-inverse-c-3c712afc",
+      "type": "multiple-choice",
+      "prompt": "You multiply on the clock with 5 numbers. What undoes 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot 2 = 6 \\equiv 1 \\pmod{5}`$"
+    },
+    {
+      "id": "grp-inverse-c-daa8a4ad",
+      "type": "multiple-choice",
+      "prompt": "You multiply on the clock with 5 numbers. What undoes 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 3 = 6 \\equiv 1 \\pmod{5}`$"
+    },
+    {
+      "id": "grp-inverse-c-78e01e5e",
+      "type": "multiple-choice",
+      "prompt": "You multiply on the clock with 19 numbers. What undoes 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`6 \\cdot 16 = 96 \\equiv 1 \\pmod{19}`$"
+    },
+    {
+      "id": "grp-power-t-9e39b1ac",
+      "type": "command",
+      "prompt": "What's the order of 5 in $`U_{18}`$, if you multiply on the clock with 18 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 5, 7, 17, 13, 11, 1."
+    },
+    {
+      "id": "grp-power-t-3c712b5d",
+      "type": "command",
+      "prompt": "What's the order of 11 in $`U_{14}`$, if you multiply on the clock with 14 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 11, 9, 1."
+    },
+    {
+      "id": "grp-power-t-daa8a50e",
+      "type": "command",
+      "prompt": "What's the order of 15 in $`U_{16}`$, if you multiply on the clock with 16 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 15, 1."
+    },
+    {
+      "id": "grp-power-t-78e01ebf",
+      "type": "command",
+      "prompt": "What's the order of 3 in $`U_{10}`$, if you multiply on the clock with 10 numbers?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 3, 9, 7, 1."
+    },
+    {
+      "id": "grp-power-c-9e39b1ac",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 5 in $`U_{18}`$, if you multiply on the clock with 18 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 5, 7, 17, 13, 11, 1."
+    },
+    {
+      "id": "grp-power-c-3c712b5d",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 11 in $`U_{14}`$, if you multiply on the clock with 14 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 11, 9, 1."
+    },
+    {
+      "id": "grp-power-c-daa8a50e",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 15 in $`U_{16}`$, if you multiply on the clock with 16 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 15, 1."
+    },
+    {
+      "id": "grp-power-c-78e01ebf",
+      "type": "multiple-choice",
+      "prompt": "What's the order of 3 in $`U_{10}`$, if you multiply on the clock with 10 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers are 3, 9, 7, 1."
+    },
+    {
+      "id": "grp-digit-t-9e39b20d",
+      "type": "command",
+      "prompt": "What's the last digit of $`37^{25}`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 25 leaves the rest 1, divided by 4."
+    },
+    {
+      "id": "grp-digit-t-3c712bbe",
+      "type": "command",
+      "prompt": "What's the last digit of $`3^{392}`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 392 leaves the rest 0, divided by 4."
+    },
+    {
+      "id": "grp-digit-t-daa8a56f",
+      "type": "command",
+      "prompt": "What's the last digit of $`7^{317}`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 317 leaves the rest 1, divided by 4."
+    },
+    {
+      "id": "grp-digit-t-78e01f20",
+      "type": "command",
+      "prompt": "What's the last digit of $`47^{20}`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 20 leaves the rest 0, divided by 4."
+    },
+    {
+      "id": "grp-digit-c-9e39b20d",
+      "type": "multiple-choice",
+      "prompt": "What's the last digit of $`37^{25}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 25 leaves the rest 1, divided by 4."
+    },
+    {
+      "id": "grp-digit-c-3c712bbe",
+      "type": "multiple-choice",
+      "prompt": "What's the last digit of $`3^{392}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 392 leaves the rest 0, divided by 4."
+    },
+    {
+      "id": "grp-digit-c-daa8a56f",
+      "type": "multiple-choice",
+      "prompt": "What's the last digit of $`7^{317}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 317 leaves the rest 1, divided by 4."
+    },
+    {
+      "id": "grp-digit-c-78e01f20",
+      "type": "multiple-choice",
+      "prompt": "What's the last digit of $`47^{20}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The last digits repeat after 4 steps, and 20 leaves the rest 0, divided by 4."
+    },
+    {
+      "id": "grp-member-t-9e39b26e",
+      "type": "command",
+      "prompt": "A cyclic group with 30 members has the generator $`a`$. What's the order of $`a^{11}`$?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "11 and 30 share no factor."
+    },
+    {
+      "id": "grp-member-t-3c712c1f",
+      "type": "command",
+      "prompt": "A cyclic group with 20 members has the generator $`a`$. What's the order of $`a^{8}`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "8 and 20 share the factor 4. $`\\frac{20}{4} = 5`$"
+    },
+    {
+      "id": "grp-member-t-daa8a5d0",
+      "type": "command",
+      "prompt": "A cyclic group with 21 members has the generator $`a`$. What's the order of $`a^{8}`$?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "8 and 21 share no factor."
+    },
+    {
+      "id": "grp-member-t-78e01f81",
+      "type": "command",
+      "prompt": "A cyclic group with 34 members has the generator $`a`$. What's the order of $`a^{17}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "17 and 34 share the factor 17. $`\\frac{34}{17} = 2`$"
+    },
+    {
+      "id": "grp-member-c-9e39b26e",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 30 members has the generator $`a`$. What's the order of $`a^{11}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "11 and 30 share no factor."
+    },
+    {
+      "id": "grp-member-c-3c712c1f",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 20 members has the generator $`a`$. What's the order of $`a^{8}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "8 and 20 share the factor 4. $`\\frac{20}{4} = 5`$"
+    },
+    {
+      "id": "grp-member-c-daa8a5d0",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 21 members has the generator $`a`$. What's the order of $`a^{8}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "8 and 21 share no factor."
+    },
+    {
+      "id": "grp-member-c-78e01f81",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 34 members has the generator $`a`$. What's the order of $`a^{17}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "17 and 34 share the factor 17. $`\\frac{34}{17} = 2`$"
+    },
+    {
+      "id": "grp-add-t-9e39b2cf",
+      "type": "command",
+      "prompt": "A cyclic group with 18 members has the generator $`a`$. Which exponent from 0 to 17 belongs to $`a^{16} a^{15}`$?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 18."
+    },
+    {
+      "id": "grp-add-t-3c712c80",
+      "type": "command",
+      "prompt": "A cyclic group with 25 members has the generator $`a`$. Which exponent from 0 to 24 belongs to $`a^{13} a^{18}`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 25."
+    },
+    {
+      "id": "grp-add-t-daa8a631",
+      "type": "command",
+      "prompt": "A cyclic group with 29 members has the generator $`a`$. Which exponent from 0 to 28 belongs to $`a^{27} a^{16}`$?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 29."
+    },
+    {
+      "id": "grp-add-t-78e01fe2",
+      "type": "command",
+      "prompt": "A cyclic group with 27 members has the generator $`a`$. Which exponent from 0 to 26 belongs to $`a^{2} a^{6}`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 27."
+    },
+    {
+      "id": "grp-add-c-9e39b2cf",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 18 members has the generator $`a`$. Which exponent from 0 to 17 belongs to $`a^{16} a^{15}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`31`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 18."
+    },
+    {
+      "id": "grp-add-c-3c712c80",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 25 members has the generator $`a`$. Which exponent from 0 to 24 belongs to $`a^{13} a^{18}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 25."
+    },
+    {
+      "id": "grp-add-c-daa8a631",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 29 members has the generator $`a`$. Which exponent from 0 to 28 belongs to $`a^{27} a^{16}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 29."
+    },
+    {
+      "id": "grp-add-c-78e01fe2",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group with 27 members has the generator $`a`$. Which exponent from 0 to 26 belongs to $`a^{2} a^{6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add the exponents, and leave out every 27."
+    },
+    {
+      "id": "grp-pair-t-9e39b330",
+      "type": "command",
+      "prompt": "What's the order of (2, 1) in $`Z_3 \\times Z_2`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 3 and 2. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-pair-t-3c712ce1",
+      "type": "command",
+      "prompt": "What's the order of (1, 4) in $`Z_{10} \\times Z_7`$?",
+      "shell": "answer>",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 10 and 7. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-pair-t-daa8a692",
+      "type": "command",
+      "prompt": "What's the order of (1, 10) in $`Z_5 \\times Z_{12}`$?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 5 and 6. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-pair-t-78e02043",
+      "type": "command",
+      "prompt": "What's the order of (1, 8) in $`Z_5 \\times Z_{10}`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 5 and 5. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-pair-c-9e39b330",
+      "type": "multiple-choice",
+      "prompt": "What's the order of (2, 1) in $`Z_3 \\times Z_2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 3 and 2. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-pair-c-3c712ce1",
+      "type": "multiple-choice",
+      "prompt": "What's the order of (1, 4) in $`Z_{10} \\times Z_7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`71`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`70`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 10 and 7. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-pair-c-daa8a692",
+      "type": "multiple-choice",
+      "prompt": "What's the order of (1, 10) in $`Z_5 \\times Z_{12}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 5 and 6. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-pair-c-78e02043",
+      "type": "multiple-choice",
+      "prompt": "What's the order of (1, 8) in $`Z_5 \\times Z_{10}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The orders of the parts are 5 and 5. It's the smallest number that both divide."
+    },
+    {
+      "id": "grp-sum-t-9e39b391",
+      "type": "command",
+      "prompt": "What's (4, 4) and (3, 4) together in $`Z_5 \\times Z_5`$?",
+      "shell": "answer>",
+      "accept": [
+        "(2, 3)"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`4 + 3`$ is 2 on the first one, and $`4 + 4`$ is 3 on the second one."
+    },
+    {
+      "id": "grp-sum-t-3c712d42",
+      "type": "command",
+      "prompt": "What's (2, 5) and (4, 7) together in $`Z_7 \\times Z_{11}`$?",
+      "shell": "answer>",
+      "accept": [
+        "(6, 1)"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`2 + 4`$ is 6 on the first one, and $`5 + 7`$ is 1 on the second one."
+    },
+    {
+      "id": "grp-sum-t-daa8a6f3",
+      "type": "command",
+      "prompt": "What's (1, 1) and (2, 5) together in $`Z_6 \\times Z_7`$?",
+      "shell": "answer>",
+      "accept": [
+        "(3, 6)"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`1 + 2`$ is 3 on the first one, and $`1 + 5`$ is 6 on the second one."
+    },
+    {
+      "id": "grp-sum-t-78e020a4",
+      "type": "command",
+      "prompt": "What's (3, 3) and (2, 1) together in $`Z_6 \\times Z_5`$?",
+      "shell": "answer>",
+      "accept": [
+        "(5, 4)"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`3 + 2`$ is 5 on the first one, and $`3 + 1`$ is 4 on the second one."
+    },
+    {
+      "id": "grp-sum-c-9e39b391",
+      "type": "multiple-choice",
+      "prompt": "What's (4, 4) and (3, 4) together in $`Z_5 \\times Z_5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(2, 3)"
+        },
+        {
+          "id": "B",
+          "text": "(2, 4)"
+        },
+        {
+          "id": "C",
+          "text": "(7, 8)"
+        },
+        {
+          "id": "D",
+          "text": "(3, 3)"
+        }
+      ],
+      "answer": "A",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`4 + 3`$ is 2 on the first one, and $`4 + 4`$ is 3 on the second one."
+    },
+    {
+      "id": "grp-sum-c-3c712d42",
+      "type": "multiple-choice",
+      "prompt": "What's (2, 5) and (4, 7) together in $`Z_7 \\times Z_{11}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(6, 1)"
+        },
+        {
+          "id": "B",
+          "text": "(6, 12)"
+        },
+        {
+          "id": "C",
+          "text": "(1, 2)"
+        },
+        {
+          "id": "D",
+          "text": "(6, 2)"
+        }
+      ],
+      "answer": "A",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`2 + 4`$ is 6 on the first one, and $`5 + 7`$ is 1 on the second one."
+    },
+    {
+      "id": "grp-sum-c-daa8a6f3",
+      "type": "multiple-choice",
+      "prompt": "What's (1, 1) and (2, 5) together in $`Z_6 \\times Z_7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(3, 6)"
+        },
+        {
+          "id": "B",
+          "text": "(2, 5)"
+        },
+        {
+          "id": "C",
+          "text": "(4, 6)"
+        },
+        {
+          "id": "D",
+          "text": "(3, 0)"
+        }
+      ],
+      "answer": "A",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`1 + 2`$ is 3 on the first one, and $`1 + 5`$ is 6 on the second one."
+    },
+    {
+      "id": "grp-sum-c-78e020a4",
+      "type": "multiple-choice",
+      "prompt": "What's (3, 3) and (2, 1) together in $`Z_6 \\times Z_5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(5, 0)"
+        },
+        {
+          "id": "B",
+          "text": "(4, 5)"
+        },
+        {
+          "id": "C",
+          "text": "(5, 4)"
+        },
+        {
+          "id": "D",
+          "text": "(0, 3)"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Add on each clock by itself. $`3 + 2`$ is 5 on the first one, and $`3 + 1`$ is 4 on the second one."
+    },
+    {
+      "id": "grp-one-c-9e39b3f2",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same as one large clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_4 \\times Z_{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_{10} \\times Z_5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_{12} \\times Z_9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_4 \\times Z_7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Two clocks are one if their sizes share no factor."
+    },
+    {
+      "id": "grp-one-c-3c712da3",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same as one large clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_9 \\times Z_6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_4 \\times Z_2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_{11} \\times Z_9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_8 \\times Z_2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Two clocks are one if their sizes share no factor."
+    },
+    {
+      "id": "grp-one-c-daa8a754",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same as one large clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_9 \\times Z_9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_6 \\times Z_{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_{10} \\times Z_{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_3 \\times Z_{11}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Two clocks are one if their sizes share no factor."
+    },
+    {
+      "id": "grp-one-c-78e02105",
+      "type": "multiple-choice",
+      "prompt": "Which of these is the same as one large clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_8 \\times Z_2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_7 \\times Z_4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_6 \\times Z_3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_6 \\times Z_6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "Two clocks are one if their sizes share no factor."
+    },
+    {
+      "id": "grp-largest-t-9e39b453",
+      "type": "command",
+      "prompt": "What's the largest order that a pair in $`Z_2 \\times Z_5`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 2 and 5 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-largest-t-3c712e04",
+      "type": "command",
+      "prompt": "What's the largest order that a pair in $`Z_4 \\times Z_2`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 4 and 2 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-largest-t-daa8a7b5",
+      "type": "command",
+      "prompt": "What's the largest order that a pair in $`Z_3 \\times Z_{20}`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 3 and 20 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-largest-t-78e02166",
+      "type": "command",
+      "prompt": "What's the largest order that a pair in $`Z_3 \\times Z_{15}`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 3 and 15 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-largest-c-9e39b453",
+      "type": "multiple-choice",
+      "prompt": "What's the largest order that a pair in $`Z_2 \\times Z_5`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 2 and 5 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-largest-c-3c712e04",
+      "type": "multiple-choice",
+      "prompt": "What's the largest order that a pair in $`Z_4 \\times Z_2`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 4 and 2 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-largest-c-daa8a7b5",
+      "type": "multiple-choice",
+      "prompt": "What's the largest order that a pair in $`Z_3 \\times Z_{20}`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 3 and 20 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-largest-c-78e02166",
+      "type": "multiple-choice",
+      "prompt": "What's the largest order that a pair in $`Z_3 \\times Z_{15}`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "It's the smallest number that 3 and 15 divide. (1, 1) has it."
+    },
+    {
+      "id": "grp-twos-t-9e39b4b4",
+      "type": "command",
+      "prompt": "How many members of $`Z_2 \\times Z_8 \\times Z_3`$ have the order 2?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "2 of the clocks have an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-twos-t-3c712e65",
+      "type": "command",
+      "prompt": "How many members of $`Z_5 \\times Z_5 \\times Z_2`$ have the order 2?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "1 of the clocks has an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-twos-t-daa8a816",
+      "type": "command",
+      "prompt": "How many members of $`Z_2 \\times Z_3 \\times Z_3`$ have the order 2?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "1 of the clocks has an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-twos-t-78e021c7",
+      "type": "command",
+      "prompt": "How many members of $`Z_2 \\times Z_4 \\times Z_7`$ have the order 2?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "2 of the clocks have an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-twos-c-9e39b4b4",
+      "type": "multiple-choice",
+      "prompt": "How many members of $`Z_2 \\times Z_8 \\times Z_3`$ have the order 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "2 of the clocks have an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-twos-c-3c712e65",
+      "type": "multiple-choice",
+      "prompt": "How many members of $`Z_5 \\times Z_5 \\times Z_2`$ have the order 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "1 of the clocks has an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-twos-c-daa8a816",
+      "type": "multiple-choice",
+      "prompt": "How many members of $`Z_2 \\times Z_3 \\times Z_3`$ have the order 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "1 of the clocks has an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-twos-c-78e021c7",
+      "type": "multiple-choice",
+      "prompt": "How many members of $`Z_2 \\times Z_4 \\times Z_7`$ have the order 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "2 of the clocks have an even size, and there, 0 or the half works. Leave out the case that every part is 0."
+    },
+    {
+      "id": "grp-kinds-t-9e39b515",
+      "type": "command",
+      "prompt": "How many different commutative groups with 20 members are there? $`20 = 2^2 \\cdot 5`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 2 ways for the 2 and in 1 way for the 5."
+    },
+    {
+      "id": "grp-kinds-t-3c712ec6",
+      "type": "command",
+      "prompt": "How many different commutative groups with 28 members are there? $`28 = 2^2 \\cdot 7`$",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 2 ways for the 2 and in 1 way for the 7."
+    },
+    {
+      "id": "grp-kinds-t-daa8a877",
+      "type": "command",
+      "prompt": "How many different commutative groups with 72 members are there? $`72 = 2^3 \\cdot 3^2`$",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 3 ways for the 2 and in 2 ways for the 3."
+    },
+    {
+      "id": "grp-kinds-t-78e02228",
+      "type": "command",
+      "prompt": "How many different commutative groups with 54 members are there? $`54 = 2 \\cdot 3^3`$",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 1 way for the 2 and in 3 ways for the 3."
+    },
+    {
+      "id": "grp-kinds-c-9e39b515",
+      "type": "multiple-choice",
+      "prompt": "How many different commutative groups with 20 members are there? $`20 = 2^2 \\cdot 5`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 2 ways for the 2 and in 1 way for the 5."
+    },
+    {
+      "id": "grp-kinds-c-3c712ec6",
+      "type": "multiple-choice",
+      "prompt": "How many different commutative groups with 28 members are there? $`28 = 2^2 \\cdot 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 2 ways for the 2 and in 1 way for the 7."
+    },
+    {
+      "id": "grp-kinds-c-daa8a877",
+      "type": "multiple-choice",
+      "prompt": "How many different commutative groups with 72 members are there? $`72 = 2^3 \\cdot 3^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 3 ways for the 2 and in 2 ways for the 3."
+    },
+    {
+      "id": "grp-kinds-c-78e02228",
+      "type": "multiple-choice",
+      "prompt": "How many different commutative groups with 54 members are there? $`54 = 2 \\cdot 3^3`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Split each exponent into a sum. That works in 1 way for the 2 and in 3 ways for the 3."
+    },
+    {
+      "id": "grp-same-c-9e39b576",
+      "type": "multiple-choice",
+      "prompt": "Which group is the same as $`Z_4 \\times Z_9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_2 \\times Z_{18}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_{36}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_6 \\times Z_6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_3 \\times Z_{12}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Cut every clock into powers of primes. Only the same pieces make the same group."
+    },
+    {
+      "id": "grp-same-c-3c712f27",
+      "type": "multiple-choice",
+      "prompt": "Which group is the same as $`Z_8 \\times Z_6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_3 \\times Z_{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_4 \\times Z_{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_{48}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_2 \\times Z_{24}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Cut every clock into powers of primes. Only the same pieces make the same group."
+    },
+    {
+      "id": "grp-same-c-daa8a8d8",
+      "type": "multiple-choice",
+      "prompt": "Which group is the same as $`Z_5 \\times Z_8`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_4 \\times Z_{10}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_{40}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_2 \\times Z_{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_2 \\times Z_2 \\times Z_{10}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Cut every clock into powers of primes. Only the same pieces make the same group."
+    },
+    {
+      "id": "grp-same-c-78e02289",
+      "type": "multiple-choice",
+      "prompt": "Which group is the same as $`Z_3 \\times Z_{20}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_2 \\times Z_{30}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_6 \\times Z_{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_{60}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_2 \\times Z_2 \\times Z_{15}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "Cut every clock into powers of primes. Only the same pieces make the same group."
+    },
+    {
+      "id": "angle-letter-t-9e39b5d7",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 15 = 5x - 7`$",
       "shell": "answer>",
       "accept": [
         "x = 22"
@@ -232442,51 +239130,51 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 3x - 61`$. Add $`61`$ to both sides: $`66 = 3x`$. So $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`15 = x - 7`$. Add $`7`$ to both sides: $`22 = x`$. So $`x = 22`$."
     },
     {
-      "id": "angle-letter-t-3c711f3d",
+      "id": "angle-letter-t-3c712f88",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 92) + (4x + 18) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 11 = 6x - 34`$",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "x = 15"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 110 = 180`$. Subtract $`110`$ from both sides: $`5x = 70`$. Then divide by $`5`$: $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`11 = 3x - 34`$. Add $`34`$ to both sides: $`45 = 3x`$. So $`x = 15`$."
     },
     {
-      "id": "angle-letter-t-daa898ee",
+      "id": "angle-letter-t-daa8a939",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 90) + (3x + 14) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 108) + (3x + 8) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 19"
+        "x = 16"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
+      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
     },
     {
-      "id": "angle-letter-t-78e0129f",
+      "id": "angle-letter-t-78e022ea",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 8x - 38`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 11) = 180`$",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "x = 17"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = 4x - 38`$. Add $`38`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+      "explanation": "Add like terms: $`4x + 112 = 180`$. Subtract $`112`$ from both sides: $`4x = 68`$. Then divide by $`4`$: $`x = 17`$."
     },
     {
-      "id": "angle-letter-c-9e39a58c",
+      "id": "angle-letter-c-9e39b5d7",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 5 = 5x - 61`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 15 = 5x - 7`$",
       "choices": [
         {
           "id": "A",
@@ -232494,57 +239182,84 @@
         },
         {
           "id": "B",
-          "text": "$`x = 23`$"
+          "text": "$`x = 37`$"
         },
         {
           "id": "C",
-          "text": "$`x = 21`$"
+          "text": "$`x = 8`$"
         },
         {
           "id": "D",
-          "text": "$`x = 27`$"
+          "text": "$`x = \\frac{172}{9}`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`5 = 3x - 61`$. Add $`61`$ to both sides: $`66 = 3x`$. So $`x = 22`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`15 = x - 7`$. Add $`7`$ to both sides: $`22 = x`$. So $`x = 22`$."
     },
     {
-      "id": "angle-letter-c-3c711f3d",
+      "id": "angle-letter-c-3c712f88",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 92) + (4x + 18) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 11 = 6x - 34`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 14`$"
+          "text": "$`x = 15`$"
         },
         {
           "id": "B",
-          "text": "$`x = 36`$"
+          "text": "$`x = -\\frac{23}{3}`$"
         },
         {
           "id": "C",
-          "text": "$`x = -4`$"
+          "text": "$`x = 26`$"
         },
         {
           "id": "D",
-          "text": "$`x = 32`$"
+          "text": "$`x = \\frac{203}{9}`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 110 = 180`$. Subtract $`110`$ from both sides: $`5x = 70`$. Then divide by $`5`$: $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`11 = 3x - 34`$. Add $`34`$ to both sides: $`45 = 3x`$. So $`x = 15`$."
     },
     {
-      "id": "angle-letter-c-daa898ee",
+      "id": "angle-letter-c-daa8a939",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 90) + (3x + 14) = 180`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 108) + (3x + 8) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 45`$"
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 116 = 180`$. Subtract $`116`$ from both sides: $`4x = 64`$. Then divide by $`4`$: $`x = 16`$."
+    },
+    {
+      "id": "angle-letter-c-78e022ea",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 101) + (3x + 11) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{11}{2}`$"
         },
         {
           "id": "B",
@@ -232552,44 +239267,17 @@
         },
         {
           "id": "C",
-          "text": "$`x = 18`$"
+          "text": "$`x = 17`$"
         },
         {
           "id": "D",
-          "text": "$`x = 33`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`4x + 104 = 180`$. Subtract $`104`$ from both sides: $`4x = 76`$. Then divide by $`4`$: $`x = 19`$."
-    },
-    {
-      "id": "angle-letter-c-78e0129f",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 2 = 8x - 38`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 12`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = -9`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 10`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 18`$"
+          "text": "$`x = 45`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`2 = 4x - 38`$. Add $`38`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+      "explanation": "Add like terms: $`4x + 112 = 180`$. Subtract $`112`$ from both sides: $`4x = 68`$. Then divide by $`4`$: $`x = 17`$."
     }
   ],
   "runs": [

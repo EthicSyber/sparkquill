@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "abstract-algebra-quiz",
+  "title": "Abstract algebra: lesson quiz",
+  "description": "One short quiz per written lesson of the Abstract algebra track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "abstract-algebra"
+  ],
+  "questions": [
+    {
+      "id": "ab00-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a symmetry of a shape?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A line that cuts it into two equal halves"
+        },
+        {
+          "id": "B",
+          "text": "A way to put it back into its own outline"
+        },
+        {
+          "id": "C",
+          "text": "A second shape that looks the same"
+        },
+        {
+          "id": "D",
+          "text": "A way to make it larger without bending it"
+        }
+      ],
+      "answer": "B",
+      "category": "AB0: Back in its place",
+      "explanation": "If nobody can tell that something happened, it was a symmetry."
+    },
+    {
+      "id": "ab00-q2",
+      "type": "multiple-choice",
+      "prompt": "How many symmetries does a triangle with three equal sides have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "D",
+      "category": "AB0: Back in its place",
+      "explanation": "Three turns and three flips. Corner 1 has 3 places, and its neighbor has 2 sides."
+    },
+    {
+      "id": "ab00-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the turn by 0° count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's needed to make the number even"
+        },
+        {
+          "id": "B",
+          "text": "It changes the front into the back"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't count, only real moves do"
+        },
+        {
+          "id": "D",
+          "text": "The shape is in its outline afterwards"
+        }
+      ],
+      "answer": "D",
+      "category": "AB0: Back in its place",
+      "explanation": "Doing nothing is a symmetry of every shape."
+    },
+    {
+      "id": "ab00-q4",
+      "type": "multiple-choice",
+      "prompt": "Which letter has only one symmetry?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "F"
+        },
+        {
+          "id": "B",
+          "text": "S"
+        },
+        {
+          "id": "C",
+          "text": "H"
+        },
+        {
+          "id": "D",
+          "text": "A"
+        }
+      ],
+      "answer": "A",
+      "category": "AB0: Back in its place",
+      "explanation": "S has a half turn, A has a flip, and H has both."
+    },
+    {
+      "id": "ab01-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the list $`[2, 3, 1]`$ say about place 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What's there goes to place 3"
+        },
+        {
+          "id": "B",
+          "text": "It gets what was at place 2"
+        },
+        {
+          "id": "C",
+          "text": "Nothing happens to it"
+        },
+        {
+          "id": "D",
+          "text": "What's there goes to place 2"
+        }
+      ],
+      "answer": "D",
+      "category": "AB1: One after the other",
+      "explanation": "The first number of the list says where the thing at place 1 goes."
+    },
+    {
+      "id": "ab01-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you get from two symmetries of a triangle in a row?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A new move that isn't on the list"
+        },
+        {
+          "id": "B",
+          "text": "Always a turn"
+        },
+        {
+          "id": "C",
+          "text": "Another one of the six symmetries"
+        },
+        {
+          "id": "D",
+          "text": "Always doing nothing"
+        }
+      ],
+      "answer": "C",
+      "category": "AB1: One after the other",
+      "explanation": "After both, the triangle is back in its outline."
+    },
+    {
+      "id": "ab01-q3",
+      "type": "multiple-choice",
+      "prompt": "$`t`$ is a turn and $`f`$ is a flip. What does $`ft`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First the flip, then the turn"
+        },
+        {
+          "id": "B",
+          "text": "Both at the same time"
+        },
+        {
+          "id": "C",
+          "text": "The flip, $`t`$ times"
+        },
+        {
+          "id": "D",
+          "text": "First the turn, then the flip"
+        }
+      ],
+      "answer": "D",
+      "category": "AB1: One after the other",
+      "explanation": "As with functions, the one on the right is done first."
+    },
+    {
+      "id": "ab01-q4",
+      "type": "multiple-choice",
+      "prompt": "Two different flips of a triangle, one after the other, make what?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A flip"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the triangle"
+        },
+        {
+          "id": "D",
+          "text": "A turn"
+        }
+      ],
+      "answer": "D",
+      "category": "AB1: One after the other",
+      "explanation": "The triangle lies on its front side again."
+    },
+    {
+      "id": "ab02-q1",
+      "type": "multiple-choice",
+      "prompt": "How many symmetries does a square have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "D",
+      "category": "AB2: Eight moves of a square",
+      "explanation": "4 turns and 4 flips."
+    },
+    {
+      "id": "ab02-q2",
+      "type": "multiple-choice",
+      "prompt": "Which moves are enough to make all the others of a square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two different flips through the middles of sides"
+        },
+        {
+          "id": "B",
+          "text": "A half turn and one flip"
+        },
+        {
+          "id": "C",
+          "text": "A quarter turn and one flip"
+        },
+        {
+          "id": "D",
+          "text": "Only the quarter turn"
+        }
+      ],
+      "answer": "C",
+      "category": "AB2: Eight moves of a square",
+      "explanation": "With $`q`$ and $`f`$, you get $`e, q, q^2, q^3`$ and the same four after a flip."
+    },
+    {
+      "id": "ab02-q3",
+      "type": "multiple-choice",
+      "prompt": "What happens to a quarter turn when it jumps over a flip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes its direction"
+        },
+        {
+          "id": "B",
+          "text": "It gets twice as large"
+        },
+        {
+          "id": "C",
+          "text": "It disappears"
+        },
+        {
+          "id": "D",
+          "text": "It stays as it is"
+        }
+      ],
+      "answer": "A",
+      "category": "AB2: Eight moves of a square",
+      "explanation": "$`fq = q^3 f`$, and $`q^3`$ is a quarter turn to the other side."
+    },
+    {
+      "id": "ab02-q4",
+      "type": "multiple-choice",
+      "prompt": "You paint one corner of a square red. How many of the moves keep the picture as it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "C",
+      "category": "AB2: Eight moves of a square",
+      "explanation": "Nothing, and the flip through the red corner."
+    },
+    {
+      "id": "ab03-q1",
+      "type": "multiple-choice",
+      "prompt": "Which list is a permutation of four things?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`[4, 2, 1, 2]`$"
+        },
+        {
+          "id": "B",
+          "text": "$`[0, 1, 2, 3]`$"
+        },
+        {
+          "id": "C",
+          "text": "$`[1, 3, 5, 2]`$"
+        },
+        {
+          "id": "D",
+          "text": "$`[4, 2, 1, 3]`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB3: Mix it up",
+      "explanation": "Every number from 1 to 4 has to be there exactly once."
+    },
+    {
+      "id": "ab03-q2",
+      "type": "multiple-choice",
+      "prompt": "How many permutations of 4 things are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "16"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "24"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "C",
+      "category": "AB3: Mix it up",
+      "explanation": "$`4! = 4 \\cdot 3 \\cdot 2 \\cdot 1`$"
+    },
+    {
+      "id": "ab03-q3",
+      "type": "multiple-choice",
+      "prompt": "The square has 8 symmetries, but there are 24 permutations of its corners. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The other 16 are counted twice"
+        },
+        {
+          "id": "B",
+          "text": "A square has more corners than you see"
+        },
+        {
+          "id": "C",
+          "text": "The flips were forgotten"
+        },
+        {
+          "id": "D",
+          "text": "Most of them would tear the square apart"
+        }
+      ],
+      "answer": "D",
+      "category": "AB3: Mix it up",
+      "explanation": "Neighbors have to stay neighbors."
+    },
+    {
+      "id": "ab03-q4",
+      "type": "multiple-choice",
+      "prompt": "What can you always do with three permutations in a row?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Do them in any order"
+        },
+        {
+          "id": "B",
+          "text": "Leave out the middle one"
+        },
+        {
+          "id": "C",
+          "text": "Put the brackets where you like"
+        },
+        {
+          "id": "D",
+          "text": "Swap the first and the last one"
+        }
+      ],
+      "answer": "C",
+      "category": "AB3: Mix it up",
+      "explanation": "One thing goes through all three, and brackets don't change its way."
+    },
+    {
+      "id": "ab04-q1",
+      "type": "multiple-choice",
+      "prompt": "What does (2 5 4) do with the thing at place 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes to place 5"
+        },
+        {
+          "id": "B",
+          "text": "It stays at place 4"
+        },
+        {
+          "id": "C",
+          "text": "It goes to place 2"
+        },
+        {
+          "id": "D",
+          "text": "It goes to place 1"
+        }
+      ],
+      "answer": "C",
+      "category": "AB4: Follow the loops",
+      "explanation": "The last number of a loop goes back to the first one."
+    },
+    {
+      "id": "ab04-q2",
+      "type": "multiple-choice",
+      "prompt": "Which loop is the same as (1 2 3)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(2 3 1)"
+        },
+        {
+          "id": "B",
+          "text": "(1 3 2)"
+        },
+        {
+          "id": "C",
+          "text": "(3 2 1)"
+        },
+        {
+          "id": "D",
+          "text": "(2 1 3)"
+        }
+      ],
+      "answer": "A",
+      "category": "AB4: Follow the loops",
+      "explanation": "It only matters who comes after whom."
+    },
+    {
+      "id": "ab04-q3",
+      "type": "multiple-choice",
+      "prompt": "What are the loops of $`[2, 1, 3, 5, 4]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 3)(4 5)"
+        },
+        {
+          "id": "B",
+          "text": "(1 2)(3 5 4)"
+        },
+        {
+          "id": "C",
+          "text": "(1 2)(4 5)"
+        },
+        {
+          "id": "D",
+          "text": "(2 1 3 5 4)"
+        }
+      ],
+      "answer": "C",
+      "category": "AB4: Follow the loops",
+      "explanation": "1 and 2 change places, so do 4 and 5, and 3 stays."
+    },
+    {
+      "id": "ab04-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the order of two loops not matter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When they're equally long"
+        },
+        {
+          "id": "B",
+          "text": "When they have no member in common"
+        },
+        {
+          "id": "C",
+          "text": "When both have an odd length"
+        },
+        {
+          "id": "D",
+          "text": "It always matters"
+        }
+      ],
+      "answer": "B",
+      "category": "AB4: Follow the loops",
+      "explanation": "Then they never touch the same thing."
+    },
+    {
+      "id": "ab05-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the order of a permutation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How often you do it until everything is back for the first time"
+        },
+        {
+          "id": "B",
+          "text": "How many things it moves"
+        },
+        {
+          "id": "C",
+          "text": "How many loops it has"
+        },
+        {
+          "id": "D",
+          "text": "How many swaps it takes"
+        }
+      ],
+      "answer": "A",
+      "category": "AB5: Home again",
+      "explanation": "It's the least common multiple of the lengths of the loops."
+    },
+    {
+      "id": "ab05-q2",
+      "type": "multiple-choice",
+      "prompt": "A permutation has a loop of 4 and a loop of 6. What's its order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "24"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "C",
+      "category": "AB5: Home again",
+      "explanation": "12 is the smallest number that both 4 and 6 divide."
+    },
+    {
+      "id": "ab05-q3",
+      "type": "multiple-choice",
+      "prompt": "What's (1 2 3 4 5) done 101 times?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same as doing nothing"
+        },
+        {
+          "id": "B",
+          "text": "The way back"
+        },
+        {
+          "id": "C",
+          "text": "The same as doing it once"
+        },
+        {
+          "id": "D",
+          "text": "A loop of a different length"
+        }
+      ],
+      "answer": "C",
+      "category": "AB5: Home again",
+      "explanation": "After 100 times, it's home, because 5 divides 100."
+    },
+    {
+      "id": "ab05-q4",
+      "type": "multiple-choice",
+      "prompt": "How many perfect shuffles bring 52 cards back into order, with the top card staying on top?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "52"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "26"
+        },
+        {
+          "id": "D",
+          "text": "51"
+        }
+      ],
+      "answer": "B",
+      "category": "AB5: Home again",
+      "explanation": "$`2^8 = 256`$ leaves the rest 1, divided by 51."
+    },
+    {
+      "id": "ab06-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you undo a loop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Double it"
+        },
+        {
+          "id": "B",
+          "text": "Leave out its first number"
+        },
+        {
+          "id": "C",
+          "text": "Read it backward"
+        },
+        {
+          "id": "D",
+          "text": "Write every number one place on"
+        }
+      ],
+      "answer": "C",
+      "category": "AB6: The way back",
+      "explanation": "All arrows are turned around."
+    },
+    {
+      "id": "ab06-q2",
+      "type": "multiple-choice",
+      "prompt": "You did $`a`$ first and then $`b`$. How do you undo both?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First undo $`a`$, then undo $`b`$"
+        },
+        {
+          "id": "B",
+          "text": "Do $`a`$ and $`b`$ again"
+        },
+        {
+          "id": "C",
+          "text": "First undo $`b`$, then undo $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "Undo only $`b`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB6: The way back",
+      "explanation": "Socks and shoes: the shoes come off first."
+    },
+    {
+      "id": "ab06-q3",
+      "type": "multiple-choice",
+      "prompt": "$`p`$ has the order 6. Which power is the way back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p^5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`p^6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`p^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`p^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB6: The way back",
+      "explanation": "$`p^5 p = p^6 = e`$"
+    },
+    {
+      "id": "ab06-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you solve $`xa = b`$ for $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = a^{-1} b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = a b^{-1}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = b a`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = b a^{-1}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB6: The way back",
+      "explanation": "Undo $`a`$ on the right of both sides."
+    },
+    {
+      "id": "ab07-q1",
+      "type": "multiple-choice",
+      "prompt": "How many swaps does a loop of 5 take at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "D",
+      "category": "AB7: Even or odd",
+      "explanation": "One less than its length."
+    },
+    {
+      "id": "ab07-q2",
+      "type": "multiple-choice",
+      "prompt": "Is a loop with four members even or odd?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Even"
+        },
+        {
+          "id": "B",
+          "text": "Neither"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the numbers"
+        },
+        {
+          "id": "D",
+          "text": "Odd"
+        }
+      ],
+      "answer": "D",
+      "category": "AB7: Even or odd",
+      "explanation": "It takes 3 swaps."
+    },
+    {
+      "id": "ab07-q3",
+      "type": "multiple-choice",
+      "prompt": "What does one swap do to the number of loops?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It never changes it"
+        },
+        {
+          "id": "B",
+          "text": "It doubles it"
+        },
+        {
+          "id": "C",
+          "text": "It always makes it smaller"
+        },
+        {
+          "id": "D",
+          "text": "It changes it by exactly 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AB7: Even or odd",
+      "explanation": "Either a loop falls apart, or two become one."
+    },
+    {
+      "id": "ab07-q4",
+      "type": "multiple-choice",
+      "prompt": "An odd permutation after an odd one is what?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Odd"
+        },
+        {
+          "id": "B",
+          "text": "Neither of the two"
+        },
+        {
+          "id": "C",
+          "text": "Even"
+        },
+        {
+          "id": "D",
+          "text": "Sometimes even and sometimes odd"
+        }
+      ],
+      "answer": "C",
+      "category": "AB7: Even or odd",
+      "explanation": "The numbers of swaps add up, and two odd numbers make an even one."
+    },
+    {
+      "id": "ab08-q1",
+      "type": "multiple-choice",
+      "prompt": "What is each move of a sliding puzzle, if the gap counts as a tile?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A loop of three"
+        },
+        {
+          "id": "B",
+          "text": "A turn"
+        },
+        {
+          "id": "C",
+          "text": "A flip"
+        },
+        {
+          "id": "D",
+          "text": "One swap"
+        }
+      ],
+      "answer": "D",
+      "category": "AB8: The puzzle that can't be solved",
+      "explanation": "The gap changes places with its neighbor."
+    },
+    {
+      "id": "ab08-q2",
+      "type": "multiple-choice",
+      "prompt": "The gap leaves its corner and comes back to it. What do you know about the number of moves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's odd"
+        },
+        {
+          "id": "B",
+          "text": "It's even"
+        },
+        {
+          "id": "C",
+          "text": "It's a multiple of 15"
+        },
+        {
+          "id": "D",
+          "text": "Nothing at all"
+        }
+      ],
+      "answer": "B",
+      "category": "AB8: The puzzle that can't be solved",
+      "explanation": "It went left as often as right, and up as often as down."
+    },
+    {
+      "id": "ab08-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't you solve the 15 puzzle if only 14 and 15 are swapped?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It would take more than a million moves"
+        },
+        {
+          "id": "B",
+          "text": "The tiles 14 and 15 can't reach the last row"
+        },
+        {
+          "id": "C",
+          "text": "One swap is odd, but the number of moves is even"
+        },
+        {
+          "id": "D",
+          "text": "Nobody has found the right moves yet"
+        }
+      ],
+      "answer": "C",
+      "category": "AB8: The puzzle that can't be solved",
+      "explanation": "An even number of swaps never makes an odd permutation."
+    },
+    {
+      "id": "ab08-q4",
+      "type": "multiple-choice",
+      "prompt": "You throw the tiles into the frame without looking. How likely is it that the puzzle can be solved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One half"
+        },
+        {
+          "id": "B",
+          "text": "One in 15"
+        },
+        {
+          "id": "C",
+          "text": "One in 16"
+        },
+        {
+          "id": "D",
+          "text": "Certain"
+        }
+      ],
+      "answer": "A",
+      "category": "AB8: The puzzle that can't be solved",
+      "explanation": "Exactly half of all positions can be reached."
+    },
+    {
+      "id": "ab09-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these isn't one of the four rules of a group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The order doesn't matter"
+        },
+        {
+          "id": "B",
+          "text": "The result is always in the set"
+        },
+        {
+          "id": "C",
+          "text": "Something does nothing"
+        },
+        {
+          "id": "D",
+          "text": "Everything can be undone"
+        }
+      ],
+      "answer": "A",
+      "category": "AB9: Four rules",
+      "explanation": "If the order doesn't matter either, it's a commutative group."
+    },
+    {
+      "id": "ab09-q2",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the numbers 0, 1, 2 and so on a group with $`+`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing does nothing"
+        },
+        {
+          "id": "B",
+          "text": "3 can't be undone"
+        },
+        {
+          "id": "C",
+          "text": "The brackets matter"
+        },
+        {
+          "id": "D",
+          "text": "$`2 + 2`$ isn't in the set"
+        }
+      ],
+      "answer": "B",
+      "category": "AB9: Four rules",
+      "explanation": "You'd need $`-3`$, and it isn't in the set."
+    },
+    {
+      "id": "ab09-q3",
+      "type": "multiple-choice",
+      "prompt": "Which rule is broken for the whole numbers with minus?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The result is in the set"
+        },
+        {
+          "id": "B",
+          "text": "Brackets don't matter"
+        },
+        {
+          "id": "C",
+          "text": "None, it's a group"
+        },
+        {
+          "id": "D",
+          "text": "Two numbers have a difference"
+        }
+      ],
+      "answer": "B",
+      "category": "AB9: Four rules",
+      "explanation": "$`(5 - 3) - 1 = 1`$, but $`5 - (3 - 1) = 3`$."
+    },
+    {
+      "id": "ab09-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the point of proving something from the four rules alone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's true for numbers only"
+        },
+        {
+          "id": "B",
+          "text": "It's true for every group at once"
+        },
+        {
+          "id": "C",
+          "text": "The proof gets longer and safer"
+        },
+        {
+          "id": "D",
+          "text": "You don't need any examples to understand it"
+        }
+      ],
+      "answer": "B",
+      "category": "AB9: Four rules",
+      "explanation": "Also for groups that nobody has found yet."
+    },
+    {
+      "id": "ab10-q1",
+      "type": "multiple-choice",
+      "prompt": "How often does each member come up in a row of a group's table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most twice"
+        },
+        {
+          "id": "B",
+          "text": "As often as the group has members"
+        },
+        {
+          "id": "C",
+          "text": "At least once, sometimes more often"
+        },
+        {
+          "id": "D",
+          "text": "Exactly once"
+        }
+      ],
+      "answer": "D",
+      "category": "AB10: The whole table",
+      "explanation": "If $`ab = ac`$, you can cancel $`a`$, and $`b = c`$."
+    },
+    {
+      "id": "ab10-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the way back of $`a`$ in the table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look for $`a`$ in the row of $`e`$"
+        },
+        {
+          "id": "B",
+          "text": "Look at the diagonal"
+        },
+        {
+          "id": "C",
+          "text": "Look at the last column"
+        },
+        {
+          "id": "D",
+          "text": "Look for $`e`$ in the row of $`a`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB10: The whole table",
+      "explanation": "The column where $`e`$ stands belongs to the member that undoes $`a`$."
+    },
+    {
+      "id": "ab10-q3",
+      "type": "multiple-choice",
+      "prompt": "How can you see that a group is commutative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All entries on the diagonal are $`e`$"
+        },
+        {
+          "id": "B",
+          "text": "The first row and the last row are equal"
+        },
+        {
+          "id": "C",
+          "text": "The table is its own mirror image along the diagonal"
+        },
+        {
+          "id": "D",
+          "text": "Every row has the same order"
+        }
+      ],
+      "answer": "C",
+      "category": "AB10: The whole table",
+      "explanation": "Then $`ab`$ and $`ba`$ are always the same entry."
+    },
+    {
+      "id": "ab10-q4",
+      "type": "multiple-choice",
+      "prompt": "How many different groups with 4 members are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "24"
+        }
+      ],
+      "answer": "A",
+      "category": "AB10: The whole table",
+      "explanation": "The turns of a square, and the moves of a rectangle."
+    },
+    {
+      "id": "ab11-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`9 + 5`$ on the clock with 12 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "14"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "A",
+      "category": "AB11: Round the clock",
+      "explanation": "14 is too far, so you take away 12."
+    },
+    {
+      "id": "ab11-q2",
+      "type": "multiple-choice",
+      "prompt": "How often do you go 8 on until you're back at 0, on the clock with 12 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8 times"
+        },
+        {
+          "id": "B",
+          "text": "3 times"
+        },
+        {
+          "id": "C",
+          "text": "12 times"
+        },
+        {
+          "id": "D",
+          "text": "4 times"
+        }
+      ],
+      "answer": "B",
+      "category": "AB11: Round the clock",
+      "explanation": "0, 8, 4 and back to 0. They share 4, and $`\\frac{12}{4} = 3`$."
+    },
+    {
+      "id": "ab11-q3",
+      "type": "multiple-choice",
+      "prompt": "When does a step reach every number on a clock with $`n`$ numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it's a prime number"
+        },
+        {
+          "id": "B",
+          "text": "When it's odd"
+        },
+        {
+          "id": "C",
+          "text": "When it divides $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "When it shares no factor with $`n`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB11: Round the clock",
+      "explanation": "Then its order is $`n`$."
+    },
+    {
+      "id": "ab11-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does going up by fifths take you through all 12 notes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7 is more than half of 12"
+        },
+        {
+          "id": "B",
+          "text": "A piano has 7 octaves"
+        },
+        {
+          "id": "C",
+          "text": "7 and 12 share no factor"
+        },
+        {
+          "id": "D",
+          "text": "5 and 7 make 12"
+        }
+      ],
+      "answer": "C",
+      "category": "AB11: Round the clock",
+      "explanation": "A fifth is 7 notes wide, so it's a generator of the clock with 12 notes."
+    },
+    {
+      "id": "ab12-q1",
+      "type": "multiple-choice",
+      "prompt": "Which numbers are in $`U_{10}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, 3, 7 and 9"
+        },
+        {
+          "id": "B",
+          "text": "All numbers from 1 to 9"
+        },
+        {
+          "id": "C",
+          "text": "2, 4, 6 and 8"
+        },
+        {
+          "id": "D",
+          "text": "1, 2, 5 and 10"
+        }
+      ],
+      "answer": "A",
+      "category": "AB12: Clocks that multiply",
+      "explanation": "They share no factor with 10, so they can be undone."
+    },
+    {
+      "id": "ab12-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't 2 in $`U_{10}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No multiple of 2 ends in 1"
+        },
+        {
+          "id": "B",
+          "text": "2 is too small"
+        },
+        {
+          "id": "C",
+          "text": "2 is a prime number"
+        },
+        {
+          "id": "D",
+          "text": "$`2 \\cdot 5`$ isn't on the clock"
+        }
+      ],
+      "answer": "A",
+      "category": "AB12: Clocks that multiply",
+      "explanation": "So nothing undoes it."
+    },
+    {
+      "id": "ab12-q3",
+      "type": "multiple-choice",
+      "prompt": "The powers of 3 end in 3, 9, 7, 1, and then it starts over. What's the last digit of $`3^{41}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "C",
+      "category": "AB12: Clocks that multiply",
+      "explanation": "40 is a multiple of 4, so one more step leads to 3."
+    },
+    {
+      "id": "ab12-q4",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`U_{13}`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "13"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "category": "AB12: Clocks that multiply",
+      "explanation": "13 is prime, so only 0 has to go."
+    },
+    {
+      "id": "ab13-q1",
+      "type": "multiple-choice",
+      "prompt": "When is a group cyclic?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When its members stand in a circle"
+        },
+        {
+          "id": "B",
+          "text": "When its size is a prime number"
+        },
+        {
+          "id": "C",
+          "text": "When every member undoes itself"
+        },
+        {
+          "id": "D",
+          "text": "When a single member makes all the others"
+        }
+      ],
+      "answer": "D",
+      "category": "AB13: One makes them all",
+      "explanation": "That member is called a generator."
+    },
+    {
+      "id": "ab13-q2",
+      "type": "multiple-choice",
+      "prompt": "What's every cyclic group with $`n`$ members, apart from the names?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The moves of a polygon with $`n`$ corners"
+        },
+        {
+          "id": "B",
+          "text": "The clock with $`n`$ numbers"
+        },
+        {
+          "id": "C",
+          "text": "All permutations of $`n`$ things"
+        },
+        {
+          "id": "D",
+          "text": "$`U_n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB13: One makes them all",
+      "explanation": "Multiplying two powers of $`a`$ means adding their exponents."
+    },
+    {
+      "id": "ab13-q3",
+      "type": "multiple-choice",
+      "prompt": "How can you see that $`U_8`$ isn't cyclic?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nobody in it has the order 4"
+        },
+        {
+          "id": "B",
+          "text": "It isn't commutative"
+        },
+        {
+          "id": "C",
+          "text": "8 isn't prime"
+        },
+        {
+          "id": "D",
+          "text": "It has an even number of members"
+        }
+      ],
+      "answer": "A",
+      "category": "AB13: One makes them all",
+      "explanation": "All four members undo themselves, so the largest order is 2."
+    },
+    {
+      "id": "ab13-q4",
+      "type": "multiple-choice",
+      "prompt": "A cyclic group is always what?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Commutative"
+        },
+        {
+          "id": "B",
+          "text": "Infinite"
+        },
+        {
+          "id": "C",
+          "text": "A group of prime size"
+        },
+        {
+          "id": "D",
+          "text": "A group of numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "AB13: One makes them all",
+      "explanation": "$`a^i a^j`$ and $`a^j a^i`$ are both $`a^{i + j}`$."
+    },
+    {
+      "id": "ab14-q1",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`Z_3 \\times Z_4`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "D",
+      "category": "AB14: Clocks side by side",
+      "explanation": "Each of the 3 numbers goes with each of the 4."
+    },
+    {
+      "id": "ab14-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the order of a pair?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of both orders"
+        },
+        {
+          "id": "B",
+          "text": "The larger one of both orders"
+        },
+        {
+          "id": "C",
+          "text": "The least common multiple of both orders"
+        },
+        {
+          "id": "D",
+          "text": "The product of both orders, always"
+        }
+      ],
+      "answer": "C",
+      "category": "AB14: Clocks side by side",
+      "explanation": "The pair is home when both parts are home."
+    },
+    {
+      "id": "ab14-q3",
+      "type": "multiple-choice",
+      "prompt": "When are two clocks side by side the same as one large clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When their sizes share no factor"
+        },
+        {
+          "id": "B",
+          "text": "When both have the same size"
+        },
+        {
+          "id": "C",
+          "text": "When both sizes are even"
+        },
+        {
+          "id": "D",
+          "text": "Always"
+        }
+      ],
+      "answer": "A",
+      "category": "AB14: Clocks side by side",
+      "explanation": "Only then can a pair have the order $`m \\cdot n`$."
+    },
+    {
+      "id": "ab14-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one is the clock with 12 numbers, taken apart?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_2 \\times Z_6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_2 \\times Z_2 \\times Z_3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_3 \\times Z_4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_{10} \\times Z_2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB14: Clocks side by side",
+      "explanation": "3 and 4 share no factor. The largest order of the others is less than 12."
+    },
+    {
+      "id": "ab15-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that two groups are isomorphic?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have equally many members"
+        },
+        {
+          "id": "B",
+          "text": "Their members have the same names"
+        },
+        {
+          "id": "C",
+          "text": "They have the same table, apart from the names"
+        },
+        {
+          "id": "D",
+          "text": "One of them is inside the other"
+        }
+      ],
+      "answer": "C",
+      "category": "AB15: Same group, other clothes",
+      "explanation": "Pair up the members, and products go with products."
+    },
+    {
+      "id": "ab15-q2",
+      "type": "multiple-choice",
+      "prompt": "Which difference shows that $`S_3`$ and $`Z_6`$ aren't the same group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have a different number of members"
+        },
+        {
+          "id": "B",
+          "text": "Only one of them is commutative"
+        },
+        {
+          "id": "C",
+          "text": "One has numbers and the other hasn't"
+        },
+        {
+          "id": "D",
+          "text": "Only one has a member that does nothing"
+        }
+      ],
+      "answer": "B",
+      "category": "AB15: Same group, other clothes",
+      "explanation": "Names don't count, but whether the order matters does."
+    },
+    {
+      "id": "ab15-q3",
+      "type": "multiple-choice",
+      "prompt": "Two groups have the same number of members. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same"
+        },
+        {
+          "id": "B",
+          "text": "Both are commutative"
+        },
+        {
+          "id": "C",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "D",
+          "text": "Both are cyclic"
+        }
+      ],
+      "answer": "C",
+      "category": "AB15: Same group, other clothes",
+      "explanation": "$`Z_4`$ and $`Z_2 \\times Z_2`$ both have 4 members, and they're different."
+    },
+    {
+      "id": "ab15-q4",
+      "type": "multiple-choice",
+      "prompt": "How many commutative groups with 8 members are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "B",
+      "category": "AB15: Same group, other clothes",
+      "explanation": "You can split the exponent 3 into 3, 2 + 1 or 1 + 1 + 1."
+    }
+  ]
+}

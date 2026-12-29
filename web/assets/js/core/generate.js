@@ -19211,6 +19211,535 @@ function motWhich(rng) {
   return { prompt, right: STEP_NAMES[i], wrong: STEP_NAMES.filter((_, k) => k !== i), why: STEP_REASONS[i] };
 }
 
+const PHI = '\\varphi';
+const movedBy = (n) => `${n < 0 ? '-' : '+'} ${abs(n)}`;
+const firstN = (n) => Array.from({ length: n }, (_, i) => i + 1);
+/** First q, then p. */
+const thenOf = (p, q) => q.map((k) => p[k - 1]);
+const turnedBack = (p) => firstN(p.length).map((k) => p.indexOf(k) + 1);
+const endFirst = (p) => [...p].reverse();
+
+/** The loops with more than one member, each from its smallest one. */
+function loopsOf(p) {
+  const out = [];
+  for (const start of firstN(p.length)) {
+    const c = [start];
+    for (let k = p[start - 1]; k !== start; k = p[k - 1]) c.push(k);
+    if (c.length > 1 && start === Math.min(...c)) out.push(c);
+  }
+  return out;
+}
+
+const inLoop = (c, between = ' ') => `(${c.join(between)})`;
+const saidLoops = (p) =>
+  loopsOf(p)
+    .map((c) => inLoop(c))
+    .join('');
+
+/** A permutation of n things that moves at least so many of them. */
+function aMix(rng, n, least = 2) {
+  for (;;) {
+    const p = rng.shuffled(firstN(n));
+    if (p.filter((k, i) => k !== i + 1).length >= least) return p;
+  }
+}
+
+const loopSizes = (p) => loopsOf(p).map((c) => c.length);
+const swapsOf = (p) => loopSizes(p).reduce((a, n) => a + n - 1, 0);
+const asList = (p) => `[${p.join(', ')}]`;
+
+/** A question with a permutation as its answer, written as a list. */
+function rowIs(ask, right, wrong, why) {
+  const [a, b, ...more] = right;
+  const near = [[b, a, ...more], [...right.slice(1), a], [right.at(-1), ...right.slice(0, -1)], [...right.slice(0, -2), right.at(-1), right.at(-2)]]; // prettier-ignore
+  const said = asList(right);
+  return {
+    prompt: ask,
+    right: f(said),
+    accept: [said],
+    match: 'math',
+    wrong: without(wrong.map(asList), said).map(f),
+    more: near.map((p) => f(asList(p))),
+    why,
+  };
+}
+
+/** The same with loops. Each one can start anywhere, and their order doesn't matter. */
+function loopsIs(ask, right, wrong, why) {
+  const loops = loopsOf(right);
+  const said = saidLoops(right);
+  const starts = (c) => c.map((_, i) => inLoop([...c.slice(i), ...c.slice(0, i)]));
+  let ways = [''];
+  for (const c of loops) ways = ways.flatMap((w) => starts(c).map((l) => w + l));
+  ways.push(...ways.slice(0, 4).map((w) => w.replaceAll(' ', ', ')));
+  if (loops.length === 2) ways.push(...starts(loops[1]).map((l) => l + inLoop(loops[0])));
+  const all = firstN(right.length);
+  const near = [
+    thenOf(right, [2, 1, ...all.slice(2)]),
+    thenOf([...all.slice(0, -2), all.at(-1), all.at(-2)], right),
+    thenOf(right, [3, 1, 2, ...all.slice(3)]),
+    thenOf([1, 3, 2, ...all.slice(3)], right),
+  ];
+  const told = (ps) => ps.map(saidLoops);
+  return {
+    prompt: ask,
+    right: said,
+    accept: [...new Set([said, ...ways])].slice(0, 20),
+    wrong: without(told(wrong), said).filter(Boolean),
+    more: told(near).filter(Boolean),
+    why,
+  };
+}
+
+/** A question with a whole number as its answer, also below zero. */
+const numIs = (ask, right, wrong, why) => ({
+  prompt: ask,
+  right: f(String(right)),
+  accept: [String(right)],
+  match: 'math',
+  wrong: without(wrong, right).map((w) => f(String(w))),
+  more: [1, -1, 2, -2, 3].map((k) => f(String(right + k))),
+  why,
+});
+
+const orderOn = (k, n) => n / gcd(k, n);
+
+function powerOrder(a, n) {
+  let k = 1;
+  for (let x = a % n; x !== 1; x = (x * a) % n) k += 1;
+  return k;
+}
+
+const coprimeTo = (n) => firstN(n - 1).filter((k) => gcd(k, n) === 1);
+const sideBySide = (ns) => ns.map((n) => (n > 9 ? `Z_{${n}}` : `Z_${n}`)).join(' \\times ');
+const namedGroup = (letter, n) => f(n > 9 ? `${letter}_{${n}}` : `${letter}_${n}`);
+const places = (n) => `${n} place${n === 1 ? '' : 's'}`;
+
+function grpCorners(rng) {
+  const n = rng.int(3, 40);
+  const ask = `How many symmetries does a regular polygon with ${n} corners have? Turns and flips both count.`;
+  return restIs(ask, 2 * n, [n, n * n, 2 * n + 2, n + 2, 4 * n], `${n} turns and ${n} flips.`);
+}
+
+function grpBack(rng) {
+  const n = rng.int(3, 40);
+  const ask = `A regular polygon has ${2 * n} symmetries. How many corners does it have?`;
+  return restIs(ask, n, [2 * n, 4 * n, n + 1, n - 1, 2 * n - 2], 'Half of them are turns, one for each corner.');
+}
+
+function grpAngle(rng) {
+  const n = rng.pick([5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36]);
+  const ask = `By how many degrees is the smallest turn that puts a regular polygon with ${n} corners back into its outline?`;
+  return restIs(ask, 360 / n, [quotient(180, n), 180 - 360 / n, 720 / n, n, 90], f(over(360, n)));
+}
+
+function grpTurns(rng) {
+  const [n, k] = [rng.int(3, 12), rng.int(20, 200)];
+  const ask = `${f('t')} is the smallest turn of a regular polygon with ${n} corners. Which exponent from 0 to ${n - 1} has the same effect as ${f(`t^{${k}}`)}?`;
+  const wrong = [quotient(k, n), (k + 1) % n, (k - 1) % n, n - (k % n), k % (n + 1)];
+  return restIs(ask, k % n, wrong, `${f(`${k} = ${n} ${DOT} ${quotient(k, n)} + ${k % n}`)}, and ${n} turns do nothing.`);
+}
+
+function grpJump(rng) {
+  const n = rng.int(4, 15);
+  const k = rng.int(1, n - 1);
+  const ask = `In ${namedGroup('D', n)}, ${f('t')} is the smallest turn and ${f('f')} is a flip. Which exponent ${f('m')} from 0 to ${n - 1} fits ${f(`f t^{${k}} = t^m f`)}?`;
+  return restIs(
+    ask,
+    n - k,
+    [k, n - k + 1, n - k - 1, (2 * k) % n, 1],
+    `When a turn jumps over a flip, it changes its direction: ${f(`${n} - ${k} = ${n - k}`)}.`,
+  );
+}
+
+function grpFrom(rng) {
+  const p = aMix(rng, rng.int(5, 7), 4);
+  const k = rng.int(1, p.length);
+  const i = p.indexOf(k) + 1;
+  const ask = `A permutation is written as ${f(asList(p))}. From which place does something come to place ${k}?`;
+  return restIs(ask, i, [p[k - 1], k, (i % p.length) + 1, p.length + 1 - i], `The ${k} is number ${i} in the list.`);
+}
+
+function grpThen(rng) {
+  const [p, q] = [aMix(rng, 4), aMix(rng, 4)];
+  const r = thenOf(q, p);
+  const ask = `First ${f(asList(p))}, then ${f(asList(q))}. What's the result?`;
+  return rowIs(ask, r, [thenOf(p, q), turnedBack(r), p, q], `Follow each number. 1 goes to ${p[0]} and on to ${r[0]}.`);
+}
+
+function grpProduct(rng) {
+  const [a, b] = [aMix(rng, 3), aMix(rng, 3)];
+  const r = thenOf(a, b);
+  const ask = `${f('a')} is ${f(asList(a))}, and ${f('b')} is ${f(asList(b))}. What's ${f('ab')}?`;
+  return rowIs(ask, r, [thenOf(b, a), turnedBack(r), a, b], `The right one is first. 1 goes to ${b[0]} and on to ${r[0]}.`);
+}
+
+function grpUndo(rng) {
+  const p = aMix(rng, rng.int(4, 5), 3);
+  const b = turnedBack(p);
+  const wrong = [p, endFirst(p), thenOf(p, p), p.map((k) => p.length + 1 - k)];
+  return rowIs(`Which permutation undoes ${f(asList(p))}?`, b, wrong, `Place 1 gets what's at place ${b[0]}, so 1 has to go back to ${b[0]}.`);
+}
+
+function grpTwice(rng) {
+  const p = aMix(rng, 5, 3);
+  const r = thenOf(p, p);
+  return rowIs(`What's ${f(asList(p))}, done twice?`, r, [turnedBack(p), p, thenOf(p, r), endFirst(p)], `1 goes to ${p[0]} and on to ${r[0]}, and so on.`);
+}
+
+function grpAlone(rng) {
+  const n = rng.int(4, 9);
+  const m = rng.int(Math.max(1, n - 6), n - 2);
+  const right = factorial(n - m);
+  const ask =
+    m > 1 ? `How many permutations of ${n} things leave the first ${m} of them alone?` : `How many permutations of ${n} things leave the first one alone?`;
+  const wrong = [factorial(n - m + 1), (n - m) ** 2, right + 1, factorial(n - m - 1), n * m];
+  return restIs(ask, right, wrong, `The other ${n - m} can go anywhere: ${f(`${n - m}! = ${right}`)}.`);
+}
+
+function grpLoops(rng) {
+  const p = aMix(rng, 5, 3);
+  const [first] = loopsOf(p);
+  const why = `Follow ${first[0]}: it goes to ${first.slice(1).join(', then to ')}, and back to ${first[0]}.`;
+  return loopsIs(`What are the loops of ${f(asList(p))}?`, p, [turnedBack(p), thenOf(p, p), endFirst(p)], why);
+}
+
+function grpList(rng) {
+  const p = aMix(rng, 5, 3);
+  const [[a, b]] = loopsOf(p);
+  const ask = `Write the permutation ${saidLoops(p)} of 5 things as a list.`;
+  return rowIs(ask, p, [turnedBack(p), thenOf(p, p), endFirst(p)], `${a} goes to ${b}, so ${b} is at place ${a} of the list, and so on.`);
+}
+
+function grpBoth(rng) {
+  const [a, b, c, d] = rng.shuffled([1, 2, 3, 4]);
+  const [x, y] = rng.pick([[a, b], [b, d], [a, d], [c, d]]); // prettier-ignore
+  const [p, q] = [firstN(4), firstN(4)];
+  [p[a - 1], p[b - 1], p[c - 1]] = [b, c, a];
+  [q[x - 1], q[y - 1]] = [y, x];
+  const r = thenOf(q, p);
+  const [[start]] = loopsOf(r);
+  const [on, end] = [p[start - 1], r[start - 1]];
+  const why = on !== start && on !== end ? `${start} goes to ${on} and on to ${end}.` : `Follow each number through both. ${start} ends at ${end}.`;
+  return loopsIs(`First ${saidLoops(p)}, then ${saidLoops(q)}. Write the result with loops.`, r, [thenOf(p, q), turnedBack(r), p], why);
+}
+
+function grpReverse(rng) {
+  const n = rng.int(4, 5);
+  const c = rng.shuffled(firstN(n));
+  const p = [];
+  c.forEach((k, i) => {
+    p[k - 1] = c[(i + 1) % n];
+  });
+  const b = turnedBack(p);
+  const wrong = n > 4 ? [p, thenOf(p, p), thenOf(b, b)] : [p, thenOf([2, 1, 3, 4], b), thenOf([1, 2, 4, 3], b)];
+  return loopsIs(`Which loop undoes ${inLoop(loopsOf(p)[0])}?`, b, wrong, 'Read it backward.');
+}
+
+function grpLengths(rng) {
+  const many = rng.int(2, 3);
+  const ns = upTo(many, () => rng.int(2, 10));
+  const right = lcm(...ns);
+  const words = `${ns.slice(0, -1).join(', ')} and ${ns.at(-1)}`;
+  const all = total(ns);
+  const wrong = [product(ns), all, Math.max(...ns), 2 * right, all - ns.length];
+  return restIs(`A permutation has loops with the lengths ${words}. What's its order?`, right, wrong, `It's the smallest number that ${words} divide.`);
+}
+
+function grpOrder(rng) {
+  const p = aMix(rng, 6, 4);
+  const sizes = loopSizes(p);
+  const right = lcm(...sizes);
+  return restIs(
+    `What's the order of ${f(asList(p))}?`,
+    right,
+    [product(sizes), total(sizes), Math.max(...sizes), 2 * right, 6],
+    `The loops are ${saidLoops(p)}.`,
+  );
+}
+
+function grpHundred(rng) {
+  const [n, many] = [rng.int(3, 6), rng.int(20, 200)];
+  const c = rng.shuffled(firstN(n));
+  const i = rng.int(0, n - 1);
+  const [right, left] = [c[(i + many) % n], many % n];
+  const ask = `The loop ${inLoop(c)} is done ${many} times. To which place does the thing at place ${c[i]} go?`;
+  const why = left
+    ? `${f(`${many} = ${n} ${DOT} ${quotient(many, n)} + ${left}`)}, so it goes ${places(left)} on.`
+    : `${n} divides ${many}, so everything is home.`;
+  return restIs(ask, right, without(c, right), why);
+}
+
+function grpCards(rng) {
+  const n = 2 * rng.int(3, 20);
+  const right = powerOrder(2, n - 1);
+  const ask = `In a perfect shuffle of ${n} cards, the card at the place ${f('k')} goes to the rest of ${f('2k')} divided by ${n - 1}, counted from 0, and the last card stays. How many shuffles bring all cards back?`;
+  const why = `${f(`2^{${right}}`)} is the first power of 2 that leaves the rest 1, divided by ${n - 1}.`;
+  return restIs(ask, right, [powerOrder(2, n + 1), n / 2, n - 1, n - 2, right + 2], why);
+}
+
+function grpSwaps(rng) {
+  const p = aMix(rng, rng.int(5, 7), 4);
+  const sizes = loopSizes(p);
+  const all = total(sizes);
+  const why = `Each loop takes one swap less than its length: ${f(sizes.map((k) => k - 1).join(' + '))}.`;
+  return restIs(`How many swaps does ${saidLoops(p)} take at least?`, swapsOf(p), [all, all + 1, sizes.length, Math.max(...sizes), product(sizes)], why);
+}
+
+function grpKind(rng) {
+  const odd = rng.int(0, 1);
+  const [found, others] = [[], []];
+  while (!found.length || others.length < 3) {
+    const p = aMix(rng, 5);
+    const goal = swapsOf(p) % 2 === odd ? found : others;
+    if (!goal.includes(saidLoops(p)) && goal.length < 3) goal.push(saidLoops(p));
+  }
+  const kind = odd ? 'odd' : 'even';
+  const why = `A loop takes one swap less than its length. Here, that's an ${kind} number of swaps in all.`;
+  return { prompt: `Which of these permutations is ${kind}?`, right: found[0], wrong: others, why };
+}
+
+function grpEven(rng) {
+  const [n, kind] = [rng.int(3, 7), rng.pick(['even', 'odd'])];
+  const right = factorial(n) / 2;
+  const ask = `How many of all permutations of ${n} things are ${kind}?`;
+  return restIs(ask, right, [2 * right, right + 1, right - 1, factorial(n - 1), 2 ** n], `Half of ${f(`${n}! = ${2 * right}`)}.`);
+}
+
+const tileRows = (t) =>
+  [0, 3, 6]
+    .map((i) =>
+      t
+        .slice(i, i + 3)
+        .map((k) => k || '_')
+        .join(' '),
+    )
+    .join(' / ');
+
+function slides(t) {
+  const gap = t.indexOf(0);
+  return (swapsOf(t.map((k) => k || 9)) + 4 - quotient(gap, 3) - (gap % 3)) % 2 === 0;
+}
+
+function grpTiles(rng) {
+  const [good, bad] = [[], []];
+  const done = '1 2 3 / 4 5 6 / 7 8 _';
+  while (!good.length || bad.length < 3) {
+    const t = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+    const many = rng.int(1, 3);
+    for (let n = 0; n < many; n += 1) {
+      const [i, j] = [rng.int(0, 8), rng.int(0, 8)];
+      [t[i], t[j]] = [t[j], t[i]];
+    }
+    const goal = slides(t) ? good : bad;
+    const said = tileRows(t);
+    if (!goal.includes(said) && said !== done && goal.length < 3) goal.push(said);
+  }
+  const ask =
+    'Only one of these sliding puzzles can be solved, so that the numbers are in order and the gap is at the end. Which one? The rows are written after each other, and _ is the gap.';
+  const why =
+    'Count the swaps that put everything in its place, with the gap as number 9, and the steps from the gap to its corner. Both have to be even, or both odd.';
+  return { prompt: ask, right: good[0], wrong: bad, why };
+}
+
+const oddRule = (c) => f(`a * b = a + b ${movedBy(-c)}`);
+
+function grpNeutral(rng) {
+  const c = nonzero(rng, -12, 12);
+  const ask = `In a group of whole numbers, ${oddRule(c)}. Which number does nothing?`;
+  return numIs(ask, c, [0, 1, -c, 2 * c, c + 1], f(`a + (${c}) ${movedBy(-c)} = a`));
+}
+
+function grpWay(rng) {
+  const [c, x] = [nonzero(rng, -9, 9), rng.int(1, 20)];
+  const ask = `In a group of whole numbers, ${oddRule(c)}. The number that does nothing is ${f(String(c))}. What undoes ${x}?`;
+  return numIs(ask, 2 * c - x, [-x, c - x, x, 2 * c + x, c - x + 1], f(`${x} + (${2 * c - x}) ${movedBy(-c)} = ${c}`));
+}
+
+function grpSolve(rng) {
+  const [c, a, x] = [nonzero(rng, -9, 9), rng.int(1, 20), rng.int(-12, 20)];
+  const b = a + x - c;
+  const ask = `In a group of whole numbers, ${oddRule(c)}. What's ${f('x')}, if ${f(`${a} * x = ${b}`)}?`;
+  return numIs(ask, x, [b - a, b - a - c, -x || 0, b + a, b], f(`${a} + x ${movedBy(-c)} = ${b}`));
+}
+
+const GROUP_RULES = ["The result isn't always in the set", 'The brackets matter', 'Nothing in the set does nothing', "Something can't be undone"];
+const NOT_GROUPS = [
+  ['the odd numbers with $`+`$', 0, '$`1 + 3 = 4`$ is even.'],
+  ['the whole numbers with $`-`$', 1, '$`(5 - 3) - 1 = 1`$, but $`5 - (3 - 1) = 3`$.'],
+  ['the numbers 1, 2, 3 and so on with $`+`$', 2, "It would have to be 0, and 0 isn't there."],
+  ['the numbers 0, 1, 2 and so on with $`+`$', 3, '3 would need $`-3`$.'],
+  ['the whole numbers with $`\\cdot`$', 3, '2 would need $`\\frac{1}{2}`$.'],
+  ['the numbers from 0 to 9 with $`+`$', 0, '$`5 + 6 = 11`$ is too large.'],
+  ['the three flips of a triangle, one after the other', 0, 'Two flips make a turn.'],
+  ['the even numbers with $`\\cdot`$', 2, 'It would have to be 1, and 1 is odd.'],
+  ['the numbers from 0 to 5, multiplied on the clock with 6 numbers', 3, 'No multiple of 2 is 1 there.'],
+  ['the fractions with $`\\cdot`$', 3, "0 times anything is 0, so there's no way back to 1."],
+  ['the positive fractions with $`:`$', 1, '$`(8 : 4) : 2 = 1`$, but $`8 : (4 : 2) = 4`$.'],
+  ['the numbers 1, 2, 3, 4 and 5, multiplied on the clock with 6 numbers', 0, '$`2 \\cdot 3`$ is 0 there.'],
+];
+
+function grpBroken(rng) {
+  const [what, rule, why] = rng.pick(NOT_GROUPS);
+  const ask = `Why aren't ${what} a group? Which rule breaks first, if you check them in the order of the lesson?`;
+  return { prompt: ask, right: GROUP_RULES[rule], wrong: without(GROUP_RULES, GROUP_RULES[rule]), why };
+}
+
+const sharedOrder = (k, n) => {
+  const g = gcd(k, n);
+  return g > 1 ? `${k} and ${n} share the factor ${g}. ${f(`${over(n, g)} = ${n / g}`)}` : `${k} and ${n} share no factor.`;
+};
+
+function grpClock(rng) {
+  const n = rng.int(6, 40);
+  const k = rng.int(2, n - 1);
+  const right = orderOn(k, n);
+  return restIs(`You add on the clock with ${n} numbers. What's the order of ${k}?`, right, [n, k, gcd(k, n), n - k, right + 1], sharedOrder(k, n));
+}
+
+function grpClockUndo(rng) {
+  const n = rng.int(8, 60);
+  const k = rng.int(1, n - 1);
+  return restIs(`You add on the clock with ${n} numbers. What undoes ${k}?`, n - k, [k, n - k + 1, n - k - 1, n + k, 1], f(`${k} + ${n - k} = ${n}`));
+}
+
+const coprimeWhy = (n, right) => `They're the ones that share no factor with ${n}: ${f(`${PHI}(${n}) = ${right}`)}.`;
+
+function grpReach(rng) {
+  const n = rng.int(5, 40);
+  const right = coprimeTo(n).length;
+  const ask = `How many numbers on the clock with ${n} numbers reach all the others, if you add them again and again?`;
+  return restIs(ask, right, [n - 1, quotient(n, 2), n, right + 2, right - 1], coprimeWhy(n, right));
+}
+
+function grpMembers(rng) {
+  const n = rng.int(5, 40);
+  const right = coprimeTo(n).length;
+  const ask = `How many members does ${namedGroup('U', n)} have, the numbers that can be undone when you multiply on the clock with ${n} numbers?`;
+  return restIs(ask, right, [n - 1, n, quotient(n, 2), right + 1, right - 1], coprimeWhy(n, right));
+}
+
+function grpInverse(rng) {
+  const n = rng.int(5, 24);
+  const a = rng.pick(coprimeTo(n).slice(1));
+  const right = firstN(n - 1).find((b) => (a * b) % n === 1);
+  const why = f(sameRest(`${a} ${DOT} ${right} = ${a * right}`, 1, n));
+  return restIs(`You multiply on the clock with ${n} numbers. What undoes ${a}?`, right, [n - a, n - right, a, 1, right + 1], why);
+}
+
+function grpPower(rng) {
+  const n = rng.int(5, 20);
+  const a = rng.pick(coprimeTo(n).slice(1));
+  const right = powerOrder(a, n);
+  const way = [a];
+  while (way.length < right) way.push((way.at(-1) * a) % n);
+  const ask = `What's the order of ${a} in ${namedGroup('U', n)}, if you multiply on the clock with ${n} numbers?`;
+  return restIs(ask, right, [coprimeTo(n).length, n - 1, right + 1, 2 * right, a], `The powers are ${way.join(', ')}.`);
+}
+
+function grpDigit(rng) {
+  const a = 10 * rng.int(0, 4) + rng.pick([3, 7]);
+  const k = rng.int(20, 400);
+  const right = (a % 10) ** (k % 4) % 10;
+  const why = `The last digits repeat after 4 steps, and ${k} leaves the rest ${k % 4}, divided by 4.`;
+  return restIs(`What's the last digit of ${f(`${a}^{${k}}`)}?`, right, without([1, 3, 7, 9], right), why);
+}
+
+function grpMember(rng) {
+  const n = rng.int(6, 40);
+  const k = rng.int(2, n - 1);
+  const right = orderOn(k, n);
+  const ask = `A cyclic group with ${n} members has the generator ${f('a')}. What's the order of ${f(`a^{${k}}`)}?`;
+  return restIs(ask, right, [k, n, gcd(k, n), n - k, right + 2], sharedOrder(k, n));
+}
+
+function grpAdd(rng) {
+  const n = rng.int(5, 30);
+  const [i, j] = [rng.int(2, n - 1), rng.int(2, n - 1)];
+  const ask = `A cyclic group with ${n} members has the generator ${f('a')}. Which exponent from 0 to ${n - 1} belongs to ${f(`a^{${i}} a^{${j}}`)}?`;
+  return restIs(ask, (i + j) % n, [(i * j) % n, i + j, abs(i - j), (i + j + 1) % n, n - 1], `Add the exponents, and leave out every ${n}.`);
+}
+
+function grpPair(rng) {
+  const [m, n] = [rng.int(2, 12), rng.int(2, 12)];
+  const [a, b] = [rng.int(1, m - 1), rng.int(1, n - 1)];
+  const [p, q] = [orderOn(a, m), orderOn(b, n)];
+  const right = lcm(p, q);
+  const why = `The orders of the parts are ${p} and ${q}. It's the smallest number that both divide.`;
+  return restIs(`What's the order of (${a}, ${b}) in ${f(sideBySide([m, n]))}?`, right, [p * q, p + q, m * n, Math.max(p, q), right + 1], why);
+}
+
+function grpSum(rng) {
+  const [m, n] = [rng.int(3, 12), rng.int(3, 12)];
+  const [a, c, b, d] = [rng.int(1, m - 1), rng.int(1, m - 1), rng.int(1, n - 1), rng.int(1, n - 1)];
+  const [r, s] = [(a + c) % m, (b + d) % n];
+  const said = `(${r}, ${s})`;
+  const wrong = [[a + c, b + d], [s, r], [(a + c) % n, (b + d) % m], [(r + 1) % m, s], [r, (s + 1) % n], [(a * c) % m, (b * d) % n]].map(([x, y]) => `(${x}, ${y})`); // prettier-ignore
+  const ask = `What's (${a}, ${b}) and (${c}, ${d}) together in ${f(sideBySide([m, n]))}?`;
+  const why = `Add on each clock by itself. ${f(`${a} + ${c}`)} is ${r} on the first one, and ${f(`${b} + ${d}`)} is ${s} on the second one.`;
+  return { prompt: ask, right: said, accept: [said], match: 'math', wrong: without(wrong, said), why };
+}
+
+function grpOne(rng) {
+  const [found, others] = [[], []];
+  while (!found.length || others.length < 3) {
+    const pair = [rng.int(2, 12), rng.int(2, 12)];
+    const goal = gcd(...pair) === 1 ? found : others;
+    if (!goal.includes(sideBySide(pair)) && goal.length < 3) goal.push(sideBySide(pair));
+  }
+  return {
+    prompt: 'Which of these is the same as one large clock?',
+    right: f(found[0]),
+    wrong: others.map(f),
+    why: 'Two clocks are one if their sizes share no factor.',
+  };
+}
+
+function grpLargest(rng) {
+  const [m, n] = [rng.int(2, 20), rng.int(2, 20)];
+  const right = lcm(m, n);
+  const ask = `What's the largest order that a pair in ${f(sideBySide([m, n]))} can have?`;
+  return restIs(ask, right, [m * n, m + n, Math.max(m, n), gcd(m, n), 2 * right], `It's the smallest number that ${m} and ${n} divide. (1, 1) has it.`);
+}
+
+function grpTwos(rng) {
+  const ns = upTo(3, () => rng.int(2, 9));
+  const even = ns.filter((n) => n % 2 === 0).length;
+  const right = 2 ** even - 1;
+  const none = 'No clock has an even size, so nothing but doing nothing is undone by itself.';
+  const why = !even
+    ? none
+    : `${even} of the clocks ${even === 1 ? 'has' : 'have'} an even size, and there, 0 or the half works. Leave out the case that every part is 0.`;
+  return restIs(`How many members of ${f(sideBySide(ns))} have the order 2?`, right, without([0, 1, 3, 7], right), why);
+}
+
+const SPLITS = [1, 1, 2, 3, 5, 7];
+
+function grpKinds(rng) {
+  const parts = [rng.pick([[2, 1], [2, 2], [2, 3], [2, 4], [2, 5]]), rng.pick([[3, 1], [3, 2], [5, 1], [5, 2], [3, 3], [7, 1]])]; // prettier-ignore
+  const [[p, a], [q, b]] = parts;
+  const [n, right] = [p ** a * q ** b, SPLITS[a] * SPLITS[b]];
+  const tex = parts.map(([x, k]) => (k > 1 ? `${x}^${k}` : x)).join(` ${DOT} `);
+  const ways = (k) => `${SPLITS[k]} way${SPLITS[k] === 1 ? '' : 's'}`;
+  const ask = `How many different commutative groups with ${n} members are there? ${f(`${n} = ${tex}`)}`;
+  const why = `Split each exponent into a sum. That works in ${ways(a)} for the ${p} and in ${ways(b)} for the ${q}.`;
+  return restIs(ask, right, [a * b, a + b, right + 1, SPLITS[a] + SPLITS[b], n], why);
+}
+
+// prettier-ignore
+const SAME_CLOCKS = [[[4, 6], [2, 12], [[24], [3, 8], [2, 2, 6]]], [[6, 10], [2, 30], [[60], [4, 15], [3, 20]]], [[9, 12], [3, 36], [[108], [4, 27], [6, 18]]], [[8, 6], [2, 24], [[48], [4, 12], [3, 16]]], [[9, 6], [3, 18], [[54], [2, 27], [3, 3, 6]]], [[10, 4], [2, 20], [[40], [5, 8], [2, 2, 10]]], [[5, 8], [40], [[2, 20], [4, 10], [2, 2, 10]]], [[4, 9], [36], [[6, 6], [3, 12], [2, 18]]], [[6, 15], [3, 30], [[90], [9, 10], [5, 18]]], [[14, 4], [2, 28], [[56], [7, 8], [2, 2, 14]]], [[12, 10], [2, 60], [[120], [2, 2, 30], [8, 15]]], [[3, 20], [60], [[2, 30], [6, 10], [2, 2, 15]]]];
+
+function grpSame(rng) {
+  let [one, two, others] = rng.pick(SAME_CLOCKS);
+  if (two.length > 1 && rng.int(0, 1)) [one, two] = [two, one];
+  return {
+    prompt: `Which group is the same as ${f(sideBySide(one))}?`,
+    right: f(sideBySide(two)),
+    wrong: others.map((w) => f(sideBySide(w))),
+    why: 'Cut every clock into powers of primes. Only the same pieces make the same group.',
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -20931,6 +21460,49 @@ export const KINDS = Object.freeze({
   'mot-chaos': kind('simulating-motion', 'Living things and heat', 'entry', motChaos),
   'mot-time': kind('simulating-motion', 'Living things and heat', 'intermediate', motTime),
   'mot-which': kind('simulating-motion', 'Living things and heat', 'entry', motWhich, false),
+  'grp-corners': kind('symmetry-and-groups', 'Symmetries and permutations', 'entry', grpCorners),
+  'grp-back': kind('symmetry-and-groups', 'Symmetries and permutations', 'entry', grpBack),
+  'grp-angle': kind('symmetry-and-groups', 'Symmetries and permutations', 'entry', grpAngle),
+  'grp-turns': kind('symmetry-and-groups', 'Symmetries and permutations', 'entry', grpTurns),
+  'grp-jump': kind('symmetry-and-groups', 'Symmetries and permutations', 'intermediate', grpJump),
+  'grp-from': kind('symmetry-and-groups', 'Symmetries and permutations', 'entry', grpFrom),
+  'grp-then': kind('symmetry-and-groups', 'Symmetries and permutations', 'intermediate', grpThen),
+  'grp-product': kind('symmetry-and-groups', 'Symmetries and permutations', 'intermediate', grpProduct),
+  'grp-undo': kind('symmetry-and-groups', 'Symmetries and permutations', 'intermediate', grpUndo),
+  'grp-twice': kind('symmetry-and-groups', 'Symmetries and permutations', 'intermediate', grpTwice),
+  'grp-alone': kind('symmetry-and-groups', 'Symmetries and permutations', 'entry', grpAlone),
+  'grp-loops': kind('symmetry-and-groups', 'Loops and swaps', 'entry', grpLoops),
+  'grp-list': kind('symmetry-and-groups', 'Loops and swaps', 'intermediate', grpList),
+  'grp-both': kind('symmetry-and-groups', 'Loops and swaps', 'advanced', grpBoth),
+  'grp-reverse': kind('symmetry-and-groups', 'Loops and swaps', 'entry', grpReverse),
+  'grp-lengths': kind('symmetry-and-groups', 'Loops and swaps', 'entry', grpLengths),
+  'grp-order': kind('symmetry-and-groups', 'Loops and swaps', 'intermediate', grpOrder),
+  'grp-hundred': kind('symmetry-and-groups', 'Loops and swaps', 'intermediate', grpHundred),
+  'grp-cards': kind('symmetry-and-groups', 'Loops and swaps', 'advanced', grpCards),
+  'grp-swaps': kind('symmetry-and-groups', 'Loops and swaps', 'entry', grpSwaps),
+  'grp-kind': kind('symmetry-and-groups', 'Loops and swaps', 'intermediate', grpKind, false),
+  'grp-even': kind('symmetry-and-groups', 'Loops and swaps', 'entry', grpEven),
+  'grp-tiles': kind('symmetry-and-groups', 'Loops and swaps', 'advanced', grpTiles, false),
+  'grp-neutral': kind('symmetry-and-groups', 'Rules of a group', 'intermediate', grpNeutral),
+  'grp-way': kind('symmetry-and-groups', 'Rules of a group', 'advanced', grpWay),
+  'grp-solve': kind('symmetry-and-groups', 'Rules of a group', 'advanced', grpSolve),
+  'grp-broken': kind('symmetry-and-groups', 'Rules of a group', 'entry', grpBroken, false),
+  'grp-clock': kind('symmetry-and-groups', 'Clocks', 'entry', grpClock),
+  'grp-clock-undo': kind('symmetry-and-groups', 'Clocks', 'entry', grpClockUndo),
+  'grp-reach': kind('symmetry-and-groups', 'Clocks', 'intermediate', grpReach),
+  'grp-members': kind('symmetry-and-groups', 'Clocks', 'entry', grpMembers),
+  'grp-inverse': kind('symmetry-and-groups', 'Clocks', 'intermediate', grpInverse),
+  'grp-power': kind('symmetry-and-groups', 'Clocks', 'intermediate', grpPower),
+  'grp-digit': kind('symmetry-and-groups', 'Clocks', 'intermediate', grpDigit),
+  'grp-member': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'intermediate', grpMember),
+  'grp-add': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'entry', grpAdd),
+  'grp-pair': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'intermediate', grpPair),
+  'grp-sum': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'entry', grpSum),
+  'grp-one': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'entry', grpOne, false),
+  'grp-largest': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'entry', grpLargest),
+  'grp-twos': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'advanced', grpTwos),
+  'grp-kinds': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'advanced', grpKinds),
+  'grp-same': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'advanced', grpSame, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

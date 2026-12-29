@@ -3610,6 +3610,141 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "symmetries",
+    "call": "symmetries(n)",
+    "topic": "Abstract algebra",
+    "about": "Every way to put a polygon with equal sides back into its place.",
+    "example": "symmetries(4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "mixup",
+    "call": "mixup([loop], [loop], ...)",
+    "topic": "Abstract algebra",
+    "about": "The permutation that some loops describe.",
+    "example": "mixup([1, 3, 2], [4, 5])",
+    "least": 1,
+    "most": 20
+  },
+  {
+    "name": "undo",
+    "call": "undo(permutation)",
+    "topic": "Abstract algebra",
+    "about": "The way back from a permutation.",
+    "example": "undo([2, 3, 1, 5, 4])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "home",
+    "call": "home(permutation)",
+    "topic": "Abstract algebra",
+    "about": "How often a permutation is repeated until everything is back.",
+    "example": "home([2, 3, 1, 5, 4])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "repeat",
+    "call": "repeat(permutation, n)",
+    "topic": "Abstract algebra",
+    "about": "A permutation done n times.",
+    "example": "repeat([2, 3, 1, 5, 4], 100)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "swaps",
+    "call": "swaps(permutation)",
+    "topic": "Abstract algebra",
+    "about": "A permutation as swaps of two, and whether it's even or odd.",
+    "example": "swaps([2, 3, 4, 1])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "riffle",
+    "call": "riffle(cards)",
+    "topic": "Abstract algebra",
+    "about": "How many perfect shuffles bring a deck back into order.",
+    "example": "riffle(52)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "fifteen",
+    "call": "fifteen([tiles])",
+    "topic": "Abstract algebra",
+    "about": "Whether a sliding puzzle can be solved. 0 is the gap.",
+    "example": "fifteen([1, 2, 3, 4, 5, 6, 8, 7, 0])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "optable",
+    "call": "optable(rule, a, b, set)",
+    "topic": "Abstract algebra",
+    "about": "The table of a rule for two members of a set.",
+    "example": "optable(mod(a + b, 4), a, b, {0, 1, 2, 3})",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "isgroup",
+    "call": "isgroup(rule, a, b, set)",
+    "topic": "Abstract algebra",
+    "about": "Whether a set with a rule is a group, and what's missing if it isn't.",
+    "example": "isgroup(mod(a*b, 5), a, b, {1, 2, 3, 4})",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "around",
+    "call": "around(k, n)",
+    "topic": "Abstract algebra",
+    "about": "Go k on again and again on a clock with n numbers.",
+    "example": "around(8, 12)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "generators",
+    "call": "generators(n)",
+    "topic": "Abstract algebra",
+    "about": "The numbers that reach everything on a clock with n numbers.",
+    "example": "generators(12)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "clockorders",
+    "call": "clockorders(n, m, ...)",
+    "topic": "Abstract algebra",
+    "about": "How many members of clocks side by side have which order.",
+    "example": "clockorders(4, 6)",
+    "least": 1,
+    "most": 5
+  },
+  {
+    "name": "samegroup",
+    "call": "samegroup([clocks], [clocks])",
+    "topic": "Abstract algebra",
+    "about": "Whether two rows of clocks are the same group.",
+    "example": "samegroup([4, 6], [2, 12])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "abelian",
+    "call": "abelian(n)",
+    "topic": "Abstract algebra",
+    "about": "Every commutative group with n members.",
+    "example": "abelian(72)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",

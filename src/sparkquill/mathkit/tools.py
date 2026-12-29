@@ -55,6 +55,7 @@ from . import stepping as mo
 from . import spans as sn
 from . import stretches as st
 from . import surfaces as sf
+from . import symmetry as gr
 from . import systems as sy
 from . import triangle as tri
 from . import trig as tr
@@ -2926,6 +2927,51 @@ def t_compose(p, q):
     return Answer([num(p[k - 1]) for k in q], note="The second one is done first.")
 
 
+def _mixed(work: Callable):
+    """A tool for a mix-up, maybe with a whole number after it. Lists of numbers are written as lists again."""
+    def tool(p, *more):
+        found, *rest = work(_perm(p), *map(_int, more))
+        if isinstance(found, list):
+            found = [[num(x) for x in v] if isinstance(v, list) else num(v) for v in found]
+        return Answer(found, *rest)
+    return tool
+
+
+def _ints(v) -> list[int]:
+    return [_int(x) for x in mx.vector(v)]
+
+
+def t_mixup(*loops):
+    found, *rest = gr.mixup([_ints(c) for c in loops])
+    return Answer([num(v) for v in found], *rest)
+
+
+def _with_rule(rule, x, y, members) -> tuple[list[str], Callable, dict]:
+    """The names of the members of a set, what a rule makes of two of them, and the values behind the names."""
+    if x[0] != "sym" or y[0] != "sym" or x == y:
+        raise MathSyntaxError("This needs two letters, such as a and b.")
+    items = _set(value_of(members)).items
+    back = {_key(v): v for v in items}
+
+    def work(i: int, j: int) -> str:
+        v = value_of(_put(_put(rule, x, tree(items[i])), y, tree(items[j])))
+        v = simplify(v) if isinstance(v, Expr) else v
+        back.setdefault(_key(v), v)
+        return _key(v)
+    return [_key(v) for v in items], work, back
+
+
+def t_optable(rule, x, y, members):
+    names, work, back = _with_rule(rule, x, y, members)
+    steps, note, table = gr.optable(names, work)
+    return Answer([[back[v] for v in row[1:]] for row in table["rows"]], steps, note, table)
+
+
+def t_isgroup(rule, x, y, members):
+    names, work, _ = _with_rule(rule, x, y, members)
+    return Answer(*gr.isgroup(names, work))
+
+
 def t_units(n):
     k = _int(n)
     if not 2 <= k <= 60:
@@ -3448,6 +3494,21 @@ TOOLS = (
     _t(9, "units(n)", "The multiplication group modulo n, with its table.", "units(8)", t_units, 1),
     _t(9, "cycles(permutation)", "A permutation as cycles, with its order.", "cycles([2, 3, 1, 5, 4])", t_cycles, 1),
     _t(9, "compose(p, q)", "Two permutations or sets of pairs after each other.", "compose([2, 1, 3], [1, 3, 2])", t_compose, 2),
+    _t(9, "symmetries(n)", "Every way to put a polygon with equal sides back into its place.", "symmetries(4)", _whole(gr.symmetries), 1),
+    _t(9, "mixup([loop], [loop], ...)", "The permutation that some loops describe.", "mixup([1, 3, 2], [4, 5])", t_mixup, 1, 20),
+    _t(9, "undo(permutation)", "The way back from a permutation.", "undo([2, 3, 1, 5, 4])", _mixed(gr.undo), 1),
+    _t(9, "home(permutation)", "How often a permutation is repeated until everything is back.", "home([2, 3, 1, 5, 4])", _mixed(gr.home), 1),
+    _t(9, "repeat(permutation, n)", "A permutation done n times.", "repeat([2, 3, 1, 5, 4], 100)", _mixed(gr.repeat), 2),
+    _t(9, "swaps(permutation)", "A permutation as swaps of two, and whether it's even or odd.", "swaps([2, 3, 4, 1])", _mixed(gr.swaps), 1),
+    _t(9, "riffle(cards)", "How many perfect shuffles bring a deck back into order.", "riffle(52)", _whole(gr.riffle), 1),
+    _t(9, "fifteen([tiles])", "Whether a sliding puzzle can be solved. 0 is the gap.", "fifteen([1, 2, 3, 4, 5, 6, 8, 7, 0])", lambda v: Answer(*gr.fifteen(_ints(v))), 1),
+    _t(9, "optable(rule, a, b, set)", "The table of a rule for two members of a set.", "optable(mod(a + b, 4), a, b, {0, 1, 2, 3})", t_optable, 4),
+    _t(9, "isgroup(rule, a, b, set)", "Whether a set with a rule is a group, and what's missing if it isn't.", "isgroup(mod(a*b, 5), a, b, {1, 2, 3, 4})", t_isgroup, 4),
+    _t(9, "around(k, n)", "Go k on again and again on a clock with n numbers.", "around(8, 12)", _whole(gr.around, "list"), 2),
+    _t(9, "generators(n)", "The numbers that reach everything on a clock with n numbers.", "generators(12)", _whole(gr.generators, "list"), 1),
+    _t(9, "clockorders(n, m, ...)", "How many members of clocks side by side have which order.", "clockorders(4, 6)", _fold(gr.clockorders), 1, 5),
+    _t(9, "samegroup([clocks], [clocks])", "Whether two rows of clocks are the same group.", "samegroup([4, 6], [2, 12])", lambda a, b: Answer(*gr.samegroup(_ints(a), _ints(b))), 2),
+    _t(9, "abelian(n)", "Every commutative group with n members.", "abelian(72)", _whole(gr.abelian), 1),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),
@@ -3579,7 +3640,7 @@ EQUATIONS = ("dsolve", "issolution", "euler", "rests", "heun", "midstep", "runge
 
 
 #: The tools that read a statement, with letters that are true or false or with a letter to try numbers for.
-LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists", "relate")
+LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists", "relate", "optable", "isgroup")
 
 
 def _call(t) -> Answer:

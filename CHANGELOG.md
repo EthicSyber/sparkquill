@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.87.0] - 2026-12-29
+
+### Added
+
+- **Abstract algebra**, a new track about the rules behind numbers, puzzles and codes, with unit 1: symmetry and groups. 16 lessons, AB0 to AB15: back in its place, one after the other, eight moves of a square, mix it up, follow the loops, home again, the way back, even or odd, the puzzle that can't be solved, four rules, the whole table, round the clock, clocks that multiply, one makes them all, clocks side by side, and same group, other clothes.
+- **Symmetry and groups**, a deck of 63 questions with typed answers, the lesson quiz of the new track with 64 questions, and 17 achievements.
+- **Endless symmetry and groups**: 43 kinds of questions with new numbers on every run, on the site and with `sparkquill generate symmetry-and-groups`.
+- **Fifteen math tools for symmetry and groups**: `symmetries` lists every move of a regular polygon, `mixup`, `undo`, `home`, `repeat` and `swaps` work with permutations and their loops, `riffle` counts perfect shuffles, `fifteen` says whether a sliding puzzle can be solved, `optable` and `isgroup` fill in the table of a set with a rule and test the rules of a group, `around`, `generators` and `clockorders` go round one or more clocks, `samegroup` compares two groups, and `abelian` lists every commutative group of a size.
+
 ## [2.86.0] - 2026-12-29
 
 ### Added
@@ -3245,7 +3254,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.86.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.87.0...HEAD
+[2.87.0]: https://github.com/EthicSyber/sparkquill/compare/v2.86.0...v2.87.0
 [2.86.0]: https://github.com/EthicSyber/sparkquill/compare/v2.85.0...v2.86.0
 [2.85.0]: https://github.com/EthicSyber/sparkquill/compare/v2.84.0...v2.85.0
 [2.84.0]: https://github.com/EthicSyber/sparkquill/compare/v2.83.0...v2.84.0

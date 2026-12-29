@@ -47,6 +47,7 @@ import * as sn from './spans.js';
 import * as mo from './stepping.js';
 import * as st from './stretches.js';
 import * as sf from './surfaces.js';
+import * as gr from './symmetry.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -2340,6 +2341,45 @@ function compose(a, b) {
   );
 }
 
+/** A tool for a mix-up, maybe with a whole number after it. Lists of numbers are written as lists again. */
+const mixed =
+  (work) =>
+  (p, ...more) => {
+    const [found, ...rest] = work(permutation(p), ...more.map((n) => int(n)));
+    const isList = Array.isArray(found) && found[0] !== 'word';
+    return explained([isList ? found.map((v) => (Array.isArray(v) ? v.map((x) => num(x)) : num(v))) : found, ...rest]);
+  };
+
+const wholes = (v) => mx.vector(v).map((x) => int(x));
+
+function mixup(...loops) {
+  const [found, ...rest] = gr.mixup(loops.map((c) => wholes(c).map(Number)));
+  return explained([found.map((v) => num(v)), ...rest]);
+}
+
+/** The names of the members of a set, what a rule makes of two of them, and the values behind the names. */
+function withRule(rule, x, y, members) {
+  if (x[0] !== 'sym' || y[0] !== 'sym' || same(x, y)) throw new MathSyntaxError('This needs two letters, such as a and b.');
+  const { items } = setOf(valueOf(members));
+  const back = new Map(items.map((v) => [nameOf(v), v]));
+  const work = (i, j) => {
+    let v = valueOf(put(put(rule, x, tree(items[i])), y, tree(items[j])));
+    if (isExpr(v)) v = simplify(v);
+    const name = nameOf(v);
+    if (!back.has(name)) back.set(name, v);
+    return name;
+  };
+  return [items.map(nameOf), work, back];
+}
+
+function opTable(...given) {
+  const [names, work, back] = withRule(...given);
+  const [steps, note, table] = gr.opTable(names, work);
+  return explained([table.rows.map((row) => row.slice(1).map((v) => back.get(v))), steps, note, table]);
+}
+
+const isGroup = (...given) => explained(gr.isGroup(...withRule(...given).slice(0, 2)));
+
 function units(n) {
   const k = int(n);
   if (k < 2n || k > 60n) throw new MathLimitError('The modulus must be from 2 to 60.');
@@ -2874,6 +2914,21 @@ const RUN = {
   units,
   cycles,
   compose,
+  symmetries: wholeTool(gr.symmetries),
+  mixup,
+  undo: mixed(gr.undo),
+  home: mixed(gr.home),
+  repeat: mixed(gr.repeat),
+  swaps: mixed(gr.swaps),
+  riffle: wholeTool(gr.riffle),
+  fifteen: (v) => explained(gr.fifteen(wholes(v).map(Number))),
+  optable: opTable,
+  isgroup: isGroup,
+  around: wholeTool(gr.around, 'list'),
+  generators: wholeTool(gr.generators, 'list'),
+  clockorders: folded(gr.clockOrders),
+  samegroup: (a, b) => explained(gr.sameGroup(wholes(a), wholes(b))),
+  abelian: wholeTool(gr.abelian),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),
@@ -2914,7 +2969,7 @@ export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name))
 /** The tools that read an equation with y' in it. */
 const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests', 'heun', 'midstep', 'rungekutta', 'backward', 'steprace', 'stepfit'];
 /** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
-const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate'];
+const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate', 'optable', 'isgroup'];
 const TAKES_TREES = new Set([
   ...LOGIC_TOOLS,
   'domain',

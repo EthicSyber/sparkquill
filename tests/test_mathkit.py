@@ -3329,6 +3329,150 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_groups(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about symmetry and groups, answered again by trying everything out, with the helpers of the lesson test."""
+    from .test_symmetry_lessons import back, clocks, cyclic, of, order, orders, polygon, solved, swaps, then, times, units
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    rows = [tuple(map(int, r.split(","))) for r in re.findall(r"\[([-\d, ]+)\]", prompt)]
+    v = [int(x) for x in re.findall(r"-?\d+", re.sub(r"\[[-\d, ]+\]", "", prompt))]
+    row = lambda t: tuple(map(int, t.strip("[]").split(",")))  # noqa: E731
+    size = lambda t: [int(n) for n in re.findall(r"Z_\{?(\d+)", t)]  # noqa: E731
+    fact = math.factorial
+    ok = true = None
+    if name in ("corners", "back"):
+        n = v[0] if name == "corners" else v[0] // 2
+        assert len(set(polygon(n))) == 2 * n
+        true = 2 * n if name == "corners" else n
+    elif name == "angle":
+        ok = lambda t: int(t) * v[0] == 360  # noqa: E731
+    elif name in ("turns", "jump"):
+        n = v[0]
+        turn, flip = then(tuple(range(2, n + 1)) + (1,)), tuple(range(n, 0, -1))
+        power = lambda k: times(turn, k)  # noqa: E731
+        goal = power(v[-1]) if name == "turns" else then(power(v[-1] if len(v) < 5 else v[3]), flip)
+        ok = (lambda t: int(t) < n and power(int(t)) == goal) if name == "turns" else (lambda t: 0 <= int(t) < n and then(flip, power(int(t))) == goal)  # noqa: E731
+    elif name == "from":
+        ok = lambda t: 0 < int(t) <= len(rows[0]) and rows[0][int(t) - 1] == v[0]  # noqa: E731
+    elif name in ("then", "product"):
+        goal = then(*rows) if name == "then" else then(*rows[::-1])
+        ok = lambda t: row(t) == goal  # noqa: E731
+    elif name == "undo":
+        ok = lambda t: then(rows[0], row(t)) == tuple(range(1, len(rows[0]) + 1))  # noqa: E731
+    elif name == "twice":
+        ok = lambda t: row(t) == times(rows[0], 2)  # noqa: E731
+    elif name == "alone":
+        n, m = v[0], v[1] if "first one" not in prompt else 1
+        true = sum(all(p[i] == i for i in range(m)) for p in itertools.permutations(range(n))) if n < 7 else fact(n - m)
+    elif name == "loops":
+        ok = lambda t: of(t, 5) == rows[0]  # noqa: E731
+    elif name == "list":
+        ok = lambda t: row(t) == of(prompt, 5)  # noqa: E731
+    elif name == "both":
+        first, second = re.findall(r"\([\d ]+\)", prompt)
+        ok = lambda t: of(t, 4) == then(of(first, 4), of(second, 4))  # noqa: E731
+    elif name == "reverse":
+        ok = lambda t: of(t, len(v)) == back(of(prompt))  # noqa: E731
+    elif name == "lengths":
+        begins = [sum(v[:i]) for i in range(len(v))]
+        true = order(tuple(b + (i + 1) % n + 1 for b, n in zip(begins, v) for i in range(n)))
+    elif name == "order":
+        true = order(rows[0])
+    elif name == "hundred":
+        true = times(of(prompt.split("is done")[0]), v[-2])[v[-1] - 1]
+    elif name == "cards":
+        n = v[0]
+        true = order(tuple(2 * k % (n - 1) + 1 for k in range(n - 1)) + (n,))
+    elif name == "swaps":
+        true = swaps(of(prompt))
+    elif name == "kind":
+        ok = lambda t: swaps(of(t, 5)) % 2 == ("odd" in prompt)  # noqa: E731
+    elif name == "even":
+        ways = [swaps([k + 1 for k in p]) % 2 for p in itertools.permutations(range(v[0]))] if v[0] < 7 else [0, 1] * (fact(7) // 2)
+        true = sum(w == ("odd" in prompt) for w in ways)
+    elif name == "tiles":
+        ok = lambda t: solved(t.replace("_", "0")) == "Yes"  # noqa: E731
+    elif name in ("neutral", "way", "solve"):
+        rule = re.search(r"a \* b = (.+?)`", prompt)[1]
+        work = lambda a, b: value(rule, {"a": a, "b": b})  # noqa: E731
+        goal = re.search(r"`(-?\d+) \* x = (-?\d+)`", prompt)
+        if name == "neutral":
+            ok = lambda t: all(work(a, int(t)) == a == work(int(t), a) for a in range(-3, 4))  # noqa: E731
+        elif name == "way":
+            one = int(re.search(r"nothing is \$`(-?\d+)", prompt)[1])
+            assert work(7, one) == 7
+            ok = lambda t: work(v[-1], int(t)) == one  # noqa: E731
+        else:
+            ok = lambda t: work(int(goal[1]), int(t)) == int(goal[2])  # noqa: E731
+    elif name == "broken":
+        ok = lambda t: t == NO_GROUP[re.search(r"aren't (.+) a group", prompt)[1]]  # noqa: E731
+    elif name in ("clock", "member"):
+        k = v[1]
+        true = next(m for m in itertools.count(1) if m * k % v[0] == 0)
+    elif name == "clock-undo":
+        ok = lambda t: int(t) < v[0] and (int(t) + v[1]) % v[0] == 0  # noqa: E731
+    elif name == "reach":
+        true = orders(*clocks(v[0])).count(v[0])
+    elif name == "members":
+        n = v[-1]
+        true = sum(any(a * b % n == 1 for b in range(n)) for a in range(n))
+        assert true == len(units(n)[0]) and v[0] == n
+    elif name == "inverse":
+        ok = lambda t: 0 < int(t) < v[0] and int(t) * v[1] % v[0] == 1  # noqa: E731
+    elif name == "power":
+        true = next(m for m in itertools.count(1) if v[0] ** m % v[-1] == 1)
+    elif name == "digit":
+        true = v[0] ** v[1] % 10
+    elif name == "add":
+        ok = lambda t: 0 <= int(t) < v[0] and int(t) % v[0] == (v[-2] + v[-1]) % v[0]  # noqa: E731
+    elif name in ("pair", "sum"):
+        members, work = clocks(*v[-2:])
+        if name == "sum":
+            ok = lambda t: tuple(map(int, t.strip("()").split(", "))) == work(tuple(v[:2]), tuple(v[2:4]))  # noqa: E731
+        else:
+            at, true = tuple(v[:2]), 1
+            while at != (0, 0):
+                at, true = work(at, tuple(v[:2])), true + 1
+    elif name == "one":
+        ok = lambda t: cyclic(*clocks(*size(t))) == "Yes"  # noqa: E731
+    elif name == "largest":
+        true = max(next(m for m in itertools.count(1) if m * a % v[0] == 0 == m * b % v[1]) for a in range(v[0]) for b in range(v[1]))
+    elif name == "twos":
+        true = sum(any(a) and all(2 * x % n == 0 for x, n in zip(a, size(prompt))) for a in clocks(*size(prompt))[0])
+    elif name == "kinds":
+        true = len(clock_rows(v[0]))
+    elif name == "same":
+        ok = lambda t: math.prod(size(t)) == math.prod(size(prompt)) and orders(*clocks(*size(t))) == orders(*clocks(*size(prompt)))  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: int(t) == true)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        right = choices[q["answer"]]
+        if name in ("loops", "both", "reverse"):
+            assert right in asked["accept"] and all(of(w.replace(",", "")) == of(right) for w in asked["accept"]), asked["accept"]
+        else:
+            assert judge(typed(f"$`{right}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
+def clock_rows(n: int, step: int = 1) -> list[tuple]:
+    """Every way to write a commutative group with n members as clocks that divide each other in turn."""
+    if n == 1:
+        return [()]
+    return [(d, *rest) for d in range(2, n + 1) if n % d == 0 and d % step == 0 for rest in clock_rows(n // d, d)]
+
+
+#: What isn't a group, and the first rule it breaks: the set is closed, brackets don't matter, something does nothing, and all can be undone.
+NO_GROUP = {
+    **dict.fromkeys(("the odd numbers with $`+`$", "the numbers from 0 to 9 with $`+`$", "the three flips of a triangle, one after the other", "the numbers 1, 2, 3, 4 and 5, multiplied on the clock with 6 numbers"), "The result isn't always in the set"),
+    **dict.fromkeys(("the whole numbers with $`-`$", "the positive fractions with $`:`$"), "The brackets matter"),
+    **dict.fromkeys(("the numbers 1, 2, 3 and so on with $`+`$", "the even numbers with $`\\cdot`$"), "Nothing in the set does nothing"),
+    **dict.fromkeys(("the numbers 0, 1, 2 and so on with $`+`$", "the whole numbers with $`\\cdot`$", "the numbers from 0 to 5, multiplied on the clock with 6 numbers", "the fractions with $`\\cdot`$"), "Something can't be undone"),
+}
+
+
 def check_estimates(kind: str, q: dict, asked: dict | None) -> None:
     """A question about slopes and areas from numbers, answered again with the rules of the lesson test, in fractions."""
     from .test_estimate_lessons import ahead, arcs, bend, both, counts, edge, middle, mix, slants, slope_in
@@ -5160,6 +5304,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("est-"):
             check_estimates(kind, q, asked)
+            continue
+        if kind.startswith("grp-"):
+            check_groups(kind, q, asked)
             continue
         if kind.startswith("mot-"):
             check_steps(kind, q, asked)

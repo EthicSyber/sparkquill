@@ -1,0 +1,838 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "symmetry-and-groups",
+  "title": "Symmetry and groups",
+  "description": "Symmetries, permutations and their loops, even and odd, the four rules, clocks and pairs of clocks. You type every answer.",
+  "tags": [
+    "abstract-algebra"
+  ],
+  "questions": [
+    {
+      "id": "sym-octagon",
+      "type": "command",
+      "prompt": "How many symmetries does a regular octagon have, with 8 corners? Turns and flips both count.",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Symmetries",
+      "difficulty": "entry",
+      "explanation": "8 turns and 8 flips."
+    },
+    {
+      "id": "sym-back",
+      "type": "command",
+      "prompt": "A regular polygon has 30 symmetries. How many corners does it have?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Symmetries",
+      "difficulty": "entry",
+      "explanation": "Half of them are turns, one for each corner."
+    },
+    {
+      "id": "sym-angle",
+      "type": "command",
+      "prompt": "By how many degrees is the smallest turn of a regular polygon with 9 corners?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Symmetries",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{360}{9}`$"
+    },
+    {
+      "id": "sym-box",
+      "type": "command",
+      "prompt": "How many symmetries does a rectangle have that isn't a square?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Symmetries",
+      "difficulty": "intermediate",
+      "explanation": "Nothing, a half turn and two flips."
+    },
+    {
+      "id": "sym-octahedron",
+      "type": "command",
+      "prompt": "An octahedron has 6 corners, and 4 edges meet at each of them. All its edges are equal. With turns only, how many ways are there to put it back into its box?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Symmetries",
+      "difficulty": "advanced",
+      "explanation": "6 places for the first corner, then 4 ways to turn around it."
+    },
+    {
+      "id": "sym-painted",
+      "type": "command",
+      "prompt": "Three neighboring corners of a square are painted red. How many of its 8 symmetries keep the picture as it is?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Symmetries",
+      "difficulty": "intermediate",
+      "explanation": "The corner without paint has to stay: nothing, and the flip through it."
+    },
+    {
+      "id": "sym-nothing",
+      "type": "command",
+      "prompt": "Which symmetry does every shape have, however crooked it is? Describe it in one or two words.",
+      "accept": [
+        "doing nothing",
+        "nothing",
+        "do nothing",
+        "the identity",
+        "identity",
+        "leave it"
+      ],
+      "category": "Symmetries",
+      "difficulty": "entry",
+      "explanation": "The shape is in its outline afterwards."
+    },
+    {
+      "id": "two-turns",
+      "type": "command",
+      "prompt": "First $`[2, 3, 1]`$, then $`[1, 3, 2]`$. Write the result as a list.",
+      "accept": [
+        "[3, 2, 1]"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "entry",
+      "explanation": "From 1 to 2 and on to 3, from 2 to 3 and on to 2, from 3 to 1."
+    },
+    {
+      "id": "two-four",
+      "type": "command",
+      "prompt": "First $`[4, 3, 2, 1]`$, then $`[2, 3, 4, 1]`$. Write the result as a list.",
+      "accept": [
+        "[1, 4, 3, 2]"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "intermediate",
+      "explanation": "From 1 to 4 and on to 1, from 2 to 3 and on to 4, and so on."
+    },
+    {
+      "id": "two-square",
+      "type": "command",
+      "prompt": "$`p`$ is $`[3, 1, 4, 2]`$. Write $`p^2`$ as a list.",
+      "accept": [
+        "[4, 3, 2, 1]"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "intermediate",
+      "explanation": "Follow each number twice."
+    },
+    {
+      "id": "two-product",
+      "type": "command",
+      "prompt": "$`a`$ is $`[2, 1, 3]`$ and $`b`$ is $`[3, 1, 2]`$. Write $`ab`$ as a list. The right one is first.",
+      "accept": [
+        "[3, 2, 1]"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "intermediate",
+      "explanation": "$`b`$ takes 1 to 3, and $`a`$ leaves it there."
+    },
+    {
+      "id": "two-kind",
+      "type": "command",
+      "prompt": "A flip of a square, then a turn, then a flip again. Is the result a turn or a flip?",
+      "accept": [
+        "turn",
+        "a turn"
+      ],
+      "category": "One after the other",
+      "difficulty": "entry",
+      "explanation": "The square lies on its front side again."
+    },
+    {
+      "id": "two-power",
+      "type": "command",
+      "prompt": "$`q`$ is a quarter turn. Which exponent from 0 to 3 has the same effect as $`q^{75}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "One after the other",
+      "difficulty": "entry",
+      "explanation": "$`75 = 4 \\cdot 18 + 3`$"
+    },
+    {
+      "id": "per-count",
+      "type": "command",
+      "prompt": "How many permutations of 6 things are there?",
+      "accept": [
+        "720"
+      ],
+      "match": "math",
+      "category": "Permutations",
+      "difficulty": "entry",
+      "explanation": "$`6!`$"
+    },
+    {
+      "id": "per-where",
+      "type": "command",
+      "prompt": "The permutation is $`[5, 1, 4, 2, 3]`$. From which place does something come to place 4?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Permutations",
+      "difficulty": "entry",
+      "explanation": "The 4 is the third number of the list."
+    },
+    {
+      "id": "per-fixed",
+      "type": "command",
+      "prompt": "How many permutations of 5 things leave the things at place 1 and place 2 alone?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Permutations",
+      "difficulty": "intermediate",
+      "explanation": "The other three can go anywhere: $`3!`$"
+    },
+    {
+      "id": "per-swap",
+      "type": "command",
+      "prompt": "How many permutations of 5 things only swap two of them?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Permutations",
+      "difficulty": "intermediate",
+      "explanation": "Choose 2 of 5."
+    },
+    {
+      "id": "per-one",
+      "type": "command",
+      "prompt": "How many permutations of 4 things leave exactly one of them alone?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Permutations",
+      "difficulty": "advanced",
+      "explanation": "4 things to choose from, and 2 loops of three for the rest."
+    },
+    {
+      "id": "loop-three",
+      "type": "command",
+      "prompt": "Write $`[3, 1, 2]`$ as a loop, such as (1 2 3).",
+      "accept": [
+        "(1 3 2)",
+        "(3 2 1)",
+        "(2 1 3)",
+        "(1, 3, 2)",
+        "(3, 2, 1)",
+        "(2, 1, 3)",
+        "(132)",
+        "(321)",
+        "(213)"
+      ],
+      "category": "Loops",
+      "difficulty": "entry",
+      "explanation": "1 goes to 3, 3 goes to 2, and 2 goes to 1."
+    },
+    {
+      "id": "loop-two",
+      "type": "command",
+      "prompt": "Write $`[4, 3, 2, 1]`$ as loops, such as (1 2)(3 4).",
+      "accept": [
+        "(1 4)(2 3)",
+        "(1 4)(3 2)",
+        "(4 1)(2 3)",
+        "(4 1)(3 2)",
+        "(2 3)(1 4)",
+        "(2 3)(4 1)",
+        "(3 2)(1 4)",
+        "(3 2)(4 1)",
+        "(1, 4)(2, 3)",
+        "(1, 4)(3, 2)",
+        "(4, 1)(2, 3)",
+        "(4, 1)(3, 2)",
+        "(2, 3)(1, 4)",
+        "(2, 3)(4, 1)",
+        "(3, 2)(1, 4)",
+        "(3, 2)(4, 1)",
+        "(14)(23)",
+        "(14)(32)",
+        "(41)(23)",
+        "(41)(32)"
+      ],
+      "category": "Loops",
+      "difficulty": "entry",
+      "explanation": "1 and 4 change places, and so do 2 and 3."
+    },
+    {
+      "id": "loop-mixed",
+      "type": "command",
+      "prompt": "Write $`[2, 4, 5, 1, 3]`$ as loops, such as (1 2)(3 4 5).",
+      "accept": [
+        "(1 2 4)(3 5)",
+        "(1 2 4)(5 3)",
+        "(2 4 1)(3 5)",
+        "(2 4 1)(5 3)",
+        "(4 1 2)(3 5)",
+        "(4 1 2)(5 3)",
+        "(3 5)(1 2 4)",
+        "(3 5)(2 4 1)",
+        "(3 5)(4 1 2)",
+        "(5 3)(1 2 4)",
+        "(5 3)(2 4 1)",
+        "(5 3)(4 1 2)",
+        "(1, 2, 4)(3, 5)",
+        "(1, 2, 4)(5, 3)",
+        "(2, 4, 1)(3, 5)",
+        "(2, 4, 1)(5, 3)",
+        "(4, 1, 2)(3, 5)",
+        "(4, 1, 2)(5, 3)",
+        "(3, 5)(1, 2, 4)",
+        "(3, 5)(2, 4, 1)"
+      ],
+      "category": "Loops",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2, 2 to 4, 4 to 1. And 3 and 5 change places."
+    },
+    {
+      "id": "loop-list",
+      "type": "command",
+      "prompt": "Write (1 4)(2 5 3) as a list.",
+      "accept": [
+        "[4, 5, 2, 1, 3]"
+      ],
+      "match": "math",
+      "category": "Loops",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 4, 2 to 5, 3 to 2, 4 to 1, 5 to 3."
+    },
+    {
+      "id": "loop-then",
+      "type": "command",
+      "prompt": "First (1 2 3), then (1 2). Write the result as one loop.",
+      "accept": [
+        "(2 3)",
+        "(3 2)",
+        "(2, 3)",
+        "(3, 2)",
+        "(23)",
+        "(32)"
+      ],
+      "category": "Loops",
+      "difficulty": "intermediate",
+      "explanation": "1 goes to 2 and on to 1. 2 goes to 3, and 3 goes to 1 and on to 2."
+    },
+    {
+      "id": "loop-chain",
+      "type": "command",
+      "prompt": "First (1 2), then (2 3), then (3 4). Write the result as one loop.",
+      "accept": [
+        "(1 4 3 2)",
+        "(4 3 2 1)",
+        "(3 2 1 4)",
+        "(2 1 4 3)",
+        "(1, 4, 3, 2)",
+        "(4, 3, 2, 1)",
+        "(3, 2, 1, 4)",
+        "(2, 1, 4, 3)",
+        "(1432)",
+        "(4321)",
+        "(3214)",
+        "(2143)"
+      ],
+      "category": "Loops",
+      "difficulty": "advanced",
+      "explanation": "1 goes through all of them, to 4. The others go one place back."
+    },
+    {
+      "id": "ord-loops",
+      "type": "command",
+      "prompt": "What's the order of (1 2 3 4)(5 6 7)?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "entry",
+      "explanation": "The least common multiple of 4 and 3."
+    },
+    {
+      "id": "ord-shared",
+      "type": "command",
+      "prompt": "A permutation has loops with the lengths 6, 4 and 2. What's its order?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "intermediate",
+      "explanation": "12 is the smallest number that 6, 4 and 2 divide."
+    },
+    {
+      "id": "ord-list",
+      "type": "command",
+      "prompt": "What's the order of $`[2, 3, 4, 1, 6, 5]`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 2 3 4)(5 6)."
+    },
+    {
+      "id": "ord-hundred",
+      "type": "command",
+      "prompt": "What's (1 2 3 4) done 103 times? Write it as a loop.",
+      "accept": [
+        "(1 4 3 2)",
+        "(4 3 2 1)",
+        "(3 2 1 4)",
+        "(2 1 4 3)",
+        "(1, 4, 3, 2)",
+        "(4, 3, 2, 1)",
+        "(3, 2, 1, 4)",
+        "(2, 1, 4, 3)",
+        "(1432)",
+        "(4321)",
+        "(3214)",
+        "(2143)"
+      ],
+      "category": "Order and the way back",
+      "difficulty": "intermediate",
+      "explanation": "$`103 = 4 \\cdot 25 + 3`$, so each number goes 3 places on."
+    },
+    {
+      "id": "ord-largest",
+      "type": "command",
+      "prompt": "What's the largest order of a permutation of 8 things?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "advanced",
+      "explanation": "A loop of 5 and one of 3."
+    },
+    {
+      "id": "ord-cards",
+      "type": "command",
+      "prompt": "A perfect shuffle takes the card at the place $`k`$ to the rest of $`2k`$ divided by 31, counted from 0, and the last card stays. How many shuffles bring 32 cards back into order?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "advanced",
+      "explanation": "$`2^5 = 32 = 31 + 1`$"
+    },
+    {
+      "id": "back-list",
+      "type": "command",
+      "prompt": "What undoes $`[4, 1, 3, 2]`$? Write the list.",
+      "accept": [
+        "[2, 4, 3, 1]"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "entry",
+      "explanation": "1 went to 4, so 4 goes back to 1, and so on."
+    },
+    {
+      "id": "back-loop",
+      "type": "command",
+      "prompt": "What undoes (1 5 2 4)? Write it as a loop.",
+      "accept": [
+        "(1 4 2 5)",
+        "(4 2 5 1)",
+        "(2 5 1 4)",
+        "(5 1 4 2)",
+        "(1, 4, 2, 5)",
+        "(4, 2, 5, 1)",
+        "(2, 5, 1, 4)",
+        "(5, 1, 4, 2)",
+        "(1425)",
+        "(4251)",
+        "(2514)",
+        "(5142)"
+      ],
+      "category": "Order and the way back",
+      "difficulty": "entry",
+      "explanation": "Read it backward."
+    },
+    {
+      "id": "back-power",
+      "type": "command",
+      "prompt": "$`p`$ has the order 15. For which positive exponent $`n`$ below 15 is $`p^n`$ the way back of $`p`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "entry",
+      "explanation": "$`p^{14} p = p^{15} = e`$"
+    },
+    {
+      "id": "back-own",
+      "type": "command",
+      "prompt": "How many of the 6 symmetries of a triangle undo themselves?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Order and the way back",
+      "difficulty": "intermediate",
+      "explanation": "Nothing, and the three flips."
+    },
+    {
+      "id": "even-swaps",
+      "type": "command",
+      "prompt": "How many swaps does (1 2 3 4)(5 6 7) take at least?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Even and odd",
+      "difficulty": "entry",
+      "explanation": "$`3 + 2`$"
+    },
+    {
+      "id": "even-seven",
+      "type": "command",
+      "prompt": "Is a loop of 7 even or odd?",
+      "accept": [
+        "even"
+      ],
+      "category": "Even and odd",
+      "difficulty": "entry",
+      "explanation": "It takes 6 swaps."
+    },
+    {
+      "id": "even-list",
+      "type": "command",
+      "prompt": "Is $`[2, 3, 1, 5, 4]`$ even or odd?",
+      "accept": [
+        "odd"
+      ],
+      "category": "Even and odd",
+      "difficulty": "intermediate",
+      "explanation": "The loops are (1 2 3)(4 5), so $`2 + 1 = 3`$ swaps."
+    },
+    {
+      "id": "even-mix",
+      "type": "command",
+      "prompt": "Two odd permutations and one even one, one after the other: is the result even or odd?",
+      "accept": [
+        "even"
+      ],
+      "category": "Even and odd",
+      "difficulty": "intermediate",
+      "explanation": "The numbers of swaps add up, and odd plus odd is even."
+    },
+    {
+      "id": "even-count",
+      "type": "command",
+      "prompt": "How many of the permutations of 6 things are odd?",
+      "accept": [
+        "360"
+      ],
+      "match": "math",
+      "category": "Even and odd",
+      "difficulty": "intermediate",
+      "explanation": "Half of $`6! = 720`$."
+    },
+    {
+      "id": "even-puzzle",
+      "type": "command",
+      "prompt": "In a sliding puzzle, two tiles are swapped, and everything else is in its place, also the gap. Can it be solved? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Even and odd",
+      "difficulty": "intermediate",
+      "explanation": "One swap is odd, but the gap comes back only after an even number of moves."
+    },
+    {
+      "id": "even-slide",
+      "type": "command",
+      "prompt": "A puzzle with 3 times 3 places has the rows 1 2 3, 5 4 6 and 7 gap 8. Can it be solved? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Even and odd",
+      "difficulty": "advanced",
+      "explanation": "The numbers take 2 swaps in all, but the gap is 1 step away from its corner."
+    },
+    {
+      "id": "even-reach",
+      "type": "command",
+      "prompt": "How many positions of a sliding puzzle with 2 times 2 places can be solved?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Even and odd",
+      "difficulty": "advanced",
+      "explanation": "Half of $`4! = 24`$."
+    },
+    {
+      "id": "grp-threes",
+      "type": "command",
+      "prompt": "Are the multiples of 3 a group with $`+`$? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Groups and tables",
+      "difficulty": "entry",
+      "explanation": "Sums and negatives of multiples of 3 are multiples of 3 again, and so is 0."
+    },
+    {
+      "id": "grp-times",
+      "type": "command",
+      "prompt": "Are the numbers 1, 2, 3 and so on a group with $`\\cdot`$? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Groups and tables",
+      "difficulty": "entry",
+      "explanation": "2 can't be undone."
+    },
+    {
+      "id": "grp-five",
+      "type": "command",
+      "prompt": "Are 1, 2, 3, 4 and 5 a group if you multiply on the clock with 6 numbers? Type yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Groups and tables",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot 3`$ is 0 there, and it isn't in the set."
+    },
+    {
+      "id": "grp-neutral",
+      "type": "command",
+      "prompt": "In a group of numbers, $`a * b = a + b - 4`$. Which number does nothing?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Groups and tables",
+      "difficulty": "intermediate",
+      "explanation": "$`a + 4 - 4 = a`$"
+    },
+    {
+      "id": "grp-undo",
+      "type": "command",
+      "prompt": "In a group of numbers, $`a * b = a + b - 4`$. Which number undoes 10?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Groups and tables",
+      "difficulty": "advanced",
+      "explanation": "$`10 + (-2) - 4 = 4`$, and 4 is the number that does nothing."
+    },
+    {
+      "id": "grp-sudoku",
+      "type": "command",
+      "prompt": "A group has the members $`e`$, $`a`$ and $`b`$. What's $`ab`$?",
+      "accept": [
+        "e"
+      ],
+      "category": "Groups and tables",
+      "difficulty": "intermediate",
+      "explanation": "The row of $`a`$ has $`a`$ and $`b`$ already, and $`aa = b`$."
+    },
+    {
+      "id": "grp-row",
+      "type": "command",
+      "prompt": "A group has 9 members. How many times does each member come up in its whole table?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Groups and tables",
+      "difficulty": "entry",
+      "explanation": "Once in each of the 9 rows."
+    },
+    {
+      "id": "clk-order",
+      "type": "command",
+      "prompt": "What's the order of 6 on the clock with 20 numbers, if you add?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "They share 2, and $`\\frac{20}{2} = 10`$."
+    },
+    {
+      "id": "clk-undo",
+      "type": "command",
+      "prompt": "What undoes 13 on the clock with 24 numbers, if you add?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "$`13 + 11 = 24`$"
+    },
+    {
+      "id": "clk-all",
+      "type": "command",
+      "prompt": "How many numbers on the clock with 18 numbers reach every other one, if you add them again and again?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "1, 5, 7, 11, 13 and 17 share no factor with 18."
+    },
+    {
+      "id": "clk-units",
+      "type": "command",
+      "prompt": "How many members does $`U_{14}`$ have?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "entry",
+      "explanation": "1, 3, 5, 9, 11 and 13."
+    },
+    {
+      "id": "clk-inverse",
+      "type": "command",
+      "prompt": "What undoes 5 in $`U_{12}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\cdot 5 = 25 = 2 \\cdot 12 + 1`$"
+    },
+    {
+      "id": "clk-power",
+      "type": "command",
+      "prompt": "What's the order of 2 in $`U_{11}`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "$`2^5`$ is 10 there, and only $`2^{10}`$ is 1."
+    },
+    {
+      "id": "clk-digit",
+      "type": "command",
+      "prompt": "What's the last digit of $`7^{99}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Clocks",
+      "difficulty": "intermediate",
+      "explanation": "The powers end in 7, 9, 3, 1, and $`99 = 4 \\cdot 24 + 3`$."
+    },
+    {
+      "id": "cyc-units",
+      "type": "command",
+      "prompt": "Is $`U_9`$ cyclic? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "The powers of 2 are 2, 4, 8, 7, 5 and 1, and that's everybody."
+    },
+    {
+      "id": "cyc-order",
+      "type": "command",
+      "prompt": "A cyclic group with 30 members has the generator $`a`$. What's the order of $`a^{12}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "intermediate",
+      "explanation": "12 and 30 share 6, and $`\\frac{30}{6} = 5`$."
+    },
+    {
+      "id": "cyc-pair",
+      "type": "command",
+      "prompt": "What's the order of (1, 1) in $`Z_6 \\times Z_8`$?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "The least common multiple of 6 and 8."
+    },
+    {
+      "id": "cyc-sum",
+      "type": "command",
+      "prompt": "What's (4, 5) and (3, 6) together in $`Z_5 \\times Z_7`$? Write the pair.",
+      "accept": [
+        "(2, 4)"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "7 is 2 on the first clock, and 11 is 4 on the second one."
+    },
+    {
+      "id": "cyc-one",
+      "type": "command",
+      "prompt": "Is $`Z_4 \\times Z_9`$ the same group as $`Z_{36}`$? Type yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Cyclic groups and pairs",
+      "difficulty": "entry",
+      "explanation": "4 and 9 share no factor."
+    },
+    {
+      "id": "cyc-list",
+      "type": "command",
+      "prompt": "How many different commutative groups with 36 members are there?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "$`36 = 2^2 \\cdot 3^2`$, with 2 ways for each prime."
+    },
+    {
+      "id": "cyc-two",
+      "type": "command",
+      "prompt": "How many members of $`Z_4 \\times Z_4`$ have the order 2?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Cyclic groups and pairs",
+      "difficulty": "advanced",
+      "explanation": "(0, 2), (2, 0) and (2, 2)"
+    }
+  ]
+}

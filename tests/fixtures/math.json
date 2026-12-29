@@ -12553,6 +12553,506 @@
       }
     },
     {
+      "line": "symmetries(4)",
+      "result": {
+        "typed": "\\operatorname{symmetries}\\left(4\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Corner 1 can go to 4 places."
+          },
+          {
+            "say": "Its neighbor, corner 2, can then be on either side of it. After that, everything is fixed."
+          }
+        ],
+        "note": "4 turns and 4 flips.",
+        "table": {
+          "head": [
+            "Move",
+            "Where 1, 2, 3 ... go",
+            "Loops"
+          ],
+          "rows": [
+            [
+              "leave it",
+              "[1, 2, 3, 4]",
+              "nothing moves"
+            ],
+            [
+              "turn by 90°",
+              "[2, 3, 4, 1]",
+              "(1 2 3 4)"
+            ],
+            [
+              "turn by 180°",
+              "[3, 4, 1, 2]",
+              "(1 3)(2 4)"
+            ],
+            [
+              "turn by 270°",
+              "[4, 1, 2, 3]",
+              "(1 4 3 2)"
+            ],
+            [
+              "flip through corners 1 and 3",
+              "[1, 4, 3, 2]",
+              "(2 4)"
+            ],
+            [
+              "flip through the middles of two sides",
+              "[2, 1, 4, 3]",
+              "(1 2)(3 4)"
+            ],
+            [
+              "flip through corners 2 and 4",
+              "[3, 2, 1, 4]",
+              "(1 3)"
+            ],
+            [
+              "flip through the middles of two sides",
+              "[4, 3, 2, 1]",
+              "(1 4)(2 3)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "mixup([1, 3, 2], [4, 5])",
+      "result": {
+        "typed": "\\operatorname{mixup}\\left(\\left[1, 3, 2\\right], \\left[4, 5\\right]\\right)",
+        "text": "[3, 1, 2, 5, 4]",
+        "tex": "\\left[3, 1, 2, 5, 4\\right]",
+        "steps": [
+          {
+            "say": "(1 3 2): 1 goes to 3, 3 goes to 2, and 2 goes back to 1."
+          },
+          {
+            "say": "(4 5): 4 goes to 5, and 5 goes back to 4."
+          }
+        ]
+      }
+    },
+    {
+      "line": "undo([2, 3, 1, 5, 4])",
+      "result": {
+        "typed": "\\operatorname{undo}\\left(\\left[2, 3, 1, 5, 4\\right]\\right)",
+        "text": "[3, 1, 2, 5, 4]",
+        "tex": "\\left[3, 1, 2, 5, 4\\right]",
+        "steps": [
+          {
+            "say": "Turn every arrow around. 1 goes to 2, so 2 has to go back to 1, and so on."
+          },
+          {
+            "say": "In loops: (1 2 3)(4 5) becomes (1 3 2)(4 5)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "home([2, 3, 1, 5, 4])",
+      "result": {
+        "typed": "\\operatorname{home}\\left(\\left[2, 3, 1, 5, 4\\right]\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The loops: (1 2 3)(4 5)"
+          },
+          {
+            "say": "Their lengths are 3 and 2. Each loop is home after as many times."
+          },
+          {
+            "say": "All of them are home together after 6 times, the smallest number that all lengths divide."
+          }
+        ],
+        "table": {
+          "head": [
+            "Times",
+            "Where 1, 2, 3 ... go",
+            "Loops"
+          ],
+          "rows": [
+            [
+              "1",
+              "[2, 3, 1, 5, 4]",
+              "(1 2 3)(4 5)"
+            ],
+            [
+              "2",
+              "[3, 1, 2, 4, 5]",
+              "(1 3 2)"
+            ],
+            [
+              "3",
+              "[1, 2, 3, 5, 4]",
+              "(4 5)"
+            ],
+            [
+              "4",
+              "[2, 3, 1, 4, 5]",
+              "(1 2 3)"
+            ],
+            [
+              "5",
+              "[3, 1, 2, 5, 4]",
+              "(1 3 2)(4 5)"
+            ],
+            [
+              "6",
+              "[1, 2, 3, 4, 5]",
+              "nothing moves"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "repeat([2, 3, 1, 5, 4], 100)",
+      "result": {
+        "typed": "\\operatorname{repeat}\\left(\\left[2, 3, 1, 5, 4\\right], 100\\right)",
+        "text": "[2, 3, 1, 4, 5]",
+        "tex": "\\left[2, 3, 1, 4, 5\\right]",
+        "steps": [
+          {
+            "say": "(1 2 3) has the length 3, and 100 leaves the rest 1. So each member goes 1 place on."
+          },
+          {
+            "say": "(4 5) has the length 2, which divides 100. So it's home."
+          }
+        ],
+        "note": "In loops: (1 2 3)"
+      }
+    },
+    {
+      "line": "swaps([2, 3, 4, 1])",
+      "result": {
+        "typed": "\\operatorname{swaps}\\left(\\left[2, 3, 4, 1\\right]\\right)",
+        "text": "[[1, 4], [1, 3], [1, 2]]",
+        "tex": "\\begin{bmatrix}1 & 4 \\\\ 1 & 3 \\\\ 1 & 2\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "(1 2 3 4) takes 3 swaps, one less than its length."
+          }
+        ],
+        "note": "The last swap is done first. 3 swaps, so it's odd. Every other way takes an odd number, too."
+      }
+    },
+    {
+      "line": "riffle(52)",
+      "result": {
+        "typed": "\\operatorname{riffle}\\left(52\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Count the places from 0 to 51. The card at the place k goes to 2k. If that's too far, take away 51."
+          },
+          {
+            "say": "So look for the power of 2 that leaves the rest 1, divided by 51. That's 2^8."
+          }
+        ],
+        "note": "That's with the top card staying on top. If the top card goes to the second place, it takes 52 shuffles."
+      }
+    },
+    {
+      "line": "fifteen([1, 2, 3, 4, 5, 6, 8, 7, 0])",
+      "result": {
+        "typed": "\\operatorname{fifteen}\\left(\\left[1, 2, 3, 4, 5, 6, 8, 7, 0\\right]\\right)",
+        "text": "not solvable",
+        "tex": "\\text{not solvable}",
+        "steps": [
+          {
+            "say": "Each move swaps a tile with the gap. The goal has the gap in the last corner."
+          },
+          {
+            "say": "It takes 1 swap to put everything in its place. That's odd."
+          },
+          {
+            "say": "The gap is 0 steps away from its corner. So the number of moves is even."
+          }
+        ],
+        "note": "The two don't go together. Swap any two tiles by hand, and it works."
+      }
+    },
+    {
+      "line": "optable(mod(a + b, 4), a, b, {0, 1, 2, 3})",
+      "result": {
+        "typed": "\\operatorname{optable}\\left(\\operatorname{mod}\\left(a + b, 4\\right), a, b, \\left\\{0, 1, 2, 3\\right\\}\\right)",
+        "text": "[[0, 1, 2, 3], [1, 2, 3, 0], [2, 3, 0, 1], [3, 0, 1, 2]]",
+        "tex": "\\begin{bmatrix}0 & 1 & 2 & 3 \\\\ 1 & 2 & 3 & 0 \\\\ 2 & 3 & 0 & 1 \\\\ 3 & 0 & 1 & 2\\end{bmatrix}",
+        "note": "The table is the same after a flip over its diagonal, so the order doesn't matter.",
+        "table": {
+          "head": [
+            "",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "1",
+              "1",
+              "2",
+              "3",
+              "0"
+            ],
+            [
+              "2",
+              "2",
+              "3",
+              "0",
+              "1"
+            ],
+            [
+              "3",
+              "3",
+              "0",
+              "1",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "isgroup(mod(a*b, 5), a, b, {1, 2, 3, 4})",
+      "result": {
+        "typed": "\\operatorname{isgroup}\\left(\\operatorname{mod}\\left(a b, 5\\right), a, b, \\left\\{1, 2, 3, 4\\right\\}\\right)",
+        "text": "a group",
+        "tex": "\\text{a group}",
+        "steps": [
+          {
+            "say": "Closed: the rule never leads out of the set."
+          },
+          {
+            "say": "The brackets don't matter, for every three members."
+          },
+          {
+            "say": "1 leaves everything as it is."
+          },
+          {
+            "say": "Everything can be undone. 1 and 4 undo themselves."
+          }
+        ],
+        "note": "The order doesn't matter, so the group is commutative."
+      }
+    },
+    {
+      "line": "around(8, 12)",
+      "result": {
+        "typed": "\\operatorname{around}\\left(8, 12\\right)",
+        "text": "[0, 8, 4]",
+        "tex": "\\left[0, 8, 4\\right]",
+        "steps": [
+          {
+            "say": "Start at 0 and go 8 on, again and again. After 11, the clock starts over at 0."
+          },
+          {
+            "say": "8 and 12 share the factor 4, so it's back after 12/4 = 3 times."
+          }
+        ],
+        "note": "The order of 8 is 3."
+      }
+    },
+    {
+      "line": "generators(12)",
+      "result": {
+        "typed": "\\operatorname{generators}\\left(12\\right)",
+        "text": "[1, 5, 7, 11]",
+        "tex": "\\left[1, 5, 7, 11\\right]",
+        "steps": [
+          {
+            "say": "A number reaches everything if it shares no factor with 12."
+          }
+        ],
+        "note": "4 of 12 numbers can make them all.",
+        "table": {
+          "head": [
+            "Number",
+            "Order"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "6"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "4",
+              "3"
+            ],
+            [
+              "5",
+              "12"
+            ],
+            [
+              "6",
+              "2"
+            ],
+            [
+              "7",
+              "12"
+            ],
+            [
+              "8",
+              "3"
+            ],
+            [
+              "9",
+              "4"
+            ],
+            [
+              "10",
+              "6"
+            ],
+            [
+              "11",
+              "12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clockorders(4, 6)",
+      "result": {
+        "typed": "\\operatorname{clockorders}\\left(4, 6\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "The order of a pair or a longer row is the smallest number that the orders of all its parts divide."
+          }
+        ],
+        "note": "8 of the 24 members have the order 12. None reaches everything, so it isn't one large clock.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "2"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "6",
+              "6"
+            ],
+            [
+              "12",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "samegroup([4, 6], [2, 12])",
+      "result": {
+        "typed": "\\operatorname{samegroup}\\left(\\left[4, 6\\right], \\left[2, 12\\right]\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Cut each clock into powers of primes. That's allowed, because they share no factor."
+          },
+          {
+            "say": "4 and 6: the pieces are 2, 4 and 3."
+          },
+          {
+            "say": "2 and 12: the pieces are 2, 4 and 3."
+          }
+        ],
+        "note": "The pieces are the same, so it's the same group."
+      }
+    },
+    {
+      "line": "abelian(72)",
+      "result": {
+        "typed": "\\operatorname{abelian}\\left(72\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "72 = 2^3 * 3^2"
+          },
+          {
+            "say": "2^3: split the 3 into a sum. There are 3 ways."
+          },
+          {
+            "say": "3^2: split the 2 into a sum. There are 2 ways."
+          }
+        ],
+        "note": "Each one is made of clocks side by side.",
+        "table": {
+          "head": [
+            "Powers of primes",
+            "As few clocks as possible"
+          ],
+          "rows": [
+            [
+              "8, 9",
+              "72"
+            ],
+            [
+              "8, 3, 3",
+              "24, 3"
+            ],
+            [
+              "4, 2, 9",
+              "36, 2"
+            ],
+            [
+              "4, 2, 3, 3",
+              "12, 6"
+            ],
+            [
+              "2, 2, 2, 9",
+              "18, 2, 2"
+            ],
+            [
+              "2, 2, 2, 3, 3",
+              "6, 6, 2"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -112760,6 +113260,673 @@
       "result": {
         "error": "SQ_MATH_LIMIT",
         "message": "The number of steps is a whole number from 1 to 200.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "symmetries(5)",
+      "result": {
+        "typed": "\\operatorname{symmetries}\\left(5\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "Corner 1 can go to 5 places."
+          },
+          {
+            "say": "Its neighbor, corner 2, can then be on either side of it. After that, everything is fixed."
+          }
+        ],
+        "note": "5 turns and 5 flips.",
+        "table": {
+          "head": [
+            "Move",
+            "Where 1, 2, 3 ... go",
+            "Loops"
+          ],
+          "rows": [
+            [
+              "leave it",
+              "[1, 2, 3, 4, 5]",
+              "nothing moves"
+            ],
+            [
+              "turn by 72°",
+              "[2, 3, 4, 5, 1]",
+              "(1 2 3 4 5)"
+            ],
+            [
+              "turn by 144°",
+              "[3, 4, 5, 1, 2]",
+              "(1 3 5 2 4)"
+            ],
+            [
+              "turn by 216°",
+              "[4, 5, 1, 2, 3]",
+              "(1 4 2 5 3)"
+            ],
+            [
+              "turn by 288°",
+              "[5, 1, 2, 3, 4]",
+              "(1 5 4 3 2)"
+            ],
+            [
+              "flip through corner 1",
+              "[1, 5, 4, 3, 2]",
+              "(2 5)(3 4)"
+            ],
+            [
+              "flip through corner 4",
+              "[2, 1, 5, 4, 3]",
+              "(1 2)(3 5)"
+            ],
+            [
+              "flip through corner 2",
+              "[3, 2, 1, 5, 4]",
+              "(1 3)(4 5)"
+            ],
+            [
+              "flip through corner 5",
+              "[4, 3, 2, 1, 5]",
+              "(1 4)(2 3)"
+            ],
+            [
+              "flip through corner 3",
+              "[5, 4, 3, 2, 1]",
+              "(1 5)(2 4)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "symmetries(2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The polygon needs from 3 to 12 corners.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "mixup([1, 3, 2], [4, 5])",
+      "result": {
+        "typed": "\\operatorname{mixup}\\left(\\left[1, 3, 2\\right], \\left[4, 5\\right]\\right)",
+        "text": "[3, 1, 2, 5, 4]",
+        "tex": "\\left[3, 1, 2, 5, 4\\right]",
+        "steps": [
+          {
+            "say": "(1 3 2): 1 goes to 3, 3 goes to 2, and 2 goes back to 1."
+          },
+          {
+            "say": "(4 5): 4 goes to 5, and 5 goes back to 4."
+          }
+        ]
+      }
+    },
+    {
+      "line": "mixup([1, 2], [2, 3])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "2 is there twice. Loops can't share a member.",
+        "hint": "For two mix-ups after each other, use compose."
+      }
+    },
+    {
+      "line": "undo([2, 3, 1])",
+      "result": {
+        "typed": "\\operatorname{undo}\\left(\\left[2, 3, 1\\right]\\right)",
+        "text": "[3, 1, 2]",
+        "tex": "\\left[3, 1, 2\\right]",
+        "steps": [
+          {
+            "say": "Turn every arrow around. 1 goes to 2, so 2 has to go back to 1, and so on."
+          },
+          {
+            "say": "In loops: (1 2 3) becomes (1 3 2)."
+          }
+        ]
+      }
+    },
+    {
+      "line": "undo([1, 1])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A permutation lists every number from 1 up once, such as [2, 3, 1].",
+        "hint": ""
+      }
+    },
+    {
+      "line": "home([2, 3, 1, 5, 4])",
+      "result": {
+        "typed": "\\operatorname{home}\\left(\\left[2, 3, 1, 5, 4\\right]\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The loops: (1 2 3)(4 5)"
+          },
+          {
+            "say": "Their lengths are 3 and 2. Each loop is home after as many times."
+          },
+          {
+            "say": "All of them are home together after 6 times, the smallest number that all lengths divide."
+          }
+        ],
+        "table": {
+          "head": [
+            "Times",
+            "Where 1, 2, 3 ... go",
+            "Loops"
+          ],
+          "rows": [
+            [
+              "1",
+              "[2, 3, 1, 5, 4]",
+              "(1 2 3)(4 5)"
+            ],
+            [
+              "2",
+              "[3, 1, 2, 4, 5]",
+              "(1 3 2)"
+            ],
+            [
+              "3",
+              "[1, 2, 3, 5, 4]",
+              "(4 5)"
+            ],
+            [
+              "4",
+              "[2, 3, 1, 4, 5]",
+              "(1 2 3)"
+            ],
+            [
+              "5",
+              "[3, 1, 2, 5, 4]",
+              "(1 3 2)(4 5)"
+            ],
+            [
+              "6",
+              "[1, 2, 3, 4, 5]",
+              "nothing moves"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "repeat([2, 3, 1, 5, 4], 100)",
+      "result": {
+        "typed": "\\operatorname{repeat}\\left(\\left[2, 3, 1, 5, 4\\right], 100\\right)",
+        "text": "[2, 3, 1, 4, 5]",
+        "tex": "\\left[2, 3, 1, 4, 5\\right]",
+        "steps": [
+          {
+            "say": "(1 2 3) has the length 3, and 100 leaves the rest 1. So each member goes 1 place on."
+          },
+          {
+            "say": "(4 5) has the length 2, which divides 100. So it's home."
+          }
+        ],
+        "note": "In loops: (1 2 3)"
+      }
+    },
+    {
+      "line": "repeat([2, 1], -3)",
+      "result": {
+        "typed": "\\operatorname{repeat}\\left(\\left[2, 1\\right], -3\\right)",
+        "text": "[2, 1]",
+        "tex": "\\left[2, 1\\right]",
+        "steps": [
+          {
+            "say": "A negative number means the way back."
+          },
+          {
+            "say": "(1 2) has the length 2, and -3 leaves the rest 1. So each member goes 1 place on."
+          }
+        ],
+        "note": "In loops: (1 2)"
+      }
+    },
+    {
+      "line": "swaps([2, 3, 1, 5, 4])",
+      "result": {
+        "typed": "\\operatorname{swaps}\\left(\\left[2, 3, 1, 5, 4\\right]\\right)",
+        "text": "[[1, 3], [1, 2], [4, 5]]",
+        "tex": "\\begin{bmatrix}1 & 3 \\\\ 1 & 2 \\\\ 4 & 5\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "(1 2 3) takes 2 swaps, one less than its length."
+          },
+          {
+            "say": "(4 5) takes 1 swap, one less than its length."
+          }
+        ],
+        "note": "The last swap is done first. 3 swaps, so it's odd. Every other way takes an odd number, too."
+      }
+    },
+    {
+      "line": "swaps([1, 2])",
+      "result": {
+        "typed": "\\operatorname{swaps}\\left(\\left[1, 2\\right]\\right)",
+        "text": "no swap",
+        "tex": "\\text{no swap}",
+        "note": "Nothing moves. 0 swaps, so it's even."
+      }
+    },
+    {
+      "line": "riffle(52)",
+      "result": {
+        "typed": "\\operatorname{riffle}\\left(52\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "Count the places from 0 to 51. The card at the place k goes to 2k. If that's too far, take away 51."
+          },
+          {
+            "say": "So look for the power of 2 that leaves the rest 1, divided by 51. That's 2^8."
+          }
+        ],
+        "note": "That's with the top card staying on top. If the top card goes to the second place, it takes 52 shuffles."
+      }
+    },
+    {
+      "line": "riffle(7)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A perfect shuffle needs two halves, so an even number of cards.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fifteen([1, 2, 3, 4, 5, 6, 8, 7, 0])",
+      "result": {
+        "typed": "\\operatorname{fifteen}\\left(\\left[1, 2, 3, 4, 5, 6, 8, 7, 0\\right]\\right)",
+        "text": "not solvable",
+        "tex": "\\text{not solvable}",
+        "steps": [
+          {
+            "say": "Each move swaps a tile with the gap. The goal has the gap in the last corner."
+          },
+          {
+            "say": "It takes 1 swap to put everything in its place. That's odd."
+          },
+          {
+            "say": "The gap is 0 steps away from its corner. So the number of moves is even."
+          }
+        ],
+        "note": "The two don't go together. Swap any two tiles by hand, and it works."
+      }
+    },
+    {
+      "line": "fifteen([1, 2, 3])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A sliding puzzle is a square with 4, 9, 16 or more places.",
+        "hint": "Write the rows after each other, with 0 for the gap."
+      }
+    },
+    {
+      "line": "optable(mod(a*b, 5), a, b, {1, 2, 3, 4})",
+      "result": {
+        "typed": "\\operatorname{optable}\\left(\\operatorname{mod}\\left(a b, 5\\right), a, b, \\left\\{1, 2, 3, 4\\right\\}\\right)",
+        "text": "[[1, 2, 3, 4], [2, 4, 1, 3], [3, 1, 4, 2], [4, 3, 2, 1]]",
+        "tex": "\\begin{bmatrix}1 & 2 & 3 & 4 \\\\ 2 & 4 & 1 & 3 \\\\ 3 & 1 & 4 & 2 \\\\ 4 & 3 & 2 & 1\\end{bmatrix}",
+        "note": "The table is the same after a flip over its diagonal, so the order doesn't matter.",
+        "table": {
+          "head": [
+            "",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            [
+              "2",
+              "2",
+              "4",
+              "1",
+              "3"
+            ],
+            [
+              "3",
+              "3",
+              "1",
+              "4",
+              "2"
+            ],
+            [
+              "4",
+              "4",
+              "3",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "isgroup(mod(a*b, 6), a, b, {1, 2, 3, 4, 5})",
+      "result": {
+        "typed": "\\operatorname{isgroup}\\left(\\operatorname{mod}\\left(a b, 6\\right), a, b, \\left\\{1, 2, 3, 4, 5\\right\\}\\right)",
+        "text": "not a group",
+        "tex": "\\text{not a group}",
+        "steps": [
+          {
+            "say": "Not closed: 2 with 3 gives 0, which isn't in the set."
+          }
+        ]
+      }
+    },
+    {
+      "line": "isgroup(mod(a + b, 4), a, b, {0, 1, 2, 3})",
+      "result": {
+        "typed": "\\operatorname{isgroup}\\left(\\operatorname{mod}\\left(a + b, 4\\right), a, b, \\left\\{0, 1, 2, 3\\right\\}\\right)",
+        "text": "a group",
+        "tex": "\\text{a group}",
+        "steps": [
+          {
+            "say": "Closed: the rule never leads out of the set."
+          },
+          {
+            "say": "The brackets don't matter, for every three members."
+          },
+          {
+            "say": "0 leaves everything as it is."
+          },
+          {
+            "say": "Everything can be undone. 0 and 2 undo themselves."
+          }
+        ],
+        "note": "The order doesn't matter, so the group is commutative."
+      }
+    },
+    {
+      "line": "isgroup(a - b, a, b, {0, 1, 2})",
+      "result": {
+        "typed": "\\operatorname{isgroup}\\left(a - b, a, b, \\left\\{0, 1, 2\\right\\}\\right)",
+        "text": "not a group",
+        "tex": "\\text{not a group}",
+        "steps": [
+          {
+            "say": "Not closed: 0 with 1 gives -1, which isn't in the set."
+          }
+        ]
+      }
+    },
+    {
+      "line": "around(3, 8)",
+      "result": {
+        "typed": "\\operatorname{around}\\left(3, 8\\right)",
+        "text": "[0, 3, 6, 1, 4, 7, 2, 5]",
+        "tex": "\\left[0, 3, 6, 1, 4, 7, 2, 5\\right]",
+        "steps": [
+          {
+            "say": "Start at 0 and go 3 on, again and again. After 7, the clock starts over at 0."
+          },
+          {
+            "say": "3 and 8 share no factor, so it takes all 8 times."
+          }
+        ],
+        "note": "The order of 3 is 8. It reaches every number."
+      }
+    },
+    {
+      "line": "around(3, 0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "A clock can have from 1 to 60 numbers here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "generators(12)",
+      "result": {
+        "typed": "\\operatorname{generators}\\left(12\\right)",
+        "text": "[1, 5, 7, 11]",
+        "tex": "\\left[1, 5, 7, 11\\right]",
+        "steps": [
+          {
+            "say": "A number reaches everything if it shares no factor with 12."
+          }
+        ],
+        "note": "4 of 12 numbers can make them all.",
+        "table": {
+          "head": [
+            "Number",
+            "Order"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "6"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "4",
+              "3"
+            ],
+            [
+              "5",
+              "12"
+            ],
+            [
+              "6",
+              "2"
+            ],
+            [
+              "7",
+              "12"
+            ],
+            [
+              "8",
+              "3"
+            ],
+            [
+              "9",
+              "4"
+            ],
+            [
+              "10",
+              "6"
+            ],
+            [
+              "11",
+              "12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clockorders(2, 4)",
+      "result": {
+        "typed": "\\operatorname{clockorders}\\left(2, 4\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "The order of a pair or a longer row is the smallest number that the orders of all its parts divide."
+          }
+        ],
+        "note": "4 of the 8 members have the order 4. None reaches everything, so it isn't one large clock.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "4",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clockorders(3, 5)",
+      "result": {
+        "typed": "\\operatorname{clockorders}\\left(3, 5\\right)",
+        "text": "15",
+        "tex": "15",
+        "steps": [
+          {
+            "say": "The order of a pair or a longer row is the smallest number that the orders of all its parts divide."
+          }
+        ],
+        "note": "8 of the 15 members have the order 15. So it's the same as one clock with 15 numbers.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "3",
+              "2"
+            ],
+            [
+              "5",
+              "4"
+            ],
+            [
+              "15",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "samegroup([4, 6], [2, 12])",
+      "result": {
+        "typed": "\\operatorname{samegroup}\\left(\\left[4, 6\\right], \\left[2, 12\\right]\\right)",
+        "text": "true",
+        "tex": "\\text{true}",
+        "steps": [
+          {
+            "say": "Cut each clock into powers of primes. That's allowed, because they share no factor."
+          },
+          {
+            "say": "4 and 6: the pieces are 2, 4 and 3."
+          },
+          {
+            "say": "2 and 12: the pieces are 2, 4 and 3."
+          }
+        ],
+        "note": "The pieces are the same, so it's the same group."
+      }
+    },
+    {
+      "line": "samegroup([4], [2, 2])",
+      "result": {
+        "typed": "\\operatorname{samegroup}\\left(\\left[4\\right], \\left[2, 2\\right]\\right)",
+        "text": "false",
+        "tex": "\\text{false}",
+        "steps": [
+          {
+            "say": "Cut each clock into powers of primes. That's allowed, because they share no factor."
+          },
+          {
+            "say": "4: the pieces are 4."
+          },
+          {
+            "say": "2 and 2: the pieces are 2 and 2."
+          }
+        ],
+        "note": "The pieces are different, so the groups are different. The largest orders are 4 and 2."
+      }
+    },
+    {
+      "line": "abelian(72)",
+      "result": {
+        "typed": "\\operatorname{abelian}\\left(72\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "72 = 2^3 * 3^2"
+          },
+          {
+            "say": "2^3: split the 3 into a sum. There are 3 ways."
+          },
+          {
+            "say": "3^2: split the 2 into a sum. There are 2 ways."
+          }
+        ],
+        "note": "Each one is made of clocks side by side.",
+        "table": {
+          "head": [
+            "Powers of primes",
+            "As few clocks as possible"
+          ],
+          "rows": [
+            [
+              "8, 9",
+              "72"
+            ],
+            [
+              "8, 3, 3",
+              "24, 3"
+            ],
+            [
+              "4, 2, 9",
+              "36, 2"
+            ],
+            [
+              "4, 2, 3, 3",
+              "12, 6"
+            ],
+            [
+              "2, 2, 2, 9",
+              "18, 2, 2"
+            ],
+            [
+              "2, 2, 2, 3, 3",
+              "6, 6, 2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "abelian(0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of members must be from 1 to 10^9.",
         "hint": "Try smaller numbers."
       }
     }

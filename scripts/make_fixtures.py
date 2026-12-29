@@ -1433,6 +1433,9 @@ simulate([v, -x], (x, 1), (v, 0), 10, 100) | simulate([v, -9.81 + 0.25v^2], (h, 
 tinypush([v, -sin(x)], (x, 1), (v, 0), 0.001, 10, 100) | tinypush([10(y - x), x*(28 - z) - y, x*y - 8/3*z], (x, 1), (y, 1), (z, 1), 0.001, 15, 1500) | tinypush([-x], (x, 1), 0.1, 3, 30) | tinypush([x], (x, 1), 0, 1, 10) | leapfrog(-x, (x, 1, 0), 10, 100) | leapfrog(3, (u, 0, -1), 2, 1) | leapfrog(-v, (x, 1, 0), 1, 10) | leapfrog(-x, (x, 1), 1, 10)
 energyrace(-x, (x, 1, 0), 10, 100) | energyrace(-x, (x, 1, 0), 200pi, 2000) | energyrace(2, (x, 0, 1), 1, 4) | orbit([1, 0], [0, 1.2], 1, 10, 200) | orbit([1, 0], [0, 1.5], 1, 5, 100) | orbit([1, 0, 0], [0, 1], 1, 1, 10) | orbit([0, 0], [0, 1], 1, 1, 10) | orbit([a, 0], [0, 1], 1, 1, 10)
 pendulum(pi/3, 1) | pendulum(170 deg, 2) | pendulum(pi, 1) | epidemic(0.4, 0.1, 0.001, 100) | epidemic(0.05, 0.1, 0.1, 30) | epidemic(2, 0.1, 10^-6, 5) | epidemic(0.4, 0, 0.1, 10) | epidemic(0.4, 0.1, 0.1, 2000) | heatrod([100, 0, 0, 0, 20], 1/4, 10) | heatrod([0, 100, 0], 1, 3) | heatrod([1, 2], 1/4, 1) | heatrod([1, 2, 3], 2, 1) | heatrod([1, 2, 3], 1/4, 500)
+symmetries(5) | symmetries(2) | mixup([1, 3, 2], [4, 5]) | mixup([1, 2], [2, 3]) | undo([2, 3, 1]) | undo([1, 1]) | home([2, 3, 1, 5, 4]) | repeat([2, 3, 1, 5, 4], 100) | repeat([2, 1], -3) | swaps([2, 3, 1, 5, 4])
+swaps([1, 2]) | riffle(52) | riffle(7) | fifteen([1, 2, 3, 4, 5, 6, 8, 7, 0]) | fifteen([1, 2, 3]) | optable(mod(a*b, 5), a, b, {1, 2, 3, 4}) | isgroup(mod(a*b, 6), a, b, {1, 2, 3, 4, 5}) | isgroup(mod(a + b, 4), a, b, {0, 1, 2, 3}) | isgroup(a - b, a, b, {0, 1, 2}) | around(3, 8)
+around(3, 0) | generators(12) | clockorders(2, 4) | clockorders(3, 5) | samegroup([4, 6], [2, 12]) | samegroup([4], [2, 2]) | abelian(72) | abelian(0)
 """
 
 #: (typed, right, form, tolerance)
