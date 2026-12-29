@@ -136,6 +136,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless slopes and areas from numbers',
     about: 'Slopes from both sides, bends from three points, noise, better mixes, trapezoids, Simpson, Romberg, Gauss, and random points.',
   },
+  {
+    id: 'simulating-motion',
+    title: 'Endless simulating motion',
+    about: 'Steps by Euler, Heun, Runge and Kutta, springs, planets, pendulums, stiff problems, animals, epidemics, heat and chaos.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

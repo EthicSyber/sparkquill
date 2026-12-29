@@ -44,6 +44,7 @@ import * as sa from './samples.js';
 import * as se from './series.js';
 import * as sh from './shape.js';
 import * as sn from './spans.js';
+import * as mo from './stepping.js';
 import * as st from './stretches.js';
 import * as sf from './surfaces.js';
 import * as sp from './space.js';
@@ -1439,9 +1440,11 @@ function partialTool(e, names) {
 function spanOf(v, count = 3) {
   if (!Array.isArray(v) || v.length !== count || !v.every(isExpr) || v[0].kind !== 's')
     throw new MathSyntaxError(
-      count === 3
-        ? 'This needs a range: a letter, where it starts and where it ends, such as (x, 0, 2).'
-        : 'This needs a range with a number of parts, such as (x, 0, 2, 4).',
+      count === 2
+        ? "This needs a letter with its start, such as (x, 1). The letters e and i are taken, because they're numbers."
+        : count === 3
+          ? 'This needs a range: a letter, where it starts and where it ends, such as (x, 0, 2).'
+          : 'This needs a range with a number of parts, such as (x, 0, 2, 4).',
     );
   return [v[0].name, ...v.slice(1)];
 }
@@ -1623,6 +1626,21 @@ function fixedPointTool(e, start, ...times) {
   }
   return explained(gu.fixedPoint(expression(isEquation ? e.right : e), expression(start), ...times.map((n) => small(n))));
 }
+
+/** Rules, a start for each letter, and some numbers at the end. The last one is the number of steps. */
+const withStarts =
+  (work, after) =>
+  (rules, ...more) => {
+    const [starts, rest] = [more.slice(0, -after).map((v) => spanOf(v, 2)), more.slice(-after)];
+    return explained(work(isList(rules) ? mx.vector(rules) : [expression(rules)], starts, ...rest.slice(0, -1).map(expression), small(rest[rest.length - 1])));
+  };
+
+const pushed = (work) => (e, start, end, n) => {
+  if (!Array.isArray(start) || start.length !== 3 || !start.every(isExpr) || start[0].kind !== 's') {
+    throw new MathSyntaxError('This needs a letter with its place and its speed at the start, such as (x, 1, 0).');
+  }
+  return explained(work(expression(e), [start[0].name, ...start.slice(1)], expression(end), small(n)));
+};
 
 const atStep = (work) => (e, at, h) => explained(work(expression(e), expression(at), expression(h)));
 
@@ -2616,6 +2634,21 @@ const RUN = {
   exactfor: (ps, ws, a, b) => explained(es.exactFor(numbers([ps]), numbers([ws]), expression(a), expression(b))),
   arearace: inPieces(es.race),
   darts: (e, ...more) => explained(es.darts(expression(e), spansOf(more.slice(0, -1)), small(more[more.length - 1], 'a whole number of darts'))),
+  heun: (...trees) => explained(mo.heun(...trees)),
+  midstep: (...trees) => explained(mo.midstep(...trees)),
+  rungekutta: (...trees) => explained(mo.rungeKutta(...trees)),
+  backward: (...trees) => explained(mo.backward(...trees)),
+  steprace: (...trees) => explained(mo.stepRace(...trees)),
+  stepfit: (eq, start, end, room) => explained(mo.stepFit(eq, start, end, fromTree(room))),
+  onestep: (z) => explained(mo.oneStep(expression(z))),
+  simulate: withStarts(mo.simulate, 2),
+  tinypush: withStarts(mo.tinyPush, 3),
+  leapfrog: pushed(mo.leapfrog),
+  energyrace: pushed(mo.energyRace),
+  orbit: (place, speed, m, end, n) => explained(mo.orbit(mx.vector(place), mx.vector(speed), expression(m), expression(end), small(n))),
+  pendulum: (a, b) => explained(mo.pendulum(expression(a), expression(b))),
+  epidemic: (a, b, c, days) => explained(mo.epidemic(expression(a), expression(b), expression(c), small(days))),
+  heatrod: (ts, r, n) => explained(mo.heatRod(numbers([ts]), expression(r), small(n))),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),
@@ -2879,7 +2912,7 @@ export const NAMES = new Set(Object.keys(RUN));
 export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name));
 
 /** The tools that read an equation with y' in it. */
-const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests'];
+const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests', 'heun', 'midstep', 'rungekutta', 'backward', 'steprace', 'stepfit'];
 /** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
 const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate'];
 const TAKES_TREES = new Set([

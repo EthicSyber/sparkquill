@@ -18781,6 +18781,436 @@ function estWhich(rng) {
   return { prompt, right: RULE_NAMES[i], wrong: upTo(3, (k) => others[(start + k) % 5]), why: RULE_REASONS[i] };
 }
 
+const [MARK_Y, MARK_V, MARK_X] = ["y'", "v'", "x''"];
+const ofY = (a) => poly([a, 0]).replaceAll('x', 'y');
+const perStep = (d) => (d > 1 ? over(1, d) : '1');
+
+function motEuler(rng) {
+  const [a, y, d] = [nonzero(rng, -6, 6), rng.int(1, 20), rng.int(2, 6)];
+  const ask = `${f(`${MARK_Y} = ${ofY(a)}`)} and ${f(`y(0) = ${y}`)}. Where does one of Euler's steps with ${f(`h = ${over(1, d)}`)} lead?`;
+  const wrong = [[y * (d - a), d], [a * y, d], [y * (1 + a), 1], [y + a, 1], [y * (d + a) + d, d], [y * d + a, d]]; // prettier-ignore
+  return volIs(ask, [y * (d + a), d], wrong, f(`${y} + ${over(1, d)} ${DOT} ${inBrackets(a * y)}`));
+}
+
+function motTwo(rng) {
+  const [a, b, y] = [rng.int(1, 6), rng.int(1, 3), rng.int(1, 9)];
+  const one = y + b * y;
+  const two = one + a + b * one;
+  const ask = `${f(`${MARK_Y} = ${inFront(a)}x + ${inFront(b)}y`)} and ${f(`y(0) = ${y}`)}. What's ${f('y(2)')} with two of Euler's steps?`;
+  const wrong = [one, two - a, two + a, y + 2 * b * y, one + b * one + 2 * a];
+  return restIs(ask, two, wrong, `After the first step, ${f('y')} is ${one}. There, the slope is ${a + b * one}.`);
+}
+
+function motPlace(rng) {
+  const [k, c, n] = [rng.int(1, 6), rng.int(0, 20), rng.int(2, 6)];
+  const right = c + (k * n * (n - 1)) / 2;
+  const ask = `${f(`${MARK_Y} = ${inFront(k)}x`)} and ${f(`y(0) = ${c}`)}. What's ${f(`y(${n})`)} with ${n} of Euler's steps?`;
+  const wrong = [c + (k * n * (n + 1)) / 2, c + k * n * n, right + 1, c + k * (n - 1), right + k * n + 2];
+  return restIs(ask, right, wrong, `The slopes are ${upTo(n, (j) => k * j).join(', ')}. The last place isn't used any more.`);
+}
+
+function motTank(rng) {
+  const [full, more, p] = [10 * rng.int(5, 40), rng.int(1, 15), rng.int(1, 9)];
+  const out = full * p;
+  const ask = `A tank holds ${full} liters. Every minute, ${more} liters run in, and ${p}% of what's in the tank runs out. How many liters are in it after one of Euler's steps of a minute?`;
+  const wrong = [100 * full - out, 100 * (full + more) + out, 100 * (full - more) - out, 100 * (full + more - p), 100 * (full + more)].map((n) => [n, 2]);
+  return decimalIs(ask, 100 * (full + more) - out, 2, wrong, f(`${full} + ${more} - ${decimal(out, 2)}`));
+}
+
+function motRest(rng) {
+  const [p, k] = [rng.pick([1, 2, 4, 5, 10, 20]), rng.int(1, 12)];
+  const [more, right] = [k * p, 100 * k];
+  const ask = `Every minute, ${more} liters run into a tank, and ${p}% of what's in the tank runs out. At how many liters does nothing change any more?`;
+  return restIs(ask, right, [more * p + 3, right / 2, 10 * right, right + more, 100 - p], `${p}% of ${right} liters are ${more} liters.`);
+}
+
+function motCount(rng) {
+  const [a, w, k] = [rng.int(0, 9), rng.int(1, 12), rng.pick([1, 2, 4, 5, 10, 20, 25])];
+  const n = div(w * 100, k);
+  const ask = `You simulate from ${a} to ${a + w} with steps of ${decimal(k, 2)}. How many steps is that?`;
+  return restIs(ask, n, [n + 1, n - 1, w * k, div((a + w) * 100, k) + 2, div(n, 2)], `The way is ${w} long. ${f(`\\frac{${w}}{${decimal(k, 2)}}`)}`);
+}
+
+const STEP_WAYS = [
+  ["Euler's method", 1, 1],
+  ["Heun's method", 2, 2],
+  ['the midpoint method', 2, 2],
+  ['the Runge-Kutta method with four looks', 4, 4],
+];
+
+function motLooks(rng) {
+  const [[way, , each], n] = [rng.pick(STEP_WAYS), 5 * rng.int(2, 60)];
+  const wrong = [1, 2, 3, 4, 8].filter((k) => k !== each).map((k) => k * n);
+  return restIs(`How often do you look at the rule for ${n} steps with ${way}?`, each * n, wrong, `${each === 1 ? 'One look' : `${each} looks`} per step.`);
+}
+
+function motSmaller(rng) {
+  const [[way, p], k, e, n] = [rng.pick(STEP_WAYS), rng.int(2, 3), rng.int(1, 9), 10 * rng.int(1, 9)];
+  const all = e * k ** p;
+  const ask = `With ${n} steps, ${way} is off by ${decimal(all, 5)}. About how large is the error with ${k * n} steps?`;
+  const wrong = [[e * k, 5], [all, 6], [all * k, 5], [2 * all, 5], [all, 5]]; // prettier-ignore
+  return decimalIs(ask, e, 5, wrong, `The order is ${p}, so the error gets ${k ** p} times smaller.`);
+}
+
+function motHeun(rng) {
+  const [s, t, d, y] = [rng.int(-5, 12), rng.int(-5, 12), rng.int(1, 5), rng.int(0, 20)];
+  const ask = `The slope here is ${s}, and the slope ahead is ${t}. The step is ${d > 1 ? f(over(1, d)) : 1} wide, and the old value is ${y}. What's the new value with Heun's method?`;
+  const top = 2 * d * y + s + t;
+  const wrong = [[d * y + s, d], [d * y + t, d], [d * y + s + t, d], [s + t, 2 * d], [top + 2 * d, 2 * d], [top + 1, 2 * d]]; // prettier-ignore
+  return volIs(ask, [top, 2 * d], wrong, `The mean of the slopes is ${f(frac(s + t, 2))}.`);
+}
+
+function motHeunStep(rng) {
+  const [a, y] = [nonzero(rng, -5, 6), rng.int(1, 12)];
+  const ask = `${f(`${MARK_Y} = ${ofY(a)}`)} and ${f(`y(0) = ${y}`)}. What's ${f('y(1)')} with one step of Heun's method?`;
+  const top = y * (2 + 2 * a + a * a);
+  const wrong = [[y * (1 + a), 1], [y * (1 + a) ** 2, 1], [top + 2 * y, 2], [y * (1 + a + a * a), 1], [top + 1, 2], [top + 3, 2]]; // prettier-ignore
+  return volIs(ask, [top, 2], wrong, `The slope here is ${a * y}. Euler would land at ${y + a * y}, and the slope there is ${a * (y + a * y)}.`);
+}
+
+function motMiddle(rng) {
+  const [k, y, h] = [rng.int(1, 8), rng.int(1, 9), rng.int(1, 3)];
+  const ask = `${f(`${MARK_Y} = ${inFront(k)}x + y`)} and ${f(`y(0) = ${y}`)}. What's ${f(`y(${h})`)} with one step of the midpoint method?`;
+  const slope = k * h + y * (2 + h);
+  const top = 2 * y + h * slope;
+  const wrong = [[y + h * y, 1], [y + h * slope, 1], [slope, 2], [top + 2, 2], [y + h * (k * h + y + h * y), 1], [top + 1, 2]]; // prettier-ignore
+  const why = `In the middle, ${f('x')} is ${f(frac(h, 2))} and ${f('y')} is ${f(frac(y * (2 + h), 2))}. The slope there is ${f(frac(slope, 2))}.`;
+  return volIs(ask, [top, 2], wrong, why);
+}
+
+function motMix(rng) {
+  const [a, b, c, d] = upTo(4, () => rng.int(0, 15));
+  const top = a + 2 * b + 2 * c + d;
+  const wrong = [[a + b + c + d, 4], [top, 4], [top, 3], [a + 4 * b + 4 * c + d, 6], [top + 6, 6], [top + 1, 6]]; // prettier-ignore
+  const why = f(`\\frac{${a} + 2 ${DOT} ${b} + 2 ${DOT} ${c} + ${d}}{6}`);
+  return volIs(`The four slopes of a Runge-Kutta step are ${a}, ${b}, ${c} and ${d}. What's their mix?`, [top, 6], wrong, why);
+}
+
+function motFour(rng) {
+  const [a, b, c, m, t, y] = [rng.int(0, 9), rng.int(0, 9), rng.int(0, 9), rng.int(6, 12), rng.int(1, 9), rng.int(0, 20)];
+  const d = 6 * m - a - 2 * b - 2 * c;
+  const ask = `The four slopes of a Runge-Kutta step are ${a}, ${b}, ${c} and ${d}. The step is 0.${t} wide, and the old value is ${y}. What's the new value?`;
+  const wrong = [10 * y + m, 10 * (y + m), 10 * y + 6 * t * m, t * m, 10 * y + 2 * t * m].map((n) => [n, 1]);
+  return decimalIs(ask, 10 * y + t * m, 1, wrong, `The mix of the slopes is ${m}. ${f(`${y} + 0.${t} ${DOT} ${m}`)}`);
+}
+
+function motBetter(rng) {
+  const [[way, p], j, b, up] = [rng.pick(STEP_WAYS), rng.int(1, 6), rng.int(200, 900), rng.pick([1, -1])];
+  const n = 2 ** p;
+  const ask = `With a step, ${way} says ${decimal(b - up * (n - 1) * j, 2)}, and with half of it, ${decimal(b, 2)}. What's a better guess?`;
+  const wrong = [[b - up * j, 2], [b + up * (n - 1) * j + 7, 2], [2 * b - up * (n - 1) * j, 3], [b + up * n * j, 2], [b + 2 * up * j, 2]]; // prettier-ignore
+  const missing = p === 1 ? 'The missing part is the difference of the two' : `The missing part is the difference, divided by ${n - 1}`;
+  return decimalIs(ask, b + up * j, 2, wrong, `${missing}: ${decimal(j, 2)}.`);
+}
+
+function motOff(rng) {
+  const [[way, p], j, b] = [rng.pick(STEP_WAYS), rng.int(1, 9), rng.int(1200, 9000)];
+  const n = 2 ** p;
+  const ask = `With a step, ${way} says ${decimal(b, 4)}, and with half of it, ${decimal(b + (n - 1) * j, 4)}. About how far off is the second value?`;
+  const wrong = [[n * j, 4], [j * (n - 1) * 10, 4], [j, 3], [2 * j, 4], [j, 5]]; // prettier-ignore
+  return decimalIs(ask, j, 4, wrong, `The order is ${p}. So divide the difference by ${f(`2^${p} - 1 = ${n - 1}`)}.`);
+}
+
+function motOrder(rng) {
+  const k = rng.int(2, 9);
+  if (rng.int(0, 1)) {
+    const ask = `In one step, a method's error is like ${f(`h^${k}`)}. What's its order for the whole way?`;
+    return restIs(ask, k - 1, [k, k + 1, k - 2, 2 * k], 'All the steps together lose one power.');
+  }
+  const ask = `A method has the order ${k}. Its error in one single step is like which power of ${f('h')}?`;
+  return restIs(ask, k + 1, [k, k - 1, 2 * k, k + 2], 'One step is one power better than the whole way.');
+}
+
+function motGuess(rng) {
+  const [s, d, j] = [rng.int(-9, 12), nonzero(rng, -9, 9), rng.int(1, 9)];
+  const ask = `Heun's two slopes are ${s} and ${s + d}, and the step is 0.${j} long. What's the guess of the error, from the gap to Euler's result?`;
+  const n = j * abs(d);
+  return decimalIs(ask, 5 * n, 2, [[n, 1], [5 * n, 3], [n, 2], [5 * n + 5, 2], [2 * n, 1]], f(`\\frac{0.${j}}{2} ${DOT} ${abs(d)}`)); // prettier-ignore
+}
+
+function motFit(rng) {
+  const [first, b, j, u] = [rng.int(1, 5), rng.int(1, 5), rng.int(1, 9), rng.int(1, 3)];
+  const a = first + (first === b ? 1 : 0);
+  const ask = `A step of 0.${j} has the guess ${decimal(b * b * u, 4)}, and you allow ${decimal(a * a * u, 4)}. Without a factor for safety, how long is the next step with Heun's method?`;
+  const wrong = [[j * b, 10 * a], [j * a * a, 10 * b * b], [j * b * b, 10 * a * a], [j, 10], [j * a, 20 * b], [9 * j * a, 100 * b]]; // prettier-ignore
+  return volIs(ask, [j * a, 10 * b], wrong, `The guess grows like ${f('h^2')}, so take the root: ${f(`0.${j} ${DOT} \\sqrt{${over(a * a, b * b)}}`)}`);
+}
+
+function motLetter(rng) {
+  const [a, b] = [rng.int(0, 9), rng.int(1, 20)];
+  const both = (p, q) => (q ? `${ofY(p)} ${q < 0 ? '-' : '+'} ${inFront(abs(q))}v` : ofY(p));
+  const left = `y''${a ? ` + ${inFront(a)}${MARK_Y}` : ''} + ${inFront(b)}y = 0`;
+  const others = [both(b, a), both(-b, a), both(b, -a), a ? both(-a, -b) : both(-2 * b, 0), both(-b - 1, -a), both(3 * b, a)];
+  const ask = `${f(left)}. You set ${f(`${MARK_Y} = v`)}. What's ${f(MARK_V)}?`;
+  return formulaIs(ask, both(-b, -a), others, `${f(MARK_V)} is the second derivative. Solve for it, and write ${f('v')} for the first derivative.`);
+}
+
+function motFall(rng) {
+  const [high, v, n] = [5 * rng.int(20, 60), rng.int(-9, 20), rng.int(2, 4)];
+  const right = high + n * v - 5 * n * (n - 1);
+  const ask = `A ball is ${high} m high and has the speed ${v} m/s, where up is positive. The pull is −10 m/s². At which height is it after ${n} of Euler's steps of a second?`;
+  const why = `The speeds are ${upTo(n, (k) => v - 10 * k).join(', ')}. The last change of the speed doesn't count yet.`;
+  return restIs(ask, right, [high + n * v - 5 * n * n, high + n * v, right - 10 * n, high + v, right + 5], why);
+}
+
+function motFinal(rng) {
+  const [a, b] = [rng.int(1, 9), rng.int(1, 9)];
+  const ask = `A falling thing follows ${f(`${MARK_V} = ${a * a} - \\frac{v^2}{${b * b}}`)}. Which speed does it get close to in the end?`;
+  return restIs(ask, a * b, [a * a * b * b, a + b, a * a * b, a * b + 1, 2 * a * b], `Nothing changes when ${f(`v^2 = ${a * a} ${DOT} ${b * b}`)}.`);
+}
+
+function motState(rng) {
+  const [n, flat] = [rng.int(2, 30), rng.int(0, 1)];
+  const k = flat ? 4 : 6;
+  const what = flat ? 'pucks that slide on flat ice, without turning' : 'asteroids that move in space';
+  const wrong = [(n * k) / 2, n, (10 - k) * n, 2 * n, k * n + 2];
+  return restIs(`How many numbers are in the state of ${n} ${what}?`, k * n, wrong, `Each one has ${k / 2} for the place and ${k / 2} for the speed.`);
+}
+
+function motEnergy(rng) {
+  const [j, times] = [rng.int(1, 19), rng.int(0, 1)];
+  const ask = `By what ${times ? 'do two' : 'does one'} of Euler's steps with ${f(`h = ${decimal(j, 1)}`)} multiply the energy of the spring ${f(`${MARK_X} = -x`)}?`;
+  const n = 100 + j * j;
+  if (times) {
+    const wrong = [[100 + 2 * j * j, 2], [n, 2], [n * n, 3], [n * n + 100, 4], [100 + 4 * j, 2]]; // prettier-ignore
+    return decimalIs(ask, n * n, 4, wrong, `Each step multiplies it by ${f(`1 + h^2 = ${decimal(n, 2)}`)}.`);
+  }
+  return decimalIs(ask, n, 2, [[100 + 10 * j, 2], [j * j, 2], [100 + 2 * j * j, 2], [n + 10, 2], [n, 1]], f(`1 + ${decimal(j, 1)}^2`)); // prettier-ignore
+}
+
+function motFirst(rng) {
+  const [k, x, v, d] = [rng.int(1, 5), rng.int(1, 12), rng.int(-6, 6), rng.int(2, 5)];
+  const ask = `${f(`${MARK_X} = -${inFront(k)}x`)}, with ${f(`x = ${x}`)}, ${f(`v = ${v}`)} and ${f(`h = ${over(1, d)}`)}. Where is it after one step, if the speed goes first?`;
+  const [n, top] = [d * d, d * d * x + d * v - k * x];
+  const wrong = [[d * x + v, d], [top + 2 * k * x, n], [d * v - k * x, n], [2 * n * x + 2 * d * v - k * x, 2 * n], [top + n, n], [top + 1, n]]; // prettier-ignore
+  return volIs(ask, [top, n], wrong, `The new speed is ${f(frac(d * v - k * x, d))}, and the place uses it.`);
+}
+
+function motFrog(rng) {
+  const [k, x, v, d] = [rng.int(1, 5), rng.int(1, 12), rng.int(-6, 6), rng.int(1, 4)];
+  const ask = `${f(`${MARK_X} = -${inFront(k)}x`)}, with ${f(`x = ${x}`)}, ${f(`v = ${v}`)} and ${f(`h = ${perStep(d)}`)}. Where is it after one leapfrog step?`;
+  const [n, top] = [2 * d * d, 2 * d * d * x + 2 * d * v - k * x];
+  const wrong = [[d * d * x + d * v - k * x, d * d], [d * x + v, d], [top + 2 * k * x, n], [top + n, n], [top + 1, n], [top - 1, n]]; // prettier-ignore
+  return volIs(ask, [top, n], wrong, `After half a push, the speed is ${f(frac(2 * d * v - k * x, 2 * d))}.`);
+}
+
+function motPull(rng) {
+  const [n, near] = [rng.int(2, 12), rng.int(0, 1)];
+  const ask = `A probe flies to ${near ? `${f(over(1, n))} of` : `${n} times`} its distance from a planet. By which factor does the pull change?`;
+  const why = "The distance is squared, and it's below the line.";
+  if (near) return restIs(ask, n * n, [n, 2 * n + 1, n ** 3, n * n + 1], why);
+  return volIs(ask, [1, n * n], [[1, n], [1, 2 * n + 1], [1, n ** 3], [n * n, 1], [1, n + 1]], why); // prettier-ignore
+}
+
+function motPullAt(rng) {
+  const [[a, b, c], m] = [rng.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5]]), 10 * rng.int(1, 30)]; // prettier-ignore
+  const start = `The pull is ${f(`\\frac{${m}}{r^2}`)} toward the origin.`;
+  if (rng.int(0, 1)) {
+    const ask = `${start} What's ${f(MARK_X)} at the place ${spotAt(a, b)}?`;
+    const wrong = [[m * a, c ** 3], [-m * b, c ** 3], [-m, c * c], [-m * a, c * c], [-m * a - 1, c ** 3]]; // prettier-ignore
+    return volIs(ask, [-m * a, c ** 3], wrong, `${f(`r = ${c}`)}, and ${f(`${MARK_X} = -\\frac{${m} x}{r^3}`)}`);
+  }
+  const ask = `${start} How strong is it at the place ${spotAt(a, b)}?`;
+  return volIs(ask, [m, c * c], [[m, c], [m, (a + b) ** 2], [m, c ** 3], [m, a * b], [m + 1, c * c]], f(`r = \\sqrt{${a}^2 + ${b}^2} = ${c}`)); // prettier-ignore
+}
+
+function motKepler(rng) {
+  const [k, back] = [rng.int(2, 9), rng.int(0, 1)];
+  const why = f(`${k * k}^{1.5} = ${k}^3`);
+  if (back) {
+    const ask = `The year of a planet is ${k ** 3} times as long as that of another one around the same star. How many times as far from the star is it?`;
+    return restIs(ask, k * k, [k, k ** 3, k * k + 1, 2 * k + 1], why);
+  }
+  return restIs(
+    `A planet is ${k * k} times as far from its star as another one. How many times as long is its year?`,
+    k ** 3,
+    [k * k, k, k ** 4, k ** 3 + k],
+    why,
+  );
+}
+
+function motString(rng) {
+  const [k, back] = [rng.int(2, 12), rng.int(0, 1)];
+  const why = 'The length is under a root.';
+  if (back) {
+    const ask = `A pendulum should take ${k} times as long for a small swing. How many times as long must its string be?`;
+    return restIs(ask, k * k, [k, 2 * k + 1, k ** 3, k * k + 1], why);
+  }
+  const ask = `You make the string of a pendulum ${k * k} times as long. How many times as long does a small swing take?`;
+  return restIs(ask, k, [k * k, 2 * k + 1, k + 1, k ** 3], why);
+}
+
+function motReal(rng) {
+  const [m, t] = [rng.int(4, 9), rng.int(1, 12)];
+  const ask = `For small angles, a pendulum needs ${decimal(m * t, 1)} seconds for a swing. From a large angle, Gauss's two means end at 0.${m}. How many seconds does the real swing take?`;
+  const wrong = [[m * m * t, 2], [m * t, 1], [m * t + m, 1], [2 * t + 1, 0], [10 * t + 5, 1]]; // prettier-ignore
+  return decimalIs(ask, t, 0, wrong, `${f(`\\frac{${decimal(m * t, 1)}}{0.${m}}`)}. A large swing takes longer.`);
+}
+
+function motFactor(rng) {
+  const [k, d] = [rng.int(2, 60), rng.pick([2, 4, 5, 10])];
+  const ask = `${f(`${MARK_Y} = -${k}y`)}. By what does one of Euler's steps with ${f(`h = ${over(1, d)}`)} multiply ${f('y')}?`;
+  const calm = abs(d - k) === d ? 'so the size stays the same' : 'so it explodes';
+  const grows = abs(d - k) < d ? 'so the values fade' : calm;
+  const wrong = [[d + k, d], [-k, d], [k - d, d], [d, d + k], [d - k - 1, d], [1 - k, 1]]; // prettier-ignore
+  return volIs(ask, [d - k, d], wrong, `It's ${f(`1 - ${over(k, d)}`)}, ${grows}.`);
+}
+
+function motLimit(rng) {
+  const k = rng.int(3, 200);
+  const ask = `${f(`${MARK_Y} = -${k}y`)}. Below which step do the values of Euler's method fade?`;
+  return volIs(ask, [2, k], [[1, k], [4, k], [k, 2], [1, 2 * k], [3, k]], `The factor ${f(`1 - ${k}h`)} has to stay above ${f('-1')}.`); // prettier-ignore
+}
+
+function motBack(rng) {
+  const [k, d] = [rng.int(2, 60), rng.int(1, 9)];
+  const ask = `${f(`${MARK_Y} = -${k}y`)}. By what does one backward step of Euler's with ${f(`h = ${perStep(d)}`)} multiply ${f('y')}?`;
+  const wrong = [[d - k, d], [d + k, d], [d, k], [1, 1 + d * k], [d, d + k + 1], [d + 1, d + k + 2]]; // prettier-ignore
+  return volIs(ask, [d, d + k], wrong, f(`\\frac{1}{1 + ${d > 1 ? over(k, d) : k}}`));
+}
+
+function motGoal(rng) {
+  const [k, g, first] = [rng.int(1, 6), rng.int(0, 20), rng.int(0, 40)];
+  const y = first + (first === g ? 1 : 0);
+  const rule = `${MARK_Y} = -${inFront(k)}${g ? `(y - ${g})` : 'y'}`;
+  const ask = `${f(rule)} and ${f(`y(0) = ${y}`)}. Where does one backward step of Euler's with ${f('h = 1')} lead?`;
+  const top = y + k * g;
+  const wrong = [[y - k * (y - g), 1], [y, g ? 1 + k : k + 2], [k * y + g, 1 + k], [y + g + (k > 1 ? 0 : 2), 2], [top + 1, 1 + k], [top + 2, 1 + k]]; // prettier-ignore
+  return volIs(ask, [top, 1 + k], wrong, `The new value has to fit ${f(`${ofY(1 + k)} = ${top}`)}.`);
+}
+
+function motAnimals(rng) {
+  const [a, b, n, hunted] = [rng.int(1, 9), rng.int(1, 5), rng.int(2, 12), rng.int(0, 1)];
+  const [rate, meet, right] = [decimal(b * n, 2), decimal(b, 3), 10 * n];
+  const rest = hunted
+    ? `The hares follow ${f(`x' = ${rate} x - ${meet} x y`)}. With how many lynxes does the number of hares stay the same?`
+    : `The lynxes follow ${f(`y' = ${meet} x y - ${rate} y`)}. With how many hares does the number of lynxes stay the same?`;
+  const ask = `There are ${f('x')} hares and ${f('y')} lynxes. ${rest}`;
+  return restIs(ask, right, [right * 10, n, right + 10 * a, b * n, right / 2], f(`\\frac{${rate}}{${meet}}`));
+}
+
+function motMeet(rng) {
+  const [x, y, a, b] = [10 * rng.int(2, 20), rng.int(2, 60), rng.int(1, 9), rng.int(1, 4)];
+  const ask = `Hares follow ${f(`x' = 0.${a} x - 0.0${b} x y`)}. There are ${x} hares and ${y} lynxes. By how much do the hares change per year? A loss counts as negative.`;
+  const [up, down] = [(x * a) / 10, x * b * y];
+  const top = 100 * up - down;
+  const wrong = [[100 * up + down, 100], [-top, 100], [up, 1], [100 * up - x * b, 100], [top + 100 * x, 100], [top + 200, 100]]; // prettier-ignore
+  return volIs(ask, [top, 100], wrong, `${up} more, and ${f(frac(down, 100))} fewer.`);
+}
+
+function motSpread(rng) {
+  const [b, days] = [rng.int(1, 9), rng.int(2, 20)];
+  const ask = `At the start of an epidemic, an ill person infects 0.${b} people per day and is ill for ${days} days. What's ${f('R')}?`;
+  const all = b * days;
+  return decimalIs(ask, all, 1, [[all, 2], [b + 10 * days, 1], [all + 5, 1], [all, 0], [2 * all, 1]], f(`0.${b} ${DOT} ${days}`)); // prettier-ignore
+}
+
+const HERDS = [['1.25', 20], ['2', 50], ['2.5', 60], ['4', 75], ['5', 80], ['25', 96], ['10', 90], ['12.5', 92], ['20', 95], ['25', 96]]; // prettier-ignore
+
+function motHerd(rng) {
+  const [[r, p], turn] = [rng.pick(HERDS), rng.int(0, 1)];
+  const start = `For an illness, ${f(`R = ${r}`)}.`;
+  const part = f(`\\frac{1}{${r}}`);
+  if (turn) {
+    const ask = `${start} The wave turns when which percentage of the people can still catch it?`;
+    return restIs(ask, 100 - p, [p, p === 50 ? 25 : 50, 105 - p, 110 - p, 100], `${part} is ${100 - p}%.`);
+  }
+  const ask = `${start} Which percentage of the people must be safe so that no wave starts?`;
+  return restIs(ask, p, [100 - p, p - 5, p + 3, p - 10, 100], `Only ${part} may be left, and that's ${100 - p}%.`);
+}
+
+function motIll(rng) {
+  const [b, g, c, most] = [rng.int(2, 9), rng.int(1, 3), rng.int(1, 4), rng.int(5, 9)];
+  const s = Math.min(most, 10 - c);
+  const ask = `${f('s')} is the share of healthy people, ${f('c')} the share of ill people, and ${f(`c' = 0.${b} s c - 0.${g} c`)}. Now ${f(`s = 0.${s}`)} and ${f(`c = 0.${c}`)}. What's ${f('c')} after one of Euler's steps of a day?`;
+  const [more, less] = [b * s * c, 10 * g * c];
+  const right = 100 * c + more - less;
+  const wrong = [100 * c + more, 100 * c - less, more + 1, right + 2 * less, right + 5].map((n) => [n, 3]);
+  return decimalIs(ask, right, 3, wrong, `${decimal(more, 3)} get ill, and ${decimal(g * c, 2)} get well.`);
+}
+
+function motHeat(rng) {
+  const [a, b, last, d] = [5 * rng.int(0, 20), 5 * rng.int(0, 20), 5 * rng.int(0, 20), rng.pick([2, 4, 5, 10])];
+  const c = last + (a + last === 2 * b ? 5 : 0);
+  const ask = `A place in a rod has ${b} degrees, its neighbors have ${a} and ${c} degrees, and the share is ${f(over(1, d))}. What's its next temperature?`;
+  const bend = a - 2 * b + c;
+  const top = d * b + bend;
+  const wrong = [[bend, d], [d * b - bend, d], [a + b + c, 3], [b + bend, 1], [top + d, d], [top + 5 * d, d]]; // prettier-ignore
+  return volIs(ask, [top, d], wrong, f(`${b} + ${over(1, d)} ${DOT} ${inBrackets(bend)}`));
+}
+
+function motLine(rng) {
+  const [n, start, step] = [rng.int(2, 6), rng.int(0, 50), nonzero(rng, -9, 15)];
+  const a = start + (step < 0 ? 60 : 0);
+  const k = rng.int(1, n);
+  const right = a + k * step;
+  const ask = `The ends of a rod are held at ${a} and ${a + (n + 1) * step} degrees. Between them are ${n} places at even distances. How warm is number ${k} of them, counted from the end with ${a} degrees, after a very long time?`;
+  const wrong = [right - step, right + step, right + 1, div(abs(2 * a + (n + 1) * step), 2) + 2, right + 3];
+  return restIs(ask, right, wrong, `In the end, it's a straight line. From place to place, it's ${step} degrees.`);
+}
+
+function motCloser(rng) {
+  const [k, work] = [rng.int(2, 12), rng.int(0, 1)];
+  const start = `In a simulation of a warm rod, you want the places ${k} times as close, with the same share per step.`;
+  if (work)
+    return restIs(
+      `${start} How many times as much work is that in all?`,
+      k ** 3,
+      [k, k * k, 2 * k + 1, k ** 4],
+      `${k} times as many places, and ${k * k} times as many steps.`,
+    );
+  return restIs(
+    `${start} How many times shorter must the steps in time be?`,
+    k * k,
+    [k, 2 * k + 1, k ** 3, k * k + 1],
+    'The distance is squared in the share.',
+  );
+}
+
+function motChaos(rng) {
+  const first = rng.int(1, 99);
+  const j = first + (first === 50 ? 1 : 0);
+  const right = 4 * j * (100 - j);
+  const ask = `Repeat ${f('x \\to 4x(1 - x)')}. Which number comes after ${decimal(j, 2)}?`;
+  const wrong = [[4 * j, 2], [j * (100 - j), 4], [100 - j, 2], [right + 100, 4], [4 * j * j, 4]]; // prettier-ignore
+  return decimalIs(ask, right, 4, wrong, f(`4 ${DOT} ${decimal(j, 2)} ${DOT} ${decimal(100 - j, 2)}`));
+}
+
+function motTime(rng) {
+  const [d, k, m] = [rng.int(2, 9), rng.int(3, 8), rng.int(1, 3)];
+  const start = `In a chaotic motion, a gap gets 10 times larger every ${d} hours.`;
+  if (rng.int(0, 1)) {
+    const ask = `${start} Now you know the start ${10 ** m} times better than before. How many hours farther can you see?`;
+    return restIs(ask, d * m, [d * 10 ** m, 10 ** m, d + m + 1, d * (m + 1)], `That's ${m === 1 ? 'one factor' : `${m} factors`} of 10.`);
+  }
+  const ask = `${start} It starts at ${f(`10^{-${k}}`)}. After how many hours is it 1?`;
+  return restIs(ask, d * k, [k, 10 * d, d * (k + 1), d * (k - 1), d ** 2 + k * k + 1], `That's ${k} factors of 10.`);
+}
+
+const STEP_NAMES = ['The leapfrog', 'A backward method', 'Steps that fit', 'The Runge-Kutta method with even steps'];
+const STEP_REASONS = [
+  "The time is long, and its energy error doesn't add up.",
+  'The problem is stiff, so the step has to look at its end.',
+  "Long steps where it's calm, and short ones where it's wild.",
+  'Nothing is special here, and with the order 4, a few steps are enough.',
+];
+const STEP_JOBS = [
+  ['You follow {n} atoms that pull each other for billions of swings, and no energy gets lost.', 0],
+  ['You want to know where the moons of a planet are in {n} million years.', 0],
+  ["One part of a reaction is {n},000 times faster than the rest. It's over at once, but long steps still explode.", 1],
+  ['You simulate the heat in a thin foil with {n} layers, and only the slow part interests you.', 1],
+  ['A probe drifts for {n} months, and then it swings around a planet in a few hours.', 2],
+  ['A neuron rests nearly all the time, and {n} times per minute, it fires in a flash.', 2],
+  ['A ball flies for {n} seconds through calm air with some drag, and you need an exact place.', 3],
+  ['Water cools down smoothly for {n} minutes. You just want a good value with little work.', 3],
+];
+
+function motWhich(rng) {
+  const [text, i] = rng.pick(STEP_JOBS);
+  const prompt = `${text.replace('{n}', String(rng.int(11, 40)))} Which method fits best?`;
+  return { prompt, right: STEP_NAMES[i], wrong: STEP_NAMES.filter((_, k) => k !== i), why: STEP_REASONS[i] };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -20456,6 +20886,51 @@ export const KINDS = Object.freeze({
   'est-more': kind('slopes-and-areas-from-numbers', 'Many letters', 'intermediate', estMore),
   'est-mean': kind('slopes-and-areas-from-numbers', 'Many letters', 'entry', estMean),
   'est-which': kind('slopes-and-areas-from-numbers', 'Many letters', 'entry', estWhich, false),
+  'mot-euler': kind('simulating-motion', 'Step by step', 'entry', motEuler),
+  'mot-two': kind('simulating-motion', 'Step by step', 'intermediate', motTwo),
+  'mot-place': kind('simulating-motion', 'Step by step', 'intermediate', motPlace),
+  'mot-tank': kind('simulating-motion', 'Step by step', 'entry', motTank),
+  'mot-rest': kind('simulating-motion', 'Step by step', 'entry', motRest),
+  'mot-count': kind('simulating-motion', 'Step by step', 'entry', motCount),
+  'mot-looks': kind('simulating-motion', 'Better steps', 'entry', motLooks),
+  'mot-heun': kind('simulating-motion', 'Better steps', 'entry', motHeun),
+  'mot-heun-step': kind('simulating-motion', 'Better steps', 'intermediate', motHeunStep),
+  'mot-middle': kind('simulating-motion', 'Better steps', 'intermediate', motMiddle),
+  'mot-mix': kind('simulating-motion', 'Better steps', 'entry', motMix),
+  'mot-four': kind('simulating-motion', 'Better steps', 'intermediate', motFour),
+  'mot-smaller': kind('simulating-motion', 'How far off', 'intermediate', motSmaller),
+  'mot-better': kind('simulating-motion', 'How far off', 'intermediate', motBetter),
+  'mot-off': kind('simulating-motion', 'How far off', 'advanced', motOff),
+  'mot-order': kind('simulating-motion', 'How far off', 'entry', motOrder),
+  'mot-guess': kind('simulating-motion', 'How far off', 'entry', motGuess),
+  'mot-fit': kind('simulating-motion', 'How far off', 'advanced', motFit),
+  'mot-letter': kind('simulating-motion', 'Place and speed', 'intermediate', motLetter),
+  'mot-fall': kind('simulating-motion', 'Place and speed', 'intermediate', motFall),
+  'mot-final': kind('simulating-motion', 'Place and speed', 'intermediate', motFinal),
+  'mot-state': kind('simulating-motion', 'Place and speed', 'entry', motState),
+  'mot-energy': kind('simulating-motion', 'Place and speed', 'intermediate', motEnergy),
+  'mot-first': kind('simulating-motion', 'Place and speed', 'intermediate', motFirst),
+  'mot-frog': kind('simulating-motion', 'Place and speed', 'advanced', motFrog),
+  'mot-pull': kind('simulating-motion', 'Planets and pendulums', 'entry', motPull),
+  'mot-pull-at': kind('simulating-motion', 'Planets and pendulums', 'advanced', motPullAt),
+  'mot-kepler': kind('simulating-motion', 'Planets and pendulums', 'intermediate', motKepler),
+  'mot-string': kind('simulating-motion', 'Planets and pendulums', 'entry', motString),
+  'mot-real': kind('simulating-motion', 'Planets and pendulums', 'intermediate', motReal),
+  'mot-factor': kind('simulating-motion', 'Stiff problems', 'entry', motFactor),
+  'mot-limit': kind('simulating-motion', 'Stiff problems', 'entry', motLimit),
+  'mot-back': kind('simulating-motion', 'Stiff problems', 'intermediate', motBack),
+  'mot-goal': kind('simulating-motion', 'Stiff problems', 'advanced', motGoal),
+  'mot-animals': kind('simulating-motion', 'Living things and heat', 'intermediate', motAnimals),
+  'mot-meet': kind('simulating-motion', 'Living things and heat', 'intermediate', motMeet),
+  'mot-spread': kind('simulating-motion', 'Living things and heat', 'entry', motSpread),
+  'mot-herd': kind('simulating-motion', 'Living things and heat', 'intermediate', motHerd),
+  'mot-ill': kind('simulating-motion', 'Living things and heat', 'advanced', motIll),
+  'mot-heat': kind('simulating-motion', 'Living things and heat', 'entry', motHeat),
+  'mot-line': kind('simulating-motion', 'Living things and heat', 'intermediate', motLine),
+  'mot-closer': kind('simulating-motion', 'Living things and heat', 'intermediate', motCloser),
+  'mot-chaos': kind('simulating-motion', 'Living things and heat', 'entry', motChaos),
+  'mot-time': kind('simulating-motion', 'Living things and heat', 'intermediate', motTime),
+  'mot-which': kind('simulating-motion', 'Living things and heat', 'entry', motWhich, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

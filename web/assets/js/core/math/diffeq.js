@@ -17,7 +17,7 @@ import { same, toText } from './syntax.js';
 const HOW = { hint: "Write it like dsolve(y' = 2x*y), or with a start: dsolve(y' = 2x*y, y(0) = 3)." };
 const UNKNOWN = "SparkQuill can't solve this equation with a formula.";
 const NUMBERS = { hint: 'euler and ode still find numbers, and a graph can show the slopes.' };
-const MAX_STEPS = 1000;
+export const MAX_STEPS = 1000;
 const MAX_ROWS = 20;
 const CONSTANTS = 'CABDEFGHK';
 const TRIAL = 'KLMNPQRSTUVW'; // the numbers to find for a force from outside
@@ -992,8 +992,8 @@ export function isSolution(f, ...trees) {
   return [good, steps, '', null];
 }
 
-/** Small straight steps along the slopes, with a table. */
-export function euler(equation, start, endTree, countTree) {
+/** What every method with steps needs: the problem, the slope as an expression, the start, the width and the number of steps. */
+export function opening(equation, start, endTree, countTree) {
   const p = read([equation, start], 1);
   const f = byItself(p);
   if (letters(f).some((n) => n !== p.x && n !== p.y)) throw new MathSyntaxError(`Only ${p.x} and ${p.y} can be in the equation.`);
@@ -1002,12 +1002,20 @@ export function euler(equation, start, endTree, countTree) {
   if (n < 1 || n > MAX_STEPS) throw new MathLimitError(`The number of steps is a whole number from 1 to ${MAX_STEPS}.`);
   if (!p.start.length || p.start[0][0]) throw new MathSyntaxError(`A start is written like ${p.y}(0) = 3.`, HOW);
   const [, at, want] = p.start[0];
-  const x0 = evalf(at);
-  let y = evalf(want);
-  const h = (evalf(end) - x0) / n;
+  const [x0, y] = [evalf(at), evalf(want)];
+  return { p, f, x0, y, h: (evalf(end) - x0) / n, n };
+}
+
+/** Which of the lines 0 to n are in the table: all of them, or eleven. */
+export const shownRows = (n) =>
+  new Set(n <= MAX_ROWS ? Array.from({ length: n + 1 }, (_, k) => k) : Array.from({ length: 11 }, (_, k) => Math.floor((2 * k * n + 10) / 20)));
+
+/** Small straight steps along the slopes, with a table. */
+export function euler(...trees) {
+  const { p, f, x0, y: first, h, n } = opening(...trees);
+  let y = first;
   const run = compileReal(f);
-  const rows = [];
-  const show = new Set(n <= MAX_ROWS ? Array.from({ length: n + 1 }, (_, k) => k) : Array.from({ length: 11 }, (_, k) => Math.floor((2 * k * n + 10) / 20)));
+  const [rows, show] = [[], shownRows(n)];
   for (let k = 0; k <= n; k += 1) {
     const x = x0 + k * h;
     if (!(Math.abs(y) <= 1e300)) throw new MathConvergenceError('The steps run away to infinity before the end.');

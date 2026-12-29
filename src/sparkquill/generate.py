@@ -92,6 +92,7 @@ TOPICS = (
     Topic("solving-step-by-step", "Endless solving step by step", "Brackets and bisection, tangents and secants, the order of a method, fixed points, polynomials without a zero, pivots, and systems solved round by round.", "math"),
     Topic("curves-through-points", "Endless curves through points", "Lines between two points, polynomials through many and their errors, broken lines, splines, Bézier curves, and the right degree for noisy data.", "math"),
     Topic("slopes-and-areas-from-numbers", "Endless slopes and areas from numbers", "Slopes from both sides, bends from three points, noise, better mixes, trapezoids, Simpson, Romberg, Gauss, and random points.", "math"),
+    Topic("simulating-motion", "Endless simulating motion", "Steps by Euler, Heun, Runge and Kutta, springs, planets, pendulums, stiff problems, animals, epidemics, heat and chaos.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -14262,6 +14263,349 @@ def _est_which(rng: Rng) -> Made:
     return {"prompt": f"{text.replace('{n}', str(rng.int(11, 40)))} What do you take?", "right": RULE_NAMES[i], "wrong": [others[(start + k) % 5] for k in range(3)], "why": why}
 
 
+MARK_Y, MARK_V, MARK_C, MARK_XS, MARK_X, V_SQUARED = "y'", "v'", "c'", "x'", "x''", "v^2"
+CHAOS = "x \\to 4x(1 - x)"
+
+
+def _ys(a: int) -> str:
+    return _poly(a, 0, letter="y")
+
+
+def _mot_euler(rng: Rng) -> Made:
+    a, y, d = _nonzero(rng, -6, 6), rng.int(1, 20), rng.int(2, 6)
+    ask = f"{_f(f'{MARK_Y} = {_ys(a)}')} and {_f(f'y(0) = {y}')}. Where does one of Euler's steps with {_f(f'h = {_over(1, d)}')} lead?"
+    return _vol_is(ask, (y * (d + a), d), [(y * (d - a), d), (a * y, d), (y * (1 + a), 1), (y + a, 1), (y * (d + a) + d, d), (y * d + a, d)], _f(f"{y} + {_over(1, d)} {DOT} {_held(a * y)}"))
+
+
+def _mot_two(rng: Rng) -> Made:
+    a, b, y = rng.int(1, 6), rng.int(1, 3), rng.int(1, 9)
+    one = y + b * y
+    two = one + a + b * one
+    ask = f"{_f(f'{MARK_Y} = {_in_front(a)}x + {_in_front(b)}y')} and {_f(f'y(0) = {y}')}. What's {_f('y(2)')} with two of Euler's steps?"
+    return _rest_is(ask, two, [one, two - a, two + a, y + 2 * b * y, one + b * one + 2 * a], f"After the first step, {_f('y')} is {one}. There, the slope is {a + b * one}.")
+
+
+def _mot_place(rng: Rng) -> Made:
+    k, c, n = rng.int(1, 6), rng.int(0, 20), rng.int(2, 6)
+    right = c + k * n * (n - 1) // 2
+    ask = f"{_f(f'{MARK_Y} = {_in_front(k)}x')} and {_f(f'y(0) = {c}')}. What's {_f(f'y({n})')} with {n} of Euler's steps?"
+    return _rest_is(ask, right, [c + k * n * (n + 1) // 2, c + k * n * n, right + 1, c + k * (n - 1), right + k * n + 2], f"The slopes are {', '.join(str(k * j) for j in range(n))}. The last place isn't used any more.")
+
+
+def _mot_tank(rng: Rng) -> Made:
+    full, more, p = 10 * rng.int(5, 40), rng.int(1, 15), rng.int(1, 9)
+    out = full * p
+    ask = f"A tank holds {full} liters. Every minute, {more} liters run in, and {p}% of what's in the tank runs out. How many liters are in it after one of Euler's steps of a minute?"
+    return _decimal_is(ask, 100 * (full + more) - out, 2, [(100 * full - out, 2), (100 * (full + more) + out, 2), (100 * (full - more) - out, 2), (100 * (full + more - p), 2), (100 * (full + more), 2)], _f(f"{full} + {more} - {_decimal(out, 2)}"))
+
+
+def _mot_rest(rng: Rng) -> Made:
+    p, k = rng.pick((1, 2, 4, 5, 10, 20)), rng.int(1, 12)
+    more, right = k * p, 100 * k
+    ask = f"Every minute, {more} liters run into a tank, and {p}% of what's in the tank runs out. At how many liters does nothing change any more?"
+    return _rest_is(ask, right, [more * p + 3, right // 2, 10 * right, right + more, 100 - p], f"{p}% of {right} liters are {more} liters.")
+
+
+def _mot_count(rng: Rng) -> Made:
+    a, w, k = rng.int(0, 9), rng.int(1, 12), rng.pick((1, 2, 4, 5, 10, 20, 25))
+    n = w * 100 // k
+    ask = f"You simulate from {a} to {a + w} with steps of {_decimal(k, 2)}. How many steps is that?"
+    return _rest_is(ask, n, [n + 1, n - 1, w * k, (a + w) * 100 // k + 2, n // 2], f"The way is {w} long. {_f(_over_text(w, _decimal(k, 2)))}")
+
+
+STEP_WAYS = (("Euler's method", 1, 1), ("Heun's method", 2, 2), ("the midpoint method", 2, 2), ("the Runge-Kutta method with four looks", 4, 4))
+
+
+def _mot_looks(rng: Rng) -> Made:
+    (way, _, each), n = rng.pick(STEP_WAYS), 5 * rng.int(2, 60)
+    return _rest_is(f"How often do you look at the rule for {n} steps with {way}?", each * n, [k * n for k in (1, 2, 3, 4, 8) if k != each], f"{'One look' if each == 1 else f'{each} looks'} per step.")
+
+
+def _mot_smaller(rng: Rng) -> Made:
+    (way, p, _), k, e, n = rng.pick(STEP_WAYS), rng.int(2, 3), rng.int(1, 9), 10 * rng.int(1, 9)
+    ask = f"With {n} steps, {way} is off by {_decimal(e * k ** p, 5)}. About how large is the error with {k * n} steps?"
+    return _decimal_is(ask, e, 5, [(e * k, 5), (e * k ** p, 6), (e * k ** (p + 1), 5), (2 * e * k ** p, 5), (e * k ** p, 5)], f"The order is {p}, so the error gets {k ** p} times smaller.")
+
+
+def _mot_heun(rng: Rng) -> Made:
+    s, t, d, y = rng.int(-5, 12), rng.int(-5, 12), rng.int(1, 5), rng.int(0, 20)
+    ask = f"The slope here is {s}, and the slope ahead is {t}. The step is {_f(_over(1, d)) if d > 1 else 1} wide, and the old value is {y}. What's the new value with Heun's method?"
+    top = 2 * d * y + s + t
+    return _vol_is(ask, (top, 2 * d), [(d * y + s, d), (d * y + t, d), (d * y + s + t, d), (s + t, 2 * d), (top + 2 * d, 2 * d), (top + 1, 2 * d)], f"The mean of the slopes is {_f(_frac(s + t, 2))}.")
+
+
+def _mot_heun_step(rng: Rng) -> Made:
+    a, y = _nonzero(rng, -5, 6), rng.int(1, 12)
+    ask = f"{_f(f'{MARK_Y} = {_ys(a)}')} and {_f(f'y(0) = {y}')}. What's {_f('y(1)')} with one step of Heun's method?"
+    top = y * (2 + 2 * a + a * a)
+    return _vol_is(ask, (top, 2), [(y * (1 + a), 1), (y * (1 + a) ** 2, 1), (top + 2 * y, 2), (y * (1 + a + a * a), 1), (top + 1, 2), (top + 3, 2)], f"The slope here is {a * y}. Euler would land at {y + a * y}, and the slope there is {a * (y + a * y)}.")
+
+
+def _mot_middle(rng: Rng) -> Made:
+    k, y, h = rng.int(1, 8), rng.int(1, 9), rng.int(1, 3)
+    ask = f"{_f(f'{MARK_Y} = {_in_front(k)}x + y')} and {_f(f'y(0) = {y}')}. What's {_f(f'y({h})')} with one step of the midpoint method?"
+    slope = k * h + y * (2 + h)
+    return _vol_is(ask, (2 * y + h * slope, 2), [(y + h * y, 1), (y + h * slope, 1), (slope, 2), (2 * y + h * slope + 2, 2), (y + h * (k * h + y + h * y), 1), (2 * y + h * slope + 1, 2)], f"In the middle, {_f('x')} is {_f(_frac(h, 2))} and {_f('y')} is {_f(_frac(y * (2 + h), 2))}. The slope there is {_f(_frac(slope, 2))}.")
+
+
+def _mot_mix(rng: Rng) -> Made:
+    a, b, c, d = (rng.int(0, 15) for _ in range(4))
+    top = a + 2 * b + 2 * c + d
+    ask = f"The four slopes of a Runge-Kutta step are {a}, {b}, {c} and {d}. What's their mix?"
+    return _vol_is(ask, (top, 6), [(a + b + c + d, 4), (top, 4), (top, 3), (a + 4 * b + 4 * c + d, 6), (a + 2 * b + 2 * c + d + 6, 6), (top + 1, 6)], _f(_over_text(f"{a} + 2 {DOT} {b} + 2 {DOT} {c} + {d}", 6)))
+
+
+def _mot_four(rng: Rng) -> Made:
+    a, b, c, m, t, y = rng.int(0, 9), rng.int(0, 9), rng.int(0, 9), rng.int(6, 12), rng.int(1, 9), rng.int(0, 20)
+    d = 6 * m - a - 2 * b - 2 * c
+    ask = f"The four slopes of a Runge-Kutta step are {a}, {b}, {c} and {d}. The step is 0.{t} wide, and the old value is {y}. What's the new value?"
+    return _decimal_is(ask, 10 * y + t * m, 1, [(10 * y + m, 1), (10 * (y + m), 1), (10 * y + 6 * t * m, 1), (t * m, 1), (10 * y + 2 * t * m, 1)], f"The mix of the slopes is {m}. {_f(f'{y} + 0.{t} {DOT} {m}')}")
+
+
+def _mot_better(rng: Rng) -> Made:
+    (way, p, _), j, b, up = rng.pick(STEP_WAYS), rng.int(1, 6), rng.int(200, 900), rng.pick((1, -1))
+    n = 2 ** p
+    ask = f"With a step, {way} says {_decimal(b - up * (n - 1) * j, 2)}, and with half of it, {_decimal(b, 2)}. What's a better guess?"
+    return _decimal_is(ask, b + up * j, 2, [(b - up * j, 2), (b + up * (n - 1) * j + 7, 2), (2 * b - up * (n - 1) * j, 3), (b + up * n * j, 2), (b + 2 * up * j, 2)], f"{'The missing part is the difference of the two' if p == 1 else f'The missing part is the difference, divided by {n - 1}'}: {_decimal(j, 2)}.")
+
+
+def _mot_off(rng: Rng) -> Made:
+    (way, p, _), j, b = rng.pick(STEP_WAYS), rng.int(1, 9), rng.int(1200, 9000)
+    n = 2 ** p
+    ask = f"With a step, {way} says {_decimal(b, 4)}, and with half of it, {_decimal(b + (n - 1) * j, 4)}. About how far off is the second value?"
+    return _decimal_is(ask, j, 4, [(n * j, 4), (j * (n - 1) * 10, 4), (j, 3), (2 * j, 4), (j, 5)], f"The order is {p}. So divide the difference by {_f(f'2^{p} - 1 = {n - 1}')}.")
+
+
+def _mot_order(rng: Rng) -> Made:
+    k = rng.int(2, 9)
+    if rng.int(0, 1):
+        return _rest_is(f"In one step, a method's error is like {_f(f'h^{k}')}. What's its order for the whole way?", k - 1, [k, k + 1, k - 2, 2 * k], "All the steps together lose one power.")
+    return _rest_is(f"A method has the order {k}. Its error in one single step is like which power of {_f('h')}?", k + 1, [k, k - 1, 2 * k, k + 2], "One step is one power better than the whole way.")
+
+
+def _mot_guess(rng: Rng) -> Made:
+    s, d, j = rng.int(-9, 12), _nonzero(rng, -9, 9), rng.int(1, 9)
+    ask = f"Heun's two slopes are {s} and {s + d}, and the step is 0.{j} long. What's the guess of the error, from the gap to Euler's result?"
+    n = j * abs(d)
+    return _decimal_is(ask, 5 * n, 2, [(n, 1), (5 * n, 3), (n, 2), (5 * n + 5, 2), (2 * n, 1)], _f(f"{_over_text(_decimal(j, 1), 2)} {DOT} {abs(d)}"))
+
+
+def _mot_fit(rng: Rng) -> Made:
+    a, b, j, u = rng.int(1, 5), rng.int(1, 5), rng.int(1, 9), rng.int(1, 3)
+    a += a == b
+    ask = f"A step of 0.{j} has the guess {_decimal(b * b * u, 4)}, and you allow {_decimal(a * a * u, 4)}. Without a factor for safety, how long is the next step with Heun's method?"
+    root = f"0.{j} {DOT} {ROOT}{{{_over(a * a, b * b)}}}"
+    return _vol_is(ask, (j * a, 10 * b), [(j * b, 10 * a), (j * a * a, 10 * b * b), (j * b * b, 10 * a * a), (j, 10), (j * a, 20 * b), (9 * j * a, 100 * b)], f"The guess grows like {_f('h^2')}, so take the root: {_f(root)}")
+
+
+def _mot_letter(rng: Rng) -> Made:
+    a, b = rng.int(0, 9), rng.int(1, 20)
+    show = lambda p, q: f"{_ys(p)} {'-' if q < 0 else '+'} {_in_front(abs(q))}v" if q else _ys(p)  # noqa: E731
+    middle = f" + {_in_front(a)}{MARK_Y}" if a else ""
+    left = f"y''{middle} + {_in_front(b)}y = 0"
+    others = [show(b, a), show(-b, a), show(b, -a), show(-a, -b) if a else show(-2 * b, 0), show(-b - 1, -a), show(3 * b, a)]
+    return _formula_is(f"{_f(left)}. You set {_f(MARK_Y + ' = v')}. What's {_f(MARK_V)}?", show(-b, -a), others, f"{_f(MARK_V)} is the second derivative. Solve for it, and write {_f('v')} for the first derivative.")
+
+
+def _mot_fall(rng: Rng) -> Made:
+    high, v, n = 5 * rng.int(20, 60), rng.int(-9, 20), rng.int(2, 4)
+    right = high + n * v - 10 * (n * (n - 1) // 2)
+    ask = f"A ball is {high} m high and has the speed {v} m/s, where up is positive. The pull is −10 m/s². At which height is it after {n} of Euler's steps of a second?"
+    return _rest_is(ask, right, [high + n * v - 5 * n * n, high + n * v, right - 10 * n, high + v, right + 5], f"The speeds are {', '.join(str(v - 10 * k) for k in range(n))}. The last change of the speed doesn't count yet.")
+
+
+def _mot_final(rng: Rng) -> Made:
+    a, b = rng.int(1, 9), rng.int(1, 9)
+    ask = f"A falling thing follows {_f(f'{MARK_V} = {a * a} - {_over_text(V_SQUARED, b * b)}')}. Which speed does it get close to in the end?"
+    return _rest_is(ask, a * b, [a * a * b * b, a + b, a * a * b, a * b + 1, 2 * a * b], f"Nothing changes when {_f(f'v^2 = {a * a} {DOT} {b * b}')}.")
+
+
+def _mot_state(rng: Rng) -> Made:
+    n, flat = rng.int(2, 30), rng.int(0, 1)
+    k = 4 if flat else 6
+    return _rest_is(f"How many numbers are in the state of {n} {'pucks that slide on flat ice, without turning' if flat else 'asteroids that move in space'}?", k * n, [n * k // 2, n, (10 - k) * n, 2 * n, k * n + 2], f"Each one has {k // 2} for the place and {k // 2} for the speed.")
+
+
+def _mot_energy(rng: Rng) -> Made:
+    j, times = rng.int(1, 19), rng.int(0, 1)
+    ask = f"By what do{'' if times else 'es'} {'two' if times else 'one'} of Euler's steps with {_f(f'h = {_decimal(j, 1)}')} multiply the energy of the spring {_f(f'{MARK_X} = -x')}?"
+    n = 100 + j * j
+    if times:
+        return _decimal_is(ask, n * n, 4, [(100 + 2 * j * j, 2), (n, 2), (n * n, 3), (n * n + 100, 4), (100 + 4 * j, 2)], f"Each step multiplies it by {_f(f'1 + h^2 = {_decimal(n, 2)}')}.")
+    return _decimal_is(ask, n, 2, [(100 + 10 * j, 2), (j * j, 2), (100 + 2 * j * j, 2), (n + 10, 2), (n, 1)], _f(f"1 + {_decimal(j, 1)}^2"))
+
+
+def _mot_first(rng: Rng) -> Made:
+    k, x, v, d = rng.int(1, 5), rng.int(1, 12), rng.int(-6, 6), rng.int(2, 5)
+    ask = f"{_f(f'{MARK_X} = -{_in_front(k)}x')}, with {_f(f'x = {x}')}, {_f(f'v = {v}')} and {_f(f'h = {_over(1, d)}')}. Where is it after one step, if the speed goes first?"
+    top = d * d * x + d * v - k * x
+    return _vol_is(ask, (top, d * d), [(d * x + v, d), (top + 2 * k * x, d * d), (d * v - k * x, d * d), (2 * d * d * x + 2 * d * v - k * x, 2 * d * d), (top + d * d, d * d), (top + 1, d * d)], f"The new speed is {_f(_frac(d * v - k * x, d))}, and the place uses it.")
+
+
+def _mot_frog(rng: Rng) -> Made:
+    k, x, v, d = rng.int(1, 5), rng.int(1, 12), rng.int(-6, 6), rng.int(1, 4)
+    ask = f"{_f(f'{MARK_X} = -{_in_front(k)}x')}, with {_f(f'x = {x}')}, {_f(f'v = {v}')} and {_f(f'h = {_over(1, d) if d > 1 else 1}')}. Where is it after one leapfrog step?"
+    top = 2 * d * d * x + 2 * d * v - k * x
+    return _vol_is(ask, (top, 2 * d * d), [(d * d * x + d * v - k * x, d * d), (d * x + v, d), (top + 2 * k * x, 2 * d * d), (top + 2 * d * d, 2 * d * d), (top + 1, 2 * d * d), (top - 1, 2 * d * d)], f"After half a push, the speed is {_f(_frac(2 * d * v - k * x, 2 * d))}.")
+
+
+def _mot_pull(rng: Rng) -> Made:
+    n, near = rng.int(2, 12), rng.int(0, 1)
+    ask = f"A probe flies to {_f(_over(1, n)) if near else n} {'of' if near else 'times'} its distance from a planet. By which factor does the pull change?"
+    if near:
+        return _rest_is(ask, n * n, [n, 2 * n + 1, n ** 3, n * n + 1], "The distance is squared, and it's below the line.")
+    return _vol_is(ask, (1, n * n), [(1, n), (1, 2 * n + 1), (1, n ** 3), (n * n, 1), (1, n + 1)], "The distance is squared, and it's below the line.")
+
+
+def _mot_pull_at(rng: Rng) -> Made:
+    (a, b, c), m = rng.pick(((3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 6, 10), (4, 3, 5))), 10 * rng.int(1, 30)
+    if rng.int(0, 1):
+        line = f"{MARK_X} = -{_over_text(f'{m} x', 'r^3')}"
+        ask = f"The pull is {_f(_over_text(m, 'r^2'))} toward the origin. What's {_f(f'{MARK_X}')} at the place {_spot_at(a, b)}?"
+        return _vol_is(ask, (-m * a, c ** 3), [(m * a, c ** 3), (-m * b, c ** 3), (-m, c * c), (-m * a, c * c), (-m * a - 1, c ** 3)], f"{_f(f'r = {c}')}, and {_f(line)}")
+    ask = f"The pull is {_f(_over_text(m, 'r^2'))} toward the origin. How strong is it at the place {_spot_at(a, b)}?"
+    return _vol_is(ask, (m, c * c), [(m, c), (m, (a + b) ** 2), (m, c ** 3), (m, a * b), (m + 1, c * c)], _f(f"r = {ROOT}{{{a}^2 + {b}^2}} = {c}"))
+
+
+def _mot_kepler(rng: Rng) -> Made:
+    k, back_ = rng.int(2, 9), rng.int(0, 1)
+    if back_:
+        return _rest_is(f"The year of a planet is {k ** 3} times as long as that of another one around the same star. How many times as far from the star is it?", k * k, [k, k ** 3, k * k + 1, 2 * k + 1], _f(f"{k * k}^{{1.5}} = {k}^3"))
+    return _rest_is(f"A planet is {k * k} times as far from its star as another one. How many times as long is its year?", k ** 3, [k * k, k, k ** 4, k ** 3 + k], _f(f"{k * k}^{{1.5}} = {k}^3"))
+
+
+def _mot_string(rng: Rng) -> Made:
+    k, back_ = rng.int(2, 12), rng.int(0, 1)
+    if back_:
+        return _rest_is(f"A pendulum should take {k} times as long for a small swing. How many times as long must its string be?", k * k, [k, 2 * k + 1, k ** 3, k * k + 1], "The length is under a root.")
+    return _rest_is(f"You make the string of a pendulum {k * k} times as long. How many times as long does a small swing take?", k, [k * k, 2 * k + 1, k + 1, k ** 3], "The length is under a root.")
+
+
+def _mot_real(rng: Rng) -> Made:
+    m, t = rng.int(4, 9), rng.int(1, 12)
+    ask = f"For small angles, a pendulum needs {_decimal(m * t, 1)} seconds for a swing. From a large angle, Gauss's two means end at 0.{m}. How many seconds does the real swing take?"
+    return _decimal_is(ask, t, 0, [(m * m * t, 2), (m * t, 1), (m * t + m, 1), (2 * t + 1, 0), (10 * t + 5, 1)], f"{_f(_over_text(_decimal(m * t, 1), _decimal(m, 1)))}. A large swing takes longer.")
+
+
+def _mot_factor(rng: Rng) -> Made:
+    k, d = rng.int(2, 60), rng.pick((2, 4, 5, 10))
+    ask = f"{_f(f'{MARK_Y} = -{k}y')}. By what does one of Euler's steps with {_f(f'h = {_over(1, d)}')} multiply {_f('y')}?"
+    grows = "so the values fade" if abs(d - k) < d else "so the size stays the same" if abs(d - k) == d else "so it explodes"
+    return _vol_is(ask, (d - k, d), [(d + k, d), (-k, d), (k - d, d), (d, d + k), (d - k - 1, d), (1 - k, 1)], f"It's {_f(f'1 - {_over(k, d)}')}, {grows}.")
+
+
+def _mot_limit(rng: Rng) -> Made:
+    k = rng.int(3, 200)
+    ask = f"{_f(f'{MARK_Y} = -{k}y')}. Below which step do the values of Euler's method fade?"
+    return _vol_is(ask, (2, k), [(1, k), (4, k), (k, 2), (1, 2 * k), (3, k)], f"The factor {_f(f'1 - {k}h')} has to stay above {_f('-1')}.")
+
+
+def _mot_back(rng: Rng) -> Made:
+    k, d = rng.int(2, 60), rng.int(1, 9)
+    ask = f"{_f(f'{MARK_Y} = -{k}y')}. By what does one backward step of Euler's with {_f(f'h = {_over(1, d) if d > 1 else 1}')} multiply {_f('y')}?"
+    return _vol_is(ask, (d, d + k), [(d - k, d), (d + k, d), (d, k), (1, 1 + d * k), (d, d + k + 1), (d + 1, d + k + 2)], _f(_over_text(1, f"1 + {_over(k, d) if d > 1 else k}")))
+
+
+def _mot_goal(rng: Rng) -> Made:
+    k, g, y = rng.int(1, 6), rng.int(0, 20), rng.int(0, 40)
+    y += y == g
+    ask = f"{_f(f'{MARK_Y} = -{_in_front(k)}(y - {g})' if g else f'{MARK_Y} = -{_in_front(k)}y')} and {_f(f'y(0) = {y}')}. Where does one backward step of Euler's with {_f('h = 1')} lead?"
+    return _vol_is(ask, (y + k * g, 1 + k), [(y - k * (y - g), 1), (y, 1 + k) if g else (y, k + 2), (k * y + g, 1 + k), (y + g, 2) if k > 1 else (y + g + 2, 2), (y + k * g + 1, 1 + k), (y + k * g + 2, 1 + k)], f"The new value has to fit {_f(f'{_ys(1 + k)} = {y + k * g}')}.")
+
+
+def _mot_animals(rng: Rng) -> Made:
+    a, b, n, hunted = rng.int(1, 9), rng.int(1, 5), rng.int(2, 12), rng.int(0, 1)
+    rate, meet = _decimal(b * n, 2), _decimal(b, 3)
+    right = 10 * n
+    if hunted:
+        ask = f"There are {_f('x')} hares and {_f('y')} lynxes. The hares follow {_f(f'{MARK_XS} = {rate} x - {meet} x y')}. With how many lynxes does the number of hares stay the same?"
+    else:
+        ask = f"There are {_f('x')} hares and {_f('y')} lynxes. The lynxes follow {_f(f'{MARK_Y} = {meet} x y - {rate} y')}. With how many hares does the number of lynxes stay the same?"
+    return _rest_is(ask, right, [right * 10, n, right + 10 * a, b * n, right // 2], _f(_over_text(rate, meet)))
+
+
+def _mot_meet(rng: Rng) -> Made:
+    x, y, a, b = 10 * rng.int(2, 20), rng.int(2, 60), rng.int(1, 9), rng.int(1, 4)
+    ask = f"Hares follow {_f(f'{MARK_XS} = 0.{a} x - 0.0{b} x y')}. There are {x} hares and {y} lynxes. By how much do the hares change per year? A loss counts as negative."
+    up, down = x * a // 10, x * b * y
+    return _vol_is(ask, (100 * up - down, 100), [(100 * up + down, 100), (down - 100 * up, 100), (up, 1), (100 * up - x * b, 100), (100 * up - down + 100 * x, 100), (100 * up - down + 200, 100)], f"{up} more, and {_f(_frac(down, 100))} fewer.")
+
+
+def _mot_spread(rng: Rng) -> Made:
+    b, days = rng.int(1, 9), rng.int(2, 20)
+    ask = f"At the start of an epidemic, an ill person infects 0.{b} people per day and is ill for {days} days. What's {_f('R')}?"
+    return _decimal_is(ask, b * days, 1, [(b * days, 2), (b + 10 * days, 1), (b * days + 5, 1), (b * days, 0), (2 * b * days, 1)], _f(f"0.{b} {DOT} {days}"))
+
+
+def _mot_herd(rng: Rng) -> Made:
+    r, p = rng.pick((("1.25", 20), ("2", 50), ("2.5", 60), ("4", 75), ("5", 80), ("25", 96), ("10", 90), ("12.5", 92), ("20", 95), ("25", 96)))
+    turn = rng.int(0, 1)
+    if turn:
+        return _rest_is(f"For an illness, {_f(f'R = {r}')}. The wave turns when which percentage of the people can still catch it?", 100 - p, [p, 50 if p != 50 else 25, 100 - p + 5, 100 - p + 10, 100], f"{_f(_over_text(1, r))} is {100 - p}%.")
+    return _rest_is(f"For an illness, {_f(f'R = {r}')}. Which percentage of the people must be safe so that no wave starts?", p, [100 - p, p - 5, p + 3, p - 10, 100], f"Only {_f(_over_text(1, r))} may be left, and that's {100 - p}%.")
+
+
+def _mot_ill(rng: Rng) -> Made:
+    b, g, c, s = rng.int(2, 9), rng.int(1, 3), rng.int(1, 4), rng.int(5, 9)
+    s = min(s, 10 - c)
+    ask = f"{_f('s')} is the share of healthy people, {_f('c')} the share of ill people, and {_f(f'{MARK_C} = 0.{b} s c - 0.{g} c')}. Now {_f(f's = 0.{s}')} and {_f(f'c = 0.{c}')}. What's {_f('c')} after one of Euler's steps of a day?"
+    right = 100 * c + b * s * c - 10 * g * c
+    return _decimal_is(ask, right, 3, [(100 * c + b * s * c, 3), (100 * c - 10 * g * c, 3), (b * s * c + 1, 3), (right + 10 * g * c * 2, 3), (right + 5, 3)], f"{_decimal(b * s * c, 3)} get ill, and {_decimal(g * c, 2)} get well.")
+
+
+def _mot_heat(rng: Rng) -> Made:
+    a, b, c, d = 5 * rng.int(0, 20), 5 * rng.int(0, 20), 5 * rng.int(0, 20), rng.pick((2, 4, 5, 10))
+    c += 5 * (a + c == 2 * b)
+    ask = f"A place in a rod has {b} degrees, its neighbors have {a} and {c} degrees, and the share is {_f(_over(1, d))}. What's its next temperature?"
+    bend = a - 2 * b + c
+    return _vol_is(ask, (d * b + bend, d), [(bend, d), (d * b - bend, d), (a + b + c, 3), (b + bend, 1), (d * b + bend + d, d), (d * b + bend + 5 * d, d)], _f(f"{b} + {_over(1, d)} {DOT} {_held(bend)}"))
+
+
+def _mot_line(rng: Rng) -> Made:
+    n, a, step = rng.int(2, 6), rng.int(0, 50), _nonzero(rng, -9, 15)
+    a += 60 if step < 0 else 0
+    k = rng.int(1, n)
+    ask = f"The ends of a rod are held at {a} and {a + (n + 1) * step} degrees. Between them are {n} places at even distances. How warm is number {k} of them, counted from the end with {a} degrees, after a very long time?"
+    return _rest_is(ask, a + k * step, [a + (k - 1) * step, a + (k + 1) * step, a + k * step + 1, abs(2 * a + (n + 1) * step) // 2 + 2, a + k * step + 3], f"In the end, it's a straight line. From place to place, it's {step} degrees.")
+
+
+def _mot_closer(rng: Rng) -> Made:
+    k, work = rng.int(2, 12), rng.int(0, 1)
+    if work:
+        return _rest_is(f"In a simulation of a warm rod, you want the places {k} times as close, with the same share per step. How many times as much work is that in all?", k ** 3, [k, k * k, 2 * k + 1, k ** 4], f"{k} times as many places, and {k * k} times as many steps.")
+    return _rest_is(f"In a simulation of a warm rod, you want the places {k} times as close, with the same share per step. How many times shorter must the steps in time be?", k * k, [k, 2 * k + 1, k ** 3, k * k + 1], "The distance is squared in the share.")
+
+
+def _mot_chaos(rng: Rng) -> Made:
+    j = rng.int(1, 99)
+    j += j == 50
+    right = 4 * j * (100 - j)
+    ask = f"Repeat {_f(CHAOS)}. Which number comes after {_decimal(j, 2)}?"
+    return _decimal_is(ask, right, 4, [(4 * j, 2), (j * (100 - j), 4), (100 - j, 2), (right + 100, 4), (4 * j * j, 4)], _f(f"4 {DOT} {_decimal(j, 2)} {DOT} {_decimal(100 - j, 2)}"))
+
+
+def _mot_time(rng: Rng) -> Made:
+    d, k, m = rng.int(2, 9), rng.int(3, 8), rng.int(1, 3)
+    if rng.int(0, 1):
+        return _rest_is(f"In a chaotic motion, a gap gets 10 times larger every {d} hours. Now you know the start {10 ** m} times better than before. How many hours farther can you see?", d * m, [d * 10 ** m, 10 ** m, d + m + 1, d * (m + 1)], f"That's {'one factor' if m == 1 else f'{m} factors'} of 10.")
+    return _rest_is(f"In a chaotic motion, a gap gets 10 times larger every {d} hours. It starts at {_f(f'10^{{-{k}}}')}. After how many hours is it 1?", d * k, [k, 10 * d, d * (k + 1), d * (k - 1), d ** 2 + k * k + 1], f"That's {k} factors of 10.")
+
+
+STEP_NAMES = ("The leapfrog", "A backward method", "Steps that fit", "The Runge-Kutta method with even steps")
+STEP_JOBS = (
+    ("You follow {n} atoms that pull each other for billions of swings, and no energy gets lost.", 0), ("You want to know where the moons of a planet are in {n} million years.", 0),
+    ("One part of a reaction is {n},000 times faster than the rest. It's over at once, but long steps still explode.", 1), ("You simulate the heat in a thin foil with {n} layers, and only the slow part interests you.", 1),
+    ("A probe drifts for {n} months, and then it swings around a planet in a few hours.", 2), ("A neuron rests nearly all the time, and {n} times per minute, it fires in a flash.", 2),
+    ("A ball flies for {n} seconds through calm air with some drag, and you need an exact place.", 3), ("Water cools down smoothly for {n} minutes. You just want a good value with little work.", 3))
+
+
+def _mot_which(rng: Rng) -> Made:
+    text, i = rng.pick(STEP_JOBS)
+    others = [name for k, name in enumerate(STEP_NAMES) if k != i]
+    why = ("The time is long, and its energy error doesn't add up.", "The problem is stiff, so the step has to look at its end.", "Long steps where it's calm, and short ones where it's wild.", "Nothing is special here, and with the order 4, a few steps are enough.")[i]
+    return {"prompt": f"{text.replace('{n}', str(rng.int(11, 40)))} Which method fits best?", "right": STEP_NAMES[i], "wrong": others, "why": why}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -15853,6 +16197,51 @@ KINDS: dict[str, Kind] = {
     "est-more": Kind("slopes-and-areas-from-numbers", "Many letters", "intermediate", _est_more),
     "est-mean": Kind("slopes-and-areas-from-numbers", "Many letters", "entry", _est_mean),
     "est-which": Kind("slopes-and-areas-from-numbers", "Many letters", "entry", _est_which, typed=False),
+    "mot-euler": Kind("simulating-motion", "Step by step", "entry", _mot_euler),
+    "mot-two": Kind("simulating-motion", "Step by step", "intermediate", _mot_two),
+    "mot-place": Kind("simulating-motion", "Step by step", "intermediate", _mot_place),
+    "mot-tank": Kind("simulating-motion", "Step by step", "entry", _mot_tank),
+    "mot-rest": Kind("simulating-motion", "Step by step", "entry", _mot_rest),
+    "mot-count": Kind("simulating-motion", "Step by step", "entry", _mot_count),
+    "mot-looks": Kind("simulating-motion", "Better steps", "entry", _mot_looks),
+    "mot-heun": Kind("simulating-motion", "Better steps", "entry", _mot_heun),
+    "mot-heun-step": Kind("simulating-motion", "Better steps", "intermediate", _mot_heun_step),
+    "mot-middle": Kind("simulating-motion", "Better steps", "intermediate", _mot_middle),
+    "mot-mix": Kind("simulating-motion", "Better steps", "entry", _mot_mix),
+    "mot-four": Kind("simulating-motion", "Better steps", "intermediate", _mot_four),
+    "mot-smaller": Kind("simulating-motion", "How far off", "intermediate", _mot_smaller),
+    "mot-better": Kind("simulating-motion", "How far off", "intermediate", _mot_better),
+    "mot-off": Kind("simulating-motion", "How far off", "advanced", _mot_off),
+    "mot-order": Kind("simulating-motion", "How far off", "entry", _mot_order),
+    "mot-guess": Kind("simulating-motion", "How far off", "entry", _mot_guess),
+    "mot-fit": Kind("simulating-motion", "How far off", "advanced", _mot_fit),
+    "mot-letter": Kind("simulating-motion", "Place and speed", "intermediate", _mot_letter),
+    "mot-fall": Kind("simulating-motion", "Place and speed", "intermediate", _mot_fall),
+    "mot-final": Kind("simulating-motion", "Place and speed", "intermediate", _mot_final),
+    "mot-state": Kind("simulating-motion", "Place and speed", "entry", _mot_state),
+    "mot-energy": Kind("simulating-motion", "Place and speed", "intermediate", _mot_energy),
+    "mot-first": Kind("simulating-motion", "Place and speed", "intermediate", _mot_first),
+    "mot-frog": Kind("simulating-motion", "Place and speed", "advanced", _mot_frog),
+    "mot-pull": Kind("simulating-motion", "Planets and pendulums", "entry", _mot_pull),
+    "mot-pull-at": Kind("simulating-motion", "Planets and pendulums", "advanced", _mot_pull_at),
+    "mot-kepler": Kind("simulating-motion", "Planets and pendulums", "intermediate", _mot_kepler),
+    "mot-string": Kind("simulating-motion", "Planets and pendulums", "entry", _mot_string),
+    "mot-real": Kind("simulating-motion", "Planets and pendulums", "intermediate", _mot_real),
+    "mot-factor": Kind("simulating-motion", "Stiff problems", "entry", _mot_factor),
+    "mot-limit": Kind("simulating-motion", "Stiff problems", "entry", _mot_limit),
+    "mot-back": Kind("simulating-motion", "Stiff problems", "intermediate", _mot_back),
+    "mot-goal": Kind("simulating-motion", "Stiff problems", "advanced", _mot_goal),
+    "mot-animals": Kind("simulating-motion", "Living things and heat", "intermediate", _mot_animals),
+    "mot-meet": Kind("simulating-motion", "Living things and heat", "intermediate", _mot_meet),
+    "mot-spread": Kind("simulating-motion", "Living things and heat", "entry", _mot_spread),
+    "mot-herd": Kind("simulating-motion", "Living things and heat", "intermediate", _mot_herd),
+    "mot-ill": Kind("simulating-motion", "Living things and heat", "advanced", _mot_ill),
+    "mot-heat": Kind("simulating-motion", "Living things and heat", "entry", _mot_heat),
+    "mot-line": Kind("simulating-motion", "Living things and heat", "intermediate", _mot_line),
+    "mot-closer": Kind("simulating-motion", "Living things and heat", "intermediate", _mot_closer),
+    "mot-chaos": Kind("simulating-motion", "Living things and heat", "entry", _mot_chaos),
+    "mot-time": Kind("simulating-motion", "Living things and heat", "intermediate", _mot_time),
+    "mot-which": Kind("simulating-motion", "Living things and heat", "entry", _mot_which, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

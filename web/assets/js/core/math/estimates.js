@@ -29,7 +29,7 @@ const small = (v) => (isTiny(v) ? '0' : short(v, 3));
 const tree = (v, figures = 12) => numberTree(isTiny(v) ? '0' : figuresOf(v, figures));
 const keep = (v) => pr.nearest(v, KEPT);
 const total = (vs) => vs.reduce((a, b) => a.add(b), Q0);
-const group = (trees) => ['group', '(', ')', ...trees];
+export const group = (trees) => ['group', '(', ')', ...trees];
 
 function valueOf(e) {
   if (letters(e).length) throw new MathDomainError('This needs numbers, not letters.');
@@ -523,7 +523,7 @@ export function race(e, low, high, n) {
 const shot = (seed) => (seed * 48271) % 2147483647;
 
 /** A result of the computer's own numbers. The last digits don't count. */
-function rough(v, figures) {
+export function rough(v, figures) {
   if (Math.abs(v) <= 1e-14) return '0';
   const [digits, exp] = v.toExponential(12).split('e');
   return short(new Q(BigInt(digits.replace('.', ''))).mul(pr.ten(Number(exp) - 12)), figures);

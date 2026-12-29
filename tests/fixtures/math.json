@@ -16674,6 +16674,1124 @@
       }
     },
     {
+      "line": "heun(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{heun}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "3.3897114",
+        "tex": "3.3897114",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "Go one step of Euler's to look ahead. Then take the mean of the slope here and the slope there, and go again from the old place."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope here",
+            "slope ahead"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1.5"
+            ],
+            [
+              "0.25",
+              "1.3125",
+              "1.5625",
+              "2.203125"
+            ],
+            [
+              "0.5",
+              "1.7832031",
+              "2.2832031",
+              "3.1040039"
+            ],
+            [
+              "0.75",
+              "2.456604",
+              "3.206604",
+              "4.258255"
+            ],
+            [
+              "1",
+              "3.3897114",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "midstep(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{midstep}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "3.3897114",
+        "tex": "3.3897114",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "Go half a step along the slope here, only to look. Then take the slope that you find there for the whole step."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope here",
+            "slope in the middle"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1.25"
+            ],
+            [
+              "0.25",
+              "1.3125",
+              "1.5625",
+              "1.8828125"
+            ],
+            [
+              "0.5",
+              "1.7832031",
+              "2.2832031",
+              "2.6936035"
+            ],
+            [
+              "0.75",
+              "2.456604",
+              "3.206604",
+              "3.7324295"
+            ],
+            [
+              "1",
+              "3.3897114",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rungekutta(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{rungekutta}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "3.4364199",
+        "tex": "3.4364199",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "Look here, twice in the middle, and at the end of the step."
+          },
+          {
+            "say": "The two in the middle count twice: go along (slope 1 + 2 * slope 2 + 2 * slope 3 + slope 4)/6."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope 1",
+            "slope 2",
+            "slope 3",
+            "slope 4"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1.25",
+              "1.28125",
+              "1.5703125"
+            ],
+            [
+              "0.25",
+              "1.3180339",
+              "1.5680339",
+              "1.8890381",
+              "1.9291636",
+              "2.3003248"
+            ],
+            [
+              "0.5",
+              "1.7973989",
+              "2.2973989",
+              "2.7095738",
+              "2.7610957",
+              "3.2376729"
+            ],
+            [
+              "0.75",
+              "2.4839161",
+              "3.2339161",
+              "3.7631556",
+              "3.8293105",
+              "4.4412437"
+            ],
+            [
+              "1",
+              "3.4364199",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "backward(y' = -10y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{backward}\\left(y' = -10y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "0.00666389",
+        "tex": "0.00666389",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "The new value has to fit the slope at the end of the step: new y = y + h * slope there. Newton's method solves this equation in each step."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "-10"
+            ],
+            [
+              "0.25",
+              "0.28571429",
+              "-2.8571429"
+            ],
+            [
+              "0.5",
+              "0.081632653",
+              "-0.81632653"
+            ],
+            [
+              "0.75",
+              "0.023323615",
+              "-0.23323615"
+            ],
+            [
+              "1",
+              "0.00666389",
+              "-0.0666389"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "steprace(y' = x + y, y(0) = 1, 1, 8)",
+      "result": {
+        "typed": "\\operatorname{steprace}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 8\\right)",
+        "text": "3.4365637",
+        "tex": "3.4365637",
+        "steps": [
+          {
+            "say": "Every method may look at the slope 8 times. Those that look more often in a step have to take longer steps."
+          }
+        ],
+        "note": "This is the true value, as far as the digits show.",
+        "table": {
+          "head": [
+            "Way",
+            "Steps",
+            "Result",
+            "Error"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "8",
+              "3.131569",
+              "0.305"
+            ],
+            [
+              "Heun",
+              "4",
+              "3.3897114",
+              "0.0469"
+            ],
+            [
+              "the middle",
+              "4",
+              "3.3897114",
+              "0.0469"
+            ],
+            [
+              "Runge-Kutta",
+              "2",
+              "3.4346924",
+              "0.00187"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stepfit(y' = x + y, y(0) = 1, 1, 0.01)",
+      "result": {
+        "typed": "\\operatorname{stepfit}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 0.01\\right)",
+        "text": "3.43175",
+        "tex": "3.43175",
+        "steps": [
+          {
+            "say": "Make each step twice: with Euler and with Heun. How far they are apart says how large the error is."
+          },
+          {
+            "say": "If that's too much, try again with a shorter step. If it's little, the next step may be longer."
+          }
+        ],
+        "note": "14 steps. 1 step had to be tried again.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "step",
+            "guess of the error"
+          ],
+          "rows": [
+            [
+              "0.09",
+              "1.0981",
+              "0.09",
+              "0.0081"
+            ],
+            [
+              "0.18",
+              "1.2138908",
+              "0.09",
+              "0.0089"
+            ],
+            [
+              "0.26604466",
+              "1.3426895",
+              "0.08604",
+              "0.0089"
+            ],
+            [
+              "0.34830781",
+              "1.483856",
+              "0.08226",
+              "0.0088"
+            ],
+            [
+              "0.42711078",
+              "1.6370296",
+              "0.0788",
+              "0.0088"
+            ],
+            [
+              "0.50274152",
+              "1.8019056",
+              "0.07563",
+              "0.0088"
+            ],
+            [
+              "0.57545303",
+              "1.9782157",
+              "0.07271",
+              "0.0087"
+            ],
+            [
+              "0.64546865",
+              "2.1657228",
+              "0.07002",
+              "0.0087"
+            ],
+            [
+              "0.71298657",
+              "2.3642156",
+              "0.06752",
+              "0.0087"
+            ],
+            [
+              "0.7781835",
+              "2.573505",
+              "0.0652",
+              "0.0087"
+            ],
+            [
+              "0.84121772",
+              "2.7934214",
+              "0.06303",
+              "0.0086"
+            ],
+            [
+              "0.90223159",
+              "3.0238115",
+              "0.06101",
+              "0.0086"
+            ],
+            [
+              "0.96135365",
+              "3.2645366",
+              "0.05912",
+              "0.0086"
+            ],
+            [
+              "1",
+              "3.4317543",
+              "0.03865",
+              "0.0039"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "onestep(-2.5)",
+      "result": {
+        "typed": "\\operatorname{onestep}\\left(-2.5\\right)",
+        "text": "-1.5",
+        "tex": "-1.5",
+        "steps": [
+          {
+            "say": "In y' = k*y, every step multiplies y by the same number. It only depends on the step, times k."
+          },
+          {
+            "say": "If this number is between -1 and 1, the values fade. If not, they grow."
+          }
+        ],
+        "note": "That's the factor for Euler's method.",
+        "table": {
+          "head": [
+            "Way",
+            "Factor",
+            "After many steps, y"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "-1.5",
+              "grows and jumps"
+            ],
+            [
+              "Heun",
+              "1.625",
+              "grows"
+            ],
+            [
+              "the middle",
+              "1.625",
+              "grows"
+            ],
+            [
+              "Runge-Kutta",
+              "0.648438",
+              "fades"
+            ],
+            [
+              "backward",
+              "0.285714",
+              "fades"
+            ],
+            [
+              "the truth",
+              "0.082085",
+              "fades"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "simulate([v, -x], (x, 1), (v, 0), 10, 100)",
+      "result": {
+        "typed": "\\operatorname{simulate}\\left(\\left[v, -x\\right], \\left(x, 1\\right), \\left(v, 0\\right), 10, 100\\right)",
+        "text": "(-0.839075, 0.544014)",
+        "tex": "\\left(-0.839075, 0.544014\\right)",
+        "steps": [
+          {
+            "say": "Each letter has a rule that says how fast it changes. The rules may use all letters."
+          },
+          {
+            "say": "100 steps of Runge and Kutta, each 0.1 long. In every look, all letters move at the same time."
+          }
+        ],
+        "note": "Twice as many steps would change the end by 0.000007.",
+        "table": {
+          "head": [
+            "t",
+            "x",
+            "v"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0.540303",
+              "-0.84147"
+            ],
+            [
+              "2",
+              "-0.416145",
+              "-0.909298"
+            ],
+            [
+              "3",
+              "-0.989992",
+              "-0.141122"
+            ],
+            [
+              "4",
+              "-0.653646",
+              "0.7568"
+            ],
+            [
+              "5",
+              "0.283658",
+              "0.958925"
+            ],
+            [
+              "6",
+              "0.960168",
+              "0.27942"
+            ],
+            [
+              "7",
+              "0.753906",
+              "-0.656982"
+            ],
+            [
+              "8",
+              "-0.145493",
+              "-0.989359"
+            ],
+            [
+              "9",
+              "-0.911127",
+              "-0.412125"
+            ],
+            [
+              "10",
+              "-0.839075",
+              "0.544014"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinypush([v, -sin(x)], (x, 1), (v, 0), 0.001, 10, 100)",
+      "result": {
+        "typed": "\\operatorname{tinypush}\\left(\\left[v, -\\sin\\left(x\\right)\\right], \\left(x, 1\\right), \\left(v, 0\\right), 0.001, 10, 100\\right)",
+        "text": "0.0015",
+        "tex": "0.0015",
+        "steps": [
+          {
+            "say": "Start once as you said, and once with x larger by 0.001."
+          },
+          {
+            "say": "Follow both with the same steps, and see how far they are apart."
+          }
+        ],
+        "note": "The gap got 1.5 times as large.",
+        "table": {
+          "head": [
+            "t",
+            "x, first time",
+            "x, second time",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1.001",
+              "0.001"
+            ],
+            [
+              "1",
+              "0.6001",
+              "0.6008",
+              "0.00092"
+            ],
+            [
+              "2",
+              "-0.3062",
+              "-0.3063",
+              "0.0009"
+            ],
+            [
+              "3",
+              "-0.9488",
+              "-0.9496",
+              "0.001"
+            ],
+            [
+              "4",
+              "-0.8258",
+              "-0.8269",
+              "0.0011"
+            ],
+            [
+              "5",
+              "-0.02395",
+              "-0.02461",
+              "0.0011"
+            ],
+            [
+              "6",
+              "0.7986",
+              "0.799",
+              "0.0011"
+            ],
+            [
+              "7",
+              "0.9623",
+              "0.9635",
+              "0.0013"
+            ],
+            [
+              "8",
+              "0.3512",
+              "0.3525",
+              "0.0014"
+            ],
+            [
+              "9",
+              "-0.5617",
+              "-0.5613",
+              "0.0014"
+            ],
+            [
+              "10",
+              "-0.9989",
+              "-0.9999",
+              "0.0015"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "leapfrog(-x, (x, 1, 0), 10, 100)",
+      "result": {
+        "typed": "\\operatorname{leapfrog}\\left(-x, \\left(x, 1, 0\\right), 10, 100\\right)",
+        "text": "-0.836795",
+        "tex": "-0.836795",
+        "steps": [
+          {
+            "say": "Change the speed for half a step, then the place for a whole step with this speed, and then the speed for the other half."
+          },
+          {
+            "say": "100 steps, each 0.1 long."
+          }
+        ],
+        "note": "At the end, the speed is 0.546832.",
+        "table": {
+          "head": [
+            "t",
+            "x",
+            "speed"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0.539951",
+              "-0.840644"
+            ],
+            [
+              "2",
+              "-0.416905",
+              "-0.907813"
+            ],
+            [
+              "3",
+              "-0.990168",
+              "-0.139706"
+            ],
+            [
+              "4",
+              "-0.65238",
+              "0.756944"
+            ],
+            [
+              "5",
+              "0.285662",
+              "0.957132"
+            ],
+            [
+              "6",
+              "0.960867",
+              "0.276665"
+            ],
+            [
+              "7",
+              "0.751981",
+              "-0.658361"
+            ],
+            [
+              "8",
+              "-0.148801",
+              "-0.98763"
+            ],
+            [
+              "9",
+              "-0.912671",
+              "-0.408184"
+            ],
+            [
+              "10",
+              "-0.836795",
+              "0.546832"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "energyrace(-x, (x, 1, 0), 10, 100)",
+      "result": {
+        "typed": "\\operatorname{energyrace}\\left(-x, \\left(x, 1, 0\\right), 10, 100\\right)",
+        "text": "Runge-Kutta",
+        "tex": "\\text{Runge-Kutta}",
+        "steps": [
+          {
+            "say": "100 steps, each 0.1 long."
+          },
+          {
+            "say": "The energy of the motion is half of the speed squared. The energy of the place is what the push takes away on the way there. Their sum should stay the same."
+          }
+        ],
+        "note": "That's the way that changed the energy the least here.",
+        "table": {
+          "head": [
+            "Way",
+            "x",
+            "speed",
+            "Energy won"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "-1.40885",
+              "0.848507",
+              "0.852"
+            ],
+            [
+              "speed first",
+              "-0.809385",
+              "0.548202",
+              "-0.0222"
+            ],
+            [
+              "leapfrog",
+              "-0.836795",
+              "0.546832",
+              "-0.000375"
+            ],
+            [
+              "Runge-Kutta",
+              "-0.839075",
+              "0.544014",
+              "-6.94*10^-7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orbit([1, 0], [0, 1.2], 1, 10, 200)",
+      "result": {
+        "typed": "\\operatorname{orbit}\\left(\\left[1, 0\\right], \\left[0, 1.2\\right], 1, 10, 200\\right)",
+        "text": "(-2.1008, -1.087)",
+        "tex": "\\left(-2.1008, -1.087\\right)",
+        "steps": [
+          {
+            "say": "200 steps, each 0.05 long. The pull points to the sun at (0, 0), and at twice the distance, it's four times weaker."
+          },
+          {
+            "say": "The energy -0.28 is negative, so the planet stays. Its way is an ellipse. The distance goes from 1 to 2.5714, and one turn takes 14.993."
+          }
+        ],
+        "note": "The steps have changed the energy by 0.0002.",
+        "table": {
+          "head": [
+            "t",
+            "x",
+            "y",
+            "Distance",
+            "Speed"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "1",
+              "1.2"
+            ],
+            [
+              "1",
+              "0.57562",
+              "1.0381",
+              "1.187",
+              "1.0608"
+            ],
+            [
+              "2",
+              "-0.23372",
+              "1.5258",
+              "1.5436",
+              "0.85795"
+            ],
+            [
+              "3",
+              "-1.0047",
+              "1.5929",
+              "1.8832",
+              "0.70879"
+            ],
+            [
+              "4",
+              "-1.6308",
+              "1.4149",
+              "2.1591",
+              "0.60558"
+            ],
+            [
+              "5",
+              "-2.096",
+              "1.0932",
+              "2.3639",
+              "0.53521"
+            ],
+            [
+              "6",
+              "-2.4026",
+              "0.68709",
+              "2.4989",
+              "0.49066"
+            ],
+            [
+              "7",
+              "-2.555",
+              "0.23627",
+              "2.5659",
+              "0.46887"
+            ],
+            [
+              "8",
+              "-2.556",
+              "-0.22873",
+              "2.5662",
+              "0.46878"
+            ],
+            [
+              "9",
+              "-2.4055",
+              "-0.68",
+              "2.4998",
+              "0.49038"
+            ],
+            [
+              "10",
+              "-2.1008",
+              "-1.087",
+              "2.3654",
+              "0.53471"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pendulum(pi/3, 1)",
+      "result": {
+        "typed": "\\operatorname{pendulum}\\left(\\frac{\\pi}{3}, 1\\right)",
+        "text": "2.15287",
+        "tex": "2.15287",
+        "steps": [
+          {
+            "say": "For small angles, one swing takes 2pi*sqrt(L/g), and that's 2.00607 seconds with g = 9.81."
+          },
+          {
+            "say": "For the real angle, start with 1 and the cosine of half the angle. Take their mean and the root of their product, again and again, until both are the same. Divide the time by this number."
+          }
+        ],
+        "note": "In seconds. That's 7.32% longer than for a small swing.",
+        "table": {
+          "head": [
+            "Round",
+            "Mean",
+            "Root of the product"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0.8660254"
+            ],
+            [
+              "1",
+              "0.9330127",
+              "0.93060486"
+            ],
+            [
+              "2",
+              "0.93180878",
+              "0.931808"
+            ],
+            [
+              "3",
+              "0.93180839",
+              "0.93180839"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "epidemic(0.4, 0.1, 0.001, 100)",
+      "result": {
+        "typed": "\\operatorname{epidemic}\\left(0.4, 0.1, 0.001, 100\\right)",
+        "text": "0.4037",
+        "tex": "0.4037",
+        "steps": [
+          {
+            "say": "Each ill person infects 0.4 people per day as long as everybody else is healthy, and is ill for 10 days. That's 4 people in all."
+          },
+          {
+            "say": "The number of ill people grows as long as more than 25% are still healthy."
+          }
+        ],
+        "note": "That's the largest share of ill people at one time. Most people are ill after about 27.2 days.",
+        "table": {
+          "head": [
+            "Day",
+            "Healthy",
+            "Ill",
+            "Recovered"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.999",
+              "0.001",
+              "0"
+            ],
+            [
+              "10",
+              "0.9743",
+              "0.01945",
+              "0.006262"
+            ],
+            [
+              "20",
+              "0.6676",
+              "0.2317",
+              "0.1008"
+            ],
+            [
+              "30",
+              "0.1593",
+              "0.3817",
+              "0.4589"
+            ],
+            [
+              "40",
+              "0.0497",
+              "0.2001",
+              "0.7502"
+            ],
+            [
+              "50",
+              "0.0289",
+              "0.08534",
+              "0.8858"
+            ],
+            [
+              "60",
+              "0.02306",
+              "0.03476",
+              "0.9422"
+            ],
+            [
+              "70",
+              "0.02105",
+              "0.01396",
+              "0.965"
+            ],
+            [
+              "80",
+              "0.02029",
+              "0.005576",
+              "0.9741"
+            ],
+            [
+              "90",
+              "0.02",
+              "0.002223",
+              "0.9778"
+            ],
+            [
+              "100",
+              "0.01988",
+              "0.0008857",
+              "0.9792"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "heatrod([100, 0, 0, 0, 20], 1/4, 10)",
+      "result": {
+        "typed": "\\operatorname{heatrod}\\left(\\left[100, 0, 0, 0, 20\\right], \\frac{1}{4}, 10\\right)",
+        "text": "(100, 69.4684, 45.1337, 29.5074, 20)",
+        "tex": "\\left(100, 69.4684, 45.1337, 29.5074, 20\\right)",
+        "steps": [
+          {
+            "say": "New temperature = old one + 1/4 * (left neighbor - 2 * old one + right neighbor). The two ends stay as they are."
+          },
+          {
+            "say": "The share is at most 1/2, so the result is a mix of the old temperatures, and nothing can go wrong."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Place 1",
+            "Place 2",
+            "Place 3",
+            "Place 4",
+            "Place 5"
+          ],
+          "rows": [
+            [
+              "0",
+              "100",
+              "0",
+              "0",
+              "0",
+              "20"
+            ],
+            [
+              "1",
+              "100",
+              "25",
+              "0",
+              "5",
+              "20"
+            ],
+            [
+              "2",
+              "100",
+              "75/2",
+              "15/2",
+              "15/2",
+              "20"
+            ],
+            [
+              "3",
+              "100",
+              "365/8",
+              "15",
+              "85/8",
+              "20"
+            ],
+            [
+              "4",
+              "100",
+              "825/16",
+              "345/16",
+              "225/16",
+              "20"
+            ],
+            [
+              "5",
+              "100",
+              "3595/64",
+              "435/16",
+              "1115/64",
+              "20"
+            ],
+            [
+              "6",
+              "100",
+              "59.8828",
+              "31.9922",
+              "20.5078",
+              "20"
+            ],
+            [
+              "7",
+              "100",
+              "62.9395",
+              "1155/32",
+              "23.252",
+              "20"
+            ],
+            [
+              "8",
+              "100",
+              "65.4932",
+              "39.5947",
+              "25.6494",
+              "20"
+            ],
+            [
+              "9",
+              "100",
+              "67.6453",
+              "42.583",
+              "27.7234",
+              "20"
+            ],
+            [
+              "10",
+              "100",
+              "69.4684",
+              "45.1337",
+              "29.5074",
+              "20"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "critical(x^3 + y^3 - 3x*y)",
       "result": {
         "typed": "\\operatorname{critical}\\left(x^{3} + y^{3} - 3x y\\right)",
@@ -108976,6 +110094,2673 @@
         "error": "SQ_MATH_DOMAIN",
         "message": "Here, the borders of a range have to be numbers, because the darts fly at a box.",
         "hint": ""
+      }
+    },
+    {
+      "line": "heun(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{heun}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "3.3897114",
+        "tex": "3.3897114",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "Go one step of Euler's to look ahead. Then take the mean of the slope here and the slope there, and go again from the old place."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope here",
+            "slope ahead"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1.5"
+            ],
+            [
+              "0.25",
+              "1.3125",
+              "1.5625",
+              "2.203125"
+            ],
+            [
+              "0.5",
+              "1.7832031",
+              "2.2832031",
+              "3.1040039"
+            ],
+            [
+              "0.75",
+              "2.456604",
+              "3.206604",
+              "4.258255"
+            ],
+            [
+              "1",
+              "3.3897114",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "heun(y' = y^2, y(0) = 1, 3, 21)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The steps run away to infinity before the end.",
+        "hint": "Try more steps, so that each one is smaller."
+      }
+    },
+    {
+      "line": "midstep(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{midstep}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "3.3897114",
+        "tex": "3.3897114",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "Go half a step along the slope here, only to look. Then take the slope that you find there for the whole step."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope here",
+            "slope in the middle"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1.25"
+            ],
+            [
+              "0.25",
+              "1.3125",
+              "1.5625",
+              "1.8828125"
+            ],
+            [
+              "0.5",
+              "1.7832031",
+              "2.2832031",
+              "2.6936035"
+            ],
+            [
+              "0.75",
+              "2.456604",
+              "3.206604",
+              "3.7324295"
+            ],
+            [
+              "1",
+              "3.3897114",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "midstep(u' = u*t, u(0) = 1, 2, 30)",
+      "result": {
+        "typed": "\\operatorname{midstep}\\left(u' = u t, u\\left(0\\right) = 1, 2, 30\\right)",
+        "text": "7.353897",
+        "tex": "7.353897",
+        "steps": [
+          {
+            "say": "30 steps, each 0.066666667 wide."
+          },
+          {
+            "say": "Go half a step along the slope here, only to look. Then take the slope that you find there for the whole step."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "t",
+            "u",
+            "slope here",
+            "slope in the middle"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "0.033333333"
+            ],
+            [
+              "0.2",
+              "1.0201786",
+              "0.20403572",
+              "0.23962861"
+            ],
+            [
+              "0.4",
+              "1.0831875",
+              "0.43327499",
+              "0.47563966"
+            ],
+            [
+              "0.6",
+              "1.1969563",
+              "0.7181738",
+              "0.77323379"
+            ],
+            [
+              "0.8",
+              "1.3765544",
+              "1.1012435",
+              "1.1777188"
+            ],
+            [
+              "1",
+              "1.6475526",
+              "1.6475526",
+              "1.7592201"
+            ],
+            [
+              "1.2",
+              "2.052125",
+              "2.46255",
+              "2.6321923"
+            ],
+            [
+              "1.4",
+              "2.6599421",
+              "3.723919",
+              "3.9905043"
+            ],
+            [
+              "1.6",
+              "3.5877922",
+              "5.7404675",
+              "6.1725972"
+            ],
+            [
+              "1.8",
+              "5.0355815",
+              "9.0640467",
+              "9.7858134"
+            ],
+            [
+              "2",
+              "7.353897",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rungekutta(y' = x + y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{rungekutta}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "3.4364199",
+        "tex": "3.4364199",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "Look here, twice in the middle, and at the end of the step."
+          },
+          {
+            "say": "The two in the middle count twice: go along (slope 1 + 2 * slope 2 + 2 * slope 3 + slope 4)/6."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope 1",
+            "slope 2",
+            "slope 3",
+            "slope 4"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "1.25",
+              "1.28125",
+              "1.5703125"
+            ],
+            [
+              "0.25",
+              "1.3180339",
+              "1.5680339",
+              "1.8890381",
+              "1.9291636",
+              "2.3003248"
+            ],
+            [
+              "0.5",
+              "1.7973989",
+              "2.2973989",
+              "2.7095738",
+              "2.7610957",
+              "3.2376729"
+            ],
+            [
+              "0.75",
+              "2.4839161",
+              "3.2339161",
+              "3.7631556",
+              "3.8293105",
+              "4.4412437"
+            ],
+            [
+              "1",
+              "3.4364199",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rungekutta(y' + 3y = x, y(1) = 1/2, 2, 1)",
+      "result": {
+        "typed": "\\operatorname{rungekutta}\\left(y' + 3y = x, y\\left(1\\right) = \\frac{1}{2}, 2, 1\\right)",
+        "text": "0.9375",
+        "tex": "0.9375",
+        "steps": [
+          {
+            "say": "One step is 1 wide."
+          },
+          {
+            "say": "Look here, twice in the middle, and at the end of the step."
+          },
+          {
+            "say": "The two in the middle count twice: go along (slope 1 + 2 * slope 2 + 2 * slope 3 + slope 4)/6."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope 1",
+            "slope 2",
+            "slope 3",
+            "slope 4"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.5",
+              "-0.5",
+              "0.75",
+              "-1.125",
+              "3.875"
+            ],
+            [
+              "2",
+              "0.9375",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rungekutta(y' = x + z, y(0) = 1, 1, 4)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Only x and y can be in the equation.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "backward(y' = -10y, y(0) = 1, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{backward}\\left(y' = -10y, y\\left(0\\right) = 1, 1, 4\\right)",
+        "text": "0.00666389",
+        "tex": "0.00666389",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 wide."
+          },
+          {
+            "say": "The new value has to fit the slope at the end of the step: new y = y + h * slope there. Newton's method solves this equation in each step."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "-10"
+            ],
+            [
+              "0.25",
+              "0.28571429",
+              "-2.8571429"
+            ],
+            [
+              "0.5",
+              "0.081632653",
+              "-0.81632653"
+            ],
+            [
+              "0.75",
+              "0.023323615",
+              "-0.23323615"
+            ],
+            [
+              "1",
+              "0.00666389",
+              "-0.0666389"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "backward(y' = -50(y - cos(x)), y(0) = 0, 1, 10)",
+      "result": {
+        "typed": "\\operatorname{backward}\\left(y' = -50 \\left(y - \\cos\\left(x\\right)\\right), y\\left(0\\right) = 0, 1, 10\\right)",
+        "text": "0.5563095",
+        "tex": "0.5563095",
+        "steps": [
+          {
+            "say": "10 steps, each 0.1 wide."
+          },
+          {
+            "say": "The new value has to fit the slope at the end of the step: new y = y + h * slope there. Newton's method solves this equation in each step."
+          }
+        ],
+        "note": "This is close to the real value, not equal to it. More steps bring it closer.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "slope"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "50"
+            ],
+            [
+              "0.1",
+              "0.82917014",
+              "8.2917014"
+            ],
+            [
+              "0.2",
+              "0.95491717",
+              "1.2574703"
+            ],
+            [
+              "0.3",
+              "0.9552666",
+              "0.0034943164"
+            ],
+            [
+              "0.4",
+              "0.92676193",
+              "-0.28504674"
+            ],
+            [
+              "0.5",
+              "0.88577912",
+              "-0.40982806"
+            ],
+            [
+              "0.6",
+              "0.83540953",
+              "-0.5036959"
+            ],
+            [
+              "0.7",
+              "0.77660341",
+              "-0.58806121"
+            ],
+            [
+              "0.8",
+              "0.71002283",
+              "-0.66580585"
+            ],
+            [
+              "0.9",
+              "0.63634544",
+              "-0.73677382"
+            ],
+            [
+              "1",
+              "0.5563095",
+              "-0.80035949"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "backward(y' = y^2, y(0) = 1, 5, 2)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The equation for the next value can't be solved.",
+        "hint": "Try more steps, so that each one is smaller."
+      }
+    },
+    {
+      "line": "steprace(y' = x + y, y(0) = 1, 1, 8)",
+      "result": {
+        "typed": "\\operatorname{steprace}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 8\\right)",
+        "text": "3.4365637",
+        "tex": "3.4365637",
+        "steps": [
+          {
+            "say": "Every method may look at the slope 8 times. Those that look more often in a step have to take longer steps."
+          }
+        ],
+        "note": "This is the true value, as far as the digits show.",
+        "table": {
+          "head": [
+            "Way",
+            "Steps",
+            "Result",
+            "Error"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "8",
+              "3.131569",
+              "0.305"
+            ],
+            [
+              "Heun",
+              "4",
+              "3.3897114",
+              "0.0469"
+            ],
+            [
+              "the middle",
+              "4",
+              "3.3897114",
+              "0.0469"
+            ],
+            [
+              "Runge-Kutta",
+              "2",
+              "3.4346924",
+              "0.00187"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "steprace(y' = y, y(0) = 1, 1, 6)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of looks has to be 4, 8, 12 and so on, up to 400, because Runge and Kutta look four times in each step.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "steprace(y' = y^2, y(0) = 1, 2, 8)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The steps run away to infinity before the end.",
+        "hint": "Try more steps, so that each one is smaller."
+      }
+    },
+    {
+      "line": "stepfit(y' = x + y, y(0) = 1, 1, 0.01)",
+      "result": {
+        "typed": "\\operatorname{stepfit}\\left(y' = x + y, y\\left(0\\right) = 1, 1, 0.01\\right)",
+        "text": "3.43175",
+        "tex": "3.43175",
+        "steps": [
+          {
+            "say": "Make each step twice: with Euler and with Heun. How far they are apart says how large the error is."
+          },
+          {
+            "say": "If that's too much, try again with a shorter step. If it's little, the next step may be longer."
+          }
+        ],
+        "note": "14 steps. 1 step had to be tried again.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "step",
+            "guess of the error"
+          ],
+          "rows": [
+            [
+              "0.09",
+              "1.0981",
+              "0.09",
+              "0.0081"
+            ],
+            [
+              "0.18",
+              "1.2138908",
+              "0.09",
+              "0.0089"
+            ],
+            [
+              "0.26604466",
+              "1.3426895",
+              "0.08604",
+              "0.0089"
+            ],
+            [
+              "0.34830781",
+              "1.483856",
+              "0.08226",
+              "0.0088"
+            ],
+            [
+              "0.42711078",
+              "1.6370296",
+              "0.0788",
+              "0.0088"
+            ],
+            [
+              "0.50274152",
+              "1.8019056",
+              "0.07563",
+              "0.0088"
+            ],
+            [
+              "0.57545303",
+              "1.9782157",
+              "0.07271",
+              "0.0087"
+            ],
+            [
+              "0.64546865",
+              "2.1657228",
+              "0.07002",
+              "0.0087"
+            ],
+            [
+              "0.71298657",
+              "2.3642156",
+              "0.06752",
+              "0.0087"
+            ],
+            [
+              "0.7781835",
+              "2.573505",
+              "0.0652",
+              "0.0087"
+            ],
+            [
+              "0.84121772",
+              "2.7934214",
+              "0.06303",
+              "0.0086"
+            ],
+            [
+              "0.90223159",
+              "3.0238115",
+              "0.06101",
+              "0.0086"
+            ],
+            [
+              "0.96135365",
+              "3.2645366",
+              "0.05912",
+              "0.0086"
+            ],
+            [
+              "1",
+              "3.4317543",
+              "0.03865",
+              "0.0039"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stepfit(y' = -20(y - cos(x)), y(0) = 0, 3, 0.01)",
+      "result": {
+        "typed": "\\operatorname{stepfit}\\left(y' = -20 \\left(y - \\cos\\left(x\\right)\\right), y\\left(0\\right) = 0, 3, 0.01\\right)",
+        "text": "-0.97759",
+        "tex": "-0.97759",
+        "steps": [
+          {
+            "say": "Make each step twice: with Euler and with Heun. How far they are apart says how large the error is."
+          },
+          {
+            "say": "If that's too much, try again with a shorter step. If it's little, the next step may be longer."
+          }
+        ],
+        "note": "52 steps. 4 steps had to be tried again.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "step",
+            "guess of the error"
+          ],
+          "rows": [
+            [
+              "0.0063630067",
+              "0.11916127",
+              "0.006363",
+              "0.0081"
+            ],
+            [
+              "0.042749045",
+              "0.57307282",
+              "0.008298",
+              "0.007"
+            ],
+            [
+              "0.096710548",
+              "0.8514545",
+              "0.01297",
+              "0.0064"
+            ],
+            [
+              "0.19518727",
+              "0.96598054",
+              "0.02637",
+              "0.0055"
+            ],
+            [
+              "0.45049093",
+              "0.91606751",
+              "0.07141",
+              "0.0074"
+            ],
+            [
+              "0.89100285",
+              "0.66194093",
+              "0.07535",
+              "0.0079"
+            ],
+            [
+              "1.2879557",
+              "0.32249727",
+              "0.08314",
+              "0.0076"
+            ],
+            [
+              "1.7562853",
+              "-0.13828689",
+              "0.1039",
+              "0.0068"
+            ],
+            [
+              "2.3200696",
+              "-0.63938178",
+              "0.07541",
+              "0.007"
+            ],
+            [
+              "2.6964496",
+              "-0.87481204",
+              "0.07168",
+              "0.008"
+            ],
+            [
+              "3",
+              "-0.97759009",
+              "0.01833",
+              "0.00047"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stepfit(y' = 3, y(0) = 1, 2, 0.1)",
+      "result": {
+        "typed": "\\operatorname{stepfit}\\left(y' = 3, y\\left(0\\right) = 1, 2, 0.1\\right)",
+        "text": "7",
+        "tex": "7",
+        "steps": [
+          {
+            "say": "Make each step twice: with Euler and with Heun. How far they are apart says how large the error is."
+          },
+          {
+            "say": "If that's too much, try again with a shorter step. If it's little, the next step may be longer."
+          }
+        ],
+        "note": "4 steps. No step had to be tried again.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "step",
+            "guess of the error"
+          ],
+          "rows": [
+            [
+              "0.2",
+              "1.6",
+              "0.2",
+              "0"
+            ],
+            [
+              "0.6",
+              "2.8",
+              "0.4",
+              "0"
+            ],
+            [
+              "1.4",
+              "5.2",
+              "0.8",
+              "0"
+            ],
+            [
+              "2",
+              "7",
+              "0.6",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stepfit(y' = y, y(0) = 1, 1, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The error that you allow has to be larger than 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "stepfit(y' = y, y(0) = 1, -1, 0.1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The end has to come after the start.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "onestep(-2.5)",
+      "result": {
+        "typed": "\\operatorname{onestep}\\left(-2.5\\right)",
+        "text": "-1.5",
+        "tex": "-1.5",
+        "steps": [
+          {
+            "say": "In y' = k*y, every step multiplies y by the same number. It only depends on the step, times k."
+          },
+          {
+            "say": "If this number is between -1 and 1, the values fade. If not, they grow."
+          }
+        ],
+        "note": "That's the factor for Euler's method.",
+        "table": {
+          "head": [
+            "Way",
+            "Factor",
+            "After many steps, y"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "-1.5",
+              "grows and jumps"
+            ],
+            [
+              "Heun",
+              "1.625",
+              "grows"
+            ],
+            [
+              "the middle",
+              "1.625",
+              "grows"
+            ],
+            [
+              "Runge-Kutta",
+              "0.648438",
+              "fades"
+            ],
+            [
+              "backward",
+              "0.285714",
+              "fades"
+            ],
+            [
+              "the truth",
+              "0.082085",
+              "fades"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "onestep(1)",
+      "result": {
+        "typed": "\\operatorname{onestep}\\left(1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "In y' = k*y, every step multiplies y by the same number. It only depends on the step, times k."
+          },
+          {
+            "say": "If this number is between -1 and 1, the values fade. If not, they grow."
+          }
+        ],
+        "note": "That's the factor for Euler's method.",
+        "table": {
+          "head": [
+            "Way",
+            "Factor",
+            "After many steps, y"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "2",
+              "grows"
+            ],
+            [
+              "Heun",
+              "2.5",
+              "grows"
+            ],
+            [
+              "the middle",
+              "2.5",
+              "grows"
+            ],
+            [
+              "Runge-Kutta",
+              "2.70833",
+              "grows"
+            ],
+            [
+              "backward",
+              "",
+              "no value"
+            ],
+            [
+              "the truth",
+              "2.71828",
+              "grows"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "onestep(-1/3)",
+      "result": {
+        "typed": "\\operatorname{onestep}\\left(-\\frac{1}{3}\\right)",
+        "text": "0.666667",
+        "tex": "0.666667",
+        "steps": [
+          {
+            "say": "In y' = k*y, every step multiplies y by the same number. It only depends on the step, times k."
+          },
+          {
+            "say": "If this number is between -1 and 1, the values fade. If not, they grow."
+          }
+        ],
+        "note": "That's the factor for Euler's method.",
+        "table": {
+          "head": [
+            "Way",
+            "Factor",
+            "After many steps, y"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "0.666667",
+              "fades"
+            ],
+            [
+              "Heun",
+              "0.722222",
+              "fades"
+            ],
+            [
+              "the middle",
+              "0.722222",
+              "fades"
+            ],
+            [
+              "Runge-Kutta",
+              "0.716564",
+              "fades"
+            ],
+            [
+              "backward",
+              "0.75",
+              "fades"
+            ],
+            [
+              "the truth",
+              "0.716531",
+              "fades"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "onestep(x)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a number: the step, times the number in front of y.",
+        "hint": "An example: onestep(-2.5)."
+      }
+    },
+    {
+      "line": "onestep(200)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This works with numbers from -100 to 100.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "simulate([v, -x], (x, 1), (v, 0), 10, 100)",
+      "result": {
+        "typed": "\\operatorname{simulate}\\left(\\left[v, -x\\right], \\left(x, 1\\right), \\left(v, 0\\right), 10, 100\\right)",
+        "text": "(-0.839075, 0.544014)",
+        "tex": "\\left(-0.839075, 0.544014\\right)",
+        "steps": [
+          {
+            "say": "Each letter has a rule that says how fast it changes. The rules may use all letters."
+          },
+          {
+            "say": "100 steps of Runge and Kutta, each 0.1 long. In every look, all letters move at the same time."
+          }
+        ],
+        "note": "Twice as many steps would change the end by 0.000007.",
+        "table": {
+          "head": [
+            "t",
+            "x",
+            "v"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0.540303",
+              "-0.84147"
+            ],
+            [
+              "2",
+              "-0.416145",
+              "-0.909298"
+            ],
+            [
+              "3",
+              "-0.989992",
+              "-0.141122"
+            ],
+            [
+              "4",
+              "-0.653646",
+              "0.7568"
+            ],
+            [
+              "5",
+              "0.283658",
+              "0.958925"
+            ],
+            [
+              "6",
+              "0.960168",
+              "0.27942"
+            ],
+            [
+              "7",
+              "0.753906",
+              "-0.656982"
+            ],
+            [
+              "8",
+              "-0.145493",
+              "-0.989359"
+            ],
+            [
+              "9",
+              "-0.911127",
+              "-0.412125"
+            ],
+            [
+              "10",
+              "-0.839075",
+              "0.544014"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "simulate([v, -9.81 + 0.25v^2], (h, 20), (v, 0), 2, 20)",
+      "result": {
+        "typed": "\\operatorname{simulate}\\left(\\left[v, -9.81 + 0.25v^{2}\\right], \\left(h, 20\\right), \\left(v, 0\\right), 2, 20\\right)",
+        "text": "(10.2366, -6.24037)",
+        "tex": "\\left(10.2366, -6.24037\\right)",
+        "steps": [
+          {
+            "say": "Each letter has a rule that says how fast it changes. The rules may use all letters."
+          },
+          {
+            "say": "20 steps of Runge and Kutta, each 0.1 long. In every look, all letters move at the same time."
+          }
+        ],
+        "note": "Twice as many steps would change the end by 0.00002.",
+        "table": {
+          "head": [
+            "t",
+            "h",
+            "v"
+          ],
+          "rows": [
+            [
+              "0",
+              "20",
+              "0"
+            ],
+            [
+              "0.1",
+              "19.9511",
+              "-0.973053"
+            ],
+            [
+              "0.2",
+              "19.8069",
+              "-1.90025"
+            ],
+            [
+              "0.3",
+              "19.5739",
+              "-2.744"
+            ],
+            [
+              "0.4",
+              "19.2617",
+              "-3.48023"
+            ],
+            [
+              "0.5",
+              "18.8818",
+              "-4.09948"
+            ],
+            [
+              "0.6",
+              "18.4456",
+              "-4.60444"
+            ],
+            [
+              "0.7",
+              "17.9643",
+              "-5.00591"
+            ],
+            [
+              "0.8",
+              "17.4474",
+              "-5.31871"
+            ],
+            [
+              "0.9",
+              "16.903",
+              "-5.55862"
+            ],
+            [
+              "1",
+              "16.3376",
+              "-5.7404"
+            ],
+            [
+              "1.1",
+              "15.7564",
+              "-5.87689"
+            ],
+            [
+              "1.2",
+              "15.1634",
+              "-5.97865"
+            ],
+            [
+              "1.3",
+              "14.5615",
+              "-6.05414"
+            ],
+            [
+              "1.4",
+              "13.9532",
+              "-6.10992"
+            ],
+            [
+              "1.5",
+              "13.34",
+              "-6.15102"
+            ],
+            [
+              "1.6",
+              "12.7234",
+              "-6.18125"
+            ],
+            [
+              "1.7",
+              "12.1041",
+              "-6.20344"
+            ],
+            [
+              "1.8",
+              "11.4829",
+              "-6.21971"
+            ],
+            [
+              "1.9",
+              "10.8603",
+              "-6.23164"
+            ],
+            [
+              "2",
+              "10.2366",
+              "-6.24037"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "simulate(-x + t, (x, 2), 3, 1)",
+      "result": {
+        "typed": "\\operatorname{simulate}\\left(-x + t, \\left(x, 2\\right), 3, 1\\right)",
+        "text": "6.125",
+        "tex": "6.125",
+        "steps": [
+          {
+            "say": "Each letter has a rule that says how fast it changes. The rules may use all letters."
+          },
+          {
+            "say": "1 step of Runge and Kutta, each 3 long. In every look, all letters move at the same time."
+          }
+        ],
+        "note": "Twice as many steps would change the end by 4.",
+        "table": {
+          "head": [
+            "t",
+            "x"
+          ],
+          "rows": [
+            [
+              "0",
+              "2"
+            ],
+            [
+              "3",
+              "6.125"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "simulate([v], (x, 1), (v, 0), 1, 10)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs one rule for each letter, and a start for each letter, in the same order.",
+        "hint": "An example: simulate([v, -x], (x, 1), (v, 0), 10, 100)."
+      }
+    },
+    {
+      "line": "simulate([c, -i], (c, 1), (i, 0), 1, 10)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a letter with its start, such as (x, 1). The letters e and i are taken, because they're numbers.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "simulate([t], (t, 1), 1, 10)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The letter t is the time. Take another one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "simulate([x], (x, 1), 0, 10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The time at the end has to be a number that's larger than 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "simulate([x^2], (x, 1), 5, 50)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The steps run away to infinity before the end.",
+        "hint": "Try more steps, so that each one is smaller."
+      }
+    },
+    {
+      "line": "simulate([x], (x, 1), 1, 20000)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of steps is a whole number from 1 to 10000.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "tinypush([v, -sin(x)], (x, 1), (v, 0), 0.001, 10, 100)",
+      "result": {
+        "typed": "\\operatorname{tinypush}\\left(\\left[v, -\\sin\\left(x\\right)\\right], \\left(x, 1\\right), \\left(v, 0\\right), 0.001, 10, 100\\right)",
+        "text": "0.0015",
+        "tex": "0.0015",
+        "steps": [
+          {
+            "say": "Start once as you said, and once with x larger by 0.001."
+          },
+          {
+            "say": "Follow both with the same steps, and see how far they are apart."
+          }
+        ],
+        "note": "The gap got 1.5 times as large.",
+        "table": {
+          "head": [
+            "t",
+            "x, first time",
+            "x, second time",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1.001",
+              "0.001"
+            ],
+            [
+              "1",
+              "0.6001",
+              "0.6008",
+              "0.00092"
+            ],
+            [
+              "2",
+              "-0.3062",
+              "-0.3063",
+              "0.0009"
+            ],
+            [
+              "3",
+              "-0.9488",
+              "-0.9496",
+              "0.001"
+            ],
+            [
+              "4",
+              "-0.8258",
+              "-0.8269",
+              "0.0011"
+            ],
+            [
+              "5",
+              "-0.02395",
+              "-0.02461",
+              "0.0011"
+            ],
+            [
+              "6",
+              "0.7986",
+              "0.799",
+              "0.0011"
+            ],
+            [
+              "7",
+              "0.9623",
+              "0.9635",
+              "0.0013"
+            ],
+            [
+              "8",
+              "0.3512",
+              "0.3525",
+              "0.0014"
+            ],
+            [
+              "9",
+              "-0.5617",
+              "-0.5613",
+              "0.0014"
+            ],
+            [
+              "10",
+              "-0.9989",
+              "-0.9999",
+              "0.0015"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinypush([10(y - x), x*(28 - z) - y, x*y - 8/3*z], (x, 1), (y, 1), (z, 1), 0.001, 15, 1500)",
+      "result": {
+        "typed": "\\operatorname{tinypush}\\left(\\left[10 \\left(y - x\\right), x \\left(28 - z\\right) - y, x y - \\frac{8}{3}z\\right], \\left(x, 1\\right), \\left(y, 1\\right), \\left(z, 1\\right), 0.001, 15, 1500\\right)",
+        "text": "0.024",
+        "tex": "0.024",
+        "steps": [
+          {
+            "say": "Start once as you said, and once with x larger by 0.001."
+          },
+          {
+            "say": "Follow both with the same steps, and see how far they are apart."
+          }
+        ],
+        "note": "The gap got 24 times as large.",
+        "table": {
+          "head": [
+            "t",
+            "x, first time",
+            "x, second time",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1.001",
+              "0.001"
+            ],
+            [
+              "1.5",
+              "-9.672",
+              "-9.673",
+              "0.0014"
+            ],
+            [
+              "3",
+              "-7.457",
+              "-7.456",
+              "0.0014"
+            ],
+            [
+              "4.5",
+              "-8.16",
+              "-8.161",
+              "0.0015"
+            ],
+            [
+              "6",
+              "-9.742",
+              "-9.742",
+              "0.0018"
+            ],
+            [
+              "7.5",
+              "-5.764",
+              "-5.764",
+              "0.0015"
+            ],
+            [
+              "9",
+              "-9.981",
+              "-9.982",
+              "0.0025"
+            ],
+            [
+              "10.5",
+              "-9.37",
+              "-9.368",
+              "0.0023"
+            ],
+            [
+              "12",
+              "-3.344",
+              "-3.343",
+              "0.0011"
+            ],
+            [
+              "13.5",
+              "-0.3802",
+              "-0.3795",
+              "0.003"
+            ],
+            [
+              "15",
+              "-4.385",
+              "-4.373",
+              "0.024"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinypush([-x], (x, 1), 0.1, 3, 30)",
+      "result": {
+        "typed": "\\operatorname{tinypush}\\left(\\left[-x\\right], \\left(x, 1\\right), 0.1, 3, 30\\right)",
+        "text": "0.005",
+        "tex": "0.005",
+        "steps": [
+          {
+            "say": "Start once as you said, and once with x larger by 0.1."
+          },
+          {
+            "say": "Follow both with the same steps, and see how far they are apart."
+          }
+        ],
+        "note": "The gap got smaller.",
+        "table": {
+          "head": [
+            "t",
+            "x, first time",
+            "x, second time",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1.1",
+              "0.1"
+            ],
+            [
+              "0.3",
+              "0.7408",
+              "0.8149",
+              "0.074"
+            ],
+            [
+              "0.6",
+              "0.5488",
+              "0.6037",
+              "0.055"
+            ],
+            [
+              "0.9",
+              "0.4066",
+              "0.4472",
+              "0.041"
+            ],
+            [
+              "1.2",
+              "0.3012",
+              "0.3313",
+              "0.03"
+            ],
+            [
+              "1.5",
+              "0.2231",
+              "0.2454",
+              "0.022"
+            ],
+            [
+              "1.8",
+              "0.1653",
+              "0.1818",
+              "0.017"
+            ],
+            [
+              "2.1",
+              "0.1225",
+              "0.1347",
+              "0.012"
+            ],
+            [
+              "2.4",
+              "0.09072",
+              "0.09979",
+              "0.0091"
+            ],
+            [
+              "2.7",
+              "0.06721",
+              "0.07393",
+              "0.0067"
+            ],
+            [
+              "3",
+              "0.04979",
+              "0.05477",
+              "0.005"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinypush([x], (x, 1), 0, 1, 10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The push has to be a number that's larger than 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "leapfrog(-x, (x, 1, 0), 10, 100)",
+      "result": {
+        "typed": "\\operatorname{leapfrog}\\left(-x, \\left(x, 1, 0\\right), 10, 100\\right)",
+        "text": "-0.836795",
+        "tex": "-0.836795",
+        "steps": [
+          {
+            "say": "Change the speed for half a step, then the place for a whole step with this speed, and then the speed for the other half."
+          },
+          {
+            "say": "100 steps, each 0.1 long."
+          }
+        ],
+        "note": "At the end, the speed is 0.546832.",
+        "table": {
+          "head": [
+            "t",
+            "x",
+            "speed"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0.539951",
+              "-0.840644"
+            ],
+            [
+              "2",
+              "-0.416905",
+              "-0.907813"
+            ],
+            [
+              "3",
+              "-0.990168",
+              "-0.139706"
+            ],
+            [
+              "4",
+              "-0.65238",
+              "0.756944"
+            ],
+            [
+              "5",
+              "0.285662",
+              "0.957132"
+            ],
+            [
+              "6",
+              "0.960867",
+              "0.276665"
+            ],
+            [
+              "7",
+              "0.751981",
+              "-0.658361"
+            ],
+            [
+              "8",
+              "-0.148801",
+              "-0.98763"
+            ],
+            [
+              "9",
+              "-0.912671",
+              "-0.408184"
+            ],
+            [
+              "10",
+              "-0.836795",
+              "0.546832"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "leapfrog(3, (u, 0, -1), 2, 1)",
+      "result": {
+        "typed": "\\operatorname{leapfrog}\\left(3, \\left(u, 0, -1\\right), 2, 1\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Change the speed for half a step, then the place for a whole step with this speed, and then the speed for the other half."
+          },
+          {
+            "say": "1 step, each 2 long."
+          }
+        ],
+        "note": "At the end, the speed is 5.",
+        "table": {
+          "head": [
+            "t",
+            "u",
+            "speed"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "-1"
+            ],
+            [
+              "2",
+              "4",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "leapfrog(-v, (x, 1, 0), 1, 10)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The push can only depend on the place x.",
+        "hint": "For anything else, use simulate."
+      }
+    },
+    {
+      "line": "leapfrog(-x, (x, 1), 1, 10)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a letter with its place and its speed at the start, such as (x, 1, 0).",
+        "hint": ""
+      }
+    },
+    {
+      "line": "energyrace(-x, (x, 1, 0), 10, 100)",
+      "result": {
+        "typed": "\\operatorname{energyrace}\\left(-x, \\left(x, 1, 0\\right), 10, 100\\right)",
+        "text": "Runge-Kutta",
+        "tex": "\\text{Runge-Kutta}",
+        "steps": [
+          {
+            "say": "100 steps, each 0.1 long."
+          },
+          {
+            "say": "The energy of the motion is half of the speed squared. The energy of the place is what the push takes away on the way there. Their sum should stay the same."
+          }
+        ],
+        "note": "That's the way that changed the energy the least here.",
+        "table": {
+          "head": [
+            "Way",
+            "x",
+            "speed",
+            "Energy won"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "-1.40885",
+              "0.848507",
+              "0.852"
+            ],
+            [
+              "speed first",
+              "-0.809385",
+              "0.548202",
+              "-0.0222"
+            ],
+            [
+              "leapfrog",
+              "-0.836795",
+              "0.546832",
+              "-0.000375"
+            ],
+            [
+              "Runge-Kutta",
+              "-0.839075",
+              "0.544014",
+              "-6.94*10^-7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "energyrace(-x, (x, 1, 0), 200pi, 2000)",
+      "result": {
+        "typed": "\\operatorname{energyrace}\\left(-x, \\left(x, 1, 0\\right), 200 \\pi, 2000\\right)",
+        "text": "leapfrog",
+        "tex": "\\text{leapfrog}",
+        "steps": [
+          {
+            "say": "2000 steps, each 0.314159 long."
+          },
+          {
+            "say": "The energy of the motion is half of the speed squared. The energy of the place is what the push takes away on the way there. Their sum should stay the same."
+          }
+        ],
+        "note": "That's the way that changed the energy the least here.",
+        "table": {
+          "head": [
+            "Way",
+            "x",
+            "speed",
+            "Energy won"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "runs away",
+              "",
+              ""
+            ],
+            [
+              "speed first",
+              "-0.943722",
+              "-0.51068",
+              "0.0757"
+            ],
+            [
+              "leapfrog",
+              "-0.863505",
+              "-0.49808",
+              "-0.00314"
+            ],
+            [
+              "Runge-Kutta",
+              "0.985704",
+              "0.0485529",
+              "-0.013"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "energyrace(2, (x, 0, 1), 1, 4)",
+      "result": {
+        "typed": "\\operatorname{energyrace}\\left(2, \\left(x, 0, 1\\right), 1, 4\\right)",
+        "text": "leapfrog",
+        "tex": "\\text{leapfrog}",
+        "steps": [
+          {
+            "say": "4 steps, each 0.25 long."
+          },
+          {
+            "say": "The energy of the motion is half of the speed squared. The energy of the place is what the push takes away on the way there. Their sum should stay the same."
+          }
+        ],
+        "note": "That's the way that changed the energy the least here.",
+        "table": {
+          "head": [
+            "Way",
+            "x",
+            "speed",
+            "Energy won"
+          ],
+          "rows": [
+            [
+              "Euler",
+              "1.75",
+              "3",
+              "0.5"
+            ],
+            [
+              "speed first",
+              "2.25",
+              "3",
+              "-0.5"
+            ],
+            [
+              "leapfrog",
+              "2",
+              "3",
+              "0"
+            ],
+            [
+              "Runge-Kutta",
+              "2",
+              "3",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orbit([1, 0], [0, 1.2], 1, 10, 200)",
+      "result": {
+        "typed": "\\operatorname{orbit}\\left(\\left[1, 0\\right], \\left[0, 1.2\\right], 1, 10, 200\\right)",
+        "text": "(-2.1008, -1.087)",
+        "tex": "\\left(-2.1008, -1.087\\right)",
+        "steps": [
+          {
+            "say": "200 steps, each 0.05 long. The pull points to the sun at (0, 0), and at twice the distance, it's four times weaker."
+          },
+          {
+            "say": "The energy -0.28 is negative, so the planet stays. Its way is an ellipse. The distance goes from 1 to 2.5714, and one turn takes 14.993."
+          }
+        ],
+        "note": "The steps have changed the energy by 0.0002.",
+        "table": {
+          "head": [
+            "t",
+            "x",
+            "y",
+            "Distance",
+            "Speed"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "1",
+              "1.2"
+            ],
+            [
+              "1",
+              "0.57562",
+              "1.0381",
+              "1.187",
+              "1.0608"
+            ],
+            [
+              "2",
+              "-0.23372",
+              "1.5258",
+              "1.5436",
+              "0.85795"
+            ],
+            [
+              "3",
+              "-1.0047",
+              "1.5929",
+              "1.8832",
+              "0.70879"
+            ],
+            [
+              "4",
+              "-1.6308",
+              "1.4149",
+              "2.1591",
+              "0.60558"
+            ],
+            [
+              "5",
+              "-2.096",
+              "1.0932",
+              "2.3639",
+              "0.53521"
+            ],
+            [
+              "6",
+              "-2.4026",
+              "0.68709",
+              "2.4989",
+              "0.49066"
+            ],
+            [
+              "7",
+              "-2.555",
+              "0.23627",
+              "2.5659",
+              "0.46887"
+            ],
+            [
+              "8",
+              "-2.556",
+              "-0.22873",
+              "2.5662",
+              "0.46878"
+            ],
+            [
+              "9",
+              "-2.4055",
+              "-0.68",
+              "2.4998",
+              "0.49038"
+            ],
+            [
+              "10",
+              "-2.1008",
+              "-1.087",
+              "2.3654",
+              "0.53471"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orbit([1, 0], [0, 1.5], 1, 5, 100)",
+      "result": {
+        "typed": "\\operatorname{orbit}\\left(\\left[1, 0\\right], \\left[0, 1.5\\right], 1, 5, 100\\right)",
+        "text": "(-1.9444, 4.2603)",
+        "tex": "\\left(-1.9444, 4.2603\\right)",
+        "steps": [
+          {
+            "say": "100 steps, each 0.05 long. The pull points to the sun at (0, 0), and at twice the distance, it's four times weaker."
+          },
+          {
+            "say": "The energy isn't negative, so the planet is too fast. It leaves and never comes back."
+          }
+        ],
+        "note": "The steps have changed the energy by 0.00037.",
+        "table": {
+          "head": [
+            "t",
+            "x",
+            "y",
+            "Distance",
+            "Speed"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "1",
+              "1.5"
+            ],
+            [
+              "0.5",
+              "0.88548",
+              "0.72299",
+              "1.1431",
+              "1.4142"
+            ],
+            [
+              "1",
+              "0.62057",
+              "1.3375",
+              "1.4744",
+              "1.2678"
+            ],
+            [
+              "1.5",
+              "0.30195",
+              "1.8485",
+              "1.873",
+              "1.1483"
+            ],
+            [
+              "2",
+              "-0.030084",
+              "2.2882",
+              "2.2884",
+              "1.0605"
+            ],
+            [
+              "2.5",
+              "-0.36213",
+              "2.6794",
+              "2.7037",
+              "0.99523"
+            ],
+            [
+              "3",
+              "-0.68981",
+              "3.0363",
+              "3.1136",
+              "0.94503"
+            ],
+            [
+              "3.5",
+              "-1.0119",
+              "3.3678",
+              "3.5165",
+              "0.90526"
+            ],
+            [
+              "4",
+              "-1.3281",
+              "3.6798",
+              "3.9121",
+              "0.87291"
+            ],
+            [
+              "4.5",
+              "-1.6389",
+              "3.9764",
+              "4.3008",
+              "0.84603"
+            ],
+            [
+              "5",
+              "-1.9444",
+              "4.2603",
+              "4.6831",
+              "0.82329"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orbit([1, 0, 0], [0, 1], 1, 1, 10)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a place and a speed with two numbers each.",
+        "hint": "An example: orbit([1, 0], [0, 1], 1, 2pi, 100)."
+      }
+    },
+    {
+      "line": "orbit([0, 0], [0, 1], 1, 1, 10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The pull has to be larger than 0, and the planet can't start inside the sun.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "orbit([a, 0], [0, 1], 1, 1, 10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs numbers, not letters.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "pendulum(pi/3, 1)",
+      "result": {
+        "typed": "\\operatorname{pendulum}\\left(\\frac{\\pi}{3}, 1\\right)",
+        "text": "2.15287",
+        "tex": "2.15287",
+        "steps": [
+          {
+            "say": "For small angles, one swing takes 2pi*sqrt(L/g), and that's 2.00607 seconds with g = 9.81."
+          },
+          {
+            "say": "For the real angle, start with 1 and the cosine of half the angle. Take their mean and the root of their product, again and again, until both are the same. Divide the time by this number."
+          }
+        ],
+        "note": "In seconds. That's 7.32% longer than for a small swing.",
+        "table": {
+          "head": [
+            "Round",
+            "Mean",
+            "Root of the product"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0.8660254"
+            ],
+            [
+              "1",
+              "0.9330127",
+              "0.93060486"
+            ],
+            [
+              "2",
+              "0.93180878",
+              "0.931808"
+            ],
+            [
+              "3",
+              "0.93180839",
+              "0.93180839"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pendulum(170 deg, 2)",
+      "result": {
+        "typed": "\\operatorname{pendulum}\\left(170^{\\circ}, 2\\right)",
+        "text": "6.92049",
+        "tex": "6.92049",
+        "steps": [
+          {
+            "say": "For small angles, one swing takes 2pi*sqrt(L/g), and that's 2.83701 seconds with g = 9.81."
+          },
+          {
+            "say": "For the real angle, start with 1 and the cosine of half the angle. Take their mean and the root of their product, again and again, until both are the same. Divide the time by this number."
+          }
+        ],
+        "note": "In seconds. That's 144% longer than for a small swing.",
+        "table": {
+          "head": [
+            "Round",
+            "Mean",
+            "Root of the product"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0.087155743"
+            ],
+            [
+              "1",
+              "0.54357787",
+              "0.29522151"
+            ],
+            [
+              "2",
+              "0.41939969",
+              "0.40059441"
+            ],
+            [
+              "3",
+              "0.40999705",
+              "0.40988922"
+            ],
+            [
+              "4",
+              "0.40994314",
+              "0.40994313"
+            ],
+            [
+              "5",
+              "0.40994313",
+              "0.40994313"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "pendulum(pi, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The angle has to be between 0 and 180 degrees, and the length larger than 0.",
+        "hint": "An example: pendulum(pi/3, 1)."
+      }
+    },
+    {
+      "line": "epidemic(0.4, 0.1, 0.001, 100)",
+      "result": {
+        "typed": "\\operatorname{epidemic}\\left(0.4, 0.1, 0.001, 100\\right)",
+        "text": "0.4037",
+        "tex": "0.4037",
+        "steps": [
+          {
+            "say": "Each ill person infects 0.4 people per day as long as everybody else is healthy, and is ill for 10 days. That's 4 people in all."
+          },
+          {
+            "say": "The number of ill people grows as long as more than 25% are still healthy."
+          }
+        ],
+        "note": "That's the largest share of ill people at one time. Most people are ill after about 27.2 days.",
+        "table": {
+          "head": [
+            "Day",
+            "Healthy",
+            "Ill",
+            "Recovered"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.999",
+              "0.001",
+              "0"
+            ],
+            [
+              "10",
+              "0.9743",
+              "0.01945",
+              "0.006262"
+            ],
+            [
+              "20",
+              "0.6676",
+              "0.2317",
+              "0.1008"
+            ],
+            [
+              "30",
+              "0.1593",
+              "0.3817",
+              "0.4589"
+            ],
+            [
+              "40",
+              "0.0497",
+              "0.2001",
+              "0.7502"
+            ],
+            [
+              "50",
+              "0.0289",
+              "0.08534",
+              "0.8858"
+            ],
+            [
+              "60",
+              "0.02306",
+              "0.03476",
+              "0.9422"
+            ],
+            [
+              "70",
+              "0.02105",
+              "0.01396",
+              "0.965"
+            ],
+            [
+              "80",
+              "0.02029",
+              "0.005576",
+              "0.9741"
+            ],
+            [
+              "90",
+              "0.02",
+              "0.002223",
+              "0.9778"
+            ],
+            [
+              "100",
+              "0.01988",
+              "0.0008857",
+              "0.9792"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "epidemic(0.05, 0.1, 0.1, 30)",
+      "result": {
+        "typed": "\\operatorname{epidemic}\\left(0.05, 0.1, 0.1, 30\\right)",
+        "text": "0.1",
+        "tex": "0.1",
+        "steps": [
+          {
+            "say": "Each ill person infects 0.05 people per day as long as everybody else is healthy, and is ill for 10 days. That's 0.5 people in all."
+          },
+          {
+            "say": "That's not more than 1, so the illness fades from the start."
+          }
+        ],
+        "note": "That's the largest share of ill people at one time. It's only falling from there.",
+        "table": {
+          "head": [
+            "Day",
+            "Healthy",
+            "Ill",
+            "Recovered"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.9",
+              "0.1",
+              "0"
+            ],
+            [
+              "3",
+              "0.8876",
+              "0.08471",
+              "0.02765"
+            ],
+            [
+              "6",
+              "0.8773",
+              "0.07163",
+              "0.05105"
+            ],
+            [
+              "9",
+              "0.8687",
+              "0.06049",
+              "0.07082"
+            ],
+            [
+              "12",
+              "0.8615",
+              "0.05102",
+              "0.08751"
+            ],
+            [
+              "15",
+              "0.8554",
+              "0.04299",
+              "0.1016"
+            ],
+            [
+              "18",
+              "0.8504",
+              "0.03619",
+              "0.1134"
+            ],
+            [
+              "21",
+              "0.8461",
+              "0.03045",
+              "0.1234"
+            ],
+            [
+              "24",
+              "0.8426",
+              "0.02561",
+              "0.1318"
+            ],
+            [
+              "27",
+              "0.8396",
+              "0.02152",
+              "0.1388"
+            ],
+            [
+              "30",
+              "0.8372",
+              "0.01808",
+              "0.1448"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "epidemic(2, 0.1, 10^-6, 5)",
+      "result": {
+        "typed": "\\operatorname{epidemic}\\left(2, 0.1, 10^{-6}, 5\\right)",
+        "text": "0.01316",
+        "tex": "0.01316",
+        "steps": [
+          {
+            "say": "Each ill person infects 2 people per day as long as everybody else is healthy, and is ill for 10 days. That's 20 people in all."
+          },
+          {
+            "say": "The number of ill people grows as long as more than 5% are still healthy."
+          }
+        ],
+        "note": "That's the largest share of ill people at one time. At the end, the number of ill people still grows.",
+        "table": {
+          "head": [
+            "Day",
+            "Healthy",
+            "Ill",
+            "Recovered"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0.000001",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "0.000006686",
+              "2.993*10^-7"
+            ],
+            [
+              "2",
+              "1",
+              "0.0000447",
+              "0.0000023"
+            ],
+            [
+              "3",
+              "0.9997",
+              "0.0002988",
+              "0.00001567"
+            ],
+            [
+              "4",
+              "0.9979",
+              "0.001994",
+              "0.000105"
+            ],
+            [
+              "5",
+              "0.9861",
+              "0.01316",
+              "0.0006979"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "epidemic(0.4, 0, 0.1, 10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The two rates have to be larger than 0 and at most 20, and the share of ill people between 0 and 1.",
+        "hint": "An example: epidemic(0.4, 0.1, 0.001, 100)."
+      }
+    },
+    {
+      "line": "epidemic(0.4, 0.1, 0.1, 2000)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of days is a whole number from 1 to 1000.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "heatrod([100, 0, 0, 0, 20], 1/4, 10)",
+      "result": {
+        "typed": "\\operatorname{heatrod}\\left(\\left[100, 0, 0, 0, 20\\right], \\frac{1}{4}, 10\\right)",
+        "text": "(100, 69.4684, 45.1337, 29.5074, 20)",
+        "tex": "\\left(100, 69.4684, 45.1337, 29.5074, 20\\right)",
+        "steps": [
+          {
+            "say": "New temperature = old one + 1/4 * (left neighbor - 2 * old one + right neighbor). The two ends stay as they are."
+          },
+          {
+            "say": "The share is at most 1/2, so the result is a mix of the old temperatures, and nothing can go wrong."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Place 1",
+            "Place 2",
+            "Place 3",
+            "Place 4",
+            "Place 5"
+          ],
+          "rows": [
+            [
+              "0",
+              "100",
+              "0",
+              "0",
+              "0",
+              "20"
+            ],
+            [
+              "1",
+              "100",
+              "25",
+              "0",
+              "5",
+              "20"
+            ],
+            [
+              "2",
+              "100",
+              "75/2",
+              "15/2",
+              "15/2",
+              "20"
+            ],
+            [
+              "3",
+              "100",
+              "365/8",
+              "15",
+              "85/8",
+              "20"
+            ],
+            [
+              "4",
+              "100",
+              "825/16",
+              "345/16",
+              "225/16",
+              "20"
+            ],
+            [
+              "5",
+              "100",
+              "3595/64",
+              "435/16",
+              "1115/64",
+              "20"
+            ],
+            [
+              "6",
+              "100",
+              "59.8828",
+              "31.9922",
+              "20.5078",
+              "20"
+            ],
+            [
+              "7",
+              "100",
+              "62.9395",
+              "1155/32",
+              "23.252",
+              "20"
+            ],
+            [
+              "8",
+              "100",
+              "65.4932",
+              "39.5947",
+              "25.6494",
+              "20"
+            ],
+            [
+              "9",
+              "100",
+              "67.6453",
+              "42.583",
+              "27.7234",
+              "20"
+            ],
+            [
+              "10",
+              "100",
+              "69.4684",
+              "45.1337",
+              "29.5074",
+              "20"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "heatrod([0, 100, 0], 1, 3)",
+      "result": {
+        "typed": "\\operatorname{heatrod}\\left(\\left[0, 100, 0\\right], 1, 3\\right)",
+        "text": "(0, -100, 0)",
+        "tex": "\\left(0, -100, 0\\right)",
+        "steps": [
+          {
+            "say": "New temperature = old one + 1 * (left neighbor - 2 * old one + right neighbor). The two ends stay as they are."
+          },
+          {
+            "say": "The share is larger than 1/2. The old temperature then counts negative, and small differences can swing and grow."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Place 1",
+            "Place 2",
+            "Place 3"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "100",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "-100",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "100",
+              "0"
+            ],
+            [
+              "3",
+              "0",
+              "-100",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "heatrod([1, 2], 1/4, 1)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The rod needs from 3 to 9 places.",
+        "hint": "An example: heatrod([100, 0, 0, 0, 20], 1/4, 10)."
+      }
+    },
+    {
+      "line": "heatrod([1, 2, 3], 2, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The share has to be larger than 0 and at most 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "heatrod([1, 2, 3], 1/4, 500)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of steps is a whole number from 1 to 200.",
+        "hint": "Try smaller numbers."
       }
     }
   ],

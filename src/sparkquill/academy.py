@@ -791,16 +791,18 @@ def build_academy_search(academy: Academy) -> dict[str, Any]:
     ``pages`` is a list of ``[key, sections]``, and each section is ``[anchor, heading, prose, code]``:
     ``prose`` is the section's text without Markdown marks, and ``code`` the distinct names in its code
     blocks (code is long and repetitive, so only its names are searchable, each in the first section of the
-    page that has it). Titles and links come from
+    page that has it, and only when the page's prose and headings don't have it already: a search finds the
+    page by those). Titles and links come from
     ``academy/index.json``, joined on ``key``.
     """
     pages = []
     for page in academy.pages():
         doc = render_markdown(page.body, extended=True, skip_title=False)
         seen: set[str] = set()
+        prose = "\n".join(f"{section.title}\n{section.text}" for section in doc.sections).lower()
         sections = []
         for section in doc.sections:
-            names = [name for name in section.code.split() if name not in seen]
+            names = [name for name in section.code.split() if name not in seen and name.lower() not in prose]
             seen.update(names)
             sections.append([section.anchor, section.title, section.text, " ".join(names)])
         pages.append([page.key, sections])

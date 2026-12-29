@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.86.0] - 2026-12-29
+
+### Added
+
+- **Numerical methods, unit 5: simulating motion.** 16 lessons, NM64 to NM79: state, rule and step, look ahead first, four looks, how far off is it, steps that fit, place and speed, the spring that won't stop, speed first, around the sun, the long swing, too stiff, rabbits and foxes, how an epidemic spreads, heat along a rod, a tiny push, and which step. The track is complete: 80 lessons, from the first rounding error to the last orbit.
+- **Simulating motion**, a deck of 64 questions with typed answers, 64 more questions in the lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless simulating motion**: 45 kinds of questions with new numbers on every run, on the site and with `sparkquill generate simulating-motion`.
+- **Fifteen math tools for motion in small steps**: `heun`, `midstep`, `rungekutta` and `backward` follow an equation with a table of every look, `steprace` compares four methods, `stepfit` finds the length of each step, and `onestep` says whether a method explodes. `simulate` follows up to four letters that change together, `leapfrog` and `energyrace` watch the energy, `orbit` flies around a sun, `pendulum` times a large swing, `epidemic` counts the healthy, the ill and the recovered, `heatrod` lets heat creep, and `tinypush` shows chaos.
+
+### Changed
+
+- The Academy's full-text index leaves out a name from the code of a page when the text of the same page has it already. The index had reached its limit of 12 MB. It's 7 percent smaller now, and every page is still found by the same words.
+
 ## [2.85.0] - 2026-12-29
 
 ### Added
@@ -3232,7 +3245,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.85.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.86.0...HEAD
+[2.86.0]: https://github.com/EthicSyber/sparkquill/compare/v2.85.0...v2.86.0
 [2.85.0]: https://github.com/EthicSyber/sparkquill/compare/v2.84.0...v2.85.0
 [2.84.0]: https://github.com/EthicSyber/sparkquill/compare/v2.83.0...v2.84.0
 [2.83.0]: https://github.com/EthicSyber/sparkquill/compare/v2.82.0...v2.83.0

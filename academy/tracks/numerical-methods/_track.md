@@ -4,7 +4,7 @@ summary: "How computers calculate: where rounding errors come from, how to solve
 project: equations, curves, areas and motion, worked out step by step to as many digits as you need
 school: Mathematics
 order: 110
-decks: [rounding-and-errors, solving-step-by-step, curves-through-points, slopes-and-areas-from-numbers]
+decks: [rounding-and-errors, solving-step-by-step, curves-through-points, slopes-and-areas-from-numbers, simulating-motion]
 quiz: numerical-methods-quiz
 tags: [numerical-methods]
 ---
@@ -34,7 +34,9 @@ For curves, `between`, `turns`, `divided` and `neville` go through points, `howo
 
 For slopes, `bothsides`, `bendat`, `stencil`, `tableslope` and `beststep` work with neighbors, and `richardson` mixes two estimates into a better one. For areas, there are `tablearea`, `middles`, `romberg`, `gausspoints`, `gaussarea`, `adaptive` and `darts`, and `exactfor` and `arearace` tell you how good a rule is.
 
-After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:rounding-and-errors), [Endless solving step by step](/decks/generate:solving-step-by-step), [Endless curves through points](/decks/generate:curves-through-points) and [Endless slopes and areas from numbers](/decks/generate:slopes-and-areas-from-numbers) have new numbers on every run. In the decks [Rounding and errors](/decks/rounding-and-errors), [Solving step by step](/decks/solving-step-by-step), [Curves through points](/decks/curves-through-points) and [Slopes and areas from numbers](/decks/slopes-and-areas-from-numbers), you type your answers.
+For motion, `heun`, `midstep`, `rungekutta` and `backward` follow an equation step by step, `steprace` lets them race, `stepfit` chooses the steps, and `onestep` warns you before a method explodes. `simulate` follows several letters at once, `leapfrog` and `energyrace` watch the energy, and `orbit`, `pendulum`, `epidemic`, `heatrod` and `tinypush` are small worlds to play with.
+
+After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:rounding-and-errors), [Endless solving step by step](/decks/generate:solving-step-by-step), [Endless curves through points](/decks/generate:curves-through-points), [Endless slopes and areas from numbers](/decks/generate:slopes-and-areas-from-numbers) and [Endless simulating motion](/decks/generate:simulating-motion) have new numbers on every run. In the decks [Rounding and errors](/decks/rounding-and-errors), [Solving step by step](/decks/solving-step-by-step), [Curves through points](/decks/curves-through-points), [Slopes and areas from numbers](/decks/slopes-and-areas-from-numbers) and [Simulating motion](/decks/simulating-motion), you type your answers.
 
 ## The path
 
@@ -122,6 +124,27 @@ After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:
 | NM62 | Random places don't care how many letters there are |
 | NM63 | Each problem has its own rule |
 
-### What comes next
+### Unit 5: Simulating motion
 
-Unit 5 puts everything in motion: if you know how fast things change, you can follow a spring, a planet or an epidemic, one small step after the other.
+| Lesson | The new idea |
+|---|---|
+| NM64 | A state, a rule and a small step are a simulation |
+| NM65 | The mean of two slopes beats the first one |
+| NM66 | Four looks give four orders |
+| NM67 | Two runs tell you the error |
+| NM68 | The program finds the length of each step |
+| NM69 | A moving thing is a place and a speed |
+| NM70 | Euler's method makes energy out of nothing |
+| NM71 | If the speed goes first, the energy stays |
+| NM72 | One rule for the pull makes every orbit |
+| NM73 | A wide swing takes longer |
+| NM74 | Stiff problems need a look at the end of the step |
+| NM75 | Two kinds of animals chase each other in rings |
+| NM76 | An epidemic grows until enough people are safe |
+| NM77 | Heat only looks at its neighbors |
+| NM78 | Tiny errors can grow without mercy |
+| NM79 | Each problem has its own step |
+
+### Where to go from here
+
+That's the whole track. If you want to know what's behind the equations that you've simulated, the [differential equations](/tracks/calculus) at the end of the calculus track solve many of them with a formula. [Linear algebra](/tracks/linear-algebra) explains why springs and bridges have their own rhythms. And the best next step is a simulation of your own: write it in [Python](/tracks/python-projects) or any other language, and test it with the math tools here.

@@ -6665,6 +6665,1670 @@
       "answer": "C",
       "category": "NM63: Which rule?",
       "explanation": "The digits that stay the same are probably right."
+    },
+    {
+      "id": "nm64-q1",
+      "type": "multiple-choice",
+      "prompt": "Which three things does every simulation need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A formula, a graph and a table"
+        },
+        {
+          "id": "B",
+          "text": "A start, a mean and a limit"
+        },
+        {
+          "id": "C",
+          "text": "A model, a sensor and a clock"
+        },
+        {
+          "id": "D",
+          "text": "A state, a rule and a step"
+        }
+      ],
+      "answer": "D",
+      "category": "NM64: State, rule, step",
+      "explanation": "What's true now, how it changes, and how far you go at once."
+    },
+    {
+      "id": "nm64-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does Euler's method look at the rule in each step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the middle of the step"
+        },
+        {
+          "id": "B",
+          "text": "At the end of the step"
+        },
+        {
+          "id": "C",
+          "text": "At the start of the step"
+        },
+        {
+          "id": "D",
+          "text": "At a random place in the step"
+        }
+      ],
+      "answer": "C",
+      "category": "NM64: State, rule, step",
+      "explanation": "Then it pretends that nothing about the change changes until the step is over."
+    },
+    {
+      "id": "nm64-q3",
+      "type": "multiple-choice",
+      "prompt": "You halve the step of Euler's method. What happens to the error, about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets half as large"
+        },
+        {
+          "id": "B",
+          "text": "It gets a quarter as large"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It gets sixteen times smaller"
+        }
+      ],
+      "answer": "A",
+      "category": "NM64: State, rule, step",
+      "explanation": "The order is 1."
+    },
+    {
+      "id": "nm64-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do people count looks at the rule instead of steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Steps can't be counted exactly"
+        },
+        {
+          "id": "B",
+          "text": "The rule takes nearly all of the time"
+        },
+        {
+          "id": "C",
+          "text": "Every method has just one look per step"
+        },
+        {
+          "id": "D",
+          "text": "The rule changes from step to step"
+        }
+      ],
+      "answer": "B",
+      "category": "NM64: State, rule, step",
+      "explanation": "For the weather, one look means millions of places."
+    },
+    {
+      "id": "nm65-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Heun's method do after it has looked at the slope ahead?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It goes on from there with the new slope"
+        },
+        {
+          "id": "B",
+          "text": "It takes the smaller slope for the next step"
+        },
+        {
+          "id": "C",
+          "text": "It goes back and steps along the mean of both slopes"
+        },
+        {
+          "id": "D",
+          "text": "It halves the step and starts again"
+        }
+      ],
+      "answer": "C",
+      "category": "NM65: Look ahead first",
+      "explanation": "The first step was only there for looking around."
+    },
+    {
+      "id": "nm65-q2",
+      "type": "multiple-choice",
+      "prompt": "Which slope does the midpoint method use for the whole step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that it finds after half a step"
+        },
+        {
+          "id": "B",
+          "text": "The one at the start of the step"
+        },
+        {
+          "id": "C",
+          "text": "The one that it finds after a whole step"
+        },
+        {
+          "id": "D",
+          "text": "The mean of all slopes so far"
+        }
+      ],
+      "answer": "A",
+      "category": "NM65: Look ahead first",
+      "explanation": "It goes half a step only to look."
+    },
+    {
+      "id": "nm65-q3",
+      "type": "multiple-choice",
+      "prompt": "Heun's method with 10 steps looks as often as Euler's method with how many steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "20"
+        },
+        {
+          "id": "D",
+          "text": "40"
+        }
+      ],
+      "answer": "C",
+      "category": "NM65: Look ahead first",
+      "explanation": "Two looks per step."
+    },
+    {
+      "id": "nm65-q4",
+      "type": "multiple-choice",
+      "prompt": "The rule only has the place in it, not the value. Which rule for areas is Heun's method then?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The midpoint rule"
+        },
+        {
+          "id": "B",
+          "text": "Simpson's rule"
+        },
+        {
+          "id": "C",
+          "text": "The trapezoid rule"
+        },
+        {
+          "id": "D",
+          "text": "Gauss's rule"
+        }
+      ],
+      "answer": "C",
+      "category": "NM65: Look ahead first",
+      "explanation": "It takes the mean of both edges."
+    },
+    {
+      "id": "nm66-q1",
+      "type": "multiple-choice",
+      "prompt": "From where does each look of the Runge-Kutta method start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From the place of the look before"
+        },
+        {
+          "id": "B",
+          "text": "From the value at the end of the step"
+        },
+        {
+          "id": "C",
+          "text": "From the mean of all looks so far"
+        },
+        {
+          "id": "D",
+          "text": "From the old value at the start of the step"
+        }
+      ],
+      "answer": "D",
+      "category": "NM66: Four looks",
+      "explanation": "Each look uses the slope of the one before, but it always starts at the beginning."
+    },
+    {
+      "id": "nm66-q2",
+      "type": "multiple-choice",
+      "prompt": "How much do the four slopes count in the mix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, 1, 1, 1"
+        },
+        {
+          "id": "B",
+          "text": "1, 2, 2, 1"
+        },
+        {
+          "id": "C",
+          "text": "1, 4, 4, 1"
+        },
+        {
+          "id": "D",
+          "text": "4, 3, 2, 1"
+        }
+      ],
+      "answer": "B",
+      "category": "NM66: Four looks",
+      "explanation": "And then you divide by 6."
+    },
+    {
+      "id": "nm66-q3",
+      "type": "multiple-choice",
+      "prompt": "You halve the step of the Runge-Kutta method with four looks. How much smaller does the error get, about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 times"
+        },
+        {
+          "id": "B",
+          "text": "16 times"
+        },
+        {
+          "id": "C",
+          "text": "4 times"
+        },
+        {
+          "id": "D",
+          "text": "8 times"
+        }
+      ],
+      "answer": "B",
+      "category": "NM66: Four looks",
+      "explanation": "The order is 4, and $`2^4 = 16`$."
+    },
+    {
+      "id": "nm66-q4",
+      "type": "multiple-choice",
+      "prompt": "Why are methods with five looks rarely used?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They always explode for long steps"
+        },
+        {
+          "id": "B",
+          "text": "The fifth look alone doesn't raise the order"
+        },
+        {
+          "id": "C",
+          "text": "They need a computer with more digits"
+        },
+        {
+          "id": "D",
+          "text": "They only work for straight lines"
+        }
+      ],
+      "answer": "B",
+      "category": "NM66: Four looks",
+      "explanation": "For the order 5, you need six looks."
+    },
+    {
+      "id": "nm67-q1",
+      "type": "multiple-choice",
+      "prompt": "You don't know the true value. How do you find out how good a simulation is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Run it again with the same step, and compare"
+        },
+        {
+          "id": "B",
+          "text": "Look if the curve in the picture is smooth"
+        },
+        {
+          "id": "C",
+          "text": "Run it again with half the step, and compare"
+        },
+        {
+          "id": "D",
+          "text": "Round the result to fewer digits"
+        }
+      ],
+      "answer": "C",
+      "category": "NM67: How far off is it?",
+      "explanation": "The difference tells you the error."
+    },
+    {
+      "id": "nm67-q2",
+      "type": "multiple-choice",
+      "prompt": "A method has the order 2. By what do you divide the difference of two runs to get the error of the finer one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By 2"
+        },
+        {
+          "id": "B",
+          "text": "By 3"
+        },
+        {
+          "id": "C",
+          "text": "By 4"
+        },
+        {
+          "id": "D",
+          "text": "By 15"
+        }
+      ],
+      "answer": "B",
+      "category": "NM67: How far off is it?",
+      "explanation": "$`2^2 - 1 = 3`$"
+    },
+    {
+      "id": "nm67-q3",
+      "type": "multiple-choice",
+      "prompt": "In one step, a method's error is like $`h^5`$. What's its order for the whole way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "category": "NM67: How far off is it?",
+      "explanation": "There are $`\\frac{1}{h}`$ times as many steps, and they all add up."
+    },
+    {
+      "id": "nm67-q4",
+      "type": "multiple-choice",
+      "prompt": "Three runs show the order 1, but your method should have the order 4. What's a likely reason?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The computer is too slow"
+        },
+        {
+          "id": "B",
+          "text": "The result is exactly right"
+        },
+        {
+          "id": "C",
+          "text": "There's a mistake in the program"
+        },
+        {
+          "id": "D",
+          "text": "The method got better by chance"
+        }
+      ],
+      "answer": "C",
+      "category": "NM67: How far off is it?",
+      "explanation": "Or the step is still too large, or the rule has a corner."
+    },
+    {
+      "id": "nm68-q1",
+      "type": "multiple-choice",
+      "prompt": "How does the program guess the error of a step with Heun's method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compares the result with the true value"
+        },
+        {
+          "id": "B",
+          "text": "It asks for the number of digits"
+        },
+        {
+          "id": "C",
+          "text": "It compares the result with Euler's"
+        },
+        {
+          "id": "D",
+          "text": "It measures how long the step took"
+        }
+      ],
+      "answer": "C",
+      "category": "NM68: Steps that fit",
+      "explanation": "Both use the same two slopes, so the guess is free."
+    },
+    {
+      "id": "nm68-q2",
+      "type": "multiple-choice",
+      "prompt": "The guess of the error is larger than what you allow. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The step is kept, and the next one is shorter"
+        },
+        {
+          "id": "B",
+          "text": "The whole run starts again from the beginning"
+        },
+        {
+          "id": "C",
+          "text": "The step is kept, and you allow more from now on"
+        },
+        {
+          "id": "D",
+          "text": "The step is thrown away and tried again, shorter"
+        }
+      ],
+      "answer": "D",
+      "category": "NM68: Steps that fit",
+      "explanation": "The guess also says how much shorter."
+    },
+    {
+      "id": "nm68-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is there a factor of 0.9 in the formula for the next step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that all steps get equally long"
+        },
+        {
+          "id": "B",
+          "text": "So that the next try hardly ever fails"
+        },
+        {
+          "id": "C",
+          "text": "Because Heun's method has the order 2"
+        },
+        {
+          "id": "D",
+          "text": "Because time only runs forward"
+        }
+      ],
+      "answer": "B",
+      "category": "NM68: Steps that fit",
+      "explanation": "A step that just barely fails is wasted work."
+    },
+    {
+      "id": "nm68-q4",
+      "type": "multiple-choice",
+      "prompt": "For which motion do steps that fit help most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A car that drives at the same speed all day"
+        },
+        {
+          "id": "B",
+          "text": "A spring that swings evenly for an hour"
+        },
+        {
+          "id": "C",
+          "text": "A comet that races around the sun once in a long time"
+        },
+        {
+          "id": "D",
+          "text": "A tank that fills up slowly and evenly"
+        }
+      ],
+      "answer": "C",
+      "category": "NM68: Steps that fit",
+      "explanation": "It's calm for years, and wild for a few weeks."
+    },
+    {
+      "id": "nm69-q1",
+      "type": "multiple-choice",
+      "prompt": "Why do you need the speed in the state of a moving ball?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The place alone doesn't tell you where it goes next"
+        },
+        {
+          "id": "B",
+          "text": "The speed never changes on the way"
+        },
+        {
+          "id": "C",
+          "text": "The place can't be measured exactly"
+        },
+        {
+          "id": "D",
+          "text": "Without it, the ball has no weight"
+        }
+      ],
+      "answer": "A",
+      "category": "NM69: Place and speed",
+      "explanation": "A photo doesn't show if it's flying up or falling down."
+    },
+    {
+      "id": "nm69-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you simulate an equation with a second derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Give the first derivative its own letter"
+        },
+        {
+          "id": "B",
+          "text": "Take the square root of both sides"
+        },
+        {
+          "id": "C",
+          "text": "Use steps that are twice as long"
+        },
+        {
+          "id": "D",
+          "text": "Leave the second derivative out"
+        }
+      ],
+      "answer": "A",
+      "category": "NM69: Place and speed",
+      "explanation": "Then you have two rules with first derivatives."
+    },
+    {
+      "id": "nm69-q3",
+      "type": "multiple-choice",
+      "prompt": "How many numbers are in the state of two planets in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "D",
+      "category": "NM69: Place and speed",
+      "explanation": "Each one has three for the place and three for the speed."
+    },
+    {
+      "id": "nm69-q4",
+      "type": "multiple-choice",
+      "prompt": "A step has two letters. When do you change them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The larger one first, then the smaller one"
+        },
+        {
+          "id": "B",
+          "text": "Both at the same time, with the old values"
+        },
+        {
+          "id": "C",
+          "text": "One in every second step, in turns"
+        },
+        {
+          "id": "D",
+          "text": "Only the one that changes faster"
+        }
+      ],
+      "answer": "B",
+      "category": "NM69: Place and speed",
+      "explanation": "If one of them goes first with Euler's rule, you get another method."
+    },
+    {
+      "id": "nm70-q1",
+      "type": "multiple-choice",
+      "prompt": "Place to the right, speed up: which shape does a spring without friction draw?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A spiral that gets wider"
+        },
+        {
+          "id": "B",
+          "text": "A straight line"
+        },
+        {
+          "id": "C",
+          "text": "A wave"
+        },
+        {
+          "id": "D",
+          "text": "A closed ring"
+        }
+      ],
+      "answer": "D",
+      "category": "NM70: The spring that won't stop",
+      "explanation": "The energy stays the same."
+    },
+    {
+      "id": "nm70-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does Euler's method make the spring swing wider and wider?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each straight step ends a bit outside of the circle"
+        },
+        {
+          "id": "B",
+          "text": "The computer rounds every value up"
+        },
+        {
+          "id": "C",
+          "text": "The friction has the wrong sign"
+        },
+        {
+          "id": "D",
+          "text": "The spring gets softer with each swing"
+        }
+      ],
+      "answer": "A",
+      "category": "NM70: The spring that won't stop",
+      "explanation": "A tangent always leaves a circle to the outside."
+    },
+    {
+      "id": "nm70-q3",
+      "type": "multiple-choice",
+      "prompt": "By what does one of Euler's steps multiply the energy of the spring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By $`1 - h^2`$"
+        },
+        {
+          "id": "B",
+          "text": "By $`1 + h^2`$"
+        },
+        {
+          "id": "C",
+          "text": "By $`1 + h`$"
+        },
+        {
+          "id": "D",
+          "text": "By 1"
+        }
+      ],
+      "answer": "B",
+      "category": "NM70: The spring that won't stop",
+      "explanation": "It's always more than 1, no matter how short the step is."
+    },
+    {
+      "id": "nm70-q4",
+      "type": "multiple-choice",
+      "prompt": "What's a free check for a simulation without friction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The energy at the end is the same as at the start"
+        },
+        {
+          "id": "B",
+          "text": "The speed at the end is 0"
+        },
+        {
+          "id": "C",
+          "text": "The place at the end is the same as at the start"
+        },
+        {
+          "id": "D",
+          "text": "The table has an even number of lines"
+        }
+      ],
+      "answer": "A",
+      "category": "NM70: The spring that won't stop",
+      "explanation": "What should stay the same has to stay the same."
+    },
+    {
+      "id": "nm71-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between Euler's method and speed first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speed uses the new place"
+        },
+        {
+          "id": "B",
+          "text": "The step is only half as long"
+        },
+        {
+          "id": "C",
+          "text": "It looks at the push twice"
+        },
+        {
+          "id": "D",
+          "text": "The place uses the new speed"
+        }
+      ],
+      "answer": "D",
+      "category": "NM71: Speed first",
+      "explanation": "The lines are swapped, and that's enough."
+    },
+    {
+      "id": "nm71-q2",
+      "type": "multiple-choice",
+      "prompt": "What are the three parts of a leapfrog step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half a push, a whole step, half a push"
+        },
+        {
+          "id": "B",
+          "text": "Half a step, half a push, half a step back"
+        },
+        {
+          "id": "C",
+          "text": "A push, a step, another push"
+        },
+        {
+          "id": "D",
+          "text": "Three pushes with a third of the step each"
+        }
+      ],
+      "answer": "A",
+      "category": "NM71: Speed first",
+      "explanation": "Place and speed jump over each other."
+    },
+    {
+      "id": "nm71-q3",
+      "type": "multiple-choice",
+      "prompt": "Planets for a million years: why the leapfrog and not Runge-Kutta?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's exact for circles"
+        },
+        {
+          "id": "B",
+          "text": "Its energy error doesn't add up"
+        },
+        {
+          "id": "C",
+          "text": "It has a higher order"
+        },
+        {
+          "id": "D",
+          "text": "It needs no speed at the start"
+        }
+      ],
+      "answer": "B",
+      "category": "NM71: Speed first",
+      "explanation": "Runge-Kutta loses a tiny bit in every step, and never gets it back."
+    },
+    {
+      "id": "nm71-q4",
+      "type": "multiple-choice",
+      "prompt": "How often does the leapfrog compute the push for each step in a long run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Once"
+        },
+        {
+          "id": "B",
+          "text": "Twice"
+        },
+        {
+          "id": "C",
+          "text": "Three times"
+        },
+        {
+          "id": "D",
+          "text": "Four times"
+        }
+      ],
+      "answer": "A",
+      "category": "NM71: Speed first",
+      "explanation": "The push at the end of a step is also the first one of the next step."
+    },
+    {
+      "id": "nm72-q1",
+      "type": "multiple-choice",
+      "prompt": "A planet moves to twice its distance from the sun. What happens to the pull?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets four times weaker"
+        },
+        {
+          "id": "B",
+          "text": "It gets twice as weak"
+        },
+        {
+          "id": "C",
+          "text": "It gets eight times weaker"
+        },
+        {
+          "id": "D",
+          "text": "It stays the same"
+        }
+      ],
+      "answer": "A",
+      "category": "NM72: Around the sun",
+      "explanation": "$`\\frac{1}{2^2} = \\frac{1}{4}`$"
+    },
+    {
+      "id": "nm72-q2",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't the earth fall into the sun?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pull of the sun ends before it gets here"
+        },
+        {
+          "id": "B",
+          "text": "The other planets hold it in place"
+        },
+        {
+          "id": "C",
+          "text": "It falls all the time, but it also flies sideways"
+        },
+        {
+          "id": "D",
+          "text": "The sun pushes it away as hard as it pulls"
+        }
+      ],
+      "answer": "C",
+      "category": "NM72: Around the sun",
+      "explanation": "So it keeps missing the sun."
+    },
+    {
+      "id": "nm72-q3",
+      "type": "multiple-choice",
+      "prompt": "The energy $`\\frac{v^2}{2} - \\frac{1}{r}`$ of a comet is positive. What does that say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It leaves and never comes back"
+        },
+        {
+          "id": "B",
+          "text": "It flies in a circle"
+        },
+        {
+          "id": "C",
+          "text": "It falls straight into the sun"
+        },
+        {
+          "id": "D",
+          "text": "It has to be a planet"
+        }
+      ],
+      "answer": "A",
+      "category": "NM72: Around the sun",
+      "explanation": "Only with a negative energy is it caught."
+    },
+    {
+      "id": "nm72-q4",
+      "type": "multiple-choice",
+      "prompt": "When is a planet on its ellipse fastest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it's farthest from the sun"
+        },
+        {
+          "id": "B",
+          "text": "Halfway between both"
+        },
+        {
+          "id": "C",
+          "text": "When it's closest to the sun"
+        },
+        {
+          "id": "D",
+          "text": "It's always equally fast"
+        }
+      ],
+      "answer": "C",
+      "category": "NM72: Around the sun",
+      "explanation": "The line to the sun sweeps the same area in the same time."
+    },
+    {
+      "id": "nm73-q1",
+      "type": "multiple-choice",
+      "prompt": "When is the formula for the swing of a pendulum nearly right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For small angles"
+        },
+        {
+          "id": "B",
+          "text": "For long strings"
+        },
+        {
+          "id": "C",
+          "text": "For heavy weights"
+        },
+        {
+          "id": "D",
+          "text": "For fast swings"
+        }
+      ],
+      "answer": "A",
+      "category": "NM73: The long swing",
+      "explanation": "Then $`\\sin x \\approx x`$."
+    },
+    {
+      "id": "nm73-q2",
+      "type": "multiple-choice",
+      "prompt": "A pendulum swings wider. What happens to the time for one swing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets shorter"
+        },
+        {
+          "id": "B",
+          "text": "It gets longer"
+        },
+        {
+          "id": "C",
+          "text": "It stays exactly the same"
+        },
+        {
+          "id": "D",
+          "text": "It gets twice as long each time"
+        }
+      ],
+      "answer": "B",
+      "category": "NM73: The long swing",
+      "explanation": "The pull back is weaker than a spring's."
+    },
+    {
+      "id": "nm73-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you do in each round of Gauss's method with two means?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the larger one and double it"
+        },
+        {
+          "id": "B",
+          "text": "Take the sum and the difference"
+        },
+        {
+          "id": "C",
+          "text": "Take the squares and add them"
+        },
+        {
+          "id": "D",
+          "text": "Take the mean and the root of the product"
+        }
+      ],
+      "answer": "D",
+      "category": "NM73: The long swing",
+      "explanation": "After three or four rounds, both are the same."
+    },
+    {
+      "id": "nm73-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do you try a simulation on a problem with a known answer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To see if the program is right before you trust it"
+        },
+        {
+          "id": "B",
+          "text": "To make the program faster for later"
+        },
+        {
+          "id": "C",
+          "text": "To find a formula for the hard problem"
+        },
+        {
+          "id": "D",
+          "text": "To use up the first few steps"
+        }
+      ],
+      "answer": "A",
+      "category": "NM73: The long swing",
+      "explanation": "If it fails there, it can't be right anywhere."
+    },
+    {
+      "id": "nm74-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Euler's method do if the step is too long for a stiff problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets slower and slower and stops"
+        },
+        {
+          "id": "B",
+          "text": "It ends a little below the right value"
+        },
+        {
+          "id": "C",
+          "text": "It gives the exact value for a while"
+        },
+        {
+          "id": "D",
+          "text": "It jumps back and forth, wider and wider"
+        }
+      ],
+      "answer": "D",
+      "category": "NM74: Too stiff",
+      "explanation": "The factor of each step is below -1."
+    },
+    {
+      "id": "nm74-q2",
+      "type": "multiple-choice",
+      "prompt": "Between which numbers must the factor of a step be so that errors fade?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between 0 and 10"
+        },
+        {
+          "id": "B",
+          "text": "Between 1 and 2"
+        },
+        {
+          "id": "C",
+          "text": "Between -1 and 1"
+        },
+        {
+          "id": "D",
+          "text": "Between -2 and 2"
+        }
+      ],
+      "answer": "C",
+      "category": "NM74: Too stiff",
+      "explanation": "Then every step makes the gap smaller."
+    },
+    {
+      "id": "nm74-q3",
+      "type": "multiple-choice",
+      "prompt": "Which slope does the backward Euler method use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one at the start of the step"
+        },
+        {
+          "id": "B",
+          "text": "The one at the end of the step"
+        },
+        {
+          "id": "C",
+          "text": "The one in the middle of the step"
+        },
+        {
+          "id": "D",
+          "text": "The one from the step before"
+        }
+      ],
+      "answer": "B",
+      "category": "NM74: Too stiff",
+      "explanation": "So the new value is on both sides, and you solve an equation."
+    },
+    {
+      "id": "nm74-q4",
+      "type": "multiple-choice",
+      "prompt": "When is a backward method worth its price?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When long steps explode although the solution is calm"
+        },
+        {
+          "id": "B",
+          "text": "When the energy has to stay the same"
+        },
+        {
+          "id": "C",
+          "text": "When the solution is a polynomial"
+        },
+        {
+          "id": "D",
+          "text": "When you need only one step"
+        }
+      ],
+      "answer": "A",
+      "category": "NM74: Too stiff",
+      "explanation": "That's what stiff means."
+    },
+    {
+      "id": "nm75-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is there a product of rabbits and foxes in both rules?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It says how many there are in all"
+        },
+        {
+          "id": "B",
+          "text": "It says how often they meet"
+        },
+        {
+          "id": "C",
+          "text": "It keeps the numbers whole"
+        },
+        {
+          "id": "D",
+          "text": "It makes the rules easier to solve"
+        }
+      ],
+      "answer": "B",
+      "category": "NM75: Rabbits and foxes",
+      "explanation": "Twice as many of one kind meet the other one twice as often."
+    },
+    {
+      "id": "nm75-q2",
+      "type": "multiple-choice",
+      "prompt": "What decides how many foxes there are at rest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule for the foxes"
+        },
+        {
+          "id": "B",
+          "text": "The number of foxes at the start"
+        },
+        {
+          "id": "C",
+          "text": "The length of the steps"
+        },
+        {
+          "id": "D",
+          "text": "The rule for the rabbits"
+        }
+      ],
+      "answer": "D",
+      "category": "NM75: Rabbits and foxes",
+      "explanation": "With just that many foxes, the rabbits stay as they are."
+    },
+    {
+      "id": "nm75-q3",
+      "type": "multiple-choice",
+      "prompt": "Which numbers go up first in every round?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The foxes, and the rabbits follow"
+        },
+        {
+          "id": "B",
+          "text": "Both at exactly the same time"
+        },
+        {
+          "id": "C",
+          "text": "The rabbits, and the foxes follow"
+        },
+        {
+          "id": "D",
+          "text": "It's different in every round"
+        }
+      ],
+      "answer": "C",
+      "category": "NM75: Rabbits and foxes",
+      "explanation": "Foxes need something to eat before they get more."
+    },
+    {
+      "id": "nm75-q4",
+      "type": "multiple-choice",
+      "prompt": "Hunters shoot the same share of both kinds. Who gains in the long run?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The foxes"
+        },
+        {
+          "id": "B",
+          "text": "Both"
+        },
+        {
+          "id": "C",
+          "text": "The rabbits"
+        },
+        {
+          "id": "D",
+          "text": "Nobody"
+        }
+      ],
+      "answer": "C",
+      "category": "NM75: Rabbits and foxes",
+      "explanation": "The rest point moves to more rabbits and fewer foxes."
+    },
+    {
+      "id": "nm76-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`R`$ say at the start of an epidemic?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many people one ill person infects in all"
+        },
+        {
+          "id": "B",
+          "text": "How many people are ill at the same time"
+        },
+        {
+          "id": "C",
+          "text": "How many days the illness takes"
+        },
+        {
+          "id": "D",
+          "text": "How many people have recovered"
+        }
+      ],
+      "answer": "A",
+      "category": "NM76: How an epidemic spreads",
+      "explanation": "It's the infections per day, times the days."
+    },
+    {
+      "id": "nm76-q2",
+      "type": "multiple-choice",
+      "prompt": "When does the wave turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When only one in $`R`$ people can still catch it"
+        },
+        {
+          "id": "B",
+          "text": "When everybody has had the illness"
+        },
+        {
+          "id": "C",
+          "text": "When half of the people are ill"
+        },
+        {
+          "id": "D",
+          "text": "After $`R`$ weeks"
+        }
+      ],
+      "answer": "A",
+      "category": "NM76: How an epidemic spreads",
+      "explanation": "Then an ill person infects just one more on average."
+    },
+    {
+      "id": "nm76-q3",
+      "type": "multiple-choice",
+      "prompt": "People have half as many contacts. What happens to the peak?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's much lower, and it comes later"
+        },
+        {
+          "id": "B",
+          "text": "It's just as high, but it comes later"
+        },
+        {
+          "id": "C",
+          "text": "It's exactly half as high, on the same day"
+        },
+        {
+          "id": "D",
+          "text": "It's higher, but it's over sooner"
+        }
+      ],
+      "answer": "A",
+      "category": "NM76: How an epidemic spreads",
+      "explanation": "In the lesson, it went from 40% down to 15%."
+    },
+    {
+      "id": "nm76-q4",
+      "type": "multiple-choice",
+      "prompt": "What stays the same in this model all the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of ill people"
+        },
+        {
+          "id": "B",
+          "text": "The number of healthy people"
+        },
+        {
+          "id": "C",
+          "text": "The number of new infections per day"
+        },
+        {
+          "id": "D",
+          "text": "The sum of the three groups"
+        }
+      ],
+      "answer": "D",
+      "category": "NM76: How an epidemic spreads",
+      "explanation": "Whoever leaves one group arrives in the next one."
+    },
+    {
+      "id": "nm77-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a place in the rod need to know for its next temperature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its own temperature and its two neighbors'"
+        },
+        {
+          "id": "B",
+          "text": "The temperatures of the whole rod"
+        },
+        {
+          "id": "C",
+          "text": "Only the temperatures of the two ends"
+        },
+        {
+          "id": "D",
+          "text": "Its own temperature an hour ago"
+        }
+      ],
+      "answer": "A",
+      "category": "NM77: Heat along a rod",
+      "explanation": "Heat only flows between neighbors."
+    },
+    {
+      "id": "nm77-q2",
+      "type": "multiple-choice",
+      "prompt": "The temperatures along a rod are on a straight line. What happens next?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They all get equal"
+        },
+        {
+          "id": "B",
+          "text": "The middle gets warmer"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "The middle gets colder"
+        }
+      ],
+      "answer": "C",
+      "category": "NM77: Heat along a rod",
+      "explanation": "There's no bend, so each place gets as much heat as it loses."
+    },
+    {
+      "id": "nm77-q3",
+      "type": "multiple-choice",
+      "prompt": "Which share is too large for the simple rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.5"
+        },
+        {
+          "id": "B",
+          "text": "0.6"
+        },
+        {
+          "id": "C",
+          "text": "0.25"
+        },
+        {
+          "id": "D",
+          "text": "0.1"
+        }
+      ],
+      "answer": "B",
+      "category": "NM77: Heat along a rod",
+      "explanation": "Above one half, the old temperature counts negative."
+    },
+    {
+      "id": "nm77-q4",
+      "type": "multiple-choice",
+      "prompt": "You want the places in the rod twice as close. How must the time steps change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They get four times shorter"
+        },
+        {
+          "id": "B",
+          "text": "They stay as they are"
+        },
+        {
+          "id": "C",
+          "text": "They get twice as short"
+        },
+        {
+          "id": "D",
+          "text": "They get twice as long"
+        }
+      ],
+      "answer": "A",
+      "category": "NM77: Heat along a rod",
+      "explanation": "The distance is squared in the share."
+    },
+    {
+      "id": "nm78-q1",
+      "type": "multiple-choice",
+      "prompt": "What does chaos mean in mathematics?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No rules at all, only chance"
+        },
+        {
+          "id": "B",
+          "text": "Fixed rules, but tiny differences grow quickly"
+        },
+        {
+          "id": "C",
+          "text": "Rules that change from step to step"
+        },
+        {
+          "id": "D",
+          "text": "A program with a mistake in it"
+        }
+      ],
+      "answer": "B",
+      "category": "NM78: A tiny push",
+      "explanation": "The same start still gives the same way."
+    },
+    {
+      "id": "nm78-q2",
+      "type": "multiple-choice",
+      "prompt": "The gap grows ten times larger every two days. Your start gets ten times better. How much farther can you see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two days"
+        },
+        {
+          "id": "B",
+          "text": "Ten times as far"
+        },
+        {
+          "id": "C",
+          "text": "Twice as far"
+        },
+        {
+          "id": "D",
+          "text": "Twenty days"
+        }
+      ],
+      "answer": "A",
+      "category": "NM78: A tiny push",
+      "explanation": "Each new digit gives you the same small piece of time."
+    },
+    {
+      "id": "nm78-q3",
+      "type": "multiple-choice",
+      "prompt": "Two computers run the same chaotic model for a long time and disagree. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them must be broken"
+        },
+        {
+          "id": "B",
+          "text": "Chaotic models contain random numbers"
+        },
+        {
+          "id": "C",
+          "text": "They round the last digits in different ways"
+        },
+        {
+          "id": "D",
+          "text": "The faster one makes longer steps"
+        }
+      ],
+      "answer": "C",
+      "category": "NM78: A tiny push",
+      "explanation": "Rounding is a tiny push, too."
+    },
+    {
+      "id": "nm78-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do weather services start 50 runs that are slightly different?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To use the mean of all runs as the truth"
+        },
+        {
+          "id": "B",
+          "text": "To find the one run that's right"
+        },
+        {
+          "id": "C",
+          "text": "To see how sure the forecast is"
+        },
+        {
+          "id": "D",
+          "text": "To make each run 50 times faster"
+        }
+      ],
+      "answer": "C",
+      "category": "NM78: A tiny push",
+      "explanation": "If the runs stay together, you can trust them."
+    },
+    {
+      "id": "nm79-q1",
+      "type": "multiple-choice",
+      "prompt": "Nothing is special about your problem. Which method do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Euler's method"
+        },
+        {
+          "id": "B",
+          "text": "Runge-Kutta with four looks"
+        },
+        {
+          "id": "C",
+          "text": "Backward Euler"
+        },
+        {
+          "id": "D",
+          "text": "The leapfrog"
+        }
+      ],
+      "answer": "B",
+      "category": "NM79: Which step?",
+      "explanation": "It's exact, simple, and good for nearly everything."
+    },
+    {
+      "id": "nm79-q2",
+      "type": "multiple-choice",
+      "prompt": "A molecule vibrates billions of times, and no energy gets lost. What do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Heun's method"
+        },
+        {
+          "id": "B",
+          "text": "The leapfrog"
+        },
+        {
+          "id": "C",
+          "text": "Euler's method"
+        },
+        {
+          "id": "D",
+          "text": "Backward Euler"
+        }
+      ],
+      "answer": "B",
+      "category": "NM79: Which step?",
+      "explanation": "The time is long, and the energy has to stay."
+    },
+    {
+      "id": "nm79-q3",
+      "type": "multiple-choice",
+      "prompt": "Which error does NOT get smaller with shorter steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The error of each step"
+        },
+        {
+          "id": "B",
+          "text": "The gap between two runs with different steps"
+        },
+        {
+          "id": "C",
+          "text": "The error of the model"
+        },
+        {
+          "id": "D",
+          "text": "The error of Heun's method"
+        }
+      ],
+      "answer": "C",
+      "category": "NM79: Which step?",
+      "explanation": "If the air drag is wrong, it stays wrong."
+    },
+    {
+      "id": "nm79-q4",
+      "type": "multiple-choice",
+      "prompt": "With shorter and shorter steps, a result suddenly gets worse. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rounding errors of so many steps add up"
+        },
+        {
+          "id": "B",
+          "text": "The method changes its order"
+        },
+        {
+          "id": "C",
+          "text": "The problem has become stiff"
+        },
+        {
+          "id": "D",
+          "text": "The computer skips some of the steps"
+        }
+      ],
+      "answer": "A",
+      "category": "NM79: Which step?",
+      "explanation": "At some point, more steps do more harm than good."
     }
   ]
 }

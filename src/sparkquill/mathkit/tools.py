@@ -51,6 +51,7 @@ from . import samples as sa
 from . import series as se
 from . import shape as sh
 from . import space as sp
+from . import stepping as mo
 from . import spans as sn
 from . import stretches as st
 from . import surfaces as sf
@@ -1937,7 +1938,7 @@ def t_descend(e, start, size, count):
 def _span(v, count: int = 3) -> tuple:
     """A letter with its two borders, such as (x, 0, 2)."""
     if not isinstance(v, list) or len(v) != count or not all(isinstance(p, Expr) for p in v) or v[0].kind != "s":
-        raise MathSyntaxError("This needs a range: a letter, where it starts and where it ends, such as (x, 0, 2)." if count == 3 else "This needs a range with a number of parts, such as (x, 0, 2, 4).")
+        raise MathSyntaxError("This needs a letter with its start, such as (x, 1). The letters e and i are taken, because they're numbers." if count == 2 else "This needs a range: a letter, where it starts and where it ends, such as (x, 0, 2)." if count == 3 else "This needs a range with a number of parts, such as (x, 0, 2, 4).")
     return (v[0].name, *v[1:])
 
 
@@ -2998,6 +2999,26 @@ def t_fixedpoint(e, start, *times):
     return Answer(*gu.fixed_point(_expr(e), _expr(start), *map(_int, times)))
 
 
+def _in_steps(work: Callable) -> Callable:
+    return lambda *trees: Answer(*work(*trees))
+
+
+def _with_starts(work: Callable, after: int) -> Callable:
+    """Rules, a start for each letter, and some numbers at the end. The last one is the number of steps."""
+    def run(rules, *more):
+        starts, rest = [_span(v, 2) if isinstance(v, list) else _span([v], 2) for v in more[:-after]], more[-after:]
+        return Answer(*work(mx.vector(rules) if isinstance(rules, list) else [_expr(rules)], starts, *map(_expr, rest[:-1]), _int(rest[-1])))
+    return run
+
+
+def _pushed(work: Callable) -> Callable:
+    def run(e, start, end, n):
+        if not isinstance(start, list) or len(start) != 3 or not all(isinstance(p, Expr) for p in start) or start[0].kind != "s":
+            raise MathSyntaxError("This needs a letter with its place and its speed at the start, such as (x, 1, 0).")
+        return Answer(*work(_expr(e), (start[0].name, *start[1:]), _expr(end), _int(n)))
+    return run
+
+
 def _at_a_step(work: Callable) -> Callable:
     return lambda e, at, h: Answer(*work(_expr(e), _expr(at), _expr(h)))
 
@@ -3532,6 +3553,21 @@ TOOLS = (
     _t(15, "exactfor([places], [weights], from, to)", "The largest degree for which a rule for areas is always right.", "exactfor([0, 1, 2], [1/3, 4/3, 1/3], 0, 2)", lambda ps, ws, a, b: Answer(*es.exact_for(_numbers([ps]), _numbers([ws]), _expr(a), _expr(b))), 4),
     _t(15, "arearace(expression, from, to, heights)", "Four rules for an area with the same number of heights, and the error of each one.", "arearace(e^x, 0, 1, 5)", _pieces(es.race), 4),
     _t(15, "darts(expression, range, ..., number)", "An integral over a box in up to six dimensions, from random points.", "darts(x*y, (x, 0, 1), (y, 0, 2), 1000)", lambda e, *more: Answer(*es.darts(_expr(e), _spans(more[:-1]), _int(more[-1], "a whole number of darts"))), 3, 8),
+    _t(15, "heun(equation, start, end, steps)", "Steps along the mean of the slope here and the slope ahead.", "heun(y' = x + y, y(0) = 1, 1, 4)", _in_steps(mo.heun), 4),
+    _t(15, "midstep(equation, start, end, steps)", "Steps along the slope in their middle.", "midstep(y' = x + y, y(0) = 1, 1, 4)", _in_steps(mo.midstep), 4),
+    _t(15, "rungekutta(equation, start, end, steps)", "Steps with four looks at the slope, with a table of all looks.", "rungekutta(y' = x + y, y(0) = 1, 1, 4)", _in_steps(mo.runge_kutta), 4),
+    _t(15, "backward(equation, start, end, steps)", "Euler's steps with the slope at their end, for stiff equations.", "backward(y' = -10y, y(0) = 1, 1, 4)", _in_steps(mo.backward), 4),
+    _t(15, "steprace(equation, start, end, looks)", "Four ways to make steps, with the same number of looks at the slope.", "steprace(y' = x + y, y(0) = 1, 1, 8)", _in_steps(mo.step_race), 4),
+    _t(15, "stepfit(equation, start, end, error)", "Steps that are short only where the slope changes quickly.", "stepfit(y' = x + y, y(0) = 1, 1, 0.01)", lambda q, s, b, r: Answer(*mo.step_fit(q, s, b, from_tree(r))), 4),
+    _t(15, "onestep(step * number)", "By what each method multiplies y in one step of y' = k*y.", "onestep(-2.5)", lambda z: Answer(*mo.one_step(_expr(z))), 1),
+    _t(15, "simulate([rules], (letter, start), ..., time, steps)", "Several letters that change together. Each one has a rule for how fast it changes.", "simulate([v, -x], (x, 1), (v, 0), 10, 100)", _with_starts(mo.simulate, 2), 4, 7),
+    _t(15, "tinypush([rules], (letter, start), ..., push, time, steps)", "The same motion twice, with a tiny difference at the start.", "tinypush([v, -sin(x)], (x, 1), (v, 0), 0.001, 10, 100)", _with_starts(mo.tiny_push, 3), 5, 8),
+    _t(15, "leapfrog(push, (letter, place, speed), time, steps)", "Place and speed of a thing that's pushed, without losing energy.", "leapfrog(-x, (x, 1, 0), 10, 100)", _pushed(mo.leapfrog), 4),
+    _t(15, "energyrace(push, (letter, place, speed), time, steps)", "Four ways to simulate the same motion, and what they do to the energy.", "energyrace(-x, (x, 1, 0), 10, 100)", _pushed(mo.energy_race), 4),
+    _t(15, "orbit([x, y], [speeds], pull, time, steps)", "The way of a planet around a sun in the middle.", "orbit([1, 0], [0, 1.2], 1, 10, 200)", lambda p, v, m, b, n: Answer(*mo.orbit(mx.vector(p), mx.vector(v), _expr(m), _expr(b), _int(n))), 5),
+    _t(15, "pendulum(angle, length)", "How long a pendulum takes for one swing, also from a large angle.", "pendulum(pi/3, 1)", lambda a, b: Answer(*mo.pendulum(_expr(a), _expr(b))), 2),
+    _t(15, "epidemic(meetings, healing, ill, days)", "Healthy, ill and recovered people, day by day.", "epidemic(0.4, 0.1, 0.001, 100)", lambda a, b, c, d: Answer(*mo.epidemic(_expr(a), _expr(b), _expr(c), _int(d))), 4),
+    _t(15, "heatrod([temperatures], share, steps)", "Heat creeps along a rod whose ends stay as they are.", "heatrod([100, 0, 0, 0, 20], 1/4, 10)", lambda ts, r, n: Answer(*mo.heat_rod(_numbers([ts]), _expr(r), _int(n))), 3),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)
@@ -3539,7 +3575,7 @@ NAMES = frozenset(BY_NAME)
 LISTS = frozenset(t.name for t in TOOLS if t.most > 1)
 
 #: The tools that read an equation with ``y'`` in it.
-EQUATIONS = ("dsolve", "issolution", "euler", "rests")
+EQUATIONS = ("dsolve", "issolution", "euler", "rests", "heun", "midstep", "rungekutta", "backward", "steprace", "stepfit")
 
 
 #: The tools that read a statement, with letters that are true or false or with a letter to try numbers for.

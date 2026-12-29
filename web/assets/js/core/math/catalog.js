@@ -4544,5 +4544,140 @@ export const TOOLS = [
     "example": "darts(x*y, (x, 0, 1), (y, 0, 2), 1000)",
     "least": 3,
     "most": 8
+  },
+  {
+    "name": "heun",
+    "call": "heun(equation, start, end, steps)",
+    "topic": "Numerical methods",
+    "about": "Steps along the mean of the slope here and the slope ahead.",
+    "example": "heun(y' = x + y, y(0) = 1, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "midstep",
+    "call": "midstep(equation, start, end, steps)",
+    "topic": "Numerical methods",
+    "about": "Steps along the slope in their middle.",
+    "example": "midstep(y' = x + y, y(0) = 1, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "rungekutta",
+    "call": "rungekutta(equation, start, end, steps)",
+    "topic": "Numerical methods",
+    "about": "Steps with four looks at the slope, with a table of all looks.",
+    "example": "rungekutta(y' = x + y, y(0) = 1, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "backward",
+    "call": "backward(equation, start, end, steps)",
+    "topic": "Numerical methods",
+    "about": "Euler's steps with the slope at their end, for stiff equations.",
+    "example": "backward(y' = -10y, y(0) = 1, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "steprace",
+    "call": "steprace(equation, start, end, looks)",
+    "topic": "Numerical methods",
+    "about": "Four ways to make steps, with the same number of looks at the slope.",
+    "example": "steprace(y' = x + y, y(0) = 1, 1, 8)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "stepfit",
+    "call": "stepfit(equation, start, end, error)",
+    "topic": "Numerical methods",
+    "about": "Steps that are short only where the slope changes quickly.",
+    "example": "stepfit(y' = x + y, y(0) = 1, 1, 0.01)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "onestep",
+    "call": "onestep(step * number)",
+    "topic": "Numerical methods",
+    "about": "By what each method multiplies y in one step of y' = k*y.",
+    "example": "onestep(-2.5)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "simulate",
+    "call": "simulate([rules], (letter, start), ..., time, steps)",
+    "topic": "Numerical methods",
+    "about": "Several letters that change together. Each one has a rule for how fast it changes.",
+    "example": "simulate([v, -x], (x, 1), (v, 0), 10, 100)",
+    "least": 4,
+    "most": 7
+  },
+  {
+    "name": "tinypush",
+    "call": "tinypush([rules], (letter, start), ..., push, time, steps)",
+    "topic": "Numerical methods",
+    "about": "The same motion twice, with a tiny difference at the start.",
+    "example": "tinypush([v, -sin(x)], (x, 1), (v, 0), 0.001, 10, 100)",
+    "least": 5,
+    "most": 8
+  },
+  {
+    "name": "leapfrog",
+    "call": "leapfrog(push, (letter, place, speed), time, steps)",
+    "topic": "Numerical methods",
+    "about": "Place and speed of a thing that's pushed, without losing energy.",
+    "example": "leapfrog(-x, (x, 1, 0), 10, 100)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "energyrace",
+    "call": "energyrace(push, (letter, place, speed), time, steps)",
+    "topic": "Numerical methods",
+    "about": "Four ways to simulate the same motion, and what they do to the energy.",
+    "example": "energyrace(-x, (x, 1, 0), 10, 100)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "orbit",
+    "call": "orbit([x, y], [speeds], pull, time, steps)",
+    "topic": "Numerical methods",
+    "about": "The way of a planet around a sun in the middle.",
+    "example": "orbit([1, 0], [0, 1.2], 1, 10, 200)",
+    "least": 5,
+    "most": 5
+  },
+  {
+    "name": "pendulum",
+    "call": "pendulum(angle, length)",
+    "topic": "Numerical methods",
+    "about": "How long a pendulum takes for one swing, also from a large angle.",
+    "example": "pendulum(pi/3, 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "epidemic",
+    "call": "epidemic(meetings, healing, ill, days)",
+    "topic": "Numerical methods",
+    "about": "Healthy, ill and recovered people, day by day.",
+    "example": "epidemic(0.4, 0.1, 0.001, 100)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "heatrod",
+    "call": "heatrod([temperatures], share, steps)",
+    "topic": "Numerical methods",
+    "about": "Heat creeps along a rod whose ends stay as they are.",
+    "example": "heatrod([100, 0, 0, 0, 20], 1/4, 10)",
+    "least": 3,
+    "most": 3
   }
 ];

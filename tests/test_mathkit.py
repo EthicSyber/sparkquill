@@ -3205,6 +3205,130 @@ def check_fields(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_steps(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about motion in small steps, answered again with the methods of the lesson test, in fractions."""
+    from .test_stepping_lessons import back, chaos, hop, ill, looks, mean, one, rod, speed_first, walk
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt).replace("−", "-").replace(",000", "")
+    v = [Fraction(x) for x in re.findall(r"(?<![\d^])-?\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    last = lambda tex: Fraction(value(tex.split("=")[-1])).limit_denominator(10000)  # noqa: E731
+    slope = lambda tex: lambda x, y: Fraction(value(tex.split("=")[-1], {"x": x, "y": y})).limit_denominator(10 ** 9)  # noqa: E731
+    way = "Heun" if "Heun" in plain else "middle" if "midpoint" in plain else "RK4" if "Runge" in plain else "Euler"
+    each, order = {"Heun": (2, 2), "middle": (2, 2), "RK4": (4, 4), "Euler": (1, 1)}[way]
+    ok = None
+    if name == "euler":
+        true = one("Euler", slope(lines[0]), 0, last(lines[1]), last(lines[2]))
+    elif name in ("two", "place"):
+        n = 2 if name == "two" else int(v[0])
+        true = one("Euler", slope(lines[0]), 0, last(lines[1]), 1, n)
+    elif name == "tank":
+        true = one("Euler", lambda _, y: v[1] - v[2] / 100 * y, 0, v[0], 1)
+    elif name == "rest":
+        ok = lambda t: v[0] == v[1] / 100 * Fraction(t)  # noqa: E731
+    elif name == "count":
+        ok = lambda t: v[0] + int(t) * v[2] == v[1]  # noqa: E731
+    elif name == "looks":
+        true = v[0] * len(looks(way, lambda _, y: y, 0, [1], 1))
+        assert each == true / v[0]
+    elif name == "smaller":
+        true = v[1] * (v[0] / v[2]) ** order
+    elif name == "heun":
+        h, y = (last(lines[0]), v[2]) if lines else v[2:4]
+        true = y + h * mean([1, 1], [[v[0]], [v[1]]])[0]
+    elif name in ("heun-step", "middle"):
+        true = one(way, slope(lines[0]), 0, last(lines[1]), int(re.search(r"y\((\d)\)", lines[2])[1]))
+    elif name == "mix":
+        true = mean([1, 2, 2, 1], [[s] for s in v[:4]])[0]
+    elif name == "four":
+        true = v[5] + v[4] * mean([1, 2, 2, 1], [[s] for s in v[:4]])[0]
+    elif name == "better":  # The errors of the two runs are in the relation of the order.
+        ok = lambda t: v[0] - value(t) == pytest.approx((float(v[1]) - value(t)) * 2 ** order, abs=1e-9)  # noqa: E731
+    elif name == "off":
+        ok = lambda t: any(float(v[0] - v[1]) + s * value(t) == pytest.approx(s * value(t) * 2 ** order, abs=1e-9) for s in (1, -1))  # noqa: E731
+    elif name == "order":
+        ok = (lambda t: int(t) + 1 == int(lines[0][2:])) if lines[0] != "h" else (lambda t: int(t) == v[0] + 1)  # noqa: E731
+    elif name == "guess":
+        s, t, h = v
+        true = abs(h * mean([1, 1], [[s], [t]])[0] - h * s)
+    elif name == "fit":
+        ok = lambda t: float(v[1]) * (value(t) / float(v[0])) ** 2 == pytest.approx(float(v[2]))  # noqa: E731
+    elif name == "letter":  # Put the answer in for the second derivative.
+        left = lines[0].split("=")[0].replace("y''", "z").replace("y'", "v")
+        ok = lambda t: all(abs(value(left, {"y": y, "v": w, "z": value(t, {"y": y, "v": w})})) < 1e-9 for y, w in ((1, 2), (3, -1), (-2, 5)))  # noqa: E731
+    elif name == "fall":
+        true = walk("Euler", lambda _, s: [s[1], v[2]], 0, [v[0], v[1]], 1, int(v[3]))[-1][0]
+    elif name == "final":
+        ok = lambda t: abs(value(lines[0].split("=")[1], {"v": int(t)})) < 1e-9  # noqa: E731
+    elif name == "state":
+        true = v[0] * 2 * (2 if "flat" in plain else 3)
+    elif name == "energy":
+        h, n = last(lines[0]), 2 if "two" in plain else 1
+        a, b = walk("Euler", lambda _, s: [s[1], -s[0]], 0, [3, 4], h, n)[-1]
+        true = (a * a + b * b) / 25
+    elif name in ("first", "frog"):
+        push = lambda x: slope(lines[0])(x, 0)  # noqa: E731
+        true = (speed_first if name == "first" else hop)(push, last(lines[1]), last(lines[2]), last(lines[3]))[0]
+    elif name == "pull":
+        true = 1 / (last(lines[0]) if lines else v[0]) ** 2
+    elif name == "pull-at":
+        (x, y), m = (Fraction(t) for t in lines[-1].strip("()").split(", ")), value(lines[0], {"r": 1})
+        r = math.hypot(x, y)
+        true = -m / r ** 2 * float(x) / r if "x''" in lines[1] else m / r ** 2
+    elif name == "kepler":
+        ok = lambda t: float(v[0]) ** 1.5 == pytest.approx(int(t)) if "How many times as long" in plain else int(t) ** 1.5 == pytest.approx(float(v[0]))  # noqa: E731
+    elif name == "string":
+        ok = lambda t: (v[0] == int(t) ** 2) if "You make" in plain else (int(t) == v[0] ** 2)  # noqa: E731
+    elif name == "real":
+        ok = lambda t: value(t) * float(v[1]) == pytest.approx(float(v[0]))  # noqa: E731
+    elif name == "factor":
+        true = one("Euler", slope(lines[0]), 0, 1, last(lines[1]))
+    elif name == "limit":  # A little shorter fades, and a little longer grows.
+        ok = lambda t: abs(one("Euler", slope(lines[0]), 0, 1, last(t) * Fraction(99, 100))) < 1 < abs(one("Euler", slope(lines[0]), 0, 1, last(t) * Fraction(101, 100))) if value(t) > 0 else False  # noqa: E731
+    elif name == "back":
+        true = back(-slope(lines[0])(0, 1), 0, 1, last(lines[1]))
+    elif name == "goal":
+        y = last(lines[1])
+        ok = lambda t: value(t) == pytest.approx(float(y) + value(lines[0].split("=")[1], {"y": value(t)}))  # noqa: E731
+    elif name == "animals":
+        ok = lambda t: abs(value(lines[2].split("=")[1], {"x": 7, "y": int(t)} if "The hares follow" in plain else {"x": int(t), "y": 7})) < 1e-9  # noqa: E731
+    elif name == "meet":
+        true = slope(lines[0])(*v)
+    elif name == "spread":
+        true = v[0] * v[1]
+    elif name == "herd":
+        r = last(lines[0])
+        ok = lambda t: r * (int(t) if "turns" in plain else 100 - int(t)) == 100  # noqa: E731
+    elif name == "ill":
+        b, g = map(Fraction, re.findall(r"0\.\d", lines[2]))
+        true = walk("Euler", ill(b, g), 0, [last(lines[3]), last(lines[4])], 1, 1)[1][1]
+    elif name == "heat":
+        true = rod([v[1], v[0], v[2]], last(lines[0]))[1]
+    elif name == "line":
+        a, b, n, k = v[:4]
+        line = [a + (b - a) * j / (n + 1) for j in range(int(n) + 2)]
+        true = line[int(k)]
+        assert all(abs(x - y) < 1e-9 for x, y in zip(rod(line, Fraction(1, 4)), line))
+    elif name == "closer":
+        ok = lambda t: int(t) * Fraction(1, int(v[0])) ** (3 if "work" in plain else 2) == 1  # noqa: E731
+    elif name == "chaos":
+        true = chaos(v[-1])
+    elif name == "time":
+        digits = len(str(v[2])) - 1 if "Now" in plain else int(re.search(r"-(\d)", lines[0])[1])
+        ok = lambda t: int(t) == v[1] * digits  # noqa: E731
+    elif name == "which":
+        best = {"The leapfrog": ("no energy", "moons"), "A backward": ("explode", "thin foil"), "Steps that": ("drifts", "in a flash"), "The Runge": ("calm air", "cools down")}
+        ok = lambda t: any(t.startswith(w) and any(s in prompt for s in signs) for w, signs in best.items())  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(value(t) - float(true)) < 1e-9 * max(1, abs(float(true))))
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_estimates(kind: str, q: dict, asked: dict | None) -> None:
     """A question about slopes and areas from numbers, answered again with the rules of the lesson test, in fractions."""
     from .test_estimate_lessons import ahead, arcs, bend, both, counts, edge, middle, mix, slants, slope_in
@@ -5036,6 +5160,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("est-"):
             check_estimates(kind, q, asked)
+            continue
+        if kind.startswith("mot-"):
+            check_steps(kind, q, asked)
             continue
         if kind.startswith("crv-"):
             check_bends(kind, q, asked)

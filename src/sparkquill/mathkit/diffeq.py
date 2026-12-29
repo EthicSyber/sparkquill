@@ -929,8 +929,8 @@ def is_solution(f, *trees) -> tuple:
     return good, steps, "", None
 
 
-def euler(eq, start, end, count) -> tuple:
-    """Small straight steps along the slopes, with a table."""
+def opening(eq, start, end, count) -> tuple:
+    """What every method with steps needs: the problem, the slope as an expression, the start, the width and the number of steps."""
     p = read((eq, start), 1)
     f = _by_itself(p)
     if any(n not in (p.x, p.y) for n in letters(f)):
@@ -943,9 +943,18 @@ def euler(eq, start, end, count) -> tuple:
     if order:
         raise MathSyntaxError(f"A start is written like {p.y}(0) = 3.", hint=HOW)
     x0, y, last = evalf(at), evalf(want), evalf(end)
-    h = (last - x0) / n
-    run, rows = compile_real(f), []
-    show = set(range(n + 1)) if n <= MAX_ROWS else {(2 * k * n + 10) // 20 for k in range(11)}
+    return p, f, x0, y, (last - x0) / n, n
+
+
+def shown_rows(n: int) -> set[int]:
+    """Which of the lines 0 to n are in the table: all of them, or eleven."""
+    return set(range(n + 1)) if n <= MAX_ROWS else {(2 * k * n + 10) // 20 for k in range(11)}
+
+
+def euler(eq, start, end, count) -> tuple:
+    """Small straight steps along the slopes, with a table."""
+    p, f, x0, y, h, n = opening(eq, start, end, count)
+    run, rows, show = compile_real(f), [], shown_rows(n)
     for k in range(n + 1):
         x = x0 + k * h
         if y != y or abs(y) > 1e300:

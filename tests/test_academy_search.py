@@ -57,7 +57,7 @@ def test_real_index_covers_every_page_once():
     assert set(keys) == {e["key"] for e in catalog["docs"]} | {e["key"] for t in catalog["tracks"] for e in t["lessons"]} \
         | {e["key"] for s in catalog["shelves"] for e in s["pages"]}
     s2 = dict(index["pages"])["sentinel/s02-parsing-log-lines"]
-    assert any("NotNullWhen" in code.split() for _, _, _, code in s2)
+    assert any("NotNullWhen" in f"{text} {code}" for _, _, text, code in s2)
     assert all(len(section) == 4 and all(isinstance(v, str) for v in section) for _, sections in index["pages"] for section in sections)
 
 
@@ -66,6 +66,17 @@ def test_a_code_name_is_listed_once_per_page():
     for key, sections in index["pages"]:
         names = [name for _, _, _, code in sections for name in code.split()]
         assert len(names) == len(set(names)), key
+
+
+def test_every_name_in_code_is_still_found_on_its_page():
+    academy = load_academy(ROOT / "academy").academy
+    for page, (key, sections) in zip(academy.pages(), build_academy_search(academy)["pages"], strict=True):
+        assert page.key == key
+        prose = "\n".join(f"{heading}\n{text}" for _, heading, text, _ in sections).lower()
+        listed = {name.lower() for *_, code in sections for name in code.split()}
+        for section in render_markdown(page.body, extended=True, skip_title=False).sections:
+            for name in section.code.lower().split():
+                assert (name in prose) != (name in listed), f"{key}: {name}"
 
 
 def test_index_size_guard(monkeypatch):

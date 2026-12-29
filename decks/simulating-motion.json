@@ -1,0 +1,786 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "simulating-motion",
+  "title": "Simulating motion",
+  "description": "Steps by Euler, Heun, Runge and Kutta, springs, planets, pendulums, stiff problems, foxes, epidemics, heat and chaos. You type every answer.",
+  "tags": [
+    "numerical-methods"
+  ],
+  "questions": [
+    {
+      "id": "mot-euler",
+      "type": "command",
+      "prompt": "$`y' = -0.2y`$ and $`y(0) = 50`$. What's $`y(1)`$ with one of Euler's steps?",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "entry",
+      "explanation": "$`50 - 0.2 \\cdot 50`$"
+    },
+    {
+      "id": "mot-euler-two",
+      "type": "command",
+      "prompt": "$`y' = 3y`$ and $`y(0) = 1`$. What's $`y(1)`$ with two of Euler's steps?",
+      "accept": [
+        "6.25"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "entry",
+      "explanation": "Each step multiplies by 2.5."
+    },
+    {
+      "id": "mot-euler-place",
+      "type": "command",
+      "prompt": "$`y' = x^2`$ and $`y(0) = 0`$. What's $`y(3)`$ with three of Euler's steps?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "intermediate",
+      "explanation": "The slopes are 0, 1 and 4. The true value is 9."
+    },
+    {
+      "id": "mot-tea",
+      "type": "command",
+      "prompt": "Tea has 90 °C, and the room has 20 °C. Per minute, the tea loses 10% of the gap. What's its temperature after one of Euler's steps of a minute?",
+      "accept": [
+        "83"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "entry",
+      "explanation": "$`90 - 0.1 \\cdot 70`$"
+    },
+    {
+      "id": "mot-tank",
+      "type": "command",
+      "prompt": "A tank holds 80 liters. Every minute, 6 liters run in, and 10% of what's in the tank runs out. How many liters are in it after one of Euler's steps of a minute?",
+      "accept": [
+        "78"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "entry",
+      "explanation": "$`80 + 6 - 8`$"
+    },
+    {
+      "id": "mot-tank-rest",
+      "type": "command",
+      "prompt": "Every minute, 6 liters run into a tank, and 10% of what's in the tank runs out. At how many liters does nothing change any more?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6}{0.1}`$"
+    },
+    {
+      "id": "mot-count",
+      "type": "command",
+      "prompt": "You simulate 2 hours with steps of half a minute. How many steps is that?",
+      "accept": [
+        "240"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 60 \\cdot 2`$"
+    },
+    {
+      "id": "mot-halve",
+      "type": "command",
+      "prompt": "With 100 steps, Euler's method is off by 0.6. About how large is the error with 300 steps?",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "One step after the other",
+      "difficulty": "entry",
+      "explanation": "The order is 1, so it's three times smaller."
+    },
+    {
+      "id": "mot-word-euler",
+      "type": "command",
+      "prompt": "Who is the simplest method for simulations named after? Only the last name.",
+      "accept": [
+        "Euler",
+        "Leonhard Euler"
+      ],
+      "category": "One step after the other",
+      "difficulty": "entry",
+      "explanation": "Leonhard Euler described it in 1768."
+    },
+    {
+      "id": "mot-heun",
+      "type": "command",
+      "prompt": "The slope here is 4, and the slope ahead is 10. The step is 0.5 wide, and the old value is 3. What's the new value with Heun's method?",
+      "accept": [
+        "6.5"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "entry",
+      "explanation": "$`3 + 0.5 \\cdot 7`$"
+    },
+    {
+      "id": "mot-heun-step",
+      "type": "command",
+      "prompt": "$`y' = 2y`$ and $`y(0) = 3`$. What's $`y(1)`$ with one step of Heun's method?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "intermediate",
+      "explanation": "The slope here is 6, and the slope ahead is 18. Their mean is 12."
+    },
+    {
+      "id": "mot-middle-step",
+      "type": "command",
+      "prompt": "$`y' = x + 2y`$ and $`y(0) = 1`$. What's $`y(1)`$ with one step of the midpoint method?",
+      "accept": [
+        "5.5"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "intermediate",
+      "explanation": "In the middle, $`x = 0.5`$ and $`y = 2`$, so the slope is 4.5."
+    },
+    {
+      "id": "mot-middle-place",
+      "type": "command",
+      "prompt": "$`y' = x^2`$ and $`y(0) = 0`$. What's $`y(2)`$ with one step of the midpoint method?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "intermediate",
+      "explanation": "The slope in the middle is 1."
+    },
+    {
+      "id": "mot-four-mix",
+      "type": "command",
+      "prompt": "The four slopes of a Runge-Kutta step are 1, 2, 3 and 4. What's their mix?",
+      "accept": [
+        "2.5"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1 + 4 + 6 + 4}{6}`$"
+    },
+    {
+      "id": "mot-four-new",
+      "type": "command",
+      "prompt": "The four slopes of a Runge-Kutta step are 2, 3, 5 and 6. The step is 0.3 wide, and the old value is 7. What's the new value?",
+      "accept": [
+        "8.2"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "intermediate",
+      "explanation": "The mix is 4."
+    },
+    {
+      "id": "mot-four-third",
+      "type": "command",
+      "prompt": "$`y' = 4y`$ with $`y(0) = 1`$ and the step 0.5. What's the third slope of the Runge-Kutta method?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "advanced",
+      "explanation": "The slopes start with 4 and 8. Then $`1 + 0.25 \\cdot 8 = 3`$."
+    },
+    {
+      "id": "mot-four-looks",
+      "type": "command",
+      "prompt": "How often does the Runge-Kutta method with four looks need the rule for 150 steps?",
+      "accept": [
+        "600"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 150`$"
+    },
+    {
+      "id": "mot-four-error",
+      "type": "command",
+      "prompt": "With 20 steps, the Runge-Kutta method is off by 0.00048. About how large is the error with 40 steps?",
+      "accept": [
+        "0.00003"
+      ],
+      "match": "math",
+      "category": "Better steps",
+      "difficulty": "intermediate",
+      "explanation": "The order is 4, so it's 16 times smaller."
+    },
+    {
+      "id": "mot-two-runs",
+      "type": "command",
+      "prompt": "Euler's method says 7.4 with 50 steps and 7.7 with 100 steps. What's a better guess?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "entry",
+      "explanation": "The second half of the error is as large as the first one: 0.3."
+    },
+    {
+      "id": "mot-two-heun",
+      "type": "command",
+      "prompt": "Heun's method says 2.6 with a step and 2.54 with half of it. What's a better guess?",
+      "accept": [
+        "2.52"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "intermediate",
+      "explanation": "$`2.54 - \\frac{0.06}{3}`$"
+    },
+    {
+      "id": "mot-two-four",
+      "type": "command",
+      "prompt": "The Runge-Kutta method says 1.36 with a step and 1.33 with half of it. About how far off is the second value?",
+      "accept": [
+        "0.002"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{0.03}{15}`$"
+    },
+    {
+      "id": "mot-order",
+      "type": "command",
+      "prompt": "With a step, half of it and a quarter of it, a method says 9, 5 and 4. Which order does it seem to have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "intermediate",
+      "explanation": "The changes are 4 and 1."
+    },
+    {
+      "id": "mot-order-step",
+      "type": "command",
+      "prompt": "In one step, a method's error is like $`h^4`$. What's its order for the whole way?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "entry",
+      "explanation": "All the steps together lose one power of $`h`$."
+    },
+    {
+      "id": "mot-guess",
+      "type": "command",
+      "prompt": "Heun's two slopes are 6 and 2, and the step is 0.1 long. What's the guess of the error, from the gap to Euler's result?",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{0.1}{2} \\cdot 4`$"
+    },
+    {
+      "id": "mot-fit",
+      "type": "command",
+      "prompt": "A step of 0.4 has the guess 0.09, and you allow 0.01. Without a factor for safety, how long is the next try with Heun's method, as a fraction?",
+      "accept": [
+        "2/15"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "intermediate",
+      "explanation": "$`0.4 \\cdot \\sqrt{\\frac{0.01}{0.09}}`$"
+    },
+    {
+      "id": "mot-fit-safe",
+      "type": "command",
+      "prompt": "A step of 0.1 has the guess 0.001, and you allow 0.004. How long is the next step with Heun's method and the factor 0.9 for safety?",
+      "accept": [
+        "0.18"
+      ],
+      "match": "math",
+      "category": "Errors and step sizes",
+      "difficulty": "intermediate",
+      "explanation": "$`0.9 \\cdot 0.1 \\cdot 2`$"
+    },
+    {
+      "id": "mot-word-tolerance",
+      "type": "command",
+      "prompt": "The largest error that you allow for a step has a name. Which one?",
+      "accept": [
+        "tolerance",
+        "the tolerance",
+        "error tolerance"
+      ],
+      "category": "Errors and step sizes",
+      "difficulty": "intermediate",
+      "explanation": "A shorter step is needed when the guess is above it."
+    },
+    {
+      "id": "mot-letters",
+      "type": "command",
+      "prompt": "$`y'' = -16y`$. You set $`y' = v`$. What's $`v'`$?",
+      "accept": [
+        "-16y"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "entry",
+      "explanation": "$`v'`$ is just $`y''`$."
+    },
+    {
+      "id": "mot-letters-drag",
+      "type": "command",
+      "prompt": "$`y'' + 2y' + 9y = 0`$. You set $`y' = v`$. What's $`v'`$?",
+      "accept": [
+        "-9y - 2v"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "intermediate",
+      "explanation": "Solve for $`y''`$, and write $`v`$ for $`y'`$."
+    },
+    {
+      "id": "mot-fall",
+      "type": "command",
+      "prompt": "A stone is 45 m high and has the speed -10 m/s. The pull is -10 m/s². At which height is it after one of Euler's steps of a second?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "entry",
+      "explanation": "$`45 - 10`$. The speed changes, too, but only for the next step."
+    },
+    {
+      "id": "mot-fall-two",
+      "type": "command",
+      "prompt": "A stone starts at rest, 45 m high, with a pull of -10 m/s². At which height is it after two of Euler's steps of a second?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "intermediate",
+      "explanation": "The first step doesn't move it. The second one uses the speed -10."
+    },
+    {
+      "id": "mot-terminal",
+      "type": "command",
+      "prompt": "A skydiver follows $`v' = 10 - 0.004v^2`$. How fast does the skydiver get in the end, in m/s?",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "intermediate",
+      "explanation": "$`v^2 = \\frac{10}{0.004} = 2500`$"
+    },
+    {
+      "id": "mot-state",
+      "type": "command",
+      "prompt": "How many numbers are in the state of 5 balls that move in space?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "entry",
+      "explanation": "Three for the place and three for the speed, for each ball."
+    },
+    {
+      "id": "mot-spring-energy",
+      "type": "command",
+      "prompt": "By what does one of Euler's steps with $`h = 0.4`$ multiply the energy of the spring $`x'' = -x`$?",
+      "accept": [
+        "1.16"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + 0.4^2`$"
+    },
+    {
+      "id": "mot-first-place",
+      "type": "command",
+      "prompt": "$`x'' = -x`$, with $`x = 4`$, $`v = 0`$ and $`h = 0.5`$. Where is it after one step, speed first?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "intermediate",
+      "explanation": "The new speed is -2, and the place uses it."
+    },
+    {
+      "id": "mot-frog-place",
+      "type": "command",
+      "prompt": "$`x'' = -x`$, with $`x = 5`$, $`v = 0`$ and $`h = 0.2`$. Where is it after one leapfrog step?",
+      "accept": [
+        "4.9"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "intermediate",
+      "explanation": "After half a push, the speed is -0.5."
+    },
+    {
+      "id": "mot-frog-speed",
+      "type": "command",
+      "prompt": "$`x'' = -2x`$, with $`x = 1`$, $`v = 0`$ and $`h = 1`$. What's the speed after one leapfrog step?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Place and speed",
+      "difficulty": "advanced",
+      "explanation": "Half a push gives -1, the place gets 0, and there, nothing pushes."
+    },
+    {
+      "id": "mot-word-leapfrog",
+      "type": "command",
+      "prompt": "Half a push, a whole step, half a push. This method is named after a children's game. Which one?",
+      "accept": [
+        "leapfrog",
+        "leap frog",
+        "leap-frog",
+        "the leapfrog"
+      ],
+      "category": "Place and speed",
+      "difficulty": "entry",
+      "explanation": "Place and speed jump over each other."
+    },
+    {
+      "id": "mot-pull",
+      "type": "command",
+      "prompt": "A planet moves to 3 times its distance from the sun. Which part of the pull is left?",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{3^2}`$"
+    },
+    {
+      "id": "mot-pull-place",
+      "type": "command",
+      "prompt": "The pull is $`\\frac{50}{r^2}`$ toward the origin. How strong is it at (3, 4)?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "intermediate",
+      "explanation": "$`r = 5`$"
+    },
+    {
+      "id": "mot-pull-arrow",
+      "type": "command",
+      "prompt": "The pull is $`\\frac{1000}{r^2}`$ toward the origin. What's the acceleration at (6, 8)? Type it like (1, 2).",
+      "accept": [
+        "(-6, -8)"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "advanced",
+      "explanation": "$`r = 10`$ and $`r^3 = 1000`$."
+    },
+    {
+      "id": "mot-kepler",
+      "type": "command",
+      "prompt": "A planet is 9 times as far from its sun as another one. How many times as long is its year?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "entry",
+      "explanation": "$`9^{1.5} = 3^3`$"
+    },
+    {
+      "id": "mot-orbit-energy",
+      "type": "command",
+      "prompt": "A planet at the distance 2 has the speed 0.6, and $`G M = 1`$. What's $`\\frac{v^2}{2} - \\frac{1}{r}`$?",
+      "accept": [
+        "-0.32"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "intermediate",
+      "explanation": "$`0.18 - 0.5`$. It's negative, so the planet stays."
+    },
+    {
+      "id": "mot-pendulum-long",
+      "type": "command",
+      "prompt": "A pendulum swings by small angles. You make its string 9 times as long. How many times as long does a swing take?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "entry",
+      "explanation": "The length is under a root."
+    },
+    {
+      "id": "mot-two-means",
+      "type": "command",
+      "prompt": "You start Gauss's method for the pendulum with 1 and 0.64. What are the mean and the root of the product, added together?",
+      "accept": [
+        "1.62"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "intermediate",
+      "explanation": "$`0.82 + 0.8`$"
+    },
+    {
+      "id": "mot-real-swing",
+      "type": "command",
+      "prompt": "For small angles, a pendulum needs 3 seconds for a swing. Gauss's means end at 0.75. How many seconds does the real swing take?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Planets and pendulums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3}{0.75}`$"
+    },
+    {
+      "id": "mot-factor",
+      "type": "command",
+      "prompt": "$`y' = -6y`$. By what does one of Euler's steps with $`h = 0.5`$ multiply $`y`$?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Stiff problems",
+      "difficulty": "entry",
+      "explanation": "$`1 - 6 \\cdot 0.5`$. So it explodes."
+    },
+    {
+      "id": "mot-limit",
+      "type": "command",
+      "prompt": "$`y' = -80y`$. Below which step do Euler's values fade?",
+      "accept": [
+        "0.025"
+      ],
+      "match": "math",
+      "category": "Stiff problems",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{2}{80}`$"
+    },
+    {
+      "id": "mot-back-factor",
+      "type": "command",
+      "prompt": "$`y' = -6y`$. By what does one backward step of Euler's with $`h = 0.5`$ multiply $`y`$?",
+      "accept": [
+        "0.25"
+      ],
+      "match": "math",
+      "category": "Stiff problems",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{1 + 3}`$"
+    },
+    {
+      "id": "mot-back-goal",
+      "type": "command",
+      "prompt": "$`y' = -2(y - 10)`$ and $`y = 4`$. Where does one backward step with $`h = 1`$ lead?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Stiff problems",
+      "difficulty": "intermediate",
+      "explanation": "$`y = 4 - 2(y - 10)`$, so $`3y = 24`$."
+    },
+    {
+      "id": "mot-word-stiff",
+      "type": "command",
+      "prompt": "The solution is calm, but long steps explode. What's the name for such a problem?",
+      "accept": [
+        "stiff",
+        "a stiff problem",
+        "stiff problem",
+        "a stiff one"
+      ],
+      "category": "Stiff problems",
+      "difficulty": "entry",
+      "explanation": "Backward methods can handle it."
+    },
+    {
+      "id": "mot-fox-rest",
+      "type": "command",
+      "prompt": "Rabbits follow $`x' = 0.6x - 0.03xy`$, with $`y`$ foxes. With how many foxes do the rabbits stay as they are?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Animals and epidemics",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{0.6}{0.03}`$"
+    },
+    {
+      "id": "mot-rabbit-rest",
+      "type": "command",
+      "prompt": "Foxes follow $`y' = 0.004xy - 0.2y`$, with $`x`$ rabbits. With how many rabbits do the foxes stay as they are?",
+      "accept": [
+        "50"
+      ],
+      "match": "math",
+      "category": "Animals and epidemics",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.2}{0.004}`$"
+    },
+    {
+      "id": "mot-rabbit-step",
+      "type": "command",
+      "prompt": "$`x' = 0.5x - 0.02xy`$. There are 40 rabbits and 30 foxes. How many rabbits are there after one of Euler's steps with the width 1?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Animals and epidemics",
+      "difficulty": "intermediate",
+      "explanation": "$`40 + 20 - 24`$"
+    },
+    {
+      "id": "mot-spread",
+      "type": "command",
+      "prompt": "An ill person infects 0.6 people per day and is ill for 5 days. What's $`R`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Animals and epidemics",
+      "difficulty": "entry",
+      "explanation": "$`0.6 \\cdot 5`$"
+    },
+    {
+      "id": "mot-herd",
+      "type": "command",
+      "prompt": "For an illness, $`R = 2.5`$. Which percentage of the people must be safe so that no wave starts?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Animals and epidemics",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - \\frac{1}{2.5} = 0.6`$"
+    },
+    {
+      "id": "mot-ill-step",
+      "type": "command",
+      "prompt": "$`c' = 0.5sc - 0.1c`$, with $`s = 0.8`$ healthy and $`c = 0.2`$ ill. What's $`c`$ after one of Euler's steps of a day?",
+      "accept": [
+        "0.26"
+      ],
+      "match": "math",
+      "category": "Animals and epidemics",
+      "difficulty": "advanced",
+      "explanation": "$`0.2 + 0.08 - 0.02`$"
+    },
+    {
+      "id": "mot-heat",
+      "type": "command",
+      "prompt": "A place has 30 degrees, its neighbors have 10 and 70, and the share is 0.25. What's its next temperature?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Heat and chaos",
+      "difficulty": "entry",
+      "explanation": "$`30 + 0.25 \\cdot (10 - 60 + 70)`$"
+    },
+    {
+      "id": "mot-heat-half",
+      "type": "command",
+      "prompt": "With the share $`\\frac{1}{2}`$, what's the next temperature of a place with 90 degrees between 20 and 40 degrees?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Heat and chaos",
+      "difficulty": "intermediate",
+      "explanation": "It's the mean of the neighbors. The old temperature doesn't count any more."
+    },
+    {
+      "id": "mot-heat-end",
+      "type": "command",
+      "prompt": "The ends of a rod are held at 10 and 90 degrees, and three places are between them, at even distances. How warm is the first one next to the cold end after a long time?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Heat and chaos",
+      "difficulty": "intermediate",
+      "explanation": "In the end, there's a line: 10, 30, 50, 70, 90."
+    },
+    {
+      "id": "mot-heat-steps",
+      "type": "command",
+      "prompt": "You want the places in a rod 5 times as close. How many times shorter must the steps in time be?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Heat and chaos",
+      "difficulty": "intermediate",
+      "explanation": "The distance is squared."
+    },
+    {
+      "id": "mot-chaos",
+      "type": "command",
+      "prompt": "Repeat $`x \\to 4x(1 - x)`$, starting with 0.2. What's the second new number, after 0.64?",
+      "accept": [
+        "0.9216"
+      ],
+      "match": "math",
+      "category": "Heat and chaos",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 0.64 \\cdot 0.36`$"
+    },
+    {
+      "id": "mot-chaos-time",
+      "type": "command",
+      "prompt": "A gap gets 10 times larger every 3 days and starts at 0.001. After how many days is it 1?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Heat and chaos",
+      "difficulty": "intermediate",
+      "explanation": "That's three factors of 10."
+    },
+    {
+      "id": "mot-word-chaos",
+      "type": "command",
+      "prompt": "Fixed rules, but tiny differences grow and grow. What's this called?",
+      "accept": [
+        "chaos",
+        "deterministic chaos",
+        "chaotic"
+      ],
+      "category": "Heat and chaos",
+      "difficulty": "entry",
+      "explanation": "Edward Lorenz met it in his weather model."
+    }
+  ]
+}
