@@ -2245,6 +2245,27 @@ function withoutLetter(fs, names) {
   return found;
 }
 
+/** An equation that's a product: it's 0 if one of these parts is 0. A power such as e^x never is. */
+function inParts(fs, names) {
+  const inside = (e) => names.some((n) => has(e, n));
+  for (const [i, f] of fs.entries()) {
+    const whole = factor(f);
+    const parts = new Map();
+    let simpler = false;
+    for (const p of (whole.kind === '*' ? whole.args : [whole]).filter(inside)) {
+      let part = p;
+      if (p.kind === '^') {
+        simpler = true;
+        if (!inside(p.args[0]) || (isNum(p.args[1]) && p.args[1].q.sign < 0)) continue;
+        [part] = p.args;
+      }
+      parts.set(part.key, part);
+    }
+    if (simpler || parts.size > 1) return [i, [...parts.values()]];
+  }
+  return null;
+}
+
 /** An equation such as xy = 12: neither letter can be 0, so x = 12/y. */
 function overLetter(fs, names) {
   for (const [i, f] of fs.entries()) {
@@ -2262,6 +2283,7 @@ export function solveSystem(equations, wanted = null) {
   const names = wanted || [...new Set(start.flatMap(letters))].sort();
   if (names.length > 8 || start.length > 12) throw new MathLimitError('That is too many letters or equations.');
   const steps = [];
+  let cases = 0;
 
   const easiest = (fs) => {
     // a letter to get on its own: first degree, with a plain number in front if possible
@@ -2292,19 +2314,33 @@ export function solveSystem(equations, wanted = null) {
     if (fs.some((f) => !names.some((n) => has(f, n)))) return [];
     if (!fs.length) return [known];
     let best = easiest(fs);
-    const better = !best && depth <= 8 ? withoutLetter(fs, names) : null;
+    const split = !best && depth <= 12 && cases < 60 ? inParts(fs, names) : null;
+    if (split) {
+      const [i, parts] = split;
+      return parts.flatMap((p, k) => {
+        cases += 1;
+        const product = `Equation ${i + 1} is a product, so one of its parts is 0. ${k ? 'Another' : 'One'} case:`;
+        steps.push([parts.length > 1 ? product : `Equation ${i + 1} is only 0 if this part is 0.`, equation(p, ZERO)]);
+        return go(swap(fs, i, p), known, depth + 1);
+      });
+    }
+    const better = !best && depth <= 12 ? withoutLetter(fs, names) : null;
     if (better) {
       const [i, j, n, f] = better;
       steps.push([`Take a multiple of equation ${j + 1} away from equation ${i + 1}, so that ${n ? `${n} is` : 'the squares are'} gone.`, equation(f, ZERO)]);
       return go(swap(fs, i, f), known, depth + 1);
     }
-    if (!best && depth <= 8) best = overLetter(fs, names);
-    if (!best || depth > 8) throw new MathUnsolvedError('SparkQuill has no exact method for this system.');
+    if (!best && depth <= 12) best = overLetter(fs, names);
+    if (!best || depth > 12) throw new MathUnsolvedError('SparkQuill has no exact method for this system.');
     const { i, n, values } = best;
     const others = fs.filter((_, k) => k !== i);
     return values.flatMap((v) => {
       steps.push([fs.length > 1 ? `Equation ${i + 1} gives ${n}.` : `The last equation gives ${n}.`, equation(sym(n), v)]);
       const rest = others.map((f) => simplify(expand(subs(f, { [n]: v }))));
+      if (rest.some((e) => has(e, '#inf')) || Object.values(known).some((e) => has(subs(e, { [n]: v }), '#inf'))) {
+        steps.push(["That would divide by 0, so it's no solution.", null]);
+        return [];
+      }
       if (rest.length && others.some((f) => has(f, n))) {
         const lines = rest.map((f) => equation(f, ZERO));
         steps.push([`Put that in place of ${n} in the rest.`, lines.length > 1 ? ['seq', ...lines] : lines[0]]);
@@ -2314,8 +2350,10 @@ export function solveSystem(equations, wanted = null) {
     });
   };
 
-  const answers = go(start, {}, 0);
-  const free = answers.length ? names.filter((n) => !Object.hasOwn(answers[0], n)) : [];
+  const found = go(start, {}, 0);
+  const keyOf = (a) => sortBy(Object.keys(a), (k) => k).map((k) => `${k} = ${a[k].key}`).join(); // prettier-ignore
+  const answers = [...new Map(found.map((a) => [keyOf(a), a])).values()];
+  const free = names.filter((n) => answers.some((a) => !Object.hasOwn(a, n)));
   if (!answers.length) steps.push(['What is left is never true, so there is no solution.', null]);
   return [answers, steps, free];
 }

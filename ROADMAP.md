@@ -335,7 +335,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Statistics and probability, unit 5: tests** (v2.59.0): 16 lessons, from a lady tasting tea to choosing the right test, a deck with typed answers, endless practice, the chi-squared curve in graphs, and eleven new math tools
 - ✅ **Statistics and probability, unit 6: connections** (v2.60.0): 16 lessons, from the first scatter plot to forecasts and causes, a deck with typed answers, endless practice, clouds of points with their best line in graphs, and ten new math tools. The track is complete
 - ✅ **Calculus with several variables, unit 1: surfaces and slopes** (v2.77.0): 16 lessons, from the first surface to the steepest way up a mountain, a deck with typed answers, endless practice, surfaces in graphs that you can turn, level curves and fields of arrows, and twelve new math tools
-- ⬜ **Calculus with several variables, unit 2**: peaks and valleys
+- ✅ **Calculus with several variables, unit 2: peaks and valleys** (v2.78.0): 16 lessons, from the first level place to Lagrange multipliers and gradient descent, a deck with typed answers, endless practice, six new math tools, and systems of equations with products in them
 - ⬜ **Calculus with several variables, unit 3**: double and triple integrals
 - ⬜ **Calculus with several variables, unit 4**: curves and vector fields
 - ⬜ **Calculus with several variables, unit 5**: flux and the theorems of Green, Stokes and Gauss

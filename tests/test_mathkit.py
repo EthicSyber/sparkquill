@@ -2784,6 +2784,164 @@ def check_fraction(kind: str, q: dict, asked: dict | None) -> None:
         assert Fraction(asked["accept"][0]) == right, prompt
 
 
+def check_peaks(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about peaks and valleys. Level places are measured with small steps, and the best value is looked for among thousands of places."""
+    from .test_peak_lessons import bend, best, circle, down, kind as kind_of, low, top
+    from .test_surface_lessons import ball, far, grad
+    from .texmath import value
+    prompt, right = q["prompt"], q["answer"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    said = [float(v) for v in re.findall(r"\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    whole = lambda tex: tuple(float(v) for v in tex.strip("()").split(","))  # noqa: E731
+    given = dict(p.strip().split(" = ") for line in lines for p in line.split(r", \quad") if p.strip().startswith("f") and "(" not in p)
+    sides = [line.split("=") for line in lines]
+    rule = next((s[-1] for s in sides if re.search("[xyz]", s[-1]) and (len(s) == 1 or s[0].strip() in ("z", "P", "f(x, y)"))), "")
+    f = lambda *p: value(rule, {**dict(zip("xyz", p)), "e": math.e})  # noqa: E731
+    near = lambda a, b, room=1e-4: all(abs(v - w) < room * (1 + abs(v)) for v, w in zip(a, b, strict=True)) if isinstance(a, tuple) else abs(a - b) < room * (1 + abs(a))  # noqa: E731
+    is_level = lambda *p: max(map(abs, grad(f, *p))) < 1e-5  # noqa: E731
+    end = float(sides[-1][-1]) if sides and len(sides[-1]) == 2 and not re.search("[a-z]", sides[-1][-1]) else 0
+    spots = [whole(line) for line in lines if re.fullmatch(r"\([-\d, ]+\)", line)]
+    least = lambda g, a=-60, b=60: low(g, a, b)  # noqa: E731
+    whirl = 0, 2 * math.pi
+
+    def quick(g):
+        """The same quadratic from six of its values, because reading TeX thousands of times takes long."""
+        c, r, l, u, d, m = g(0, 0), g(1, 0), g(-1, 0), g(0, 1), g(0, -1), g(1, 1)
+        xx, yy = (r + l) / 2 - c, (u + d) / 2 - c
+        x_, y_, xy = (r - l) / 2, (u - d) / 2, m - r - u + c
+        h = lambda x, y: c + x_ * x + y_ * y + xx * x * x + yy * y * y + xy * x * y  # noqa: E731
+        assert near(h(2.3, -1.7), g(2.3, -1.7)) and near(h(-3.1, 0.6), g(-3.1, 0.6))
+        return h
+
+    def flat(axis: int) -> int:
+        """How often the slope along one axis is 0."""
+        g = [grad(f, *((t + 0.001234, 0.3) if axis == 0 else (0.3, t + 0.001234)))[axis] for t in (k / 4 for k in range(-80, 80))]
+        return sum(a * b < 0 for a, b in zip(g, g[1:]))
+
+    points = {"pks-coupled", "pks-product", "pks-three"}
+    if kind in points:
+        ok = lambda t: is_level(*whole(t))  # noqa: E731
+    elif kind == "pks-cubes":
+        ok = lambda t: whole(t) != (0, 0) and is_level(*whole(t))  # noqa: E731
+    elif kind == "pks-which":
+        ok = lambda t: is_level(*whole(t)) and kind_of(f, *whole(t)) == ("A peak" if "peak" in plain else "A valley")  # noqa: E731
+    elif kind == "pks-zeros":
+        ok = lambda t: is_level(*whole(t)) and kind_of(f, *whole(t)) == "A valley"  # noqa: E731
+    elif kind in ("pks-verdict-of", "pks-quadratic"):
+        if kind == "pks-verdict-of":
+            a, b, c = (float(given[k]) for k in ("f_{xx}", "f_{yy}", "f_{xy}"))
+        else:
+            a, b, c = (f(1, 0) - 2 * f(0, 0) + f(-1, 0)), (f(0, 1) - 2 * f(0, 0) + f(0, -1)), f(1, 1) - f(1, 0) - f(0, 1) + f(0, 0)
+        turned = [a * math.cos(t / 100) ** 2 + 2 * c * math.cos(t / 100) * math.sin(t / 100) + b * math.sin(t / 100) ** 2 for t in range(315)]
+        gutter = abs(a * b - c * c) < 1e-9
+        ok = lambda t: t == ("The test can't tell" if gutter else "A valley" if min(turned) > 0 else "A peak" if max(turned) < 0 else "A pass")  # noqa: E731
+    elif kind == "pks-diagonal":
+        m = value(lines[0].split("=")[1], {"x": 1.0})
+        ok = lambda t: near(value(t.split("=")[1], {"x": 1.3}), f(1.3, 1.3 * m))  # noqa: E731
+    elif kind == "pks-standin":
+        n = {k: float(v) for k, v in given.items()}
+
+        def ok(t):
+            g = lambda x, y: value(t, {"x": x, "y": y})  # noqa: E731
+            return near((n["f"], n["f_x"], n["f_y"]), (g(0, 0), *grad(g, 0, 0))) and near((n["f_{xx}"], n["f_{yy}"], n["f_{xy}"]), (g(1, 0) - 2 * g(0, 0) + g(-1, 0), g(0, 1) - 2 * g(0, 0) + g(0, -1), g(1, 1) - g(1, 0) - g(0, 1) + g(0, 0)))
+    elif kind == "pks-plane":
+        f = lambda *p: value(sides[0][0], dict(zip("xyz", p)))  # noqa: E731
+        ok = lambda t: abs(f(*whole(t)) - end) < 1e-9 and all(ball(*whole(t)) <= ball(*(v + k * w for v, w in zip(whole(t), way))) for k in (0.1, -0.1) for way in ((f(0, 1, 0), -f(1, 0, 0), 0), (0, f(0, 0, 1), -f(0, 1, 0))))  # noqa: E731
+    elif kind == "pks-houses":
+        total = lambda x, y: sum((x - a) ** 2 + (y - b) ** 2 for a, b in spots)  # noqa: E731
+        ok = lambda t: total(*whole(t)) < min(total(whole(t)[0] + a, whole(t)[1] + b) for a, b in ((0.1, 0), (-0.1, 0), (0, 0.1), (0, -0.1)))  # noqa: E731
+    elif kind == "pks-nearest":
+        c = float(sides[0][1])
+        ok = lambda t: abs(sum(whole(t)) - c) < 1e-9 and f(*whole(t)) < min(f(whole(t)[0] + k, whole(t)[1] - k) for k in (0.01, -0.01))  # noqa: E731
+        rule = lines[1]
+    elif kind == "pks-touch":
+        r = float(sides[0][1]) ** 0.5
+        rule = lines[1]
+        ok = lambda t: near(far(*whole(t)), r) and near(f(*whole(t)), top(circle(quick(f), r), *whirl)[0])  # noqa: E731
+    elif kind == "pks-step":
+        ok = lambda t: near(whole(t), down(f, spots[0], 0.1, 1))  # noqa: E731
+    elif kind == "pks-halves":
+        ok = lambda t: near(whole(t), down(f, spots[0], 0.25, int(said[-1])))  # noqa: E731
+    else:
+        if kind == "pks-count":
+            true = flat(0) * flat(1)
+        elif kind == "pks-height":
+            x, y = (-(f(1, 0) - f(-1, 0)) / 2 / (f(1, 0) - 2 * f(0, 0) + f(-1, 0)), -(f(0, 1) - f(0, -1)) / 2 / (f(0, 1) - 2 * f(0, 0) + f(0, -1)))
+            assert is_level(x, y)
+            true = f(x, y)
+        elif kind == "pks-number":
+            true = float(given["f_{xx}"]) * float(given["f_{yy}"]) - float(given["f_{xy}"]) ** 2
+        elif kind == "pks-spot":
+            true = bend(f, *spots[0])
+        elif kind == "pks-border":
+            g = lambda k: min(value(lines[0].split("=")[1], {"x": math.cos(t), "y": math.sin(t), "k": k}) for t in (i / 200 for i in range(315, 629)))  # noqa: E731
+            true = next(k for k in range(1, 200) if g(k) < 1e-3)
+        elif kind == "pks-leftover":
+            left, square = lines[0].split("=")
+            true = value(left, {"x": 0.0, "y": 1.0}) - value(square, {"x": 0.0, "y": 1.0, "k": 0.0})
+        elif kind == "pks-lowest":
+            sign = 1 if "highest" in plain else -1
+            true = best(quick(f), lambda x, y: True, ((-26, 26), (-26, 26)), sign)
+        elif kind == "pks-exponential":
+            e_, h = (lambda x, y: value(lines[1], {"x": x, "y": y, "e": math.e})), 1e-3
+            pure = lambda a, b: (e_(a * h, b * h) - 2 + e_(-a * h, -b * h)) / h / h / 2  # noqa: E731
+            true = {"x^2": pure(1, 0), "y^2": pure(0, 1), "xy": pure(1, 1) - pure(1, 0) - pure(0, 1)}[lines[0]]
+        elif kind == "pks-mean":
+            g = quick(lambda c, _: value(lines[1], {"c": c}))
+            true = least(lambda c: g(c, 0), -30, 60)[1]
+        elif kind == "pks-origin":
+            true = least(lambda m: sum((m * x - y) ** 2 for x, y in spots), -20, 20)[1]
+        elif kind == "pks-line":
+            total = quick(lambda m, b: sum((m * x + b - y) ** 2 for x, y in spots))
+            m = b = 0.0
+            for _ in range(200):
+                m, b = m - total(m + 1, b) / 20 + total(m - 1, b) / 20, b
+                b -= total(m, b + 1) / 12 - total(m, b - 1) / 12
+            true = b if lines[0] == "b" else m
+        elif kind == "pks-far":
+            f = lambda *p: value(sides[0][0], dict(zip("xyz", p)))  # noqa: E731
+            true = end / far(f(1, 0, 0), f(0, 1, 0), f(0, 0, 1))
+        elif kind == "pks-share":
+            true = best(lambda x, y: x * y * (said[0] - x - y), lambda x, y: x + y <= said[0], ((0, said[0]), (0, said[0])))
+        elif kind == "pks-box":
+            area, side = least(lambda s: s * s + 4 * said[0] / s, 0.5, 60)
+            true = side if "side" in plain else said[0] / side ** 2 if "high" in plain else area
+        elif kind == "pks-profit":
+            true = best(quick(f), lambda x, y: True, ((0, 12), (0, 12)))
+        elif kind in ("pks-corner", "pks-outside"):
+            (a, b), (c, d) = spots
+            true = best(quick(f), lambda x, y: a <= x <= c and b <= y <= d, ((a, c), (b, d)), -1 if "smallest" in plain else 1)
+        elif kind in ("pks-dot", "pks-circle"):
+            true = (least if "smallest" in plain else top)(circle(quick(f), end ** 0.5), *whirl)[0]
+        elif kind == "pks-rim":
+            r = float(lines[1].split(r"\le")[1]) ** 0.5
+            true = max(top(circle(quick(f), r * k / 40), *whirl)[0] for k in range(41))
+        elif kind in ("pks-rope", "pks-lambda"):
+            g = lambda x, y: value(lines[1].split("=")[0], {"x": x, "y": y})  # noqa: E731
+            c = float(lines[1].split("=")[1])
+            a, b = g(1, 0), g(0, 1)
+            found = lambda c: top(lambda x: x * (c - a * x) / b, 0, c)[0]  # noqa: E731
+            true = found(c) if kind == "pks-rope" else (found(c + 0.01) - found(c - 0.01)) / 0.02
+        elif kind == "pks-price":
+            true = said[0] + float(lines[1].split("=")[1]) * said[1] * (1 if "grows" in plain else -1)
+        elif kind == "pks-sphere":
+            true = far(f(1, 0, 0), f(0, 1, 0), f(0, 0, 1)) * end ** 0.5
+        elif kind == "pks-equations":
+            true = said[1] if "multipliers" in plain else sum(said)
+        elif kind == "pks-factor":
+            true = down(lambda x: f(x, 0), (1.0,), said[0], 1)[0]
+        else:
+            assert kind == "pks-limit", kind
+            true = 1 / (f(0, 1) - f(0, 0))
+            assert near(down(f, (1.0, 1.0), true, 1)[1], -1.0)
+        ok = lambda t: near(true, value(t))  # noqa: E731
+    assert [i for i, t in choices.items() if ok(t)] == [right], (prompt, choices, right)
+    if asked and "accept" in asked:
+        typed = asked["accept"][0]
+        assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
+
+
 def check_surfaces(kind: str, q: dict, asked: dict | None) -> None:
     """A question about a function of two letters. Slopes are measured with small steps, so nothing is shared with the code that wrote the question."""
     from .texmath import value
@@ -3997,6 +4155,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("srf-"):
             check_surfaces(kind, q, asked)
+            continue
+        if kind.startswith("pks-"):
+            check_peaks(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

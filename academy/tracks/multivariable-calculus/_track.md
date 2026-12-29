@@ -4,7 +4,7 @@ summary: "Surfaces instead of curves, and slopes in every direction: the mathema
 project: mountains, heat, wind and learning computers, read from their formulas
 school: Mathematics
 order: 109
-decks: [surfaces-and-slopes]
+decks: [surfaces-and-slopes, peaks-and-valleys]
 quiz: multivariable-calculus-quiz
 tags: [multivariable-calculus]
 ---
@@ -26,7 +26,7 @@ Every lesson has one new idea, a picture, practice with full answers, and only u
 
 Do the practice problems on paper, and draw a small map whenever you can: a few level curves and an arrow often tell you more than the formula.
 
-The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
+The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. `critical` finds the peaks, the valleys and the passes, `secondtest` looks closely at one of them, and `closeup` finds the quadratic that fits best. `lagrange` looks for the best place on a curve, `within` in a region, and `descend` goes downhill in small steps. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
 
 After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:surfaces-and-slopes) has new functions on every run. In the [Surfaces and slopes](/decks/surfaces-and-slopes) deck, you type your answers.
 
@@ -53,6 +53,27 @@ After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:
 | MV14 | An equation gives slopes without being solved |
 | MV15 | Each question about a landscape has its tool |
 
+### Unit 2: Peaks and valleys
+
+| Lesson | The new idea |
+|---|---|
+| MV16 | At every interesting place, all the slopes are 0 |
+| MV17 | Rings on a map mean a peak or a valley, a crossing means a pass |
+| MV18 | One number tells peaks, valleys and passes apart |
+| MV19 | Completing the square shows why |
+| MV20 | Close to a point, every smooth function is almost a quadratic |
+| MV21 | If the test is silent, compare the values |
+| MV22 | The line that fits best is the bottom of a valley |
+| MV23 | The shortest way needs no square root |
+| MV24 | A rule saves a letter |
+| MV25 | In a region, check the inside, the edges and the corners |
+| MV26 | Along an edge, there's only one letter |
+| MV27 | At the best place, both gradients lie on one line |
+| MV28 | The multiplier is a price |
+| MV29 | Each rule brings one more multiplier |
+| MV30 | Small steps against the gradient lead down |
+| MV31 | Each question about the best place has its way |
+
 ### Where to go from here
 
-The track is still growing. Next come peaks and valleys, then double and triple integrals, vector fields, and the theorems of Green, Stokes and Gauss.
+The track is still growing. Next come double and triple integrals, then vector fields, and the theorems of Green, Stokes and Gauss.

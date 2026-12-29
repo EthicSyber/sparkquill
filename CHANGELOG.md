@@ -5,6 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.78.0] - 2026-12-29
+
+### Added
+
+- **Calculus with several variables, unit 2: peaks and valleys.** 16 lessons, MV16 to MV31: where it's level, peak, valley or pass, the number that decides, squares tell it all, a closer stand-in, when the test is silent, the line that fits best, the closest point, the best box, inside the fence, walk along the edge, where the curves touch, the price of the fence, two rules at once, small steps down, and the map of a landscape.
+- **Peaks and valleys**, a deck of 58 questions with typed answers, 64 more questions in the lesson quiz, and 15 achievements.
+- **Endless peaks and valleys**: 43 kinds of questions with new numbers on every run, on the site and with `sparkquill generate peaks-and-valleys`.
+- **Six math tools for the best place**, all with steps: `critical` finds peaks, valleys and passes, `secondtest` looks at one point, `closeup` finds the quadratic that fits best there, `lagrange` searches on a curve or a surface, `within` in a region, and `descend` goes downhill in small steps.
+
+### Changed
+
+- **`solve` can do more systems.** If an equation is a product, it looks at each factor on its own, as in `solve(x*y = 0, x^2 + y^2 = 4)`.
+- **`square` completes the square with two letters**, too, as in `square(x^2 + 4x*y + 5y^2)`.
+
 ## [2.77.0] - 2026-12-28
 
 ### Added
@@ -3147,7 +3161,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.77.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.78.0...HEAD
+[2.78.0]: https://github.com/EthicSyber/sparkquill/compare/v2.77.0...v2.78.0
 [2.77.0]: https://github.com/EthicSyber/sparkquill/compare/v2.76.0...v2.77.0
 [2.76.0]: https://github.com/EthicSyber/sparkquill/compare/v2.75.0...v2.76.0
 [2.75.0]: https://github.com/EthicSyber/sparkquill/compare/v2.74.0...v2.75.0

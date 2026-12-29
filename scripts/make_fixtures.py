@@ -897,6 +897,19 @@ def attempt(work) -> object:
 
 
 MATH_LINES = """
+critical(x^3 + y^3 - 3x*y) | critical(x^4 + y^4 - 4x*y) | critical(x*y*(1 - x - y)) | critical(x*y + 8/x + 8/y) | critical(x*e^(-x^2 - y^2)) | critical(x^2 + y^2 + z^2 - x*y + 2z)
+critical(x^2) | critical(x + y) | critical(sqrt(x^2 + y^2)) | critical(sin(x) + y^2) | critical(1/(x^2 + y^2 + 1)) | critical(x) | critical(a*b*c*d + g)
+secondtest(x^4 + y^4, (0, 0)) | secondtest(-x^4 - y^4, (0, 0)) | secondtest(x^3 - 3x*y^2, (0, 0)) | secondtest(x^2*y^2, (0, 0)) | secondtest(x^2 + y^2 + 3z^2 + x*y, (0, 0, 0)) | secondtest(x*y, (1, 2))
+secondtest(-x^2 - y^2 - z^2, (0, 0, 0)) | secondtest(x^2 - y^2 + z^2, (0, 0, 0)) | secondtest(x^4 + y^2 + z^2, (0, 0, 0)) | secondtest(-x^2 - 2y^2, (0, 0)) | secondtest(x^2, 1) | secondtest(5, (0, 0))
+closeup(e^x*cos(y), (0, 0)) | closeup(ln(1 + x*y), (1, 1)) | closeup(x + y, (1, 2)) | closeup(x*y*z, (1, 1, 1)) | closeup(1/x, (0, 1))
+square(x^2 + 4x*y + 5y^2 - 6y + 3) | square(x^2 + 6x*y + y^2) | square(x^2 - 2x + 3y) | square(-x^2 - y^2 + 4x) | square(x*y) | square(x^3 + y) | square(x*y + y^2 + x)
+lagrange(x + 2y, x^2 + y^2 = 5) | lagrange(x*y, x + y = 10) | lagrange(x^2 + y^2, x + 2y = 5) | lagrange(x + y, x*y = 36) | lagrange(x*y*z, x + y + z = 12) | lagrange(x + y + z, x^2 + y^2 + z^2 = 27)
+lagrange(z, x^2 + y^2 = 1, x + y + z = 1) | lagrange(x^2 + y^2, x^2 + y^2 = 1) | lagrange(x + y, y^2 = x^3) | lagrange(abs(x) + y, x^2 + y^2 = 1) | lagrange(x + y, x + y = 2, x - y = 0) | lagrange(x*y, x < 2)
+lagrange(x*y, 2 = 2) | lagrange(y, x^2 = 0) | lagrange(x + y, x = 1)
+within(x*y, x^2 + y^2 <= 2) | within(x + y, x <= 1) | within(x^2 + y^2, x + y >= 2) | within(x^2 - 2x*y + 2y, (0, 0), (3, 2)) | within(x*y - x - y, (0, 0), (4, 0), (0, 4)) | within(sin(x) + y, (0, 0), (3, 1))
+within(1/x, (-1, -1), (1, 1)) | within(abs(x) + y^2, (-1, -1), (1, 1)) | within(x*y, (0, 0)) | within(x*y, (0, 0), (1, 1), (2, 2)) | within(x*y, x = 2) | within(x*y*z, (0, 0), (1, 1)) | within(x^2 + y^2 + z^2 - 2x, x^2 + y^2 + z^2 <= 4)
+descend(x^2 + 3y^2, (4, 2), 0.1, 40) | descend(x^2 + 3y^2, (4, 2), 1, 100) | descend(x*y, (1, 1), 1/2, 3) | descend(x*y, (1, 1), 0.1, 0) | descend(x*y, (1, a), 0.1, 2)
+solve(y*(1 - 2x - y) = 0, x*(1 - x - 2y) = 0) | solve(x*e^y = 0, x + y = 2) | solve(e^(x*y) = 0, x + y = 2) | solve(x*y = 0, x*z = 0, x + y + z = 1) | solve(y*z = k, x*z = k, x*y = k, x + y + z = 12)
 partial(x^2*y^3, x) | partial(x^2*y^3, x, y) | partial(x^2+y^2+z^2=9, x) | gradient(x^2*y, (1, 3)) | gradient(x*y*z) | slopeto(x^2 + x*y, (1, 2), (3, 4))
 steepest(x^2 + x*y, (1, 2)) | tangentplane(x^2 + y^2, (1, 2)) | tangentplane(x^2 + y^2+z^2=9, (1, 2,2)) | nearby(sqrt(x^2 + y^2), (3, 4), (3.1, 3.9)) | nearby(x*e^y,(2,0)) | errorof(x*y, (30, 20), (0.1, 0.2))
 hessian(x^3 + x*y^2, (1, 2)) | level(x^2 + 4y^2, (2, 1)) | level(x*y,3) | cut(x^2 - y^2, x = 1) | cut(x^2+y^2+z^2=9,z=1) | cut(x^2 - y^2, y = 2x)

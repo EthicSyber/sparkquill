@@ -1673,6 +1673,1670 @@
       "answer": "B",
       "category": "MV15: A walk on the mountain",
       "explanation": "You may end up higher than before."
+    },
+    {
+      "id": "mv16-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you know about the slopes at a critical point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them is 0, and the other one can be anything"
+        },
+        {
+          "id": "B",
+          "text": "Their sum is 0"
+        },
+        {
+          "id": "C",
+          "text": "Both of them are 0"
+        },
+        {
+          "id": "D",
+          "text": "They have the same size but opposite signs"
+        }
+      ],
+      "answer": "C",
+      "category": "MV16: Where it's level",
+      "explanation": "The tangent plane is flat there."
+    },
+    {
+      "id": "mv16-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f_x = 2x - 8`$ and $`f_y = 2y + 2`$. Where's the critical point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -2)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(4, 1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV16: Where it's level",
+      "explanation": "Set both to 0, and solve each one."
+    },
+    {
+      "id": "mv16-q3",
+      "type": "multiple-choice",
+      "prompt": "You solve $`y(x - 3) = 0`$ and divide by y first. What can go wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You get a point that isn't there at all"
+        },
+        {
+          "id": "B",
+          "text": "The slope changes its sign"
+        },
+        {
+          "id": "C",
+          "text": "You lose the points with $`y = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because y is only a factor"
+        }
+      ],
+      "answer": "C",
+      "category": "MV16: Where it's level",
+      "explanation": "A product is 0 if one of its factors is 0. So both cases count."
+    },
+    {
+      "id": "mv16-q4",
+      "type": "multiple-choice",
+      "prompt": "How many critical points does $`f = 4x - 7y + 1`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly one, at the origin"
+        },
+        {
+          "id": "B",
+          "text": "Two"
+        },
+        {
+          "id": "C",
+          "text": "Endlessly many, one on each line"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "D",
+      "category": "MV16: Where it's level",
+      "explanation": "It's a tilted plane. Its slopes are 4 and $`-7`$ everywhere."
+    },
+    {
+      "id": "mv17-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you recognize a pass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the points nearby are higher"
+        },
+        {
+          "id": "B",
+          "text": "The ground is level in every direction for miles"
+        },
+        {
+          "id": "C",
+          "text": "It goes up in some directions and down in others"
+        },
+        {
+          "id": "D",
+          "text": "It's always halfway between the top and the bottom"
+        }
+      ],
+      "answer": "C",
+      "category": "MV17: Peak, valley or pass",
+      "explanation": "It's also called a saddle point."
+    },
+    {
+      "id": "mv17-q2",
+      "type": "multiple-choice",
+      "prompt": "On a map, you see rings around a point, and the numbers fall toward the middle. What's there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A valley"
+        },
+        {
+          "id": "B",
+          "text": "A peak"
+        },
+        {
+          "id": "C",
+          "text": "A pass"
+        },
+        {
+          "id": "D",
+          "text": "A cliff with a lake"
+        }
+      ],
+      "answer": "A",
+      "category": "MV17: Peak, valley or pass",
+      "explanation": "Falling toward the middle means that the middle is lowest."
+    },
+    {
+      "id": "mv17-q3",
+      "type": "multiple-choice",
+      "prompt": "Along the x-axis and along the y-axis, a surface has its lowest point at the origin. Is it a valley?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, two directions are always enough to be sure"
+        },
+        {
+          "id": "B",
+          "text": "Maybe, but a diagonal could still go down"
+        },
+        {
+          "id": "C",
+          "text": "No, then it has to be a pass"
+        },
+        {
+          "id": "D",
+          "text": "Yes, if both cuts are parabolas"
+        }
+      ],
+      "answer": "B",
+      "category": "MV17: Peak, valley or pass",
+      "explanation": "A term such as $`3xy`$ is 0 on both axes, but not in between."
+    },
+    {
+      "id": "mv17-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the word *local* in \"local maximum\" mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The highest place of the whole surface"
+        },
+        {
+          "id": "B",
+          "text": "Only valid for whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "Higher than the origin"
+        },
+        {
+          "id": "D",
+          "text": "Higher than everything close by"
+        }
+      ],
+      "answer": "D",
+      "category": "MV17: Peak, valley or pass",
+      "explanation": "Somewhere far away, there can be higher places."
+    },
+    {
+      "id": "mv18-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you calculate the number $`D`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f_{xx} + f_{yy} - f_{xy}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f_x f_y - f_{xy}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f_{xx} f_{yy} - (f_{xy})^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(f_{xx})^2 - f_{yy} f_{xy}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV18: The number that decides",
+      "explanation": "It's the determinant of the matrix of the second derivatives."
+    },
+    {
+      "id": "mv18-q2",
+      "type": "multiple-choice",
+      "prompt": "At a critical point, $`D = -5`$ and $`f_{xx} = 3`$. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A pass"
+        },
+        {
+          "id": "B",
+          "text": "A valley"
+        },
+        {
+          "id": "C",
+          "text": "A peak"
+        },
+        {
+          "id": "D",
+          "text": "The test can't tell"
+        }
+      ],
+      "answer": "A",
+      "category": "MV18: The number that decides",
+      "explanation": "If $`D`$ is negative, $`f_{xx}`$ doesn't matter any more."
+    },
+    {
+      "id": "mv18-q3",
+      "type": "multiple-choice",
+      "prompt": "At a critical point, $`D = 8`$ and $`f_{xx} = -2`$. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A valley"
+        },
+        {
+          "id": "B",
+          "text": "A peak"
+        },
+        {
+          "id": "C",
+          "text": "A pass"
+        },
+        {
+          "id": "D",
+          "text": "The test can't tell"
+        }
+      ],
+      "answer": "B",
+      "category": "MV18: The number that decides",
+      "explanation": "$`D > 0`$ means that it bends the same way everywhere, and $`f_{xx} < 0`$ means down."
+    },
+    {
+      "id": "mv18-q4",
+      "type": "multiple-choice",
+      "prompt": "Somebody finds $`D = 12`$ at a point where the slopes are 3 and 1. What does that say about peaks and valleys?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a valley"
+        },
+        {
+          "id": "B",
+          "text": "It's a peak"
+        },
+        {
+          "id": "C",
+          "text": "It's a pass, but one with a gentle slope"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because it isn't level there"
+        }
+      ],
+      "answer": "D",
+      "category": "MV18: The number that decides",
+      "explanation": "First the slopes, then $`D`$. The test is only for critical points."
+    },
+    {
+      "id": "mv19-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f = (x + y)^2 + 3y^2`$. What's at the origin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A peak"
+        },
+        {
+          "id": "B",
+          "text": "A pass"
+        },
+        {
+          "id": "C",
+          "text": "A valley"
+        },
+        {
+          "id": "D",
+          "text": "Nothing special"
+        }
+      ],
+      "answer": "C",
+      "category": "MV19: Squares tell it all",
+      "explanation": "Two squares with a plus are never negative, and both are 0 only there."
+    },
+    {
+      "id": "mv19-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f = (x - 2y)^2 - 5y^2`$. In which direction does it go down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Along the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "Along the line $`x = 2y`$"
+        },
+        {
+          "id": "C",
+          "text": "Along the line $`y = 0`$"
+        },
+        {
+          "id": "D",
+          "text": "In no direction at all"
+        }
+      ],
+      "answer": "B",
+      "category": "MV19: Squares tell it all",
+      "explanation": "There, the first square is 0, and only $`-5y^2`$ is left."
+    },
+    {
+      "id": "mv19-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you do with y while you complete the square for x?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You treat it like a number"
+        },
+        {
+          "id": "B",
+          "text": "You put in 0 for it"
+        },
+        {
+          "id": "C",
+          "text": "You take its derivative instead"
+        },
+        {
+          "id": "D",
+          "text": "You replace it by x"
+        }
+      ],
+      "answer": "A",
+      "category": "MV19: Squares tell it all",
+      "explanation": "Half of what stands in front of x goes into the bracket, even if it has a y in it."
+    },
+    {
+      "id": "mv19-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the number $`D`$ have to do with completing the square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the number that's left at the end"
+        },
+        {
+          "id": "B",
+          "text": "It's the sum of the two squares"
+        },
+        {
+          "id": "C",
+          "text": "It tells whether both squares get the same sign"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, they answer different questions"
+        }
+      ],
+      "answer": "C",
+      "category": "MV19: Squares tell it all",
+      "explanation": "For $`ax^2 + 2bxy + cy^2`$, it's $`4(ac - b^2)`$."
+    },
+    {
+      "id": "mv20-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the quadratic stand-in have that the tangent plane doesn't?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has the right height at the point"
+        },
+        {
+          "id": "B",
+          "text": "It bends the way the surface does"
+        },
+        {
+          "id": "C",
+          "text": "It has the same two slopes"
+        },
+        {
+          "id": "D",
+          "text": "It's the same as the surface everywhere"
+        }
+      ],
+      "answer": "B",
+      "category": "MV20: A closer stand-in",
+      "explanation": "Height and slopes are right for both of them. The second derivatives bring the bends."
+    },
+    {
+      "id": "mv20-q2",
+      "type": "multiple-choice",
+      "prompt": "In the stand-in, $`f_{xx} h^2`$ gets a factor of $`\\frac{1}{2}`$. What about $`f_{xy} hk`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has the factor $`\\frac{1}{2}`$, too"
+        },
+        {
+          "id": "B",
+          "text": "It has the factor 1"
+        },
+        {
+          "id": "C",
+          "text": "It has the factor $`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "It's left out"
+        }
+      ],
+      "answer": "B",
+      "category": "MV20: A closer stand-in",
+      "explanation": "There are two mixed derivatives, and each of them brings a half."
+    },
+    {
+      "id": "mv20-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the stand-in of second degree for $`\\cos x`$ plus $`\\cos y`$ at the origin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2 - x^2 - y^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - \\frac{x^2 y^2}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 + x + y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2 - \\frac{x^2}{2} - \\frac{y^2}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV20: A closer stand-in",
+      "explanation": "Each cosine is $`1 - \\frac{x^2}{2}`$ close to 0."
+    },
+    {
+      "id": "mv20-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the test with $`D`$ work for functions that aren't quadratics?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every function is a quadratic in disguise"
+        },
+        {
+          "id": "B",
+          "text": "The second derivatives are always constant"
+        },
+        {
+          "id": "C",
+          "text": "It only works for quadratics"
+        },
+        {
+          "id": "D",
+          "text": "Close to a level place, they look like one"
+        }
+      ],
+      "answer": "D",
+      "category": "MV20: A closer stand-in",
+      "explanation": "What the quadratic leaves out is much smaller, as long as $`D`$ isn't 0."
+    },
+    {
+      "id": "mv21-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`D = 0`$ at a critical point tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "This test can't decide"
+        },
+        {
+          "id": "B",
+          "text": "It's a pass"
+        },
+        {
+          "id": "C",
+          "text": "It's neither a peak nor a valley"
+        },
+        {
+          "id": "D",
+          "text": "The function is constant there"
+        }
+      ],
+      "answer": "A",
+      "category": "MV21: When the test is silent",
+      "explanation": "$`x^4 + y^4`$ has a valley, $`-x^4 - y^4`$ a peak, and $`D`$ is 0 for both."
+    },
+    {
+      "id": "mv21-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the origin no valley for $`x^3 + y^4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`y^4`$ is negative on the left side of the axis"
+        },
+        {
+          "id": "B",
+          "text": "For negative x on the x-axis, it's below 0"
+        },
+        {
+          "id": "C",
+          "text": "The exponents are different"
+        },
+        {
+          "id": "D",
+          "text": "The number $`D`$ isn't positive"
+        }
+      ],
+      "answer": "B",
+      "category": "MV21: When the test is silent",
+      "explanation": "One path that goes down is enough."
+    },
+    {
+      "id": "mv21-q3",
+      "type": "multiple-choice",
+      "prompt": "On every straight line through a point, a function has its lowest value there. Is it a valley?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, there are no other directions"
+        },
+        {
+          "id": "B",
+          "text": "Not for sure, a curve could still go down"
+        },
+        {
+          "id": "C",
+          "text": "No, never"
+        },
+        {
+          "id": "D",
+          "text": "Yes, as long as the function is a polynomial"
+        }
+      ],
+      "answer": "B",
+      "category": "MV21: When the test is silent",
+      "explanation": "$`(y - x^2)(y - 3x^2)`$ goes down along $`y = 2x^2`$."
+    },
+    {
+      "id": "mv21-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a monkey saddle have its name?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It was discovered by somebody in a zoo"
+        },
+        {
+          "id": "B",
+          "text": "It has a third dip, for the tail"
+        },
+        {
+          "id": "C",
+          "text": "It's too small for a person"
+        },
+        {
+          "id": "D",
+          "text": "Its graph looks like a face"
+        }
+      ],
+      "answer": "B",
+      "category": "MV21: When the test is silent",
+      "explanation": "The surface $`x^3 - 3xy^2`$ goes down three times and up three times."
+    },
+    {
+      "id": "mv22-q1",
+      "type": "multiple-choice",
+      "prompt": "In the function $`S(m, b)`$ for the best line, what are the letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The x and the y of the points"
+        },
+        {
+          "id": "B",
+          "text": "The number of the points and their mean"
+        },
+        {
+          "id": "C",
+          "text": "The slope and the height of the line"
+        },
+        {
+          "id": "D",
+          "text": "The largest and the smallest gap"
+        }
+      ],
+      "answer": "C",
+      "category": "MV22: The line that fits best",
+      "explanation": "The points are fixed. Every line is one point of the map."
+    },
+    {
+      "id": "mv22-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are the gaps squared before they are added?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that the sum becomes smaller"
+        },
+        {
+          "id": "B",
+          "text": "Because the points are always on a parabola"
+        },
+        {
+          "id": "C",
+          "text": "So that gaps up and down don't cancel"
+        },
+        {
+          "id": "D",
+          "text": "So that every gap counts the same"
+        }
+      ],
+      "answer": "C",
+      "category": "MV22: The line that fits best",
+      "explanation": "Without squares, a terrible line could have the sum 0."
+    },
+    {
+      "id": "mv22-q3",
+      "type": "multiple-choice",
+      "prompt": "Which single number has the smallest sum of squared distances to 1, 4 and 10?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "5.5"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "D",
+      "category": "MV22: The line that fits best",
+      "explanation": "It's the mean: $`\\frac{15}{3}`$."
+    },
+    {
+      "id": "mv22-q4",
+      "type": "multiple-choice",
+      "prompt": "For four points, $`\\sum x = 4`$, $`\\sum y = 20`$, $`\\sum x^2 = 6`$ and $`\\sum xy = 24`$. Which equations does the best line solve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4m + 6b = 20`$ and $`4m + 4b = 24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6m + 4b = 20`$ and $`4m + 4b = 24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6m + 24b = 4`$ and $`4m + 20b = 4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6m + 4b = 24`$ and $`4m + 4b = 20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV22: The line that fits best",
+      "explanation": "$`m \\sum x^2 + b \\sum x = \\sum xy`$ and $`m \\sum x + bn = \\sum y`$"
+    },
+    {
+      "id": "mv23-q1",
+      "type": "multiple-choice",
+      "prompt": "You look for the shortest distance. Why can you work with its square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The square is always smaller"
+        },
+        {
+          "id": "B",
+          "text": "Both are smallest at the same point"
+        },
+        {
+          "id": "C",
+          "text": "Distances have no derivative"
+        },
+        {
+          "id": "D",
+          "text": "Then the answer needs no root at the end"
+        }
+      ],
+      "answer": "B",
+      "category": "MV23: The closest point",
+      "explanation": "A larger distance has a larger square. At the end, take the root."
+    },
+    {
+      "id": "mv23-q2",
+      "type": "multiple-choice",
+      "prompt": "At which angle does the shortest way from a point meet a plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "45°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "0°"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the plane"
+        }
+      ],
+      "answer": "B",
+      "category": "MV23: The closest point",
+      "explanation": "The shortest way goes straight into it."
+    },
+    {
+      "id": "mv23-q3",
+      "type": "multiple-choice",
+      "prompt": "Which point of the plane $`x + y + z = 9`$ is closest to the origin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(9, 0, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 1, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, 4, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3, 3, 3)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV23: The closest point",
+      "explanation": "Walk along the arrow $`(1, 1, 1)`$ until you're on the plane."
+    },
+    {
+      "id": "mv23-q4",
+      "type": "multiple-choice",
+      "prompt": "The smallest value of $`d^2`$ is 25. How far away is the closest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "25"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "12.5"
+        },
+        {
+          "id": "D",
+          "text": "625"
+        }
+      ],
+      "answer": "B",
+      "category": "MV23: The closest point",
+      "explanation": "$`\\sqrt{25}`$"
+    },
+    {
+      "id": "mv24-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the first use of the rule \"the volume is 32\"?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It tells you the area"
+        },
+        {
+          "id": "B",
+          "text": "It makes the derivative 0"
+        },
+        {
+          "id": "C",
+          "text": "It gets rid of one letter"
+        },
+        {
+          "id": "D",
+          "text": "It shows that the box is a cube"
+        }
+      ],
+      "answer": "C",
+      "category": "MV24: The best box",
+      "explanation": "$`h = \\frac{32}{xy}`$, and only x and y are left."
+    },
+    {
+      "id": "mv24-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the open box with the smallest area look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A cube, like the best closed box"
+        },
+        {
+          "id": "B",
+          "text": "A square bottom, and twice as high as it's wide"
+        },
+        {
+          "id": "C",
+          "text": "A flat box with a long, narrow bottom"
+        },
+        {
+          "id": "D",
+          "text": "A square bottom, and half as high as it's wide"
+        }
+      ],
+      "answer": "D",
+      "category": "MV24: The best box",
+      "explanation": "Two of them together make a cube."
+    },
+    {
+      "id": "mv24-q3",
+      "type": "multiple-choice",
+      "prompt": "Three positive numbers have the sum 30. How large can their product get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1000"
+        },
+        {
+          "id": "B",
+          "text": "900"
+        },
+        {
+          "id": "C",
+          "text": "27 000"
+        },
+        {
+          "id": "D",
+          "text": "300"
+        }
+      ],
+      "answer": "A",
+      "category": "MV24: The best box",
+      "explanation": "All three are 10."
+    },
+    {
+      "id": "mv24-q4",
+      "type": "multiple-choice",
+      "prompt": "You forget the rule, and look for the box with the smallest area. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A cube with the volume 1"
+        },
+        {
+          "id": "B",
+          "text": "A box with no sides and no volume"
+        },
+        {
+          "id": "C",
+          "text": "The right box anyway, with a little more work"
+        },
+        {
+          "id": "D",
+          "text": "A box that's endlessly large"
+        }
+      ],
+      "answer": "B",
+      "category": "MV24: The best box",
+      "explanation": "Without the rule, using no cardboard is best."
+    },
+    {
+      "id": "mv25-q1",
+      "type": "multiple-choice",
+      "prompt": "Where can the largest value of a function on a closed rectangle be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At a level place inside, on an edge or at a corner"
+        },
+        {
+          "id": "B",
+          "text": "Only at a level place inside"
+        },
+        {
+          "id": "C",
+          "text": "Only at one of the corners"
+        },
+        {
+          "id": "D",
+          "text": "Only where $`D`$ is positive"
+        }
+      ],
+      "answer": "A",
+      "category": "MV25: Inside the fence",
+      "explanation": "So check all three kinds, and compare the values."
+    },
+    {
+      "id": "mv25-q2",
+      "type": "multiple-choice",
+      "prompt": "You find a level place outside the region. What do you do with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use the closest corner instead of it"
+        },
+        {
+          "id": "B",
+          "text": "Make the region larger"
+        },
+        {
+          "id": "C",
+          "text": "Throw it away"
+        },
+        {
+          "id": "D",
+          "text": "Take half of its value"
+        }
+      ],
+      "answer": "C",
+      "category": "MV25: Inside the fence",
+      "explanation": "It's not allowed, however nice it looks."
+    },
+    {
+      "id": "mv25-q3",
+      "type": "multiple-choice",
+      "prompt": "A plane $`z = 2x + 5y`$ lies above a rectangle. Where's its highest point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At a corner"
+        },
+        {
+          "id": "B",
+          "text": "In the middle of the rectangle"
+        },
+        {
+          "id": "C",
+          "text": "In the middle of one of the edges"
+        },
+        {
+          "id": "D",
+          "text": "At the origin, wherever that is"
+        }
+      ],
+      "answer": "A",
+      "category": "MV25: Inside the fence",
+      "explanation": "A plane has no level place, and along each edge, it goes straight up or down."
+    },
+    {
+      "id": "mv25-q4",
+      "type": "multiple-choice",
+      "prompt": "Why don't you need the number $`D`$ for the largest value in a region?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`D`$ is always 0 in a region"
+        },
+        {
+          "id": "B",
+          "text": "A region has only peaks"
+        },
+        {
+          "id": "C",
+          "text": "You compare the values themselves"
+        },
+        {
+          "id": "D",
+          "text": "It's needed for the edges and corners only"
+        }
+      ],
+      "answer": "C",
+      "category": "MV25: Inside the fence",
+      "explanation": "The largest number on your list wins. What kind of place it is doesn't matter."
+    },
+    {
+      "id": "mv26-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you describe the edge of the disk $`x^2 + y^2 \\le 9`$ with one letter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(9\\cos t, 9\\sin t)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(\\cos 3t, \\sin 3t)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(3t, 3t)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(3\\cos t, 3\\sin t)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV26: Walk along the edge",
+      "explanation": "The radius is 3, because $`3^2 = 9`$."
+    },
+    {
+      "id": "mv26-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the largest value of $`5x + 12y`$ on the unit circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "17"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "169"
+        },
+        {
+          "id": "D",
+          "text": "13"
+        }
+      ],
+      "answer": "D",
+      "category": "MV26: Walk along the edge",
+      "explanation": "It's at most the length of $`(5, 12)`$, and in this direction, it is that large."
+    },
+    {
+      "id": "mv26-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`xy`$ on the unit circle, written with the angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}\\sin 2t`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sin t`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\cos 2t`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin^2 t`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV26: Walk along the edge",
+      "explanation": "$`\\cos t \\sin t`$. So it's never larger than a half."
+    },
+    {
+      "id": "mv26-q4",
+      "type": "multiple-choice",
+      "prompt": "Your region is half a disk. What do you have to add to the list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, a disk has no corners"
+        },
+        {
+          "id": "B",
+          "text": "The middle of the full circle in any case"
+        },
+        {
+          "id": "C",
+          "text": "The points where $`t`$ is a whole number"
+        },
+        {
+          "id": "D",
+          "text": "The two corners where the arc meets the straight edge"
+        }
+      ],
+      "answer": "D",
+      "category": "MV26: Walk along the edge",
+      "explanation": "And the straight edge itself, of course."
+    },
+    {
+      "id": "mv27-q1",
+      "type": "multiple-choice",
+      "prompt": "A level curve of f crosses the curve that you walk on. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On one side of the crossing, it's higher"
+        },
+        {
+          "id": "B",
+          "text": "This is the highest place"
+        },
+        {
+          "id": "C",
+          "text": "This is a pass"
+        },
+        {
+          "id": "D",
+          "text": "The function is constant all along your way"
+        }
+      ],
+      "answer": "A",
+      "category": "MV27: Where the curves touch",
+      "explanation": "So keep walking. At the best place, the curves only touch."
+    },
+    {
+      "id": "mv27-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\nabla f = \\lambda \\nabla g`$ say about the two gradients?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're equally long"
+        },
+        {
+          "id": "B",
+          "text": "They're perpendicular to each other"
+        },
+        {
+          "id": "C",
+          "text": "They lie on one line"
+        },
+        {
+          "id": "D",
+          "text": "Both of them are 0"
+        }
+      ],
+      "answer": "C",
+      "category": "MV27: Where the curves touch",
+      "explanation": "One of them is a multiple of the other one."
+    },
+    {
+      "id": "mv27-q3",
+      "type": "multiple-choice",
+      "prompt": "Which equation belongs to Lagrange's equations and is often forgotten?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\lambda = 0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f = g`$"
+        },
+        {
+          "id": "C",
+          "text": "The rule $`g = c`$ itself"
+        },
+        {
+          "id": "D",
+          "text": "$`x = y`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV27: Where the curves touch",
+      "explanation": "Without it, there are too few equations."
+    },
+    {
+      "id": "mv27-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the largest value of $`xy`$ with $`x + y = 14`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "48"
+        },
+        {
+          "id": "B",
+          "text": "196"
+        },
+        {
+          "id": "C",
+          "text": "49"
+        },
+        {
+          "id": "D",
+          "text": "14"
+        }
+      ],
+      "answer": "C",
+      "category": "MV27: Where the curves touch",
+      "explanation": "$`y = \\lambda`$ and $`x = \\lambda`$, so both are 7."
+    },
+    {
+      "id": "mv28-q1",
+      "type": "multiple-choice",
+      "prompt": "The best value is 80 with $`c = 10`$, and $`\\lambda = 3`$. What do you expect for $`c = 11`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 110"
+        },
+        {
+          "id": "B",
+          "text": "About 88"
+        },
+        {
+          "id": "C",
+          "text": "Exactly 80, as before"
+        },
+        {
+          "id": "D",
+          "text": "About 83"
+        }
+      ],
+      "answer": "D",
+      "category": "MV28: The price of the fence",
+      "explanation": "$`\\lambda`$ is how much the best value grows if $`c`$ grows by 1."
+    },
+    {
+      "id": "mv28-q2",
+      "type": "multiple-choice",
+      "prompt": "When is the price of a rule 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the best value is 0"
+        },
+        {
+          "id": "B",
+          "text": "If the best place is inside, away from the edge"
+        },
+        {
+          "id": "C",
+          "text": "If the rule is an equation with two letters"
+        },
+        {
+          "id": "D",
+          "text": "Whenever the best place is at a corner"
+        }
+      ],
+      "answer": "B",
+      "category": "MV28: The price of the fence",
+      "explanation": "Then moving the fence a little changes nothing."
+    },
+    {
+      "id": "mv28-q3",
+      "type": "multiple-choice",
+      "prompt": "One more hour of work costs 30 €, and $`\\lambda = 45`$ € per hour. What should the company do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Not buy it"
+        },
+        {
+          "id": "B",
+          "text": "Sell an hour instead of buying one"
+        },
+        {
+          "id": "C",
+          "text": "Buy the hour"
+        },
+        {
+          "id": "D",
+          "text": "It makes no difference"
+        }
+      ],
+      "answer": "C",
+      "category": "MV28: The price of the fence",
+      "explanation": "The hour brings about 45 € and costs only 30 €."
+    },
+    {
+      "id": "mv28-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\lambda`$ give a poor estimate for a large change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's always rounded"
+        },
+        {
+          "id": "B",
+          "text": "The rule isn't valid any more"
+        },
+        {
+          "id": "C",
+          "text": "It's only the slope at this point"
+        },
+        {
+          "id": "D",
+          "text": "The best value can't grow for long"
+        }
+      ],
+      "answer": "C",
+      "category": "MV28: The price of the fence",
+      "explanation": "The curve of the best values bends away from its tangent."
+    },
+    {
+      "id": "mv29-q1",
+      "type": "multiple-choice",
+      "prompt": "With two rules, what does the gradient of f look like at the best place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Perpendicular to both gradients of the rules"
+        },
+        {
+          "id": "B",
+          "text": "The same as the gradient of the first rule"
+        },
+        {
+          "id": "C",
+          "text": "As long as both of them together"
+        },
+        {
+          "id": "D",
+          "text": "A mix of the gradients of both rules"
+        }
+      ],
+      "answer": "D",
+      "category": "MV29: Two rules at once",
+      "explanation": "$`\\nabla f = \\lambda \\nabla g + \\mu \\nabla h`$"
+    },
+    {
+      "id": "mv29-q2",
+      "type": "multiple-choice",
+      "prompt": "Four letters and two rules. How many multipliers do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "category": "MV29: Two rules at once",
+      "explanation": "One for each rule. The number of letters doesn't matter."
+    },
+    {
+      "id": "mv29-q3",
+      "type": "multiple-choice",
+      "prompt": "The rules are $`x + y = 3`$ and $`z = 2`$. What's the easiest way to the smallest $`x^2 + y^2 + z^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put both rules in, and one letter is left"
+        },
+        {
+          "id": "B",
+          "text": "Leave out the second rule"
+        },
+        {
+          "id": "C",
+          "text": "Set all three letters equal"
+        },
+        {
+          "id": "D",
+          "text": "Add the two rules, and work with the sum of them"
+        }
+      ],
+      "answer": "A",
+      "category": "MV29: Two rules at once",
+      "explanation": "$`x^2 + (3 - x)^2 + 4`$ is a normal parabola."
+    },
+    {
+      "id": "mv29-q4",
+      "type": "multiple-choice",
+      "prompt": "Two planes that aren't parallel are your two rules. What are you walking on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "A plane"
+        },
+        {
+          "id": "C",
+          "text": "A straight line"
+        },
+        {
+          "id": "D",
+          "text": "A single point"
+        }
+      ],
+      "answer": "C",
+      "category": "MV29: Two rules at once",
+      "explanation": "Two planes cut each other in a line."
+    },
+    {
+      "id": "mv30-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is there a minus in the formula for gradient descent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The step size is always a negative number"
+        },
+        {
+          "id": "B",
+          "text": "The gradient points uphill, and you want to go down"
+        },
+        {
+          "id": "C",
+          "text": "The slopes get smaller with every step"
+        },
+        {
+          "id": "D",
+          "text": "So that the letters stay positive"
+        }
+      ],
+      "answer": "B",
+      "category": "MV30: Small steps down",
+      "explanation": "You walk against the arrow."
+    },
+    {
+      "id": "mv30-q2",
+      "type": "multiple-choice",
+      "prompt": "The steps jump from side to side, further and further away. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take a smaller step size"
+        },
+        {
+          "id": "B",
+          "text": "Take a larger step size"
+        },
+        {
+          "id": "C",
+          "text": "Take more steps"
+        },
+        {
+          "id": "D",
+          "text": "Start further away from the valley"
+        }
+      ],
+      "answer": "A",
+      "category": "MV30: Small steps down",
+      "explanation": "The steepest direction sets the limit."
+    },
+    {
+      "id": "mv30-q3",
+      "type": "multiple-choice",
+      "prompt": "Your path has stopped in a valley. Is it the deepest one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, that's where it always stops"
+        },
+        {
+          "id": "B",
+          "text": "You can't know that from the path alone"
+        },
+        {
+          "id": "C",
+          "text": "Yes, if the step size was small enough"
+        },
+        {
+          "id": "D",
+          "text": "No, it always stops in the wrong one"
+        }
+      ],
+      "answer": "B",
+      "category": "MV30: Small steps down",
+      "explanation": "The gradient only knows the ground right below you."
+    },
+    {
+      "id": "mv30-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f = x^2 + y^2`$, and you're at $`(10, -4)`$. Where are you after one step with the step size 0.25?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(7.5, -3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(5, -2)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(15, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(9.75, -4.25)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV30: Small steps down",
+      "explanation": "The gradient is $`(20, -8)`$, and a quarter of it is $`(5, -2)`$."
+    },
+    {
+      "id": "mv31-q1",
+      "type": "multiple-choice",
+      "prompt": "Which question can you answer without looking at any edge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What's the largest value in a square?"
+        },
+        {
+          "id": "B",
+          "text": "Where does the function have local peaks?"
+        },
+        {
+          "id": "C",
+          "text": "What's the lowest place on this circle?"
+        },
+        {
+          "id": "D",
+          "text": "How large can the volume get with 40 cm of wire?"
+        }
+      ],
+      "answer": "B",
+      "category": "MV31: The map of a landscape",
+      "explanation": "\"In\", \"on\" and \"with\" always bring an edge or a rule along."
+    },
+    {
+      "id": "mv31-q2",
+      "type": "multiple-choice",
+      "prompt": "A function has a peak with the height 38. Can it be 100 somewhere else?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, nothing is higher than a peak"
+        },
+        {
+          "id": "B",
+          "text": "Only if there's a second peak that's exactly as high"
+        },
+        {
+          "id": "C",
+          "text": "Only at a pass"
+        },
+        {
+          "id": "D",
+          "text": "Yes, a peak only has to be higher than what's close by"
+        }
+      ],
+      "answer": "D",
+      "category": "MV31: The map of a landscape",
+      "explanation": "$`x^3 + y^3 - 3x - 12y`$ grows without end far to the right."
+    },
+    {
+      "id": "mv31-q3",
+      "type": "multiple-choice",
+      "prompt": "You want the best setting of a network with a million numbers. Which way do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Set a million slopes to 0 and solve"
+        },
+        {
+          "id": "B",
+          "text": "Calculate $`D`$"
+        },
+        {
+          "id": "C",
+          "text": "Small steps against the gradient"
+        },
+        {
+          "id": "D",
+          "text": "Try all the corners"
+        }
+      ],
+      "answer": "C",
+      "category": "MV31: The map of a landscape",
+      "explanation": "It needs only the slopes, and no equations have to be solved."
+    },
+    {
+      "id": "mv31-q4",
+      "type": "multiple-choice",
+      "prompt": "What do questions like \"how cheap\", \"how close\" and \"how strong\" have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They ask for a peak or a valley of some function"
+        },
+        {
+          "id": "B",
+          "text": "They can only be answered with a computer"
+        },
+        {
+          "id": "C",
+          "text": "They always have two letters"
+        },
+        {
+          "id": "D",
+          "text": "They have no exact answer"
+        }
+      ],
+      "answer": "A",
+      "category": "MV31: The map of a landscape",
+      "explanation": "The hard part is usually to find the function."
     }
   ]
 }

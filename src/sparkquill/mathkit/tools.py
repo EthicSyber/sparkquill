@@ -39,6 +39,7 @@ from . import matrix as mx
 from . import measures as me
 from . import numbers as nt
 from . import parts as pt, ratios as ra, signs as sg, tenths as te
+from . import peaks as pk
 from . import perpendicular as pp
 from . import samples as sa
 from . import series as se
@@ -517,6 +518,8 @@ def t_square(e):
     if isinstance(e, Rel) and e.op == "=":
         s = al.complete_and_solve(e.left, e.right, al.pick_letter(sub(e.left, e.right)))
         return Answer(s, s.steps)
+    if isinstance(e, Expr) and len(letters(e)) == 2:
+        return Answer(*pk.complete(e))
     x, p = _quadratic(e, "Completing the square")
     h = p[1] / (2 * p[2])
     out = add(mul(num(p[2]), power(add(sym(x), num(h)), TWO)), num(p[0] - p[2] * h * h))
@@ -1890,6 +1893,39 @@ def t_cut(e, rule):
     return _with_sides(sf.cut(e.left, e.right, *_rule(rule)) if _equation(e) else sf.cut(_expr(e), None, *_rule(rule)))
 
 
+def t_critical(e):
+    return Answer(*pk.critical(_expr(e)))
+
+
+def t_secondtest(e, at):
+    return Answer(*pk.second_test(_expr(e), _point(at)))
+
+
+def t_closeup(e, at):
+    return Answer(*pk.close_up(_expr(e), _point(at)))
+
+
+def t_lagrange(e, *rules):
+    if not all(_equation(r) for r in rules):
+        raise MathSyntaxError("The rule is an equation, such as x + y = 10.")
+    return Answer(*pk.lagrange(_expr(e), [(r.left, r.right) for r in rules]))
+
+
+def t_within(e, *region):
+    if isinstance(region[0], Rel):
+        rule = region[0]
+        if len(region) > 1 or rule.op not in ("<", "<=", ">", ">="):
+            raise MathSyntaxError("The region is one inequality, such as x^2 + y^2 <= 4, or its corners.")
+        return Answer(*pk.within_rule(_expr(e), *((rule.left, rule.right) if rule.op[0] == "<" else (rule.right, rule.left))))
+    if len(region) < 2:
+        raise MathSyntaxError("Give two opposite corners of a rectangle, or all the corners of the region.")
+    return Answer(*pk.within_corners(_expr(e), [_point(p) for p in region]))
+
+
+def t_descend(e, start, size, count):
+    return Answer(*pk.descend(_expr(e), _point(start), _expr(size), _int(count)))
+
+
 def t_planelimit(e, at):
     return Answer(*sf.plane_limit(_expr(e), _point(at)))
 
@@ -2977,6 +3013,12 @@ TOOLS = (
     _t(14, "cut(surface, letter = value)", "A slice of a surface.", "cut(x^2 - y^2, x = 1)", t_cut, 2),
     _t(14, "planelimit(expression, point)", "A limit in the plane: many paths, and a proof where one is found.", "planelimit(x*y/(x^2 + y^2), (0, 0))", t_planelimit, 2),
     _t(14, "chain(expression, rule, ...)", "The chain rule along every way: the letters inside depend on others.", "chain(x^2*y, x = t^2, y = t^3)", t_chain, 2, 7),
+    _t(14, "critical(expression)", "Every place where a surface is level, and whether it's a peak, a valley or a pass.", "critical(x^3 + y^3 - 3x*y)", t_critical, 1),
+    _t(14, "secondtest(expression, point)", "Peak, valley or pass: what the second derivatives say about one point.", "secondtest(x^2 - y^2, (0, 0))", t_secondtest, 2),
+    _t(14, "closeup(expression, point)", "The stand-in of second degree that fits best close to a point.", "closeup(e^x*cos(y), (0, 0))", t_closeup, 2),
+    _t(14, "lagrange(expression, rule, ...)", "The smallest and the largest value on a curve or a surface, with the multiplier.", "lagrange(x*y, x^2 + 4y^2 = 8)", t_lagrange, 2, 4),
+    _t(14, "within(expression, region)", "The smallest and the largest value in a region: an inequality, two opposite corners of a rectangle, or all its corners.", "within(x^2 + 2y^2 - x, x^2 + y^2 <= 1)", t_within, 2, 13),
+    _t(14, "descend(expression, start, size, steps)", "Goes downhill in small steps against the gradient, with a table.", "descend(x^2 + 3y^2, (4, 2), 0.1, 10)", t_descend, 4),
     _t(5, "det(matrix)", "The determinant.", "det([[1, 2], [3, 4]])", t_det, 1),
     _t(5, "inv(matrix)", "The inverse.", "inv([[2, 1], [5, 3]])", t_inv, 1),
     _t(5, "matmul(matrix, matrix)", "Two matrices multiplied, entry by entry.", "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])", t_matmul, 2),

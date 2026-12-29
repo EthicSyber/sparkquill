@@ -1468,6 +1468,60 @@ export const TOOLS = [
     "most": 7
   },
   {
+    "name": "critical",
+    "call": "critical(expression)",
+    "topic": "Several variables",
+    "about": "Every place where a surface is level, and whether it's a peak, a valley or a pass.",
+    "example": "critical(x^3 + y^3 - 3x*y)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "secondtest",
+    "call": "secondtest(expression, point)",
+    "topic": "Several variables",
+    "about": "Peak, valley or pass: what the second derivatives say about one point.",
+    "example": "secondtest(x^2 - y^2, (0, 0))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "closeup",
+    "call": "closeup(expression, point)",
+    "topic": "Several variables",
+    "about": "The stand-in of second degree that fits best close to a point.",
+    "example": "closeup(e^x*cos(y), (0, 0))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "lagrange",
+    "call": "lagrange(expression, rule, ...)",
+    "topic": "Several variables",
+    "about": "The smallest and the largest value on a curve or a surface, with the multiplier.",
+    "example": "lagrange(x*y, x^2 + 4y^2 = 8)",
+    "least": 2,
+    "most": 4
+  },
+  {
+    "name": "within",
+    "call": "within(expression, region)",
+    "topic": "Several variables",
+    "about": "The smallest and the largest value in a region: an inequality, two opposite corners of a rectangle, or all its corners.",
+    "example": "within(x^2 + 2y^2 - x, x^2 + y^2 <= 1)",
+    "least": 2,
+    "most": 13
+  },
+  {
+    "name": "descend",
+    "call": "descend(expression, start, size, steps)",
+    "topic": "Several variables",
+    "about": "Goes downhill in small steps against the gradient, with a table.",
+    "example": "descend(x^2 + 3y^2, (4, 2), 0.1, 10)",
+    "least": 4,
+    "most": 4
+  },
+  {
     "name": "det",
     "call": "det(matrix)",
     "topic": "Linear algebra",

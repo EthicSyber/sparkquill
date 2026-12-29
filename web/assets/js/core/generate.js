@@ -15519,6 +15519,453 @@ function srfStep(rng) {
   return point(ask, right, wrong, `The gradient is ${f(`(${2 * a * p}, ${2 * b * q})`)}, so the step is ${f(`(${-u}, ${-v})`)}.`);
 }
 
+const LAMBDA = '\\lambda';
+const LEVEL_KINDS = ['A peak', 'A valley', 'A pass', "The test can't tell"];
+const kindIs = (ask, right, why) => ({ prompt: ask, right: LEVEL_KINDS[right], wrong: LEVEL_KINDS.filter((_, i) => i !== right), why });
+/** Which of the LEVEL_KINDS it is. */
+const verdictOf = (d, first) => (d === 0 ? 3 : d < 0 ? 2 : first > 0 ? 1 : 0);
+
+/** `ax^2 + bxy + cy^2` and more, so that it's level at (p, q). `height` is the number at the end. */
+const quadraticAt = (a, b, c, p, q, height = 0) =>
+  ofTwo([a, 2, 0], [b, 1, 1], [c, 0, 2], [-2 * a * p - b * q, 1, 0], [-b * p - 2 * c * q, 0, 1], [height, 0, 0]);
+const isZeroAt = (...terms) => f(`${ofTwo(...terms)} = 0`);
+
+function pksCoupled(rng) {
+  const [a, b, c, p, q] = nonzeros(rng, 3, 3, 3, 5, 5);
+  if (p === q || 4 * a * c === b * b) return pksCoupled(rng);
+  const [u, v] = [-2 * a * p - b * q, -b * p - 2 * c * q];
+  const wrong = withoutPoint([[q, p], [-p, -q], [p, -q], [u, v]], [p, q]); // prettier-ignore
+  const why = `${isZeroAt([2 * a, 1, 0], [b, 0, 1], [u, 0, 0])} and ${isZeroAt([b, 1, 0], [2 * c, 0, 1], [v, 0, 0])}`;
+  return point(`Where's the critical point of ${f(quadraticAt(a, b, c, p, q))}?`, [p, q], wrong, why);
+}
+
+function pksProduct(rng) {
+  const [a, b] = nonzeros(rng, 9, 9);
+  const k = rng.int(1, 5);
+  if (a === b) return pksProduct(rng);
+  const wrong = withoutPoint([[-a, -b], [a, b], [b, a], [0, 0]], [-b, -a]); // prettier-ignore
+  const why = `${f(`f_x = ${ofTwo([k, 0, 1], [k * a, 0, 0])}`)} and ${f(`f_y = ${ofTwo([k, 1, 0], [k * b, 0, 0])}`)}`;
+  return point(`Where's the critical point of ${f(ofTwo([k, 1, 1], [k * a, 1, 0], [k * b, 0, 1]))}?`, [-b, -a], wrong, why);
+}
+
+function pksCubes(rng) {
+  const p = rng.int(1, 12) * rng.pick([1, -1]);
+  const ask = `${f(ofTwo([1, 3, 0], [1, 0, 3], [-3 * p, 1, 1]))} has two critical points. One of them is the origin. Where's the other one?`;
+  const wrong = withoutPoint([[-p, -p], [3 * p, 3 * p], [p, -p], [p * p, p * p]], [p, p]); // prettier-ignore
+  return point(ask, [p, p], wrong, `${f(`x^2 = ${lead(p)}y`)} and ${f(`y^2 = ${lead(p)}x`)}. Both letters have to be the same.`);
+}
+
+function pksCount(rng) {
+  const parts = ['x', 'y'].map((letter) => {
+    const [kind, a, s] = [rng.int(0, 3), rng.int(1, 5), rng.pick([1, -1])];
+    // prettier-ignore
+    const terms = [[[s, 3], [-3 * s * a * a, 1]], [[s, 3], [-3 * s * a, 2]], [[s * a, 2], [2 * s * a * a, 1]], [[s, 4], [-2 * s * a * a, 2]]][kind];
+    return [[2, 2, 1, 3][kind], terms.map(([k, n]) => (letter === 'x' ? [k, n, 0] : [k, 0, n]))];
+  });
+  const [[m, first], [n, last]] = parts;
+  const right = m * n;
+  const why = `${f('f_x = 0')} has ${m} solution${plural(m)} and ${f('f_y = 0')} has ${n}. Each ${f('x')} goes with each ${f('y')}.`;
+  return length(`How many critical points does ${f(ofTwo(...first, ...last))} have?`, right, without([m + n, m, n, right + 1, right + 2], right), why);
+}
+
+function pksHeight(rng) {
+  const [a, b] = [rng.int(1, 3), rng.int(1, 3)];
+  const [p, q] = nonzeros(rng, 4, 4);
+  const [c, s] = [rng.int(-9, 20), rng.pick([1, -1])];
+  const drop = s * (a * p * p + b * q * q);
+  const ask = `How high is ${f(quadraticAt(s * a, 0, s * b, p, q, c))} at its critical point?`;
+  return signedIs(ask, c - drop, [c, c + drop, -drop, c - drop - 1], `It's level at ${f(`(${p}, ${q})`)}. Put this point in.`);
+}
+
+function pksThree(rng) {
+  const [p, q, r] = nonzeros(rng, 6, 6, 6);
+  if (p === q && q === r) return pksThree(rng);
+  const rule = ofThree([1, 2, 0, 0], [1, 0, 2, 0], [1, 0, 0, 2], [-2 * p, 1, 0, 0], [-2 * q, 0, 1, 0], [-2 * r, 0, 0, 1]);
+  const wrong = withoutPoint([[-p, -q, -r], [2 * p, 2 * q, 2 * r], [r, q, p], [q, p, r]], [p, q, r]); // prettier-ignore
+  return vector(`Where's the critical point of ${f(rule)}?`, [p, q, r], wrong, 'Three letters, three slopes, and each of them has to be 0.');
+}
+
+const bends = (a, b, c) => f(said(`f_{xx} = ${a}`, `f_{yy} = ${b}`, `f_{xy} = ${c}`));
+
+function pksNumber(rng) {
+  const [a, b, c] = nonzeros(rng, 9, 9, 9);
+  const right = a * b - c * c;
+  const why = f(`${inBrackets(a)} ${DOT} ${inBrackets(b)} - ${inBrackets(c)}^2`);
+  return signedIs(
+    `At a critical point, ${bends(a, b, c)}. How large is ${f('D')}?`,
+    right,
+    [a * b + c * c, a * b - c, a * b - 2 * c, c * c - a * b, a + b - c],
+    why,
+  );
+}
+
+function pksVerdictOf(rng) {
+  const [want, m, n] = [rng.int(0, 3), rng.int(1, 4), rng.int(1, 4)];
+  const s = rng.pick([1, -1]);
+  const mixed = rng.int(1, 9);
+  const second = () => {
+    if (want === 3) return [s * m * m, s * n * n, m * n * rng.pick([1, -1])];
+    if (want === 2) return [s * m, rng.pick([1, -1]) * n, mixed + 4];
+    return [(m + 3) * (want ? 1 : -1), (n + 3) * (want ? 1 : -1), rng.int(-3, 3)];
+  };
+  const [a, b, c] = second();
+  const d = a * b - c * c;
+  const why = [
+    'It bends the same way in every direction: down.',
+    'It bends the same way in every direction: up.',
+    'It goes up in some directions and down in others.',
+    'Look at the values around the point instead.',
+  ][want];
+  const first = want < 2 ? ` and ${f(`f_{xx} = ${a}`)}` : '';
+  return kindIs(`At a critical point, ${bends(a, b, c)}. What is it?`, verdictOf(d, a), `${f(`D = ${d}`)}${first}. ${why}`);
+}
+
+function pksQuadratic(rng) {
+  const [a, c] = nonzeros(rng, 5, 5);
+  const b = rng.int(-9, 9);
+  const d = 4 * a * c - b * b;
+  if (d === 0) return pksQuadratic(rng);
+  const why = f(`D = ${inBrackets(2 * a)} ${DOT} ${inBrackets(2 * c)} - ${inBrackets(b)}^2 = ${d}`);
+  const ask = `What's at the origin of ${f(`z = ${ofTwo([a, 2, 0], [b, 1, 1], [c, 0, 2])}`)}?`;
+  return kindIs(ask, verdictOf(d, a), why + (d > 0 ? `, and ${f(`f_{xx} = ${2 * a}`)}.` : '.'));
+}
+
+function pksWhich(rng) {
+  const [a, b, top] = [rng.int(1, 6), rng.int(1, 6), rng.int(0, 1)];
+  if (a === b) return pksWhich(rng);
+  const s = top ? -1 : 1;
+  const rule = f(ofTwo([1, 3, 0], [1, 0, 3], [-3 * a * a, 1, 0], [-3 * b * b, 0, 1]));
+  const ask = `${rule} has four critical points. Which one is the ${top ? 'peak' : 'valley'}?`;
+  const why = `${f('f_{xx} = 6x')} and ${f('f_{yy} = 6y')} both have to be ${top ? 'below' : 'above'} 0.`;
+  return point(ask, [s * a, s * b], [[-s * a, -s * b], [a, -b], [-a, b]], why); // prettier-ignore
+}
+
+function pksSpot(rng) {
+  const [a, b, c, p, q] = nonzeros(rng, 3, 5, 3, 3, 3);
+  const right = 12 * a * p * c - b * b;
+  const wrong = [12 * a * p * c + b * b, 6 * a * p + 2 * c - b * b, 12 * a * p * c - b, 12 * a * q * c - b * b, 6 * a * p * c - b * b];
+  const ask = `${ruleOfTwo([a, 3, 0], [b, 1, 1], [c, 0, 2])}. How large is ${f('D')} at ${f(`(${p}, ${q})`)}?`;
+  return signedIs(ask, right, wrong, `${f(`f_{xx} = ${6 * a}x`)}, ${f(`f_{yy} = ${2 * c}`)} and ${f(`f_{xy} = ${b}`)}.`);
+}
+
+function pksBorder(rng) {
+  const [m, n] = [rng.int(1, 7), rng.int(1, 7)];
+  const right = 2 * m * n;
+  const rule = f(`z = ${ofTwo([m * m, 2, 0])} + kxy${tailTerm(n * n, 'y')}^2`);
+  const ask = `${rule} has a valley at the origin for small ${f('k')}. At which positive ${f('k')} does that end?`;
+  const wrong = without([m * n, m + n, m * m * n * n, m * m + n * n], right);
+  return length(ask, right, wrong, `There, ${f(`D = ${2 * m * m} ${DOT} ${2 * n * n} - k^2`)} is 0.`);
+}
+
+function pksDiagonal(rng) {
+  const [a, c, b, m] = nonzeros(rng, 4, 4, 9, 3);
+  const size = a + b * m + c * m * m;
+  if (size === 0) return pksDiagonal(rng);
+  const show = (k) => `z = ${ofTwo([k, 2, 0])}`;
+  const others = without([a - b * m + c * m * m, a + b * m + c * m, a + b + c, a + c, 2 * size, -size, size + 1, 3 * size], size);
+  const rule = f(`z = ${ofTwo([a, 2, 0], [b, 1, 1], [c, 0, 2])}`);
+  const ask = `You walk through the origin along the line ${f(`y = ${lead(m)}x`)}. What does ${rule} look like on this way?`;
+  const why = `Put in ${f(`${lead(m)}x`)} for ${f('y')}. So it goes ${size > 0 ? 'up' : 'down'} on this line.`;
+  return formulaIs(ask, show(size), others.filter((k) => k).map(show), why);
+}
+
+function pksLeftover(rng) {
+  const [b, c] = [nonzero(rng, -7, 7), rng.int(-9, 60)];
+  const right = c - b * b;
+  if (c === 0 || right === 0) return pksLeftover(rng);
+  const ask = `${f(`${ofTwo([1, 2, 0], [2 * b, 1, 1], [c, 0, 2])} = (x${tailTerm(b, 'y')})^2 + ky^2`)}. Which number is ${f('k')}?`;
+  const why = `The square has ${f(ofTwo([b * b, 0, 2]))} in it already. What's missing is ${f(`${c} - ${b * b}`)}.`;
+  return signedIs(ask, right, [c, c + b * b, c - 2 * b, -b * b, c - 4 * b * b], why);
+}
+
+function pksLowest(rng) {
+  const [b, q] = nonzeros(rng, 4, 6);
+  const [c, down] = [rng.int(-9, 9), rng.int(0, 1)];
+  const s = down ? -1 : 1;
+  const whole = ofTwo([s, 2, 0], [s * 2 * b, 1, 1], [s * (b * b + 1), 0, 2], [-2 * s * q, 0, 1], [c + s * q * q, 0, 0]);
+  const [first, last] = [`(x${tailTerm(b, 'y')})^2`, `(y${tailTerm(-q, '')})^2`];
+  const squares = (down ? `-${first} - ${last}` : `${first} + ${last}`) + tailTerm(c, '');
+  const ask = `What's the ${down ? 'highest' : 'lowest'} value of ${f(whole)}?`;
+  return signedIs(ask, c, [c + s * q * q, c - s * q * q, -s * q * q, q], `With squares, it's ${f(squares)}.`);
+}
+
+function pksZeros(rng) {
+  const [b, q] = nonzeros(rng, 5, 6);
+  const [k, c, p] = [rng.int(1, 5), rng.int(1, 20), -b * q];
+  if (p === q) return pksZeros(rng);
+  const ask = `Where's the lowest point of ${f(`(x${tailTerm(b, 'y')})^2 + ${inFront(k)}(y${tailTerm(-q, '')})^2 + ${c}`)}?`;
+  const wrong = withoutPoint([[-p, q], [q, p], [0, q], [-p, -q], [-b, q]], [p, q]); // prettier-ignore
+  return point(ask, [p, q], wrong, `Both squares have to be 0. First ${f(`y = ${q}`)}, and then ${f(`x = ${lead(-b)}y`)}.`);
+}
+
+function pksStandin(rng) {
+  const [h, u, v, a, b, c] = nonzeros(rng, 9, 6, 6, 4, 6, 4);
+  const show = (p, q, r) => ofTwo([h, 0, 0], [u, 1, 0], [v, 0, 1], [p, 2, 0], [q, 1, 1], [r, 0, 2]);
+  const slopes = f(said(`f = ${h}`, `f_x = ${u}`, `f_y = ${v}`));
+  const more = f(said(`f_{xx} = ${2 * a}`, `f_{xy} = ${b}`, `f_{yy} = ${2 * c}`));
+  const wrong = [show(2 * a, b, 2 * c), show(2 * a, 2 * b, 2 * c), show(a, 2 * b, c), show(c, b, a), show(a, -b, c)];
+  const why = 'Half of the pure second derivatives goes with the squares. The mixed one counts in full.';
+  return formulaIs(`At the origin, ${slopes}, and ${more}. What's the stand-in of second degree?`, show(a, b, c), wrong, why);
+}
+
+function pksExponential(rng) {
+  const [a, b] = nonzeros(rng, 6, 6);
+  const which = rng.int(0, 2);
+  const [n, d, part] = [[a * a, 2, 'x^2'], [a * b, 1, 'xy'], [b * b, 2, 'y^2']][which]; // prettier-ignore
+  const inside = ofTwo([a, 1, 0], [b, 0, 1]);
+  const ask = `Which number stands in front of ${f(part)} in the stand-in of second degree for ${f(`e^{${inside}}`)} at the origin?`;
+  const why = `${f('e^u')} is about ${f(`1 + u + ${tall('u^2', 2)}`)}, with ${f(`u = ${inside}`)}.`;
+  return partIs(ask, n, d, [[n, 3 - d], [-n, d], [a + b, 1], [a, 1], [2 * n, d]], why); // prettier-ignore
+}
+
+function pksMean(rng) {
+  const [m, i, j] = [rng.int(3, 20), ...nonzeros(rng, 7, 7)];
+  const all = [m + i, m + j, m - i - j];
+  if (new Set(all).size < 3) return pksMean(rng);
+  const [a, b, c] = all;
+  const squares = all.map((v) => (v ? `(c${tailTerm(-v, '')})^2` : 'c^2')).join(' + ');
+  const [small, middle, large] = [...all].sort((x, y) => x - y);
+  const why = `It's the mean: ${f(tall(`${a}${tailTerm(b, '')}${tailTerm(c, '')}`, 3))}.`;
+  return signedIs(`Which number ${f('c')} makes ${f(squares)} as small as possible?`, m, [middle, a + b + c, small, large], why);
+}
+
+function pksOrigin(rng) {
+  const [p, q, a, b] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 12), rng.int(1, 12)];
+  if (p === q || a * q === b * p) return pksOrigin(rng);
+  const [top, bottom] = [p * a + q * b, p * p + q * q];
+  const points = `${f(`(${p}, ${a})`)} and ${f(`(${q}, ${b})`)}`;
+  const ask = `The line ${f('y = mx')} should fit the points ${points} as well as possible. Which ${f('m')} has the smallest sum of squares?`;
+  const why = `${f(tall(`${p} ${DOT} ${a} + ${q} ${DOT} ${b}`, `${p}^2 + ${q}^2`))}: the sum of ${f('xy')}, divided by the sum of ${f('x^2')}.`;
+  return partIs(ask, top, bottom, [[a + b, p + q], [b - a, q - p], [p * b + q * a, bottom], [bottom, top]], why); // prettier-ignore
+}
+
+function pksLine(rng) {
+  const [m, b, e] = [nonzero(rng, -5, 5), rng.int(-5, 9), nonzero(rng, -3, 3)];
+  const [u, v, w] = [b + e, m + b - 2 * e, 2 * m + b + e];
+  const [right, other, what] = rng.int(0, 1) ? [m, b, 'm'] : [b, m, 'b'];
+  const points = `${f(`(0, ${u})`)}, ${f(`(1, ${v})`)} and ${f(`(2, ${w})`)}`;
+  const ask = `Which ${f(what)} does the line ${f('y = mx + b')} have that fits ${points} best?`;
+  const why = `${f(`5m + 3b = ${v + 2 * w}`)} and ${f(`3m + 3b = ${u + v + w}`)}`;
+  return signedIs(ask, right, [v - u, u, w - v, other, w - u, right + 1], why);
+}
+
+function pksPlane(rng) {
+  const [a, b, c] = nonzeros(rng, 4, 4, 4);
+  const t = rng.int(1, 4);
+  const n = a * a + b * b + c * c;
+  const right = [a * t, b * t, c * t];
+  const wrong = [[a, b, c].map((v) => v * (t + 1)), right.map((v) => -v), [c * t, b * t, a * t], [a * t, b * t, -c * t], [n * t, 0, 0]];
+  const ask = `Which point of the plane ${f(`${ofThree([a, 1, 0, 0], [b, 0, 1, 0], [c, 0, 0, 1])} = ${n * t}`)} is closest to the origin?`;
+  const why = `Walk along ${f(`(${a}, ${b}, ${c})`)}, straight into the plane. After ${t} step${plural(t)}, you're there.`;
+  return vector(ask, right, withoutPoint(wrong, right), why);
+}
+
+function pksFar(rng) {
+  const [p, q, r, n] = rng.pick(TRIOS);
+  const [a, b, c] = eitherSign(rng, p, q, r);
+  const t = rng.int(2, 12);
+  const ask = `How far is the plane ${f(`${ofThree([a, 1, 0, 0], [b, 0, 1, 0], [c, 0, 0, 1])} = ${n * t}`)} from the origin?`;
+  return length(ask, t, without([n * t, n, n * n, t * t], t), `The arrow ${f(`(${a}, ${b}, ${c})`)} is ${n} long, so divide ${n * t} by ${n}.`);
+}
+
+function pksHouses(rng) {
+  const [p, q] = [rng.int(1, 9), rng.int(1, 9)];
+  const [i, j, k, m] = nonzeros(rng, 5, 5, 5, 5);
+  if (p === q) return pksHouses(rng);
+  const all = [[p + i, q + k], [p + j, q + m], [p - i - j, q - k - m]]; // prettier-ignore
+  if (new Set(all.map(String)).size < 3) return pksHouses(rng);
+  const [a, b, c] = all.map(([x, y]) => f(`(${x}, ${y})`));
+  const wrong = withoutPoint([[q, p], [3 * p, 3 * q], all[0], all[1]], [p, q]); // prettier-ignore
+  const ask = `Where's the sum of the squares of the distances to ${a}, ${b} and ${c} as small as possible?`;
+  return point(ask, [p, q], wrong, "Take the mean of the x's and the mean of the y's.");
+}
+
+function pksShare(rng) {
+  const n = rng.int(2, 20);
+  const ask = `Three positive numbers have the sum ${3 * n}. How large can their product be?`;
+  return length(ask, n ** 3, without([3 * n, n * n, 3 * n * n, 9 * n], n ** 3), `All three are ${n}: ${f(`${n}^3`)}.`);
+}
+
+function pksBox(rng) {
+  const [h, ask] = [rng.int(1, 9), rng.int(0, 2)];
+  const [side, volume, area] = [2 * h, 4 * h ** 3, 12 * h * h];
+  const what = ['How long is a side of the bottom, in dm?', 'How high is it, in dm?', 'How much material does it need, in dm²?'][ask];
+  const right = [side, h, area][ask];
+  const wrong = without([side, h, area, 4 * h, 6 * h * h, 4 * h * h], right).slice(0, 4);
+  const why = `The best box is ${side} by ${side}, and ${h} high. That's half as high as it's wide.`;
+  return length(`An open box should hold ${volume} dm³ with as little material as possible. ${what}`, right, wrong, why);
+}
+
+function pksProfit(rng) {
+  const [p, q, a, b] = [rng.int(1, 9), rng.int(1, 9), rng.int(1, 3), rng.int(1, 3)];
+  const right = a * p * p + b * q * q;
+  if (p === q) return pksProfit(rng);
+  const rule = f(`P = ${ofTwo([2 * a * p, 1, 0], [2 * b * q, 0, 1], [-a, 2, 0], [-b, 0, 2])}`);
+  const wrong = without([p + q, 2 * right, p * p + q * q, a * p + b * q], right);
+  return length(`A shop makes the profit ${rule}. How large can it get?`, right, wrong, `Both slopes are 0 at ${f(`(${p}, ${q})`)}.`);
+}
+
+function pksCorner(rng) {
+  const [a, b] = nonzeros(rng, 6, 6);
+  const [c, m, n, low] = [rng.int(-9, 9), rng.int(1, 8), rng.int(1, 8), rng.int(0, 1)];
+  const corners = [[0, 0], [m, 0], [0, n], [m, n]]; // prettier-ignore
+  const values = corners.map(([x, y]) => a * x + b * y + c);
+  const [least, most] = [Math.min(...values), Math.max(...values)];
+  const right = low ? least : most;
+  const [x, y] = corners[values.indexOf(right)];
+  const box = `in the rectangle from ${f('(0, 0)')} to ${f(`(${m}, ${n})`)}`;
+  const ask = `What's the ${low ? 'smallest' : 'largest'} value of ${f(ofTwo([a, 1, 0], [b, 0, 1], [c, 0, 0]))} ${box}?`;
+  return signedIs(ask, right, [...values, low ? most : least], `A plane has it at a corner. Here it's ${f(`(${x}, ${y})`)}.`);
+}
+
+function pksOutside(rng) {
+  const [s, i, j, k] = [rng.int(2, 6), rng.int(1, 6), rng.int(-6, 6), rng.int(0, 1)];
+  let [p, q] = [s + i, j < 0 ? j : rng.int(0, s)];
+  if (k) [p, q] = [q, p];
+  const [x, y] = [p, q].map((v) => Math.min(Math.max(v, 0), s));
+  const right = (p - x) ** 2 + (q - y) ** 2;
+  const square = (name, v) => (v ? `(${name}${tailTerm(-v, '')})^2` : `${name}^2`);
+  const box = `in the square from ${f('(0, 0)')} to ${f(`(${s}, ${s})`)}`;
+  const wrong = without([0, i, p * p + q * q, right + 1, s * s], right);
+  const why = `The level place ${f(`(${p}, ${q})`)} is outside. The closest point of the square is ${f(`(${x}, ${y})`)}.`;
+  return length(`What's the smallest value of ${f(`${square('x', p)} + ${square('y', q)}`)} ${box}?`, right, wrong, why);
+}
+
+function pksDot(rng) {
+  const [u, v, c] = triple(rng, 30);
+  const [a, b] = eitherSign(rng, u, v);
+  const [r, low] = [rng.int(1, 6), rng.int(0, 1)];
+  const right = low ? -c * r : c * r;
+  const ask = `What's the ${low ? 'smallest' : 'largest'} value of ${f(ofTwo([a, 1, 0], [b, 0, 1]))} on the circle ${f(`x^2 + y^2 = ${r * r}`)}?`;
+  const where = low
+    ? 'The smallest value is where both arrows point in opposite directions'
+    : 'The largest value is where both arrows point in the same direction';
+  return signedIs(ask, right, [-right, (u + v) * r, c, c * r * r, a + b], `${f(`(${a}, ${b})`)} is ${c} long, and the radius is ${r}. ${where}.`);
+}
+
+function pksCircle(rng) {
+  const [c, k] = [rng.int(1, 40), rng.int(1, 4)];
+  const right = k * c;
+  const ask = `What's the largest value of ${f(`${inFront(k)}xy`)} on the circle ${f(`x^2 + y^2 = ${2 * c}`)}?`;
+  return length(ask, right, without([2 * k * c, 2 * c, k * c * c, 4 * k * c], right), `There, ${f('x = y')}, so ${f('xy')} is half of ${2 * c}.`);
+}
+
+function pksRim(rng) {
+  const [a, r, byX] = [nonzero(rng, -5, 5), rng.int(2, 9), rng.int(0, 1)];
+  const size = 2 * abs(a) * r;
+  const end = a > 0 ? r : -r;
+  const rule = f(ofTwo([1, 2, 0], [1, 0, 2], [2 * a, byX, 1 - byX]));
+  const ask = `What's the largest value of ${rule} in the disk ${f(`x^2 + y^2 \\le ${r * r}`)}?`;
+  const where = f(byX ? `(${end}, 0)` : `(0, ${end})`);
+  const why = `It's at the edge, at ${where}: ${f(`${r * r} + ${size}`)}. The level place inside is a valley.`;
+  return signedIs(ask, r * r + size, [r * r - size, r * r, -a * a, r * r + abs(a) * r, 2 * r * r], why);
+}
+
+function pksRope(rng) {
+  const [a, b, m] = [rng.int(1, 5), rng.int(1, 5), rng.int(1, 6)];
+  const [x, y, c] = [b * m, a * m, 2 * a * b * m];
+  const right = x * y;
+  const ask = `What's the largest value of ${f('xy')} with ${f(`${ofTwo([a, 1, 0], [b, 0, 1])} = ${c}`)}?`;
+  const why = `${f(`y = ${lead(a)}${LAMBDA}`)} and ${f(`x = ${lead(b)}${LAMBDA}`)} give ${f(`(${x}, ${y})`)}.`;
+  return length(ask, right, without([c, c * c, 2 * right, x + y, right + 1], right), why);
+}
+
+function pksNearest(rng) {
+  const [a, b, m] = [rng.int(1, 5), rng.int(1, 5), nonzero(rng, -4, 4)];
+  if (a === b || gcd(a, b) > 1) return pksNearest(rng);
+  const [x, y] = [b * m, a * m];
+  const wrong = withoutPoint([[y, x], [-x, -y], [x + y, 0], [0, x + y]], [x, y]); // prettier-ignore
+  const ask = `At which point of the line ${f(`x + y = ${x + y}`)} is ${f(ofTwo([a, 2, 0], [b, 0, 2]))} as small as possible?`;
+  const why = `${f(`${2 * a}x = ${LAMBDA}`)} and ${f(`${2 * b}y = ${LAMBDA}`)}, so ${f(`${inFront(a)}x = ${inFront(b)}y`)}.`;
+  return point(ask, [x, y], wrong, why);
+}
+
+function pksTouch(rng) {
+  const [a, b] = nonzeros(rng, 5, 5);
+  const t = rng.int(1, 4);
+  if (abs(a) === abs(b)) return pksTouch(rng);
+  const [x, y] = [a * t, b * t];
+  const wrong = withoutPoint([[-x, -y], [y, x], [x, -y], [t, t]], [x, y]); // prettier-ignore
+  const ask = `Where on the circle ${f(`x^2 + y^2 = ${x * x + y * y}`)} does ${f(ofTwo([a, 1, 0], [b, 0, 1]))} have its largest value?`;
+  return point(ask, [x, y], wrong, `There, the point lies in the direction of ${f(`(${a}, ${b})`)}.`);
+}
+
+function pksPrice(rng) {
+  const [best, k, more] = [10 * rng.int(4, 60), rng.int(2, 12), nonzero(rng, -5, 5)];
+  const start = `The best value under a rule ${f('g = c')} is ${best}, and ${f(`${LAMBDA} = ${k}`)}.`;
+  const ask = `${start} About how large do you expect it to be if ${f('c')} ${more > 0 ? 'grows' : 'falls'} by ${abs(more)}?`;
+  const why = `${f(LAMBDA)} is the change for each step of 1: ${f(`${best}${tailTerm(k * more, '')}`)}.`;
+  return signedIs(ask, best + k * more, [best - k * more, best + more, best + k, best * k], why);
+}
+
+function pksLambda(rng) {
+  const [a, b, m] = [rng.int(1, 5), rng.int(1, 5), rng.int(2, 9)];
+  const c = 2 * a * b * m;
+  const rule = f(`${ofTwo([a, 1, 0], [b, 0, 1])} = ${c}`);
+  const ask = `${f('xy')} should be as large as possible with ${rule}. How large is the multiplier ${f(LAMBDA)}?`;
+  const wrong = without([a * m, b * m, a * b * m, c, 2 * m, a * b * m * m], m);
+  const found = `${f(`y = ${lead(a)}${LAMBDA}`)} and ${f(`x = ${lead(b)}${LAMBDA}`)}`;
+  return length(ask, m, wrong, `${found}. In the rule, that's ${f(`${2 * a * b}${LAMBDA} = ${c}`)}.`);
+}
+
+function pksSphere(rng) {
+  const [p, q, s, n] = rng.pick(TRIOS);
+  const [a, b, c] = eitherSign(rng, p, q, s);
+  const r = rng.int(2, 9);
+  const rule = f(ofThree([a, 1, 0, 0], [b, 0, 1, 0], [c, 0, 0, 1]));
+  const ask = `What's the largest value of ${rule} on the sphere ${f(`x^2 + y^2 + z^2 = ${r * r}`)}?`;
+  const wrong = [a + b + c, n * r * r, n, (p + q + s) * r, n * n * r];
+  return signedIs(ask, n * r, wrong, `The arrow ${f(`(${a}, ${b}, ${c})`)} is ${n} long, and the radius is ${r}.`);
+}
+
+function pksEquations(rng) {
+  const [n, m, ask] = [rng.int(3, 12), rng.int(1, 5), rng.int(0, 1)];
+  if (m >= n) return pksEquations(rng);
+  const right = ask ? m : n + m;
+  const what = ask ? 'multipliers do you need' : 'equations does it give you in all';
+  const why = ask ? 'One multiplier for each rule.' : 'One equation for each letter, and the rules themselves.';
+  const start = `You use Lagrange's way for a function of ${n} letters with ${m} rule${plural(m)}.`;
+  return length(`${start} How many ${what}?`, right, without([n, n + m, m, n * m, n - m], right), why);
+}
+
+const downhill = (rule) => `You go down ${f(`z = ${rule}`)} with gradient descent`;
+
+function pksStep(rng) {
+  const [a, b, p, q] = [rng.int(1, 9), rng.int(1, 9), ...nonzeros(rng, 4, 4)];
+  if (a === b) return pksStep(rng);
+  const [x, y, u, v] = [5 * p, 5 * q, p * (5 - a), q * (5 - b)];
+  const wrong = withoutPoint([[p * (5 + a), q * (5 + b)], [p * a, q * b], [4 * p, 4 * q], [-u, -v]], [u, v]); // prettier-ignore
+  const start = `${downhill(ofTwo([a, 2, 0], [b, 0, 2]))}, with the step size 0.1. You're at ${f(`(${x}, ${y})`)}.`;
+  const why = `The gradient is ${f(`(${2 * a * x}, ${2 * b * y})`)}. Take a tenth of it away.`;
+  return point(`${start} Where are you after one step?`, [u + 0, v + 0], wrong, why);
+}
+
+function pksFactor(rng) {
+  const [a, s] = [rng.int(1, 14), rng.pick([1, 2])];
+  const right = 10 - 2 * a * s;
+  if (right === 0) return pksFactor(rng);
+  const ask = `${downhill(`${inFront(a)}x^2`)}, with the step size ${decimal(s, 1)}. By which number does each step multiply ${f('x')}?`;
+  const end = right < 0 ? ". It's below 0, so you jump over the valley." : '.';
+  return tenthsIs(ask, right, [10 + 2 * a * s, 2 * a * s, 10 - a * s, -right], f(`x - ${decimal(s, 1)} ${DOT} ${2 * a}x`) + end);
+}
+
+function pksLimit(rng) {
+  const [a, b] = [rng.int(1, 5), rng.int(6, 30)];
+  const start = downhill(ofTwo([a, 2, 0], [b, 0, 2]));
+  const ask = `${start}. At which step size does ${f('y')} only jump from side to side, without getting closer to 0?`;
+  const why = `Each step multiplies ${f('y')} by ${f(`1 - ${2 * b}s`)}. That has to be ${f('-1')}.`;
+  return partIs(ask, 1, b, [[1, a], [1, 2 * b], [2, b], [1, a + b]], why); // prettier-ignore
+}
+
+function pksHalves(rng) {
+  const [k, n, a, b, m] = [rng.int(1, 9), rng.int(2, 5), rng.pick([1, -1]), rng.pick([1, -1]), rng.int(1, 9)];
+  if (k === m) return pksHalves(rng);
+  const [size, x, y] = [2 ** n, a * k, b * m];
+  const wrong = withoutPoint([[2 * x, 2 * y], [0, 0], [-x, -y], [4 * x, 4 * y]], [x, y]); // prettier-ignore
+  const start = `You go down ${f('z = x^2 + y^2')} from ${f(`(${x * size}, ${y * size})`)} with gradient descent, with the step size 0.25.`;
+  return point(`${start} Where are you after ${n} steps?`, [x, y], wrong, 'Each step cuts the way to the middle in half.');
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -16861,6 +17308,49 @@ export const KINDS = Object.freeze({
   'srf-curve': kind('surfaces-and-slopes', 'Paths and equations', 'intermediate', srfCurve),
   'srf-implicit': kind('surfaces-and-slopes', 'Paths and equations', 'advanced', srfImplicit),
   'srf-step': kind('surfaces-and-slopes', 'Paths and equations', 'intermediate', srfStep),
+  'pks-coupled': kind('peaks-and-valleys', 'Level places', 'intermediate', pksCoupled),
+  'pks-product': kind('peaks-and-valleys', 'Level places', 'entry', pksProduct),
+  'pks-cubes': kind('peaks-and-valleys', 'Level places', 'intermediate', pksCubes),
+  'pks-count': kind('peaks-and-valleys', 'Level places', 'intermediate', pksCount),
+  'pks-height': kind('peaks-and-valleys', 'Level places', 'intermediate', pksHeight),
+  'pks-three': kind('peaks-and-valleys', 'Level places', 'entry', pksThree),
+  'pks-number': kind('peaks-and-valleys', 'Peak, valley or pass', 'entry', pksNumber),
+  'pks-verdict-of': kind('peaks-and-valleys', 'Peak, valley or pass', 'entry', pksVerdictOf, false),
+  'pks-quadratic': kind('peaks-and-valleys', 'Peak, valley or pass', 'intermediate', pksQuadratic, false),
+  'pks-which': kind('peaks-and-valleys', 'Peak, valley or pass', 'intermediate', pksWhich),
+  'pks-spot': kind('peaks-and-valleys', 'Peak, valley or pass', 'intermediate', pksSpot),
+  'pks-border': kind('peaks-and-valleys', 'Peak, valley or pass', 'advanced', pksBorder),
+  'pks-diagonal': kind('peaks-and-valleys', 'Peak, valley or pass', 'intermediate', pksDiagonal),
+  'pks-leftover': kind('peaks-and-valleys', 'Squares and stand-ins', 'intermediate', pksLeftover),
+  'pks-lowest': kind('peaks-and-valleys', 'Squares and stand-ins', 'intermediate', pksLowest),
+  'pks-zeros': kind('peaks-and-valleys', 'Squares and stand-ins', 'entry', pksZeros),
+  'pks-standin': kind('peaks-and-valleys', 'Squares and stand-ins', 'intermediate', pksStandin),
+  'pks-exponential': kind('peaks-and-valleys', 'Squares and stand-ins', 'intermediate', pksExponential),
+  'pks-mean': kind('peaks-and-valleys', 'Closest and best', 'entry', pksMean),
+  'pks-origin': kind('peaks-and-valleys', 'Closest and best', 'intermediate', pksOrigin),
+  'pks-line': kind('peaks-and-valleys', 'Closest and best', 'advanced', pksLine),
+  'pks-plane': kind('peaks-and-valleys', 'Closest and best', 'intermediate', pksPlane),
+  'pks-far': kind('peaks-and-valleys', 'Closest and best', 'intermediate', pksFar),
+  'pks-houses': kind('peaks-and-valleys', 'Closest and best', 'entry', pksHouses),
+  'pks-share': kind('peaks-and-valleys', 'Closest and best', 'entry', pksShare),
+  'pks-box': kind('peaks-and-valleys', 'Closest and best', 'intermediate', pksBox),
+  'pks-profit': kind('peaks-and-valleys', 'Closest and best', 'intermediate', pksProfit),
+  'pks-corner': kind('peaks-and-valleys', 'Regions and rules', 'entry', pksCorner),
+  'pks-outside': kind('peaks-and-valleys', 'Regions and rules', 'intermediate', pksOutside),
+  'pks-dot': kind('peaks-and-valleys', 'Regions and rules', 'intermediate', pksDot),
+  'pks-circle': kind('peaks-and-valleys', 'Regions and rules', 'intermediate', pksCircle),
+  'pks-rim': kind('peaks-and-valleys', 'Regions and rules', 'advanced', pksRim),
+  'pks-rope': kind('peaks-and-valleys', 'Regions and rules', 'intermediate', pksRope),
+  'pks-nearest': kind('peaks-and-valleys', 'Regions and rules', 'intermediate', pksNearest),
+  'pks-touch': kind('peaks-and-valleys', 'Regions and rules', 'intermediate', pksTouch),
+  'pks-price': kind('peaks-and-valleys', 'Regions and rules', 'entry', pksPrice),
+  'pks-lambda': kind('peaks-and-valleys', 'Regions and rules', 'advanced', pksLambda),
+  'pks-sphere': kind('peaks-and-valleys', 'Regions and rules', 'advanced', pksSphere),
+  'pks-equations': kind('peaks-and-valleys', 'Regions and rules', 'entry', pksEquations),
+  'pks-step': kind('peaks-and-valleys', 'Small steps down', 'entry', pksStep),
+  'pks-factor': kind('peaks-and-valleys', 'Small steps down', 'intermediate', pksFactor),
+  'pks-limit': kind('peaks-and-valleys', 'Small steps down', 'advanced', pksLimit),
+  'pks-halves': kind('peaks-and-valleys', 'Small steps down', 'intermediate', pksHalves),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

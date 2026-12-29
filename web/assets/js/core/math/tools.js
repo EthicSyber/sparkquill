@@ -32,6 +32,7 @@ import * as me from './measures.js';
 import * as nt from './numbers.js';
 import * as hy from './hypotheses.js';
 import * as pt from './parts.js';
+import * as pk from './peaks.js';
 import * as pp from './perpendicular.js';
 import * as rel from './relations.js';
 import * as sa from './samples.js';
@@ -417,6 +418,7 @@ function completeSquare(e) {
     const s = al.completeAndSolve(e.left, e.right, al.pickLetter(sub(e.left, e.right)));
     return new Answer(s, { steps: s.steps });
   }
+  if (isExpr(e) && letters(e).length === 2) return explained(pk.complete(e));
   const [x, p] = quadraticOf(e, 'Completing the square');
   const [c, b, a] = p;
   const h = b.div(a.mul(new Q(2)));
@@ -1426,6 +1428,24 @@ function partialTool(e, names) {
 }
 
 /** A letter and what it stands for, from `x = t^2`. */
+function lagrangeTool(e, ...rules) {
+  if (!rules.every(isEquation)) throw new MathSyntaxError('The rule is an equation, such as x + y = 10.');
+  return explained(pk.lagrange(expression(e), rules.map((r) => [r.left, r.right]))); // prettier-ignore
+}
+
+function withinTool(e, ...region) {
+  const [rule] = region;
+  if (rule instanceof Rel) {
+    if (region.length > 1 || !['<', '<=', '>', '>='].includes(rule.op)) {
+      throw new MathSyntaxError('The region is one inequality, such as x^2 + y^2 <= 4, or its corners.');
+    }
+    const sides = [rule.left, rule.right];
+    return explained(pk.withinRule(expression(e), ...(rule.op[0] === '<' ? sides : sides.reverse())));
+  }
+  if (region.length < 2) throw new MathSyntaxError('Give two opposite corners of a rectangle, or all the corners of the region.');
+  return explained(pk.withinCorners(expression(e), region.map((p) => mx.vector(p)))); // prettier-ignore
+}
+
 function ruleOf(e) {
   if (!(e instanceof Rel) || e.op !== '=' || !isExpr(e.left) || e.left.kind !== 's') {
     throw new MathSyntaxError('This needs a rule for one letter, such as x = 1.');
@@ -2370,6 +2390,12 @@ const RUN = {
   hessian: (e, at) => explained(sf.hessian(expression(e), at ? mx.vector(at) : null)),
   level: (e, height) => withSides(sf.level(expression(e), isExpr(height) ? height : mx.vector(height))),
   cut: (e, rule) => withSides(isEquation(e) ? sf.cut(e.left, e.right, ...ruleOf(rule)) : sf.cut(expression(e), null, ...ruleOf(rule))),
+  critical: (e) => explained(pk.critical(expression(e))),
+  secondtest: (e, at) => explained(pk.secondTest(expression(e), mx.vector(at))),
+  closeup: (e, at) => explained(pk.closeUp(expression(e), mx.vector(at))),
+  lagrange: lagrangeTool,
+  within: withinTool,
+  descend: (e, start, size, count) => explained(pk.descend(expression(e), mx.vector(start), expression(size), small(count))),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),

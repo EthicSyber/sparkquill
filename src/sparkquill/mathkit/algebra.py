@@ -2197,6 +2197,25 @@ def _without_a_letter(fs: list[Expr], names: list[str]) -> tuple[int, int, str, 
     return found
 
 
+def _in_parts(fs: list[Expr], names: list[str]) -> tuple[int, list[Expr]] | None:
+    """An equation that's a product: it's 0 if one of these parts is 0. A power such as e^x never is."""
+    for i, f in enumerate(fs):
+        whole = factor(f)
+        parts, simpler = {}, False
+        for p in whole.args if whole.kind == "*" else (whole,):
+            if not any(has(p, n) for n in names):
+                continue
+            if p.kind == "^":
+                simpler = True
+                if not any(has(p.args[0], n) for n in names) or is_num(p.args[1]) and p.args[1].args[0] < 0:
+                    continue
+                p = p.args[0]
+            parts[p.key] = p
+        if simpler or len(parts) > 1:
+            return i, [*parts.values()]
+    return None
+
+
 def _over_a_letter(fs: list[Expr], names: list[str]):
     """An equation such as xy = 12: neither letter can be 0, so x = 12/y."""
     for i, f in enumerate(fs):
@@ -2214,9 +2233,11 @@ def solve_system(equations: list[tuple[Expr, Expr]], names: list[str] | None = N
     if len(names) > 8 or len(fs) > 12:
         raise MathLimitError("That is too many letters or equations.")
     steps: list = []
+    cases = 0
     order = {n: k for k, n in enumerate(names)}
 
     def go(fs: list[Expr], known: dict[str, Expr], depth: int) -> list[dict[str, Expr]]:
+        nonlocal cases
         fs = [f for f in fs if not is_zero(f)]
         if any(not any(has(f, n) for n in names) for f in fs):
             return []
@@ -2244,27 +2265,38 @@ def solve_system(equations: list[tuple[Expr, Expr]], names: list[str] | None = N
                         break
                     best = (None, i, inside[0], s.exact)
                     break
-        if best is None and depth <= 8 and (better := _without_a_letter(fs, names)):
+        if best is None and depth <= 12 and cases < 60 and (split := _in_parts(fs, names)):
+            i, parts = split
+            out = []
+            for k, p in enumerate(parts):
+                cases += 1
+                steps.append((f"Equation {i + 1} is a product, so one of its parts is 0. {'One' if k == 0 else 'Another'} case:" if len(parts) > 1 else f"Equation {i + 1} is only 0 if this part is 0.", equation(p, ZERO)))
+                out += go([p if j == i else f for j, f in enumerate(fs)], known, depth + 1)
+            return out
+        if best is None and depth <= 12 and (better := _without_a_letter(fs, names)):
             i, j, n, f = better
             steps.append((f"Take a multiple of equation {j + 1} away from equation {i + 1}, so that {f'{n} is' if n else 'the squares are'} gone.", equation(f, ZERO)))
             return go([f if k == i else g for k, g in enumerate(fs)], known, depth + 1)
-        if best is None and depth <= 8:
+        if best is None and depth <= 12:
             best = _over_a_letter(fs, names)
-        if best is None or depth > 8:
+        if best is None or depth > 12:
             raise MathUnsolvedError("SparkQuill has no exact method for this system.")
         _, i, n, values = best
         out = []
         for v in values:
             steps.append((f"Equation {i + 1 if len(fs) > 1 else 1} gives {n}." if len(fs) > 1 else f"The last equation gives {n}.", equation(sym(n), v)))
             rest = [simplify(expand(subs(f, {n: v}))) for k, f in enumerate(fs) if k != i]
+            if any(has(e, "#inf") for e in rest) or any(has(subs(e, {n: v}), "#inf") for e in known.values()):
+                steps.append(("That would divide by 0, so it's no solution.", None))
+                continue
             if rest and any(has(f, n) for k, f in enumerate(fs) if k != i):
                 steps.append((f"Put that in place of {n} in the rest.", ("seq", *(equation(f, ZERO) for f in rest)) if len(rest) > 1 else equation(rest[0], ZERO)))
             changed = {k: expand(subs(e, {n: v})) for k, e in known.items()}
             out += go(rest, {**changed, n: v}, depth + 1)
         return out
 
-    answers = go(fs, {}, 0)
-    free = [n for n in names if answers and n not in answers[0]]
+    answers = list({tuple(sorted((k, e.key) for k, e in a.items())): a for a in go(fs, {}, 0)}.values())
+    free = [n for n in names if any(n not in a for a in answers)]
     if not answers:
         steps.append(("What is left is never true, so there is no solution.", None))
     return answers, steps, free

@@ -150,30 +150,37 @@ def is_right(said: str, true) -> bool:
     return True
 
 
-@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
-def test_every_practice_answer_is_right(path):
+def check_answers(path, true: list) -> None:
     problems, answers = (dict(ITEM.findall(part)) for part in ANSWERS.search(body(path)).groups())
-    true = TRUE[int(path.name[:2])]
     assert list(problems) == list(answers) == [str(i + 1) for i in range(len(true))] and len(true) >= 9
     for number, answer in answers.items():
-        assert is_right(answer, true[int(number) - 1]), f"{path.stem} {number}: {answer}"
+        assert is_right(answer, true[int(number) - 1]), f"{path.stem} {number}: {answer}, and not {true[int(number) - 1]}"
 
 
-@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
-def test_every_example_is_right(path):
+def check_examples(path, said: tuple) -> None:
     """What's said about a function is measured again, and a line of numbers has the same value everywhere."""
     text = body(path)
-    for tex, true in SAID.get(int(path.name[:2]), ()):
+    for tex, true in said:
         assert tex in text, tex
         assert is_right(f"$`{tex}`$", true), tex
     for found in re.finditer(rf"{BLOCK.pattern}|{INLINE.pattern}", text, flags=re.S | re.M):
         for tex in split(found[1]) if found[1] else [found[2]]:
             tex = tex.replace(r"\div", r"\cdot 1 /")
-            if re.search(r"\\(dots|ne|neq|le|ge|to|lim|text|begin|ldots|pm|quad|nabla|partial|infty|varphi)(?![a-z])|[<>°]|\\;|\||[+]\d$", tex):
+            if re.search(r"\\(dots|ne|neq|le|ge|to|lim|text|begin|ldots|pm|quad|nabla|partial|infty|varphi|lambda|mu|sum|mp)(?![a-z])|[<>°]|\\;|\||[+]\d$", tex):
                 continue
             plain = [value(p) for p in re.split(r"=|\\approx", tex) if p.strip() and not letters(p)]
             room = 0.501 * 10 ** -len(re.search(r"(?:\.(\d+))?\s*$", tex)[1] or "") if "approx" in tex else 1e-9
             assert all(abs(a - b) < room if not isinstance(a, tuple) else a == b for a, b in itertools.pairwise(plain)), f"{path.stem}: {tex}"
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
+def test_every_practice_answer_is_right(path):
+    check_answers(path, TRUE[int(path.name[:2])])
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
+def test_every_example_is_right(path):
+    check_examples(path, SAID.get(int(path.name[:2]), ()))
 
 
 def test_the_checks_can_fail():

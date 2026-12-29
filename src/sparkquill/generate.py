@@ -84,6 +84,7 @@ TOPICS = (
     Topic("series", "Endless series", "Endless sums, tests for convergence, power series, Taylor polynomials, errors, and e with an imaginary exponent.", "math"),
     Topic("differential-equations", "Endless differential equations", "Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.", "math"),
     Topic("surfaces-and-slopes", "Endless surfaces and slopes", "Functions of two letters: cuts and level curves, partial derivatives, tangent planes, the gradient, slopes in every direction, and the chain rule.", "math"),
+    Topic("peaks-and-valleys", "Endless peaks and valleys", "Level places and what they are, the best line, the closest point, the best value in a region and on a curve, Lagrange multipliers, and gradient descent.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -11584,6 +11585,390 @@ def _srf_step(rng: Rng) -> Made:
                   f"The gradient is {_f(f'({2 * a * p}, {2 * b * q})')}, so the step is {_f(f'({-u}, {-v})')}.")
 
 
+LAMBDA = f"{chr(92)}lambda"
+XYZ = "xyz"
+SQUARED, X_ = "u^2", "x"
+#: Three whole numbers and the length of their arrow.
+TRIOS = ((1, 2, 2, 3), (2, 3, 6, 7), (1, 4, 8, 9), (4, 4, 7, 9), (2, 6, 9, 11), (2, 1, 2, 3), (6, 2, 3, 7), (8, 1, 4, 9))
+PLACES = ("A peak", "A valley", "A pass", "The test can't tell")
+
+
+def _pks_verdict(d: int, first: int) -> int:
+    """Which of the PLACES it is."""
+    return 3 if d == 0 else 2 if d < 0 else 1 if first > 0 else 0
+
+
+def _kind_is(ask: str, right: int, why: str) -> Made:
+    return {"prompt": ask, "right": PLACES[right], "wrong": [p for i, p in enumerate(PLACES) if i != right], "why": why}
+
+
+def _quadratic_at(a: int, b: int, c: int, p: int, q: int, height: int = 0) -> str:
+    """``ax^2 + bxy + cy^2`` and more, so that it's level at (p, q). ``height`` is the number at the end."""
+    return _of_two((a, 2, 0), (b, 1, 1), (c, 0, 2), (-2 * a * p - b * q, 1, 0), (-b * p - 2 * c * q, 0, 1), (height, 0, 0))
+
+
+def _pks_coupled(rng: Rng) -> Made:
+    a, b, c, p, q = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    if p == q or 4 * a * c == b * b:
+        return _pks_coupled(rng)
+    u, v = -2 * a * p - b * q, -b * p - 2 * c * q
+    return _point(f"Where's the critical point of {_f(_quadratic_at(a, b, c, p, q))}?", (p, q), _without([(q, p), (-p, -q), (p, -q), (u, v)], (p, q)),
+                  f"{_f(f'{_of_two((2 * a, 1, 0), (b, 0, 1), (u, 0, 0))} = 0')} and {_f(f'{_of_two((b, 1, 0), (2 * c, 0, 1), (v, 0, 0))} = 0')}")
+
+
+def _pks_product(rng: Rng) -> Made:
+    a, b, k = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(1, 5)
+    if a == b:
+        return _pks_product(rng)
+    return _point(f"Where's the critical point of {_f(_of_two((k, 1, 1), (k * a, 1, 0), (k * b, 0, 1)))}?", (-b, -a), _without([(-a, -b), (a, b), (b, a), (0, 0)], (-b, -a)),
+                  f"{_f(f'f_x = {_of_two((k, 0, 1), (k * a, 0, 0))}')} and {_f(f'f_y = {_of_two((k, 1, 0), (k * b, 0, 0))}')}")
+
+
+def _pks_cubes(rng: Rng) -> Made:
+    k, s = rng.int(1, 12), rng.pick((1, -1))
+    p = s * k
+    return _point(f"{_f(_of_two((1, 3, 0), (1, 0, 3), (-3 * p, 1, 1)))} has two critical points. One of them is the origin. Where's the other one?", (p, p), _without([(-p, -p), (3 * p, 3 * p), (p, -p), (p * p, p * p)], (p, p)),
+                  f"{_f(f'x^2 = {_lead(p)}y')} and {_f(f'y^2 = {_lead(p)}x')}. Both letters have to be the same.")
+
+
+def _pks_count(rng: Rng) -> Made:
+    parts = []
+    for letter in "xy":
+        kind, a, s = rng.int(0, 3), rng.int(1, 5), rng.pick((1, -1))
+        size = {0: 2, 1: 2, 2: 1, 3: 3}[kind]
+        terms = {0: ((s, 3), (-3 * s * a * a, 1)), 1: ((s, 3), (-3 * s * a, 2)), 2: ((s * a, 2), (2 * s * a * a, 1)), 3: ((s, 4), (-2 * s * a * a, 2))}[kind]
+        parts.append((size, [(k, n, 0) if letter == "x" else (k, 0, n) for k, n in terms]))
+    (m, first), (n, last) = parts
+    right = m * n
+    return _length(f"How many critical points does {_f(_of_two(*first, *last))} have?", right, _without([m + n, m, n, right + 1, right + 2], right), f"{_f('f_x = 0')} has {m} solution{'s' if m > 1 else ''} and {_f('f_y = 0')} has {n}. Each {_f('x')} goes with each {_f(Y)}.")
+
+
+def _pks_height(rng: Rng) -> Made:
+    a, b, p, q, c = rng.int(1, 3), rng.int(1, 3), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), rng.int(-9, 20)
+    s = rng.pick((1, -1))
+    drop = s * (a * p * p + b * q * q)
+    return _signed_is(f"How high is {_f(_quadratic_at(s * a, 0, s * b, p, q, c))} at its critical point?", c - drop, [c, c + drop, -drop, c - drop - 1], f"It's level at {_f(f'({p}, {q})')}. Put this point in.")
+
+
+def _pks_three(rng: Rng) -> Made:
+    p, q, r = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6)
+    if len({p, q, r}) == 1:
+        return _pks_three(rng)
+    rule = _of_two((1, 2, 0, 0), (1, 0, 2, 0), (1, 0, 0, 2), (-2 * p, 1, 0, 0), (-2 * q, 0, 1, 0), (-2 * r, 0, 0, 1), letters="xyz")
+    return _vector(f"Where's the critical point of {_f(rule)}?", [p, q, r], _without_rows([[-p, -q, -r], [2 * p, 2 * q, 2 * r], [r, q, p], [q, p, r]], [p, q, r]), "Three letters, three slopes, and each of them has to be 0.")
+
+
+def _pks_number(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    right = a * b - c * c
+    given = _said(f"f_{{xx}} = {a}", f"f_{{yy}} = {b}", f"f_{{xy}} = {c}")
+    return _signed_is(f"At a critical point, {_f(given)}. How large is {_f('D')}?", right, [a * b + c * c, a * b - c, a * b - 2 * c, c * c - a * b, a + b - c], f"{_f(f'{_signed(a)} {DOT} {_signed(b)} - {_signed(c)}^2')}")
+
+
+def _pks_verdict_of(rng: Rng) -> Made:
+    want, m, n = rng.int(0, 3), rng.int(1, 4), rng.int(1, 4)
+    s, c = rng.pick((1, -1)), rng.int(1, 9)
+    if want == 3:
+        a, b, c = s * m * m, s * n * n, m * n * rng.pick((1, -1))
+    elif want == 2:
+        a, b = s * m, rng.pick((1, -1)) * n
+        c += 4
+    else:
+        c = rng.int(-3, 3)
+        a, b = (m + 3) * (1 if want else -1), (n + 3) * (1 if want else -1)
+    d = a * b - c * c
+    given = _said(f"f_{{xx}} = {a}", f"f_{{yy}} = {b}", f"f_{{xy}} = {c}")
+    bend = f" and {_f(f'f_{{xx}} = {a}')}" if want < 2 else ""
+    why = ("It bends the same way in every direction: down.", "It bends the same way in every direction: up.", "It goes up in some directions and down in others.", "Look at the values around the point instead.")[want]
+    return _kind_is(f"At a critical point, {_f(given)}. What is it?", _pks_verdict(d, a), f"{_f(f'D = {d}')}{bend}. {why}")
+
+
+def _pks_quadratic(rng: Rng) -> Made:
+    a, c, b = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(-9, 9)
+    d = 4 * a * c - b * b
+    if d == 0:
+        return _pks_quadratic(rng)
+    return _kind_is(f"What's at the origin of {_f(f'z = {_of_two((a, 2, 0), (b, 1, 1), (c, 0, 2))}')}?", _pks_verdict(d, a), f"{_f(f'D = {_signed(2 * a)} {DOT} {_signed(2 * c)} - {_signed(b)}^2 = {d}')}" + (f", and {_f(f'f_{{xx}} = {2 * a}')}." if d > 0 else "."))
+
+
+def _pks_which(rng: Rng) -> Made:
+    a, b, top = rng.int(1, 6), rng.int(1, 6), rng.int(0, 1)
+    if a == b:
+        return _pks_which(rng)
+    s = -1 if top else 1
+    return _point(f"{_f(_of_two((1, 3, 0), (1, 0, 3), (-3 * a * a, 1, 0), (-3 * b * b, 0, 1)))} has four critical points. Which one is the {'peak' if top else 'valley'}?", (s * a, s * b), [(-s * a, -s * b), (a, -b), (-a, b)],
+                  f"{_f('f_{xx} = 6x')} and {_f('f_{yy} = 6y')} both have to be {'below' if top else 'above'} 0.")
+
+
+def _pks_spot(rng: Rng) -> Made:
+    a, b, c, p, q = _nonzero(rng, -3, 3), _nonzero(rng, -5, 5), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    right = 12 * a * p * c - b * b
+    return _signed_is(f"{_rule_of_two((a, 3, 0), (b, 1, 1), (c, 0, 2))}. How large is {_f('D')} at {_f(f'({p}, {q})')}?", right, [12 * a * p * c + b * b, 6 * a * p + 2 * c - b * b, 12 * a * p * c - b, 12 * a * q * c - b * b, 6 * a * p * c - b * b],
+                      f"{_f(f'f_{{xx}} = {6 * a}x')}, {_f(f'f_{{yy}} = {2 * c}')} and {_f(f'f_{{xy}} = {b}')}.")
+
+
+def _pks_border(rng: Rng) -> Made:
+    m, n = rng.int(1, 7), rng.int(1, 7)
+    right = 2 * m * n
+    return _length(f"{_f(f'z = {_of_two((m * m, 2, 0))} + kxy{_tail(n * n, Y)}^2')} has a valley at the origin for small {_f('k')}. At which positive {_f('k')} does that end?", right, _without([m * n, m + n, m * m * n * n, m * m + n * n], right),
+                   f"There, {_f(f'D = {2 * m * m} {DOT} {2 * n * n} - k^2')} is 0.")
+
+
+def _pks_diagonal(rng: Rng) -> Made:
+    a, c, b, m = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -9, 9), _nonzero(rng, -3, 3)
+    size = a + b * m + c * m * m
+    if size == 0:
+        return _pks_diagonal(rng)
+    show = lambda k: _of_two((k, 2, 0))  # noqa: E731
+    others = _without([a - b * m + c * m * m, a + b * m + c * m, a + b + c, a + c, 2 * size, -size, size + 1, 3 * size], size)
+    return _formula_is(f"You walk through the origin along the line {_f(f'y = {_lead(m)}x')}. What does {_f(f'z = {_of_two((a, 2, 0), (b, 1, 1), (c, 0, 2))}')} look like on this way?", f"z = {show(size)}", [f"z = {show(k)}" for k in others if k],
+                       f"Put in {_f(f'{_lead(m)}x')} for {_f(Y)}. So it goes {'up' if size > 0 else 'down'} on this line.")
+
+
+def _pks_leftover(rng: Rng) -> Made:
+    b, c = _nonzero(rng, -7, 7), rng.int(-9, 60)
+    right = c - b * b
+    if c == 0 or right == 0:
+        return _pks_leftover(rng)
+    square = f"(x{_tail(b, Y)})^2"
+    return _signed_is(f"{_f(f'{_of_two((1, 2, 0), (2 * b, 1, 1), (c, 0, 2))} = {square} + ky^2')}. Which number is {_f('k')}?", right, [c, c + b * b, c - 2 * b, -b * b, c - 4 * b * b], f"The square has {_f(_of_two((b * b, 0, 2)))} in it already. What's missing is {_f(f'{c} - {b * b}')}.")
+
+
+def _pks_lowest(rng: Rng) -> Made:
+    b, q, c, down = _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), rng.int(-9, 9), rng.int(0, 1)
+    s = -1 if down else 1
+    whole = _of_two((s, 2, 0), (s * 2 * b, 1, 1), (s * (b * b + 1), 0, 2), (-2 * s * q, 0, 1), (c + s * q * q, 0, 0))
+    first, last = f"(x{_tail(b, Y)})^2", f"(y{_tail(-q, str())})^2"
+    return _signed_is(f"What's the {'highest' if down else 'lowest'} value of {_f(whole)}?", c, [c + s * q * q, c - s * q * q, -s * q * q, q], f"With squares, it's {_f(f'-{first} - {last}{_tail(c, str())}' if down else f'{first} + {last}{_tail(c, str())}')}.")
+
+
+def _pks_zeros(rng: Rng) -> Made:
+    b, q, k, c = _nonzero(rng, -5, 5), _nonzero(rng, -6, 6), rng.int(1, 5), rng.int(1, 20)
+    p = -b * q
+    if p == q:
+        return _pks_zeros(rng)
+    return _point(f"Where's the lowest point of {_f(f'(x{_tail(b, Y)})^2 + {_in_front(k)}(y{_tail(-q, str())})^2 + {c}')}?", (p, q), _without([(-p, q), (q, p), (0, q), (-p, -q), (-b, q)], (p, q)), f"Both squares have to be 0. First {_f(f'y = {q}')}, and then {_f(f'x = {_lead(-b)}y')}.")
+
+
+def _pks_standin(rng: Rng) -> Made:
+    h, u, v, a, b, c = _nonzero(rng, -9, 9), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -4, 4)
+    show = lambda p, q, r: _of_two((h, 0, 0), (u, 1, 0), (v, 0, 1), (p, 2, 0), (q, 1, 1), (r, 0, 2))  # noqa: E731
+    slopes, bends = _said(f"f = {h}", f"f_x = {u}", f"f_y = {v}"), _said(f"f_{{xx}} = {2 * a}", f"f_{{xy}} = {b}", f"f_{{yy}} = {2 * c}")
+    return _formula_is(f"At the origin, {_f(slopes)}, and {_f(bends)}. What's the stand-in of second degree?", show(a, b, c), [show(2 * a, b, 2 * c), show(2 * a, 2 * b, 2 * c), show(a, 2 * b, c), show(c, b, a), show(a, -b, c)],
+                       "Half of the pure second derivatives goes with the squares. The mixed one counts in full.")
+
+
+def _pks_exponential(rng: Rng) -> Made:
+    a, b, which = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(0, 2)
+    n, d = ((a * a, 2), (a * b, 1), (b * b, 2))[which]
+    part = ("x^2", "xy", "y^2")[which]
+    power = f"e^{{{_of_two((a, 1, 0), (b, 0, 1))}}}"
+    return _part_is(f"Which number stands in front of {_f(part)} in the stand-in of second degree for {_f(power)} at the origin?", n, d, [(n, 3 - d), (-n, d), (a + b, 1), (a, 1), (2 * n, d)],
+                    f"{_f('e^u')} is about {_f(f'1 + u + {_tall(SQUARED, 2)}')}, with {_f(f'u = {_of_two((a, 1, 0), (b, 0, 1))}')}.")
+
+
+def _pks_mean(rng: Rng) -> Made:
+    m, i, j = rng.int(3, 20), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+    a, b, c = m + i, m + j, m - i - j
+    if len({a, b, c}) < 3:
+        return _pks_mean(rng)
+    squares = " + ".join(f"(c{_tail(-v, str())})^2" if v else "c^2" for v in (a, b, c))
+    middle = sorted((a, b, c))[1]
+    return _signed_is(f"Which number {_f('c')} makes {_f(squares)} as small as possible?", m, [middle, a + b + c, min(a, b, c), max(a, b, c)], f"It's the mean: {_f(_tall(f'{a}{_tail(b, str())}{_tail(c, str())}', 3))}.")
+
+
+def _pks_origin(rng: Rng) -> Made:
+    p, q, a, b = rng.int(1, 4), rng.int(1, 4), rng.int(1, 12), rng.int(1, 12)
+    if p == q or a * q == b * p:
+        return _pks_origin(rng)
+    top, bottom = p * a + q * b, p * p + q * q
+    return _part_is(f"The line {_f('y = mx')} should fit the points {_f(f'({p}, {a})')} and {_f(f'({q}, {b})')} as well as possible. Which {_f('m')} has the smallest sum of squares?", top, bottom, [(a + b, p + q), (b - a, q - p), (p * b + q * a, bottom), (bottom, top)],
+                    f"{_f(_tall(f'{p} {DOT} {a} + {q} {DOT} {b}', f'{p}^2 + {q}^2'))}: the sum of {_f('xy')}, divided by the sum of {_f('x^2')}.")
+
+
+def _pks_line(rng: Rng) -> Made:
+    m, b, e = _nonzero(rng, -5, 5), rng.int(-5, 9), _nonzero(rng, -3, 3)
+    ys, ask_slope = [b + e, m + b - 2 * e, 2 * m + b + e], rng.int(0, 1)
+    points = f"{_f(f'(0, {ys[0]})')}, {_f(f'(1, {ys[1]})')} and {_f(f'(2, {ys[2]})')}"
+    n = sum(ys)
+    right = m if ask_slope else b
+    return _signed_is(f"Which {_f('m' if ask_slope else 'b')} does the line {_f('y = mx + b')} have that fits {points} best?", right, [ys[1] - ys[0], ys[0], ys[2] - ys[1], b if ask_slope else m, ys[2] - ys[0], right + 1],
+                      f"{_f(f'5m + 3b = {ys[1] + 2 * ys[2]}')} and {_f(f'3m + 3b = {n}')}")
+
+
+def _pks_plane(rng: Rng) -> Made:
+    a, b, c, t = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), rng.int(1, 4)
+    n = a * a + b * b + c * c
+    right = [a * t, b * t, c * t]
+    wrong = [[a * (t + 1), b * (t + 1), c * (t + 1)], [-v for v in right], [c * t, b * t, a * t], [a * t, b * t, -c * t], [n * t, 0, 0]]
+    return _vector(f"Which point of the plane {_f(f'{_of_two((a, 1, 0, 0), (b, 0, 1, 0), (c, 0, 0, 1), letters=XYZ)} = {n * t}')} is closest to the origin?", right, _without_rows(wrong, right), f"Walk along {_f(_places((a, b, c)))}, straight into the plane. After {t} step{'s' if t > 1 else ''}, you're there.")
+
+
+def _pks_far(rng: Rng) -> Made:
+    a, b, c, n = rng.pick(TRIOS)
+    a, b, c, t = a * rng.pick((1, -1)), b * rng.pick((1, -1)), c * rng.pick((1, -1)), rng.int(2, 12)
+    return _length(f"How far is the plane {_f(f'{_of_two((a, 1, 0, 0), (b, 0, 1, 0), (c, 0, 0, 1), letters=XYZ)} = {n * t}')} from the origin?", t, _without([n * t, n, n * n, t * t], t), f"The arrow {_f(_places((a, b, c)))} is {n} long, so divide {n * t} by {n}.")
+
+
+def _pks_houses(rng: Rng) -> Made:
+    p, q, i, j, k, m = rng.int(1, 9), rng.int(1, 9), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    if p == q:
+        return _pks_houses(rng)
+    a, b, c = (p + i, q + k), (p + j, q + m), (p - i - j, q - k - m)
+    if len({a, b, c}) < 3:
+        return _pks_houses(rng)
+    where = f"{_f(_places(a))}, {_f(_places(b))} and {_f(_places(c))}"
+    return _point(f"Where's the sum of the squares of the distances to {where} as small as possible?", (p, q), _without([(q, p), (3 * p, 3 * q), a, b], (p, q)), "Take the mean of the x's and the mean of the y's.")
+
+
+def _pks_share(rng: Rng) -> Made:
+    n = rng.int(2, 20)
+    return _length(f"Three positive numbers have the sum {3 * n}. How large can their product be?", n ** 3, _without([3 * n, n * n, 3 * n * n, 9 * n], n ** 3), f"All three are {n}: {_f(f'{n}^3')}.")
+
+
+def _pks_box(rng: Rng) -> Made:
+    h, ask = rng.int(1, 9), rng.int(0, 2)
+    side, volume, area = 2 * h, 4 * h ** 3, 12 * h * h
+    what = ("How long is a side of the bottom, in dm?", "How high is it, in dm?", "How much material does it need, in dm²?")[ask]
+    right = (side, h, area)[ask]
+    return _length(f"An open box should hold {volume} dm³ with as little material as possible. {what}", right, _without([side, h, area, 4 * h, 6 * h * h, 4 * h * h], right)[:4], f"The best box is {side} by {side}, and {h} high. That's half as high as it's wide.")
+
+
+def _pks_profit(rng: Rng) -> Made:
+    p, q, a, b = rng.int(1, 9), rng.int(1, 9), rng.int(1, 3), rng.int(1, 3)
+    right = a * p * p + b * q * q
+    if p == q:
+        return _pks_profit(rng)
+    return _length(f"A shop makes the profit {_f(f'P = {_of_two((2 * a * p, 1, 0), (2 * b * q, 0, 1), (-a, 2, 0), (-b, 0, 2))}')}. How large can it get?", right, _without([p + q, 2 * right, p * p + q * q, a * p + b * q], right), f"Both slopes are 0 at {_f(f'({p}, {q})')}.")
+
+
+def _pks_corner(rng: Rng) -> Made:
+    a, b, c, m, n, low = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(-9, 9), rng.int(1, 8), rng.int(1, 8), rng.int(0, 1)
+    corners = [(0, 0), (m, 0), (0, n), (m, n)]
+    values = [a * x + b * y + c for x, y in corners]
+    right = min(values) if low else max(values)
+    x, y = corners[values.index(right)]
+    return _signed_is(f"What's the {'smallest' if low else 'largest'} value of {_f(_of_two((a, 1, 0), (b, 0, 1), (c, 0, 0)))} in the rectangle from {_f('(0, 0)')} to {_f(f'({m}, {n})')}?", right, [*values, max(values) if low else min(values)],
+                      f"A plane has it at a corner. Here it's {_f(f'({x}, {y})')}.")
+
+
+def _pks_outside(rng: Rng) -> Made:
+    s, i, j, k = rng.int(2, 6), rng.int(1, 6), rng.int(-6, 6), rng.int(0, 1)
+    p, q = s + i, j if j < 0 else rng.int(0, s)
+    if k:
+        p, q = q, p
+    near = lambda v: min(max(v, 0), s)  # noqa: E731
+    x, y = near(p), near(q)
+    right = (p - x) ** 2 + (q - y) ** 2
+    square = lambda name, v: f"(x{_tail(-v, str())})^2".replace("x", name) if v else f"{name}^2"  # noqa: E731
+    return _length(f"What's the smallest value of {_f(f'{square(X_, p)} + {square(Y, q)}')} in the square from {_f('(0, 0)')} to {_f(f'({s}, {s})')}?", right, _without([0, i, p * p + q * q, right + 1, s * s], right), f"The level place {_f(f'({p}, {q})')} is outside. The closest point of the square is {_f(f'({x}, {y})')}.")
+
+
+def _pks_dot(rng: Rng) -> Made:
+    a, b, c = _triple(rng, 30)
+    a, b, r, low = a * rng.pick((1, -1)), b * rng.pick((1, -1)), rng.int(1, 6), rng.int(0, 1)
+    right = -c * r if low else c * r
+    return _signed_is(f"What's the {'smallest' if low else 'largest'} value of {_f(_of_two((a, 1, 0), (b, 0, 1)))} on the circle {_f(f'x^2 + y^2 = {r * r}')}?", right, [-right, (abs(a) + abs(b)) * r, c, c * r * r, a + b],
+                      f"{_f(f'({a}, {b})')} is {c} long, and the radius is {r}. {'The smallest value is where both arrows point in opposite directions' if low else 'The largest value is where both arrows point in the same direction'}.")
+
+
+def _pks_circle(rng: Rng) -> Made:
+    c, k = rng.int(1, 40), rng.int(1, 4)
+    right = k * c
+    return _length(f"What's the largest value of {_f(f'{_in_front(k)}xy')} on the circle {_f(f'x^2 + y^2 = {2 * c}')}?", right, _without([2 * k * c, 2 * c, k * c * c, 4 * k * c], right), f"There, {_f('x = y')}, so {_f('xy')} is half of {2 * c}.")
+
+
+def _pks_rim(rng: Rng) -> Made:
+    a, r, by_x = _nonzero(rng, -5, 5), rng.int(2, 9), rng.int(0, 1)
+    right = r * r + 2 * abs(a) * r
+    rule = _of_two((1, 2, 0), (1, 0, 2), (2 * a, by_x, 1 - by_x))
+    end = (r if a > 0 else -r) if by_x else 0, 0 if by_x else (r if a > 0 else -r)
+    return _signed_is(f"What's the largest value of {_f(rule)} in the disk {_f(f'x^2 + y^2 {chr(92)}le {r * r}')}?", right, [r * r - 2 * abs(a) * r, r * r, -a * a, r * r + abs(a) * r, 2 * r * r], f"It's at the edge, at {_f(f'({end[0]}, {end[1]})')}: {_f(f'{r * r} + {2 * abs(a) * r}')}. The level place inside is a valley.")
+
+
+def _pks_rope(rng: Rng) -> Made:
+    a, b, m = rng.int(1, 5), rng.int(1, 5), rng.int(1, 6)
+    x, y, c = b * m, a * m, 2 * a * b * m
+    right = x * y
+    return _length(f"What's the largest value of {_f('xy')} with {_f(f'{_of_two((a, 1, 0), (b, 0, 1))} = {c}')}?", right, _without([c, c * c, 2 * right, x + y, right + 1], right), f"{_f(f'y = {_lead(a)}{LAMBDA}')} and {_f(f'x = {_lead(b)}{LAMBDA}')} give {_f(f'({x}, {y})')}.")
+
+
+def _pks_nearest(rng: Rng) -> Made:
+    a, b, m = rng.int(1, 5), rng.int(1, 5), _nonzero(rng, -4, 4)
+    if a == b or math.gcd(a, b) > 1:
+        return _pks_nearest(rng)
+    x, y = b * m, a * m
+    return _point(f"At which point of the line {_f(f'x + y = {x + y}')} is {_f(_of_two((a, 2, 0), (b, 0, 2)))} as small as possible?", (x, y), _without([(y, x), (-x, -y), (x + y, 0), (0, x + y)], (x, y)), f"{_f(f'{2 * a}x = {LAMBDA}')} and {_f(f'{2 * b}y = {LAMBDA}')}, so {_f(f'{_in_front(a)}x = {_in_front(b)}y')}.")
+
+
+def _pks_touch(rng: Rng) -> Made:
+    a, b, t = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(1, 4)
+    if abs(a) == abs(b):
+        return _pks_touch(rng)
+    return _point(f"Where on the circle {_f(f'x^2 + y^2 = {(a * a + b * b) * t * t}')} does {_f(_of_two((a, 1, 0), (b, 0, 1)))} have its largest value?", (a * t, b * t), _without([(-a * t, -b * t), (b * t, a * t), (a * t, -b * t), (t, t)], (a * t, b * t)),
+                  f"There, the point lies in the direction of {_f(f'({a}, {b})')}.")
+
+
+def _pks_price(rng: Rng) -> Made:
+    best, k, more = 10 * rng.int(4, 60), rng.int(2, 12), _nonzero(rng, -5, 5)
+    right = best + k * more
+    return _signed_is(f"The best value under a rule {_f('g = c')} is {best}, and {_f(f'{LAMBDA} = {k}')}. About how large do you expect it to be if {_f('c')} {'grows' if more > 0 else 'falls'} by {abs(more)}?", right, [best - k * more, best + more, best + k, best * k], f"{_f(LAMBDA)} is the change for each step of 1: {_f(f'{best}{_tail(k * more, str())}')}.")
+
+
+def _pks_lambda(rng: Rng) -> Made:
+    a, b, m = rng.int(1, 5), rng.int(1, 5), rng.int(2, 9)
+    c = 2 * a * b * m
+    return _length(f"{_f('xy')} should be as large as possible with {_f(f'{_of_two((a, 1, 0), (b, 0, 1))} = {c}')}. How large is the multiplier {_f(LAMBDA)}?", m, _without([a * m, b * m, a * b * m, c, 2 * m, a * b * m * m], m), f"{_f(f'y = {_lead(a)}{LAMBDA}')} and {_f(f'x = {_lead(b)}{LAMBDA}')}. In the rule, that's {_f(f'{2 * a * b}{LAMBDA} = {c}')}.")
+
+
+def _pks_sphere(rng: Rng) -> Made:
+    a, b, c, n = rng.pick(TRIOS)
+    a, b, c, r = a * rng.pick((1, -1)), b * rng.pick((1, -1)), c * rng.pick((1, -1)), rng.int(2, 9)
+    right = n * r
+    return _signed_is(f"What's the largest value of {_f(_of_two((a, 1, 0, 0), (b, 0, 1, 0), (c, 0, 0, 1), letters=XYZ))} on the sphere {_f(f'x^2 + y^2 + z^2 = {r * r}')}?", right, [a + b + c, n * r * r, n, (abs(a) + abs(b) + abs(c)) * r, n * n * r], f"The arrow {_f(_places((a, b, c)))} is {n} long, and the radius is {r}.")
+
+
+def _pks_equations(rng: Rng) -> Made:
+    n, m, ask = rng.int(3, 12), rng.int(1, 5), rng.int(0, 1)
+    if m >= n:
+        return _pks_equations(rng)
+    right = m if ask else n + m
+    what = "multipliers do you need" if ask else "equations does it give you in all"
+    return _length(f"You use Lagrange's way for a function of {n} letters with {m} rule{'s' if m > 1 else ''}. How many {what}?", right, _without([n, n + m, m, n * m, n - m], right), "One multiplier for each rule." if ask else "One equation for each letter, and the rules themselves.")
+
+
+def _pks_step(rng: Rng) -> Made:
+    a, b, p, q = rng.int(1, 9), rng.int(1, 9), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)
+    if a == b:
+        return _pks_step(rng)
+    x, y, right = 5 * p, 5 * q, (p * (5 - a), q * (5 - b))
+    return _point(f"You go down {_f(f'z = {_of_two((a, 2, 0), (b, 0, 2))}')} with gradient descent, with the step size 0.1. You're at {_f(f'({x}, {y})')}. Where are you after one step?", right, _without([(p * (5 + a), q * (5 + b)), (p * a, q * b), (4 * p, 4 * q), (-right[0], -right[1])], right),
+                  f"The gradient is {_f(f'({2 * a * x}, {2 * b * y})')}. Take a tenth of it away.")
+
+
+def _pks_factor(rng: Rng) -> Made:
+    a, s = rng.int(1, 14), rng.pick((1, 2))
+    right = 10 - 2 * a * s
+    if right == 0:
+        return _pks_factor(rng)
+    return _tenths_is(f"You go down {_f(f'z = {_in_front(a)}x^2')} with gradient descent, with the step size {_decimal(s, 1)}. By which number does each step multiply {_f('x')}?", right, [10 + 2 * a * s, 2 * a * s, 10 - a * s, -right], f"{_f(f'x - {_decimal(s, 1)} {DOT} {2 * a}x')}" + (". It's below 0, so you jump over the valley." if right < 0 else "."))
+
+
+def _pks_limit(rng: Rng) -> Made:
+    a, b = rng.int(1, 5), rng.int(6, 30)
+    return _part_is(f"You go down {_f(f'z = {_of_two((a, 2, 0), (b, 0, 2))}')} with gradient descent. At which step size does {_f(Y)} only jump from side to side, without getting closer to 0?", 1, b, [(1, a), (1, 2 * b), (2, b), (1, a + b)],
+                    f"Each step multiplies {_f(Y)} by {_f(f'1 - {2 * b}s')}. That has to be {_f('-1')}.")
+
+
+def _pks_halves(rng: Rng) -> Made:
+    k, n, a, b = rng.int(1, 9), rng.int(2, 5), rng.pick((1, -1)), rng.pick((1, -1))
+    m = rng.int(1, 9)
+    if k == m:
+        return _pks_halves(rng)
+    size, right = 2 ** n, (a * k, b * m)
+    return _point(f"You go down {_f('z = x^2 + y^2')} from {_f(f'({a * k * size}, {b * m * size})')} with gradient descent, with the step size 0.25. Where are you after {n} steps?", right, _without([(2 * a * k, 2 * b * m), (0, 0), (-a * k, -b * m), (4 * a * k, 4 * b * m)], right), "Each step cuts the way to the middle in half.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -12842,6 +13227,49 @@ KINDS: dict[str, Kind] = {
     "srf-curve": Kind("surfaces-and-slopes", "Paths and equations", "intermediate", _srf_curve),
     "srf-implicit": Kind("surfaces-and-slopes", "Paths and equations", "advanced", _srf_implicit),
     "srf-step": Kind("surfaces-and-slopes", "Paths and equations", "intermediate", _srf_step),
+    "pks-coupled": Kind("peaks-and-valleys", "Level places", "intermediate", _pks_coupled),
+    "pks-product": Kind("peaks-and-valleys", "Level places", "entry", _pks_product),
+    "pks-cubes": Kind("peaks-and-valleys", "Level places", "intermediate", _pks_cubes),
+    "pks-count": Kind("peaks-and-valleys", "Level places", "intermediate", _pks_count),
+    "pks-height": Kind("peaks-and-valleys", "Level places", "intermediate", _pks_height),
+    "pks-three": Kind("peaks-and-valleys", "Level places", "entry", _pks_three),
+    "pks-number": Kind("peaks-and-valleys", "Peak, valley or pass", "entry", _pks_number),
+    "pks-verdict-of": Kind("peaks-and-valleys", "Peak, valley or pass", "entry", _pks_verdict_of, typed=False),
+    "pks-quadratic": Kind("peaks-and-valleys", "Peak, valley or pass", "intermediate", _pks_quadratic, typed=False),
+    "pks-which": Kind("peaks-and-valleys", "Peak, valley or pass", "intermediate", _pks_which),
+    "pks-spot": Kind("peaks-and-valleys", "Peak, valley or pass", "intermediate", _pks_spot),
+    "pks-border": Kind("peaks-and-valleys", "Peak, valley or pass", "advanced", _pks_border),
+    "pks-diagonal": Kind("peaks-and-valleys", "Peak, valley or pass", "intermediate", _pks_diagonal),
+    "pks-leftover": Kind("peaks-and-valleys", "Squares and stand-ins", "intermediate", _pks_leftover),
+    "pks-lowest": Kind("peaks-and-valleys", "Squares and stand-ins", "intermediate", _pks_lowest),
+    "pks-zeros": Kind("peaks-and-valleys", "Squares and stand-ins", "entry", _pks_zeros),
+    "pks-standin": Kind("peaks-and-valleys", "Squares and stand-ins", "intermediate", _pks_standin),
+    "pks-exponential": Kind("peaks-and-valleys", "Squares and stand-ins", "intermediate", _pks_exponential),
+    "pks-mean": Kind("peaks-and-valleys", "Closest and best", "entry", _pks_mean),
+    "pks-origin": Kind("peaks-and-valleys", "Closest and best", "intermediate", _pks_origin),
+    "pks-line": Kind("peaks-and-valleys", "Closest and best", "advanced", _pks_line),
+    "pks-plane": Kind("peaks-and-valleys", "Closest and best", "intermediate", _pks_plane),
+    "pks-far": Kind("peaks-and-valleys", "Closest and best", "intermediate", _pks_far),
+    "pks-houses": Kind("peaks-and-valleys", "Closest and best", "entry", _pks_houses),
+    "pks-share": Kind("peaks-and-valleys", "Closest and best", "entry", _pks_share),
+    "pks-box": Kind("peaks-and-valleys", "Closest and best", "intermediate", _pks_box),
+    "pks-profit": Kind("peaks-and-valleys", "Closest and best", "intermediate", _pks_profit),
+    "pks-corner": Kind("peaks-and-valleys", "Regions and rules", "entry", _pks_corner),
+    "pks-outside": Kind("peaks-and-valleys", "Regions and rules", "intermediate", _pks_outside),
+    "pks-dot": Kind("peaks-and-valleys", "Regions and rules", "intermediate", _pks_dot),
+    "pks-circle": Kind("peaks-and-valleys", "Regions and rules", "intermediate", _pks_circle),
+    "pks-rim": Kind("peaks-and-valleys", "Regions and rules", "advanced", _pks_rim),
+    "pks-rope": Kind("peaks-and-valleys", "Regions and rules", "intermediate", _pks_rope),
+    "pks-nearest": Kind("peaks-and-valleys", "Regions and rules", "intermediate", _pks_nearest),
+    "pks-touch": Kind("peaks-and-valleys", "Regions and rules", "intermediate", _pks_touch),
+    "pks-price": Kind("peaks-and-valleys", "Regions and rules", "entry", _pks_price),
+    "pks-lambda": Kind("peaks-and-valleys", "Regions and rules", "advanced", _pks_lambda),
+    "pks-sphere": Kind("peaks-and-valleys", "Regions and rules", "advanced", _pks_sphere),
+    "pks-equations": Kind("peaks-and-valleys", "Regions and rules", "entry", _pks_equations),
+    "pks-step": Kind("peaks-and-valleys", "Small steps down", "entry", _pks_step),
+    "pks-factor": Kind("peaks-and-valleys", "Small steps down", "intermediate", _pks_factor),
+    "pks-limit": Kind("peaks-and-valleys", "Small steps down", "advanced", _pks_limit),
+    "pks-halves": Kind("peaks-and-valleys", "Small steps down", "intermediate", _pks_halves),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

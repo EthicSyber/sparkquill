@@ -1,0 +1,715 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "peaks-and-valleys",
+  "title": "Peaks and valleys",
+  "description": "Level places and what they are, the best line through points, the closest point, the best value in a region and on a curve, Lagrange multipliers, and gradient descent. You type every answer.",
+  "tags": [
+    "multivariable-calculus"
+  ],
+  "questions": [
+    {
+      "id": "lvl-plain",
+      "type": "command",
+      "prompt": "Where's the critical point of $`x^2 + y^2 - 10x + 4y`$? Write $`(x, y)`$.",
+      "accept": [
+        "(5, -2)"
+      ],
+      "match": "math",
+      "category": "Level places",
+      "difficulty": "entry",
+      "explanation": "$`2x - 10 = 0`$ and $`2y + 4 = 0`$"
+    },
+    {
+      "id": "lvl-mixed",
+      "type": "command",
+      "prompt": "Where's the critical point of $`x^2 + xy + 2y^2 - 7y`$? Write $`(x, y)`$.",
+      "accept": [
+        "(-1, 2)"
+      ],
+      "match": "math",
+      "category": "Level places",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + y = 0`$ and $`x + 4y = 7`$"
+    },
+    {
+      "id": "lvl-product",
+      "type": "command",
+      "prompt": "Where's the critical point of $`(x - 6)(y + 5)`$? Write $`(x, y)`$.",
+      "accept": [
+        "(6, -5)"
+      ],
+      "match": "math",
+      "category": "Level places",
+      "difficulty": "entry",
+      "explanation": "The slopes are $`y + 5`$ and $`x - 6`$."
+    },
+    {
+      "id": "lvl-count",
+      "type": "command",
+      "prompt": "How many critical points does $`x^3 - 27x + y^3 - 12y`$ have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Level places",
+      "difficulty": "intermediate",
+      "explanation": "$`x = \\pm 3`$ and $`y = \\pm 2`$, in every combination"
+    },
+    {
+      "id": "lvl-four",
+      "type": "command",
+      "prompt": "How many critical points does $`xy(4 - x - y)`$ have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Level places",
+      "difficulty": "advanced",
+      "explanation": "$`(0, 0)`$, $`(4, 0)`$, $`(0, 4)`$ and $`(\\frac{4}{3}, \\frac{4}{3})`$. Don't divide by x or y."
+    },
+    {
+      "id": "lvl-cubes",
+      "type": "command",
+      "prompt": "$`x^3 + y^3 - 6xy`$ has two critical points. One is the origin. Where's the other one? Write $`(x, y)`$.",
+      "accept": [
+        "(2, 2)"
+      ],
+      "match": "math",
+      "category": "Level places",
+      "difficulty": "intermediate",
+      "explanation": "$`y = \\frac{x^2}{2}`$ and $`x = \\frac{y^2}{2}`$"
+    },
+    {
+      "id": "lvl-three",
+      "type": "command",
+      "prompt": "Where's the critical point of $`x^2 + y^2 + z^2 - 2x - 6z`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(1, 0, 3)"
+      ],
+      "match": "math",
+      "category": "Level places",
+      "difficulty": "intermediate",
+      "explanation": "Three letters, three slopes, three equations."
+    },
+    {
+      "id": "knd-pass",
+      "type": "command",
+      "prompt": "What's at the origin of $`3x^2 - 2y^2`$? One word: peak, valley or pass.",
+      "accept": [
+        "pass",
+        "a pass",
+        "saddle",
+        "saddle point"
+      ],
+      "category": "Peak, valley or pass",
+      "difficulty": "entry",
+      "explanation": "Up along x, down along y."
+    },
+    {
+      "id": "knd-peak",
+      "type": "command",
+      "prompt": "What's at the origin of $`10 - x^2 - 5y^2`$? One word: peak, valley or pass.",
+      "accept": [
+        "peak",
+        "a peak",
+        "maximum"
+      ],
+      "category": "Peak, valley or pass",
+      "difficulty": "entry",
+      "explanation": "Both squares take something away."
+    },
+    {
+      "id": "knd-hidden",
+      "type": "command",
+      "prompt": "What's at the origin of $`x^2 + 5xy + y^2`$? One word: peak, valley or pass.",
+      "accept": [
+        "pass",
+        "a pass",
+        "saddle",
+        "saddle point"
+      ],
+      "category": "Peak, valley or pass",
+      "difficulty": "intermediate",
+      "explanation": "$`D = 2 \\cdot 2 - 5^2`$ is below 0. Along $`y = -x`$, it goes down."
+    },
+    {
+      "id": "knd-cubes",
+      "type": "command",
+      "prompt": "What's at the point $`(2, 2)`$ of $`x^3 + y^3 - 6xy`$? One word: peak, valley or pass.",
+      "accept": [
+        "valley",
+        "a valley",
+        "minimum"
+      ],
+      "category": "Peak, valley or pass",
+      "difficulty": "intermediate",
+      "explanation": "$`D = 12 \\cdot 12 - 36`$, and $`f_{xx} = 12`$."
+    },
+    {
+      "id": "knd-exp",
+      "type": "command",
+      "prompt": "What's at the origin of $`e^{-x^2 - y^2}`$? One word: peak, valley or pass.",
+      "accept": [
+        "peak",
+        "a peak",
+        "maximum"
+      ],
+      "category": "Peak, valley or pass",
+      "difficulty": "advanced",
+      "explanation": "The exponent is largest at the origin, where it's 0."
+    },
+    {
+      "id": "knd-d",
+      "type": "command",
+      "prompt": "At a critical point, $`f_{xx} = 4`$, $`f_{yy} = 5`$ and $`f_{xy} = 3`$. How large is $`D`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Peak, valley or pass",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 5 - 3^2`$"
+    },
+    {
+      "id": "knd-d-minus",
+      "type": "command",
+      "prompt": "At a critical point, $`f_{xx} = -1`$, $`f_{yy} = 6`$ and $`f_{xy} = 2`$. How large is $`D`$?",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Peak, valley or pass",
+      "difficulty": "entry",
+      "explanation": "$`-1 \\cdot 6 - 2^2`$. So it's a pass."
+    },
+    {
+      "id": "knd-d-point",
+      "type": "command",
+      "prompt": "$`f = x^3 + xy + y^2`$. How large is $`D`$ at $`(1, 2)`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Peak, valley or pass",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} = 6x`$, $`f_{yy} = 2`$ and $`f_{xy} = 1`$, so $`D = 12x - 1`$."
+    },
+    {
+      "id": "knd-border",
+      "type": "command",
+      "prompt": "$`x^2 + kxy + 4y^2`$ is a valley for small $`k`$. At which positive $`k`$ does that end?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Peak, valley or pass",
+      "difficulty": "advanced",
+      "explanation": "$`D = 2 \\cdot 8 - k^2`$"
+    },
+    {
+      "id": "sq-left",
+      "type": "command",
+      "prompt": "$`x^2 + 10xy + 30y^2 = (x + 5y)^2 + ky^2`$. What's $`k`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Squares and stand-ins",
+      "difficulty": "intermediate",
+      "explanation": "$`(x + 5y)^2`$ has $`25y^2`$ in it already."
+    },
+    {
+      "id": "sq-minus",
+      "type": "command",
+      "prompt": "$`x^2 - 6xy + 4y^2 = (x - 3y)^2 + ky^2`$. What's $`k`$?",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Squares and stand-ins",
+      "difficulty": "intermediate",
+      "explanation": "One square is added, one is taken away: a pass."
+    },
+    {
+      "id": "sq-lowest",
+      "type": "command",
+      "prompt": "What's the lowest value of $`(x + 2y)^2 + (y - 1)^2 + 7`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Squares and stand-ins",
+      "difficulty": "entry",
+      "explanation": "Both squares can be 0 at the same time."
+    },
+    {
+      "id": "sq-where",
+      "type": "command",
+      "prompt": "Where's the lowest point of $`(x + 2y)^2 + (y - 1)^2 + 7`$? Write $`(x, y)`$.",
+      "accept": [
+        "(-2, 1)"
+      ],
+      "match": "math",
+      "category": "Squares and stand-ins",
+      "difficulty": "intermediate",
+      "explanation": "First $`y = 1`$, then $`x = -2y`$."
+    },
+    {
+      "id": "std-cos",
+      "type": "command",
+      "prompt": "What's the stand-in of second degree for $`\\cos(x + y)`$ at the origin?",
+      "accept": [
+        "1 - (x + y)^2/2"
+      ],
+      "match": "math",
+      "category": "Squares and stand-ins",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos u`$ is about $`1 - \\frac{u^2}{2}`$."
+    },
+    {
+      "id": "std-exp",
+      "type": "command",
+      "prompt": "What's the stand-in of second degree for $`e^{x - y}`$ at the origin?",
+      "accept": [
+        "1 + (x - y) + (x - y)^2/2"
+      ],
+      "match": "math",
+      "category": "Squares and stand-ins",
+      "difficulty": "intermediate",
+      "explanation": "$`e^u`$ is about $`1 + u + \\frac{u^2}{2}`$."
+    },
+    {
+      "id": "std-value",
+      "type": "command",
+      "prompt": "At a point, $`f = 5`$, both slopes are 0, $`f_{xx} = 4`$, $`f_{xy} = 1`$ and $`f_{yy} = 2`$. What does the stand-in say one tenth further along x and along y?",
+      "accept": [
+        "5.04"
+      ],
+      "match": "math",
+      "category": "Squares and stand-ins",
+      "difficulty": "advanced",
+      "explanation": "$`5 + \\frac{1}{2} \\cdot 4 \\cdot 0.01 + 1 \\cdot 0.01 + \\frac{1}{2} \\cdot 2 \\cdot 0.01`$"
+    },
+    {
+      "id": "fit-sum-xy",
+      "type": "command",
+      "prompt": "The points are $`(0, 2)`$, $`(1, 3)`$ and $`(2, 7)`$. How large is $`\\sum xy`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "$`0 + 3 + 14`$"
+    },
+    {
+      "id": "fit-slope",
+      "type": "command",
+      "prompt": "Which slope does the line have that fits $`(0, 2)`$, $`(1, 3)`$ and $`(2, 7)`$ best?",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "$`5m + 3b = 17`$ and $`3m + 3b = 12`$"
+    },
+    {
+      "id": "fit-height",
+      "type": "command",
+      "prompt": "The line that fits $`(0, 2)`$, $`(1, 3)`$ and $`(2, 7)`$ best has the slope 2.5. Where does it cross the y-axis?",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "intermediate",
+      "explanation": "It goes through the point of the means, $`(1, 4)`$."
+    },
+    {
+      "id": "fit-mean",
+      "type": "command",
+      "prompt": "Which number $`c`$ makes $`(c - 1)^2 + (c - 5)^2 + (c - 9)^2`$ as small as possible?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "entry",
+      "explanation": "The mean of 1, 5 and 9."
+    },
+    {
+      "id": "fit-origin",
+      "type": "command",
+      "prompt": "The line $`y = mx`$ should fit $`(1, 3)`$ and $`(3, 5)`$ as well as possible. What's $`m`$?",
+      "accept": [
+        "9/5"
+      ],
+      "match": "math",
+      "category": "The best line",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{\\sum xy}{\\sum x^2} = \\frac{18}{10}`$"
+    },
+    {
+      "id": "cls-plane",
+      "type": "command",
+      "prompt": "Which point of the plane $`2x + y + 2z = 18`$ is closest to the origin?",
+      "accept": [
+        "(4, 2, 4)"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "intermediate",
+      "explanation": "Walk along $`(2, 1, 2)`$: $`9t = 18`$"
+    },
+    {
+      "id": "cls-far",
+      "type": "command",
+      "prompt": "How far is the plane $`2x + y + 2z = 18`$ from the origin?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "intermediate",
+      "explanation": "The closest point is $`(4, 2, 4)`$."
+    },
+    {
+      "id": "cls-line",
+      "type": "command",
+      "prompt": "Which point of the line $`x + 3y = 10`$ is closest to the origin?",
+      "accept": [
+        "(1, 3)"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "entry",
+      "explanation": "The shortest way is perpendicular to the line."
+    },
+    {
+      "id": "cls-surface",
+      "type": "command",
+      "prompt": "How far is the surface $`z^2 = xy + 16`$ from the origin?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "advanced",
+      "explanation": "$`d^2 = x^2 + xy + y^2 + 16`$ is smallest at $`x = y = 0`$."
+    },
+    {
+      "id": "cls-houses",
+      "type": "command",
+      "prompt": "Where's the sum of the squared distances to $`(1, 1)`$, $`(4, 7)`$ and $`(7, 1)`$ smallest?",
+      "accept": [
+        "(4, 3)"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "intermediate",
+      "explanation": "The mean of the x's and the mean of the y's."
+    },
+    {
+      "id": "bst-product",
+      "type": "command",
+      "prompt": "Three positive numbers have the sum 15. What's the largest product they can have?",
+      "accept": [
+        "125"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "entry",
+      "explanation": "All three are 5."
+    },
+    {
+      "id": "bst-box",
+      "type": "command",
+      "prompt": "An open box should hold 4 m³ with as little material as possible. How many m² does it need?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "intermediate",
+      "explanation": "The bottom is 2 by 2, and the height is 1: $`4 + 4 \\cdot 2`$"
+    },
+    {
+      "id": "bst-profit",
+      "type": "command",
+      "prompt": "What's the largest value of $`P = 12x + 8y - x^2 - 2y^2`$?",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Closest and best",
+      "difficulty": "intermediate",
+      "explanation": "At $`(6, 2)`$: $`36 + 8`$"
+    },
+    {
+      "id": "reg-plane",
+      "type": "command",
+      "prompt": "What's the largest value of $`3x - y + 2`$ in the rectangle from $`(0, 0)`$ to $`(4, 5)`$?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Regions and edges",
+      "difficulty": "entry",
+      "explanation": "At the corner $`(4, 0)`$."
+    },
+    {
+      "id": "reg-square",
+      "type": "command",
+      "prompt": "What's the smallest value of $`x^2 + y^2 - 2x - 8y`$ in the square from $`(0, 0)`$ to $`(3, 3)`$?",
+      "accept": [
+        "-16"
+      ],
+      "match": "math",
+      "category": "Regions and edges",
+      "difficulty": "intermediate",
+      "explanation": "The level place $`(1, 4)`$ is outside. On the upper edge, $`(1, 3)`$ is lowest: $`1 + 9 - 2 - 24`$"
+    },
+    {
+      "id": "reg-inside",
+      "type": "command",
+      "prompt": "What's the smallest value of $`x^2 - xy + y^2 - 3y`$ in the square from $`(0, 0)`$ to $`(4, 4)`$?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Regions and edges",
+      "difficulty": "intermediate",
+      "explanation": "At $`(1, 2)`$: $`1 - 2 + 4 - 6`$"
+    },
+    {
+      "id": "edg-dot",
+      "type": "command",
+      "prompt": "What's the largest value of $`8x + 15y`$ on the unit circle?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Regions and edges",
+      "difficulty": "entry",
+      "explanation": "The length of $`(8, 15)`$."
+    },
+    {
+      "id": "edg-product",
+      "type": "command",
+      "prompt": "What's the largest value of $`xy`$ on the circle $`x^2 + y^2 = 18`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Regions and edges",
+      "difficulty": "intermediate",
+      "explanation": "At $`(3, 3)`$: $`9 \\sin 2t`$ is at most 9."
+    },
+    {
+      "id": "edg-disk",
+      "type": "command",
+      "prompt": "What's the largest value of $`x^2 + y^2 + 4x`$ in the disk $`x^2 + y^2 \\le 9`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Regions and edges",
+      "difficulty": "advanced",
+      "explanation": "On the edge, it's $`9 + 12\\cos t`$."
+    },
+    {
+      "id": "lag-line",
+      "type": "command",
+      "prompt": "What's the largest value of $`xy`$ with $`x + y = 18`$?",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "entry",
+      "explanation": "$`y = \\lambda = x`$, so both are 9."
+    },
+    {
+      "id": "lag-close",
+      "type": "command",
+      "prompt": "At which point of the line $`x + y = 6`$ is $`x^2 + 2y^2`$ smallest?",
+      "accept": [
+        "(4, 2)"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "intermediate",
+      "explanation": "$`2x = \\lambda`$ and $`4y = \\lambda`$, so $`x = 2y`$."
+    },
+    {
+      "id": "lag-circle",
+      "type": "command",
+      "prompt": "What's the largest value of $`3x + y`$ on the circle $`x^2 + y^2 = 10`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "intermediate",
+      "explanation": "At $`(3, 1)`$."
+    },
+    {
+      "id": "lag-ellipse",
+      "type": "command",
+      "prompt": "What's the largest value of $`xy`$ on the ellipse $`9x^2 + y^2 = 18`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "advanced",
+      "explanation": "$`y = 18\\lambda x`$ and $`x = 2\\lambda y`$ give $`y^2 = 9x^2`$. At $`(1, 3)`$ it's 3."
+    },
+    {
+      "id": "lag-price",
+      "type": "command",
+      "prompt": "The largest $`xy`$ with $`x + y = c`$ is $`\\frac{c^2}{4}`$. How large is the multiplier $`\\lambda`$ at $`c = 30`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "intermediate",
+      "explanation": "The derivative, $`\\frac{c}{2}`$."
+    },
+    {
+      "id": "lag-worth",
+      "type": "command",
+      "prompt": "The best value is 120, and $`\\lambda = 2.5`$. About what do you expect if the limit grows by 4?",
+      "accept": [
+        "130"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "entry",
+      "explanation": "$`120 + 4 \\cdot 2.5`$"
+    },
+    {
+      "id": "lag-many",
+      "type": "command",
+      "prompt": "You have five letters and three rules. How many equations does Lagrange's way give you in all?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "entry",
+      "explanation": "One for each letter, and the three rules."
+    },
+    {
+      "id": "lag-sphere",
+      "type": "command",
+      "prompt": "What's the largest value of $`x + 2y + 2z`$ on the sphere $`x^2 + y^2 + z^2 = 36`$?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "advanced",
+      "explanation": "At $`(2, 4, 4)`$: $`2 + 8 + 8`$"
+    },
+    {
+      "id": "lag-two",
+      "type": "command",
+      "prompt": "What's the largest $`z`$ with $`x^2 + y^2 = 25`$ and $`z = 3x + 4y + 1`$?",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Lagrange multipliers",
+      "difficulty": "advanced",
+      "explanation": "At $`(3, 4)`$: $`9 + 16 + 1`$"
+    },
+    {
+      "id": "stp-one",
+      "type": "command",
+      "prompt": "$`f = x^2 + y^2`$. You're at $`(6, 8)`$ and take a step with the step size 0.25. Where are you?",
+      "accept": [
+        "(3, 4)"
+      ],
+      "match": "math",
+      "category": "Small steps down",
+      "difficulty": "entry",
+      "explanation": "The gradient is $`(12, 16)`$."
+    },
+    {
+      "id": "stp-narrow",
+      "type": "command",
+      "prompt": "$`f = x^2 + 10y^2`$. You're at $`(5, 1)`$ and take a step with the step size 0.1. Where are you?",
+      "accept": [
+        "(4, -1)"
+      ],
+      "match": "math",
+      "category": "Small steps down",
+      "difficulty": "intermediate",
+      "explanation": "The gradient is $`(10, 20)`$. In the direction of y, you jump over the valley."
+    },
+    {
+      "id": "stp-limit",
+      "type": "command",
+      "prompt": "$`f = x^2 + 10y^2`$. From which step size on doesn't $`y`$ get any closer to 0?",
+      "accept": [
+        "1/10"
+      ],
+      "match": "math",
+      "category": "Small steps down",
+      "difficulty": "advanced",
+      "explanation": "Each step multiplies y by $`1 - 20s`$, and that's $`-1`$ for $`s = 0.1`$."
+    },
+    {
+      "id": "stp-factor",
+      "type": "command",
+      "prompt": "$`f = 3x^2`$ with the step size 0.1. By which number is $`x`$ multiplied in each step?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Small steps down",
+      "difficulty": "intermediate",
+      "explanation": "$`x - 0.1 \\cdot 6x`$"
+    },
+    {
+      "id": "sil-mixed",
+      "type": "command",
+      "prompt": "At which positive $`k`$ is $`D = 0`$ for $`2x^2 + kxy + 2y^2`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "When the test is silent",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 4 - k^2 = 0`$"
+    },
+    {
+      "id": "sil-path",
+      "type": "command",
+      "prompt": "$`f = (y - x^2)(y - 5x^2)`$. What's $`f`$ on the curve $`y = 3x^2`$? Write it with x.",
+      "accept": [
+        "-4x^4"
+      ],
+      "match": "math",
+      "category": "When the test is silent",
+      "difficulty": "advanced",
+      "explanation": "$`2x^2 \\cdot (-2x^2)`$. So it goes down there."
+    },
+    {
+      "id": "sil-word",
+      "type": "command",
+      "prompt": "$`f = x^4 + y^6`$. $`D`$ is 0 at the origin. Is it a peak, a valley or neither? One word.",
+      "accept": [
+        "valley",
+        "a valley"
+      ],
+      "category": "When the test is silent",
+      "difficulty": "intermediate",
+      "explanation": "Even powers are never negative."
+    }
+  ]
+}

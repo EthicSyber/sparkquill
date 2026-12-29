@@ -37,7 +37,7 @@ const attempt = (make, ...classes) => {
 };
 
 /** The letters of a function in the order of its coordinates: x and y, x, y and z, or its own ones. */
-function namesOf(e, count = null) {
+export function namesOf(e, count = null) {
   const own = letters(e);
   for (const usual of [['x', 'y'], ['x', 'y', 'z']]) if ((count === null || count === usual.length) && own.every((n) => usual.includes(n))) return usual; // prettier-ignore
   if (count !== null && own.length !== count) {
@@ -48,12 +48,12 @@ function namesOf(e, count = null) {
   return own;
 }
 
-function numbers(p) {
+export function numbers(p) {
   if (p.some((v) => letters(v).length)) throw new MathDomainError('The point needs numbers, not letters.');
   return p;
 }
 
-function put(e, at) {
+export function put(e, at) {
   const v = simplify(subs(e, at));
   if (has(v, '#inf')) throw new MathDomainError(`There is no value at ${place(Object.values(at))}.`);
   return v;
