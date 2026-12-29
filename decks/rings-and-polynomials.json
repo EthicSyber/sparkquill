@@ -1,0 +1,773 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "rings-and-polynomials",
+  "title": "Rings and polynomials",
+  "description": "Clocks that add and multiply, whole numbers with i, polynomials over a clock, ideals, and new fields. You type every answer.",
+  "tags": [
+    "abstract-algebra"
+  ],
+  "questions": [
+    {
+      "id": "rap-plus",
+      "type": "command",
+      "prompt": "What's $`9 + 7`$ on the clock $`Z_{13}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "entry",
+      "explanation": "$`16 - 13 = 3`$"
+    },
+    {
+      "id": "rap-times",
+      "type": "command",
+      "prompt": "What's $`9 \\cdot 7`$ on the clock $`Z_{13}`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "entry",
+      "explanation": "$`63 = 4 \\cdot 13 + 11`$"
+    },
+    {
+      "id": "rap-minus",
+      "type": "command",
+      "prompt": "Which number from 0 to 16 is $`-6`$ on $`Z_{17}`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "entry",
+      "explanation": "$`6 + 11 = 17`$"
+    },
+    {
+      "id": "rap-zero-count",
+      "type": "command",
+      "prompt": "How many zero divisors does the clock $`Z_{18}`$ have?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "intermediate",
+      "explanation": "18 numbers, without 0 and without the 6 units."
+    },
+    {
+      "id": "rap-zero-partner",
+      "type": "command",
+      "prompt": "What's the smallest number above 0 that makes 0 with 10 on $`Z_{35}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "entry",
+      "explanation": "$`10 \\cdot 7 = 70 = 2 \\cdot 35`$"
+    },
+    {
+      "id": "rap-idem",
+      "type": "command",
+      "prompt": "On $`Z_{14}`$, two numbers above 1 are their own square. One is 7. What's the other one?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "intermediate",
+      "explanation": "$`64 = 4 \\cdot 14 + 8`$"
+    },
+    {
+      "id": "rap-nilpotent",
+      "type": "command",
+      "prompt": "How many numbers of the clock $`Z_{16}`$ have a power that's 0, with 0 itself?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "intermediate",
+      "explanation": "All even numbers."
+    },
+    {
+      "id": "rap-units",
+      "type": "command",
+      "prompt": "How many units does the ring $`Z_{30}`$ have?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "entry",
+      "explanation": "$`\\varphi(30) = 8`$"
+    },
+    {
+      "id": "rap-inverse",
+      "type": "command",
+      "prompt": "What's the inverse of 7 on the clock $`Z_{19}`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 11 = 77 = 4 \\cdot 19 + 1`$"
+    },
+    {
+      "id": "rap-linear",
+      "type": "command",
+      "prompt": "Solve $`4x + 3 = 1`$ on $`Z_{11}`$. Write a number from 0 to 10.",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Rings, zero divisors and units",
+      "difficulty": "intermediate",
+      "explanation": "$`4x = -2 = 9`$, and the inverse of 4 is 3: $`27`$ leaves 5."
+    },
+    {
+      "id": "rap-field",
+      "type": "command",
+      "prompt": "Is the clock $`Z_{57}`$ a field? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Rings, zero divisors and units",
+      "difficulty": "entry",
+      "explanation": "$`57 = 3 \\cdot 19`$"
+    },
+    {
+      "id": "rap-word",
+      "type": "command",
+      "prompt": "What do you call a commutative ring in which every member except 0 has an inverse, and 1 isn't 0? One word.",
+      "accept": [
+        "field",
+        "a field",
+        "fields"
+      ],
+      "category": "Rings, zero divisors and units",
+      "difficulty": "entry",
+      "explanation": "In a field, you can divide by everything except 0."
+    },
+    {
+      "id": "rgi-times",
+      "type": "command",
+      "prompt": "Multiply $`(3 + i)(2 - 5i)`$.",
+      "accept": [
+        "11 - 13i"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "entry",
+      "explanation": "$`6 - 15i + 2i - 5i^2 = 11 - 13i`$"
+    },
+    {
+      "id": "rgi-norm",
+      "type": "command",
+      "prompt": "What's the norm of $`7 - 2i`$?",
+      "accept": [
+        "53"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "entry",
+      "explanation": "$`49 + 4 = 53`$"
+    },
+    {
+      "id": "rgi-norm-product",
+      "type": "command",
+      "prompt": "$`z`$ has the norm 13, and $`w`$ has the norm 10. What's the norm of $`zw`$?",
+      "accept": [
+        "130"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "intermediate",
+      "explanation": "Norms multiply."
+    },
+    {
+      "id": "rgi-divide",
+      "type": "command",
+      "prompt": "Divide $`13 + i`$ by $`3 - 4i`$, exactly, in $`\\mathbb{Q}[i]`$. The result is a Gaussian integer divided by 5. Which one is it?",
+      "accept": [
+        "7 + 11i"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "intermediate",
+      "explanation": "$`(13 + i)(3 + 4i) = 35 + 55i`$, and dividing by 25 gives $`\\frac{7 + 11i}{5}`$."
+    },
+    {
+      "id": "rgi-quotient",
+      "type": "command",
+      "prompt": "Divide $`10 + 3i`$ by 4, and round both parts to the nearest whole number. The real part is exactly in the middle, so round it up.",
+      "accept": [
+        "3 + i"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{10}{4} = 2.5`$ goes up to 3, and $`\\frac{3}{4}`$ to 1."
+    },
+    {
+      "id": "rgi-rest",
+      "type": "command",
+      "prompt": "$`8 + 5i = 2(3 + 2i) + r`$. What's $`r`$?",
+      "accept": [
+        "2 + i"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "intermediate",
+      "explanation": "$`8 + 5i - 6 - 4i = 2 + i`$, with the norm 5, less than 13."
+    },
+    {
+      "id": "rgi-count",
+      "type": "command",
+      "prompt": "How many Gaussian integers have the norm 5?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pm 1 \\pm 2i`$ and $`\\pm 2 \\pm i`$."
+    },
+    {
+      "id": "rgi-stays",
+      "type": "command",
+      "prompt": "Does the prime number 31 stay prime in $`\\mathbb{Z}[i]`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Whole numbers with i",
+      "difficulty": "entry",
+      "explanation": "It leaves the rest 3 after dividing by 4."
+    },
+    {
+      "id": "rgi-squares",
+      "type": "command",
+      "prompt": "Is 63 a sum of two squares? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Whole numbers with i",
+      "difficulty": "intermediate",
+      "explanation": "$`63 = 3^2 \\cdot 7`$, and 7 is there once."
+    },
+    {
+      "id": "rgi-larger",
+      "type": "command",
+      "prompt": "$`73 = a^2 + b^2`$ with whole numbers above 0. What's the larger one of the two?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "intermediate",
+      "explanation": "$`64 + 9 = 73`$"
+    },
+    {
+      "id": "rgi-ways",
+      "type": "command",
+      "prompt": "In how many ways is 325 a sum of two squares, if the order doesn't matter?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "advanced",
+      "explanation": "$`1 + 324`$, $`36 + 289`$ and $`100 + 225`$. $`325 = 5^2 \\cdot 13`$."
+    },
+    {
+      "id": "rgi-pieces",
+      "type": "command",
+      "prompt": "How many prime factors does 50 have in $`\\mathbb{Z}[i]`$, with repetition and without units?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Whole numbers with i",
+      "difficulty": "advanced",
+      "explanation": "2 gives two, and each 5 gives two."
+    },
+    {
+      "id": "rpo-times",
+      "type": "command",
+      "prompt": "Multiply out $`(x + 4)(x + 5)`$ over $`Z_7`$, with numbers from 0 to 6.",
+      "accept": [
+        "x^2 + 2x + 6"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + 9x + 20`$"
+    },
+    {
+      "id": "rpo-dream",
+      "type": "command",
+      "prompt": "Write $`(x + 3)^5`$ over $`Z_5`$ without brackets, with numbers from 0 to 4.",
+      "accept": [
+        "x^5 + 3"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "entry",
+      "explanation": "$`3^5 = 243`$ leaves 3."
+    },
+    {
+      "id": "rpo-degree",
+      "type": "command",
+      "prompt": "What's the degree of $`(2x^3 + 1)(3x^2 + x)`$ over $`Z_6`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`6x^5`$ is 0, and $`2x^4`$ stays."
+    },
+    {
+      "id": "rpo-how-many",
+      "type": "command",
+      "prompt": "How many polynomials with a degree below 4 are there over $`Z_3`$, with 0?",
+      "accept": [
+        "81"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "intermediate",
+      "explanation": "4 numbers with 3 choices each."
+    },
+    {
+      "id": "rpo-rest",
+      "type": "command",
+      "prompt": "What's the rest of $`x^3 + 2x + 5`$ after dividing by $`x - 3`$ over $`Z_{11}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "entry",
+      "explanation": "$`27 + 6 + 5 = 38`$ leaves 5."
+    },
+    {
+      "id": "rpo-quotient",
+      "type": "command",
+      "prompt": "What's the quotient of $`x^2 + 1`$ and $`x + 2`$ over $`Z_5`$, with numbers from 0 to 4?",
+      "accept": [
+        "x + 3"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`(x + 2)(x + 3) = x^2 + 5x + 6`$, and 6 leaves 1."
+    },
+    {
+      "id": "rpo-zeros",
+      "type": "command",
+      "prompt": "How many zeros does $`x^3 - x`$ have on $`Z_6`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`x^3 - x`$ is always a multiple of 6. More zeros than the degree, because 6 isn't a prime."
+    },
+    {
+      "id": "rpo-field-zeros",
+      "type": "command",
+      "prompt": "How many zeros can a polynomial of degree 7 have at most over a field?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "entry",
+      "explanation": "Each zero gives a factor $`x - a`$."
+    },
+    {
+      "id": "rpo-generators",
+      "type": "command",
+      "prompt": "How many of the numbers from 1 to 18 make all others from 1 to 18 as their powers on $`Z_{19}`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "advanced",
+      "explanation": "$`\\varphi(18) = 6`$"
+    },
+    {
+      "id": "rpo-gcd",
+      "type": "command",
+      "prompt": "What's the monic greatest common divisor of $`x^2 - 9`$ and $`x^2 + 5x + 6`$ over $`\\mathbb{Q}`$?",
+      "accept": [
+        "x + 3"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`(x - 3)(x + 3)`$ and $`(x + 2)(x + 3)`$."
+    },
+    {
+      "id": "rpo-powers",
+      "type": "command",
+      "prompt": "What's the monic greatest common divisor of $`x^{12} - 1`$ and $`x^9 - 1`$ over $`\\mathbb{Q}`$?",
+      "accept": [
+        "x^3 - 1"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "advanced",
+      "explanation": "As with the exponents: 12 and 9 share 3."
+    },
+    {
+      "id": "rpo-derivative",
+      "type": "command",
+      "prompt": "What's the derivative of $`x^7 + 3x^2`$ over $`Z_7`$, with numbers from 0 to 6?",
+      "accept": [
+        "6x"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "entry",
+      "explanation": "$`7x^6`$ is 0."
+    },
+    {
+      "id": "rpo-double",
+      "type": "command",
+      "prompt": "Which zero of $`x^3 - 7x^2 + 16x - 12`$ comes twice?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Polynomials over a clock",
+      "difficulty": "intermediate",
+      "explanation": "$`(x - 2)^2(x - 3)`$"
+    },
+    {
+      "id": "rir-two",
+      "type": "command",
+      "prompt": "Is $`x^3 + x^2 + 1`$ irreducible over $`Z_2`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Irreducible polynomials",
+      "difficulty": "entry",
+      "explanation": "Its values at 0 and 1 are both 1, and the degree is 3."
+    },
+    {
+      "id": "rir-seven",
+      "type": "command",
+      "prompt": "Is $`x^2 + 5`$ irreducible over $`Z_7`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Irreducible polynomials",
+      "difficulty": "intermediate",
+      "explanation": "$`-5 = 2 = 3^2`$, so 3 is a zero."
+    },
+    {
+      "id": "rir-count",
+      "type": "command",
+      "prompt": "How many monic irreducible polynomials of degree 2 are there over $`Z_7`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Irreducible polynomials",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{49 - 7}{2} = 21`$"
+    },
+    {
+      "id": "rir-count-three",
+      "type": "command",
+      "prompt": "How many monic irreducible polynomials of degree 3 are there over $`Z_3`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Irreducible polynomials",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{27 - 3}{3} = 8`$"
+    },
+    {
+      "id": "rir-factor",
+      "type": "command",
+      "prompt": "$`x^3 + 2`$ splits over $`Z_5`$ as $`(x + 3) \\cdot g`$. What's $`g`$, with numbers from 0 to 4?",
+      "accept": [
+        "x^2 + 2x + 4"
+      ],
+      "match": "math",
+      "category": "Irreducible polynomials",
+      "difficulty": "intermediate",
+      "explanation": "$`2 = -3`$ is a zero: $`8 + 2 = 10`$."
+    },
+    {
+      "id": "rir-pieces",
+      "type": "command",
+      "prompt": "Into how many irreducible factors does $`x^6 + 1`$ split over $`Z_3`$, with repetition?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Irreducible polynomials",
+      "difficulty": "advanced",
+      "explanation": "$`x^6 + 1 = (x^2 + 1)^3`$"
+    },
+    {
+      "id": "rir-eisenstein",
+      "type": "command",
+      "prompt": "Is $`x^5 + 14x^2 - 21`$ irreducible over $`\\mathbb{Q}`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Irreducible polynomials",
+      "difficulty": "entry",
+      "explanation": "Eisenstein with 7."
+    },
+    {
+      "id": "rir-prime",
+      "type": "command",
+      "prompt": "For which prime does Eisenstein's test work with $`x^3 - 20x + 10x^2 + 45`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Irreducible polynomials",
+      "difficulty": "intermediate",
+      "explanation": "5 divides 10, 20 and 45, and 25 doesn't divide 45."
+    },
+    {
+      "id": "rir-shift",
+      "type": "command",
+      "prompt": "$`x^6 + x^5 + x^4 + x^3 + x^2 + x + 1`$ is irreducible. Put in $`x + 1`$ for $`x`$. For which prime does Eisenstein's test work then?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Irreducible polynomials",
+      "difficulty": "advanced",
+      "explanation": "The numbers in front are $`\\binom{7}{k}`$, and the last one is 7."
+    },
+    {
+      "id": "rir-real",
+      "type": "command",
+      "prompt": "Is $`x^2 + 3x + 4`$ irreducible over $`\\mathbb{R}`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Irreducible polynomials",
+      "difficulty": "intermediate",
+      "explanation": "The discriminant is $`9 - 16 = -7`$, so there's no real zero."
+    },
+    {
+      "id": "rir-zero",
+      "type": "command",
+      "prompt": "What's the only fraction that's a zero of $`3x^3 - 2x^2 + 3x - 2`$?",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "category": "Irreducible polynomials",
+      "difficulty": "intermediate",
+      "explanation": "$`(3x - 2)(x^2 + 1)`$"
+    },
+    {
+      "id": "rid-norm",
+      "type": "command",
+      "prompt": "What's the norm of $`4 - \\sqrt{-5}`$ in $`\\mathbb{Z}[\\sqrt{-5}]`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Ideals and unique factors",
+      "difficulty": "entry",
+      "explanation": "$`16 + 5 = 21`$"
+    },
+    {
+      "id": "rid-prime",
+      "type": "command",
+      "prompt": "7 is irreducible in $`\\mathbb{Z}[\\sqrt{-5}]`$. Is it prime there? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Ideals and unique factors",
+      "difficulty": "advanced",
+      "explanation": "It divides $`(4 + \\sqrt{-5})(4 - \\sqrt{-5}) = 21`$, but neither factor."
+    },
+    {
+      "id": "rid-gcd",
+      "type": "command",
+      "prompt": "Which positive number generates the ideal $`(24, 60)`$ of $`\\mathbb{Z}`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Ideals and unique factors",
+      "difficulty": "entry",
+      "explanation": "It's the greatest common divisor."
+    },
+    {
+      "id": "rid-count",
+      "type": "command",
+      "prompt": "How many ideals does the ring $`Z_{20}`$ have?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Ideals and unique factors",
+      "difficulty": "intermediate",
+      "explanation": "One for each divisor of 20."
+    },
+    {
+      "id": "rid-field",
+      "type": "command",
+      "prompt": "How many ideals does every field have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Ideals and unique factors",
+      "difficulty": "entry",
+      "explanation": "Only $`(0)`$ and the whole field."
+    },
+    {
+      "id": "rid-poly",
+      "type": "command",
+      "prompt": "What's the monic generator of the ideal $`(x^3 + x, x^2 - 1)`$ in $`\\mathbb{Q}[x]`$? Write a polynomial or a number.",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Ideals and unique factors",
+      "difficulty": "intermediate",
+      "explanation": "They share no factor, so it's the whole ring."
+    },
+    {
+      "id": "rid-kernel",
+      "type": "command",
+      "prompt": "What do you call everything that a map between rings sends to 0? One word.",
+      "accept": [
+        "kernel",
+        "the kernel",
+        "kernels"
+      ],
+      "category": "Ideals and unique factors",
+      "difficulty": "entry",
+      "explanation": "It's always an ideal."
+    },
+    {
+      "id": "rid-lcm",
+      "type": "command",
+      "prompt": "Which positive number generates the ideal of all numbers that are in $`(12)`$ and in $`(15)`$?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Ideals and unique factors",
+      "difficulty": "intermediate",
+      "explanation": "It's the least common multiple."
+    },
+    {
+      "id": "rqu-size",
+      "type": "command",
+      "prompt": "How many members does $`Z_7[x]/(x^2 + 1)`$ have?",
+      "accept": [
+        "49"
+      ],
+      "match": "math",
+      "category": "Quotients and new fields",
+      "difficulty": "entry",
+      "explanation": "$`7^2 = 49`$"
+    },
+    {
+      "id": "rqu-times",
+      "type": "command",
+      "prompt": "Work out $`(x + 2)(x + 1)`$ in $`Z_5[x]/(x^2 + 2)`$, with numbers from 0 to 4.",
+      "accept": [
+        "3x"
+      ],
+      "match": "math",
+      "category": "Quotients and new fields",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 + 3x + 2`$, and $`x^2 = -2`$."
+    },
+    {
+      "id": "rqu-power",
+      "type": "command",
+      "prompt": "What's $`x^5`$ in $`Z_2[x]/(x^3 + x + 1)`$, as a rest with a degree below 3?",
+      "accept": [
+        "x^2 + x + 1"
+      ],
+      "match": "math",
+      "category": "Quotients and new fields",
+      "difficulty": "intermediate",
+      "explanation": "$`x^3 = x + 1`$, so $`x^4 = x^2 + x`$, and $`x^5 = x^3 + x^2`$."
+    },
+    {
+      "id": "rqu-field",
+      "type": "command",
+      "prompt": "Is $`Z_7[x]/(x^2 + 1)`$ a field? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Quotients and new fields",
+      "difficulty": "intermediate",
+      "explanation": "7 leaves the rest 3 after dividing by 4, so $`-1`$ isn't a square."
+    },
+    {
+      "id": "rqu-inverse",
+      "type": "command",
+      "prompt": "What's the inverse of $`x + 1`$ in $`Z_2[x]/(x^3 + x + 1)`$?",
+      "accept": [
+        "x^2 + x"
+      ],
+      "match": "math",
+      "category": "Quotients and new fields",
+      "difficulty": "advanced",
+      "explanation": "$`(x + 1)(x^2 + x) = x^3 + x = 1`$"
+    },
+    {
+      "id": "rqu-crt",
+      "type": "command",
+      "prompt": "Which number from 0 to 20 has the rest 2 on $`Z_3`$ and 6 on $`Z_7`$?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Quotients and new fields",
+      "difficulty": "entry",
+      "explanation": "It's $`-1`$ on both."
+    },
+    {
+      "id": "rqu-roots",
+      "type": "command",
+      "prompt": "How many solutions does $`x^2 = 1`$ have on the clock $`Z_{77}`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Quotients and new fields",
+      "difficulty": "intermediate",
+      "explanation": "1 and $`-1`$ on each of $`Z_7`$ and $`Z_{11}`$."
+    },
+    {
+      "id": "rqu-line",
+      "type": "command",
+      "prompt": "A polynomial leaves the value 3 at $`x = 0`$ and 5 at $`x = 1`$. Its rest after dividing by $`x(x - 1)`$ is $`ax + b`$. What's $`a`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Quotients and new fields",
+      "difficulty": "intermediate",
+      "explanation": "The rest is the line through both points: $`2x + 3`$."
+    }
+  ]
+}

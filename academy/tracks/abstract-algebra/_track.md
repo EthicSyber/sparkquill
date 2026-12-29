@@ -4,7 +4,7 @@ summary: "Symmetry, groups, rings and fields: the rules behind numbers, puzzles 
 project: shuffles, sliding puzzles and secret codes, all explained by the same few rules
 school: Mathematics
 order: 111
-decks: [symmetry-and-groups, inside-a-group, groups-at-work]
+decks: [symmetry-and-groups, inside-a-group, groups-at-work, rings-and-polynomials]
 quiz: abstract-algebra-quiz
 tags: [abstract-algebra]
 ---
@@ -31,7 +31,9 @@ To look inside a group, start with `members` and `subgroups`. `makes`, `cosets`,
 
 When groups move things, `orbits`, `groupsize` and `stabilizer` say where things go and what stays. `solid`, `patterns`, `necklaces`, `bracelets`, `paint`, `inventory` and `cycleindex` count what's really different. `farthest`, `fewestmoves` and `commutator` are for small puzzles, and `rubik` and `cubelaws` for the cube.
 
-After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups), [endless inside a group](/decks/generate:inside-a-group) and [endless groups at work](/decks/generate:groups-at-work) have new questions on every run. In the decks [Symmetry and groups](/decks/symmetry-and-groups), [Inside a group](/decks/inside-a-group) and [Groups at work](/decks/groups-at-work), you type your answers.
+For plus and times together, `ring`, `zerodivisors` and `idempotents` look at a clock, and `gaussdivide`, `gaussgcd`, `gaussfactor` and `twosquares` at whole numbers with i. `polymod`, `zerosmod`, `dividemod`, `gcdmod`, `factormod` and `irreducibles` take polynomials over a clock, `irreducible` also takes them over the fractions, and `restring` and `restinverse` calculate with their rests.
+
+After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups), [endless inside a group](/decks/generate:inside-a-group), [endless groups at work](/decks/generate:groups-at-work) and [endless rings and polynomials](/decks/generate:rings-and-polynomials) have new questions on every run. In the decks [Symmetry and groups](/decks/symmetry-and-groups), [Inside a group](/decks/inside-a-group), [Groups at work](/decks/groups-at-work) and [Rings and polynomials](/decks/rings-and-polynomials), you type your answers.
 
 ## The path
 
@@ -97,3 +99,24 @@ After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:
 | AB45 | Three laws say which cubes can be solved |
 | AB46 | Do, do, undo, undo moves only a few pieces |
 | AB47 | A chain of subgroups solves a puzzle in small steps |
+
+### Unit 4: Rings and polynomials
+
+| Lesson | The new idea |
+|---|---|
+| AB48 | A ring has plus and times, and products spread over sums |
+| AB49 | On some clocks, two numbers above 0 make 0 |
+| AB50 | In a field, every number except 0 has a partner |
+| AB51 | The norm says how large a whole number with i is |
+| AB52 | Division with a rest works on the grid, too |
+| AB53 | A prime number falls apart if it's a sum of two squares |
+| AB54 | On a clock with p hours, (x + y)^p is x^p + y^p |
+| AB55 | In a field, a polynomial has no more zeros than its degree |
+| AB56 | Euclid's method works for polynomials without any change |
+| AB57 | Irreducible polynomials are the primes among polynomials |
+| AB58 | One clock can prove that a polynomial doesn't split |
+| AB59 | In some rings, a number has two different factorizations |
+| AB60 | An ideal swallows everything that you multiply it with |
+| AB61 | Rests of polynomials build new numbers, such as i |
+| AB62 | If two parts share nothing, the ring splits into both |
+| AB63 | The rests of an irreducible polynomial are a field |

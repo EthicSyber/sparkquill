@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.90.0] - 2026-12-29
+
+### Added
+
+- **Abstract algebra, unit 4: rings and polynomials.** 16 lessons, AB48 to AB63: plus and times together, nothing from something, who has a partner, whole numbers with i, divide them anyway, primes that fall apart, polynomials on a clock, divide and count the zeros, what two polynomials share, no smaller pieces, from clocks to fractions, two ways apart, sets that swallow, rests of polynomials, split a ring, and when the rests are a field.
+- **Rings and polynomials**, a deck of 64 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless rings and polynomials**: 42 kinds of questions with new numbers on every run, on the site and with `sparkquill generate rings-and-polynomials`.
+- **Sixteen math tools for rings**: `ring`, `zerodivisors` and `idempotents` look at a clock that adds and multiplies, `gaussdivide`, `gaussgcd`, `gaussfactor` and `twosquares` are for whole numbers with i, `polymod`, `zerosmod`, `dividemod`, `gcdmod`, `factormod`, `irreducible` and `irreducibles` work with polynomials over a clock, and `restring` and `restinverse` calculate with rests of polynomials.
+
 ## [2.89.0] - 2026-12-29
 
 ### Added
@@ -3272,7 +3281,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.89.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.90.0...HEAD
+[2.90.0]: https://github.com/EthicSyber/sparkquill/compare/v2.89.0...v2.90.0
 [2.89.0]: https://github.com/EthicSyber/sparkquill/compare/v2.88.0...v2.89.0
 [2.88.0]: https://github.com/EthicSyber/sparkquill/compare/v2.87.0...v2.88.0
 [2.87.0]: https://github.com/EthicSyber/sparkquill/compare/v2.86.0...v2.87.0

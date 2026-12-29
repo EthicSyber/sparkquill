@@ -14131,6 +14131,462 @@
       }
     },
     {
+      "line": "ring(Z_12)",
+      "result": {
+        "typed": "\\operatorname{ring}\\left(Z_{12}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "12 = 2 * 6. So 2 times 6 is 0 on this clock, though neither of them is 0."
+          }
+        ],
+        "table": {
+          "head": [
+            "Members",
+            "How many",
+            "Which"
+          ],
+          "rows": [
+            [
+              "units",
+              "4",
+              "1, 5, 7, 11"
+            ],
+            [
+              "zero divisors",
+              "7",
+              "2, 3, 4, 6, 8, 9, 10"
+            ],
+            [
+              "a power is 0",
+              "2",
+              "0, 6"
+            ],
+            [
+              "its own square",
+              "4",
+              "0, 1, 4, 9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "zerodivisors(Z_12)",
+      "result": {
+        "typed": "\\operatorname{zerodivisors}\\left(Z_{12}\\right)",
+        "text": "{2, 3, 4, 6, 8, 9, 10}",
+        "tex": "\\left\\{2, 3, 4, 6, 8, 9, 10\\right\\}",
+        "steps": [
+          {
+            "say": "These are the numbers from 1 to 11 that share a factor with 12."
+          },
+          {
+            "say": "To make 0 with a, divide 12 by the factor that they share."
+          }
+        ],
+        "note": "There are 7.",
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a * b"
+          ],
+          "rows": [
+            [
+              "2",
+              "6",
+              "12"
+            ],
+            [
+              "3",
+              "4",
+              "12"
+            ],
+            [
+              "4",
+              "3",
+              "12"
+            ],
+            [
+              "6",
+              "2",
+              "12"
+            ],
+            [
+              "8",
+              "3",
+              "24"
+            ],
+            [
+              "9",
+              "4",
+              "36"
+            ],
+            [
+              "10",
+              "6",
+              "60"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "idempotents(Z_30)",
+      "result": {
+        "typed": "\\operatorname{idempotents}\\left(Z_{30}\\right)",
+        "text": "{0, 1, 6, 10, 15, 16, 21, 25}",
+        "tex": "\\left\\{0, 1, 6, 10, 15, 16, 21, 25\\right\\}",
+        "steps": [
+          {
+            "say": "Split the clock: 30 = 2 * 3 * 5."
+          },
+          {
+            "say": "On each small clock, only 0 and 1 are their own squares. Any mix of them gives one number on the large clock."
+          }
+        ],
+        "note": "3 parts with 2 choices each make 8.",
+        "table": {
+          "head": [
+            "a",
+            "on Z_2",
+            "on Z_3",
+            "on Z_5"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "6",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "10",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "15",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "16",
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "21",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "25",
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gaussdivide(7 + 3i, 2 - i)",
+      "result": {
+        "typed": "\\operatorname{gaussdivide}\\left(7 + 3i, 2 - i\\right)",
+        "text": "[2 + 3i, -i]",
+        "tex": "\\left[2 + 3i, -i\\right]",
+        "steps": [
+          {
+            "say": "Make the bottom real: multiply top and bottom by 2 + i. That gives (11 + 13i) / 5."
+          },
+          {
+            "say": "Round both parts to the nearest whole number: 2 + 3i."
+          },
+          {
+            "say": "The rest is (7 + 3i) - (2 + 3i) * (2 - i) = -i."
+          }
+        ],
+        "note": "The quotient, then the rest. The norm of the rest is 1, less than 5, the norm of 2 - i."
+      }
+    },
+    {
+      "line": "gaussgcd(11 + 3i, 1 + 8i)",
+      "result": {
+        "typed": "\\operatorname{gaussgcd}\\left(11 + 3i, 1 + 8i\\right)",
+        "text": "2 + i",
+        "tex": "2 + i",
+        "steps": [
+          {
+            "say": "11 + 3i = (1 - i) * (1 + 8i) + (2 - 4i)"
+          },
+          {
+            "say": "1 + 8i = (-1 + i) * (2 - 4i) + (-1 + 2i)"
+          },
+          {
+            "say": "2 - 4i = (-2) * (-1 + 2i) + (0)"
+          },
+          {
+            "say": "The last rest that isn't 0 is -1 + 2i. Up to a unit, that's 2 + i."
+          }
+        ],
+        "note": "1, i, -1 and -i divide everything. So the answer is only fixed up to these four."
+      }
+    },
+    {
+      "line": "gaussfactor(5)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(5\\right)",
+        "text": "-i*(2 + i)(1 + 2i)",
+        "tex": "-i \\left(2 + i\\right) \\left(1 + 2i\\right)",
+        "steps": [
+          {
+            "say": "The norm is 25 = 5^2. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "5 = 2^2 + 1^2, so it splits. Here is 2 + i and 1 + 2i."
+          }
+        ]
+      }
+    },
+    {
+      "line": "twosquares(65)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(65\\right)",
+        "text": "{(1, 8), (4, 7)}",
+        "tex": "\\left\\{\\left(1, 8\\right), \\left(4, 7\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "65 = 5 * 13"
+          },
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There are 2 ways."
+      }
+    },
+    {
+      "line": "polymod((x + 1)^5, Z_5)",
+      "result": {
+        "typed": "\\operatorname{polymod}\\left(\\left(x + 1\\right)^{5}, Z_{5}\\right)",
+        "text": "x^5 + 1",
+        "tex": "x^{5} + 1",
+        "steps": [
+          {
+            "say": "Multiply everything out, and keep only the rests of the numbers, divided by 5."
+          }
+        ],
+        "note": "The degree is 5."
+      }
+    },
+    {
+      "line": "zerosmod(x^2 - 1, Z_8)",
+      "result": {
+        "typed": "\\operatorname{zerosmod}\\left(x^{2} - 1, Z_{8}\\right)",
+        "text": "{1, 3, 5, 7}",
+        "tex": "\\left\\{1, 3, 5, 7\\right\\}",
+        "steps": [
+          {
+            "say": "Put in every number from 0 to 7, and look at the rest, divided by 8."
+          }
+        ],
+        "note": "That's more than the degree, 2. It can happen because 8 isn't a prime number, so there are zero divisors."
+      }
+    },
+    {
+      "line": "dividemod(x^4 + 1, x^2 + 2, Z_5)",
+      "result": {
+        "typed": "\\operatorname{dividemod}\\left(x^{4} + 1, x^{2} + 2, Z_{5}\\right)",
+        "text": "[x^2 + 3, 0]",
+        "tex": "\\left[x^{2} + 3, 0\\right]",
+        "steps": [
+          {
+            "say": "Take away x^2 times x^2 + 2. 3x^2 + 1 is left."
+          },
+          {
+            "say": "Take away 3 times x^2 + 2. 0 is left."
+          }
+        ],
+        "note": "The quotient, then the rest, with the numbers of Z_5. It divides evenly."
+      }
+    },
+    {
+      "line": "gcdmod(x^4 - 1, x^3 + x, Z_3)",
+      "result": {
+        "typed": "\\operatorname{gcdmod}\\left(x^{4} - 1, x^{3} + x, Z_{3}\\right)",
+        "text": "x^2 + 1",
+        "tex": "x^{2} + 1",
+        "steps": [
+          {
+            "say": "x^4 + 2 = (x) * (x^3 + x) + 2x^2 + 2"
+          },
+          {
+            "say": "x^3 + x = (2x) * (2x^2 + 2) + 0"
+          },
+          {
+            "say": "Multiply by 2, so that the first number is 1."
+          },
+          {
+            "say": "Going back up: x^2 + 1 = (2) * (x^4 + 2) + (x) * (x^3 + x)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(x^4 + 1, Z_5)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{4} + 1, Z_{5}\\right)",
+        "text": "(x^2 + 2)(x^2 + 3)",
+        "tex": "\\left(x^{2} + 2\\right) \\left(x^{2} + 3\\right)",
+        "steps": [
+          {
+            "say": "Try all 5 numbers. None is a zero, so there's no factor of degree 1."
+          },
+          {
+            "say": "There are 2 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^4 + 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{4} + 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Put in x + 1 for x: x^4 + 4x^3 + 6x^2 + 4x + 2. If one of the two can be factored, so can the other."
+          },
+          {
+            "say": "Eisenstein with the prime number 2: it divides every number except the first one, and 4 doesn't divide the last one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducibles(Z_2, 4)",
+      "result": {
+        "typed": "\\operatorname{irreducibles}\\left(Z_{2}, 4\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "There are 2^4 = 16 polynomials of degree 4 that start with 1 times the highest power."
+          },
+          {
+            "say": "(2^4 - 2^2) / 4 = 3 of them are irreducible."
+          }
+        ],
+        "table": {
+          "head": [
+            "Number",
+            "Polynomial"
+          ],
+          "rows": [
+            [
+              "1",
+              "x^4 + x + 1"
+            ],
+            [
+              "2",
+              "x^4 + x^3 + 1"
+            ],
+            [
+              "3",
+              "x^4 + x^3 + x^2 + x + 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restring(x^2 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{2} + x + 1, Z_{2}\\right)",
+        "text": "a field",
+        "tex": "\\text{a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 2, divided by x^2 + x + 1. That makes 2^2 = 4 members."
+          },
+          {
+            "say": "Calculate with x^2 = x + 1."
+          },
+          {
+            "say": "x^2 + x + 1 is irreducible. So every rest except 0 shares no factor with it, and has a partner that makes 1."
+          }
+        ],
+        "note": "It has 4 members.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "x",
+            "x + 1"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "x",
+              "x + 1"
+            ],
+            [
+              "x",
+              "x",
+              "x + 1",
+              "1"
+            ],
+            [
+              "x + 1",
+              "x + 1",
+              "1",
+              "x"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restinverse(x + 1, x^2 + 2, Z_5)",
+      "result": {
+        "typed": "\\operatorname{restinverse}\\left(x + 1, x^{2} + 2, Z_{5}\\right)",
+        "text": "3x + 2",
+        "tex": "3x + 2",
+        "steps": [
+          {
+            "say": "x^2 + 2 = (x + 4) * (x + 1) + 3"
+          },
+          {
+            "say": "x + 1 = (2x + 2) * (3) + 0"
+          },
+          {
+            "say": "Going back up: (3x + 2) * (x + 1) leaves the rest 1."
+          }
+        ]
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -122657,6 +123113,2826 @@
         "error": "SQ_MATH_DOMAIN",
         "message": "The number of swaps and of flipped edges can't be below zero.",
         "hint": ""
+      }
+    },
+    {
+      "line": "ring(Z_12)",
+      "result": {
+        "typed": "\\operatorname{ring}\\left(Z_{12}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "12 = 2 * 6. So 2 times 6 is 0 on this clock, though neither of them is 0."
+          }
+        ],
+        "table": {
+          "head": [
+            "Members",
+            "How many",
+            "Which"
+          ],
+          "rows": [
+            [
+              "units",
+              "4",
+              "1, 5, 7, 11"
+            ],
+            [
+              "zero divisors",
+              "7",
+              "2, 3, 4, 6, 8, 9, 10"
+            ],
+            [
+              "a power is 0",
+              "2",
+              "0, 6"
+            ],
+            [
+              "its own square",
+              "4",
+              "0, 1, 4, 9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ring(Z_7)",
+      "result": {
+        "typed": "\\operatorname{ring}\\left(Z_{7}\\right)",
+        "text": "a field",
+        "tex": "\\text{a field}",
+        "steps": [
+          {
+            "say": "7 is a prime number. So every number except 0 shares no factor with it, and has a partner that makes 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Members",
+            "How many",
+            "Which"
+          ],
+          "rows": [
+            [
+              "units",
+              "6",
+              "1, 2, 3, 4, 5, 6"
+            ],
+            [
+              "zero divisors",
+              "0",
+              "none"
+            ],
+            [
+              "a power is 0",
+              "1",
+              "0"
+            ],
+            [
+              "its own square",
+              "2",
+              "0, 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ring(Z_8)",
+      "result": {
+        "typed": "\\operatorname{ring}\\left(Z_{8}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "8 = 2 * 4. So 2 times 4 is 0 on this clock, though neither of them is 0."
+          }
+        ],
+        "table": {
+          "head": [
+            "Members",
+            "How many",
+            "Which"
+          ],
+          "rows": [
+            [
+              "units",
+              "4",
+              "1, 3, 5, 7"
+            ],
+            [
+              "zero divisors",
+              "3",
+              "2, 4, 6"
+            ],
+            [
+              "a power is 0",
+              "4",
+              "0, 2, 4, 6"
+            ],
+            [
+              "its own square",
+              "2",
+              "0, 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ring(Z_200)",
+      "result": {
+        "typed": "\\operatorname{ring}\\left(Z_{200}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "200 = 2 * 100. So 2 times 100 is 0 on this clock, though neither of them is 0."
+          }
+        ],
+        "table": {
+          "head": [
+            "Members",
+            "How many",
+            "Which"
+          ],
+          "rows": [
+            [
+              "units",
+              "80",
+              "1, 3, 7, 9, 11, 13, 17, 19, 21, 23, 27, 29, 31, 33, 37, 39, 41, 43, 47, 49, 51, 53, 57, 59, 61, 63, 67, 69, 71, 73, 77, 79, 81, 83, 87, 89, 91, 93, 97, 99, ..."
+            ],
+            [
+              "zero divisors",
+              "119",
+              "2, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 24, 25, 26, 28, 30, 32, 34, 35, 36, 38, 40, 42, 44, 45, 46, 48, 50, 52, 54, 55, 56, 58, 60, 62, 64, 65, 66, ..."
+            ],
+            [
+              "a power is 0",
+              "20",
+              "0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190"
+            ],
+            [
+              "its own square",
+              "4",
+              "0, 1, 25, 176"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ring(Z_201)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The clock can have from 2 to 200 numbers here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "ring(Z_1)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The clock can have from 2 to 200 numbers here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "ring(U_5)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a clock, such as Z_5.",
+        "hint": "Z_5 are the numbers from 0 to 4, where 4 + 1 is 0."
+      }
+    },
+    {
+      "line": "ring(12)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a clock, such as Z_5.",
+        "hint": "Z_5 are the numbers from 0 to 4, where 4 + 1 is 0."
+      }
+    },
+    {
+      "line": "zerodivisors(Z_12)",
+      "result": {
+        "typed": "\\operatorname{zerodivisors}\\left(Z_{12}\\right)",
+        "text": "{2, 3, 4, 6, 8, 9, 10}",
+        "tex": "\\left\\{2, 3, 4, 6, 8, 9, 10\\right\\}",
+        "steps": [
+          {
+            "say": "These are the numbers from 1 to 11 that share a factor with 12."
+          },
+          {
+            "say": "To make 0 with a, divide 12 by the factor that they share."
+          }
+        ],
+        "note": "There are 7.",
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a * b"
+          ],
+          "rows": [
+            [
+              "2",
+              "6",
+              "12"
+            ],
+            [
+              "3",
+              "4",
+              "12"
+            ],
+            [
+              "4",
+              "3",
+              "12"
+            ],
+            [
+              "6",
+              "2",
+              "12"
+            ],
+            [
+              "8",
+              "3",
+              "24"
+            ],
+            [
+              "9",
+              "4",
+              "36"
+            ],
+            [
+              "10",
+              "6",
+              "60"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "zerodivisors(Z_13)",
+      "result": {
+        "typed": "\\operatorname{zerodivisors}\\left(Z_{13}\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "13 is a prime number. If it divides a product, it divides one of the factors."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zerodivisors(Z_4)",
+      "result": {
+        "typed": "\\operatorname{zerodivisors}\\left(Z_{4}\\right)",
+        "text": "{2}",
+        "tex": "\\left\\{2\\right\\}",
+        "steps": [
+          {
+            "say": "These are the numbers from 1 to 3 that share a factor with 4."
+          },
+          {
+            "say": "To make 0 with a, divide 4 by the factor that they share."
+          }
+        ],
+        "note": "There's only one.",
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a * b"
+          ],
+          "rows": [
+            [
+              "2",
+              "2",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "zerodivisors(Z_200)",
+      "result": {
+        "typed": "\\operatorname{zerodivisors}\\left(Z_{200}\\right)",
+        "text": "{2, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 24, 25, 26, 28, 30, 32, 34, 35, 36, 38, 40, 42, 44, 45, 46, 48, 50, 52, 54, 55, 56, 58, 60, 62, 64, 65, 66, 68, 70, 72, 74, 75, 76, 78, 80, 82, 84, 85, 86, 88, 90, 92, 94, 95, 96, 98, 100, 102, 104, 105, 106, 108, 110, 112, 114, 115, 116, 118, 120, 122, 124, 125, 126, 128, 130, 132, 134, 135, 136, 138, 140, 142, 144, 145, 146, 148, 150, 152, 154, 155, 156, 158, 160, 162, 164, 165, 166, 168, 170, 172, 174, 175, 176, 178, 180, 182, 184, 185, 186, 188, 190, 192, 194, 195, 196, 198}",
+        "tex": "\\left\\{2, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 24, 25, 26, 28, 30, 32, 34, 35, 36, 38, 40, 42, 44, 45, 46, 48, 50, 52, 54, 55, 56, 58, 60, 62, 64, 65, 66, 68, 70, 72, 74, 75, 76, 78, 80, 82, 84, 85, 86, 88, 90, 92, 94, 95, 96, 98, 100, 102, 104, 105, 106, 108, 110, 112, 114, 115, 116, 118, 120, 122, 124, 125, 126, 128, 130, 132, 134, 135, 136, 138, 140, 142, 144, 145, 146, 148, 150, 152, 154, 155, 156, 158, 160, 162, 164, 165, 166, 168, 170, 172, 174, 175, 176, 178, 180, 182, 184, 185, 186, 188, 190, 192, 194, 195, 196, 198\\right\\}",
+        "steps": [
+          {
+            "say": "These are the numbers from 1 to 199 that share a factor with 200."
+          },
+          {
+            "say": "To make 0 with a, divide 200 by the factor that they share."
+          }
+        ],
+        "note": "There are 119.",
+        "table": {
+          "head": [
+            "a",
+            "b",
+            "a * b"
+          ],
+          "rows": [
+            [
+              "2",
+              "100",
+              "200"
+            ],
+            [
+              "4",
+              "50",
+              "200"
+            ],
+            [
+              "5",
+              "40",
+              "200"
+            ],
+            [
+              "6",
+              "100",
+              "600"
+            ],
+            [
+              "8",
+              "25",
+              "200"
+            ],
+            [
+              "10",
+              "20",
+              "200"
+            ],
+            [
+              "12",
+              "50",
+              "600"
+            ],
+            [
+              "14",
+              "100",
+              "1400"
+            ],
+            [
+              "15",
+              "40",
+              "600"
+            ],
+            [
+              "16",
+              "25",
+              "400"
+            ],
+            [
+              "18",
+              "100",
+              "1800"
+            ],
+            [
+              "20",
+              "10",
+              "200"
+            ],
+            [
+              "22",
+              "100",
+              "2200"
+            ],
+            [
+              "24",
+              "25",
+              "600"
+            ],
+            [
+              "25",
+              "8",
+              "200"
+            ],
+            [
+              "26",
+              "100",
+              "2600"
+            ],
+            [
+              "28",
+              "50",
+              "1400"
+            ],
+            [
+              "30",
+              "20",
+              "600"
+            ],
+            [
+              "32",
+              "25",
+              "800"
+            ],
+            [
+              "34",
+              "100",
+              "3400"
+            ],
+            [
+              "35",
+              "40",
+              "1400"
+            ],
+            [
+              "36",
+              "50",
+              "1800"
+            ],
+            [
+              "38",
+              "100",
+              "3800"
+            ],
+            [
+              "40",
+              "5",
+              "200"
+            ],
+            [
+              "42",
+              "100",
+              "4200"
+            ],
+            [
+              "44",
+              "50",
+              "2200"
+            ],
+            [
+              "45",
+              "40",
+              "1800"
+            ],
+            [
+              "46",
+              "100",
+              "4600"
+            ],
+            [
+              "48",
+              "25",
+              "1200"
+            ],
+            [
+              "50",
+              "4",
+              "200"
+            ],
+            [
+              "52",
+              "50",
+              "2600"
+            ],
+            [
+              "54",
+              "100",
+              "5400"
+            ],
+            [
+              "55",
+              "40",
+              "2200"
+            ],
+            [
+              "56",
+              "25",
+              "1400"
+            ],
+            [
+              "58",
+              "100",
+              "5800"
+            ],
+            [
+              "60",
+              "10",
+              "600"
+            ],
+            [
+              "62",
+              "100",
+              "6200"
+            ],
+            [
+              "64",
+              "25",
+              "1600"
+            ],
+            [
+              "65",
+              "40",
+              "2600"
+            ],
+            [
+              "66",
+              "100",
+              "6600"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "idempotents(Z_30)",
+      "result": {
+        "typed": "\\operatorname{idempotents}\\left(Z_{30}\\right)",
+        "text": "{0, 1, 6, 10, 15, 16, 21, 25}",
+        "tex": "\\left\\{0, 1, 6, 10, 15, 16, 21, 25\\right\\}",
+        "steps": [
+          {
+            "say": "Split the clock: 30 = 2 * 3 * 5."
+          },
+          {
+            "say": "On each small clock, only 0 and 1 are their own squares. Any mix of them gives one number on the large clock."
+          }
+        ],
+        "note": "3 parts with 2 choices each make 8.",
+        "table": {
+          "head": [
+            "a",
+            "on Z_2",
+            "on Z_3",
+            "on Z_5"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "6",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "10",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "15",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "16",
+              "0",
+              "1",
+              "1"
+            ],
+            [
+              "21",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "25",
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "idempotents(Z_12)",
+      "result": {
+        "typed": "\\operatorname{idempotents}\\left(Z_{12}\\right)",
+        "text": "{0, 1, 4, 9}",
+        "tex": "\\left\\{0, 1, 4, 9\\right\\}",
+        "steps": [
+          {
+            "say": "Split the clock: 12 = 4 * 3."
+          },
+          {
+            "say": "On each small clock, only 0 and 1 are their own squares. Any mix of them gives one number on the large clock."
+          }
+        ],
+        "note": "2 parts with 2 choices each make 4.",
+        "table": {
+          "head": [
+            "a",
+            "on Z_4",
+            "on Z_3"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "4",
+              "0",
+              "1"
+            ],
+            [
+              "9",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "idempotents(Z_9)",
+      "result": {
+        "typed": "\\operatorname{idempotents}\\left(Z_{9}\\right)",
+        "text": "{0, 1}",
+        "tex": "\\left\\{0, 1\\right\\}",
+        "steps": [
+          {
+            "say": "9 is a power of a prime. a and a - 1 share no factor, so 9 divides a * (a - 1) only if it divides one of the two."
+          }
+        ],
+        "note": "Only 0 and 1 are their own squares."
+      }
+    },
+    {
+      "line": "gaussdivide(7 + 3i, 2 - i)",
+      "result": {
+        "typed": "\\operatorname{gaussdivide}\\left(7 + 3i, 2 - i\\right)",
+        "text": "[2 + 3i, -i]",
+        "tex": "\\left[2 + 3i, -i\\right]",
+        "steps": [
+          {
+            "say": "Make the bottom real: multiply top and bottom by 2 + i. That gives (11 + 13i) / 5."
+          },
+          {
+            "say": "Round both parts to the nearest whole number: 2 + 3i."
+          },
+          {
+            "say": "The rest is (7 + 3i) - (2 + 3i) * (2 - i) = -i."
+          }
+        ],
+        "note": "The quotient, then the rest. The norm of the rest is 1, less than 5, the norm of 2 - i."
+      }
+    },
+    {
+      "line": "gaussdivide(10, 3 + i)",
+      "result": {
+        "typed": "\\operatorname{gaussdivide}\\left(10, 3 + i\\right)",
+        "text": "[3 - i, 0]",
+        "tex": "\\left[3 - i, 0\\right]",
+        "steps": [
+          {
+            "say": "Make the bottom real: multiply top and bottom by 3 - i. That gives (30 - 10i) / 10."
+          },
+          {
+            "say": "Round both parts to the nearest whole number: 3 - i."
+          },
+          {
+            "say": "The rest is (10) - (3 - i) * (3 + i) = 0."
+          }
+        ],
+        "note": "The quotient, then the rest. It divides evenly."
+      }
+    },
+    {
+      "line": "gaussdivide(-5i, 2 + 2i)",
+      "result": {
+        "typed": "\\operatorname{gaussdivide}\\left(-5i, 2 + 2i\\right)",
+        "text": "[-1 - i, -i]",
+        "tex": "\\left[-1 - i, -i\\right]",
+        "steps": [
+          {
+            "say": "Make the bottom real: multiply top and bottom by 2 - 2i. That gives (-10 - 10i) / 8."
+          },
+          {
+            "say": "Round both parts to the nearest whole number: -1 - i."
+          },
+          {
+            "say": "The rest is (-5i) - (-1 - i) * (2 + 2i) = -i."
+          }
+        ],
+        "note": "The quotient, then the rest. The norm of the rest is 1, less than 8, the norm of 2 + 2i."
+      }
+    },
+    {
+      "line": "gaussdivide(-27 + 23i, 8 + i)",
+      "result": {
+        "typed": "\\operatorname{gaussdivide}\\left(-27 + 23i, 8 + i\\right)",
+        "text": "[-3 + 3i, 2i]",
+        "tex": "\\left[-3 + 3i, 2i\\right]",
+        "steps": [
+          {
+            "say": "Make the bottom real: multiply top and bottom by 8 - i. That gives (-193 + 211i) / 65."
+          },
+          {
+            "say": "Round both parts to the nearest whole number: -3 + 3i."
+          },
+          {
+            "say": "The rest is (-27 + 23i) - (-3 + 3i) * (8 + i) = 2i."
+          }
+        ],
+        "note": "The quotient, then the rest. The norm of the rest is 4, less than 65, the norm of 8 + i."
+      }
+    },
+    {
+      "line": "gaussdivide(1 + i, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "gaussdivide(1/2, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs whole numbers with i, such as 3 + 2i.",
+        "hint": "Only whole numbers work here."
+      }
+    },
+    {
+      "line": "gaussgcd(11 + 3i, 1 + 8i)",
+      "result": {
+        "typed": "\\operatorname{gaussgcd}\\left(11 + 3i, 1 + 8i\\right)",
+        "text": "2 + i",
+        "tex": "2 + i",
+        "steps": [
+          {
+            "say": "11 + 3i = (1 - i) * (1 + 8i) + (2 - 4i)"
+          },
+          {
+            "say": "1 + 8i = (-1 + i) * (2 - 4i) + (-1 + 2i)"
+          },
+          {
+            "say": "2 - 4i = (-2) * (-1 + 2i) + (0)"
+          },
+          {
+            "say": "The last rest that isn't 0 is -1 + 2i. Up to a unit, that's 2 + i."
+          }
+        ],
+        "note": "1, i, -1 and -i divide everything. So the answer is only fixed up to these four."
+      }
+    },
+    {
+      "line": "gaussgcd(85, 1 + 13i)",
+      "result": {
+        "typed": "\\operatorname{gaussgcd}\\left(85, 1 + 13i\\right)",
+        "text": "7 + 6i",
+        "tex": "7 + 6i",
+        "steps": [
+          {
+            "say": "85 = (1 - 6i) * (1 + 13i) + (6 - 7i)"
+          },
+          {
+            "say": "1 + 13i = (-1 + i) * (6 - 7i) + (0)"
+          },
+          {
+            "say": "The last rest that isn't 0 is 6 - 7i. Up to a unit, that's 7 + 6i."
+          }
+        ],
+        "note": "1, i, -1 and -i divide everything. So the answer is only fixed up to these four."
+      }
+    },
+    {
+      "line": "gaussgcd(0, 3i)",
+      "result": {
+        "typed": "\\operatorname{gaussgcd}\\left(0, 3i\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "0 = (0) * (3i) + (0)"
+          },
+          {
+            "say": "The last rest that isn't 0 is 3i. Up to a unit, that's 3."
+          }
+        ],
+        "note": "1, i, -1 and -i divide everything. So the answer is only fixed up to these four."
+      }
+    },
+    {
+      "line": "gaussgcd(0, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Everything divides 0, so there's no greatest common divisor.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "gaussgcd(3, 2)",
+      "result": {
+        "typed": "\\operatorname{gaussgcd}\\left(3, 2\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "3 = (2) * (2) + (-1)"
+          },
+          {
+            "say": "2 = (-2) * (-1) + (0)"
+          },
+          {
+            "say": "The last rest that isn't 0 is -1. Up to a unit, that's 1."
+          }
+        ],
+        "note": "They share no factor except the units."
+      }
+    },
+    {
+      "line": "gaussfactor(5)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(5\\right)",
+        "text": "-i*(2 + i)(1 + 2i)",
+        "tex": "-i \\left(2 + i\\right) \\left(1 + 2i\\right)",
+        "steps": [
+          {
+            "say": "The norm is 25 = 5^2. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "5 = 2^2 + 1^2, so it splits. Here is 2 + i and 1 + 2i."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gaussfactor(3)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(3\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "The norm is 9 = 3^2. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "3 leaves the rest 3, divided by 4. So it stays a prime number."
+          }
+        ],
+        "note": "It's a prime among these numbers."
+      }
+    },
+    {
+      "line": "gaussfactor(60 - 84i)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(60 - 84i\\right)",
+        "text": "3(1 + i)^5*(1 + 6i)",
+        "tex": "3 \\left(1 + i\\right)^{5} \\left(1 + 6i\\right)",
+        "steps": [
+          {
+            "say": "The norm is 10656 = 2^5 * 3^2 * 37. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "2 = 1^2 + 1^2, so it splits. Here is 1 + i."
+          },
+          {
+            "say": "3 leaves the rest 3, divided by 4. So it stays a prime number."
+          },
+          {
+            "say": "37 = 6^2 + 1^2, so it splits. Here is 1 + 6i."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gaussfactor(7 + 3i)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(7 + 3i\\right)",
+        "text": "-i*(1 + i)(2 + 5i)",
+        "tex": "-i \\left(1 + i\\right) \\left(2 + 5i\\right)",
+        "steps": [
+          {
+            "say": "The norm is 58 = 2 * 29. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "2 = 1^2 + 1^2, so it splits. Here is 1 + i."
+          },
+          {
+            "say": "29 = 5^2 + 2^2, so it splits. Here is 2 + 5i."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gaussfactor(-i)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(-i\\right)",
+        "text": "-i",
+        "tex": "-i",
+        "steps": [
+          {
+            "say": "Its norm is 1. So it's a unit, and it has no prime factors."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gaussfactor(0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "0 can't be written as a product of primes.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "gaussfactor(999983 + 1000000i)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(999983 + 1000000i\\right)",
+        "text": "999983 + 1000000i",
+        "tex": "999983 + 1000000i",
+        "steps": [
+          {
+            "say": "The norm is 1999966000289 = 1999966000289. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "1999966000289 = 1000000^2 + 999983^2, so it splits. Here is 999983 + 1000000i."
+          }
+        ],
+        "note": "It's a prime among these numbers."
+      }
+    },
+    {
+      "line": "gaussfactor(1000001)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The parts can go up to 1000000 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "gaussfactor(1 + i)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(1 + i\\right)",
+        "text": "1 + i",
+        "tex": "1 + i",
+        "steps": [
+          {
+            "say": "The norm is 2 = 2. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "2 = 1^2 + 1^2, so it splits. Here is 1 + i."
+          }
+        ],
+        "note": "It's a prime among these numbers."
+      }
+    },
+    {
+      "line": "gaussfactor(-90)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(-90\\right)",
+        "text": "3^2*(1 + i)^2*(2 + i)(1 + 2i)",
+        "tex": "3^{2} \\left(1 + i\\right)^{2} \\left(2 + i\\right) \\left(1 + 2i\\right)",
+        "steps": [
+          {
+            "say": "The norm is 8100 = 2^2 * 3^4 * 5^2. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "2 = 1^2 + 1^2, so it splits. Here is 1 + i."
+          },
+          {
+            "say": "3 leaves the rest 3, divided by 4. So it stays a prime number."
+          },
+          {
+            "say": "5 = 2^2 + 1^2, so it splits. Here is 2 + i and 1 + 2i."
+          }
+        ]
+      }
+    },
+    {
+      "line": "twosquares(65)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(65\\right)",
+        "text": "{(1, 8), (4, 7)}",
+        "tex": "\\left\\{\\left(1, 8\\right), \\left(4, 7\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "65 = 5 * 13"
+          },
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There are 2 ways."
+      }
+    },
+    {
+      "line": "twosquares(21)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(21\\right)",
+        "text": "impossible",
+        "tex": "\\text{impossible}",
+        "steps": [
+          {
+            "say": "21 = 3 * 7"
+          },
+          {
+            "say": "3 leaves the rest 3, divided by 4, and it's there an odd number of times. So it can't be done."
+          }
+        ]
+      }
+    },
+    {
+      "line": "twosquares(0)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(0\\right)",
+        "text": "{(0, 0)}",
+        "tex": "\\left\\{\\left(0, 0\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There's one way."
+      }
+    },
+    {
+      "line": "twosquares(1)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(1\\right)",
+        "text": "{(0, 1)}",
+        "tex": "\\left\\{\\left(0, 1\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There's one way."
+      }
+    },
+    {
+      "line": "twosquares(5525)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(5525\\right)",
+        "text": "{(7, 74), (14, 73), (22, 71), (25, 70), (41, 62), (50, 55)}",
+        "tex": "\\left\\{\\left(7, 74\\right), \\left(14, 73\\right), \\left(22, 71\\right), \\left(25, 70\\right), \\left(41, 62\\right), \\left(50, 55\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "5525 = 5^2 * 13 * 17"
+          },
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There are 6 ways."
+      }
+    },
+    {
+      "line": "twosquares(999997)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(999997\\right)",
+        "text": "{(194, 981), (454, 891)}",
+        "tex": "\\left\\{\\left(194, 981\\right), \\left(454, 891\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "999997 = 757 * 1321"
+          },
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There are 2 ways."
+      }
+    },
+    {
+      "line": "twosquares(1000000)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(1000000\\right)",
+        "text": "{(0, 1000), (280, 960), (352, 936), (600, 800)}",
+        "tex": "\\left\\{\\left(0, 1000\\right), \\left(280, 960\\right), \\left(352, 936\\right), \\left(600, 800\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "1000000 = 2^6 * 5^6"
+          },
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There are 4 ways."
+      }
+    },
+    {
+      "line": "twosquares(-1)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From 0 to 1000000.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "twosquares(49)",
+      "result": {
+        "typed": "\\operatorname{twosquares}\\left(49\\right)",
+        "text": "{(0, 7)}",
+        "tex": "\\left\\{\\left(0, 7\\right)\\right\\}",
+        "steps": [
+          {
+            "say": "49 = 7^2"
+          },
+          {
+            "say": "Every prime number that leaves the rest 3, divided by 4, is there an even number of times. So it can be done."
+          }
+        ],
+        "note": "There's one way."
+      }
+    },
+    {
+      "line": "polymod((x + 1)^5, Z_5)",
+      "result": {
+        "typed": "\\operatorname{polymod}\\left(\\left(x + 1\\right)^{5}, Z_{5}\\right)",
+        "text": "x^5 + 1",
+        "tex": "x^{5} + 1",
+        "steps": [
+          {
+            "say": "Multiply everything out, and keep only the rests of the numbers, divided by 5."
+          }
+        ],
+        "note": "The degree is 5."
+      }
+    },
+    {
+      "line": "polymod((x + 1)^5, Z_4)",
+      "result": {
+        "typed": "\\operatorname{polymod}\\left(\\left(x + 1\\right)^{5}, Z_{4}\\right)",
+        "text": "x^5 + x^4 + 2x^3 + 2x^2 + x + 1",
+        "tex": "x^{5} + x^{4} + 2x^{3} + 2x^{2} + x + 1",
+        "steps": [
+          {
+            "say": "Multiply everything out, and keep only the rests of the numbers, divided by 4."
+          }
+        ],
+        "note": "The degree is 5."
+      }
+    },
+    {
+      "line": "polymod(x^2/2 + 3, Z_7)",
+      "result": {
+        "typed": "\\operatorname{polymod}\\left(\\frac{x^{2}}{2} + 3, Z_{7}\\right)",
+        "text": "4x^2 + 3",
+        "tex": "4x^{2} + 3",
+        "steps": [
+          {
+            "say": "Multiply everything out, and keep only the rests of the numbers, divided by 7."
+          }
+        ],
+        "note": "The degree is 2."
+      }
+    },
+    {
+      "line": "polymod(x^2/2 + 3, Z_6)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "One of the denominators shares a factor with 6, so you can't divide by it on this clock.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "polymod(5x^2 + 10, Z_5)",
+      "result": {
+        "typed": "\\operatorname{polymod}\\left(5x^{2} + 10, Z_{5}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Multiply everything out, and keep only the rests of the numbers, divided by 5."
+          }
+        ],
+        "note": "Every number is 0 on this clock."
+      }
+    },
+    {
+      "line": "polymod((2t - 3)(t + 4), Z_9)",
+      "result": {
+        "typed": "\\operatorname{polymod}\\left(\\left(2t - 3\\right) \\left(t + 4\\right), Z_{9}\\right)",
+        "text": "2t^2 + 5t + 6",
+        "tex": "2t^{2} + 5t + 6",
+        "steps": [
+          {
+            "say": "Multiply everything out, and keep only the rests of the numbers, divided by 9."
+          }
+        ],
+        "note": "The degree is 2."
+      }
+    },
+    {
+      "line": "polymod(x*y, Z_5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs polynomials in one letter.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "polymod(sin(x), Z_5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This isn't a polynomial in x with plain numbers.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "polymod(x^61, Z_5)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The powers can go up to 60 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "polymod(7, Z_5)",
+      "result": {
+        "typed": "\\operatorname{polymod}\\left(7, Z_{5}\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Multiply everything out, and keep only the rests of the numbers, divided by 5."
+          }
+        ],
+        "note": "The degree is 0."
+      }
+    },
+    {
+      "line": "zerosmod(x^2 - 1, Z_8)",
+      "result": {
+        "typed": "\\operatorname{zerosmod}\\left(x^{2} - 1, Z_{8}\\right)",
+        "text": "{1, 3, 5, 7}",
+        "tex": "\\left\\{1, 3, 5, 7\\right\\}",
+        "steps": [
+          {
+            "say": "Put in every number from 0 to 7, and look at the rest, divided by 8."
+          }
+        ],
+        "note": "That's more than the degree, 2. It can happen because 8 isn't a prime number, so there are zero divisors."
+      }
+    },
+    {
+      "line": "zerosmod(x^2 + 1, Z_7)",
+      "result": {
+        "typed": "\\operatorname{zerosmod}\\left(x^{2} + 1, Z_{7}\\right)",
+        "text": "no zeros",
+        "tex": "\\text{no zeros}",
+        "steps": [
+          {
+            "say": "Put in every number from 0 to 6, and look at the rest, divided by 7."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zerosmod(x^2 + 1, Z_5)",
+      "result": {
+        "typed": "\\operatorname{zerosmod}\\left(x^{2} + 1, Z_{5}\\right)",
+        "text": "{2, 3}",
+        "tex": "\\left\\{2, 3\\right\\}",
+        "steps": [
+          {
+            "say": "Put in every number from 0 to 4, and look at the rest, divided by 5."
+          }
+        ]
+      }
+    },
+    {
+      "line": "zerosmod(x^5 - x, Z_5)",
+      "result": {
+        "typed": "\\operatorname{zerosmod}\\left(x^{5} - x, Z_{5}\\right)",
+        "text": "{0, 1, 2, 3, 4}",
+        "tex": "\\left\\{0, 1, 2, 3, 4\\right\\}",
+        "steps": [
+          {
+            "say": "Put in every number from 0 to 4, and look at the rest, divided by 5."
+          }
+        ],
+        "note": "Every number is a zero, though the polynomial isn't 0. As functions, the two are the same."
+      }
+    },
+    {
+      "line": "zerosmod(5x, Z_5)",
+      "result": {
+        "typed": "\\operatorname{zerosmod}\\left(5x, Z_{5}\\right)",
+        "text": "{0, 1, 2, 3, 4}",
+        "tex": "\\left\\{0, 1, 2, 3, 4\\right\\}",
+        "steps": [
+          {
+            "say": "Put in every number from 0 to 4, and look at the rest, divided by 5."
+          }
+        ],
+        "note": "On this clock, the polynomial is 0 everywhere."
+      }
+    },
+    {
+      "line": "zerosmod(x^2 + x, Z_6)",
+      "result": {
+        "typed": "\\operatorname{zerosmod}\\left(x^{2} + x, Z_{6}\\right)",
+        "text": "{0, 2, 3, 5}",
+        "tex": "\\left\\{0, 2, 3, 5\\right\\}",
+        "steps": [
+          {
+            "say": "Put in every number from 0 to 5, and look at the rest, divided by 6."
+          }
+        ],
+        "note": "That's more than the degree, 2. It can happen because 6 isn't a prime number, so there are zero divisors."
+      }
+    },
+    {
+      "line": "dividemod(x^4 + 1, x^2 + 2, Z_5)",
+      "result": {
+        "typed": "\\operatorname{dividemod}\\left(x^{4} + 1, x^{2} + 2, Z_{5}\\right)",
+        "text": "[x^2 + 3, 0]",
+        "tex": "\\left[x^{2} + 3, 0\\right]",
+        "steps": [
+          {
+            "say": "Take away x^2 times x^2 + 2. 3x^2 + 1 is left."
+          },
+          {
+            "say": "Take away 3 times x^2 + 2. 0 is left."
+          }
+        ],
+        "note": "The quotient, then the rest, with the numbers of Z_5. It divides evenly."
+      }
+    },
+    {
+      "line": "dividemod(x^4 + 1, 2x + 1, Z_7)",
+      "result": {
+        "typed": "\\operatorname{dividemod}\\left(x^{4} + 1, 2x + 1, Z_{7}\\right)",
+        "text": "[4x^3 + 5x^2 + x + 3, 5]",
+        "tex": "\\left[4x^{3} + 5x^{2} + x + 3, 5\\right]",
+        "steps": [
+          {
+            "say": "Take away 4x^3 times 2x + 1. 3x^3 + 1 is left."
+          },
+          {
+            "say": "Take away 5x^2 times 2x + 1. 2x^2 + 1 is left."
+          },
+          {
+            "say": "Take away x times 2x + 1. 6x + 1 is left."
+          },
+          {
+            "say": "Take away 3 times 2x + 1. 5 is left."
+          }
+        ],
+        "note": "The quotient, then the rest, with the numbers of Z_7."
+      }
+    },
+    {
+      "line": "dividemod(x^4 + 1, 2x + 1, Z_6)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "To divide, every number except 0 needs a partner, so the clock needs a prime number of hours, and 6 isn't one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "dividemod(x^4 + 1, 5, Z_5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "On this clock, the second polynomial is 0. You can't divide by it.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "dividemod(x, x^2, Z_3)",
+      "result": {
+        "typed": "\\operatorname{dividemod}\\left(x, x^{2}, Z_{3}\\right)",
+        "text": "[0, x]",
+        "tex": "\\left[0, x\\right]",
+        "note": "The quotient, then the rest, with the numbers of Z_3."
+      }
+    },
+    {
+      "line": "dividemod(x^10 - 1, x - 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{dividemod}\\left(x^{10} - 1, x - 1, Z_{2}\\right)",
+        "text": "[x^9 + x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1, 0]",
+        "tex": "\\left[x^{9} + x^{8} + x^{7} + x^{6} + x^{5} + x^{4} + x^{3} + x^{2} + x + 1, 0\\right]",
+        "steps": [
+          {
+            "say": "Take away x^9 times x + 1. x^9 + 1 is left."
+          },
+          {
+            "say": "Take away x^8 times x + 1. x^8 + 1 is left."
+          },
+          {
+            "say": "Take away x^7 times x + 1. x^7 + 1 is left."
+          },
+          {
+            "say": "Take away x^6 times x + 1. x^6 + 1 is left."
+          },
+          {
+            "say": "Take away x^5 times x + 1. x^5 + 1 is left."
+          },
+          {
+            "say": "Take away x^4 times x + 1. x^4 + 1 is left."
+          },
+          {
+            "say": "Take away x^3 times x + 1. x^3 + 1 is left."
+          },
+          {
+            "say": "Take away x^2 times x + 1. x^2 + 1 is left."
+          },
+          {
+            "say": "Take away x times x + 1. x + 1 is left."
+          },
+          {
+            "say": "Take away 1 times x + 1. 0 is left."
+          }
+        ],
+        "note": "The quotient, then the rest, with the numbers of Z_2. It divides evenly."
+      }
+    },
+    {
+      "line": "gcdmod(x^4 - 1, x^3 + x, Z_3)",
+      "result": {
+        "typed": "\\operatorname{gcdmod}\\left(x^{4} - 1, x^{3} + x, Z_{3}\\right)",
+        "text": "x^2 + 1",
+        "tex": "x^{2} + 1",
+        "steps": [
+          {
+            "say": "x^4 + 2 = (x) * (x^3 + x) + 2x^2 + 2"
+          },
+          {
+            "say": "x^3 + x = (2x) * (2x^2 + 2) + 0"
+          },
+          {
+            "say": "Multiply by 2, so that the first number is 1."
+          },
+          {
+            "say": "Going back up: x^2 + 1 = (2) * (x^4 + 2) + (x) * (x^3 + x)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gcdmod(x^3 + 4, x^2 + 1, Z_5)",
+      "result": {
+        "typed": "\\operatorname{gcdmod}\\left(x^{3} + 4, x^{2} + 1, Z_{5}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "x^3 + 4 = (x) * (x^2 + 1) + 4x + 4"
+          },
+          {
+            "say": "x^2 + 1 = (4x + 1) * (4x + 4) + 2"
+          },
+          {
+            "say": "4x + 4 = (2x + 2) * (2) + 0"
+          },
+          {
+            "say": "Multiply by 3, so that the first number is 1."
+          },
+          {
+            "say": "Going back up: 1 = (3x + 2) * (x^3 + 4) + (2x^2 + 3x + 3) * (x^2 + 1)"
+          }
+        ],
+        "note": "They share no factor."
+      }
+    },
+    {
+      "line": "gcdmod(0, 2x + 1, Z_5)",
+      "result": {
+        "typed": "\\operatorname{gcdmod}\\left(0, 2x + 1, Z_{5}\\right)",
+        "text": "x + 3",
+        "tex": "x + 3",
+        "steps": [
+          {
+            "say": "0 = (0) * (2x + 1) + 0"
+          },
+          {
+            "say": "Multiply by 3, so that the first number is 1."
+          },
+          {
+            "say": "Going back up: x + 3 = (0) * (0) + (3) * (2x + 1)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "gcdmod(0, 0, Z_5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Everything divides 0, so there's no greatest common divisor.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "gcdmod(3, x, Z_5)",
+      "result": {
+        "typed": "\\operatorname{gcdmod}\\left(3, x, Z_{5}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "3 = (0) * (x) + 3"
+          },
+          {
+            "say": "x = (2x) * (3) + 0"
+          },
+          {
+            "say": "Multiply by 2, so that the first number is 1."
+          },
+          {
+            "say": "Going back up: 1 = (2) * (3) + (0) * (x)"
+          }
+        ],
+        "note": "They share no factor."
+      }
+    },
+    {
+      "line": "factormod(x^4 + 1, Z_5)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{4} + 1, Z_{5}\\right)",
+        "text": "(x^2 + 2)(x^2 + 3)",
+        "tex": "\\left(x^{2} + 2\\right) \\left(x^{2} + 3\\right)",
+        "steps": [
+          {
+            "say": "Try all 5 numbers. None is a zero, so there's no factor of degree 1."
+          },
+          {
+            "say": "There are 2 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(x^4 + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{4} + 1, Z_{2}\\right)",
+        "text": "(x + 1)^4",
+        "tex": "\\left(x + 1\\right)^{4}",
+        "steps": [
+          {
+            "say": "Try all 2 numbers. The zero is 1, and each zero a gives a factor x - a. On this clock, x - a is x + 2 - a."
+          },
+          {
+            "say": "There are 4 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(x^4 + 1, Z_3)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{4} + 1, Z_{3}\\right)",
+        "text": "(x^2 + x + 2)(x^2 + 2x + 2)",
+        "tex": "\\left(x^{2} + x + 2\\right) \\left(x^{2} + 2x + 2\\right)",
+        "steps": [
+          {
+            "say": "Try all 3 numbers. None is a zero, so there's no factor of degree 1."
+          },
+          {
+            "say": "There are 2 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(x^15 - 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{15} - 1, Z_{2}\\right)",
+        "text": "(x + 1)(x^2 + x + 1)(x^4 + x + 1)(x^4 + x^3 + 1)(x^4 + x^3 + x^2 + x + 1)",
+        "tex": "\\left(x + 1\\right) \\left(x^{2} + x + 1\\right) \\left(x^{4} + x + 1\\right) \\left(x^{4} + x^{3} + 1\\right) \\left(x^{4} + x^{3} + x^{2} + x + 1\\right)",
+        "steps": [
+          {
+            "say": "Try all 2 numbers. The zero is 1, and each zero a gives a factor x - a. On this clock, x - a is x + 2 - a."
+          },
+          {
+            "say": "There are 5 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(3x^3 + 6x, Z_7)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(3x^{3} + 6x, Z_{7}\\right)",
+        "text": "3x*(x^2 + 2)",
+        "tex": "3x \\left(x^{2} + 2\\right)",
+        "steps": [
+          {
+            "say": "Try all 7 numbers. The zero is 0, and each zero a gives a factor x - a. On this clock, x - a is x + 7 - a."
+          },
+          {
+            "say": "There are 2 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(x^2 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{2} + x + 1, Z_{2}\\right)",
+        "text": "x^2 + x + 1",
+        "tex": "x^{2} + x + 1",
+        "steps": [
+          {
+            "say": "Try all 2 numbers. None is a zero, so there's no factor of degree 1."
+          },
+          {
+            "say": "No smaller polynomial divides it."
+          }
+        ],
+        "note": "It's irreducible."
+      }
+    },
+    {
+      "line": "factormod(x^8 + x^6 + x^4 + x^2 + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{8} + x^{6} + x^{4} + x^{2} + 1, Z_{2}\\right)",
+        "text": "(x^4 + x^3 + x^2 + x + 1)^2",
+        "tex": "\\left(x^{4} + x^{3} + x^{2} + x + 1\\right)^{2}",
+        "steps": [
+          {
+            "say": "Try all 2 numbers. None is a zero, so there's no factor of degree 1."
+          },
+          {
+            "say": "There are 2 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(x^60 - 1, Z_7)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{60} - 1, Z_{7}\\right)",
+        "text": "(x + 1)(x + 2)(x + 3)(x + 4)(x + 5)(x + 6)(x^2 + 1)(x^2 + 2)(x^2 + 4)(x^4 + x^3 + x^2 + x + 1)(x^4 + x^3 + 2x^2 + 3x + 2)(x^4 + 2x^3 + x^2 + 3x + 4)(x^4 + 2x^3 + 4x^2 + x + 2)(x^4 + 3x^3 + 2x^2 + 6x + 4)(x^4 + 3x^3 + 4x^2 + 4x + 1)(x^4 + 4x^3 + 2x^2 + x + 4)(x^4 + 4x^3 + 4x^2 + 3x + 1)(x^4 + 5x^3 + x^2 + 4x + 4)(x^4 + 5x^3 + 4x^2 + 6x + 2)(x^4 + 6x^3 + x^2 + 6x + 1)(x^4 + 6x^3 + 2x^2 + 4x + 2)",
+        "tex": "\\left(x + 1\\right) \\left(x + 2\\right) \\left(x + 3\\right) \\left(x + 4\\right) \\left(x + 5\\right) \\left(x + 6\\right) \\left(x^{2} + 1\\right) \\left(x^{2} + 2\\right) \\left(x^{2} + 4\\right) \\left(x^{4} + x^{3} + x^{2} + x + 1\\right) \\left(x^{4} + x^{3} + 2x^{2} + 3x + 2\\right) \\left(x^{4} + 2x^{3} + x^{2} + 3x + 4\\right) \\left(x^{4} + 2x^{3} + 4x^{2} + x + 2\\right) \\left(x^{4} + 3x^{3} + 2x^{2} + 6x + 4\\right) \\left(x^{4} + 3x^{3} + 4x^{2} + 4x + 1\\right) \\left(x^{4} + 4x^{3} + 2x^{2} + x + 4\\right) \\left(x^{4} + 4x^{3} + 4x^{2} + 3x + 1\\right) \\left(x^{4} + 5x^{3} + x^{2} + 4x + 4\\right) \\left(x^{4} + 5x^{3} + 4x^{2} + 6x + 2\\right) \\left(x^{4} + 6x^{3} + x^{2} + 6x + 1\\right) \\left(x^{4} + 6x^{3} + 2x^{2} + 4x + 2\\right)",
+        "steps": [
+          {
+            "say": "Try all 7 numbers. The zeros are 1, 2, 3, 4, 5 and 6, and each zero a gives a factor x - a. On this clock, x - a is x + 7 - a."
+          },
+          {
+            "say": "There are 21 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(x^9 + 1, Z_3)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{9} + 1, Z_{3}\\right)",
+        "text": "(x + 1)^9",
+        "tex": "\\left(x + 1\\right)^{9}",
+        "steps": [
+          {
+            "say": "Try all 3 numbers. The zero is 2, and each zero a gives a factor x - a. On this clock, x - a is x + 3 - a."
+          },
+          {
+            "say": "There are 9 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(5, Z_7)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(5, Z_{7}\\right)",
+        "text": "5",
+        "tex": "5"
+      }
+    },
+    {
+      "line": "factormod(7, Z_7)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "On this clock, the polynomial is 0. It has no factors.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "factormod(x^2, Z_4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Factors are only clear if every number except 0 has a partner, so the clock needs a prime number of hours, and 4 isn't one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "factormod(x^12 + x^6 + 2, Z_97)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(x^{12} + x^{6} + 2, Z_{97}\\right)",
+        "text": "(x^6 + 30x^3 + 14)(x^6 + 67x^3 + 14)",
+        "tex": "\\left(x^{6} + 30x^{3} + 14\\right) \\left(x^{6} + 67x^{3} + 14\\right)",
+        "steps": [
+          {
+            "say": "Try all 97 numbers. None is a zero, so there's no factor of degree 1."
+          },
+          {
+            "say": "There are 2 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "factormod(t^5 - t, Z_5)",
+      "result": {
+        "typed": "\\operatorname{factormod}\\left(t^{5} - t, Z_{5}\\right)",
+        "text": "t*(t + 1)(t + 2)(t + 3)(t + 4)",
+        "tex": "t \\left(t + 1\\right) \\left(t + 2\\right) \\left(t + 3\\right) \\left(t + 4\\right)",
+        "steps": [
+          {
+            "say": "Try all 5 numbers. The zeros are 0, 1, 2, 3 and 4, and each zero a gives a factor t - a. On this clock, t - a is t + 5 - a."
+          },
+          {
+            "say": "There are 5 factors, and none of them can be split again."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^4 + 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{4} + 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Put in x + 1 for x: x^4 + 4x^3 + 6x^2 + 4x + 2. If one of the two can be factored, so can the other."
+          },
+          {
+            "say": "Eisenstein with the prime number 2: it divides every number except the first one, and 4 doesn't divide the last one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^4 - 10x^2 + 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{4} - 10x^{2} + 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "All polynomials with whole numbers that could be a factor were tried. None divides it."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^4 + 4)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{4} + 4\\right)",
+        "text": "not irreducible",
+        "tex": "\\text{not irreducible}",
+        "steps": [
+          {
+            "say": "It's a product of smaller ones.",
+            "text": "(x^2 + 2x + 2)(x^2 - 2x + 2)",
+            "tex": "\\left(x^{2} + 2x + 2\\right) \\left(x^{2} - 2x + 2\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^3 - 2)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{3} - 2\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Eisenstein with the prime number 2: it divides every number except the first one, and 4 doesn't divide the last one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^2 + x + 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{2} + x + 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Put in x + 1 for x: x^2 + 3x + 3. If one of the two can be factored, so can the other."
+          },
+          {
+            "say": "Eisenstein with the prime number 3: it divides every number except the first one, and 9 doesn't divide the last one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^3 + x + 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{3} + x + 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "A factor would have the degree 1, and so there would be a zero."
+          },
+          {
+            "say": "Only fractions made of a divisor of the last number over a divisor of the first one could be zeros. None of them is."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(3x + 6)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(3x + 6\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Its degree is 1, so it can't be a product of two smaller ones."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^5 - x - 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{5} - x - 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Look at it on the clock Z_3: x^5 + 2x + 2. There, no smaller polynomial divides it."
+          },
+          {
+            "say": "If it had factors with whole numbers, they would be factors on every clock, too."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^2/2 - 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(\\frac{x^{2}}{2} - 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Eisenstein with the prime number 2: it divides every number except the first one, and 4 doesn't divide the last one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^2 - 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{2} - 1\\right)",
+        "text": "not irreducible",
+        "tex": "\\text{not irreducible}",
+        "steps": [
+          {
+            "say": "It's a product of smaller ones.",
+            "text": "(x + 1)(x - 1)",
+            "tex": "\\left(x + 1\\right) \\left(x - 1\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This question is for polynomials of degree 1 and up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "irreducible(x^4 + x^3 + x^2 + x + 1)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{4} + x^{3} + x^{2} + x + 1\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Put in x + 1 for x: x^4 + 5x^3 + 10x^2 + 10x + 5. If one of the two can be factored, so can the other."
+          },
+          {
+            "say": "Eisenstein with the prime number 5: it divides every number except the first one, and 25 doesn't divide the last one."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^4 + 1, Z_5)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{4} + 1, Z_{5}\\right)",
+        "text": "not irreducible",
+        "tex": "\\text{not irreducible}",
+        "steps": [
+          {
+            "say": "x^4 + 1 = (x^2 + 2) (x^2 + 3)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^2 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{2} + x + 1, Z_{2}\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "It has no zeros, and a factor of a polynomial of degree 2 or 3 always gives a zero."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x^4 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x^{4} + x + 1, Z_{2}\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "No smaller polynomial divides it."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{irreducible}\\left(x + 1, Z_{2}\\right)",
+        "text": "irreducible",
+        "tex": "\\text{irreducible}",
+        "steps": [
+          {
+            "say": "Its degree is 1, so it can't be a product of two smaller ones."
+          }
+        ]
+      }
+    },
+    {
+      "line": "irreducible(4, Z_7)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "On this clock, only a number is left. The question is for polynomials of degree 1 and up.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "irreducible(x^2 + 1, Z_6)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Factors are only clear if every number except 0 has a partner, so the clock needs a prime number of hours, and 6 isn't one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "irreducibles(Z_2, 4)",
+      "result": {
+        "typed": "\\operatorname{irreducibles}\\left(Z_{2}, 4\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "There are 2^4 = 16 polynomials of degree 4 that start with 1 times the highest power."
+          },
+          {
+            "say": "(2^4 - 2^2) / 4 = 3 of them are irreducible."
+          }
+        ],
+        "table": {
+          "head": [
+            "Number",
+            "Polynomial"
+          ],
+          "rows": [
+            [
+              "1",
+              "x^4 + x + 1"
+            ],
+            [
+              "2",
+              "x^4 + x^3 + 1"
+            ],
+            [
+              "3",
+              "x^4 + x^3 + x^2 + x + 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "irreducibles(Z_2, 1)",
+      "result": {
+        "typed": "\\operatorname{irreducibles}\\left(Z_{2}, 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "There are 2^1 = 2 polynomials of degree 1 that start with 1 times the highest power."
+          },
+          {
+            "say": "All of them are irreducible."
+          }
+        ],
+        "table": {
+          "head": [
+            "Number",
+            "Polynomial"
+          ],
+          "rows": [
+            [
+              "1",
+              "x"
+            ],
+            [
+              "2",
+              "x + 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "irreducibles(Z_3, 2)",
+      "result": {
+        "typed": "\\operatorname{irreducibles}\\left(Z_{3}, 2\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "There are 3^2 = 9 polynomials of degree 2 that start with 1 times the highest power."
+          },
+          {
+            "say": "(3^2 - 3^1) / 2 = 3 of them are irreducible."
+          }
+        ],
+        "table": {
+          "head": [
+            "Number",
+            "Polynomial"
+          ],
+          "rows": [
+            [
+              "1",
+              "x^2 + 1"
+            ],
+            [
+              "2",
+              "x^2 + x + 2"
+            ],
+            [
+              "3",
+              "x^2 + 2x + 2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "irreducibles(Z_7, 12)",
+      "result": {
+        "typed": "\\operatorname{irreducibles}\\left(Z_{7}, 12\\right)",
+        "text": "1153430600",
+        "tex": "1153430600",
+        "steps": [
+          {
+            "say": "There are 7^12 = 13841287201 polynomials of degree 12 that start with 1 times the highest power."
+          },
+          {
+            "say": "(7^12 - 7^6 - 7^4 + 7^2) / 12 = 1153430600 of them are irreducible."
+          }
+        ],
+        "note": "These are too many to list."
+      }
+    },
+    {
+      "line": "irreducibles(Z_2, 11)",
+      "result": {
+        "typed": "\\operatorname{irreducibles}\\left(Z_{2}, 11\\right)",
+        "text": "186",
+        "tex": "186",
+        "steps": [
+          {
+            "say": "There are 2^11 = 2048 polynomials of degree 11 that start with 1 times the highest power."
+          },
+          {
+            "say": "(2^11 - 2^1) / 11 = 186 of them are irreducible."
+          }
+        ],
+        "note": "These are too many to list."
+      }
+    },
+    {
+      "line": "irreducibles(Z_2, 21)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From degree 1 to degree 20.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "irreducibles(Z_6, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Factors are only clear if every number except 0 has a partner, so the clock needs a prime number of hours, and 6 isn't one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "restring(x^2 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{2} + x + 1, Z_{2}\\right)",
+        "text": "a field",
+        "tex": "\\text{a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 2, divided by x^2 + x + 1. That makes 2^2 = 4 members."
+          },
+          {
+            "say": "Calculate with x^2 = x + 1."
+          },
+          {
+            "say": "x^2 + x + 1 is irreducible. So every rest except 0 shares no factor with it, and has a partner that makes 1."
+          }
+        ],
+        "note": "It has 4 members.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "x",
+            "x + 1"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "x",
+              "x + 1"
+            ],
+            [
+              "x",
+              "x",
+              "x + 1",
+              "1"
+            ],
+            [
+              "x + 1",
+              "x + 1",
+              "1",
+              "x"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restring(x^2 + 1, Z_3)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{2} + 1, Z_{3}\\right)",
+        "text": "a field",
+        "tex": "\\text{a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 2, divided by x^2 + 1. That makes 3^2 = 9 members."
+          },
+          {
+            "say": "Calculate with x^2 = 2."
+          },
+          {
+            "say": "x^2 + 1 is irreducible. So every rest except 0 shares no factor with it, and has a partner that makes 1."
+          }
+        ],
+        "note": "It has 9 members.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "2",
+            "x",
+            "x + 1",
+            "x + 2",
+            "2x",
+            "2x + 1",
+            "2x + 2"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "x",
+              "x + 1",
+              "x + 2",
+              "2x",
+              "2x + 1",
+              "2x + 2"
+            ],
+            [
+              "2",
+              "2",
+              "1",
+              "2x",
+              "2x + 2",
+              "2x + 1",
+              "x",
+              "x + 2",
+              "x + 1"
+            ],
+            [
+              "x",
+              "x",
+              "2x",
+              "2",
+              "x + 2",
+              "2x + 2",
+              "1",
+              "x + 1",
+              "2x + 1"
+            ],
+            [
+              "x + 1",
+              "x + 1",
+              "2x + 2",
+              "x + 2",
+              "2x",
+              "1",
+              "2x + 1",
+              "2",
+              "x"
+            ],
+            [
+              "x + 2",
+              "x + 2",
+              "2x + 1",
+              "2x + 2",
+              "1",
+              "x",
+              "x + 1",
+              "2x",
+              "2"
+            ],
+            [
+              "2x",
+              "2x",
+              "x",
+              "1",
+              "2x + 1",
+              "x + 1",
+              "2",
+              "2x + 2",
+              "x + 2"
+            ],
+            [
+              "2x + 1",
+              "2x + 1",
+              "x + 2",
+              "x + 1",
+              "2",
+              "2x",
+              "2x + 2",
+              "x",
+              "1"
+            ],
+            [
+              "2x + 2",
+              "2x + 2",
+              "x + 1",
+              "2x + 1",
+              "x",
+              "2",
+              "x + 2",
+              "1",
+              "2x"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restring(x^2 + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{2} + 1, Z_{2}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 2, divided by x^2 + 1. That makes 2^2 = 4 members."
+          },
+          {
+            "say": "Calculate with x^2 = 1."
+          },
+          {
+            "say": "x^2 + 1 = (x + 1) * (x + 1). So these two make 0, though neither of them is 0."
+          }
+        ],
+        "note": "It has 4 members.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "x",
+            "x + 1"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "x",
+              "x + 1"
+            ],
+            [
+              "x",
+              "x",
+              "1",
+              "x + 1"
+            ],
+            [
+              "x + 1",
+              "x + 1",
+              "x + 1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restring(x^2 + 1, Z_5)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{2} + 1, Z_{5}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 2, divided by x^2 + 1. That makes 5^2 = 25 members."
+          },
+          {
+            "say": "Calculate with x^2 = 4."
+          },
+          {
+            "say": "x^2 + 1 = (x + 2) * (x + 3). So these two make 0, though neither of them is 0."
+          }
+        ],
+        "note": "It has 25 members."
+      }
+    },
+    {
+      "line": "restring(x^3 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{3} + x + 1, Z_{2}\\right)",
+        "text": "a field",
+        "tex": "\\text{a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 3, divided by x^3 + x + 1. That makes 2^3 = 8 members."
+          },
+          {
+            "say": "Calculate with x^3 = x + 1."
+          },
+          {
+            "say": "x^3 + x + 1 is irreducible. So every rest except 0 shares no factor with it, and has a partner that makes 1."
+          }
+        ],
+        "note": "It has 8 members.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "x",
+            "x + 1",
+            "x^2",
+            "x^2 + 1",
+            "x^2 + x",
+            "x^2 + x + 1"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "x",
+              "x + 1",
+              "x^2",
+              "x^2 + 1",
+              "x^2 + x",
+              "x^2 + x + 1"
+            ],
+            [
+              "x",
+              "x",
+              "x^2",
+              "x^2 + x",
+              "x + 1",
+              "1",
+              "x^2 + x + 1",
+              "x^2 + 1"
+            ],
+            [
+              "x + 1",
+              "x + 1",
+              "x^2 + x",
+              "x^2 + 1",
+              "x^2 + x + 1",
+              "x^2",
+              "1",
+              "x"
+            ],
+            [
+              "x^2",
+              "x^2",
+              "x + 1",
+              "x^2 + x + 1",
+              "x^2 + x",
+              "x",
+              "x^2 + 1",
+              "1"
+            ],
+            [
+              "x^2 + 1",
+              "x^2 + 1",
+              "1",
+              "x^2",
+              "x",
+              "x^2 + x + 1",
+              "x + 1",
+              "x^2 + x"
+            ],
+            [
+              "x^2 + x",
+              "x^2 + x",
+              "x^2 + x + 1",
+              "1",
+              "x^2 + 1",
+              "x + 1",
+              "x",
+              "x^2"
+            ],
+            [
+              "x^2 + x + 1",
+              "x^2 + x + 1",
+              "x^2 + 1",
+              "x",
+              "1",
+              "x^2 + x",
+              "x^2",
+              "x + 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restring(x^2, Z_3)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{2}, Z_{3}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 2, divided by x^2. That makes 3^2 = 9 members."
+          },
+          {
+            "say": "Calculate with x^2 = 0."
+          },
+          {
+            "say": "x^2 = (x) * (x). So these two make 0, though neither of them is 0."
+          }
+        ],
+        "note": "It has 9 members.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "2",
+            "x",
+            "x + 1",
+            "x + 2",
+            "2x",
+            "2x + 1",
+            "2x + 2"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2",
+              "x",
+              "x + 1",
+              "x + 2",
+              "2x",
+              "2x + 1",
+              "2x + 2"
+            ],
+            [
+              "2",
+              "2",
+              "1",
+              "2x",
+              "2x + 2",
+              "2x + 1",
+              "x",
+              "x + 2",
+              "x + 1"
+            ],
+            [
+              "x",
+              "x",
+              "2x",
+              "0",
+              "x",
+              "2x",
+              "0",
+              "x",
+              "2x"
+            ],
+            [
+              "x + 1",
+              "x + 1",
+              "2x + 2",
+              "x",
+              "2x + 1",
+              "2",
+              "2x",
+              "1",
+              "x + 2"
+            ],
+            [
+              "x + 2",
+              "x + 2",
+              "2x + 1",
+              "2x",
+              "2",
+              "x + 1",
+              "x",
+              "2x + 2",
+              "1"
+            ],
+            [
+              "2x",
+              "2x",
+              "x",
+              "0",
+              "2x",
+              "x",
+              "0",
+              "2x",
+              "x"
+            ],
+            [
+              "2x + 1",
+              "2x + 1",
+              "x + 2",
+              "x",
+              "1",
+              "2x + 2",
+              "2x",
+              "x + 1",
+              "2"
+            ],
+            [
+              "2x + 2",
+              "2x + 2",
+              "x + 1",
+              "2x",
+              "x + 2",
+              "1",
+              "x",
+              "2",
+              "2x + 1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restring(x^20 + 1, Z_97)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(x^{20} + 1, Z_{97}\\right)",
+        "text": "not a field",
+        "tex": "\\text{not a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 20, divided by x^20 + 1. That makes 97^20 = 5437943429267472574499737549036572950401 members."
+          },
+          {
+            "say": "Calculate with x^20 = 96."
+          },
+          {
+            "say": "x^20 + 1 = (x + 33) * (x^19 + 64x^18 + 22x^17 + 50x^16 + 96x^15 + 33x^14 + 75x^13 + 47x^12 + x^11 + 64x^10 + 22x^9 + 50x^8 + 96x^7 + 33x^6 + 75x^5 + 47x^4 + x^3 + 64x^2 + 22x + 50). So these two make 0, though neither of them is 0."
+          }
+        ],
+        "note": "It has 5437943429267472574499737549036572950401 members."
+      }
+    },
+    {
+      "line": "restring(3, Z_5)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The polynomial needs a degree of 1 or more.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "restring(2x + 1, Z_3)",
+      "result": {
+        "typed": "\\operatorname{restring}\\left(2x + 1, Z_{3}\\right)",
+        "text": "a field",
+        "tex": "\\text{a field}",
+        "steps": [
+          {
+            "say": "Every polynomial leaves a rest with a degree below 1, divided by 2x + 1. That makes 3^1 = 3 members."
+          },
+          {
+            "say": "Calculate with x = 1."
+          },
+          {
+            "say": "2x + 1 is irreducible. So every rest except 0 shares no factor with it, and has a partner that makes 1."
+          }
+        ],
+        "note": "It has 3 members.",
+        "table": {
+          "head": [
+            "*",
+            "1",
+            "2"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "restinverse(x + 1, x^2 + 2, Z_5)",
+      "result": {
+        "typed": "\\operatorname{restinverse}\\left(x + 1, x^{2} + 2, Z_{5}\\right)",
+        "text": "3x + 2",
+        "tex": "3x + 2",
+        "steps": [
+          {
+            "say": "x^2 + 2 = (x + 4) * (x + 1) + 3"
+          },
+          {
+            "say": "x + 1 = (2x + 2) * (3) + 0"
+          },
+          {
+            "say": "Going back up: (3x + 2) * (x + 1) leaves the rest 1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "restinverse(x, x^2 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{restinverse}\\left(x, x^{2} + x + 1, Z_{2}\\right)",
+        "text": "x + 1",
+        "tex": "x + 1",
+        "steps": [
+          {
+            "say": "x^2 + x + 1 = (x + 1) * (x) + 1"
+          },
+          {
+            "say": "x = (x) * (1) + 0"
+          },
+          {
+            "say": "Going back up: (x + 1) * (x) leaves the rest 1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "restinverse(x + 1, x^2 + 1, Z_2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "x + 1 has no inverse here, because both share the factor x + 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "restinverse(x^5, x^4 + x + 1, Z_2)",
+      "result": {
+        "typed": "\\operatorname{restinverse}\\left(x^{5}, x^{4} + x + 1, Z_{2}\\right)",
+        "text": "x^2 + x + 1",
+        "tex": "x^{2} + x + 1",
+        "steps": [
+          {
+            "say": "x^4 + x + 1 = (x^2 + x + 1) * (x^2 + x) + 1"
+          },
+          {
+            "say": "x^2 + x = (x^2 + x) * (1) + 0"
+          },
+          {
+            "say": "Going back up: (x^2 + x + 1) * (x^2 + x) leaves the rest 1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "restinverse(0, x^2 + 1, Z_3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "0 has no inverse here, because both share the factor x^2 + 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "restinverse(2, x^2 + 1, Z_3)",
+      "result": {
+        "typed": "\\operatorname{restinverse}\\left(2, x^{2} + 1, Z_{3}\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "x^2 + 1 = (2x^2 + 2) * (2) + 0"
+          },
+          {
+            "say": "Going back up: (2) * (2) leaves the rest 1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gaussfactor(6)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(6\\right)",
+        "text": "-i*3(1 + i)^2",
+        "tex": "-i \\cdot 3 \\left(1 + i\\right)^{2}",
+        "steps": [
+          {
+            "say": "The norm is 36 = 2^2 * 3^2. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "2 = 1^2 + 1^2, so it splits. Here is 1 + i."
+          },
+          {
+            "say": "3 leaves the rest 3, divided by 4. So it stays a prime number."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gaussfactor(6i)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(6i\\right)",
+        "text": "3(1 + i)^2",
+        "tex": "3 \\left(1 + i\\right)^{2}",
+        "steps": [
+          {
+            "say": "The norm is 36 = 2^2 * 3^2. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "2 = 1^2 + 1^2, so it splits. Here is 1 + i."
+          },
+          {
+            "say": "3 leaves the rest 3, divided by 4. So it stays a prime number."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gaussfactor(9 - 9i)",
+      "result": {
+        "typed": "\\operatorname{gaussfactor}\\left(9 - 9i\\right)",
+        "text": "-i*3^2*(1 + i)",
+        "tex": "-i \\cdot 3^{2} \\left(1 + i\\right)",
+        "steps": [
+          {
+            "say": "The norm is 162 = 2 * 3^4. The norms of the prime factors multiply to it."
+          },
+          {
+            "say": "2 = 1^2 + 1^2, so it splits. Here is 1 + i."
+          },
+          {
+            "say": "3 leaves the rest 3, divided by 4. So it stays a prime number."
+          }
+        ]
       }
     }
   ],

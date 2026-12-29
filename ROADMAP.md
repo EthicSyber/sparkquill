@@ -358,7 +358,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Abstract algebra, unit 1: symmetry and groups** (v2.87.0): 16 lessons, from a square cut out of paper to all commutative groups, a deck with typed answers, endless practice, and fifteen new math tools
 - ✅ **Abstract algebra, unit 2: inside a group** (v2.88.0): 16 lessons, from subgroups to the theorem about maps, a deck with typed answers, endless practice, and fifteen new math tools
 - ✅ **Abstract algebra, unit 3: groups at work** (v2.89.0): 16 lessons, from orbits to Rubik's cube, a deck with typed answers, endless practice, and fifteen new math tools
-- ⬜ **Abstract algebra, unit 4**: rings and polynomials
+- ✅ **Abstract algebra, unit 4: rings and polynomials** (v2.90.0): 16 lessons, from clocks that multiply to fields made of polynomials, a deck with typed answers, endless practice, and sixteen new math tools
 - ⬜ **Abstract algebra, unit 5**: fields, codes, and no formula for degree five
 - ⬜ **Beyond**: real analysis and topology
 - 💭 A site of its own for mathematics, built on SparkQuill

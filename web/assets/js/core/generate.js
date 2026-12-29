@@ -20747,6 +20747,590 @@ function wrkTouch(rng) {
   return loopsIs(ask, right, [turnedBack(right), thenOf(a, b), thenOf(b, a), a], `They share only ${x}, so it's a loop of 3.`);
 }
 
+/** A polynomial without zeros in front. The highest power comes first. */
+function trimmed(p) {
+  const k = p.findIndex(Boolean);
+  return k < 0 ? [] : p.slice(k);
+}
+
+/** The product of two polynomials, with the rests on a clock, or with whole numbers if n is 0. */
+function timesOn(a, b, n) {
+  const out = Array(a.length + b.length - 1).fill(0);
+  a.forEach((x, i) =>
+    b.forEach((y, j) => {
+      out[i + j] += x * y;
+    }),
+  );
+  return trimmed(out.map((c) => (n ? modulo(c, n) : c)));
+}
+
+/** The quotient and the rest, divided by a polynomial that starts with 1. */
+function splitOn(p, g, n) {
+  const left = [...p];
+  const q = [];
+  for (let i = 0; i <= p.length - g.length; i += 1) {
+    const c = modulo(left[i], n);
+    q.push(c);
+    g.forEach((y, j) => {
+      left[i + j] -= c * y;
+    });
+  }
+  return [trimmed(q), trimmed(left.map((c) => modulo(c, n)))];
+}
+
+/** A question with a polynomial as its answer. The ones on a clock have rests as their numbers. */
+function polyIs(ask, right, wrong, why, n) {
+  const p = right.length ? right : [0];
+  const near = [1, 2].flatMap((k) => p.map((_, j) => p.map((c, i) => c + (i === p.length - j - 1 ? k : 0))));
+  near.push([1, ...p], [1, ...p.slice(0, -1), p.at(-1) + 1], [1, 0, ...p]);
+  const tidy = (w) => poly(w.map((c) => (n ? modulo(c, n) : c)));
+  const said = poly(p);
+  return {
+    prompt: ask,
+    right: f(said),
+    accept: [said],
+    match: 'math',
+    wrong: without(wrong.map(tidy), said).map(f),
+    more: without(near.map(tidy), said).map(f),
+    why,
+  };
+}
+
+function withI(a, b) {
+  if (!b) return String(a);
+  const size = `${abs(b) === 1 ? '' : abs(b)}i`;
+  return a ? `${a} ${b < 0 ? '-' : '+'} ${size}` : `${b < 0 ? '-' : ''}${size}`;
+}
+
+function withIIs(ask, [a, b], wrong, why) {
+  const said = withI(a, b);
+  return {
+    prompt: ask,
+    right: f(said),
+    accept: [said],
+    match: 'math',
+    wrong: without(
+      wrong.map((w) => withI(...w)),
+      said,
+    ).map(f),
+    more: [withI(a + 1, b), withI(a, b + 1), withI(a - 1, b), withI(a, b - 1)].map(f),
+    why,
+  };
+}
+
+const withNumbers = (n) => `with numbers from 0 to ${n - 1}`;
+const backOn = (a, n) => firstN(n - 1).find((k) => (k * a) % n === 1);
+const zerosOf = (n) => Array(n).fill(0);
+const onZ = (n) => f(`Z_{${n}}`);
+
+const LOW_PRIMES = [3, 5, 7, 11, 13];
+/** Prime numbers that are a sum of two squares, with the two numbers. */
+const TWO_SQUARES = range(2, 12)
+  .flatMap((b) => firstN(b - 1).map((a) => [a * a + b * b, a, b]))
+  .filter(([n]) => primesOf(n).length === 1 && primesOf(n)[0][1] === 1);
+/** Prime numbers with the rest 3 after dividing by 4. */
+const STAY_PRIME = [3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83, 103, 107, 127];
+/** Polynomials over the clock with 2 hours, by degree: the ones that don't split, and some that do and have no zero or only one. */
+const NO_PIECES = {
+  3: [
+    [1, 0, 1, 1],
+    [1, 1, 0, 1],
+  ],
+  4: [
+    [1, 0, 0, 1, 1],
+    [1, 1, 0, 0, 1],
+    [1, 1, 1, 1, 1],
+  ],
+};
+const IN_PIECES = {
+  3: [
+    [1, 0, 0, 1],
+    [1, 1, 1, 1],
+    [1, 0, 1, 0],
+    [1, 1, 0, 0],
+    [1, 1, 1, 0],
+  ],
+  4: [
+    [1, 0, 0, 0, 1],
+    [1, 0, 1, 0, 1],
+    [1, 1, 0, 1, 0],
+    [1, 0, 1, 1, 0],
+    [1, 1, 1, 0, 1],
+    [1, 0, 1, 1, 1],
+    [1, 1, 0, 1, 1],
+  ],
+};
+
+function polClock(rng) {
+  const n = rng.int(7, 16);
+  const [a, b, c] = [rng.int(2, n - 1), rng.int(2, n - 1), rng.int(1, n - 1)];
+  const v = a * b + c;
+  const wrong = [quotient(v, n), (v + 1) % n, (a * (b + c)) % n, (a + b + c) % n];
+  const why = `${f(`${a} ${DOT} ${b} + ${c} = ${v}`)}, and ${f(`${v} = ${quotient(v, n)} ${DOT} ${n} + ${v % n}`)}.`;
+  return restIs(`What's ${f(`${a} ${DOT} ${b} + ${c}`)} on the clock ${onZ(n)}?`, v % n, wrong, why);
+}
+
+function polPartner(rng) {
+  const n = rng.pick(RICH);
+  const a = rng.pick(range(2, n - 1).filter((k) => gcd(k, n) > 1));
+  const d = gcd(a, n);
+  const why = `${a} and ${n} share ${d}, and ${f(`${n} : ${d} = ${n / d}`)}. ${f(`${a} ${DOT} ${n / d} = ${a / d} ${DOT} ${n}`)}.`;
+  return restIs(`What's the smallest number above 0 that makes 0 with ${a} on the clock ${onZ(n)}?`, n / d, [d, n - a, n, a], why);
+}
+
+function polDivisors(rng) {
+  const n = rng.pick(RICH);
+  const k = coprimeTo(n).length;
+  const why = `${k} numbers are units. All others except 0 are zero divisors: ${f(`${n} - 1 - ${k} = ${n - 1 - k}`)}.`;
+  return restIs(`How many zero divisors does the ring ${onZ(n)} have? 0 doesn't count.`, n - 1 - k, [k, n - k, n - 2 - k, n - 1], why);
+}
+
+function polInverse(rng) {
+  const p = rng.pick(LOW_PRIMES.slice(1));
+  const a = rng.int(2, p - 2);
+  const right = backOn(a, p);
+  const ask = `What's the inverse of ${a} in the ring ${onZ(p)}? Write a number from 1 to ${p - 1}.`;
+  return restIs(ask, right, [p - a, p - right, a], `${f(`${a} ${DOT} ${right} = ${a * right}`)}, and that leaves 1.`);
+}
+
+function polSolve(rng) {
+  const p = rng.pick(LOW_PRIMES.slice(1));
+  const [a, x, b] = [rng.int(2, p - 1), rng.int(0, p - 1), rng.int(1, p - 1)];
+  const c = (a * x + b) % p;
+  const turn = backOn(a, p);
+  const ask = `Solve ${f(`${a}x + ${b} = ${c}`)} on the clock ${onZ(p)}. Write a number from 0 to ${p - 1}.`;
+  const wrong = [modulo(c - b, p), (x + 1) % p, ((c + b) * turn) % p, (p - x) % p];
+  return restIs(ask, x, wrong, `${f(`${a}x = ${modulo(c - b, p)}`)}, and the inverse of ${a} is ${turn}.`);
+}
+
+function polSquare(rng) {
+  const [p, q] = rng.shuffled(LOW_PRIMES);
+  const n = p * q;
+  const one = range(2, n - 1).find((x) => x % p === 1 && x % q === 0);
+  const right = n + 1 - one;
+  const ask = `On ${onZ(n)}, two numbers above 1 are their own square. One is ${one}. What's the other one?`;
+  const why = `If ${f('a^2 = a')}, then ${f('(1 - a)^2 = 1 - a')}. ${f(`1 - ${one}`)} leaves ${right}.`;
+  return restIs(ask, right, [n - one, one + 1, n - 1, right + 1], why);
+}
+
+const MANY_ZEROS = [8, 9, 12, 16, 18, 20, 24, 25, 27, 32, 36, 40, 45, 48, 49, 50, 54, 60, 64, 72, 75, 80, 81, 90, 96, 98, 100];
+
+function polPowers(rng) {
+  const n = rng.pick(MANY_ZEROS);
+  const r = product(primesOf(n).map(([p]) => p));
+  const why = `All primes of ${n} have to be in the number, so it's a multiple of ${r}: ${f(`${n} : ${r} = ${n / r}`)}.`;
+  const ask = `How many numbers of the clock ${onZ(n)} have a power that's 0? Count 0, too.`;
+  return restIs(ask, n / r, [r, n / r - 1, coprimeTo(n).length, n / r + 1], why);
+}
+
+function polField(rng) {
+  const p = rng.pick(PRIMES_UP.slice(2));
+  const wrong = rng.shuffled([21, 25, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93].filter((n) => n % p)).slice(0, 3);
+  return {
+    prompt: 'Which of these clocks is a field?',
+    right: onZ(p),
+    wrong: wrong.map(onZ),
+    why: `${p} is a prime number. ${wrong.map((n) => `${primesOf(n)[0][0]} divides ${n}`).join(', ')}.`,
+  };
+}
+
+function polRoots(rng) {
+  const mixed = rng.shuffled(LOW_PRIMES);
+  const ps = mixed.slice(0, rng.int(1, 3)).sort((a, b) => a - b);
+  const n = product(ps);
+  const many = 2 ** ps.length;
+  const why =
+    ps.length === 1
+      ? `${n} is a prime number, so only 1 and ${f('-1')} work.`
+      : `${f(`${n} = ${ps.join(` ${DOT} `)}`)}, and on each of these clocks there's 1 and ${f('-1')}: ${f(`2^${ps.length}`)}.`;
+  return restIs(`How many solutions does ${f('x^2 = 1')} have on the clock ${onZ(n)}?`, many, [1, 2, 4, 8, 2 * ps.length], why);
+}
+
+function polTimesI(rng) {
+  const [a, b, c, d] = upTo(4, () => nonzero(rng, -5, 5));
+  const wrong = [
+    [a * c + b * d, a * d + b * c],
+    [a * c, b * d],
+    [a * c - b * d, a * d - b * c],
+  ];
+  const parts = `the real part is ${f(`${a * c} - ${inBrackets(b * d)}`)}, and the other one is ${f(`${a * d} + ${inBrackets(b * c)}`)}`;
+  const ask = `Multiply ${f(`(${withI(a, b)})(${withI(c, d)})`)}.`;
+  return withIIs(ask, [a * c - b * d, a * d + b * c], wrong, `${f('i^2 = -1')}, so ${parts}.`);
+}
+
+function polNorm(rng) {
+  const [a, b] = [nonzero(rng, -12, 12), nonzero(rng, -12, 12)];
+  const right = a * a + b * b;
+  const wrong = [abs(a * a - b * b), abs(a) + abs(b), (a + b) ** 2, 2 * abs(a * b)];
+  return restIs(`What's the norm of ${f(withI(a, b))}?`, right, wrong, f(`${a * a} + ${b * b} = ${right}`));
+}
+
+function polNormPower(rng) {
+  const [n] = rng.pick(TWO_SQUARES.slice(0, 7));
+  const m = rng.pick([2, 4, 5, 8, 9, 10]);
+  const k = rng.int(1, 2);
+  const right = n ** k * m;
+  const ask = `${f('z')} has the norm ${n}, and ${f('w')} has the norm ${m}. What's the norm of ${f(k === 2 ? 'z^2w' : 'zw')}?`;
+  const why = `Norms multiply: ${f(k === 2 ? `${n}^2 ${DOT} ${m}` : `${n} ${DOT} ${m}`)}`;
+  return restIs(ask, right, [k * n + m, n * m * (3 - k) + k - 1, right + m, right - n], why);
+}
+
+function polNearest(rng) {
+  const [c, d] = [nonzero(rng, -4, 4), nonzero(rng, -4, 4)];
+  const n = c * c + d * d;
+  const q = [nonzero(rng, -5, 5), rng.int(-5, 5)];
+  const small = range(-4, 4)
+    .flatMap((x) => range(-4, 4).map((y) => [x, y]))
+    .filter(([x, y]) => (x || y) && 2 * abs(x * c + y * d) < n && 2 * abs(y * c - x * d) < n);
+  const r = rng.pick(small.length ? small : [[0, 0]]);
+  const [a, b] = [q[0] * c - q[1] * d + r[0], q[0] * d + q[1] * c + r[1]];
+  const [x, y] = [a * c + b * d, b * c - a * d];
+  const wrong = [
+    [q[1], q[0]],
+    [q[0], -q[1]],
+    [-q[0], q[1]],
+  ];
+  const ask = `Divide ${f(withI(a, b))} by ${f(withI(c, d))}, and round both parts to the nearest whole number.`;
+  const why = `Times the conjugate, it's ${f(withI(x, y))}, and the norm is ${n}. So the parts are ${f(over(x, n))} and ${f(over(y, n))}.`;
+  return withIIs(ask, q, wrong, why);
+}
+
+function polRestI(rng) {
+  const c = rng.int(2, 4);
+  const [d, s, t] = upTo(3, () => nonzero(rng, -4, 4));
+  const r = [rng.int(-1, 1), nonzero(rng, -1, 1)];
+  const qw = [c * s - d * t, c * t + d * s];
+  const all = f(withI(qw[0] + r[0], qw[1] + r[1]));
+  const wrong = [[0 - r[0], -r[1]], [r[1], r[0]], qw, [0 - r[0], r[1]]];
+  const ask = `${all} divided by ${f(withI(c, d))} has the quotient ${f(withI(s, t))}. What's the rest?`;
+  return withIIs(ask, r, wrong, `The quotient times ${f(withI(c, d))} is ${f(withI(...qw))}. Take it away from ${all}.`);
+}
+
+function polStays(rng) {
+  const p = rng.pick(STAY_PRIME);
+  const wrong = rng.shuffled(TWO_SQUARES).slice(0, 3);
+  const [n, a, b] = wrong[0];
+  return {
+    prompt: `Which of these prime numbers stays prime in ${f('\\mathbb{Z}[i]')}?`,
+    right: f(String(p)),
+    wrong: wrong.map((w) => f(String(w[0]))),
+    why: `${p} leaves the rest 3 after dividing by 4. The others are sums of two squares, such as ${f(`${n} = ${a}^2 + ${b}^2`)}.`,
+  };
+}
+
+function polFalls(rng) {
+  const [p, a, b] = rng.pick(TWO_SQUARES);
+  const size = a === 1 ? '' : a;
+  const ask = `${f(`${p} = a^2 + b^2`)} with whole numbers above 0. What's the larger one of the two?`;
+  const why = `${f(`${b * b} + ${a * a} = ${p}`)}, so ${f(`${p} = (${b} + ${size}i)(${b} - ${size}i)`)}.`;
+  return restIs(ask, b, [a, b + 1, b - 1, b + 2], why);
+}
+
+function polNoSquares(rng) {
+  const p = rng.pick(STAY_PRIME.slice(0, 5));
+  const k = rng.pick([1, 2, 4, 5, 9, 10, 13, 17].filter((m) => m !== p));
+  const sums = rng.shuffled(range(3, 9).flatMap((b) => firstN(b - 1).map((a) => [a * a + b * b, a, b])));
+  const wrong = sums.filter((s, i) => !sums.slice(0, i).some((t) => t[0] === s[0])).slice(0, 3);
+  const shown = wrong.map(([n, a, b]) => f(`${n} = ${a}^2 + ${b}^2`)).join(', ');
+  return {
+    prompt: 'Which of these numbers is **not** a sum of two squares?',
+    right: f(String(p * k)),
+    wrong: wrong.map((w) => f(String(w[0]))),
+    why: `The prime ${p} leaves the rest 3 after dividing by 4, and it's in ${p * k} only once. But ${shown}.`,
+  };
+}
+
+function polTurned(rng) {
+  const sizes = rng.shuffled(firstN(9));
+  const a = sizes[0] * rng.pick([1, -1]);
+  const b = sizes[1] * rng.pick([1, -1]);
+  const turns = [withI(-b, a), withI(-a, -b), withI(b, -a)];
+  const k = rng.int(0, 2);
+  return {
+    prompt: `Which number is associated with ${f(withI(a, b))}?`,
+    right: f(turns[k]),
+    wrong: [withI(b, a), withI(a, -b), withI(-a, b), withI(-b, -a)].map(f),
+    why: `It's the number times ${f(['i', '-1', '-i'][k])}. The others have the same norm, but no unit leads to them.`,
+  };
+}
+
+function polProduct(rng) {
+  const p = rng.pick(LOW_PRIMES.slice(1));
+  const [a, b] = [rng.int(1, p - 1), rng.int(1, p - 1)];
+  const wrong = [
+    [1, a * b, a + b],
+    [1, 0, a * b],
+    [1, a + b + 1, a * b],
+  ];
+  const ask = `Multiply out ${f(`(x + ${a})(x + ${b})`)} over ${onZ(p)}, ${withNumbers(p)}.`;
+  return polyIs(ask, timesOn([1, a], [1, b], p), wrong, `${f(poly([1, a + b, a * b]))}, and then take the rests.`, p);
+}
+
+function polDream(rng) {
+  const p = rng.pick(LOW_PRIMES);
+  const [a, c] = [rng.int(1, p - 1), rng.int(1, p - 1)];
+  const wrong = [
+    [a, ...zerosOf(p - 1), c],
+    [c, 1, ...zerosOf(p - 2), a],
+    [c, a],
+  ];
+  const ask = `Write ${f(`(${poly([c, a])})^{${p}}`)} over ${onZ(p)} without brackets, ${withNumbers(p)}.`;
+  const why = `All parts in between are multiples of ${p}. And ${f(`a^{${p}} = a`)} for each number of this clock.`;
+  return polyIs(ask, [c, ...zerosOf(p - 1), a], wrong, why, p);
+}
+
+function polLeft(rng) {
+  const p = rng.pick(LOW_PRIMES.slice(1));
+  const g = [1, rng.int(0, p - 1), rng.int(0, p - 1), rng.int(1, p - 1)];
+  const a = rng.int(1, p - 1);
+  const v = ((a + g[1]) * a + g[2]) * a + g[3];
+  const ask = `What's the rest of ${f(poly(g))} after dividing by ${f(`x - ${a}`)} over ${onZ(p)}? Write a number from 0 to ${p - 1}.`;
+  const wrong = [total(g) % p, g[3], (v + 1) % p, modulo(-v, p)];
+  return restIs(ask, v % p, wrong, `Put in ${a}: ${v}, and that leaves ${v % p}.`);
+}
+
+function polQuotient(rng) {
+  const p = rng.pick(LOW_PRIMES.slice(1));
+  const [a, b, c, r] = [rng.int(1, p - 1), rng.int(1, p - 1), rng.int(1, p - 1), rng.int(0, p - 1)];
+  const g = [1, a + b, a * b + c, a * c + r].map((k) => k % p);
+  const wrong = [
+    [1, c, b],
+    [1, -b, c],
+    [1, b, c + r],
+  ];
+  const ask = `Divide ${f(poly(g))} by ${f(`x + ${a}`)} over ${onZ(p)}. What's the quotient, ${withNumbers(p)}?`;
+  const why = `${f(`(${poly([1, b, c])})(x + ${a})`)} has the same powers of ${f('x')}, and the rest is ${r}.`;
+  return polyIs(ask, [1, b, c], wrong, why, p);
+}
+
+function polZeros(rng) {
+  const p = rng.pick(LOW_PRIMES);
+  const [b, c] = [rng.int(0, p - 1), rng.int(0, p - 1)];
+  const found = range(0, p - 1).filter((x) => (x * x + b * x + c) % p === 0);
+  const why = ['No number gives 0.', `Only ${found[0]} gives 0.`, `${found[0]} and ${found[1]} give 0.`][found.length];
+  return restIs(`How many zeros does ${f(poly([1, b, c]))} have over ${onZ(p)}?`, found.length, [0, 1, 2, 3], why);
+}
+
+function polShare(rng) {
+  const [a, b, c] = rng.shuffled(range(-6, 6).filter(Boolean));
+  const [g, h] = [b, c].map((k) => timesOn([1, a], [1, k], 0));
+  const [x, y, z] = [a, b, c].map((k) => `(${poly([1, k])})`);
+  const ask = `What's the monic greatest common divisor of ${f(poly(g))} and ${f(poly(h))} over the fractions?`;
+  return polyIs(ask, [1, a], [[1, b], [1, c], [1, -a], [1]], `${f(x + y)} and ${f(x + z)}.`, 0);
+}
+
+function polExponents(rng) {
+  const d = rng.int(1, 5);
+  const [s, t] = rng.pick([
+    [2, 3],
+    [3, 2],
+    [3, 4],
+    [4, 3],
+    [2, 5],
+    [3, 5],
+    [5, 4],
+  ]);
+  const one = (k) => [1, ...zerosOf(k - 1), -1];
+  const [m, n] = [d * s, d * t];
+  const ask = `What's the monic greatest common divisor of ${f(`x^{${m}} - 1`)} and ${f(`x^{${n}} - 1`)} over the fractions?`;
+  const why = `Euclid's steps on the exponents are the same: ${f(`\\gcd(${m}, ${n}) = ${d}`)}.`;
+  return polyIs(ask, one(d), [one(abs(m - n) + 1), one(m), one(d + 1), [1, ...zerosOf(d - 1), 1]], why, 0);
+}
+
+function polSlope(rng) {
+  const p = rng.pick(LOW_PRIMES.slice(0, 3));
+  const k = rng.int(2, p + 1);
+  const [a, b, c] = upTo(3, () => rng.int(1, p - 1));
+  const g = [a, ...zerosOf(p + 1 - k), b, ...zerosOf(k - 1), c];
+  const right = trimmed(g.slice(0, -1).map((v, i) => (v * (g.length - 1 - i)) % p));
+  const ask = `What's the derivative of ${f(poly(g))} over ${onZ(p)}, ${withNumbers(p)}?`;
+  const wrong = [g.slice(0, -1), [a, ...right.slice(1)], [...right, c]];
+  return polyIs(ask, right, wrong, 'Each exponent comes to the front, and then you take the rests.', p);
+}
+
+function polTwice(rng) {
+  const [a, b] = rng.shuffled(range(-5, 5).filter(Boolean));
+  const g = timesOn(timesOn([1, -a], [1, -a], 0), [1, -b], 0);
+  const why = `It's ${f(`(${poly([1, -a])})^2(${poly([1, -b])})`)}, so ${a} is also a zero of the derivative.`;
+  return numIs(`Which zero of ${f(poly(g))} comes twice?`, a, [b, -a, -b, a + b], why);
+}
+
+function polMany(rng) {
+  const p = rng.pick([2, 3, 5, 7]);
+  const k = rng.int(2, 5);
+  const ask = `How many polynomials with a degree below ${k} are there over ${f(`Z_${p}`)}? Count 0, too.`;
+  const why = `${k} numbers in front, and each has ${p} choices: ${f(`${p}^${k}`)}`;
+  return restIs(ask, p ** k, [p * k, p ** (k + 1), p ** (k - 1), p ** k - 1], why);
+}
+
+function polSolid(rng) {
+  const p = rng.pick([7, 11, 13, 17, 19]);
+  const zero = (c) => firstN(p - 1).find((x) => (x * x + c) % p === 0);
+  const c = rng.pick(firstN(p - 1).filter((k) => !zero(k)));
+  const wrong = rng.shuffled(firstN(p - 1).filter(zero)).slice(0, 3);
+  const others = wrong.map((k) => `${f(`x^2 + ${k}`)} at ${zero(k)}`).join(', ');
+  return {
+    prompt: `Which polynomial is irreducible over ${onZ(p)}?`,
+    right: f(`x^2 + ${c}`),
+    wrong: wrong.map((k) => f(`x^2 + ${k}`)),
+    why: `${f(`-${c}`)} leaves ${p - c}, and that's no square there. The others have zeros: ${others}.`,
+  };
+}
+
+function polAtoms(rng) {
+  const all = [...[2, 3, 5, 7, 11, 13].map((p) => [2, p]), ...[2, 3, 5, 7].map((p) => [3, p])];
+  const [d, p] = rng.pick(all);
+  const right = (p ** d - p) / d;
+  const wrong = [p ** d, p ** d - p, quotient(p ** d, d), right + p, right + 1];
+  const ask = `How many monic irreducible polynomials of degree ${d} are there over ${onZ(p)}?`;
+  return restIs(ask, right, wrong, f(`\\frac{${p}^${d} - ${p}}{${d}} = ${right}`));
+}
+
+function polEisen(rng) {
+  const p = rng.pick([2, 3, 5, 7, 11]);
+  const k = rng.int(3, 5);
+  const [a, b] = [nonzero(rng, -3, 3), nonzero(rng, -3, 3)];
+  const c = rng.pick([1, -1, 2, -2, 3, -3].filter((m) => m % p));
+  // The other primes of the last number must not work, so the number with x shares none of them.
+  const g = [1, ...zerosOf(k - 3), p * a, b > 0 ? p : -p, p * c];
+  const ask = `For which prime number does Eisenstein's test show that ${f(poly(g))} is irreducible over the fractions?`;
+  const why = `${p} divides all numbers after the first one, and ${p * p} doesn't divide ${p * c}.`;
+  return restIs(ask, p, without([2, 3, 5, 7, 11], p), why);
+}
+
+function polFraction(rng) {
+  const [b, c] = [rng.int(2, 5), rng.int(1, 5)];
+  const a = rng.pick(range(-7, 7).filter((k) => k && gcd(abs(k), b) === 1));
+  const wrong = [
+    [-a, b],
+    [a > 0 ? b : -b, abs(a)],
+    [a, 1],
+  ];
+  return {
+    prompt: `What's the only fraction that's a zero of ${f(poly([b, -a, b * c, -a * c]))}?`,
+    right: f(frac(a, b)),
+    accept: [slash(a, b)],
+    match: 'math',
+    wrong: wrong.map((w) => f(frac(...w))),
+    more: [f(frac(a + b, b)), f(frac(a - b, b))],
+    why: `The top divides ${abs(a * c)}, and the bottom divides ${b}. It's ${f(`(${poly([b, -a])})(x^2 + ${c})`)}.`,
+  };
+}
+
+function polSolidTwo(rng) {
+  const d = rng.int(3, 4);
+  const p = rng.pick(NO_PIECES[d]);
+  const wrong = rng.shuffled(IN_PIECES[d]).slice(0, 3);
+  const square = d === 4 ? `, and it isn't ${f('(x^2 + x + 1)^2')}` : '';
+  return {
+    prompt: `Which polynomial of degree ${d} is irreducible over ${f('Z_2')}?`,
+    right: f(poly(p)),
+    wrong: wrong.map((w) => f(poly(w))),
+    why: `0 and 1 both give 1${square}. Each of the others has a factor of smaller degree.`,
+  };
+}
+
+function polIdeal(rng) {
+  const d = rng.int(2, 12);
+  const mixed = rng.shuffled([2, 3, 5, 7]);
+  const ks = mixed.slice(0, rng.int(2, 3));
+  const ns = ks.map((k, i) => d * k * (i === 0 && !ks.includes(2) ? 2 : 1));
+  const ask = `Which positive number generates the ideal ${f(`(${ns.join(', ')})`)} of ${f('\\mathbb{Z}')}?`;
+  const why = `It's the greatest common divisor of ${ns.slice(0, -1).join(', ')} and ${ns.at(-1)}.`;
+  return restIs(ask, d, [ns.reduce((a, b) => lcm(a, b)), Math.min(...ns), 2 * d, d + 1, 1], why);
+}
+
+function polIdeals(rng) {
+  const n = rng.pick(RICH);
+  const found = dividing(n);
+  const right = found.length;
+  const wrong = [right - 1, right - 2, right + 1, n, primesOf(n).length];
+  return restIs(`How many ideals does the ring ${onZ(n)} have?`, right, wrong, `One for each divisor of ${n}: ${found.join(', ')}`);
+}
+
+function polSize(rng) {
+  const p = rng.pick([2, 3, 5, 7, 11]);
+  const k = rng.int(2, 4);
+  const ask = `${f('f')} has the degree ${k}. How many members does ${f(`Z_{${p}}[x]/(f)`)} have?`;
+  const why = `A rest has ${k} numbers, and each has ${p} choices: ${f(`${p}^${k}`)}`;
+  return restIs(ask, p ** k, [p * k, k ** p, p ** (k + 1), p ** (k - 1)], why);
+}
+
+function polPower(rng) {
+  const p = rng.pick([2, 3, 5]);
+  const k = rng.int(3, 4);
+  const g = [1, rng.int(1, p - 1), rng.int(1, p - 1)];
+  const steps = range(2, k).map((j) => splitOn([1, ...zerosOf(j)], g, p)[1]);
+  const ask = `What's ${f(`x^${k}`)} in ${f(`Z_${p}[x]/(${poly(g)})`)}, as a rest with a degree below 2?`;
+  const why = `${f(`x^2 = ${poly(steps[0])}`)}. Multiply by ${f('x')}, and replace ${f('x^2')} each time.`;
+  return polyIs(ask, steps.at(-1), [steps[0], steps[1], [1, 1], [1, 0]], why, p);
+}
+
+function polRests(rng) {
+  const p = rng.pick(LOW_PRIMES.slice(1, 3));
+  const [a, b, c, e] = [rng.int(1, p - 1), rng.int(0, p - 1), rng.int(1, p - 1), rng.int(1, p - 1)];
+  const g = [1, 0, e];
+  const whole = timesOn([1, a], [c, b], p);
+  const ask = `Work out ${f(`(x + ${a}) ${DOT} (${poly([c, b])})`)} in ${f(`Z_${p}[x]/(${poly(g)})`)}, as a rest with a degree below 2.`;
+  const wrong = [whole.slice(1), [c, a * b], [1 + c, a + b]];
+  return polyIs(ask, splitOn(whole, g, p)[1], wrong, `The product is ${f(poly(whole))}, and ${f(`x^2 = ${p - e}`)}.`, p);
+}
+
+function polRoot(rng) {
+  const p = rng.pick(STAY_PRIME);
+  const wrong = rng.shuffled(TWO_SQUARES).slice(0, 3);
+  return {
+    prompt: `For which prime number ${f('p')} is ${f('Z_p[x]/(x^2 + 1)')} a field?`,
+    right: f(String(p)),
+    wrong: wrong.map((w) => f(String(w[0]))),
+    why: `${f('x^2 + 1')} must have no zero. ${p} leaves the rest 3 after dividing by 4, so ${f('-1')} isn't a square. The others leave 1.`,
+  };
+}
+
+function polBack(rng) {
+  const p = rng.pick([3, 5, 7]);
+  const c = rng.pick(firstN(p - 1).filter((k) => range(0, p - 1).every((x) => (x * x + k) % p)));
+  const a = rng.int(1, p - 1);
+  const n = (a * a + c) % p;
+  const turn = backOn(n, p);
+  const wrong = [
+    [1, -a],
+    [turn, a * turn],
+    [-1, a],
+  ];
+  const ask = `What's the inverse of ${f(`x + ${a}`)} in the field ${f(`Z_${p}[x]/(x^2 + ${c})`)}, ${withNumbers(p)}?`;
+  const why = `${f(`(x + ${a})(${a} - x) = ${a * a} - x^2`)}, and that's ${n}. The inverse of ${n} is ${turn}.`;
+  return polyIs(ask, [p - turn, (a * turn) % p], wrong, why, p);
+}
+
+function polLine(rng) {
+  const [a, b] = rng
+    .shuffled(range(0, 4))
+    .slice(0, 2)
+    .sort((x, y) => x - y);
+  const [m, t] = [nonzero(rng, -5, 5), rng.int(-6, 6)];
+  const [u, v] = [m * a + t, m * b + t];
+  const both = `${a === 0 ? 'x' : `(x - ${a})`}(x - ${b})`;
+  const ask = `A polynomial has the value ${u} at ${f(`x = ${a}`)} and ${v} at ${f(`x = ${b}`)}. What's its rest after dividing by ${f(both)}?`;
+  const wrong = [
+    [t, m],
+    [m, u],
+    [-m, t],
+    [m, v],
+  ];
+  return polyIs(ask, [m, t], wrong, `The rest is the line through both points. Its slope is ${f(String(m))}.`, 0);
+}
+
+function polFar(rng) {
+  const n = rng.pick([2, 3, 5, 6, 7, 10]);
+  const [a, b] = [rng.int(1, 9), nonzero(rng, -4, 4)];
+  const tail = `${b < 0 ? '-' : '+'} ${abs(b) === 1 ? '' : abs(b)}${ROOT}{-${n}}`;
+  const right = a * a + n * b * b;
+  const wrong = [abs(a * a - n * b * b), a * a + b * b, a * a + n * abs(b), (a + n * abs(b)) ** 2];
+  const ask = `What's the norm of ${f(`${a} ${tail}`)} in ${f(`\\mathbb{Z}[${ROOT}{-${n}}]`)}?`;
+  return restIs(ask, right, wrong, f(`${a}^2 + ${n} ${DOT} ${b * b} = ${right}`));
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -22595,6 +23179,48 @@ export const KINDS = Object.freeze({
   'wrk-chain': kind('groups-at-work', 'Puzzles and the cube', 'intermediate', wrkChain),
   'wrk-series': kind('groups-at-work', 'Puzzles and the cube', 'intermediate', wrkSeries),
   'wrk-touch': kind('groups-at-work', 'Puzzles and the cube', 'advanced', wrkTouch),
+  'pol-clock': kind('rings-and-polynomials', 'Rings and zero divisors', 'entry', polClock),
+  'pol-partner': kind('rings-and-polynomials', 'Rings and zero divisors', 'entry', polPartner),
+  'pol-divisors': kind('rings-and-polynomials', 'Rings and zero divisors', 'intermediate', polDivisors),
+  'pol-inverse': kind('rings-and-polynomials', 'Rings and zero divisors', 'entry', polInverse),
+  'pol-solve': kind('rings-and-polynomials', 'Rings and zero divisors', 'intermediate', polSolve),
+  'pol-square': kind('rings-and-polynomials', 'Rings and zero divisors', 'intermediate', polSquare),
+  'pol-powers': kind('rings-and-polynomials', 'Rings and zero divisors', 'intermediate', polPowers),
+  'pol-field': kind('rings-and-polynomials', 'Rings and zero divisors', 'entry', polField, false),
+  'pol-roots': kind('rings-and-polynomials', 'Rings and zero divisors', 'intermediate', polRoots),
+  'pol-times-i': kind('rings-and-polynomials', 'Whole numbers with i', 'entry', polTimesI),
+  'pol-norm': kind('rings-and-polynomials', 'Whole numbers with i', 'entry', polNorm),
+  'pol-norm-power': kind('rings-and-polynomials', 'Whole numbers with i', 'entry', polNormPower),
+  'pol-nearest': kind('rings-and-polynomials', 'Whole numbers with i', 'intermediate', polNearest),
+  'pol-rest-i': kind('rings-and-polynomials', 'Whole numbers with i', 'intermediate', polRestI),
+  'pol-stays': kind('rings-and-polynomials', 'Whole numbers with i', 'entry', polStays, false),
+  'pol-falls': kind('rings-and-polynomials', 'Whole numbers with i', 'intermediate', polFalls),
+  'pol-no-squares': kind('rings-and-polynomials', 'Whole numbers with i', 'advanced', polNoSquares, false),
+  'pol-turned': kind('rings-and-polynomials', 'Whole numbers with i', 'intermediate', polTurned, false),
+  'pol-product': kind('rings-and-polynomials', 'Polynomials over a clock', 'entry', polProduct),
+  'pol-dream': kind('rings-and-polynomials', 'Polynomials over a clock', 'entry', polDream),
+  'pol-left': kind('rings-and-polynomials', 'Polynomials over a clock', 'entry', polLeft),
+  'pol-quotient': kind('rings-and-polynomials', 'Polynomials over a clock', 'intermediate', polQuotient),
+  'pol-zeros': kind('rings-and-polynomials', 'Polynomials over a clock', 'intermediate', polZeros),
+  'pol-share': kind('rings-and-polynomials', 'Polynomials over a clock', 'intermediate', polShare),
+  'pol-exponents': kind('rings-and-polynomials', 'Polynomials over a clock', 'advanced', polExponents),
+  'pol-slope': kind('rings-and-polynomials', 'Polynomials over a clock', 'entry', polSlope),
+  'pol-twice': kind('rings-and-polynomials', 'Polynomials over a clock', 'advanced', polTwice),
+  'pol-many': kind('rings-and-polynomials', 'Polynomials over a clock', 'entry', polMany),
+  'pol-solid': kind('rings-and-polynomials', 'Irreducible polynomials', 'intermediate', polSolid, false),
+  'pol-atoms': kind('rings-and-polynomials', 'Irreducible polynomials', 'intermediate', polAtoms),
+  'pol-eisen': kind('rings-and-polynomials', 'Irreducible polynomials', 'intermediate', polEisen),
+  'pol-fraction': kind('rings-and-polynomials', 'Irreducible polynomials', 'advanced', polFraction),
+  'pol-solid-two': kind('rings-and-polynomials', 'Irreducible polynomials', 'intermediate', polSolidTwo, false),
+  'pol-ideal': kind('rings-and-polynomials', 'Ideals and quotients', 'entry', polIdeal),
+  'pol-ideals': kind('rings-and-polynomials', 'Ideals and quotients', 'intermediate', polIdeals),
+  'pol-size': kind('rings-and-polynomials', 'Ideals and quotients', 'entry', polSize),
+  'pol-power': kind('rings-and-polynomials', 'Ideals and quotients', 'advanced', polPower),
+  'pol-rests': kind('rings-and-polynomials', 'Ideals and quotients', 'intermediate', polRests),
+  'pol-root': kind('rings-and-polynomials', 'Ideals and quotients', 'intermediate', polRoot, false),
+  'pol-back': kind('rings-and-polynomials', 'Ideals and quotients', 'advanced', polBack),
+  'pol-line': kind('rings-and-polynomials', 'Ideals and quotients', 'intermediate', polLine),
+  'pol-far': kind('rings-and-polynomials', 'Ideals and quotients', 'entry', polFar),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

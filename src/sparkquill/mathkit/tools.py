@@ -48,6 +48,7 @@ from . import numbers as nt
 from . import parts as pt, ratios as ra, signs as sg, tenths as te
 from . import peaks as pk
 from . import perpendicular as pp
+from . import rings as ri
 from . import rounding as rd
 from . import samples as sa
 from . import series as se
@@ -3204,6 +3205,81 @@ def t_fewestmoves(t, goal):
     return Answer(*mv.fewestmoves([_longer(g, n) for g in gens], names, _longer(p, n)))
 
 
+def _ring_tool(work: Callable, read: Callable):
+    """A tool for rings. Its value comes as a text that is read as math, a list of texts, or a set."""
+    def tool(*given):
+        found, *rest = work(*read(*given))
+        if isinstance(found, str):
+            found = parse(found)
+        elif isinstance(found, list):
+            found = [value_of(parse(v)) for v in found]
+        elif found[0] == "set":
+            found = SetOf(tuple([num(x) for x in v] if isinstance(v, tuple) else num(v) for v in found[1]))
+        return Answer(found, *rest)
+    return tool
+
+
+def _clock_size(t) -> int:
+    m = GROUP_NAME.fullmatch(t[1]) if t[0] == "sym" else None
+    if not m or m[1] != "Z":
+        raise MathSyntaxError("This needs a clock, such as Z_5.", hint="Z_5 are the numbers from 0 to 4, where 4 + 1 is 0.")
+    return int(m[2])
+
+
+def _gaussian(t) -> tuple[int, int]:
+    return tuple(_int(simplify(p), "whole numbers with i, such as 3 + 2i") for p in parts_of(_expr(value_of(t))))
+
+
+def _whole_polys(ts, n: int = 0) -> tuple[list, str]:
+    """Polynomials in one letter with whole numbers, or with their rests on a clock, where a fraction such as 1/2 has a value, too."""
+    es = [_expr(value_of(t)) for t in ts]
+    names = sorted({x for e in es for x in letters(e)})
+    if len(names) > 1:
+        raise MathDomainError("This needs polynomials in one letter.")
+    x = names[0] if names else "x"
+    out = []
+    for e in es:
+        p = al.poly_of(e, x)
+        if p is None:
+            raise MathDomainError(f"This isn't a polynomial in {x} with plain numbers.")
+        if n and any(math.gcd(c.denominator, n) > 1 for c in p):
+            raise MathDomainError(f"One of the denominators shares a factor with {n}, so you can't divide by it on this clock.")
+        if not n and any(c.denominator > 1 for c in p):
+            p = al.primitive(p)[1]
+        out.append(al.trim([Q(c.numerator * pow(c.denominator, -1, n) % n) for c in p]) if n else p)
+    return [[int(c) for c in p] for p in out], x
+
+
+def _gaussians(*ts):
+    return [_gaussian(t) for t in ts]
+
+
+def _clock_only(t):
+    return (_clock_size(t),)
+
+
+def _polys_on_clock(*ts):
+    n = _clock_size(ts[-1])
+    if n < 1 or n > ri.MAX_CLOCK:
+        raise MathLimitError(f"The clock can have from 2 to {ri.MAX_CLOCK} numbers here.")
+    ps, x = _whole_polys(ts[:-1], n)
+    return (*ps, n, x)
+
+
+def t_irreducible(t, clock=None):
+    if clock is not None:
+        return Answer(*ri.irreducible_on_clock(*_polys_on_clock(t, clock)))
+    (p,), x = _whole_polys([t])
+    if len(p) < 2:
+        raise MathDomainError("This question is for polynomials of degree 1 and up.")
+    whole = [Q(c) for c in al.primitive([Q(c) for c in p])[1]]
+    _, found = al.factor_poly(whole)
+    if sum(k for _, k in found) == 1:
+        return Answer(("word", "irreducible"), ri.why_irreducible([int(c) for c in whole], x))
+    made = mul(*(power(al.poly_expr(q, x), num(k)) for q, k in found))
+    return Answer(("word", "not irreducible"), [("It's a product of smaller ones.", tree_of(made))])
+
+
 def t_units(n):
     k = _int(n)
     if not 2 <= k <= 60:
@@ -3771,6 +3847,22 @@ TOOLS = (
     _t(9, "fewestmoves(moves, position)", "The shortest way to a position with some moves.", "fewestmoves({(1, 2), (1, 2, 3, 4)}, (1, 3))", t_fewestmoves, 2),
     _t(9, "rubik(turns)", "What some turns of Rubik's cube do, and how often until it's solved again.", "rubik(R U R' U')", lambda t: Answer(*mv.rubik(_cube_moves(t))), 1),
     _t(9, "cubelaws(swaps, twists, flips)", "Whether a cube that was taken apart can be solved.", "cubelaws(1, 0, 0)", _whole(mv.cubelaws), 3),
+    _t(9, "ring(clock)", "A clock that adds and multiplies: which numbers have a partner, and which ones make 0.", "ring(Z_12)", _ring_tool(ri.ring, _clock_only), 1),
+    _t(9, "zerodivisors(clock)", "The numbers that make 0 with another number that isn't 0.", "zerodivisors(Z_12)", _ring_tool(ri.zero_divisors, _clock_only), 1),
+    _t(9, "idempotents(clock)", "The numbers of a clock that are their own squares.", "idempotents(Z_30)", _ring_tool(ri.idempotents, _clock_only), 1),
+    _t(9, "gaussdivide(a, b)", "Divide whole numbers with i in them, with a small rest.", "gaussdivide(7 + 3i, 2 - i)", _ring_tool(ri.gauss_divide, _gaussians), 2),
+    _t(9, "gaussgcd(a, b)", "The greatest common divisor of whole numbers with i in them.", "gaussgcd(11 + 3i, 1 + 8i)", _ring_tool(ri.gauss_gcd, _gaussians), 2),
+    _t(9, "gaussfactor(a)", "Prime factors with i in them.", "gaussfactor(5)", _ring_tool(ri.gauss_factor, _gaussians), 1),
+    _t(9, "twosquares(n)", "Every way to write a number as a sum of two squares.", "twosquares(65)", _ring_tool(ri.two_squares, lambda t: (_int(value_of(t)),)), 1),
+    _t(9, "polymod(polynomial, clock)", "Calculate with polynomials whose numbers are from a clock.", "polymod((x + 1)^5, Z_5)", _ring_tool(ri.poly_on_clock, _polys_on_clock), 2),
+    _t(9, "zerosmod(polynomial, clock)", "The zeros of a polynomial on a clock.", "zerosmod(x^2 - 1, Z_8)", _ring_tool(ri.poly_zeros, _polys_on_clock), 2),
+    _t(9, "dividemod(a, b, clock)", "Divide polynomials over a clock, with a rest.", "dividemod(x^4 + 1, x^2 + 2, Z_5)", _ring_tool(ri.poly_divide, _polys_on_clock), 3),
+    _t(9, "gcdmod(a, b, clock)", "The greatest common divisor of polynomials over a clock.", "gcdmod(x^4 - 1, x^3 + x, Z_3)", _ring_tool(ri.poly_common, _polys_on_clock), 3),
+    _t(9, "factormod(polynomial, clock)", "Factor a polynomial over a clock.", "factormod(x^4 + 1, Z_5)", _ring_tool(ri.poly_factor, _polys_on_clock), 2),
+    _t(9, "irreducible(polynomial, clock)", "Whether a polynomial can be factored, over the fractions or over a clock, and why.", "irreducible(x^4 + 1)", t_irreducible, 1, 2),
+    _t(9, "irreducibles(clock, degree)", "How many polynomials of a degree can't be factored over a clock.", "irreducibles(Z_2, 4)", _ring_tool(ri.irreducibles, lambda t, d: (_clock_size(t), _int(value_of(d)))), 2),
+    _t(9, "restring(polynomial, clock)", "Calculate with the rests after dividing by a polynomial. Is it a field?", "restring(x^2 + x + 1, Z_2)", _ring_tool(ri.rest_ring, _polys_on_clock), 2),
+    _t(9, "restinverse(a, polynomial, clock)", "The partner of a rest that makes 1 with it.", "restinverse(x + 1, x^2 + 2, Z_5)", _ring_tool(ri.rest_inverse, _polys_on_clock), 3),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),
@@ -3904,7 +3996,9 @@ EQUATIONS = ("dsolve", "issolution", "euler", "rests", "heun", "midstep", "runge
 #: The tools that read a statement, with letters that are true or false or with a letter to try numbers for.
 LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists", "relate", "optable", "isgroup",
                "members", "makes", "issubgroup", "subgroups", "cosets", "conjugates", "center", "commutes", "isnormal", "quotient", "whichgroup", "keepsrule", "kernel", "automorphisms",
-               "orbits", "groupsize", "stabilizer", "patterns", "inventory", "cycleindex", "commutator", "farthest", "fewestmoves", "rubik")
+               "orbits", "groupsize", "stabilizer", "patterns", "inventory", "cycleindex", "commutator", "farthest", "fewestmoves", "rubik",
+               "ring", "zerodivisors", "idempotents", "gaussdivide", "gaussgcd", "gaussfactor", "twosquares", "polymod", "zerosmod", "dividemod", "gcdmod", "factormod",
+               "irreducible", "irreducibles", "restring", "restinverse")
 
 #: The tools that know the turns of Rubik's cube, where R' is the way back from R.
 CUBE_TOOLS = ("orbits", "groupsize", "stabilizer", "patterns", "farthest", "fewestmoves", "rubik")

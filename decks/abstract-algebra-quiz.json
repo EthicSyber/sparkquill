@@ -5001,6 +5001,1670 @@
       "answer": "B",
       "category": "AB47: Solve it step by step",
       "explanation": "Every step makes a detour through its subgroup."
+    },
+    {
+      "id": "ab48-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a ring need that connects plus and times?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a(b + c) = ab + ac`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a + bc = (a + b)(a + c)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`ab = ba`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a + b = ab`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB48: Plus and times together",
+      "explanation": "Everything else is about only one of the two operations."
+    },
+    {
+      "id": "ab48-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these does **not** have to exist in a ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An opposite for plus"
+        },
+        {
+          "id": "B",
+          "text": "A 0"
+        },
+        {
+          "id": "C",
+          "text": "An inverse for times"
+        },
+        {
+          "id": "D",
+          "text": "A 1"
+        }
+      ],
+      "answer": "C",
+      "category": "AB48: Plus and times together",
+      "explanation": "In the whole numbers, 2 has no partner that makes 1."
+    },
+    {
+      "id": "ab48-q3",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the natural numbers 0, 1, 2 and so on a ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's no way back from 3 to 0"
+        },
+        {
+          "id": "B",
+          "text": "Some of their products are missing"
+        },
+        {
+          "id": "C",
+          "text": "The 1 is missing"
+        },
+        {
+          "id": "D",
+          "text": "Their sums get too large"
+        }
+      ],
+      "answer": "A",
+      "category": "AB48: Plus and times together",
+      "explanation": "3 has no opposite there. So they aren't a group with plus."
+    },
+    {
+      "id": "ab48-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is $`0 \\cdot a = 0`$ in every ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because it's one of the rules of a ring"
+        },
+        {
+          "id": "B",
+          "text": "Because $`a`$ always has an inverse"
+        },
+        {
+          "id": "C",
+          "text": "Because $`0 + 0 = 0`$, and products spread over sums"
+        },
+        {
+          "id": "D",
+          "text": "Because all rings are made of numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "AB48: Plus and times together",
+      "explanation": "$`0 \\cdot a = 0 \\cdot a + 0 \\cdot a`$, and you can take one of them away."
+    },
+    {
+      "id": "ab49-q1",
+      "type": "multiple-choice",
+      "prompt": "Which numbers of the clock $`Z_n`$ are zero divisors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All even numbers"
+        },
+        {
+          "id": "B",
+          "text": "The ones that divide $`n - 1`$"
+        },
+        {
+          "id": "C",
+          "text": "The ones above 0 that share a factor with $`n`$"
+        },
+        {
+          "id": "D",
+          "text": "The ones that share no factor with $`n`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB49: Nothing from something",
+      "explanation": "If $`a`$ and $`n`$ share $`d`$, then $`a \\cdot \\frac{n}{d}`$ is 0."
+    },
+    {
+      "id": "ab49-q2",
+      "type": "multiple-choice",
+      "prompt": "When does $`x = y`$ follow from $`ax = ay`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "If $`a`$ isn't 1"
+        },
+        {
+          "id": "C",
+          "text": "If $`x`$ and $`y`$ are units"
+        },
+        {
+          "id": "D",
+          "text": "If $`a`$ isn't 0 and isn't a zero divisor"
+        }
+      ],
+      "answer": "D",
+      "category": "AB49: Nothing from something",
+      "explanation": "$`a(x - y) = 0`$, and only then $`x - y`$ has to be 0."
+    },
+    {
+      "id": "ab49-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you call a commutative ring without zero divisors, in which 1 isn't 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A principal ideal"
+        },
+        {
+          "id": "B",
+          "text": "A quotient ring"
+        },
+        {
+          "id": "C",
+          "text": "An integral domain"
+        },
+        {
+          "id": "D",
+          "text": "A clock"
+        }
+      ],
+      "answer": "C",
+      "category": "AB49: Nothing from something",
+      "explanation": "The whole numbers are the best-known one."
+    },
+    {
+      "id": "ab49-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`(x - 2)(x - 3) = 0`$ have four solutions on $`Z_{12}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its degree is 4 there"
+        },
+        {
+          "id": "B",
+          "text": "Two factors can make 0 without being 0"
+        },
+        {
+          "id": "C",
+          "text": "12 is larger than 4"
+        },
+        {
+          "id": "D",
+          "text": "$`x - 2`$ and $`x - 3`$ are the same there"
+        }
+      ],
+      "answer": "B",
+      "category": "AB49: Nothing from something",
+      "explanation": "For 6 it's $`4 \\cdot 3`$, and for 11 it's $`9 \\cdot 8`$."
+    },
+    {
+      "id": "ab50-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a unit in a ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A member that's its own square"
+        },
+        {
+          "id": "B",
+          "text": "The number 1 and nothing else"
+        },
+        {
+          "id": "C",
+          "text": "A member that makes 0 with another one"
+        },
+        {
+          "id": "D",
+          "text": "A member with a partner that makes 1"
+        }
+      ],
+      "answer": "D",
+      "category": "AB50: Who has a partner?",
+      "explanation": "$`ab = ba = 1`$"
+    },
+    {
+      "id": "ab50-q2",
+      "type": "multiple-choice",
+      "prompt": "What makes a commutative ring a field, if 1 isn't 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every member except 0 is a unit"
+        },
+        {
+          "id": "B",
+          "text": "It has infinitely many members"
+        },
+        {
+          "id": "C",
+          "text": "It has no units"
+        },
+        {
+          "id": "D",
+          "text": "Every member is a square"
+        }
+      ],
+      "answer": "A",
+      "category": "AB50: Who has a partner?",
+      "explanation": "You can divide by everything except 0."
+    },
+    {
+      "id": "ab50-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is a finite integral domain always a field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The products $`a \\cdot x`$ are all different, so one is 1"
+        },
+        {
+          "id": "B",
+          "text": "Finite rings are always commutative"
+        },
+        {
+          "id": "C",
+          "text": "Every finite ring is a clock"
+        },
+        {
+          "id": "D",
+          "text": "It has a prime number of ideals"
+        }
+      ],
+      "answer": "A",
+      "category": "AB50: Who has a partner?",
+      "explanation": "As many different products as members: every member is hit."
+    },
+    {
+      "id": "ab50-q4",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`x`$ a unit in $`\\mathbb{Q}[x]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$ can be 0"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$ is a zero divisor"
+        },
+        {
+          "id": "C",
+          "text": "Degrees add up, and none is negative"
+        },
+        {
+          "id": "D",
+          "text": "Fractions can't be multiplied with it"
+        }
+      ],
+      "answer": "C",
+      "category": "AB50: Who has a partner?",
+      "explanation": "A partner would need the degree $`-1`$."
+    },
+    {
+      "id": "ab51-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the norm of $`a + bi`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a^2 - b^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a^2 + b^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a + b`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2ab`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB51: Whole numbers with i",
+      "explanation": "It's the number times its conjugate."
+    },
+    {
+      "id": "ab51-q2",
+      "type": "multiple-choice",
+      "prompt": "Which numbers are the units of $`\\mathbb{Z}[i]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, $`-1`$, $`i`$ and $`-i`$"
+        },
+        {
+          "id": "B",
+          "text": "Only 1 and $`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "All numbers except 0"
+        },
+        {
+          "id": "D",
+          "text": "1, $`i`$ and $`1 + i`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB51: Whole numbers with i",
+      "explanation": "They're the only ones with the norm 1."
+    },
+    {
+      "id": "ab51-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does the norm help to look for divisors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`w`$ divides $`z`$, then $`N(w)`$ divides $`N(z)`$"
+        },
+        {
+          "id": "B",
+          "text": "Numbers with the same norm are the same"
+        },
+        {
+          "id": "C",
+          "text": "It's always a prime number"
+        },
+        {
+          "id": "D",
+          "text": "It gets smaller when you multiply"
+        }
+      ],
+      "answer": "A",
+      "category": "AB51: Whole numbers with i",
+      "explanation": "So you only have to try numbers with the right norms."
+    },
+    {
+      "id": "ab51-q4",
+      "type": "multiple-choice",
+      "prompt": "$`2 + i`$ and $`1 + 2i`$ both have the norm 5. Are they associated?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because the norms are the same"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because their sum is $`3 + 3i`$"
+        },
+        {
+          "id": "C",
+          "text": "No, because no unit turns one into the other"
+        },
+        {
+          "id": "D",
+          "text": "No, because 5 isn't a unit"
+        }
+      ],
+      "answer": "C",
+      "category": "AB51: Whole numbers with i",
+      "explanation": "Quarter turns of $`2 + i`$ are $`-1 + 2i`$, $`-2 - i`$ and $`1 - 2i`$."
+    },
+    {
+      "id": "ab52-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find a good quotient of two Gaussian integers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Divide the norms, and take the root"
+        },
+        {
+          "id": "B",
+          "text": "Round both numbers first"
+        },
+        {
+          "id": "C",
+          "text": "Divide the real parts only"
+        },
+        {
+          "id": "D",
+          "text": "Divide exactly, and round both parts"
+        }
+      ],
+      "answer": "D",
+      "category": "AB52: Divide them anyway",
+      "explanation": "The nearest corner of the grid is never far away."
+    },
+    {
+      "id": "ab52-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the norm of the rest at most half of the norm of the divisor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Norms are always even"
+        },
+        {
+          "id": "B",
+          "text": "The rest is always real"
+        },
+        {
+          "id": "C",
+          "text": "Rounding changes each part by at most $`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "The quotient is always a unit"
+        }
+      ],
+      "answer": "C",
+      "category": "AB52: Divide them anyway",
+      "explanation": "$`\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}`$"
+    },
+    {
+      "id": "ab52-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Euclid's method need, apart from plus and times?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of all primes"
+        },
+        {
+          "id": "B",
+          "text": "Numbers that are above zero"
+        },
+        {
+          "id": "C",
+          "text": "A ring with finitely many members"
+        },
+        {
+          "id": "D",
+          "text": "A rest that gets smaller each time"
+        }
+      ],
+      "answer": "D",
+      "category": "AB52: Divide them anyway",
+      "explanation": "So it has to end, and the last rest that isn't 0 is the answer."
+    },
+    {
+      "id": "ab52-q4",
+      "type": "multiple-choice",
+      "prompt": "What do all Euclidean rings have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Prime factors in only one way"
+        },
+        {
+          "id": "B",
+          "text": "Only finitely many units"
+        },
+        {
+          "id": "C",
+          "text": "A prime number of members"
+        },
+        {
+          "id": "D",
+          "text": "A square root for each member"
+        }
+      ],
+      "answer": "A",
+      "category": "AB52: Divide them anyway",
+      "explanation": "Up to the order and up to units."
+    },
+    {
+      "id": "ab53-q1",
+      "type": "multiple-choice",
+      "prompt": "Which of these prime numbers stays prime in $`\\mathbb{Z}[i]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "17"
+        },
+        {
+          "id": "C",
+          "text": "37"
+        },
+        {
+          "id": "D",
+          "text": "19"
+        }
+      ],
+      "answer": "D",
+      "category": "AB53: Primes that fall apart",
+      "explanation": "It leaves the rest 3 after dividing by 4."
+    },
+    {
+      "id": "ab53-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't $`a^2 + b^2`$ leave the rest 3 after dividing by 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each square leaves only 0 or 1"
+        },
+        {
+          "id": "B",
+          "text": "Sums of squares are always even"
+        },
+        {
+          "id": "C",
+          "text": "3 is a prime number"
+        },
+        {
+          "id": "D",
+          "text": "Squares are never negative"
+        }
+      ],
+      "answer": "A",
+      "category": "AB53: Primes that fall apart",
+      "explanation": "So the sum leaves 0, 1 or 2."
+    },
+    {
+      "id": "ab53-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is there a $`k`$ with $`k^2 = -1`$ on $`Z_p`$ if $`p`$ leaves the rest 1 after dividing by 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`p`$ is a square there"
+        },
+        {
+          "id": "B",
+          "text": "The units are a clock whose size is a multiple of 4"
+        },
+        {
+          "id": "C",
+          "text": "Every number is a square there"
+        },
+        {
+          "id": "D",
+          "text": "$`p - 1`$ is an odd number"
+        }
+      ],
+      "answer": "B",
+      "category": "AB53: Primes that fall apart",
+      "explanation": "So there's a member with the order 4, and its square is $`-1`$."
+    },
+    {
+      "id": "ab53-q4",
+      "type": "multiple-choice",
+      "prompt": "When is $`n`$ a sum of two squares?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`n`$ leaves the rest 1 after dividing by 4"
+        },
+        {
+          "id": "B",
+          "text": "If $`n`$ is a prime number"
+        },
+        {
+          "id": "C",
+          "text": "If each prime with the rest 3 divides it an even number of times"
+        },
+        {
+          "id": "D",
+          "text": "If $`n`$ has at most two prime factors"
+        }
+      ],
+      "answer": "C",
+      "category": "AB53: Primes that fall apart",
+      "explanation": "Rests are the ones after dividing by 4. $`21 = 3 \\cdot 7`$ fails, and $`45 = 9 \\cdot 5`$ works."
+    },
+    {
+      "id": "ab54-q1",
+      "type": "multiple-choice",
+      "prompt": "What's reduced to a rest in $`Z_5[x]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exponents"
+        },
+        {
+          "id": "B",
+          "text": "Both the numbers and the exponents"
+        },
+        {
+          "id": "C",
+          "text": "The numbers in front of the powers"
+        },
+        {
+          "id": "D",
+          "text": "The degree"
+        }
+      ],
+      "answer": "C",
+      "category": "AB54: Polynomials on a clock",
+      "explanation": "$`x^5`$ stays $`x^5`$, and $`7x`$ becomes $`2x`$."
+    },
+    {
+      "id": "ab54-q2",
+      "type": "multiple-choice",
+      "prompt": "Over which clock is $`(x + y)^3 = x^3 + y^3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB54: Polynomials on a clock",
+      "explanation": "The parts in between have the factor 3."
+    },
+    {
+      "id": "ab54-q3",
+      "type": "multiple-choice",
+      "prompt": "How can the degree of a product be smaller than the sum of the degrees?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The last numbers can be 0"
+        },
+        {
+          "id": "B",
+          "text": "The first numbers can be zero divisors"
+        },
+        {
+          "id": "C",
+          "text": "It can't, in any ring"
+        },
+        {
+          "id": "D",
+          "text": "The polynomials can have the same zeros"
+        }
+      ],
+      "answer": "B",
+      "category": "AB54: Polynomials on a clock",
+      "explanation": "$`(2x + 1)^2 = 1`$ over $`Z_4`$."
+    },
+    {
+      "id": "ab54-q4",
+      "type": "multiple-choice",
+      "prompt": "Over $`Z_7`$, $`x^7 - x`$ is 0 for every number. Is it the polynomial 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because all values are 0"
+        },
+        {
+          "id": "B",
+          "text": "No, a polynomial is the list of its numbers"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because 7 is 0 there"
+        },
+        {
+          "id": "D",
+          "text": "No, because 7 is a prime number"
+        }
+      ],
+      "answer": "B",
+      "category": "AB54: Polynomials on a clock",
+      "explanation": "Two different polynomials can be the same function on a finite ring."
+    },
+    {
+      "id": "ab55-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the rest if you divide a polynomial $`f`$ by $`x - a`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f(-a)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f(a)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a`$"
+        },
+        {
+          "id": "D",
+          "text": "Always 0"
+        }
+      ],
+      "answer": "B",
+      "category": "AB55: Divide and count the zeros",
+      "explanation": "In $`f = q \\cdot (x - a) + r`$, put in $`a`$."
+    },
+    {
+      "id": "ab55-q2",
+      "type": "multiple-choice",
+      "prompt": "How many zeros does a polynomial of degree 5 have over a field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most 5"
+        },
+        {
+          "id": "B",
+          "text": "Exactly 5"
+        },
+        {
+          "id": "C",
+          "text": "At least 5"
+        },
+        {
+          "id": "D",
+          "text": "At most 6"
+        }
+      ],
+      "answer": "A",
+      "category": "AB55: Divide and count the zeros",
+      "explanation": "Each zero takes one factor $`x - a`$ away."
+    },
+    {
+      "id": "ab55-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the proof about the number of zeros need a field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A product is 0 only if a factor is 0"
+        },
+        {
+          "id": "B",
+          "text": "A field has infinitely many members"
+        },
+        {
+          "id": "C",
+          "text": "Every polynomial has a zero in a field"
+        },
+        {
+          "id": "D",
+          "text": "A field has only two units"
+        }
+      ],
+      "answer": "A",
+      "category": "AB55: Divide and count the zeros",
+      "explanation": "Over $`Z_{12}`$, a polynomial of degree 2 can have four zeros."
+    },
+    {
+      "id": "ab55-q4",
+      "type": "multiple-choice",
+      "prompt": "What do the units of a finite field look like, as a group with times?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're never commutative"
+        },
+        {
+          "id": "B",
+          "text": "They're always $`Z_2 \\times Z_2`$"
+        },
+        {
+          "id": "C",
+          "text": "They have no generator"
+        },
+        {
+          "id": "D",
+          "text": "They're always a clock"
+        }
+      ],
+      "answer": "D",
+      "category": "AB55: Divide and count the zeros",
+      "explanation": "Otherwise, $`x^n - 1`$ would have more than $`n`$ zeros."
+    },
+    {
+      "id": "ab56-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is the greatest common divisor of two polynomials given as a monic one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Numbers in front are units, so you may choose"
+        },
+        {
+          "id": "B",
+          "text": "Other divisors have no zeros"
+        },
+        {
+          "id": "C",
+          "text": "It has the smallest degree"
+        },
+        {
+          "id": "D",
+          "text": "Only monic polynomials can be divided"
+        }
+      ],
+      "answer": "A",
+      "category": "AB56: What two polynomials share",
+      "explanation": "$`7x - 7`$ and $`x - 1`$ divide the same polynomials."
+    },
+    {
+      "id": "ab56-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ and $`g`$ share no factor over a field. What can you always find?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A zero that both have"
+        },
+        {
+          "id": "B",
+          "text": "A number with $`f = g`$ everywhere"
+        },
+        {
+          "id": "C",
+          "text": "$`s`$ and $`t`$ with $`sf = tg = 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`s`$ and $`t`$ with $`sf + tg = 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB56: What two polynomials share",
+      "explanation": "Go back up through the steps of Euclid's method."
+    },
+    {
+      "id": "ab56-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you notice that a factor comes more than once in $`f`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ has no zeros"
+        },
+        {
+          "id": "B",
+          "text": "The derivative is only a number, not 0"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$ and its derivative share a factor"
+        },
+        {
+          "id": "D",
+          "text": "$`f`$ has an even degree"
+        }
+      ],
+      "answer": "C",
+      "category": "AB56: What two polynomials share",
+      "explanation": "The product rule leaves one copy of the factor in the derivative."
+    },
+    {
+      "id": "ab56-q4",
+      "type": "multiple-choice",
+      "prompt": "Which polynomial has the derivative 0 over $`Z_3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^4 + x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^3 + x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^6 + x^3 + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 + 2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB56: What two polynomials share",
+      "explanation": "All its exponents are multiples of 3."
+    },
+    {
+      "id": "ab57-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a polynomial over a field is irreducible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's no product of two of smaller degree"
+        },
+        {
+          "id": "B",
+          "text": "It has no zeros"
+        },
+        {
+          "id": "C",
+          "text": "It has no derivative"
+        },
+        {
+          "id": "D",
+          "text": "All its numbers are primes"
+        }
+      ],
+      "answer": "A",
+      "category": "AB57: No smaller pieces",
+      "explanation": "No zeros is the same only for the degrees 2 and 3."
+    },
+    {
+      "id": "ab57-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is a polynomial of degree 3 without zeros irreducible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of two factors would have the degree 1"
+        },
+        {
+          "id": "B",
+          "text": "3 is a prime number"
+        },
+        {
+          "id": "C",
+          "text": "It has at most 3 zeros"
+        },
+        {
+          "id": "D",
+          "text": "Its derivative has the degree 2"
+        }
+      ],
+      "answer": "A",
+      "category": "AB57: No smaller pieces",
+      "explanation": "And a factor of degree 1 has a zero."
+    },
+    {
+      "id": "ab57-q3",
+      "type": "multiple-choice",
+      "prompt": "$`x^4 + x^2 + 1`$ has no zeros over $`Z_2`$. Is it irreducible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, it's $`(x^2 + x + 1)^2`$"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because it has no zeros"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because it's in the table"
+        },
+        {
+          "id": "D",
+          "text": "No, it's $`(x + 1)^4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB57: No smaller pieces",
+      "explanation": "With degree 4, two factors of degree 2 can hide."
+    },
+    {
+      "id": "ab57-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one is irreducible over $`Z_2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^3 + x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^3 + x^2 + x + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^3 + x^2 + 1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB57: No smaller pieces",
+      "explanation": "0 and 1 both give 1. The others have the zero 1 or 0."
+    },
+    {
+      "id": "ab58-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Gauss's lemma say about a polynomial with whole numbers that splits over $`\\mathbb{Q}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a zero that's a whole number"
+        },
+        {
+          "id": "B",
+          "text": "It splits on no clock"
+        },
+        {
+          "id": "C",
+          "text": "It splits with whole numbers, too"
+        },
+        {
+          "id": "D",
+          "text": "It has an even degree"
+        }
+      ],
+      "answer": "C",
+      "category": "AB58: From clocks to fractions",
+      "explanation": "So you never have to try fractions as numbers of a factor."
+    },
+    {
+      "id": "ab58-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ is irreducible on $`Z_7`$, and 7 doesn't divide the first number. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ splits over $`\\mathbb{Q}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`f`$ is irreducible over $`\\mathbb{Q}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$ is irreducible on every clock"
+        },
+        {
+          "id": "D",
+          "text": "$`f`$ has no real zero"
+        }
+      ],
+      "answer": "B",
+      "category": "AB58: From clocks to fractions",
+      "explanation": "Factors with whole numbers would show up on every clock."
+    },
+    {
+      "id": "ab58-q3",
+      "type": "multiple-choice",
+      "prompt": "For which prime does Eisenstein's test work with $`x^4 - 6x^2 + 15`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "D",
+      "category": "AB58: From clocks to fractions",
+      "explanation": "3 divides 6 and 15, and 9 doesn't divide 15."
+    },
+    {
+      "id": "ab58-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ splits on a clock. What do you know about $`f`$ over $`\\mathbb{Q}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It splits there, too"
+        },
+        {
+          "id": "B",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "C",
+          "text": "It's irreducible there"
+        },
+        {
+          "id": "D",
+          "text": "It has a zero there"
+        }
+      ],
+      "answer": "B",
+      "category": "AB58: From clocks to fractions",
+      "explanation": "$`x^4 + 1`$ splits on every clock, and it's irreducible over $`\\mathbb{Q}`$."
+    },
+    {
+      "id": "ab59-q1",
+      "type": "multiple-choice",
+      "prompt": "Which number has two different ways to be factored in $`\\mathbb{Z}[\\sqrt{-5}]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "C",
+      "category": "AB59: Two ways apart",
+      "explanation": "$`2 \\cdot 3`$ and $`(1 + \\sqrt{-5})(1 - \\sqrt{-5})`$."
+    },
+    {
+      "id": "ab59-q2",
+      "type": "multiple-choice",
+      "prompt": "When is $`p`$ called prime in a ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it has exactly two divisors"
+        },
+        {
+          "id": "B",
+          "text": "If it can't be split into smaller numbers"
+        },
+        {
+          "id": "C",
+          "text": "If it divides $`ab`$, it divides $`a`$ or $`b`$"
+        },
+        {
+          "id": "D",
+          "text": "If its norm is a prime number"
+        }
+      ],
+      "answer": "C",
+      "category": "AB59: Two ways apart",
+      "explanation": "In $`\\mathbb{Z}`$, that's the same as irreducible. In other rings, it isn't."
+    },
+    {
+      "id": "ab59-q3",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't 2 split in $`\\mathbb{Z}[\\sqrt{-5}]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 is a unit there"
+        },
+        {
+          "id": "B",
+          "text": "2 is a zero divisor there"
+        },
+        {
+          "id": "C",
+          "text": "Its norm is a prime number"
+        },
+        {
+          "id": "D",
+          "text": "No number has the norm 2"
+        }
+      ],
+      "answer": "D",
+      "category": "AB59: Two ways apart",
+      "explanation": "$`a^2 + 5b^2 = 2`$ has no solution with whole numbers."
+    },
+    {
+      "id": "ab59-q4",
+      "type": "multiple-choice",
+      "prompt": "What do Kummer's ideal numbers have to do with Fermat's last theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're its smallest solutions"
+        },
+        {
+          "id": "B",
+          "text": "They showed that it's wrong for 23"
+        },
+        {
+          "id": "C",
+          "text": "They repaired proofs that used unique factors"
+        },
+        {
+          "id": "D",
+          "text": "They came up in the proof of 1994 for the first time"
+        }
+      ],
+      "answer": "C",
+      "category": "AB59: Two ways apart",
+      "explanation": "Lamé's proof failed because factors aren't always unique."
+    },
+    {
+      "id": "ab60-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a subgroup of a ring an ideal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A member times anything stays inside"
+        },
+        {
+          "id": "B",
+          "text": "It has the 1 in it"
+        },
+        {
+          "id": "C",
+          "text": "It's finite"
+        },
+        {
+          "id": "D",
+          "text": "Every member has an inverse"
+        }
+      ],
+      "answer": "A",
+      "category": "AB60: Sets that swallow",
+      "explanation": "An even number times any number is even."
+    },
+    {
+      "id": "ab60-q2",
+      "type": "multiple-choice",
+      "prompt": "Which ideal of $`\\mathbb{Z}`$ is $`(12, 18)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(2)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(36)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(30)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(6)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB60: Sets that swallow",
+      "explanation": "All mixes of 12 and 18 are the multiples of their greatest common divisor."
+    },
+    {
+      "id": "ab60-q3",
+      "type": "multiple-choice",
+      "prompt": "An ideal has a unit in it. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only 0"
+        },
+        {
+          "id": "B",
+          "text": "A field"
+        },
+        {
+          "id": "C",
+          "text": "A prime ideal"
+        },
+        {
+          "id": "D",
+          "text": "The whole ring"
+        }
+      ],
+      "answer": "D",
+      "category": "AB60: Sets that swallow",
+      "explanation": "Then 1 is in it, and so is everything."
+    },
+    {
+      "id": "ab60-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the kernel of the map that sends a polynomial $`p`$ to $`p(2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All multiples of $`x + 2`$"
+        },
+        {
+          "id": "B",
+          "text": "All numbers"
+        },
+        {
+          "id": "C",
+          "text": "Only the polynomial 0"
+        },
+        {
+          "id": "D",
+          "text": "All multiples of $`x - 2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB60: Sets that swallow",
+      "explanation": "These are the polynomials with the zero 2."
+    },
+    {
+      "id": "ab61-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`x`$ in $`\\mathbb{R}[x]/(x^2 + 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An unknown real number"
+        },
+        {
+          "id": "B",
+          "text": "A number whose square is $`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "The largest number of the ring"
+        }
+      ],
+      "answer": "B",
+      "category": "AB61: Rests of polynomials",
+      "explanation": "In the quotient, $`x^2 + 1`$ is 0. That's how you build $`i`$."
+    },
+    {
+      "id": "ab61-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't you use any subgroup in place of an ideal for a quotient ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The product would depend on the members you choose"
+        },
+        {
+          "id": "B",
+          "text": "The sum would have no 0"
+        },
+        {
+          "id": "C",
+          "text": "There would be too many cosets"
+        },
+        {
+          "id": "D",
+          "text": "The cosets would overlap"
+        }
+      ],
+      "answer": "A",
+      "category": "AB61: Rests of polynomials",
+      "explanation": "$`at`$ and $`sb`$ have to land in the ideal."
+    },
+    {
+      "id": "ab61-q3",
+      "type": "multiple-choice",
+      "prompt": "How many members does $`Z_3[x]/(f)`$ have if $`f`$ has the degree 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4^3 = 64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3^4 = 81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 \\cdot 4 = 12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3^3 = 27`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB61: Rests of polynomials",
+      "explanation": "A rest has 4 numbers with 3 choices each."
+    },
+    {
+      "id": "ab61-q4",
+      "type": "multiple-choice",
+      "prompt": "Which rule do you calculate with in $`Z_2[x]/(x^2 + x + 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 = x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^2 = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^2 = x + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 = 0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB61: Rests of polynomials",
+      "explanation": "Minus is the same as plus on $`Z_2`$."
+    },
+    {
+      "id": "ab62-q1",
+      "type": "multiple-choice",
+      "prompt": "When is $`Z_{mn}`$ the same ring as $`Z_m \\times Z_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`m`$ and $`n`$ are prime numbers"
+        },
+        {
+          "id": "B",
+          "text": "If $`m`$ and $`n`$ share no factor"
+        },
+        {
+          "id": "C",
+          "text": "Always"
+        },
+        {
+          "id": "D",
+          "text": "If $`m = n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB62: Split a ring",
+      "explanation": "4 and 9 aren't primes, but they work."
+    },
+    {
+      "id": "ab62-q2",
+      "type": "multiple-choice",
+      "prompt": "Where do numbers with $`a^2 = a`$, such as 6 on $`Z_{15}`$, come from?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're 0 or 1 on each small clock"
+        },
+        {
+          "id": "B",
+          "text": "They're squares on each small clock"
+        },
+        {
+          "id": "C",
+          "text": "They're units on both small clocks"
+        },
+        {
+          "id": "D",
+          "text": "They're the divisors of 15"
+        }
+      ],
+      "answer": "A",
+      "category": "AB62: Split a ring",
+      "explanation": "6 is 0 on $`Z_3`$ and 1 on $`Z_5`$."
+    },
+    {
+      "id": "ab62-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the rest of a polynomial after dividing by $`(x - 1)(x - 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum of its values at 1 and 2"
+        },
+        {
+          "id": "B",
+          "text": "The line with its values at 1 and 2"
+        },
+        {
+          "id": "C",
+          "text": "Always 0"
+        },
+        {
+          "id": "D",
+          "text": "Its derivative at 1 and 2"
+        }
+      ],
+      "answer": "B",
+      "category": "AB62: Split a ring",
+      "explanation": "That's the Chinese remainder theorem for polynomials."
+    },
+    {
+      "id": "ab62-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a product of two rings always have zero divisors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1, 1) \\cdot (0, 0) = (0, 0)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1, 0) \\cdot (0, 1) = (0, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "It always has finitely many members"
+        },
+        {
+          "id": "D",
+          "text": "Its 1 is a zero divisor"
+        }
+      ],
+      "answer": "B",
+      "category": "AB62: Split a ring",
+      "explanation": "So it's never a field, even if both parts are."
+    },
+    {
+      "id": "ab63-q1",
+      "type": "multiple-choice",
+      "prompt": "When is $`K[x]/(f)`$ a field, for a field $`K`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`f`$ has a zero in $`K`$"
+        },
+        {
+          "id": "B",
+          "text": "If $`f`$ is irreducible over $`K`$"
+        },
+        {
+          "id": "C",
+          "text": "If the degree of $`f`$ is a prime number"
+        },
+        {
+          "id": "D",
+          "text": "Always"
+        }
+      ],
+      "answer": "B",
+      "category": "AB63: When the rests are a field",
+      "explanation": "Then every rest except 0 shares no factor with $`f`$."
+    },
+    {
+      "id": "ab63-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the inverse of a rest $`g`$ in $`K[x]/(f)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the derivative of $`g`$"
+        },
+        {
+          "id": "B",
+          "text": "Put $`\\frac{1}{x}`$ in for $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "With Euclid: $`sf + tg = 1`$, and $`t`$ is it"
+        },
+        {
+          "id": "D",
+          "text": "Divide $`f`$ by $`g`$, and take the rest"
+        }
+      ],
+      "answer": "C",
+      "category": "AB63: When the rests are a field",
+      "explanation": "$`f`$ is 0 in the quotient, so $`tg = 1`$ is left."
+    },
+    {
+      "id": "ab63-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you build a field with 27 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_3`$ and an irreducible polynomial of degree 3"
+        },
+        {
+          "id": "B",
+          "text": "The clock $`Z_{27}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_9 \\times Z_3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_3`$ and any polynomial that has the degree 3"
+        }
+      ],
+      "answer": "A",
+      "category": "AB63: When the rests are a field",
+      "explanation": "$`3^3 = 27`$ rests. On the clock $`Z_{27}`$, 3 and 9 make 0."
+    },
+    {
+      "id": "ab63-q4",
+      "type": "multiple-choice",
+      "prompt": "Between an ideal and the whole ring, there's no other ideal. What's the quotient, for a commutative ring?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A ring with zero divisors"
+        },
+        {
+          "id": "B",
+          "text": "The ring with only 0"
+        },
+        {
+          "id": "C",
+          "text": "A field"
+        },
+        {
+          "id": "D",
+          "text": "The same ring again"
+        }
+      ],
+      "answer": "C",
+      "category": "AB63: When the rests are a field",
+      "explanation": "Such an ideal is called maximal."
     }
   ]
 }

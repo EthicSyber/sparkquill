@@ -96,6 +96,7 @@ TOPICS = (
     Topic("symmetry-and-groups", "Endless symmetry and groups", "Symmetries, permutations and their loops, even and odd, the rules of a group, clocks that add and multiply, and clocks side by side.", "math"),
     Topic("inside-a-group", "Endless inside a group", "Subgroups, cosets, sizes that fit, orders, conjugates, quotient groups, and maps that keep the rule.", "math"),
     Topic("groups-at-work", "Endless groups at work", "Orbits, solids, colored patterns, necklaces, ribbons, wallpaper, puzzles, and the laws of the cube.", "math"),
+    Topic("rings-and-polynomials", "Endless rings and polynomials", "Zero divisors, whole numbers with i, polynomials over a clock, irreducible ones, ideals and quotients.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -15851,6 +15852,382 @@ def _wrk_touch(rng: Rng) -> Made:
     return _loops_is(ask, right, [_turned_back(right), _after(a, b), _after(b, a), a], f"They share only {x}, so it's a loop of 3.")
 
 
+def _trimmed(p: list[int]) -> list[int]:
+    """A polynomial without zeros in front. The highest power comes first."""
+    k = next((i for i, c in enumerate(p) if c), len(p))
+    return p[k:]
+
+
+def _times_on(a: list[int], b: list[int], n: int) -> list[int]:
+    """The product of two polynomials, with the rests on a clock, or with whole numbers if n is 0."""
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += x * y
+    return _trimmed([c % n if n else c for c in out])
+
+
+def _split_on(f: list[int], g: list[int], n: int) -> tuple[list[int], list[int]]:
+    """The quotient and the rest, divided by a polynomial that starts with 1."""
+    left, q = list(f), []
+    for i in range(len(f) - len(g) + 1):
+        c = left[i] % n
+        q.append(c)
+        for j, y in enumerate(g):
+            left[i + j] -= c * y
+    return _trimmed(q), _trimmed([c % n for c in left])
+
+
+def _poly_is(ask: str, right: list[int], wrong: list[list[int]], why: str, n: int) -> Made:
+    """A question with a polynomial as its answer. The ones on a clock have rests as their numbers."""
+    p = right or [0]
+    near = [[c + k * (i == len(p) - j - 1) for i, c in enumerate(p)] for k in (1, 2) for j in range(len(p))] + [[1, *p], [1, *p[:-1], p[-1] + 1], [1, 0, *p]]
+    tidy = lambda w: _poly(*(c % n if n else c for c in w))  # noqa: E731
+    said = _poly(*p)
+    return {"prompt": ask, "right": _f(said), "accept": [said], "match": "math", "wrong": [_f(w) for w in _without(map(tidy, wrong), said)], "more": [_f(w) for w in _without(map(tidy, near), said)], "why": why}
+
+
+def _with_i(a: int, b: int) -> str:
+    if not b:
+        return str(a)
+    size = f"{'' if abs(b) == 1 else abs(b)}i"
+    return f"{a} {'-' if b < 0 else '+'} {size}" if a else f"{'-' if b < 0 else ''}{size}"
+
+
+def _with_i_is(ask: str, right: tuple[int, int], wrong: list[tuple[int, int]], why: str) -> Made:
+    a, b = right
+    said = _with_i(a, b)
+    return {"prompt": ask, "right": _f(said), "accept": [said], "match": "math", "wrong": [_f(w) for w in _without([_with_i(*w) for w in wrong], said)],
+            "more": [_f(_with_i(*w)) for w in ((a + 1, b), (a, b + 1), (a - 1, b), (a, b - 1))], "why": why}
+
+
+def _with_numbers(n: int) -> str:
+    return f"with numbers from 0 to {n - 1}"
+
+
+LOW_PRIMES = (3, 5, 7, 11, 13)
+#: Prime numbers that are a sum of two squares, with the two numbers.
+TWO_SQUARES = [(a * a + b * b, a, b) for b in range(2, 13) for a in range(1, b) if len(_primes_of(a * a + b * b)) == 1 and _primes_of(a * a + b * b)[0][1] == 1]
+#: Prime numbers with the rest 3 after dividing by 4.
+STAY_PRIME = (3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83, 103, 107, 127)
+#: Polynomials over the clock with 2 hours, by degree: the ones that don't split, and some that do and have no zero or only one.
+NO_PIECES = {3: ([1, 0, 1, 1], [1, 1, 0, 1]), 4: ([1, 0, 0, 1, 1], [1, 1, 0, 0, 1], [1, 1, 1, 1, 1])}
+IN_PIECES = {3: ([1, 0, 0, 1], [1, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 0], [1, 1, 1, 0]), 4: ([1, 0, 0, 0, 1], [1, 0, 1, 0, 1], [1, 1, 0, 1, 0], [1, 0, 1, 1, 0], [1, 1, 1, 0, 1], [1, 0, 1, 1, 1], [1, 1, 0, 1, 1])}
+
+
+def _pol_clock(rng: Rng) -> Made:
+    n = rng.int(7, 16)
+    a, b, c = rng.int(2, n - 1), rng.int(2, n - 1), rng.int(1, n - 1)
+    v = a * b + c
+    return _rest_is(f"What's {_f(f'{a} {DOT} {b} + {c}')} on the clock {_f(f'Z_{{{n}}}')}?", v % n, [v // n, (v + 1) % n, a * (b + c) % n, (a + b + c) % n], f"{_f(f'{a} {DOT} {b} + {c} = {v}')}, and {_f(f'{v} = {v // n} {DOT} {n} + {v % n}')}.")
+
+
+def _pol_partner(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    a = rng.pick([k for k in range(2, n) if math.gcd(k, n) > 1])
+    d = math.gcd(a, n)
+    return _rest_is(f"What's the smallest number above 0 that makes 0 with {a} on the clock {_f(f'Z_{{{n}}}')}?", n // d, [d, n - a, n, a], f"{a} and {n} share {d}, and {_f(f'{n} : {d} = {n // d}')}. {_f(f'{a} {DOT} {n // d} = {a // d} {DOT} {n}')}.")
+
+
+def _pol_divisors(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    k = len(_coprime_to(n))
+    return _rest_is(f"How many zero divisors does the ring {_f(f'Z_{{{n}}}')} have? 0 doesn't count.", n - 1 - k, [k, n - k, n - 2 - k, n - 1], f"{k} numbers are units. All others except 0 are zero divisors: {_f(f'{n} - 1 - {k} = {n - 1 - k}')}.")
+
+
+def _pol_inverse(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES[1:])
+    a = rng.int(2, p - 2)
+    right = pow(a, -1, p)
+    return _rest_is(f"What's the inverse of {a} in the ring {_f(f'Z_{{{p}}}')}? Write a number from 1 to {p - 1}.", right, [p - a, p - right, a], f"{_f(f'{a} {DOT} {right} = {a * right}')}, and that leaves 1.")
+
+
+def _pol_solve(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES[1:])
+    a, x, b = rng.int(2, p - 1), rng.int(0, p - 1), rng.int(1, p - 1)
+    c = (a * x + b) % p
+    turn = pow(a, -1, p)
+    return _rest_is(f"Solve {_f(f'{a}x + {b} = {c}')} on the clock {_f(f'Z_{{{p}}}')}. Write a number from 0 to {p - 1}.", x, [(c - b) % p, (x + 1) % p, (c + b) * turn % p, (p - x) % p], f"{_f(f'{a}x = {(c - b) % p}')}, and the inverse of {a} is {turn}.")
+
+
+def _pol_square(rng: Rng) -> Made:
+    p, q = rng.shuffled(LOW_PRIMES)[:2]
+    n = p * q
+    one = next(x for x in range(2, n) if x % p == 1 and x % q == 0)
+    right = n + 1 - one
+    return _rest_is(f"On {_f(f'Z_{{{n}}}')}, two numbers above 1 are their own square. One is {one}. What's the other one?", right, [n - one, one + 1, n - 1, right + 1], f"If {_f('a^2 = a')}, then {_f('(1 - a)^2 = 1 - a')}. {_f(f'1 - {one}')} leaves {right}.")
+
+
+def _pol_powers(rng: Rng) -> Made:
+    n = rng.pick((8, 9, 12, 16, 18, 20, 24, 25, 27, 32, 36, 40, 45, 48, 49, 50, 54, 60, 64, 72, 75, 80, 81, 90, 96, 98, 100))
+    primes = [p for p, _ in _primes_of(n)]
+    r = math.prod(primes)
+    return _rest_is(f"How many numbers of the clock {_f(f'Z_{{{n}}}')} have a power that's 0? Count 0, too.", n // r, [r, n // r - 1, len(_coprime_to(n)), n // r + 1], f"All primes of {n} have to be in the number, so it's a multiple of {r}: {_f(f'{n} : {r} = {n // r}')}.")
+
+
+def _pol_field(rng: Rng) -> Made:
+    p = rng.pick(PRIMES_UP[2:])
+    wrong = rng.shuffled([n for n in (21, 25, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93) if n % p])[:3]
+    said = [f"Z_{{{n}}}" for n in (p, *wrong)]
+    return {"prompt": "Which of these clocks is a field?", "right": _f(said[0]), "wrong": [_f(w) for w in said[1:]], "why": f"{p} is a prime number. {', '.join(f'{_primes_of(n)[0][0]} divides {n}' for n in wrong)}."}
+
+
+def _pol_roots(rng: Rng) -> Made:
+    ps = sorted(rng.shuffled(LOW_PRIMES)[:rng.int(1, 3)])
+    n = math.prod(ps)
+    why = f"{n} is a prime number, so only 1 and {_f('-1')} work." if len(ps) == 1 else f"{_f(f'{n} = ' + f' {DOT} '.join(map(str, ps)))}, and on each of these clocks there's 1 and {_f('-1')}: {_f(f'2^{len(ps)}')}."
+    return _rest_is(f"How many solutions does {_f('x^2 = 1')} have on the clock {_f(f'Z_{{{n}}}')}?", 2 ** len(ps), [1, 2, 4, 8, 2 * len(ps)], why)
+
+
+def _pol_times_i(rng: Rng) -> Made:
+    a, b, c, d = (_nonzero(rng, -5, 5) for _ in range(4))
+    right = (a * c - b * d, a * d + b * c)
+    return _with_i_is(f"Multiply {_f(f'({_with_i(a, b)})({_with_i(c, d)})')}.", right, [(a * c + b * d, a * d + b * c), (a * c, b * d), (a * c - b * d, a * d - b * c)], f"{_f('i^2 = -1')}, so the real part is {_f(f'{a * c} - {_signed(b * d)}')}, and the other one is {_f(f'{a * d} + {_signed(b * c)}')}.")
+
+
+def _pol_norm(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -12, 12), _nonzero(rng, -12, 12)
+    return _rest_is(f"What's the norm of {_f(_with_i(a, b))}?", a * a + b * b, [abs(a * a - b * b), abs(a) + abs(b), (a + b) ** 2, 2 * abs(a * b)], f"{_f(f'{a * a} + {b * b} = {a * a + b * b}')}")
+
+
+def _pol_norm_power(rng: Rng) -> Made:
+    n, a, _ = rng.pick(TWO_SQUARES[:7])
+    m, k = rng.pick((2, 4, 5, 8, 9, 10)), rng.int(1, 2)
+    right = n ** k * m
+    said = "z^2w" if k == 2 else "zw"
+    return _rest_is(f"{_f('z')} has the norm {n}, and {_f('w')} has the norm {m}. What's the norm of {_f(said)}?", right, [k * n + m, n * m * (3 - k) + k - 1, right + m, right - n], f"Norms multiply: {_f(f'{n}^2 {DOT} {m}' if k == 2 else f'{n} {DOT} {m}')}")
+
+
+def _pol_nearest(rng: Rng) -> Made:
+    c, d = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)
+    n = c * c + d * d
+    q = (_nonzero(rng, -5, 5), rng.int(-5, 5))
+    r = rng.pick([(x, y) for x in range(-4, 5) for y in range(-4, 5) if (x, y) != (0, 0) and 2 * abs(x * c + y * d) < n and 2 * abs(y * c - x * d) < n] or [(0, 0)])
+    a, b = q[0] * c - q[1] * d + r[0], q[0] * d + q[1] * c + r[1]
+    x, y = a * c + b * d, b * c - a * d
+    return _with_i_is(f"Divide {_f(_with_i(a, b))} by {_f(_with_i(c, d))}, and round both parts to the nearest whole number.", q, [(q[1], q[0]), (q[0], -q[1]), (-q[0], q[1])], f"Times the conjugate, it's {_f(_with_i(x, y))}, and the norm is {n}. So the parts are {_f(_over(x, n))} and {_f(_over(y, n))}.")
+
+
+def _pol_rest_i(rng: Rng) -> Made:
+    c = rng.int(2, 4)
+    d, s, t = (_nonzero(rng, -4, 4) for _ in range(3))
+    r = (rng.int(-1, 1), _nonzero(rng, -1, 1))
+    a, b = c * s - d * t + r[0], c * t + d * s + r[1]
+    qw = (c * s - d * t, c * t + d * s)
+    return _with_i_is(f"{_f(_with_i(a, b))} divided by {_f(_with_i(c, d))} has the quotient {_f(_with_i(s, t))}. What's the rest?", r, [(-r[0], -r[1]), (r[1], r[0]), qw, (-r[0], r[1])], f"The quotient times {_f(_with_i(c, d))} is {_f(_with_i(*qw))}. Take it away from {_f(_with_i(a, b))}.")
+
+
+def _pol_stays(rng: Rng) -> Made:
+    p = rng.pick(STAY_PRIME)
+    wrong = rng.shuffled(TWO_SQUARES)[:3]
+    return {"prompt": f"Which of these prime numbers stays prime in {_f(BB_Z + '[i]')}?", "right": _f(str(p)), "wrong": [_f(str(w[0])) for w in wrong], "why": f"{p} leaves the rest 3 after dividing by 4. The others are sums of two squares, such as {_f(f'{wrong[0][0]} = {wrong[0][1]}^2 + {wrong[0][2]}^2')}."}
+
+
+def _pol_falls(rng: Rng) -> Made:
+    p, a, b = rng.pick(TWO_SQUARES)
+    size = "" if a == 1 else a
+    return _rest_is(f"{_f(f'{p} = a^2 + b^2')} with whole numbers above 0. What's the larger one of the two?", b, [a, b + 1, b - 1, b + 2], f"{_f(f'{b * b} + {a * a} = {p}')}, so {_f(f'{p} = ({b} + {size}i)({b} - {size}i)')}.")
+
+
+def _pol_no_squares(rng: Rng) -> Made:
+    p = rng.pick(STAY_PRIME[:5])
+    k = rng.pick([m for m in (1, 2, 4, 5, 9, 10, 13, 17) if m != p])
+    sums = rng.shuffled([(a * a + b * b, a, b) for b in range(3, 10) for a in range(1, b)])
+    wrong = [s for i, s in enumerate(sums) if s[0] not in [t[0] for t in sums[:i]]][:3]
+    return {"prompt": "Which of these numbers is **not** a sum of two squares?", "right": _f(str(p * k)), "wrong": [_f(str(w[0])) for w in wrong], "why": f"The prime {p} leaves the rest 3 after dividing by 4, and it's in {p * k} only once. But {', '.join(_f(f'{n} = {a}^2 + {b}^2') for n, a, b in wrong)}."}
+
+
+def _pol_turned(rng: Rng) -> Made:
+    a, b = rng.shuffled(range(1, 10))[:2]
+    a, b = a * rng.pick((1, -1)), b * rng.pick((1, -1))
+    turns = [(-b, a), (-a, -b), (b, -a)]
+    k = rng.int(0, 2)
+    wrong = [(b, a), (a, -b), (-a, b), (-b, -a)]
+    return {"prompt": f"Which number is associated with {_f(_with_i(a, b))}?", "right": _f(_with_i(*turns[k])), "wrong": [_f(_with_i(*w)) for w in wrong], "why": f"It's the number times {_f(('i', '-1', '-i')[k])}. The others have the same norm, but no unit leads to them."}
+
+
+def _pol_product(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES[1:])
+    a, b = rng.int(1, p - 1), rng.int(1, p - 1)
+    right = _times_on([1, a], [1, b], p)
+    return _poly_is(f"Multiply out {_f(f'(x + {a})(x + {b})')} over {_f(f'Z_{{{p}}}')}, {_with_numbers(p)}.", right, [[1, a * b, a + b], [1, 0, a * b], [1, a + b + 1, a * b]], f"{_f(_poly(1, a + b, a * b))}, and then take the rests.", p)
+
+
+def _pol_dream(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES)
+    a, c = rng.int(1, p - 1), rng.int(1, p - 1)
+    inside = _poly(c, a)
+    right = [c, *[0] * (p - 1), a]
+    return _poly_is(f"Write {_f(f'({inside})^{{{p}}}')} over {_f(f'Z_{{{p}}}')} without brackets, {_with_numbers(p)}.", right, [[a, *[0] * (p - 1), c], [c, 1, *[0] * (p - 2), a], [c, a]], f"All parts in between are multiples of {p}. And {_f(f'a^{{{p}}} = a')} for each number of this clock.", p)
+
+
+def _pol_left(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES[1:])
+    f = [1, rng.int(0, p - 1), rng.int(0, p - 1), rng.int(1, p - 1)]
+    a = rng.int(1, p - 1)
+    v = ((a + f[1]) * a + f[2]) * a + f[3]
+    return _rest_is(f"What's the rest of {_f(_poly(*f))} after dividing by {_f(f'x - {a}')} over {_f(f'Z_{{{p}}}')}? Write a number from 0 to {p - 1}.", v % p, [sum(f) % p, f[3], (v + 1) % p, -v % p], f"Put in {a}: {v}, and that leaves {v % p}.")
+
+
+def _pol_quotient(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES[1:])
+    a, b, c, r = rng.int(1, p - 1), rng.int(1, p - 1), rng.int(1, p - 1), rng.int(0, p - 1)
+    q = [1, b, c]
+    f = _times_on(q, [1, a], 0)
+    f = [k % p for k in (*f[:-1], f[-1] + r)]
+    return _poly_is(f"Divide {_f(_poly(*f))} by {_f(f'x + {a}')} over {_f(f'Z_{{{p}}}')}. What's the quotient, {_with_numbers(p)}?", q, [[1, c, b], [1, -b, c], [1, b, c + r]], f"{_f(f'({_poly(*q)})(x + {a})')} has the same powers of {_f('x')}, and the rest is {r}.", p)
+
+
+def _pol_zeros(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES)
+    b, c = rng.int(0, p - 1), rng.int(0, p - 1)
+    found = [x for x in range(p) if (x * x + b * x + c) % p == 0]
+    why = "No number gives 0." if not found else f"Only {found[0]} gives 0." if len(found) == 1 else f"{found[0]} and {found[1]} give 0."
+    return _rest_is(f"How many zeros does {_f(_poly(1, b, c))} have over {_f(f'Z_{{{p}}}')}?", len(found), [0, 1, 2, 3], why)
+
+
+def _pol_share(rng: Rng) -> Made:
+    a, b, c = rng.shuffled([k for k in range(-6, 7) if k])[:3]
+    f, g = _times_on([1, a], [1, b], 0), _times_on([1, a], [1, c], 0)
+    return _poly_is(f"What's the monic greatest common divisor of {_f(_poly(*f))} and {_f(_poly(*g))} over the fractions?", [1, a], [[1, b], [1, c], [1, -a], [1]], f"{_f(f'({_poly(1, a)})({_poly(1, b)})')} and {_f(f'({_poly(1, a)})({_poly(1, c)})')}.", 0)
+
+
+def _pol_exponents(rng: Rng) -> Made:
+    d = rng.int(1, 5)
+    s, t = rng.pick(((2, 3), (3, 2), (3, 4), (4, 3), (2, 5), (3, 5), (5, 4)))
+    one = lambda k: [1, *[0] * (k - 1), -1]  # noqa: E731
+    m, n = d * s, d * t
+    return _poly_is(f"What's the monic greatest common divisor of {_f(f'x^{{{m}}} - 1')} and {_f(f'x^{{{n}}} - 1')} over the fractions?", one(d), [one(abs(m - n) + 1), one(m), one(d + 1), [1, *[0] * (d - 1), 1]], f"Euclid's steps on the exponents are the same: {_f(f'{GCD}({m}, {n}) = {d}')}.", 0)
+
+
+def _pol_slope(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES[:3])
+    k = rng.int(2, p + 1)
+    a, b, c = rng.int(1, p - 1), rng.int(1, p - 1), rng.int(1, p - 1)
+    f = [a, *[0] * (p + 1 - k), b, *[0] * (k - 1), c]
+    right = _trimmed([v * (len(f) - 1 - i) % p for i, v in enumerate(f[:-1])])
+    return _poly_is(f"What's the derivative of {_f(_poly(*f))} over {_f(f'Z_{{{p}}}')}, {_with_numbers(p)}?", right, [f[:-1], [a, *right[1:]], [*right, c]], "Each exponent comes to the front, and then you take the rests.", p)
+
+
+def _pol_twice(rng: Rng) -> Made:
+    a, b = rng.shuffled([k for k in range(-5, 6) if k])[:2]
+    f = _times_on(_times_on([1, -a], [1, -a], 0), [1, -b], 0)
+    return _num_is(f"Which zero of {_f(_poly(*f))} comes twice?", a, [b, -a, -b, a + b], f"It's {_f(f'({_poly(1, -a)})^2({_poly(1, -b)})')}, so {a} is also a zero of the derivative.")
+
+
+def _pol_many(rng: Rng) -> Made:
+    p, k = rng.pick((2, 3, 5, 7)), rng.int(2, 5)
+    return _rest_is(f"How many polynomials with a degree below {k} are there over {_f(f'Z_{p}')}? Count 0, too.", p ** k, [p * k, p ** (k + 1), p ** (k - 1), p ** k - 1], f"{k} numbers in front, and each has {p} choices: {_f(f'{p}^{k}')}")
+
+
+def _pol_solid(rng: Rng) -> Made:
+    p = rng.pick((7, 11, 13, 17, 19))
+    fits = sorted({x * x % p for x in range(1, p)})
+    c = rng.pick([k for k in range(1, p) if -k % p not in fits])
+    wrong = rng.shuffled([k for k in range(1, p) if -k % p in fits])[:3]
+    zeros = [next(x for x in range(1, p) if (x * x + k) % p == 0) for k in wrong]
+    others = ", ".join(f"{_f(f'x^2 + {k}')} at {z}" for k, z in zip(wrong, zeros))
+    return {"prompt": f"Which polynomial is irreducible over {_f(f'Z_{{{p}}}')}?", "right": _f(f"x^2 + {c}"), "wrong": [_f(f"x^2 + {k}") for k in wrong], "why": f"{_f(f'-{c}')} leaves {p - c}, and that's no square there. The others have zeros: {others}."}
+
+
+def _pol_atoms(rng: Rng) -> Made:
+    d, p = rng.pick([(2, p) for p in (2, 3, 5, 7, 11, 13)] + [(3, p) for p in (2, 3, 5, 7)])
+    right = (p ** d - p) // d
+    return _rest_is(f"How many monic irreducible polynomials of degree {d} are there over {_f(f'Z_{{{p}}}')}?", right, [p ** d, p ** d - p, p ** d // d, right + p, right + 1], f"{_f(f'{FRAC}{{{p}^{d} - {p}}}{{{d}}} = {right}')}")
+
+
+def _pol_eisen(rng: Rng) -> Made:
+    p = rng.pick((2, 3, 5, 7, 11))
+    k = rng.int(3, 5)
+    a, b = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    c = rng.pick([m for m in (1, -1, 2, -2, 3, -3) if m % p])
+    # The other primes of the last number must not work, so the number with x shares none of them.
+    f = [1, *[0] * (k - 3), p * a, (1 if b > 0 else -1) * p, p * c]
+    return _rest_is(f"For which prime number does Eisenstein's test show that {_f(_poly(*f))} is irreducible over the fractions?", p, [q for q in (2, 3, 5, 7, 11) if q != p], f"{p} divides all numbers after the first one, and {p * p} doesn't divide {p * c}.")
+
+
+def _pol_fraction(rng: Rng) -> Made:
+    b, c = rng.int(2, 5), rng.int(1, 5)
+    a = rng.pick([k for k in range(-7, 8) if k and math.gcd(k, b) == 1])
+    f = _times_on([b, -a], [1, 0, c], 0)
+    return {"prompt": f"What's the only fraction that's a zero of {_f(_poly(*f))}?", "right": _f(_frac(a, b)), "accept": [_slash(a, b)], "match": "math", "wrong": [_f(_frac(*w)) for w in ((-a, b), (b if a > 0 else -b, abs(a)), (a, 1)) if w != (a, b)], "more": [_f(_frac(a + b, b)), _f(_frac(a - b, b))],
+            "why": f"The top divides {abs(a * c)}, and the bottom divides {b}. It's {_f(f'({_poly(b, -a)})(x^2 + {c})')}."}
+
+
+def _pol_solid_two(rng: Rng) -> Made:
+    d = rng.int(3, 4)
+    p = rng.pick(NO_PIECES[d])
+    wrong = rng.shuffled(IN_PIECES[d])[:3]
+    return {"prompt": f"Which polynomial of degree {d} is irreducible over {_f('Z_2')}?", "right": _f(_poly(*p)), "wrong": [_f(_poly(*w)) for w in wrong], "why": "0 and 1 both give 1" + (", and it isn't " + _f("(x^2 + x + 1)^2") if d == 4 else "") + ". Each of the others has a factor of smaller degree."}
+
+
+def _pol_ideal(rng: Rng) -> Made:
+    d = rng.int(2, 12)
+    ks = rng.shuffled((2, 3, 5, 7))[:rng.int(2, 3)]
+    ns = [d * k * (2 if i == 0 and k != 2 and 2 not in ks else 1) for i, k in enumerate(ks)]
+    return _rest_is(f"Which positive number generates the ideal {_f('(' + ', '.join(map(str, ns)) + ')')} of {_f(BB_Z)}?", d, [math.lcm(*ns), min(ns), 2 * d, d + 1, 1], f"It's the greatest common divisor of {', '.join(map(str, ns[:-1]))} and {ns[-1]}.")
+
+
+def _pol_ideals(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    right = len(_dividing(n))
+    return _rest_is(f"How many ideals does the ring {_f(f'Z_{{{n}}}')} have?", right, [right - 1, right - 2, right + 1, n, len(_primes_of(n))], f"One for each divisor of {n}: {', '.join(map(str, _dividing(n)))}")
+
+
+def _pol_size(rng: Rng) -> Made:
+    p, k = rng.pick((2, 3, 5, 7, 11)), rng.int(2, 4)
+    return _rest_is(f"{_f('f')} has the degree {k}. How many members does {_f(f'Z_{{{p}}}[x]/(f)')} have?", p ** k, [p * k, k ** p, p ** (k + 1), p ** (k - 1)], f"A rest has {k} numbers, and each has {p} choices: {_f(f'{p}^{k}')}")
+
+
+def _pol_power(rng: Rng) -> Made:
+    p = rng.pick((2, 3, 5))
+    k = rng.int(3, 4)
+    f = [1, rng.int(1, p - 1), rng.int(1, p - 1)]
+    steps = [_split_on([1, *[0] * j], f, p)[1] for j in range(2, k + 1)]
+    return _poly_is(f"What's {_f(f'x^{k}')} in {_f(f'Z_{p}[x]/({_poly(*f)})')}, as a rest with a degree below 2?", steps[-1], [steps[0], steps[1], [1, 1], [1, 0]], f"{_f(f'x^2 = {_poly(*steps[0])}')}. Multiply by {_f('x')}, and replace {_f('x^2')} each time.", p)
+
+
+def _pol_rests(rng: Rng) -> Made:
+    p = rng.pick(LOW_PRIMES[1:3])
+    a, b, c, e = rng.int(1, p - 1), rng.int(0, p - 1), rng.int(1, p - 1), rng.int(1, p - 1)
+    f = [1, 0, e]
+    whole = _times_on([1, a], [c, b], p)
+    right = _split_on(whole, f, p)[1]
+    return _poly_is(f"Work out {_f(f'(x + {a}) {DOT} ({_poly(c, b)})')} in {_f(f'Z_{p}[x]/({_poly(*f)})')}, as a rest with a degree below 2.", right, [whole[1:], [c, a * b], [1 + c, a + b]], f"The product is {_f(_poly(*whole))}, and {_f(f'x^2 = {p - e}')}.", p)
+
+
+def _pol_root(rng: Rng) -> Made:
+    p = rng.pick(STAY_PRIME)
+    wrong = rng.shuffled([w[0] for w in TWO_SQUARES])[:3]
+    return {"prompt": f"For which prime number {_f('p')} is {_f('Z_p[x]/(x^2 + 1)')} a field?", "right": _f(str(p)), "wrong": [_f(str(w)) for w in wrong], "why": f"{_f('x^2 + 1')} must have no zero. {p} leaves the rest 3 after dividing by 4, so {_f('-1')} isn't a square. The others leave 1."}
+
+
+def _pol_back(rng: Rng) -> Made:
+    p = rng.pick((3, 5, 7))
+    c = rng.pick([k for k in range(1, p) if all((x * x + k) % p for x in range(p))])
+    a = rng.int(1, p - 1)
+    n = (a * a + c) % p
+    turn = pow(n, -1, p)
+    right = [-turn % p, a * turn % p]
+    return _poly_is(f"What's the inverse of {_f(f'x + {a}')} in the field {_f(f'Z_{p}[x]/(x^2 + {c})')}, {_with_numbers(p)}?", right, [[1, -a], [turn, a * turn], [-1, a]], f"{_f(f'(x + {a})({a} - x) = {a * a} - x^2')}, and that's {n}. The inverse of {n} is {turn}.", p)
+
+
+def _pol_line(rng: Rng) -> Made:
+    a, b = sorted(rng.shuffled(range(5))[:2])
+    m, t = _nonzero(rng, -5, 5), rng.int(-6, 6)
+    u, v = m * a + t, m * b + t
+    two = "x" if a == 0 else f"(x - {a})"
+    return _poly_is(f"A polynomial has the value {u} at {_f(f'x = {a}')} and {v} at {_f(f'x = {b}')}. What's its rest after dividing by {_f(f'{two}(x - {b})')}?", _trimmed([m, t]), [[t, m], [m, u], [-m, t], [m, v]], f"The rest is the line through both points. Its slope is {_f(str(m))}.", 0)
+
+
+def _pol_far(rng: Rng) -> Made:
+    n = rng.pick((2, 3, 5, 6, 7, 10))
+    a, b = rng.int(1, 9), _nonzero(rng, -4, 4)
+    tail = f"{'-' if b < 0 else '+'} {'' if abs(b) == 1 else abs(b)}{ROOT}{{-{n}}}"
+    right = a * a + n * b * b
+    return _rest_is(f"What's the norm of {_f(f'{a} {tail}')} in {_f(f'{BB_Z}[{ROOT}{{-{n}}}]')}?", right, [abs(a * a - n * b * b), a * a + b * b, a * a + n * abs(b), (a + n * abs(b)) ** 2], f"{_f(f'{a}^2 + {n} {DOT} {b * b} = {right}')}")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -17615,6 +17992,48 @@ KINDS: dict[str, Kind] = {
     "wrk-chain": Kind("groups-at-work", "Puzzles and the cube", "intermediate", _wrk_chain),
     "wrk-series": Kind("groups-at-work", "Puzzles and the cube", "intermediate", _wrk_series),
     "wrk-touch": Kind("groups-at-work", "Puzzles and the cube", "advanced", _wrk_touch),
+    "pol-clock": Kind("rings-and-polynomials", "Rings and zero divisors", "entry", _pol_clock),
+    "pol-partner": Kind("rings-and-polynomials", "Rings and zero divisors", "entry", _pol_partner),
+    "pol-divisors": Kind("rings-and-polynomials", "Rings and zero divisors", "intermediate", _pol_divisors),
+    "pol-inverse": Kind("rings-and-polynomials", "Rings and zero divisors", "entry", _pol_inverse),
+    "pol-solve": Kind("rings-and-polynomials", "Rings and zero divisors", "intermediate", _pol_solve),
+    "pol-square": Kind("rings-and-polynomials", "Rings and zero divisors", "intermediate", _pol_square),
+    "pol-powers": Kind("rings-and-polynomials", "Rings and zero divisors", "intermediate", _pol_powers),
+    "pol-field": Kind("rings-and-polynomials", "Rings and zero divisors", "entry", _pol_field, typed=False),
+    "pol-roots": Kind("rings-and-polynomials", "Rings and zero divisors", "intermediate", _pol_roots),
+    "pol-times-i": Kind("rings-and-polynomials", "Whole numbers with i", "entry", _pol_times_i),
+    "pol-norm": Kind("rings-and-polynomials", "Whole numbers with i", "entry", _pol_norm),
+    "pol-norm-power": Kind("rings-and-polynomials", "Whole numbers with i", "entry", _pol_norm_power),
+    "pol-nearest": Kind("rings-and-polynomials", "Whole numbers with i", "intermediate", _pol_nearest),
+    "pol-rest-i": Kind("rings-and-polynomials", "Whole numbers with i", "intermediate", _pol_rest_i),
+    "pol-stays": Kind("rings-and-polynomials", "Whole numbers with i", "entry", _pol_stays, typed=False),
+    "pol-falls": Kind("rings-and-polynomials", "Whole numbers with i", "intermediate", _pol_falls),
+    "pol-no-squares": Kind("rings-and-polynomials", "Whole numbers with i", "advanced", _pol_no_squares, typed=False),
+    "pol-turned": Kind("rings-and-polynomials", "Whole numbers with i", "intermediate", _pol_turned, typed=False),
+    "pol-product": Kind("rings-and-polynomials", "Polynomials over a clock", "entry", _pol_product),
+    "pol-dream": Kind("rings-and-polynomials", "Polynomials over a clock", "entry", _pol_dream),
+    "pol-left": Kind("rings-and-polynomials", "Polynomials over a clock", "entry", _pol_left),
+    "pol-quotient": Kind("rings-and-polynomials", "Polynomials over a clock", "intermediate", _pol_quotient),
+    "pol-zeros": Kind("rings-and-polynomials", "Polynomials over a clock", "intermediate", _pol_zeros),
+    "pol-share": Kind("rings-and-polynomials", "Polynomials over a clock", "intermediate", _pol_share),
+    "pol-exponents": Kind("rings-and-polynomials", "Polynomials over a clock", "advanced", _pol_exponents),
+    "pol-slope": Kind("rings-and-polynomials", "Polynomials over a clock", "entry", _pol_slope),
+    "pol-twice": Kind("rings-and-polynomials", "Polynomials over a clock", "advanced", _pol_twice),
+    "pol-many": Kind("rings-and-polynomials", "Polynomials over a clock", "entry", _pol_many),
+    "pol-solid": Kind("rings-and-polynomials", "Irreducible polynomials", "intermediate", _pol_solid, typed=False),
+    "pol-atoms": Kind("rings-and-polynomials", "Irreducible polynomials", "intermediate", _pol_atoms),
+    "pol-eisen": Kind("rings-and-polynomials", "Irreducible polynomials", "intermediate", _pol_eisen),
+    "pol-fraction": Kind("rings-and-polynomials", "Irreducible polynomials", "advanced", _pol_fraction),
+    "pol-solid-two": Kind("rings-and-polynomials", "Irreducible polynomials", "intermediate", _pol_solid_two, typed=False),
+    "pol-ideal": Kind("rings-and-polynomials", "Ideals and quotients", "entry", _pol_ideal),
+    "pol-ideals": Kind("rings-and-polynomials", "Ideals and quotients", "intermediate", _pol_ideals),
+    "pol-size": Kind("rings-and-polynomials", "Ideals and quotients", "entry", _pol_size),
+    "pol-power": Kind("rings-and-polynomials", "Ideals and quotients", "advanced", _pol_power),
+    "pol-rests": Kind("rings-and-polynomials", "Ideals and quotients", "intermediate", _pol_rests),
+    "pol-root": Kind("rings-and-polynomials", "Ideals and quotients", "intermediate", _pol_root, typed=False),
+    "pol-back": Kind("rings-and-polynomials", "Ideals and quotients", "advanced", _pol_back),
+    "pol-line": Kind("rings-and-polynomials", "Ideals and quotients", "intermediate", _pol_line),
+    "pol-far": Kind("rings-and-polynomials", "Ideals and quotients", "entry", _pol_far),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

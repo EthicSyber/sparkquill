@@ -50,6 +50,7 @@ import * as sf from './surfaces.js';
 import * as gi from './insides.js';
 import * as gr from './symmetry.js';
 import * as mv from './moves.js';
+import * as ri from './rings.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -2457,6 +2458,62 @@ function someMembers(g, t) {
   return [...new Set(items.map((x) => inGroup(g, x)))].sort((a, b) => a - b);
 }
 
+/** A tool for rings. Its value comes as a text that is read as math, a list of texts, or a set. */
+const ringTool =
+  (work, read) =>
+  (...given) => {
+    const [found, ...rest] = work(...read(...given));
+    if (typeof found === 'string') return explained([parse(found), ...rest]);
+    if (found[0] === 'set') return explained([wholeSet(found[1]), ...rest]);
+    if (found[0] === 'word') return explained([found, ...rest]);
+    return explained([found.map((v) => valueOf(parse(v))), ...rest]);
+  };
+
+function clockOf(t) {
+  const m = t[0] === 'sym' && GROUP_NAME.exec(t[1]);
+  if (m && m[1] === 'Z') return Number(m[2]);
+  throw new MathSyntaxError('This needs a clock, such as Z_5.', { hint: 'Z_5 are the numbers from 0 to 4, where 4 + 1 is 0.' });
+}
+
+/** A whole number that is only allowed to be small. A large one stays too large. */
+const smallInt = (v, what) => Number(int(v, what));
+const gaussian = (t) => partsOf(expression(valueOf(t))).map((p) => smallInt(simplify(p), 'whole numbers with i, such as 3 + 2i'));
+const gaussians = (...ts) => ts.map(gaussian);
+const clockOnly = (t) => [clockOf(t)];
+
+/** Polynomials in one letter with fractions. */
+function polysIn(ts) {
+  const es = ts.map((t) => expression(valueOf(t)));
+  const names = [...new Set(es.flatMap((e) => letters(e)))];
+  if (names.length > 1) throw new MathDomainError('This needs polynomials in one letter.');
+  const [x = 'x'] = names;
+  const ps = es.map((e) => al.polyOf(e, x));
+  if (ps.every(Boolean)) return [ps, x];
+  throw new MathDomainError(`This isn't a polynomial in ${x} with plain numbers.`);
+}
+
+/** Polynomials with the rests of their numbers on a clock, where a fraction such as 1/2 has a value, too. */
+function polysOnClock(...ts) {
+  const n = clockOf(ts.at(-1));
+  if (n < 1 || n > ri.MAX_CLOCK) throw new MathLimitError(`The clock can have from 2 to ${ri.MAX_CLOCK} numbers here.`);
+  const [ps, x] = polysIn(ts.slice(0, -1));
+  if (ps.flat().some((c) => gcdBig(c.d, BigInt(n)) > 1n)) {
+    throw new MathDomainError(`One of the denominators shares a factor with ${n}, so you can't divide by it on this clock.`);
+  }
+  return [...ps.map((p) => ri.onClock(p, n)), n, x];
+}
+
+function irreducible(t, clock) {
+  if (clock) return explained(ri.irreducibleOnClock(...polysOnClock(t, clock)));
+  const [[p], x] = polysIn([t]);
+  if (p.length < 2) throw new MathDomainError('This question is for polynomials of degree 1 and up.');
+  const whole = al.primitive(p)[1];
+  const [, found] = al.factorPoly(whole);
+  if (found.reduce((many, [, k]) => many + k, 0) === 1) return explained([['word', 'irreducible'], ri.whyIrreducible(whole.map((c) => c.n), x)]); // prettier-ignore
+  const made = mul(...found.map(([q, k]) => power(al.polyExpr(q, x), num(k))));
+  return explained([['word', 'not irreducible'], [["It's a product of smaller ones.", treeOf(made)]]]);
+}
+
 /** A tool for a group, maybe with some of its members, or with one of them. */
 const ofGroup =
   (work, read = someMembers) =>
@@ -3171,6 +3228,22 @@ const RUN = {
   fewestmoves: fewestMoves,
   rubik: (t) => explained(mv.rubik(cubeMoves(t))),
   cubelaws: wholeTool(mv.cubeLaws),
+  ring: ringTool(ri.ring, clockOnly),
+  zerodivisors: ringTool(ri.zeroDivisors, clockOnly),
+  idempotents: ringTool(ri.idempotents, clockOnly),
+  gaussdivide: ringTool(ri.gaussDivide, gaussians),
+  gaussgcd: ringTool(ri.gaussGcd, gaussians),
+  gaussfactor: ringTool(ri.gaussFactor, gaussians),
+  twosquares: ringTool(ri.twoSquares, (t) => [smallInt(valueOf(t))]),
+  polymod: ringTool(ri.polyOnClock, polysOnClock),
+  zerosmod: ringTool(ri.polyZeros, polysOnClock),
+  dividemod: ringTool(ri.polyDivide, polysOnClock),
+  gcdmod: ringTool(ri.polyCommon, polysOnClock),
+  factormod: ringTool(ri.polyFactor, polysOnClock),
+  irreducible,
+  irreducibles: ringTool(ri.irreducibles, (t, d) => [clockOf(t), smallInt(valueOf(d))]),
+  restring: ringTool(ri.restRing, polysOnClock),
+  restinverse: ringTool(ri.restInverse, polysOnClock),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),
@@ -3249,6 +3322,22 @@ const LOGIC_TOOLS = [
   'farthest',
   'fewestmoves',
   'rubik',
+  'ring',
+  'zerodivisors',
+  'idempotents',
+  'gaussdivide',
+  'gaussgcd',
+  'gaussfactor',
+  'twosquares',
+  'polymod',
+  'zerosmod',
+  'dividemod',
+  'gcdmod',
+  'factormod',
+  'irreducible',
+  'irreducibles',
+  'restring',
+  'restinverse',
 ];
 /** The tools that know the turns of Rubik's cube, where R' is the way back from R. */
 const CUBE_TOOLS = ['orbits', 'groupsize', 'stabilizer', 'patterns', 'farthest', 'fewestmoves', 'rubik'];

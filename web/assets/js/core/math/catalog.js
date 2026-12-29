@@ -4015,6 +4015,150 @@ export const TOOLS = [
     "most": 3
   },
   {
+    "name": "ring",
+    "call": "ring(clock)",
+    "topic": "Abstract algebra",
+    "about": "A clock that adds and multiplies: which numbers have a partner, and which ones make 0.",
+    "example": "ring(Z_12)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "zerodivisors",
+    "call": "zerodivisors(clock)",
+    "topic": "Abstract algebra",
+    "about": "The numbers that make 0 with another number that isn't 0.",
+    "example": "zerodivisors(Z_12)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "idempotents",
+    "call": "idempotents(clock)",
+    "topic": "Abstract algebra",
+    "about": "The numbers of a clock that are their own squares.",
+    "example": "idempotents(Z_30)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "gaussdivide",
+    "call": "gaussdivide(a, b)",
+    "topic": "Abstract algebra",
+    "about": "Divide whole numbers with i in them, with a small rest.",
+    "example": "gaussdivide(7 + 3i, 2 - i)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "gaussgcd",
+    "call": "gaussgcd(a, b)",
+    "topic": "Abstract algebra",
+    "about": "The greatest common divisor of whole numbers with i in them.",
+    "example": "gaussgcd(11 + 3i, 1 + 8i)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "gaussfactor",
+    "call": "gaussfactor(a)",
+    "topic": "Abstract algebra",
+    "about": "Prime factors with i in them.",
+    "example": "gaussfactor(5)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "twosquares",
+    "call": "twosquares(n)",
+    "topic": "Abstract algebra",
+    "about": "Every way to write a number as a sum of two squares.",
+    "example": "twosquares(65)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "polymod",
+    "call": "polymod(polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "Calculate with polynomials whose numbers are from a clock.",
+    "example": "polymod((x + 1)^5, Z_5)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "zerosmod",
+    "call": "zerosmod(polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "The zeros of a polynomial on a clock.",
+    "example": "zerosmod(x^2 - 1, Z_8)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "dividemod",
+    "call": "dividemod(a, b, clock)",
+    "topic": "Abstract algebra",
+    "about": "Divide polynomials over a clock, with a rest.",
+    "example": "dividemod(x^4 + 1, x^2 + 2, Z_5)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "gcdmod",
+    "call": "gcdmod(a, b, clock)",
+    "topic": "Abstract algebra",
+    "about": "The greatest common divisor of polynomials over a clock.",
+    "example": "gcdmod(x^4 - 1, x^3 + x, Z_3)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "factormod",
+    "call": "factormod(polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "Factor a polynomial over a clock.",
+    "example": "factormod(x^4 + 1, Z_5)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "irreducible",
+    "call": "irreducible(polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "Whether a polynomial can be factored, over the fractions or over a clock, and why.",
+    "example": "irreducible(x^4 + 1)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "irreducibles",
+    "call": "irreducibles(clock, degree)",
+    "topic": "Abstract algebra",
+    "about": "How many polynomials of a degree can't be factored over a clock.",
+    "example": "irreducibles(Z_2, 4)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "restring",
+    "call": "restring(polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "Calculate with the rests after dividing by a polynomial. Is it a field?",
+    "example": "restring(x^2 + x + 1, Z_2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "restinverse",
+    "call": "restinverse(a, polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "The partner of a rest that makes 1 with it.",
+    "example": "restinverse(x + 1, x^2 + 2, Z_5)",
+    "least": 3,
+    "most": 3
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",

@@ -156,6 +156,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless groups at work',
     about: 'Orbits, solids, colored patterns, necklaces, ribbons, wallpaper, puzzles, and the laws of the cube.',
   },
+  {
+    id: 'rings-and-polynomials',
+    title: 'Endless rings and polynomials',
+    about: 'Zero divisors, whole numbers with i, polynomials over a clock, irreducible ones, ideals and quotients.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

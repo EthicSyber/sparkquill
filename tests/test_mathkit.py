@@ -3329,6 +3329,146 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_rings(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about rings and polynomials, answered again by trying everything out, with the helpers of the lesson test."""
+    from . import test_ring_lessons as ring
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    tex = re.findall(r"\$`(.+?)`\$", prompt)
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+
+    def read(s: str, n: int = 0) -> tuple:
+        """The numbers of a polynomial, the constant first, from what's written."""
+        out: dict[int, int] = {}
+        for sign, size, x, k in re.findall(r"([+-]?) ?(\d*)(x?)(?:\^\{?(\d+)\}?)?", s):
+            if size or x:
+                at = int(k or 1) if x else 0
+                assert at not in out
+                out[at] = int(sign + (size or "1"))
+        return ring.cut(out.get(i, 0) % n if n else out.get(i, 0) for i in range(max(out) + 1))
+
+    def number(s: str) -> complex:
+        size = re.search(r"([+-]?) ?(\d*)i$", s)
+        left = s[:size.start()] if size else s
+        return complex(int(left or 0), int(size[1] + (size[2] or "1")) if size else 0)
+
+    n = int(re.search(r"Z_\{?(\d+)", prompt)[1]) if re.search(r"Z_\{?\d", prompt) else 0
+    modulus = lambda: read(re.search(r"/\((.+?)\)`", prompt)[1])  # noqa: E731
+    inside = lambda s: [read(t, n) for t in re.findall(r"\(([^()]+)\)", s)]  # noqa: E731
+    ok = true = None
+    poly = lambda p: lambda t: read(t) == ring.cut(p) and all(not n or c >= 0 for c in read(t))  # noqa: E731
+    if name == "clock":
+        true = value(tex[0], {}) % n
+    elif name == "partner":
+        true = next(b for b in range(1, n) if v[2] * b % n == 0)
+    elif name == "divisors":
+        true = len(ring.zero_divisors(n))
+    elif name == "inverse":
+        ok = lambda t: 0 < int(t) < n and int(t) * v[0] % n == 1  # noqa: E731
+    elif name == "solve":
+        ok = lambda t: (v[0] * int(t) + v[1] - v[2]) % n == 0 and 0 <= int(t) < n  # noqa: E731
+    elif name == "square":
+        found = [x for x in range(2, n) if x * x % n == x]
+        assert len(found) == 2 and v[-1] in found
+        true = sum(found) - v[-1]
+    elif name == "powers":
+        true = sum(a ** 7 % n == 0 for a in range(n))
+    elif name == "field":
+        ok = lambda t: ring.is_field(int(re.search(r"\d+", t)[0]))  # noqa: E731
+    elif name == "roots":
+        true = len(ring.solve(n, lambda x: x * x - 1))
+    elif name == "times-i":
+        a, b = re.findall(r"\(([^()]+)\)", tex[0])
+        ok = lambda t: number(t) == number(a) * number(b)  # noqa: E731
+    elif name == "norm":
+        true = ring.norm(number(tex[0]))
+    elif name == "norm-power":
+        true = v[0] ** (2 if "z^2" in prompt else 1) * v[1]
+    elif name == "nearest":
+        a, b = map(number, tex)
+        ok = lambda t: abs((a / b - number(t)).real) < .5 and abs((a / b - number(t)).imag) < .5  # noqa: E731
+    elif name == "rest-i":
+        a, b, c = map(number, tex)
+        ok = lambda t: b * c + number(t) == a and ring.norm(number(t)) < ring.norm(b)  # noqa: E731
+    elif name == "stays":
+        ok = lambda t: ring.prime(int(t)) and not ring.squares(int(t))  # noqa: E731
+        assert all(ring.prime(int(t)) for t in choices.values())
+    elif name == "falls":
+        (pair,) = ring.squares(v[0])
+        true = pair[1]
+    elif name == "no-squares":
+        ok = lambda t: not ring.squares(int(t))  # noqa: E731
+    elif name == "turned":
+        ok = lambda t: number(t) in [number(tex[0]) * u for u in (1, -1, 1j, -1j)]  # noqa: E731
+    elif name == "product":
+        ok = poly(ring.times(*inside(tex[0]), n))
+    elif name == "dream":
+        assert v[-1] == n - 1
+        ok = poly(ring.power(inside(tex[0])[0], n, n))
+    elif name == "left":
+        true = ring.at(read(tex[0]), -read(tex[1])[0], n)
+    elif name == "quotient":
+        ok = poly(ring.split(read(tex[0]), read(tex[1]), n)[0])
+    elif name == "zeros":
+        true = sum(ring.at(read(tex[0]), x, n) == 0 for x in range(n))
+    elif name in ("share", "exponents"):
+        ok = poly(ring.shared(*map(read, tex)))
+    elif name == "slope":
+        ok = poly([k * c % n for k, c in enumerate(read(tex[0]))][1:])
+    elif name == "twice":
+        p = read(tex[0])
+        ok = lambda t: not ring.split(p, ring.power((-int(t), 1), 2))[1]  # noqa: E731
+    elif name == "many":
+        true = sum(1 for _ in itertools.product(range(n), repeat=v[0]))
+    elif name in ("solid", "solid-two"):
+        ok = lambda t: ring.irreducible(read(t), n)  # noqa: E731
+        assert all(len(read(t)) == (3 if name == "solid" else v[0] + 1) for t in choices.values())
+    elif name == "atoms":
+        d = v[0]
+        true = sum(ring.irreducible(p, n) for p in ring.monic(d, n)) if n < 6 else (n ** d - n) // d
+    elif name == "eisen":
+        *low, one = read(tex[0])
+        (true,) = [p for p in range(2, 50) if ring.prime(p) and all(c % p == 0 for c in low) and low[0] % p ** 2]
+        assert one == 1
+    elif name == "fraction":
+        (zero,) = ring.rational_zeros(read(tex[0]))
+        ok = lambda t: abs(value(t, {}) - zero) < 1e-9  # noqa: E731
+    elif name == "ideal":
+        true = math.gcd(*v)
+    elif name == "ideals":
+        true = len({frozenset(d * k % n for k in range(n)) for d in range(n)})
+    elif name == "size":
+        true = v[1] ** v[0]
+        assert v[1] == n
+    elif name == "power":
+        ok = poly(ring.rest(ring.power(ring.X, v[0]), modulus(), n))
+    elif name == "rests":
+        ok = poly(ring.rest(ring.times(*inside(tex[0]), n), modulus(), n))
+    elif name == "root":
+        ok = lambda t: all((x * x + 1) % int(t) for x in range(int(t)))  # noqa: E731
+        assert all(ring.prime(int(t)) for t in choices.values())
+    elif name == "back":
+        assert ring.irreducible(modulus(), n)
+        ok = poly(ring.inverse(read(tex[0]), modulus(), n))
+    elif name == "line":
+        a, b = (read(t.replace("x = ", ""))[0] if t != "x = 0" else 0 for t in tex[:2])
+        u, w = (int(re.search(rf"{word} (-?\d+) at", prompt)[1]) for word in ("value", "and"))
+        ok = lambda t: len(read(t)) < 3 and ring.at(read(t), a) == u and ring.at(read(t), b) == w  # noqa: E731
+        assert [value(tex[2], {"x": x}) for x in (a, b)] == [0, 0]
+    elif name == "far":
+        a, b, under = re.fullmatch(r"(\d+) ([+-] \d*)\\sqrt\{-(\d+)\}", tex[0]).groups()
+        b = int(b.replace(" ", "") + ("" if b[-1].isdigit() else "1"))
+        true = int(a) ** 2 + int(under) * b * b
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: int(t) == true)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_actions(kind: str, q: dict, asked: dict | None) -> None:
     """A question about groups at work, answered again by trying everything out, with the helpers of the lesson test."""
     from .test_action_lessons import AXES, KINDS, commutator, cycles, made, moves, on, patterns, places, ribbon, turnable, turned
@@ -5588,6 +5728,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("est-"):
             check_estimates(kind, q, asked)
+            continue
+        if kind.startswith("pol-"):
+            check_rings(kind, q, asked)
             continue
         if kind.startswith("wrk-"):
             check_actions(kind, q, asked)
