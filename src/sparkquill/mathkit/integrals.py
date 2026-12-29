@@ -683,7 +683,7 @@ def definite(e: Expr, x: str, a: Expr, b: Expr) -> tuple[Expr, list]:
     if has(low, "#inf") or has(high, "#inf"):
         raise MathDomainError("This integral does not settle on a value: it grows without end.")
     out = upright(simplify(sub(high, low)))
-    if not letters(out) and not letters(a) and not letters(b) and coefficients(e, x) is None:  # a polynomial has a value everywhere
+    if letters(e) in ([], [x]) and not letters(a) and not letters(b) and coefficients(e, x) is None:  # a polynomial has a value everywhere
         try:
             guess = quad(compile_real(e), x, evalf(a), evalf(b))
         except (MathDomainError, MathConvergenceError):

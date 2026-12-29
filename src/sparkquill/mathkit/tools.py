@@ -52,6 +52,7 @@ from . import systems as sy
 from . import triangle as tri
 from . import trig as tr
 from . import vectors as vec
+from . import volumes as vo
 from . import wholes as wh
 from .algebra import number_tree, simplify
 from .expr import (HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
@@ -1926,6 +1927,39 @@ def t_descend(e, start, size, count):
     return Answer(*pk.descend(_expr(e), _point(start), _expr(size), _int(count)))
 
 
+def _span(v, count: int = 3) -> tuple:
+    """A letter with its two borders, such as (x, 0, 2)."""
+    if not isinstance(v, list) or len(v) != count or not all(isinstance(p, Expr) for p in v) or v[0].kind != "s":
+        raise MathSyntaxError("This needs a range: a letter, where it starts and where it ends, such as (x, 0, 2)." if count == 3 else "This needs a range with a number of parts, such as (x, 0, 2, 4).")
+    return (v[0].name, *v[1:])
+
+
+def _spans(ranges) -> list[tuple]:
+    return [_span(r) for r in ranges]
+
+
+def _grid(v) -> tuple:
+    x, a, b, n = _span(v, 4)
+    return x, a, b, _int(n)
+
+
+def _with_spans(work: Callable) -> Callable:
+    """A tool for a function and two or three ranges."""
+    return lambda e, *ranges: Answer(*work(_expr(e), _spans(ranges)))
+
+
+def _round_spans(kind: str) -> Callable:
+    return lambda e, *ranges: Answer(*vo.in_round(_expr(e), _spans(ranges), kind))
+
+
+def t_areafactor(*places):
+    return Answer(*vo.area_factor([_expr(p) for p in places]))
+
+
+def t_gridsum(e, *ranges):
+    return Answer(*vo.grid_sum(_expr(e), [_grid(r) for r in ranges]))
+
+
 def t_planelimit(e, at):
     return Answer(*sf.plane_limit(_expr(e), _point(at)))
 
@@ -3019,6 +3053,17 @@ TOOLS = (
     _t(14, "lagrange(expression, rule, ...)", "The smallest and the largest value on a curve or a surface, with the multiplier.", "lagrange(x*y, x^2 + 4y^2 = 8)", t_lagrange, 2, 4),
     _t(14, "within(expression, region)", "The smallest and the largest value in a region: an inequality, two opposite corners of a rectangle, or all its corners.", "within(x^2 + 2y^2 - x, x^2 + y^2 <= 1)", t_within, 2, 13),
     _t(14, "descend(expression, start, size, steps)", "Goes downhill in small steps against the gradient, with a table.", "descend(x^2 + 3y^2, (4, 2), 0.1, 10)", t_descend, 4),
+    _t(14, "double(expression, range, range)", "The volume under a surface: two integrals, the inside one first. Its borders may use the other letter.", "double(x*y, (y, 0, x), (x, 0, 2))", _with_spans(vo.several), 3),
+    _t(14, "triple(expression, range, range, range)", "Three integrals, one after the other, for a solid.", "triple(x, (z, 0, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))", _with_spans(vo.several), 4),
+    _t(14, "swaporder(expression, range, range)", "A double integral with its letters in the other order.", "swaporder(e^(y^2), (y, x, 1), (x, 0, 1))", _with_spans(vo.swap_order), 3),
+    _t(14, "inpolar(expression, range, range)", "A double integral in polar coordinates: r is the distance, t the angle.", "inpolar(x^2 + y^2, (r, 0, 2), (t, 0, 2pi))", _round_spans("polar"), 3),
+    _t(14, "incylinder(expression, range, range, range)", "A triple integral in cylindrical coordinates, with z, r and t.", "incylinder(z, (z, 0, 4 - r^2), (r, 0, 2), (t, 0, 2pi))", _round_spans("cylinder"), 4),
+    _t(14, "insphere(expression, range, range, range)", "A triple integral in spherical coordinates: r is the distance, p the angle from the z-axis, t the one around it.", "insphere(1, (r, 0, 3), (p, 0, pi), (t, 0, 2pi))", _round_spans("sphere"), 4),
+    _t(14, "areafactor(formula, formula, ...)", "How many times larger small areas or volumes get in new coordinates.", "areafactor(r*cos(t), r*sin(t))", t_areafactor, 2, 3),
+    _t(14, "averageover(expression, range, range, ...)", "The average of a function over an area or a solid.", "averageover(x*y, (y, 0, 3), (x, 0, 2))", _with_spans(vo.average_over), 3, 4),
+    _t(14, "balance(density, range, range, ...)", "The mass of a plate or a solid, and the point where it balances.", "balance(1, (y, 0, x), (x, 0, 3))", _with_spans(vo.balance), 3, 4),
+    _t(14, "inertia(density, range, range, ...)", "How hard it is to turn a plate around the origin, or a solid around the z-axis.", "inertia(1, (r, 0, 2), (t, 0, 2pi))", _with_spans(vo.inertia), 3, 4),
+    _t(14, "gridsum(expression, range, range)", "A volume from boxes. Each range also says how many parts it has.", "gridsum(x*y, (x, 0, 2, 2), (y, 0, 4, 2))", t_gridsum, 3),
     _t(5, "det(matrix)", "The determinant.", "det([[1, 2], [3, 4]])", t_det, 1),
     _t(5, "inv(matrix)", "The inverse.", "inv([[2, 1], [5, 3]])", t_inv, 1),
     _t(5, "matmul(matrix, matrix)", "Two matrices multiplied, entry by entry.", "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])", t_matmul, 2),

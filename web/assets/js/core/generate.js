@@ -15966,6 +15966,476 @@ function pksHalves(rng) {
   return point(`${start} Where are you after ${n} steps?`, [x, y], wrong, 'Each step cuts the way to the middle in half.');
 }
 
+const VOLUME_WAYS = ['Polar coordinates', 'Cylindrical coordinates', 'Spherical coordinates', 'The letters x and y, with straight strokes'];
+const LE = '\\le';
+const RHO = '\\rho';
+
+/** A positive number in front of a letter: nothing at all for 1. */
+const beforeLetter = (top, bottom = 1) => (top === bottom ? '' : frac(top, bottom));
+
+/** The wrong fractions in lowest terms, without the right one, and with a few more in case some are the same. */
+function wrongParts(right, wrong) {
+  const [n, d] = lowest(...right);
+  const more = [[2 * n, d], [n, 2 * d], [n + d, d], [3 * n, d], [n + 2 * d, d]]; // prettier-ignore
+  const seen = new Map([...wrong, ...more].filter(([top, low]) => top && low).map((w) => [slash(...w), lowest(...w)]));
+  seen.delete(slash(n, d));
+  return [...seen.values()].slice(0, 5);
+}
+
+/** A question whose answer is a fraction, and the same with a pi in it. */
+const volIs = (ask, right, wrong, why) => ({
+  prompt: ask,
+  right: f(frac(...right)),
+  accept: [slash(...right)],
+  match: 'math',
+  wrong: wrongParts(right, wrong).map((w) => f(frac(...w))),
+  why,
+});
+const volPi = (ask, right, wrong, why) => ({
+  prompt: ask,
+  right: f(ofPi(...right)),
+  accept: [typedPi(...right)],
+  match: 'math',
+  wrong: wrongParts(right, wrong).map((w) => f(ofPi(...w))),
+  why,
+});
+const volFormula = (ask, right, accept, wrong, why) => ({
+  prompt: ask,
+  right: f(right),
+  accept: [accept],
+  match: 'math',
+  wrong: without(wrong, right).map(f),
+  why,
+});
+
+const integralFrom = (low, high) => `\\int_{${low}}^{${high}} `;
+/** Two integral signs, a function, and the letters with the inner one first. */
+const twice = (outer, inner, tex, names = 'yx') => `${integralFrom(...outer)}${integralFrom(...inner)}${tex} \\, d${names[0]} \\, d${names[1]}`;
+const isBetween = (low, name, high) => f(`${low} ${LE} ${name} ${LE} ${high}`);
+
+function volBox(rng) {
+  const [a, b, m, n, c] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 3), rng.int(1, 3), rng.int(0, 5)];
+  const height = a * m + b * n + c;
+  const area = 4 * m * n;
+  const place = `above the rectangle from ${f('(0, 0)')} to ${f(`(${2 * m}, ${2 * n})`)}`;
+  const ask = `One box stands for the space under ${f(`f = ${ofTwo([a, 1, 0], [b, 0, 1], [c, 0, 0])}`)}, ${place}. It's as high as the surface above the middle. How large is its volume?`;
+  const wrong = [[height, 1], [area * (2 * height - c), 1], [area * c, 1], [height * (m + n), 1]]; // prettier-ignore
+  return volIs(ask, [height * area, 1], wrong, `The height at ${f(`(${m}, ${n})`)} is ${height}, and the bottom has the area ${area}.`);
+}
+
+function volFour(rng) {
+  const [k, c, s] = [rng.int(1, 4), rng.int(0, 6), rng.int(1, 3)];
+  const heights = [1, 3].flatMap((x) => [1, 3].map((y) => k * x * y * s * s + c));
+  const total = heights.reduce((p, q) => p + q);
+  const area = 4 * s * s;
+  const place = `above the square from ${f('(0, 0)')} to ${f(`(${4 * s}, ${4 * s})`)}`;
+  const ask = `Four boxes stand for the space under ${f(`f = ${ofTwo([k, 1, 1], [c, 0, 0])}`)}, ${place}. Each one is as high as the surface above its middle. How large is their volume together?`;
+  const wrong = [[total, 1], [total * area, 4], [4 * total * area, 1], [heights[3] * area, 1]]; // prettier-ignore
+  const why = `The heights are ${heights.slice(0, 3).join(', ')} and ${heights[3]}, and each bottom has the area ${area}.`;
+  return volIs(ask, [total * area, 1], wrong, why);
+}
+
+function volInner(rng) {
+  const [a, b, h] = [rng.int(1, 9), rng.int(1, 6), rng.int(1, 5)];
+  const [first, last] = [a * h, b * h * h];
+  const line = (p, q) => ofTwo([p, 1, 0], [q, 0, 0]);
+  const right = line(first, last);
+  const ask = `What is ${f(`${integralFrom(0, h)}(${ofTwo([a, 1, 0], [2 * b, 0, 1])}) \\, dy`)}? The letter ${f('x')} is a number here.`;
+  const wrong = [line(first, 2 * last), line(a, last), line(first, b), line(first + 1, last), line(first, last + 1), line(first + 2, last)];
+  return volFormula(ask, right, right, wrong, `${f(`${lead(a)}xy + ${lead(b)}y^2`)} at ${f(`y = ${h}`)}, minus 0`);
+}
+
+function volRect(rng) {
+  const [a, b, p, q] = [rng.int(1, 5), rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)];
+  const top = a * p * p * q + b * p * q * q;
+  const tex = twice([0, p], [0, q], `(${ofTwo([a, 1, 0], [b, 0, 1])})`);
+  const wrong = [[top, 1], [a * p + b * q, 1], [a * p + b * q, 2], [p * q, 1]]; // prettier-ignore
+  return volIs(`What is ${f(tex)}?`, [top, 2], wrong, `Inside: ${f(`${lead(a * q)}x + ${frac(b * q * q, 2)}`)}. Then integrate that from 0 to ${p}.`);
+}
+
+function volPowers(rng) {
+  const [m, n, p, q] = [rng.int(1, 3), rng.int(1, 3), rng.int(1, 3), rng.int(1, 3)];
+  const k = rng.pick([1, 2, 3, 6]);
+  const [top, bottom] = [k * p ** (m + 1) * q ** (n + 1), (m + 1) * (n + 1)];
+  const wrong = [[top, m * n], [top, 1], [k * p ** m * q ** n, 1], [top, m + n + 2]]; // prettier-ignore
+  const why = `It's a product over a rectangle: ${k} times ${f(frac(p ** (m + 1), m + 1))} times ${f(frac(q ** (n + 1), n + 1))}.`;
+  return volIs(`What is ${f(twice([0, p], [0, q], ofTwo([k, m, n])))}?`, [top, bottom], wrong, why);
+}
+
+function volZero(rng) {
+  const [a, b, c, k] = [rng.int(1, 4), rng.int(1, 4), nonzero(rng, -5, 5), rng.int(1, 6)];
+  const odd = rng.pick([[3, 0], [1, 0], [0, 1], [0, 3], [1, 2]]); // prettier-ignore
+  const right = 4 * a * b * c;
+  const wrong = [[4 * a * b * (c + k), 1], [0, 1], [a * b * c, 1], [-right, 1], [2 * right, 1]]; // prettier-ignore
+  const why = `${f(ofTwo([k, ...odd]))} gives 0, because one half cancels the other. What's left is ${c} times the area ${4 * a * b}.`;
+  return volIs(`What is ${f(twice([-a, a], [-b, b], `(${ofTwo([k, ...odd], [c, 0, 0])})`))}?`, [right, 1], wrong, why);
+}
+
+function volSplit(rng) {
+  const [a, b, p, q] = [rng.int(2, 9), rng.int(2, 9), rng.int(1, 5), rng.int(1, 5)];
+  const [one, two] = [f(`${integralFrom(0, p)}g(x) \\, dx = ${a}`), f(`${integralFrom(0, q)}h(y) \\, dy = ${b}`)];
+  const wrong = without([a + b, a * b * p * q, 2 * a * b, a * b + 1], a * b);
+  return length(
+    `${one} and ${two}. What is ${f(twice([0, p], [0, q], 'g(x) h(y)'))}?`,
+    a * b,
+    wrong,
+    'A product over a rectangle: multiply the two integrals.',
+  );
+}
+
+function volTriangle(rng) {
+  const [a, k, c, up] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 6), rng.int(0, 1)];
+  const [top, bottom] = up ? [c * k * k * a ** 3, 6] : [c * k * a ** 3, 3];
+  const wrong = [[top, 1], [top, 2], [top * 2, bottom], [c * k * a * a, 2]]; // prettier-ignore
+  const inside = f(`${up ? beforeLetter(c * k * k, 2) : beforeLetter(c * k)}x^2`);
+  const ask = `What is ${f(twice([0, a], [0, `${lead(k)}x`], ofTwo(up ? [c, 0, 1] : [c, 1, 0])))}?`;
+  return volIs(ask, [top, bottom], wrong, `Inside, it's ${inside}. Then integrate from 0 to ${a}.`);
+}
+
+function volBetween(rng) {
+  const [a, k, up] = [rng.int(1, 4), rng.int(1, 6), rng.int(0, 1)];
+  const [top, bottom] = up ? [k * a ** 5, 15] : [k * a ** 4, 12];
+  const wrong = [[top, bottom / 3], [top, bottom - 5], [top * 7, bottom], [k * a ** 3, 6]]; // prettier-ignore
+  const ask = `What is ${f(twice([0, a], ['x^2', `${lead(a)}x`], ofTwo(up ? [k, 0, 1] : [k, 1, 0])))}?`;
+  const why = `Inside: put in ${f(`${lead(a)}x`)} and ${f('x^2')} for ${f('y')}, and subtract. Then integrate from 0 to ${a}.`;
+  return volIs(ask, [top, bottom], wrong, why);
+}
+
+function volArea(rng) {
+  const [a, k] = [rng.int(1, 8), rng.int(1, 3)];
+  const top = k * a ** 3;
+  const wrong = [[top, 3], [top, 2], [k * a * a, 2], [5 * top, 6]]; // prettier-ignore
+  const why = `The curves meet at 0 and ${a}. ${f(`${integralFrom(0, a)}(${lead(k * a)}x - ${lead(k)}x^2) \\, dx = ${frac(top, 6)}`)}`;
+  return volIs(`How large is the area between ${f(`y = ${lead(k)}x^2`)} and ${f(`y = ${lead(k * a)}x`)}?`, [top, 6], wrong, why);
+}
+
+function volBorder(rng) {
+  const [down, p] = [rng.int(1, 6), rng.int(1, 9)];
+  const high = down * p;
+  const line = (start, slope) => ofTwo([start, 0, 0], [slope, 1, 0]);
+  const right = line(high, -down);
+  const wrong = [line(high, down), line(p === high ? 2 * high : p, -down), line(0, down), line(high, -down - 1)];
+  const corners = `${f('(0, 0)')}, ${f(`(${p}, 0)`)} and ${f(`(0, ${high})`)}`;
+  const ask = `A triangle has the corners ${corners}. A stroke goes upward at a fixed ${f('x')}. Where does it leave the triangle?`;
+  return volFormula(ask, right, right, wrong, `The slanted side starts at ${high} and goes down by ${down} with every step.`);
+}
+
+function volPyramid(rng) {
+  const [a, b, c] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)];
+  const [p, q, h] = [12 / a, 12 / b, 12 / c];
+  const plane = f(`${ofThree([a, 1, 0, 0], [b, 0, 1, 0], [c, 0, 0, 1])} = 12`);
+  const wrong = [[p * q * h, 1], [p * q * h, 3], [p * q * h, 2], [p + q + h, 1]]; // prettier-ignore
+  const ask = `The plane ${plane} cuts a solid off from the corner where ${f('x')}, ${f('y')} and ${f('z')} are positive. How large is its volume?`;
+  return volIs(ask, [p * q * h, 6], wrong, `It meets the axes at ${p}, ${q} and ${h}: ${f(`${frac(1, 6)} ${DOT} ${p} ${DOT} ${q} ${DOT} ${h}`)}.`);
+}
+
+function volSwapLine(rng) {
+  const [a, k, below] = [rng.int(1, 6), rng.int(2, 9), rng.int(0, 1)];
+  const inner = below ? [0, `${k}x`] : [`${k}x`, k * a];
+  const ask = `${f(twice([0, a], inner, 'f'))} gets turned around, so that ${f('dx')} is inside. What's the ${below ? 'lower' : 'upper'} limit for ${f('x')}?`;
+  const wrong = [`${k}y`, below ? String(a) : '0', `\\frac{${k}}{y}`, String(k * a), 'y'];
+  const why = `The slanted border is ${f(`y = ${k}x`)}. Solve it for ${f('x')}. The other limit is ${below ? a : 0}.`;
+  return volFormula(ask, `\\frac{y}{${k}}`, `y/${k}`, wrong, why);
+}
+
+function volSwapCurve(rng) {
+  const [a, n, k] = [rng.int(1, 4), rng.pick([2, 3]), rng.pick([1, 1, 2, 3])];
+  const inside = k === 1 ? 'y' : `\\frac{y}{${k}}`;
+  const right = n === 2 ? `\\sqrt{${inside}}` : `\\sqrt[3]{${inside}}`;
+  const typed = `${n === 2 ? 'sqrt' : 'cbrt'}(y${k === 1 ? '' : `/${k}`})`;
+  const ask = `${f(twice([0, a], [0, `${lead(k)}x^${n}`], 'f'))} gets turned around, so that ${f('dx')} is inside. What's the lower limit for ${f('x')}?`;
+  const wrong = [`${lead(k)}y^${n}`, '0', String(a), `\\sqrt{${k + 1}y}`, `\\frac{y}{${n + k}}`];
+  return volFormula(ask, right, typed, wrong, `The border is ${f(`y = ${lead(k)}x^${n}`)}. Solve it for ${f('x')}. The upper limit is ${a}.`);
+}
+
+function volSwapDone(rng) {
+  const [a, k] = [rng.int(1, 3), rng.int(1, 9)];
+  const high = a > 1 ? `e^{${a * a}}` : 'e';
+  const typed = a > 1 ? `e^${a * a}` : 'e';
+  const front = inFront(k);
+  const bracket = (s) => (k === 1 ? s : `(${s})`);
+  const ask = `What is ${f(twice([0, a], ['x', a], `${2 * k}e^{y^2}`))}? Turn it around first.`;
+  const wrong = [`${front}${high}`, `${2 * k}(${high} - 1)`, `${front}${bracket(`${high} + 1`)}`, `${k + 1}(${high} - 1)`];
+  const left = f(`${integralFrom(0, a)}${2 * k}y e^{y^2} \\, dy`);
+  const why = `The strokes to the side have the length ${f('y')}, so ${left} is left, and ${f(`${front}e^{y^2}`)} is an antiderivative.`;
+  return volFormula(ask, `${front}${bracket(`${high} - 1`)}`, `${k}*(${typed} - 1)`, wrong, why);
+}
+
+function volAverage(rng) {
+  const [p, q, m] = [rng.int(2, 9), rng.int(2, 9), rng.int(2, 12)];
+  const ask = `The double integral of a function over a rectangle of ${p} by ${q} is ${p * q * m}. What's the average of the function?`;
+  const wrong = without([p * q * m, p * q, m * p, m * q, m + 1], m).slice(0, 4);
+  return length(ask, m, wrong, `Divide by the area: ${f(`${p * q * m} ${OVER} ${p * q} = ${m}`)}.`);
+}
+
+function volPlane(rng) {
+  const [a, b, c, m, n] = [nonzero(rng, -4, 4), nonzero(rng, -4, 4), rng.int(-9, 9), rng.int(1, 6), rng.int(1, 6)];
+  const right = a * m + b * n + c;
+  const rule = f(`f = ${ofTwo([a, 1, 0], [b, 0, 1], [c, 0, 0])}`);
+  const ask = `What's the average of ${rule} over the rectangle from ${f('(0, 0)')} to ${f(`(${2 * m}, ${2 * n})`)}?`;
+  const wrong = without(
+    [right + a * m + b * n, c, right - c, 4 * m * n * right].map((v) => v + 0),
+    right,
+  );
+  return length(ask, right, wrong, `For a plane, it's the value in the middle, at ${f(`(${m}, ${n})`)}.`);
+}
+
+function volMeanProduct(rng) {
+  const [k, m, n, p, q] = [rng.int(1, 5), rng.int(1, 2), rng.int(1, 2), rng.int(1, 4), rng.int(1, 4)];
+  const [top, bottom] = [k * p ** m * q ** n, (m + 1) * (n + 1)];
+  const wrong = [[top * p * q, bottom], m + n > 2 ? [top, 2 ** (m + n)] : [top, 2], [top, 1], [top, bottom + 1]]; // prettier-ignore
+  const ask = `What's the average of ${f(`f = ${ofTwo([k, m, n])}`)} over the rectangle from ${f('(0, 0)')} to ${f(`(${p}, ${q})`)}?`;
+  return volIs(ask, [top, bottom], wrong, `The integral is ${f(frac(top * p * q, bottom))}, and the area is ${p * q}.`);
+}
+
+function volMass(rng) {
+  const [p, q, a, c, up] = [rng.int(1, 6), rng.int(1, 6), rng.int(1, 4), rng.int(0, 5), rng.int(0, 1)];
+  const side = up ? q : p;
+  const rule = ofTwo(up ? [a, 0, 1] : [a, 1, 0], [c, 0, 0]);
+  const ask = `A plate covers ${isBetween(0, 'x', p)}, ${isBetween(0, 'y', q)} and has the density ${f(`${RHO} = ${rule}`)}. How large is its mass?`;
+  const wrong = [[p * q * (a * side + c), 1], [a * side + 2 * c, 2], [p * q, 1], [p * q * a * side + p * q, 2]]; // prettier-ignore
+  const why = `The average density is the one in the middle, ${f(frac(a * side + 2 * c, 2))}, and the area is ${p * q}.`;
+  return volIs(ask, [p * q * (a * side + 2 * c), 2], wrong, why);
+}
+
+function volCorners(rng) {
+  const [[a, b], [c, d], [x, y]] = Array.from({ length: 3 }, () => [rng.int(-6, 9), rng.int(-6, 9)]);
+  const [p, q] = [3 * x - a - c, 3 * y - b - d];
+  if ((c - a) * (q - b) === (d - b) * (p - a) || Math.max(abs(p), abs(q)) > 20) return volCorners(rng);
+  const corners = `${f(`(${a}, ${b})`)}, ${f(`(${c}, ${d})`)} and ${f(`(${p}, ${q})`)}`;
+  const wrong = withoutPoint([[3 * x, 3 * y], [y, x], [x + 1, y], [x, y - 1], [x - 1, y + 1]], [x, y]).slice(0, 4); // prettier-ignore
+  const ask = `A triangle has the same density everywhere, and its corners are ${corners}. Where does it balance?`;
+  return point(ask, [x, y], wrong, "It's the mean of the three corners.");
+}
+
+function volHeavy(rng) {
+  const [a, b, n] = [rng.int(1, 9), rng.int(1, 9), rng.int(1, 4)];
+  const power = n === 1 ? 'x' : `x^${n}`;
+  const ask = `A plate goes from ${f('(0, 0)')} to ${f(`(${a}, ${b})`)} and has the density ${f(`${RHO} = ${power}`)}. What's the ${f('x')} of its center of mass?`;
+  const wrong = [[a, 2], [a, n + 2], [a * n, n + 1], [a, 1]]; // prettier-ignore
+  const why = `The integral of ${f(`x^${n + 1}`)}, divided by the one of ${f(power)}: ${f(`${frac(n + 1, n + 2)} ${DOT} ${a}`)}.`;
+  return volIs(ask, [a * (n + 1), n + 2], wrong, why);
+}
+
+function volSpin(rng) {
+  const [m, r, ring] = [rng.int(1, 12), rng.int(1, 9), rng.int(0, 1)];
+  const what = ring ? 'thin ring' : 'disk, the same everywhere,';
+  const ask = `A ${what} has a mass of ${m} kg and a radius of ${r} m. What's its moment of inertia around the middle, in kg m²?`;
+  const wrong = [[m * r * r, ring ? 2 : 1], [m * r, 1], [m * m * r, 1], [m * r * r, 4]]; // prettier-ignore
+  const why = `It's ${f(ring ? 'MR^2' : `${frac(1, 2)}MR^2`)}${ring ? ', because all of its mass is at the edge' : ''}.`;
+  return volIs(ask, [m * r * r, ring ? 1 : 2], wrong, why);
+}
+
+function volAxis(rng) {
+  const [i, m, d] = [rng.int(2, 40), rng.int(1, 9), rng.int(1, 9)];
+  const right = i + m * d * d;
+  const plate = `A plate with a mass of ${m} kg has a moment of inertia of ${i} kg m² around its center of mass.`;
+  const wrong = without([i + m * d, i * d * d, m * d * d, i + d * d], right);
+  return length(`${plate} How large is it around an axis ${d} m next to it, in kg m²?`, right, wrong, f(`I + Md^2 = ${i} + ${m} ${DOT} ${d * d}`));
+}
+
+function volPolar(rng) {
+  const [k, c] = nonzeros(rng, 9, 9);
+  const line = (a, n, end) => `${lead(a)}r${n > 1 ? `^${n}` : ''} ${end > 0 ? '+' : '-'} ${abs(end)}`;
+  const right = line(k, 2, c);
+  const wrong = [line(k, 1, c), line(2 * k, 2, c), line(-k, 2, c), line(k, 2, -c)];
+  return volFormula(`What is ${f(ofTwo([k, 2, 0], [k, 0, 2], [c, 0, 0]))} in polar coordinates?`, right, right, wrong, f('x^2 + y^2 = r^2'));
+}
+
+function volDisk(rng) {
+  const [k, n, r] = [rng.int(1, 6), rng.int(1, 4), rng.int(1, 4)];
+  const rule = `${lead(k)}r${n === 1 ? '' : `^${n}`}`;
+  const top = 2 * k * r ** (n + 1);
+  const wrong = [[top, 2 * n + 2], [top * r, n + 2], [top, 1], [2 * k * r ** n, 1]]; // prettier-ignore
+  const why = `Inside, it's ${f(frac(k * r ** (n + 1), n + 1))}, and that times ${f(`2${PI}`)}. The factor ${f('r')} is in there already.`;
+  return volPi(`What is ${f(twice([0, `2${PI}`], [0, r], rule, 'rt'))}?`, [top, n + 1], wrong, why);
+}
+
+function volHill(rng) {
+  const [a, k] = [rng.int(1, 6), rng.pick([1, 1, 2, 3])];
+  const top = k * a ** 4;
+  const hill = f(`z = ${ofTwo([k * a * a, 0, 0], [-k, 2, 0], [-k, 0, 2])}`);
+  const wrong = [[top, 1], [top, 4], [k * a ** 3, 3], [2 * top, 1]]; // prettier-ignore
+  const why = `It ends at ${f(`r = ${a}`)}: ${f(`2${PI}${integralFrom(0, a)}(${k * a * a} - ${lead(k)}r^2) r \\, dr`)}.`;
+  return volPi(`How much space is between the ground and the hill ${hill}?`, [top, 2], wrong, why);
+}
+
+function volRing(rng) {
+  const [a, k] = [rng.int(1, 4), rng.int(1, 4)];
+  const b = a + rng.int(1, 3);
+  const top = k * (b ** 4 - a ** 4);
+  const wrong = [[top, 1], [2 * k * (b ** 3 - a ** 3), 3], [k * b ** 4, 2], [k * (b * b - a * a), 1]]; // prettier-ignore
+  const ask = `What's the double integral of ${f(ofTwo([k, 2, 0], [k, 0, 2]))} over the ring ${isBetween(a, 'r', b)}?`;
+  return volPi(ask, [top, 2], wrong, `${f(`2${PI}${integralFrom(a, b)}${lead(k)}r^3 \\, dr`)}, with the factor ${f('r')}`);
+}
+
+function volSlice(rng) {
+  const [m, r, k] = [rng.pick([2, 3, 4, 6]), rng.int(1, 6), rng.int(1, 5)];
+  const ask = `What's the double integral of ${f(k)} over the part of a disk with ${isBetween(0, 'r', r)} and ${isBetween(0, 't', ofPi(1, m))}?`;
+  const wrong = [[k * r * r, m], [k * r, m], [k * r * r, 1], [r * r, 2 * m + 1]]; // prettier-ignore
+  return volPi(ask, [k * r * r, 2 * m], wrong, `${f(frac(r * r, 2))} from ${f('r')}, times the angle, times ${k}`);
+}
+
+function volEdge(rng) {
+  const [a, up] = [rng.int(1, 9), rng.int(0, 1)];
+  const [wave, other] = up ? ['sin', 'cos'] : ['cos', 'sin'];
+  const wrong = [`r = ${2 * a}\\${other} t`, `r = ${inFront(a)}\\${wave} t`, `r = ${2 * a}`, `r = ${4 * a * a}\\${wave} t`];
+  const ask = `What's the edge of the circle ${f(`x^2 + y^2 = ${2 * a}${up ? 'y' : 'x'}`)} in polar coordinates?`;
+  return volFormula(ask, `r = ${2 * a}\\${wave} t`, `r = ${2 * a}${wave}(t)`, wrong, `${f(`r^2 = ${2 * a}r\\${wave} t`)}, and then divide by ${f('r')}.`);
+}
+
+function volBell(rng) {
+  const [k, c, half] = [rng.int(2, 9), rng.int(0, 5), rng.int(0, 1)];
+  const inside = c === 0 || half ? `-${k * k}x^2` : `-${k * k}(x - ${c})^2`;
+  const bottom = half ? 2 * k : k;
+  const root = `\\sqrt{${PI}}`;
+  const known = f(`${integralFrom(`-${INF}`, INF)}e^{-x^2} \\, dx = ${root}`);
+  const ask = `What is ${f(`${integralFrom(half ? 0 : `-${INF}`, INF)}e^{${inside}} \\, dx`)}? You know that ${known}.`;
+  const under = (n) => `\\frac{${root}}{${n}}`;
+  const wrong = [`${k}${root}`, under(k * k), `\\frac{${PI}}{${bottom}}`, root, under(k * k + k)];
+  return volFormula(ask, under(bottom), `sqrt(pi)/${bottom}`, wrong, `The curve is ${k} times as narrow${half ? ', and this is only its right half' : ''}.`);
+}
+
+function volPetal(rng) {
+  const [a, n] = [rng.int(1, 6), rng.int(2, 6)];
+  const end = ofPi(1, 2 * n);
+  const ask = `The curve ${f(`r = ${inFront(a)}\\cos ${n}t`)} has a petal from ${f(`t = -${end}`)} to ${f(`t = ${end}`)}. How large is its area?`;
+  const wrong = [[a * a, 2 * n], [a * a, n], [a * a, 4], [a, 4 * n + 1]]; // prettier-ignore
+  const why = `${f(`${frac(1, 2)}\\int r^2 \\, dt`)}, and the square of the cosine is ${f(frac(1, 2))} on average.`;
+  return volPi(ask, [a * a, 4 * n], wrong, why);
+}
+
+function volBrick(rng) {
+  const [a, b, c, k] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 4), rng.pick([1, 2, 4, 8])];
+  const size = a * a * b * b * c * c;
+  const tex = `${integralFrom(0, a)}${integralFrom(0, b)}${integralFrom(0, c)}${inFront(k)}xyz \\, dz \\, dy \\, dx`;
+  const wrong = [[k * size, 1], [k * a * b * c, 1], [k * size, 4], [k * size, 2]]; // prettier-ignore
+  const product = [k, ...[a, b, c].map((v) => frac(v * v, 2))].join(` ${DOT} `);
+  return volIs(`What is ${f(tex)}?`, [k * size, 8], wrong, `Each letter gives half of the square of its limit: ${f(product)}.`);
+}
+
+function volBowl(rng) {
+  const [k, h] = [rng.int(1, 5), rng.int(1, 5)];
+  const top = k * h ** 4;
+  const ask = `How much fits into the bowl ${f(`z = ${ofTwo([k, 2, 0], [k, 0, 2])}`)}, up to the height ${k * h * h}?`;
+  const wrong = [[top, 1], [top, 4], [top, 3], [k * h ** 3, 1]]; // prettier-ignore
+  const inside = f(`2${PI}${integralFrom(0, h)}(${k * h * h} - ${lead(k)}r^2) r \\, dr`);
+  return volPi(ask, [top, 2], wrong, `The lid is a disk with the radius ${h}: ${inside}. It's half of a can.`);
+}
+
+function volCan(rng) {
+  const [a, h, k] = [rng.int(1, 5), rng.int(1, 6), rng.int(1, 4)];
+  const rule = f(`${RHO} = ${inFront(k)}z`);
+  const ask = `A can has a radius of ${a} and a height of ${h}. Its density is ${rule}, where ${f('z')} is the height above its bottom. How large is its mass?`;
+  const top = k * a * a * h * h;
+  const wrong = [[top, 1], [k * a * a * h, 1], [k * a * h * h, 1], [top, 3]]; // prettier-ignore
+  const layer = f(`${integralFrom(0, h)}${inFront(k)}z \\, dz = ${frac(k * h * h, 2)}`);
+  return volPi(ask, [top, 2], wrong, `The bottom has the area ${f(`${inFront(a * a)}${PI}`)}, and ${layer}.`);
+}
+
+function volDrill(rng) {
+  const [h, r] = [2 * rng.int(1, 9), rng.int(2, 30)];
+  if (2 * r <= h) return volDrill(rng);
+  const ask = `A hole is drilled through the middle of a ball with a radius of ${r} cm. The ring that's left is ${h} cm high. How large is its volume, in cm³?`;
+  const wrong = [[4 * h ** 3, 3], [h * r * r, 1], [h ** 3, 3], [4 * r ** 3, 3]]; // prettier-ignore
+  return volPi(ask, [h ** 3, 6], wrong, `It's ${f(`\\frac{${PI} h^3}{6}`)}, no matter how large the ball was.`);
+}
+
+function volShell(rng) {
+  const a = rng.int(0, 4);
+  const b = a + rng.int(1, 4);
+  const what = a ? `the space between two spheres around the origin, with the radius ${a} and the radius ${b}` : `the volume of a ball with a radius of ${b}`;
+  const top = 4 * (b ** 3 - a ** 3);
+  const wrong = [[top, 1], [4 * (b - a) ** 3 + 4, 3], [4 * (b * b - a * a), 1], [top, 6]]; // prettier-ignore
+  return volPi(`How large is ${what}?`, [top, 3], wrong, f(`4${PI}${integralFrom(a, b)}r^2 \\, dr`));
+}
+
+function volLayers(rng) {
+  const [k, n, r] = [rng.int(1, 5), rng.pick([-2, -1, 1, 2, 3]), rng.int(1, 3)];
+  const rule = n > 0 ? `${lead(k)}r${n === 1 ? '' : `^${n}`}` : `\\frac{${k}}{r${n === -1 ? '' : '^2'}}`;
+  const [top, bottom] = [4 * k * r ** (n + 3), n + 3];
+  const under = n === -2 ? k : `${lead(k)}r${n === -1 ? '' : `^${n + 2}`}`;
+  const ask = `A ball has a radius of ${r}. At the distance ${f('r')} from its middle, its density is ${f(rule)}. How large is its mass?`;
+  const wrong = [[top, 2 * bottom], [2 * top, 1], [top * 2, bottom + 2], [4 * k * r ** 3, 3]]; // prettier-ignore
+  return volPi(ask, [top, bottom], wrong, `Layer by layer: ${f(`4${PI}${integralFrom(0, r)}${under} \\, dr`)}.`);
+}
+
+function volScoop(rng) {
+  const [r, m] = [rng.int(1, 6), rng.pick([2, 3])];
+  const top = (m === 2 ? 2 : 1) * r ** 3;
+  const third = m === 3 ? [2 * top, 3] : [r ** 3, 3];
+  const ask = `How large is the part of the ball ${f(`r ${LE} ${r}`)} where the angle from the z-axis is at most ${f(ofPi(1, m))}?`;
+  const why = f(`2${PI} ${DOT} \\left(1 - \\cos ${ofPi(1, m)}\\right) ${DOT} ${frac(r ** 3, 3)}`);
+  return volPi(ask, [top, 3], [[top, 1], [4 * r ** 3, 3], third, [top, 6]], why); // prettier-ignore
+}
+
+function volFar(rng) {
+  const [p, q, s, r] = rng.pick(TRIOS);
+  const [a, b, c] = [p, q, s].map((v) => v * rng.pick([1, -1]));
+  const wrong = without([r * r, p + q + s, p * p + q * q, s], r);
+  const why = f(`\\sqrt{${p * p} + ${q * q} + ${s * s}}`);
+  return length(`How large is ${f('r')} in spherical coordinates, for the point ${f(`(${a}, ${b}, ${c})`)}?`, r, wrong, why);
+}
+
+function volJacobian(rng) {
+  const [a, b, c, d] = nonzeros(rng, 5, 5, 5, 5);
+  const right = a * d - b * c;
+  if (right === 0) return volJacobian(rng);
+  const line = (p, q) => ofLetters('uv', [[p, 1, 0], [q, 0, 1]]); // prettier-ignore
+  const wrong = without([abs(a * d + b * c), abs(a * b - c * d), abs(a * d), abs(right) + 3], abs(right));
+  const sum = f(`${a} ${DOT} ${inBrackets(d)} - ${inBrackets(b)} ${DOT} ${inBrackets(c)} = ${right}`);
+  const why = `${sum}${right < 0 ? '. An area is never negative, so take away the sign.' : ''}`;
+  return length(`${f(`x = ${line(a, b)}`)} and ${f(`y = ${line(c, d)}`)}. How many times larger does a small area get?`, abs(right), wrong, why);
+}
+
+function volEllipse(rng) {
+  const [a, b] = [rng.int(2, 12), rng.int(2, 12)];
+  if (a === b) return volEllipse(rng);
+  const ellipse = f(`\\frac{x^2}{${a * a}} + \\frac{y^2}{${b * b}} ${LE} 1`);
+  const wrong = [[a * a * b * b, 1], [a + b, 1], [2 * a * b, 1], [a * b, 4]]; // prettier-ignore
+  return volPi(`How large is the area of the ellipse ${ellipse}?`, [a * b, 1], wrong, `It's a disk with the radius 1, stretched by ${a} and by ${b}.`);
+}
+
+function volBent(rng) {
+  const [k, m, n] = [rng.int(1, 5), rng.int(1, 5), rng.pick([2, 3])];
+  const size = n * k * m;
+  const wrong = [`${lead(k * m)}u^${n}`, `${size}uv`, `${size + 1}u^${n}`, `${size}u^${n + 1}`];
+  const why = f(`${n * k}u${n === 2 ? '' : '^2'} ${DOT} ${lead(m)}u - 0 ${DOT} ${lead(m)}v`);
+  const ask = `${f(`x = ${lead(k)}u^${n}`)} and ${f(`y = ${lead(m)}uv`)}. What's the determinant for these new letters?`;
+  return volFormula(ask, `${size}u^${n}`, `${size}u^${n}`, wrong, why);
+}
+
+function volUndo(rng) {
+  const [a, b, c, d] = [rng.int(1, 5), nonzero(rng, -4, 4), rng.int(1, 5), nonzero(rng, -4, 4)];
+  const size = abs(a * d - b * c);
+  if (size < 2) return volUndo(rng);
+  const fresh = `${f(`u = ${ofTwo([a, 1, 0], [b, 0, 1])}`)} and ${f(`v = ${ofTwo([c, 1, 0], [d, 0, 1])}`)}`;
+  const ask = `The new letters are ${fresh}. Then ${f('dx \\, dy')} is ${f('du \\, dv')} times which number?`;
+  const why = `The determinant of ${f('u')} and ${f('v')} has the size ${size}. That's the way back, so divide by it.`;
+  return volIs(ask, [1, size], [[size, 1], [1, size + 1], [1, size * size], [2, size]], why); // prettier-ignore
+}
+
+function volWhich(rng) {
+  const [r, k] = [rng.int(2, 9), rng.int(2, 9)];
+  const corners = `${f('(0, 0)')}, ${f(`(${r}, 0)`)} and ${f(`(${r}, ${k})`)}`;
+  const [right, what, why] = rng.pick([
+    [0, `the function ${f(`e^{${k}x^2 + ${k}y^2}`)} over a disk around the origin with the radius ${r}`, 'The function and the region are both round.'],
+    [0, `the function ${f(`x + ${k}`)} over the ring between the radius ${r} and the radius ${r + k}`, 'The ring becomes a rectangle.'],
+    [1, `a solid that's above the bowl ${f(`z = ${k}x^2 + ${k}y^2`)} and below ${f(`z = ${r * k}`)}`, "It's round around an axis."],
+    [1, `a can with the radius ${r} and the height ${k}, with a density that depends on the height`, "It's round around an axis."],
+    [2, `a ball with the radius ${r}, with a density that depends on the distance from the middle`, 'Only the distance from the middle counts.'],
+    [
+      2,
+      `the space between two spheres around the origin, with the radius ${r} and the radius ${r + k}`,
+      'The distance from the middle goes from one number to another.',
+    ],
+    [3, `the function ${f(`${k}xy`)} over the triangle with the corners ${corners}`, 'All the sides are straight, and nothing is round.'],
+    [3, `the function ${f(`x + ${k}y`)} over the region between ${f('y = x^2')} and ${f(`y = ${r}x`)}`, 'The borders are graphs of functions.'],
+  ]);
+  const start = right === 1 || right === 2 ? 'You integrate over' : 'You integrate';
+  return { prompt: `${start} ${what}. What's the easiest choice?`, right: VOLUME_WAYS[right], wrong: VOLUME_WAYS.filter((_, i) => i !== right), why };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -17351,6 +17821,50 @@ export const KINDS = Object.freeze({
   'pks-factor': kind('peaks-and-valleys', 'Small steps down', 'intermediate', pksFactor),
   'pks-limit': kind('peaks-and-valleys', 'Small steps down', 'advanced', pksLimit),
   'pks-halves': kind('peaks-and-valleys', 'Small steps down', 'intermediate', pksHalves),
+  'vol-box': kind('double-and-triple-integrals', 'Boxes and slices', 'entry', volBox),
+  'vol-four': kind('double-and-triple-integrals', 'Boxes and slices', 'intermediate', volFour),
+  'vol-inner': kind('double-and-triple-integrals', 'Boxes and slices', 'entry', volInner),
+  'vol-rect': kind('double-and-triple-integrals', 'Boxes and slices', 'entry', volRect),
+  'vol-powers': kind('double-and-triple-integrals', 'Boxes and slices', 'intermediate', volPowers),
+  'vol-zero': kind('double-and-triple-integrals', 'Boxes and slices', 'intermediate', volZero),
+  'vol-split': kind('double-and-triple-integrals', 'Boxes and slices', 'entry', volSplit),
+  'vol-triangle': kind('double-and-triple-integrals', 'Regions and orders', 'intermediate', volTriangle),
+  'vol-between': kind('double-and-triple-integrals', 'Regions and orders', 'intermediate', volBetween),
+  'vol-area': kind('double-and-triple-integrals', 'Regions and orders', 'intermediate', volArea),
+  'vol-border': kind('double-and-triple-integrals', 'Regions and orders', 'entry', volBorder),
+  'vol-pyramid': kind('double-and-triple-integrals', 'Regions and orders', 'intermediate', volPyramid),
+  'vol-swap-line': kind('double-and-triple-integrals', 'Regions and orders', 'entry', volSwapLine),
+  'vol-swap-curve': kind('double-and-triple-integrals', 'Regions and orders', 'intermediate', volSwapCurve),
+  'vol-swap-done': kind('double-and-triple-integrals', 'Regions and orders', 'advanced', volSwapDone),
+  'vol-average': kind('double-and-triple-integrals', 'Averages and balance', 'entry', volAverage),
+  'vol-plane': kind('double-and-triple-integrals', 'Averages and balance', 'entry', volPlane),
+  'vol-mean-product': kind('double-and-triple-integrals', 'Averages and balance', 'intermediate', volMeanProduct),
+  'vol-mass': kind('double-and-triple-integrals', 'Averages and balance', 'intermediate', volMass),
+  'vol-corners': kind('double-and-triple-integrals', 'Averages and balance', 'entry', volCorners),
+  'vol-heavy': kind('double-and-triple-integrals', 'Averages and balance', 'intermediate', volHeavy),
+  'vol-spin': kind('double-and-triple-integrals', 'Averages and balance', 'entry', volSpin),
+  'vol-axis': kind('double-and-triple-integrals', 'Averages and balance', 'intermediate', volAxis),
+  'vol-polar': kind('double-and-triple-integrals', 'Round regions', 'entry', volPolar),
+  'vol-disk': kind('double-and-triple-integrals', 'Round regions', 'intermediate', volDisk),
+  'vol-hill': kind('double-and-triple-integrals', 'Round regions', 'intermediate', volHill),
+  'vol-ring': kind('double-and-triple-integrals', 'Round regions', 'intermediate', volRing),
+  'vol-slice': kind('double-and-triple-integrals', 'Round regions', 'intermediate', volSlice),
+  'vol-edge': kind('double-and-triple-integrals', 'Round regions', 'intermediate', volEdge),
+  'vol-bell': kind('double-and-triple-integrals', 'Round regions', 'advanced', volBell),
+  'vol-petal': kind('double-and-triple-integrals', 'Round regions', 'advanced', volPetal),
+  'vol-brick': kind('double-and-triple-integrals', 'Solids', 'entry', volBrick),
+  'vol-bowl': kind('double-and-triple-integrals', 'Solids', 'intermediate', volBowl),
+  'vol-can': kind('double-and-triple-integrals', 'Solids', 'intermediate', volCan),
+  'vol-drill': kind('double-and-triple-integrals', 'Solids', 'advanced', volDrill),
+  'vol-shell': kind('double-and-triple-integrals', 'Solids', 'entry', volShell),
+  'vol-layers': kind('double-and-triple-integrals', 'Solids', 'advanced', volLayers),
+  'vol-scoop': kind('double-and-triple-integrals', 'Solids', 'advanced', volScoop),
+  'vol-far': kind('double-and-triple-integrals', 'New coordinates', 'entry', volFar),
+  'vol-jacobian': kind('double-and-triple-integrals', 'New coordinates', 'intermediate', volJacobian),
+  'vol-ellipse': kind('double-and-triple-integrals', 'New coordinates', 'entry', volEllipse),
+  'vol-bent': kind('double-and-triple-integrals', 'New coordinates', 'advanced', volBent),
+  'vol-undo': kind('double-and-triple-integrals', 'New coordinates', 'advanced', volUndo),
+  'vol-which': kind('double-and-triple-integrals', 'New coordinates', 'entry', volWhich, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

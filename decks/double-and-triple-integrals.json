@@ -1,0 +1,756 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "double-and-triple-integrals",
+  "title": "Double and triple integrals",
+  "description": "Volumes from boxes and slices, regions with any border, both orders, averages and balance points, polar, cylindrical and spherical coordinates, and the Jacobian. You type every answer.",
+  "tags": [
+    "multivariable-calculus"
+  ],
+  "questions": [
+    {
+      "id": "dbl-flat",
+      "type": "command",
+      "prompt": "A roof has the same height, 4 m, above a floor of 6 m by 3 m. How many cubic meters are under it?",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot 6 \\cdot 3`$"
+    },
+    {
+      "id": "dbl-box",
+      "type": "command",
+      "prompt": "One box stands for the space under $`f = x^2 + y`$, above the square from $`(0, 0)`$ to $`(2, 2)`$. It's as high as the surface above the middle. What's its volume?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "entry",
+      "explanation": "The height at $`(1, 1)`$ is 2, and the area is 4."
+    },
+    {
+      "id": "dbl-four",
+      "type": "command",
+      "prompt": "Four boxes stand for the space under $`f = xy^2`$, above the square from $`(0, 0)`$ to $`(4, 4)`$. Each is as high as the surface above its middle. What's their volume?",
+      "accept": [
+        "160"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "intermediate",
+      "explanation": "The heights are 1, 9, 3 and 27, and each bottom has the area 4."
+    },
+    {
+      "id": "dbl-inner",
+      "type": "command",
+      "prompt": "What's $`\\int_0^2 (3x + y) \\, dy`$? Write a formula with x.",
+      "accept": [
+        "6x + 2"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "entry",
+      "explanation": "$`3xy + \\frac{y^2}{2}`$ from 0 to 2"
+    },
+    {
+      "id": "dbl-inner-two",
+      "type": "command",
+      "prompt": "What's $`\\int_1^2 4x^2 y^3 \\, dy`$? Write a formula with x.",
+      "accept": [
+        "15x^2"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 y^4`$ from 1 to 2"
+    },
+    {
+      "id": "dbl-plain",
+      "type": "command",
+      "prompt": "What's $`\\int_0^1 \\int_0^4 (x + y) \\, dy \\, dx`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "entry",
+      "explanation": "Inside $`4x + 8`$, outside $`2 + 8`$"
+    },
+    {
+      "id": "dbl-square",
+      "type": "command",
+      "prompt": "What's $`\\int_0^3 \\int_0^2 xy^2 \\, dy \\, dx`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{9}{2} \\cdot \\frac{8}{3}`$"
+    },
+    {
+      "id": "dbl-exp",
+      "type": "command",
+      "prompt": "What's $`\\int_0^1 \\int_0^1 y e^{xy} \\, dx \\, dy`$?",
+      "accept": [
+        "e - 2"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "intermediate",
+      "explanation": "Inside $`e^y - 1`$, outside $`(e - 1) - 1`$"
+    },
+    {
+      "id": "dbl-sine",
+      "type": "command",
+      "prompt": "What's $`\\int_0^{\\pi} \\int_0^2 y \\sin x \\, dy \\, dx`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "intermediate",
+      "explanation": "It's a product over a rectangle: $`2 \\cdot 2`$."
+    },
+    {
+      "id": "dbl-turned",
+      "type": "command",
+      "prompt": "What's $`\\int_0^2 \\int_0^{\\pi} x \\cos(xy) \\, dx \\, dy`$? Take the easier letter first.",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "advanced",
+      "explanation": "For y, the inside is $`\\sin(2x)`$, and its integral from 0 to $`\\pi`$ is 0."
+    },
+    {
+      "id": "dbl-below",
+      "type": "command",
+      "prompt": "What's the double integral of $`f = y^3 + 2`$ over the square with $`-1 \\le x \\le 1`$ and $`-1 \\le y \\le 1`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Boxes and slices",
+      "difficulty": "intermediate",
+      "explanation": "$`y^3`$ gives 0 by symmetry, and 2 gives $`2 \\cdot 4`$."
+    },
+    {
+      "id": "reg-triangle",
+      "type": "command",
+      "prompt": "What's $`\\int_0^3 \\int_0^x 2 \\, dy \\, dx`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "entry",
+      "explanation": "Inside $`2x`$. It's 2 times the area of a triangle."
+    },
+    {
+      "id": "reg-y",
+      "type": "command",
+      "prompt": "What's $`\\int_0^2 \\int_0^x 3y^2 \\, dy \\, dx`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "intermediate",
+      "explanation": "Inside $`x^3`$"
+    },
+    {
+      "id": "reg-parabola",
+      "type": "command",
+      "prompt": "What's $`\\int_0^1 \\int_{x^2}^{1} 4y \\, dy \\, dx`$?",
+      "accept": [
+        "8/5"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "intermediate",
+      "explanation": "Inside $`2 - 2x^4`$"
+    },
+    {
+      "id": "reg-area",
+      "type": "command",
+      "prompt": "How large is the area between $`y = x^2`$ and $`y = 2x`$?",
+      "accept": [
+        "4/3"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^2 (2x - x^2) \\, dx = 4 - \\frac{8}{3}`$"
+    },
+    {
+      "id": "reg-upper",
+      "type": "command",
+      "prompt": "A triangle has the corners $`(0, 0)`$, $`(4, 0)`$ and $`(0, 2)`$. What's the upper limit for y, as a formula with x?",
+      "accept": [
+        "2 - x/2"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "entry",
+      "explanation": "That's the slanted side."
+    },
+    {
+      "id": "reg-pyramid",
+      "type": "command",
+      "prompt": "How much space is under $`z = 3 - x - y`$, above the triangle where $`x \\ge 0`$, $`y \\ge 0`$ and $`x + y \\le 3`$?",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "intermediate",
+      "explanation": "A pyramid: $`\\frac{1}{3} \\cdot \\frac{9}{2} \\cdot 3`$"
+    },
+    {
+      "id": "ord-lower",
+      "type": "command",
+      "prompt": "$`\\int_0^3 \\int_0^{x^2} f \\, dy \\, dx`$ gets turned around. What's the upper limit for y, outside?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "intermediate",
+      "explanation": "The highest point of $`y = x^2`$ is at $`x = 3`$."
+    },
+    {
+      "id": "ord-line",
+      "type": "command",
+      "prompt": "$`\\int_0^1 \\int_{5x}^{5} f \\, dy \\, dx`$ gets turned around. What's the upper limit for x, as a formula with y?",
+      "accept": [
+        "y/5"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "entry",
+      "explanation": "The border is $`y = 5x`$."
+    },
+    {
+      "id": "ord-exp",
+      "type": "command",
+      "prompt": "What's $`\\int_0^2 \\int_x^2 e^{y^2} \\, dy \\, dx`$? Turn it around first.",
+      "accept": [
+        "(e^4 - 1)/2"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_0^2 y e^{y^2} \\, dy`$"
+    },
+    {
+      "id": "ord-root",
+      "type": "command",
+      "prompt": "What's $`\\int_0^1 \\int_{\\sqrt{x}}^{1} 3e^{y^3} \\, dy \\, dx`$? Turn it around first.",
+      "accept": [
+        "e - 1"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "advanced",
+      "explanation": "x goes from 0 to $`y^2`$, so $`\\int_0^1 3y^2 e^{y^3} \\, dy`$ is left."
+    },
+    {
+      "id": "ord-sine",
+      "type": "command",
+      "prompt": "What's $`\\int_0^{\\pi/2} \\int_x^{\\pi/2} \\frac{\\sin y}{y} \\, dy \\, dx`$? Turn it around first.",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Regions and orders",
+      "difficulty": "advanced",
+      "explanation": "The strokes have the length y, so $`\\int_0^{\\pi/2} \\sin y \\, dy`$ is left."
+    },
+    {
+      "id": "avg-plain",
+      "type": "command",
+      "prompt": "The integral of a function over a region is 48, and the area of the region is 16. What's the average of the function?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "entry",
+      "explanation": "Divide the integral by the area."
+    },
+    {
+      "id": "avg-plane",
+      "type": "command",
+      "prompt": "What's the average of $`2x + y`$ on the rectangle $`0 \\le x \\le 3`$, $`0 \\le y \\le 4`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "entry",
+      "explanation": "For a plane, it's the value in the middle, at $`(1.5, 2)`$."
+    },
+    {
+      "id": "avg-square",
+      "type": "command",
+      "prompt": "What's the average of $`x^2 y`$ on the rectangle $`0 \\le x \\le 3`$, $`0 \\le y \\le 2`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "intermediate",
+      "explanation": "The integral is $`9 \\cdot 2 = 18`$, and the area is 6."
+    },
+    {
+      "id": "avg-chance",
+      "type": "command",
+      "prompt": "x and y are random numbers from 0 to 1, independent of each other. What's the chance that $`y < x^2`$?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "advanced",
+      "explanation": "The density is 1, so it's the area below the parabola."
+    },
+    {
+      "id": "bal-mass",
+      "type": "command",
+      "prompt": "A plate covers $`0 \\le x \\le 2`$, $`0 \\le y \\le 3`$ and has the density $`\\rho = x + 1`$. How large is its mass?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot \\int_0^2 (x + 1) \\, dx = 3 \\cdot 4`$"
+    },
+    {
+      "id": "bal-triangle",
+      "type": "command",
+      "prompt": "A triangle with the same density everywhere has the corners $`(0, 0)`$, $`(9, 0)`$ and $`(3, 6)`$. Where does it balance? Write $`(x, y)`$.",
+      "accept": [
+        "(4, 2)"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "entry",
+      "explanation": "The mean of the three corners"
+    },
+    {
+      "id": "bal-x",
+      "type": "command",
+      "prompt": "A plate covers the unit square from $`(0, 0)`$ to $`(1, 1)`$ and has the density $`\\rho = x`$. What's the x-coordinate of its center of mass?",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1/3}{1/2}`$"
+    },
+    {
+      "id": "bal-parabola",
+      "type": "command",
+      "prompt": "The region between $`y = x^2`$ and $`y = 4`$ has the same density everywhere. How high is its balance point?",
+      "accept": [
+        "12/5"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{128/5}{32/3}`$"
+    },
+    {
+      "id": "trn-disk",
+      "type": "command",
+      "prompt": "A disk has a mass of 6 kg and a radius of 2 m. What's its moment of inertia around the middle, in kg m²?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} M R^2`$"
+    },
+    {
+      "id": "trn-far",
+      "type": "command",
+      "prompt": "The same kind of disk, with 6 kg and a radius of 2 m, turns around a point of its edge. What's its moment of inertia now, in kg m²?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + M d^2 = 12 + 6 \\cdot 4`$"
+    },
+    {
+      "id": "trn-square",
+      "type": "command",
+      "prompt": "A plate covers $`0 \\le x \\le 1`$, $`0 \\le y \\le 1`$ and has the density 6. What's its moment of inertia around the origin?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Averages and balance",
+      "difficulty": "intermediate",
+      "explanation": "$`6 \\cdot \\left(\\frac{1}{3} + \\frac{1}{3}\\right)`$"
+    },
+    {
+      "id": "pol-write",
+      "type": "command",
+      "prompt": "What's $`5 - x^2 - y^2`$ in polar coordinates? Write a formula with r.",
+      "accept": [
+        "5 - r^2"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "$`x^2 + y^2 = r^2`$"
+    },
+    {
+      "id": "pol-disk",
+      "type": "command",
+      "prompt": "What's $`\\int_0^{2\\pi} \\int_0^5 r \\, dr \\, dt`$?",
+      "accept": [
+        "25pi"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "entry",
+      "explanation": "The area of a disk with the radius 5"
+    },
+    {
+      "id": "pol-hill",
+      "type": "command",
+      "prompt": "How much space is under $`z = 1 - x^2 - y^2`$, above the ground?",
+      "accept": [
+        "pi/2"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\int_0^1 (r - r^3) \\, dr`$"
+    },
+    {
+      "id": "pol-dist",
+      "type": "command",
+      "prompt": "What's the double integral of $`\\sqrt{x^2 + y^2}`$ over the disk around the origin with the radius 6?",
+      "accept": [
+        "144pi"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\int_0^6 r^2 \\, dr`$"
+    },
+    {
+      "id": "pol-half",
+      "type": "command",
+      "prompt": "What's the double integral of $`y`$ over the upper half of the disk around the origin with the radius 3?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^{\\pi} \\sin t \\, dt \\cdot \\int_0^3 r^2 \\, dr = 2 \\cdot 9`$"
+    },
+    {
+      "id": "pol-ring",
+      "type": "command",
+      "prompt": "What's the double integral of $`\\frac{1}{x^2 + y^2}`$ over the ring with $`1 \\le r \\le e`$?",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\int_1^e \\frac{1}{r} \\, dr`$"
+    },
+    {
+      "id": "pol-circle",
+      "type": "command",
+      "prompt": "What's the edge of the circle $`x^2 + y^2 = 8x`$ in polar coordinates? Write $`r =`$ a formula with t.",
+      "accept": [
+        "r = 8*cos(t)"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`r^2 = 8r\\cos t`$"
+    },
+    {
+      "id": "pol-petal",
+      "type": "command",
+      "prompt": "The rose $`r = \\cos 2t`$ has a petal from $`t = -\\frac{\\pi}{4}`$ to $`t = \\frac{\\pi}{4}`$. How large is its area?",
+      "accept": [
+        "pi/8"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1}{2} \\int \\cos^2 2t \\, dt = \\frac{1}{2} \\cdot \\frac{\\pi}{4}`$"
+    },
+    {
+      "id": "pol-bell",
+      "type": "command",
+      "prompt": "What's $`\\int_{-\\infty}^{\\infty} e^{-9x^2} \\, dx`$?",
+      "accept": [
+        "sqrt(pi)/3"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "advanced",
+      "explanation": "With $`u = 3x`$, a factor $`\\frac{1}{3}`$ goes in front of $`\\sqrt{\\pi}`$."
+    },
+    {
+      "id": "pol-bell-disk",
+      "type": "command",
+      "prompt": "What's the double integral of $`e^{-x^2 - y^2}`$ over the disk around the origin with the radius 2?",
+      "accept": [
+        "pi*(1 - e^(-4))"
+      ],
+      "match": "math",
+      "category": "Polar coordinates",
+      "difficulty": "advanced",
+      "explanation": "$`2\\pi`$ times $`-\\frac{1}{2}e^{-r^2}`$ from 0 to 2"
+    },
+    {
+      "id": "sol-box",
+      "type": "command",
+      "prompt": "What's $`\\int_0^1 \\int_0^2 \\int_0^3 4xyz \\, dz \\, dy \\, dx`$?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "$`4 \\cdot \\frac{1}{2} \\cdot 2 \\cdot \\frac{9}{2}`$"
+    },
+    {
+      "id": "sol-corner",
+      "type": "command",
+      "prompt": "The plane $`x + y + z = 6`$ cuts a solid off from the corner where all three letters are positive. How large is its volume?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{6} \\cdot 6 \\cdot 6 \\cdot 6`$"
+    },
+    {
+      "id": "sol-steps",
+      "type": "command",
+      "prompt": "What's $`\\int_0^2 \\int_0^x \\int_0^{x + y} 1 \\, dz \\, dy \\, dx`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Inside $`x + y`$, then $`\\frac{3x^2}{2}`$"
+    },
+    {
+      "id": "sol-balance",
+      "type": "command",
+      "prompt": "A cube goes from $`(0, 0, 0)`$ to $`(1, 1, 1)`$ and has the density $`z^2`$. How high is its center of mass?",
+      "accept": [
+        "3/4"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{1/4}{1/3}`$"
+    },
+    {
+      "id": "sol-bowl",
+      "type": "command",
+      "prompt": "How much fits into the bowl $`z = x^2 + y^2`$, up to the height 4?",
+      "accept": [
+        "8pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi \\int_0^2 (4 - r^2) r \\, dr`$"
+    },
+    {
+      "id": "sol-cone",
+      "type": "command",
+      "prompt": "A cone has the radius 6 and the height 5. How large is its volume?",
+      "accept": [
+        "60pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{3} \\cdot 36\\pi \\cdot 5`$"
+    },
+    {
+      "id": "sol-can",
+      "type": "command",
+      "prompt": "A can with the radius 2 and the height 5 has the density $`z`$, the height above its bottom. How large is its mass?",
+      "accept": [
+        "50pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "$`4\\pi \\cdot \\frac{25}{2}`$"
+    },
+    {
+      "id": "sol-drill",
+      "type": "command",
+      "prompt": "A hole is drilled through the middle of a ball, and the ring that's left is 12 cm high. How large is its volume, in cm³?",
+      "accept": [
+        "288pi"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{\\pi h^3}{6}`$, no matter how large the ball was"
+    },
+    {
+      "id": "sph-r",
+      "type": "command",
+      "prompt": "How large is r in spherical coordinates, for the point $`(2, 3, 6)`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{4 + 9 + 36}`$"
+    },
+    {
+      "id": "sph-z",
+      "type": "command",
+      "prompt": "A point has $`r = 10`$ and $`p = \\frac{\\pi}{3}`$ in spherical coordinates. How large is its z?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "entry",
+      "explanation": "$`z = r\\cos p`$"
+    },
+    {
+      "id": "sph-ball",
+      "type": "command",
+      "prompt": "How large is the volume of a ball with the radius 6?",
+      "accept": [
+        "288pi"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{4\\pi}{3} \\cdot 216`$"
+    },
+    {
+      "id": "sph-dens",
+      "type": "command",
+      "prompt": "A ball with the radius 2 has the density $`r`$, the distance from its middle. How large is its mass?",
+      "accept": [
+        "16pi"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`4\\pi \\int_0^2 r^3 \\, dr`$"
+    },
+    {
+      "id": "sph-half",
+      "type": "command",
+      "prompt": "What's the triple integral of $`z`$ over the upper half of the ball around the origin with the radius 2?",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "advanced",
+      "explanation": "$`2\\pi \\cdot \\frac{1}{2} \\cdot 4`$"
+    },
+    {
+      "id": "sph-inverse",
+      "type": "command",
+      "prompt": "What's the triple integral of $`\\frac{1}{r}`$ over the ball around the origin with the radius 3, where r is the distance from the origin?",
+      "accept": [
+        "18pi"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "advanced",
+      "explanation": "$`4\\pi \\int_0^3 r \\, dr`$"
+    },
+    {
+      "id": "jac-plain",
+      "type": "command",
+      "prompt": "$`x = 5u`$ and $`y = 2v`$. How large is the Jacobian?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 2`$"
+    },
+    {
+      "id": "jac-line",
+      "type": "command",
+      "prompt": "$`x = 3u + v`$ and $`y = u + 2v`$. How many times larger does a small area get?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot 2 - 1 \\cdot 1`$"
+    },
+    {
+      "id": "jac-bent",
+      "type": "command",
+      "prompt": "$`x = u^2`$ and $`y = uv`$. What's the Jacobian, as a formula with u and v?",
+      "accept": [
+        "2u^2"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "advanced",
+      "explanation": "$`2u \\cdot u - 0 \\cdot v`$"
+    },
+    {
+      "id": "jac-ellipse",
+      "type": "command",
+      "prompt": "How large is the area of the ellipse $`\\frac{x^2}{49} + \\frac{y^2}{9} \\le 1`$?",
+      "accept": [
+        "21pi"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi \\cdot 7 \\cdot 3`$"
+    },
+    {
+      "id": "jac-ellipse-square",
+      "type": "command",
+      "prompt": "What's the double integral of $`y^2`$ over the ellipse $`x^2 + \\frac{y^2}{4} \\le 1`$?",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Balls and new coordinates",
+      "difficulty": "advanced",
+      "explanation": "With $`y = 2v`$, the factor is 2: $`2 \\cdot 4 \\cdot \\frac{\\pi}{4}`$."
+    }
+  ]
+}

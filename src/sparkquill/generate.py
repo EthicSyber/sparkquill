@@ -85,6 +85,7 @@ TOPICS = (
     Topic("differential-equations", "Endless differential equations", "Slope fields, growth, places of rest, separating letters, the helpful factor, springs and pushes from outside.", "math"),
     Topic("surfaces-and-slopes", "Endless surfaces and slopes", "Functions of two letters: cuts and level curves, partial derivatives, tangent planes, the gradient, slopes in every direction, and the chain rule.", "math"),
     Topic("peaks-and-valleys", "Endless peaks and valleys", "Level places and what they are, the best line, the closest point, the best value in a region and on a curve, Lagrange multipliers, and gradient descent.", "math"),
+    Topic("double-and-triple-integrals", "Endless double and triple integrals", "Volumes from slices, regions with any border, both orders, averages and balance points, round coordinates, solids, and the Jacobian.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -11969,6 +11970,398 @@ def _pks_halves(rng: Rng) -> Made:
     return _point(f"You go down {_f('z = x^2 + y^2')} from {_f(f'({a * k * size}, {b * m * size})')} with gradient descent, with the step size 0.25. Where are you after {n} steps?", right, _without([(2 * a * k, 2 * b * m), (0, 0), (-a * k, -b * m), (4 * a * k, 4 * b * m)], right), "Each step cuts the way to the middle in half.")
 
 
+INFTY, THIN, LE, RHO = "\\infty", "\\,", "\\le", "\\rho"
+VOLUME_WAYS = ("Polar coordinates", "Cylindrical coordinates", "Spherical coordinates", "The letters x and y, with straight strokes")
+
+
+def _held(n: int) -> str:
+    return f"({n})" if n < 0 else str(n)
+
+
+def _before(top: int, bottom: int = 1) -> str:
+    """A positive number in front of a letter: nothing at all for 1."""
+    return "" if top == bottom else _frac(top, bottom)
+
+
+def _apart(right: tuple[int, int], wrong: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """The wrong fractions in lowest terms, without the right one, and with a few more in case some are the same."""
+    n, d = _lowest(*right)
+    more = [(2 * n, d), (n, 2 * d), (n + d, d), (3 * n, d), (n + 2 * d, d)]
+    return [w for w in dict.fromkeys(_lowest(*w) for w in [*wrong, *more] if w[0] and w[1]) if w != (n, d)][:5]
+
+
+def _vol_is(ask: str, right: tuple[int, int], wrong: list[tuple[int, int]], why: str) -> Made:
+    """A question whose answer is a fraction."""
+    return {"prompt": ask, "right": _f(_frac(*right)), "accept": [_slash(*right)], "match": "math", "wrong": [_f(_frac(*w)) for w in _apart(right, wrong)], "why": why}
+
+
+def _vol_pi(ask: str, right: tuple[int, int], wrong: list[tuple[int, int]], why: str) -> Made:
+    """The same with a pi in it."""
+    return {"prompt": ask, "right": _f(_of_pi(*right)), "accept": [_typed_pi(*right)], "match": "math", "wrong": [_f(_of_pi(*w)) for w in _apart(right, wrong)], "why": why}
+
+
+def _vol_formula(ask: str, right: str, accept: str, wrong: list[str], why: str) -> Made:
+    return {"prompt": ask, "right": _f(right), "accept": [accept], "match": "math", "wrong": [_f(w) for w in dict.fromkeys(wrong) if w != right], "why": why}
+
+
+def _int(low: int | str, high: int | str) -> str:
+    return f"\\int_{{{low}}}^{{{high}}} "
+
+
+def _twice(outer: tuple, inner: tuple, tex: str, letters_: str = "yx") -> str:
+    """Two integral signs, a function, and the letters with the inner one first."""
+    return f"{_int(*outer)}{_int(*inner)}{tex} \\, d{letters_[0]} \\, d{letters_[1]}"
+
+
+def _vol_box(rng: Rng) -> Made:
+    a, b, m, n, c = rng.int(1, 4), rng.int(1, 4), rng.int(1, 3), rng.int(1, 3), rng.int(0, 5)
+    height = a * m + b * n + c
+    area = 4 * m * n
+    return _vol_is(f"One box stands for the space under {_f(f'f = {_of_two((a, 1, 0), (b, 0, 1), (c, 0, 0))}')}, above the rectangle from {_f('(0, 0)')} to {_f(f'({2 * m}, {2 * n})')}. It's as high as the surface above the middle. How large is its volume?",
+                   (height * area, 1), [(height, 1), (area * (2 * height - c), 1), (area * c, 1), (height * (m + n), 1)], f"The height at {_f(f'({m}, {n})')} is {height}, and the bottom has the area {area}.")
+
+
+def _vol_four(rng: Rng) -> Made:
+    k, c, s = rng.int(1, 4), rng.int(0, 6), rng.int(1, 3)
+    heights = [k * x * y * s * s + c for x in (1, 3) for y in (1, 3)]
+    total, area = sum(heights), 4 * s * s
+    return _vol_is(f"Four boxes stand for the space under {_f(f'f = {_of_two((k, 1, 1), (c, 0, 0))}')}, above the square from {_f('(0, 0)')} to {_f(f'({4 * s}, {4 * s})')}. Each one is as high as the surface above its middle. How large is their volume together?",
+                   (total * area, 1), [(total, 1), (total * area, 4), (4 * total * area, 1), (heights[3] * area, 1)], f"The heights are {heights[0]}, {heights[1]}, {heights[2]} and {heights[3]}, and each bottom has the area {area}.")
+
+
+def _vol_inner(rng: Rng) -> Made:
+    a, b, h = rng.int(1, 9), rng.int(1, 6), rng.int(1, 5)
+    first, last = a * h, b * h * h
+    line = lambda p, q: _of_two((p, 1, 0), (q, 0, 0))  # noqa: E731
+    right = line(first, last)
+    return _vol_formula(f"What is {_f(f'{_int(0, h)}({_of_two((a, 1, 0), (2 * b, 0, 1))}) {THIN} dy')}? The letter {_f('x')} is a number here.", right, right,
+                        [line(first, 2 * last), line(a, last), line(first, b), line(first + 1, last), line(first, last + 1), line(first + 2, last)], f"{_f(f'{_lead(a)}xy + {_lead(b)}y^2')} at {_f(f'y = {h}')}, minus 0")
+
+
+def _vol_rect(rng: Rng) -> Made:
+    a, b, p, q = rng.int(1, 5), rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)
+    top = a * p * p * q + b * p * q * q
+    tex = _twice((0, p), (0, q), f"({_of_two((a, 1, 0), (b, 0, 1))})")
+    return _vol_is(f"What is {_f(tex)}?", (top, 2), [(top, 1), (a * p + b * q, 1), (a * p + b * q, 2), (p * q, 1)],
+                   f"Inside: {_f(f'{_lead(a * q)}x + {_frac(b * q * q, 2)}')}. Then integrate that from 0 to {p}.")
+
+
+def _vol_powers(rng: Rng) -> Made:
+    m, n, p, q = rng.int(1, 3), rng.int(1, 3), rng.int(1, 3), rng.int(1, 3)
+    k = rng.pick((1, 2, 3, 6))
+    top, bottom = k * p ** (m + 1) * q ** (n + 1), (m + 1) * (n + 1)
+    return _vol_is(f"What is {_f(_twice((0, p), (0, q), _of_two((k, m, n))))}?", (top, bottom), [(top, m * n), (top, 1), (k * p ** m * q ** n, 1), (top, m + n + 2)],
+                   f"It's a product over a rectangle: {k} times {_f(_frac(p ** (m + 1), m + 1))} times {_f(_frac(q ** (n + 1), n + 1))}.")
+
+
+def _vol_zero(rng: Rng) -> Made:
+    a, b, c, k = rng.int(1, 4), rng.int(1, 4), _nonzero(rng, -5, 5), rng.int(1, 6)
+    odd = rng.pick(((3, 0), (1, 0), (0, 1), (0, 3), (1, 2)))
+    right = 4 * a * b * c
+    return _vol_is(f"What is {_f(_twice((-a, a), (-b, b), f'({_of_two((k, *odd), (c, 0, 0))})'))}?", (right, 1), [(4 * a * b * (c + k), 1), (0, 1), (a * b * c, 1), (-right, 1), (2 * right, 1)],
+                   f"{_f(_of_two((k, *odd)))} gives 0, because one half cancels the other. What's left is {c} times the area {4 * a * b}.")
+
+
+def _vol_split(rng: Rng) -> Made:
+    a, b, p, q = rng.int(2, 9), rng.int(2, 9), rng.int(1, 5), rng.int(1, 5)
+    return _length(f"{_f(f'{_int(0, p)}g(x) {THIN} dx = {a}')} and {_f(f'{_int(0, q)}h(y) {THIN} dy = {b}')}. What is {_f(_twice((0, p), (0, q), 'g(x) h(y)'))}?", a * b, _without([a + b, a * b * p * q, 2 * a * b, a * b + 1], a * b),
+                   "A product over a rectangle: multiply the two integrals.")
+
+
+def _vol_triangle(rng: Rng) -> Made:
+    a, k, c, up = rng.int(1, 4), rng.int(1, 4), rng.int(1, 6), rng.int(0, 1)
+    top = c * k * k * a ** 3 if up else c * k * a ** 3
+    bottom = 6 if up else 3
+    return _vol_is(f"What is {_f(_twice((0, a), (0, f'{_lead(k)}x'), _of_two((c, 0, 1) if up else (c, 1, 0))))}?", (top, bottom), [(top, 1), (top, 2), (top * 2, bottom), (c * k * a * a, 2)],
+                   f"Inside, it's {_f(f'{_before(c * k * k, 2) if up else _before(c * k)}x^2')}. Then integrate from 0 to {a}.")
+
+
+def _vol_between(rng: Rng) -> Made:
+    a, k, up = rng.int(1, 4), rng.int(1, 6), rng.int(0, 1)
+    top, bottom = (k * a ** 5, 15) if up else (k * a ** 4, 12)
+    return _vol_is(f"What is {_f(_twice((0, a), ('x^2', f'{_lead(a)}x'), _of_two((k, 0, 1) if up else (k, 1, 0))))}?", (top, bottom), [(top, bottom // 3), (top, bottom - 5), (top * 7, bottom), (k * a ** 3, 6)],
+                   f"Inside: put in {_f(f'{_lead(a)}x')} and {_f('x^2')} for {_f(Y)}, and subtract. Then integrate from 0 to {a}.")
+
+
+def _vol_area(rng: Rng) -> Made:
+    a, k = rng.int(1, 8), rng.int(1, 3)
+    return _vol_is(f"How large is the area between {_f(f'y = {_lead(k)}x^2')} and {_f(f'y = {_lead(k * a)}x')}?", (k * a ** 3, 6), [(k * a ** 3, 3), (k * a ** 3, 2), (k * a * a, 2), (5 * k * a ** 3, 6)],
+                   f"The curves meet at 0 and {a}. {_f(f'{_int(0, a)}({_lead(k * a)}x - {_lead(k)}x^2) {THIN} dx = {_frac(k * a ** 3, 6)}')}")
+
+
+def _vol_border(rng: Rng) -> Made:
+    down, p = rng.int(1, 6), rng.int(1, 9)
+    high = down * p
+    line = lambda start, slope: _of_two((start, 0, 0), (slope, 1, 0))  # noqa: E731
+    right = line(high, -down)
+    return _vol_formula(f"A triangle has the corners {_f('(0, 0)')}, {_f(f'({p}, 0)')} and {_f(f'(0, {high})')}. A stroke goes upward at a fixed {_f('x')}. Where does it leave the triangle?", right, right,
+                        [line(high, down), line(2 * high if p == high else p, -down), line(0, down), line(high, -down - 1)], f"The slanted side starts at {high} and goes down by {down} with every step.")
+
+
+def _vol_pyramid(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)
+    size = 12
+    p, q, h = size // a, size // b, size // c
+    plane = _of_two((a, 1, 0, 0), (b, 0, 1, 0), (c, 0, 0, 1), letters="xyz")
+    return _vol_is(f"The plane {_f(f'{plane} = {size}')} cuts a solid off from the corner where {_f('x')}, {_f(Y)} and {_f('z')} are positive. How large is its volume?", (p * q * h, 6), [(p * q * h, 1), (p * q * h, 3), (p * q * h, 2), (p + q + h, 1)],
+                   f"It meets the axes at {p}, {q} and {h}: {_f(f'{_frac(1, 6)} {DOT} {p} {DOT} {q} {DOT} {h}')}.")
+
+
+def _vol_swap_line(rng: Rng) -> Made:
+    a, k = rng.int(1, 6), rng.int(2, 9)
+    below = rng.int(0, 1)
+    inner = (0, f"{k}x") if below else (f"{k}x", k * a)
+    side = "lower" if below else "upper"
+    return _vol_formula(f"{_f(_twice((0, a), inner, 'f'))} gets turned around, so that {_f('dx')} is inside. What's the {side} limit for {_f('x')}?", f"\\frac{{y}}{{{k}}}", f"y/{k}",
+                        [f"{k}y", str(a) if below else "0", f"\\frac{{{k}}}{{y}}", str(k * a), "y"], f"The slanted border is {_f(f'y = {k}x')}. Solve it for {_f('x')}. The other limit is {a if below else 0}.")
+
+
+def _vol_swap_curve(rng: Rng) -> Made:
+    a, n, k = rng.int(1, 4), rng.pick((2, 3)), rng.pick((1, 1, 2, 3))
+    inside = "y" if k == 1 else f"\\frac{{y}}{{{k}}}"
+    right = f"\\sqrt{{{inside}}}" if n == 2 else f"\\sqrt[3]{{{inside}}}"
+    typed = f"{'sqrt' if n == 2 else 'cbrt'}(y{'' if k == 1 else f'/{k}'})"
+    return _vol_formula(f"{_f(_twice((0, a), (0, f'{_lead(k)}x^{n}'), 'f'))} gets turned around, so that {_f('dx')} is inside. What's the lower limit for {_f('x')}?", right, typed,
+                        [f"{_lead(k)}y^{n}", "0", str(a), f"\\sqrt{{{k + 1}y}}", f"\\frac{{y}}{{{n + k}}}"], f"The border is {_f(f'y = {_lead(k)}x^{n}')}. Solve it for {_f('x')}. The upper limit is {a}.")
+
+
+def _vol_swap_done(rng: Rng) -> Made:
+    a, k = rng.int(1, 3), rng.int(1, 9)
+    high = f"e^{{{a * a}}}" if a > 1 else "e"
+    typed = f"e^{a * a}" if a > 1 else "e"
+    front, bracket = _in_front(k), (lambda s: s if k == 1 else f"({s})")
+    return _vol_formula(f"What is {_f(_twice((0, a), ('x', a), f'{2 * k}e^{{y^2}}'))}? Turn it around first.", f"{front}{bracket(f'{high} - 1')}", f"{k}*({typed} - 1)",
+                        [f"{front}{high}", f"{2 * k}({high} - 1)", f"{front}{bracket(f'{high} + 1')}", f"{k + 1}({high} - 1)"], f"The strokes to the side have the length {_f(Y)}, so {_f(f'{_int(0, a)}{2 * k}y e^{{y^2}} {THIN} dy')} is left, and {_f(f'{front}e^{{y^2}}')} is an antiderivative.")
+
+
+def _vol_average(rng: Rng) -> Made:
+    p, q, m = rng.int(2, 9), rng.int(2, 9), rng.int(2, 12)
+    return _length(f"The double integral of a function over a rectangle of {p} by {q} is {p * q * m}. What's the average of the function?", m, _without([p * q * m, p * q, m * p, m * q, m + 1], m)[:4], f"Divide by the area: {_f(f'{p * q * m} {chr(92)}div {p * q} = {m}')}.")
+
+
+def _vol_plane(rng: Rng) -> Made:
+    a, b, c, m, n = _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), rng.int(-9, 9), rng.int(1, 6), rng.int(1, 6)
+    right = a * m + b * n + c
+    return _length(f"What's the average of {_f(f'f = {_of_two((a, 1, 0), (b, 0, 1), (c, 0, 0))}')} over the rectangle from {_f('(0, 0)')} to {_f(f'({2 * m}, {2 * n})')}?", right, _without([right + a * m + b * n, c, right - c, 4 * m * n * right], right), f"For a plane, it's the value in the middle, at {_f(f'({m}, {n})')}.")
+
+
+def _vol_mean_product(rng: Rng) -> Made:
+    k, m, n, p, q = rng.int(1, 5), rng.int(1, 2), rng.int(1, 2), rng.int(1, 4), rng.int(1, 4)
+    top, bottom = k * p ** m * q ** n, (m + 1) * (n + 1)
+    return _vol_is(f"What's the average of {_f(f'f = {_of_two((k, m, n))}')} over the rectangle from {_f('(0, 0)')} to {_f(f'({p}, {q})')}?", (top, bottom), [(top * p * q, bottom), (top, 2 ** (m + n)) if m + n > 2 else (top, 2), (top, 1), (top, bottom + 1)],
+                   f"The integral is {_f(_frac(top * p * q, bottom))}, and the area is {p * q}.")
+
+
+def _vol_mass(rng: Rng) -> Made:
+    p, q, a, c, up = rng.int(1, 6), rng.int(1, 6), rng.int(1, 4), rng.int(0, 5), rng.int(0, 1)
+    side = q if up else p
+    right = (p * q * (a * side + 2 * c), 2)
+    rule = _of_two((a, 0, 1) if up else (a, 1, 0), (c, 0, 0))
+    return _vol_is(f"A plate covers {_f(f'0 {LE} x {LE} {p}')}, {_f(f'0 {LE} y {LE} {q}')} and has the density {_f(f'{RHO} = {rule}')}. How large is its mass?", right, [(p * q * (a * side + c), 1), (a * side + 2 * c, 2), (p * q, 1), (p * q * a * side + p * q, 2)],
+                   f"The average density is the one in the middle, {_f(_frac(a * side + 2 * c, 2))}, and the area is {p * q}.")
+
+
+def _vol_corners(rng: Rng) -> Made:
+    (a, b), (c, d), (x, y) = ((rng.int(-6, 9), rng.int(-6, 9)) for _ in range(3))
+    p, q = 3 * x - a - c, 3 * y - b - d
+    if (c - a) * (q - b) == (d - b) * (p - a) or max(abs(p), abs(q)) > 20:
+        return _vol_corners(rng)
+    return _point(f"A triangle has the same density everywhere, and its corners are {_f(f'({a}, {b})')}, {_f(f'({c}, {d})')} and {_f(f'({p}, {q})')}. Where does it balance?", (x, y), _without([(3 * x, 3 * y), (y, x), (x + 1, y), (x, y - 1), (x - 1, y + 1)], (x, y))[:4], "It's the mean of the three corners.")
+
+
+def _vol_heavy(rng: Rng) -> Made:
+    a, b, n = rng.int(1, 9), rng.int(1, 9), rng.int(1, 4)
+    rho = f"{RHO} = {'x' if n == 1 else f'x^{n}'}"
+    return _vol_is(f"A plate goes from {_f('(0, 0)')} to {_f(f'({a}, {b})')} and has the density {_f(rho)}. What's the {_f('x')} of its center of mass?", (a * (n + 1), n + 2), [(a, 2), (a, n + 2), (a * n, n + 1), (a, 1)],
+                   f"The integral of {_f(f'x^{n + 1}')}, divided by the one of {_f('x' if n == 1 else f'x^{n}')}: {_f(f'{_frac(n + 1, n + 2)} {DOT} {a}')}.")
+
+
+def _vol_spin(rng: Rng) -> Made:
+    m, r, ring = rng.int(1, 12), rng.int(1, 9), rng.int(0, 1)
+    right = (m * r * r, 1 if ring else 2)
+    return _vol_is(f"A {'thin ring' if ring else 'disk, the same everywhere,'} has a mass of {m} kg and a radius of {r} m. What's its moment of inertia around the middle, in kg m²?", right, [(m * r * r, 2 if ring else 1), (m * r, 1), (m * m * r, 1), (m * r * r, 4)],
+                   f"It's {_f('MR^2' if ring else f'{_frac(1, 2)}MR^2')}{', because all of its mass is at the edge' if ring else ''}.")
+
+
+def _vol_axis(rng: Rng) -> Made:
+    i, m, d = rng.int(2, 40), rng.int(1, 9), rng.int(1, 9)
+    right = i + m * d * d
+    return _length(f"A plate with a mass of {m} kg has a moment of inertia of {i} kg m² around its center of mass. How large is it around an axis {d} m next to it, in kg m²?", right, _without([i + m * d, i * d * d, m * d * d, i + d * d], right), f"{_f(f'I + Md^2 = {i} + {m} {DOT} {d * d}')}")
+
+
+def _vol_polar(rng: Rng) -> Made:
+    k, c = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    side = lambda a, n: f"{_lead(a)}r^{n}" if n > 1 else f"{_lead(a)}r"  # noqa: E731
+    tail = lambda v: f" + {v}" if v > 0 else f" - {-v}"  # noqa: E731
+    right = f"{side(k, 2)}{tail(c)}"
+    return _vol_formula(f"What is {_f(_of_two((k, 2, 0), (k, 0, 2), (c, 0, 0)))} in polar coordinates?", right, right, [f"{side(k, 1)}{tail(c)}", f"{side(2 * k, 2)}{tail(c)}", f"{side(-k, 2)}{tail(c)}", f"{side(k, 2)}{tail(-c)}"], f"{_f('x^2 + y^2 = r^2')}")
+
+
+def _vol_disk(rng: Rng) -> Made:
+    k, n, r = rng.int(1, 6), rng.int(1, 4), rng.int(1, 4)
+    rule = f"{_lead(k)}r{'' if n == 1 else f'^{n}'}"
+    top = 2 * k * r ** (n + 1)
+    return _vol_pi(f"What is {_f(_twice((0, f'2{PI_TEX}'), (0, r), rule, 'rt'))}?", (top, n + 1), [(top, 2 * n + 2), (top * r, n + 2), (top, 1), (2 * k * r ** n, 1)],
+                   f"Inside, it's {_f(_frac(k * r ** (n + 1), n + 1))}, and that times {_f(f'2{PI_TEX}')}. The factor {_f('r')} is in there already.")
+
+
+def _vol_hill(rng: Rng) -> Made:
+    a, k = rng.int(1, 6), rng.pick((1, 1, 2, 3))
+    top = k * a ** 4
+    return _vol_pi(f"How much space is between the ground and the hill {_f(f'z = {_of_two((k * a * a, 0, 0), (-k, 2, 0), (-k, 0, 2))}')}?", (top, 2), [(top, 1), (top, 4), (k * a ** 3, 3), (2 * top, 1)],
+                   f"It ends at {_f(f'r = {a}')}: {_f(f'2{PI_TEX}{_int(0, a)}({k * a * a} - {_lead(k)}r^2) r {THIN} dr')}.")
+
+
+def _vol_ring(rng: Rng) -> Made:
+    a, k = rng.int(1, 4), rng.int(1, 4)
+    b = a + rng.int(1, 3)
+    top = k * (b ** 4 - a ** 4)
+    return _vol_pi(f"What's the double integral of {_f(_of_two((k, 2, 0), (k, 0, 2)))} over the ring {_f(f'{a} {LE} r {LE} {b}')}?", (top, 2), [(top, 1), (2 * k * (b ** 3 - a ** 3), 3), (k * b ** 4, 2), (k * (b * b - a * a), 1)],
+                   f"{_f(f'2{PI_TEX}{_int(a, b)}{_lead(k)}r^3 {THIN} dr')}, with the factor {_f('r')}")
+
+
+def _vol_slice(rng: Rng) -> Made:
+    m, r, k = rng.pick((2, 3, 4, 6)), rng.int(1, 6), rng.int(1, 5)
+    return _vol_pi(f"What's the double integral of {_f(str(k))} over the part of a disk with {_f(f'0 {LE} r {LE} {r}')} and {_f(f'0 {LE} t {LE} {_of_pi(1, m)}')}?", (k * r * r, 2 * m), [(k * r * r, m), (k * r, m), (k * r * r, 1), (r * r, 2 * m + 1)],
+                   f"{_f(_frac(r * r, 2))} from {_f('r')}, times the angle, times {k}")
+
+
+def _vol_edge(rng: Rng) -> Made:
+    a, up = rng.int(1, 9), rng.int(0, 1)
+    wave, other = ("sin", "cos") if up else ("cos", "sin")
+    right = f"r = {2 * a}\\{wave} t"
+    circle = f"x^2 + y^2 = {2 * a}{'y' if up else 'x'}"
+    return _vol_formula(f"What's the edge of the circle {_f(circle)} in polar coordinates?", right, f"r = {2 * a}{wave}(t)", [f"r = {2 * a}\\{other} t", f"r = {_in_front(a)}\\{wave} t", f"r = {2 * a}", f"r = {4 * a * a}\\{wave} t"],
+                        f"{_f(f'r^2 = {2 * a}r{chr(92)}{wave} t')}, and then divide by {_f('r')}.")
+
+
+def _vol_bell(rng: Rng) -> Made:
+    k, c, half = rng.int(2, 9), rng.int(0, 5), rng.int(0, 1)
+    inside = f"-{k * k}x^2" if c == 0 or half else f"-{k * k}(x - {c})^2"
+    bottom = 2 * k if half else k
+    low_end = f"-{INFTY}"
+    low = "0" if half else low_end
+    return _vol_formula(f"What is {_f(f'{_int(low, INFTY)}e^{{{inside}}} {THIN} dx')}? You know that {_f(f'{_int(low_end, INFTY)}e^{{-x^2}} {THIN} dx = {chr(92)}sqrt{{{PI_TEX}}}')}.", f"\\frac{{\\sqrt{{{PI_TEX}}}}}{{{bottom}}}", f"sqrt(pi)/{bottom}",
+                        [f"{k}\\sqrt{{{PI_TEX}}}", f"\\frac{{\\sqrt{{{PI_TEX}}}}}{{{k * k}}}", f"\\frac{{{PI_TEX}}}{{{bottom}}}", f"\\sqrt{{{PI_TEX}}}", f"\\frac{{\\sqrt{{{PI_TEX}}}}}{{{k * k + k}}}"], f"The curve is {k} times as narrow{', and this is only its right half' if half else ''}.")
+
+
+def _vol_petal(rng: Rng) -> Made:
+    a, n = rng.int(1, 6), rng.int(2, 6)
+    end = _of_pi(1, 2 * n)
+    return _vol_pi(f"The curve {_f(f'r = {_in_front(a)}{chr(92)}cos {n}t')} has a petal from {_f(f't = -{end}')} to {_f(f't = {end}')}. How large is its area?", (a * a, 4 * n), [(a * a, 2 * n), (a * a, n), (a * a, 4), (a, 4 * n + 1)],
+                   f"{_f(f'{_frac(1, 2)}{chr(92)}int r^2 {THIN} dt')}, and the square of the cosine is {_f(_frac(1, 2))} on average.")
+
+
+def _vol_brick(rng: Rng) -> Made:
+    a, b, c, k = rng.int(1, 4), rng.int(1, 4), rng.int(1, 4), rng.pick((1, 2, 4, 8))
+    size = a * a * b * b * c * c
+    tex = f"{_int(0, a)}{_int(0, b)}{_int(0, c)}{_in_front(k)}xyz {THIN} dz {THIN} dy {THIN} dx"
+    return _vol_is(f"What is {_f(tex)}?", (k * size, 8), [(k * size, 1), (k * a * b * c, 1), (k * size, 4), (k * size, 2)], f"Each letter gives half of the square of its limit: {_f(f'{k} {DOT} {_frac(a * a, 2)} {DOT} {_frac(b * b, 2)} {DOT} {_frac(c * c, 2)}')}.")
+
+
+def _vol_bowl(rng: Rng) -> Made:
+    k, h = rng.int(1, 5), rng.int(1, 5)
+    top = k * h ** 4
+    return _vol_pi(f"How much fits into the bowl {_f(f'z = {_of_two((k, 2, 0), (k, 0, 2))}')}, up to the height {k * h * h}?", (top, 2), [(top, 1), (top, 4), (top, 3), (k * h ** 3, 1)],
+                   f"The lid is a disk with the radius {h}: {_f(f'2{PI_TEX}{_int(0, h)}({k * h * h} - {_lead(k)}r^2) r {THIN} dr')}. It's half of a can.")
+
+
+def _vol_can(rng: Rng) -> Made:
+    a, h, k = rng.int(1, 5), rng.int(1, 6), rng.int(1, 4)
+    return _vol_pi(f"A can has a radius of {a} and a height of {h}. Its density is {_f(f'{RHO} = {_in_front(k)}z')}, where {_f('z')} is the height above its bottom. How large is its mass?", (k * a * a * h * h, 2), [(k * a * a * h * h, 1), (k * a * a * h, 1), (k * a * h * h, 1), (k * a * a * h * h, 3)],
+                   f"The bottom has the area {_f(f'{_in_front(a * a)}{PI_TEX}')}, and {_f(f'{_int(0, h)}{_in_front(k)}z {THIN} dz = {_frac(k * h * h, 2)}')}.")
+
+
+def _vol_drill(rng: Rng) -> Made:
+    h, r = 2 * rng.int(1, 9), rng.int(2, 30)
+    if 2 * r <= h:
+        return _vol_drill(rng)
+    return _vol_pi(f"A hole is drilled through the middle of a ball with a radius of {r} cm. The ring that's left is {h} cm high. How large is its volume, in cm³?", (h ** 3, 6), [(4 * h ** 3, 3), (h * r * r, 1), (h ** 3, 3), (4 * r ** 3, 3)],
+                   f"It's {_f(f'{chr(92)}frac{{{PI_TEX} h^3}}{{6}}')}, no matter how large the ball was.")
+
+
+def _vol_shell(rng: Rng) -> Made:
+    a = rng.int(0, 4)
+    b = a + rng.int(1, 4)
+    what = f"a ball with a radius of {b}" if a == 0 else f"the space between two spheres around the origin, with the radius {a} and the radius {b}"
+    top = 4 * (b ** 3 - a ** 3)
+    return _vol_pi(f"How large is {'the volume of ' if a == 0 else ''}{what}?", (top, 3), [(top, 1), (4 * (b - a) ** 3 + 4, 3), (4 * (b * b - a * a), 1), (top, 6)], f"{_f(f'4{PI_TEX}{_int(a, b)}r^2 {THIN} dr')}")
+
+
+def _vol_layers(rng: Rng) -> Made:
+    k, n, r = rng.int(1, 5), rng.pick((-2, -1, 1, 2, 3)), rng.int(1, 3)
+    rule = f"{_lead(k)}r{'' if n == 1 else f'^{n}'}" if n > 0 else f"\\frac{{{k}}}{{r{'' if n == -1 else '^2'}}}"
+    top, bottom = 4 * k * r ** (n + 3), n + 3
+    under = str(k) if n == -2 else f"{_lead(k)}r{'' if n == -1 else f'^{n + 2}'}"
+    return _vol_pi(f"A ball has a radius of {r}. At the distance {_f('r')} from its middle, its density is {_f(rule)}. How large is its mass?", (top, bottom), [(top, 2 * bottom), (2 * top, 1), (top * 2, bottom + 2), (4 * k * r ** 3, 3)],
+                   f"Layer by layer: {_f(f'4{PI_TEX}{_int(0, r)}{under} {THIN} dr')}.")
+
+
+def _vol_scoop(rng: Rng) -> Made:
+    r, m = rng.int(1, 6), rng.pick((2, 3))
+    top = (2 if m == 2 else 1) * r ** 3
+    return _vol_pi(f"How large is the part of the ball {_f(f'r {LE} {r}')} where the angle from the z-axis is at most {_f(_of_pi(1, m))}?", (top, 3), [(top, 1), (4 * r ** 3, 3), (2 * top, 3), (top, 6)] if m == 3 else [(top, 1), (4 * r ** 3, 3), (r ** 3, 3), (top, 6)],
+                   f"{_f(f'2{PI_TEX} {DOT} {LE}ft(1 - {chr(92)}cos {_of_pi(1, m)}{chr(92)}right) {DOT} {_frac(r ** 3, 3)}')}")
+
+
+def _vol_far(rng: Rng) -> Made:
+    a, b, c, r = rng.pick(TRIOS)
+    a, b, c = a * rng.pick((1, -1)), b * rng.pick((1, -1)), c * rng.pick((1, -1))
+    flat = a * a + b * b
+    return _length(f"How large is {_f('r')} in spherical coordinates, for the point {_f(f'({a}, {b}, {c})')}?", r, _without([r * r, abs(a) + abs(b) + abs(c), flat, abs(c)], r), f"{_f(f'{chr(92)}sqrt{{{a * a} + {b * b} + {c * c}}}')}")
+
+
+def _vol_jacobian(rng: Rng) -> Made:
+    a, b, c, d = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    right = a * d - b * c
+    if right == 0:
+        return _vol_jacobian(rng)
+    line = lambda p, q: _of_two((p, 1, 0), (q, 0, 1), letters="uv")  # noqa: E731
+    return _length(f"{_f(f'x = {line(a, b)}')} and {_f(f'y = {line(c, d)}')}. How many times larger does a small area get?", abs(right), _without([abs(a * d + b * c), abs(a * b - c * d), abs(a * d), abs(right) + 3], abs(right)),
+                   f"{_f(f'{a} {DOT} {_held(d)} - {_held(b)} {DOT} {_held(c)} = {right}')}{'. An area is never negative, so take away the sign.' if right < 0 else ''}")
+
+
+def _vol_ellipse(rng: Rng) -> Made:
+    a, b = rng.int(2, 12), rng.int(2, 12)
+    if a == b:
+        return _vol_ellipse(rng)
+    ellipse = f"\\frac{{x^2}}{{{a * a}}} + \\frac{{y^2}}{{{b * b}}} {LE} 1"
+    return _vol_pi(f"How large is the area of the ellipse {_f(ellipse)}?", (a * b, 1), [(a * a * b * b, 1), (a + b, 1), (2 * a * b, 1), (a * b, 4)], f"It's a disk with the radius 1, stretched by {a} and by {b}.")
+
+
+def _vol_bent(rng: Rng) -> Made:
+    k, m, n = rng.int(1, 5), rng.int(1, 5), rng.pick((2, 3))
+    right, slope = f"{n * k * m}u^{n}", f"{n * k}u{'' if n == 2 else '^2'}"
+    return _vol_formula(f"{_f(f'x = {_lead(k)}u^{n}')} and {_f(f'y = {_lead(m)}uv')}. What's the determinant for these new letters?", right, right, [f"{_lead(k * m)}u^{n}", f"{n * k * m}uv", f"{n * k * m + 1}u^{n}", f"{n * k * m}u^{n + 1}"],
+                        f"{_f(f'{slope} {DOT} {_lead(m)}u - 0 {DOT} {_lead(m)}v')}")
+
+
+def _vol_undo(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 5), _nonzero(rng, -4, 4), rng.int(1, 5), _nonzero(rng, -4, 4)
+    size = abs(a * d - b * c)
+    if size < 2:
+        return _vol_undo(rng)
+    return _vol_is(f"The new letters are {_f(f'u = {_of_two((a, 1, 0), (b, 0, 1))}')} and {_f(f'v = {_of_two((c, 1, 0), (d, 0, 1))}')}. Then {_f(f'dx {THIN} dy')} is {_f(f'du {THIN} dv')} times which number?", (1, size), [(size, 1), (1, size + 1), (1, size * size), (2, size)],
+                   f"The determinant of {_f('u')} and {_f('v')} has the size {size}. That's the way back, so divide by it.")
+
+
+def _vol_which(rng: Rng) -> Made:
+    r, k = rng.int(2, 9), rng.int(2, 9)
+    ways = (
+        (0, f"the function {_f(f'e^{{{k}x^2 + {k}y^2}}')} over a disk around the origin with the radius {r}", "The function and the region are both round."),
+        (0, f"the function {_f(f'x + {k}')} over the ring between the radius {r} and the radius {r + k}", "The ring becomes a rectangle."),
+        (1, f"a solid that's above the bowl {_f(f'z = {k}x^2 + {k}y^2')} and below {_f(f'z = {r * k}')}", "It's round around an axis."),
+        (1, f"a can with the radius {r} and the height {k}, with a density that depends on the height", "It's round around an axis."),
+        (2, f"a ball with the radius {r}, with a density that depends on the distance from the middle", "Only the distance from the middle counts."),
+        (2, f"the space between two spheres around the origin, with the radius {r} and the radius {r + k}", "The distance from the middle goes from one number to another."),
+        (3, f"the function {_f(f'{k}xy')} over the triangle with the corners {_f('(0, 0)')}, {_f(f'({r}, 0)')} and {_f(f'({r}, {k})')}", "All the sides are straight, and nothing is round."),
+        (3, f"the function {_f(f'x + {k}y')} over the region between {_f(f'y = x^2')} and {_f(f'y = {r}x')}", "The borders are graphs of functions."),
+    )
+    right, what, why = rng.pick(ways)
+    start = "You integrate over" if right in (1, 2) else "You integrate"
+    return {"prompt": f"{start} {what}. What's the easiest choice?", "right": VOLUME_WAYS[right], "wrong": [w for i, w in enumerate(VOLUME_WAYS) if i != right], "why": why}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -13270,6 +13663,50 @@ KINDS: dict[str, Kind] = {
     "pks-factor": Kind("peaks-and-valleys", "Small steps down", "intermediate", _pks_factor),
     "pks-limit": Kind("peaks-and-valleys", "Small steps down", "advanced", _pks_limit),
     "pks-halves": Kind("peaks-and-valleys", "Small steps down", "intermediate", _pks_halves),
+    "vol-box": Kind("double-and-triple-integrals", "Boxes and slices", "entry", _vol_box),
+    "vol-four": Kind("double-and-triple-integrals", "Boxes and slices", "intermediate", _vol_four),
+    "vol-inner": Kind("double-and-triple-integrals", "Boxes and slices", "entry", _vol_inner),
+    "vol-rect": Kind("double-and-triple-integrals", "Boxes and slices", "entry", _vol_rect),
+    "vol-powers": Kind("double-and-triple-integrals", "Boxes and slices", "intermediate", _vol_powers),
+    "vol-zero": Kind("double-and-triple-integrals", "Boxes and slices", "intermediate", _vol_zero),
+    "vol-split": Kind("double-and-triple-integrals", "Boxes and slices", "entry", _vol_split),
+    "vol-triangle": Kind("double-and-triple-integrals", "Regions and orders", "intermediate", _vol_triangle),
+    "vol-between": Kind("double-and-triple-integrals", "Regions and orders", "intermediate", _vol_between),
+    "vol-area": Kind("double-and-triple-integrals", "Regions and orders", "intermediate", _vol_area),
+    "vol-border": Kind("double-and-triple-integrals", "Regions and orders", "entry", _vol_border),
+    "vol-pyramid": Kind("double-and-triple-integrals", "Regions and orders", "intermediate", _vol_pyramid),
+    "vol-swap-line": Kind("double-and-triple-integrals", "Regions and orders", "entry", _vol_swap_line),
+    "vol-swap-curve": Kind("double-and-triple-integrals", "Regions and orders", "intermediate", _vol_swap_curve),
+    "vol-swap-done": Kind("double-and-triple-integrals", "Regions and orders", "advanced", _vol_swap_done),
+    "vol-average": Kind("double-and-triple-integrals", "Averages and balance", "entry", _vol_average),
+    "vol-plane": Kind("double-and-triple-integrals", "Averages and balance", "entry", _vol_plane),
+    "vol-mean-product": Kind("double-and-triple-integrals", "Averages and balance", "intermediate", _vol_mean_product),
+    "vol-mass": Kind("double-and-triple-integrals", "Averages and balance", "intermediate", _vol_mass),
+    "vol-corners": Kind("double-and-triple-integrals", "Averages and balance", "entry", _vol_corners),
+    "vol-heavy": Kind("double-and-triple-integrals", "Averages and balance", "intermediate", _vol_heavy),
+    "vol-spin": Kind("double-and-triple-integrals", "Averages and balance", "entry", _vol_spin),
+    "vol-axis": Kind("double-and-triple-integrals", "Averages and balance", "intermediate", _vol_axis),
+    "vol-polar": Kind("double-and-triple-integrals", "Round regions", "entry", _vol_polar),
+    "vol-disk": Kind("double-and-triple-integrals", "Round regions", "intermediate", _vol_disk),
+    "vol-hill": Kind("double-and-triple-integrals", "Round regions", "intermediate", _vol_hill),
+    "vol-ring": Kind("double-and-triple-integrals", "Round regions", "intermediate", _vol_ring),
+    "vol-slice": Kind("double-and-triple-integrals", "Round regions", "intermediate", _vol_slice),
+    "vol-edge": Kind("double-and-triple-integrals", "Round regions", "intermediate", _vol_edge),
+    "vol-bell": Kind("double-and-triple-integrals", "Round regions", "advanced", _vol_bell),
+    "vol-petal": Kind("double-and-triple-integrals", "Round regions", "advanced", _vol_petal),
+    "vol-brick": Kind("double-and-triple-integrals", "Solids", "entry", _vol_brick),
+    "vol-bowl": Kind("double-and-triple-integrals", "Solids", "intermediate", _vol_bowl),
+    "vol-can": Kind("double-and-triple-integrals", "Solids", "intermediate", _vol_can),
+    "vol-drill": Kind("double-and-triple-integrals", "Solids", "advanced", _vol_drill),
+    "vol-shell": Kind("double-and-triple-integrals", "Solids", "entry", _vol_shell),
+    "vol-layers": Kind("double-and-triple-integrals", "Solids", "advanced", _vol_layers),
+    "vol-scoop": Kind("double-and-triple-integrals", "Solids", "advanced", _vol_scoop),
+    "vol-far": Kind("double-and-triple-integrals", "New coordinates", "entry", _vol_far),
+    "vol-jacobian": Kind("double-and-triple-integrals", "New coordinates", "intermediate", _vol_jacobian),
+    "vol-ellipse": Kind("double-and-triple-integrals", "New coordinates", "entry", _vol_ellipse),
+    "vol-bent": Kind("double-and-triple-integrals", "New coordinates", "advanced", _vol_bent),
+    "vol-undo": Kind("double-and-triple-integrals", "New coordinates", "advanced", _vol_undo),
+    "vol-which": Kind("double-and-triple-integrals", "New coordinates", "entry", _vol_which, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

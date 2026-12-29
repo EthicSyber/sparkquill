@@ -133,7 +133,7 @@ def test_the_real_academy_loads_cleanly():
     arithmetic = next(t for t in academy.tracks if t.id == "arithmetic")
     assert arithmetic.school == "Mathematics" and arithmetic.written == len(arithmetic.lessons) >= 80 and arithmetic.decks == ["four-operations", "fractions", "decimals", "negative-numbers", "ratios-and-percentages"]
     several = next(t for t in academy.tracks if t.id == "multivariable-calculus")
-    assert several.school == "Mathematics" and several.written == len(several.lessons) >= 32 and several.decks == ["surfaces-and-slopes", "peaks-and-valleys"]
+    assert several.school == "Mathematics" and several.written == len(several.lessons) >= 48 and several.decks == ["surfaces-and-slopes", "peaks-and-valleys", "double-and-triple-integrals"]
     discrete = next(t for t in academy.tracks if t.id == "discrete-math")
     assert discrete.school == "Mathematics" and discrete.written == len(discrete.lessons) >= 96 and discrete.decks == ["logic-and-proofs", "sets-functions-relations", "counting", "graphs-and-networks", "whole-numbers-and-primes", "math-behind-encryption"]
     calculus = next(t for t in academy.tracks if t.id == "calculus")

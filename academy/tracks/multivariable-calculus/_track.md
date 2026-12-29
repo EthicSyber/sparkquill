@@ -4,7 +4,7 @@ summary: "Surfaces instead of curves, and slopes in every direction: the mathema
 project: mountains, heat, wind and learning computers, read from their formulas
 school: Mathematics
 order: 109
-decks: [surfaces-and-slopes, peaks-and-valleys]
+decks: [surfaces-and-slopes, peaks-and-valleys, double-and-triple-integrals]
 quiz: multivariable-calculus-quiz
 tags: [multivariable-calculus]
 ---
@@ -26,7 +26,7 @@ Every lesson has one new idea, a picture, practice with full answers, and only u
 
 Do the practice problems on paper, and draw a small map whenever you can: a few level curves and an arrow often tell you more than the formula.
 
-The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. `critical` finds the peaks, the valleys and the passes, `secondtest` looks closely at one of them, and `closeup` finds the quadratic that fits best. `lagrange` looks for the best place on a curve, `within` in a region, and `descend` goes downhill in small steps. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
+The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. `critical` finds the peaks, the valleys and the passes, `secondtest` looks closely at one of them, and `closeup` finds the quadratic that fits best. `lagrange` looks for the best place on a curve, `within` in a region, and `descend` goes downhill in small steps. `double` and `triple` add up over areas and solids, `swaporder` turns the order around, `inpolar`, `incylinder` and `insphere` use round coordinates, and `areafactor` finds the factor for any new letters. `averageover`, `balance` and `inertia` answer questions about plates and solids, and `gridsum` adds up boxes. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
 
 After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:surfaces-and-slopes) has new functions on every run. In the [Surfaces and slopes](/decks/surfaces-and-slopes) deck, you type your answers.
 
@@ -74,6 +74,27 @@ After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:
 | MV30 | Small steps against the gradient lead down |
 | MV31 | Each question about the best place has its way |
 
+### Unit 3: Double and triple integrals
+
+| Lesson | The new idea |
+|---|---|
+| MV32 | Many thin boxes fill the space under a surface |
+| MV33 | A volume is the sum of its slices |
+| MV34 | Over a rectangle, either order works |
+| MV35 | The borders inside can depend on the letter outside |
+| MV36 | The other order can make a hard integral easy |
+| MV37 | An average is the integral, divided by the area |
+| MV38 | In round regions, a small area is r dr dt |
+| MV39 | A curve around a point sweeps out triangles |
+| MV40 | Squaring the bell makes it round |
+| MV41 | The balance point is an average of places |
+| MV42 | Far from the axis counts with its square |
+| MV43 | A solid needs three integrals |
+| MV44 | Cans and cones like polar coordinates with a height |
+| MV45 | A ball is an onion |
+| MV46 | A determinant says how much an area grows |
+| MV47 | The shape picks the coordinates |
+
 ### Where to go from here
 
-The track is still growing. Next come double and triple integrals, then vector fields, and the theorems of Green, Stokes and Gauss.
+The track is still growing. Next come curves and vector fields, and then the theorems of Green, Stokes and Gauss.

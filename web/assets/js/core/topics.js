@@ -99,6 +99,11 @@ export const TOPICS = Object.freeze([
     about:
       'Level places and what they are, the best line, the closest point, the best value in a region and on a curve, Lagrange multipliers, and gradient descent.',
   },
+  {
+    id: 'double-and-triple-integrals',
+    title: 'Endless double and triple integrals',
+    about: 'Volumes from slices, regions with any border, both orders, averages and balance points, round coordinates, solids, and the Jacobian.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

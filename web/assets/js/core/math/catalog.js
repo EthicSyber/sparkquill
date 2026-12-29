@@ -1522,6 +1522,105 @@ export const TOOLS = [
     "most": 4
   },
   {
+    "name": "double",
+    "call": "double(expression, range, range)",
+    "topic": "Several variables",
+    "about": "The volume under a surface: two integrals, the inside one first. Its borders may use the other letter.",
+    "example": "double(x*y, (y, 0, x), (x, 0, 2))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "triple",
+    "call": "triple(expression, range, range, range)",
+    "topic": "Several variables",
+    "about": "Three integrals, one after the other, for a solid.",
+    "example": "triple(x, (z, 0, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "swaporder",
+    "call": "swaporder(expression, range, range)",
+    "topic": "Several variables",
+    "about": "A double integral with its letters in the other order.",
+    "example": "swaporder(e^(y^2), (y, x, 1), (x, 0, 1))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "inpolar",
+    "call": "inpolar(expression, range, range)",
+    "topic": "Several variables",
+    "about": "A double integral in polar coordinates: r is the distance, t the angle.",
+    "example": "inpolar(x^2 + y^2, (r, 0, 2), (t, 0, 2pi))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "incylinder",
+    "call": "incylinder(expression, range, range, range)",
+    "topic": "Several variables",
+    "about": "A triple integral in cylindrical coordinates, with z, r and t.",
+    "example": "incylinder(z, (z, 0, 4 - r^2), (r, 0, 2), (t, 0, 2pi))",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "insphere",
+    "call": "insphere(expression, range, range, range)",
+    "topic": "Several variables",
+    "about": "A triple integral in spherical coordinates: r is the distance, p the angle from the z-axis, t the one around it.",
+    "example": "insphere(1, (r, 0, 3), (p, 0, pi), (t, 0, 2pi))",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "areafactor",
+    "call": "areafactor(formula, formula, ...)",
+    "topic": "Several variables",
+    "about": "How many times larger small areas or volumes get in new coordinates.",
+    "example": "areafactor(r*cos(t), r*sin(t))",
+    "least": 2,
+    "most": 3
+  },
+  {
+    "name": "averageover",
+    "call": "averageover(expression, range, range, ...)",
+    "topic": "Several variables",
+    "about": "The average of a function over an area or a solid.",
+    "example": "averageover(x*y, (y, 0, 3), (x, 0, 2))",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "balance",
+    "call": "balance(density, range, range, ...)",
+    "topic": "Several variables",
+    "about": "The mass of a plate or a solid, and the point where it balances.",
+    "example": "balance(1, (y, 0, x), (x, 0, 3))",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "inertia",
+    "call": "inertia(density, range, range, ...)",
+    "topic": "Several variables",
+    "about": "How hard it is to turn a plate around the origin, or a solid around the z-axis.",
+    "example": "inertia(1, (r, 0, 2), (t, 0, 2pi))",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "gridsum",
+    "call": "gridsum(expression, range, range)",
+    "topic": "Several variables",
+    "about": "A volume from boxes. Each range also says how many parts it has.",
+    "example": "gridsum(x*y, (x, 0, 2, 2), (y, 0, 4, 2))",
+    "least": 3,
+    "most": 3
+  },
+  {
     "name": "det",
     "call": "det(matrix)",
     "topic": "Linear algebra",

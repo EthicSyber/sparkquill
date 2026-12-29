@@ -5088,6 +5088,434 @@
       }
     },
     {
+      "line": "double(x*y, (y, 0, x), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(x y, \\left(y, 0, x\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(x*y, y, 0, x)",
+            "tex": "\\int_{0}^{x} x y \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*y^2/2",
+            "tex": "\\frac{x y^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "x^3/2",
+            "tex": "\\frac{x^{3}}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(x^3/2, x, 0, 2)",
+            "tex": "\\int_{0}^{2} \\frac{x^{3}}{2} \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^4/8",
+            "tex": "\\frac{x^{4}}{8}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "2",
+            "tex": "2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "triple(x, (z, 0, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{triple}\\left(x, \\left(z, 0, 1 - x - y\\right), \\left(y, 0, 1 - x\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "1/24",
+        "tex": "\\frac{1}{24}",
+        "decimal": "0.04166666667",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for z. Treat x like a number.",
+            "text": "integrate(x, z, 0, -x - y + 1)",
+            "tex": "\\int_{0}^{-x - y + 1} x \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*z",
+            "tex": "x z"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "x*(-x - y + 1)",
+            "tex": "x \\left(-x - y + 1\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for y. Treat x like a number.",
+            "text": "integrate(x*(-x - y + 1), y, 0, 1 - x)",
+            "tex": "\\int_{0}^{1 - x} x \\left(-x - y + 1\\right) \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*(-x*y - y^2/2 + y)",
+            "tex": "x \\left(-x y - \\frac{y^{2}}{2} + y\\right)"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "x*(x - 1)^2/2",
+            "tex": "\\frac{x \\left(x - 1\\right)^{2}}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(x*(x - 1)^2/2, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\frac{x \\left(x - 1\\right)^{2}}{2} \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^4/8 - x^3/3 + x^2/4",
+            "tex": "\\frac{x^{4}}{8} - \\frac{x^{3}}{3} + \\frac{x^{2}}{4}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "1/24",
+            "tex": "\\frac{1}{24}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "swaporder(e^(y^2), (y, x, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(e^{y^{2}}, \\left(y, x, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "double(e^(y^2), (x, 0, y), (y, 0, 1))",
+        "tex": "\\text{double(e^(y^2), (x, 0, y), (y, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to 1, and y from x to 1."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed y from 0 to 1, x goes from 0 to y."
+          }
+        ],
+        "note": "The value is e/2 - 1/2."
+      }
+    },
+    {
+      "line": "inpolar(x^2 + y^2, (r, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(x^{2} + y^{2}, \\left(r, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "r^2",
+            "tex": "r^{2}"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "r^3",
+            "tex": "r^{3}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r^3, r, 0, 2)",
+            "tex": "\\int_{0}^{2} r^{3} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^4/4",
+            "tex": "\\frac{r^{4}}{4}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(4, t, 0, 2pi) = 8pi",
+            "tex": "\\int_{0}^{2 \\pi} 4 \\, dt = 8 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "incylinder(z, (z, 0, 4 - r^2), (r, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{incylinder}\\left(z, \\left(z, 0, 4 - r^{2}\\right), \\left(r, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "32pi/3",
+        "tex": "\\frac{32 \\pi}{3}",
+        "decimal": "33.51032164",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "A small piece has the volume r dz dr dt, so multiply by r.",
+            "text": "r*z",
+            "tex": "r z"
+          },
+          {
+            "say": "First the inside. Integrate for z. Treat r like a number.",
+            "text": "integrate(r*z, z, 0, 4 - r^2)",
+            "tex": "\\int_{0}^{4 - r^{2}} r z \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r*z^2/2",
+            "tex": "\\frac{r z^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "r*(4 - r^2)^2/2",
+            "tex": "\\frac{r \\left(4 - r^{2}\\right)^{2}}{2}"
+          },
+          {
+            "say": "Now the next one. Integrate for r.",
+            "text": "integrate(r*(4 - r^2)^2/2, r, 0, 2)",
+            "tex": "\\int_{0}^{2} \\frac{r \\left(4 - r^{2}\\right)^{2}}{2} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-(4 - r^2)^3/12",
+            "tex": "-\\frac{\\left(4 - r^{2}\\right)^{3}}{12}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "16/3",
+            "tex": "\\frac{16}{3}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(16/3, t, 0, 2pi) = 32pi/3",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{16}{3} \\, dt = \\frac{32 \\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "insphere(1, (r, 0, 3), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{insphere}\\left(1, \\left(r, 0, 3\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "36pi",
+        "tex": "36 \\pi",
+        "decimal": "113.0973355",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t)*sin(p), y = r*sin(p)*sin(t), z = r*cos(p)",
+            "tex": "x = r \\cos\\left(t\\right) \\sin\\left(p\\right),\\; y = r \\sin\\left(p\\right) \\sin\\left(t\\right),\\; z = r \\cos\\left(p\\right)"
+          },
+          {
+            "say": "A small piece has the volume r^2*sin(p) dr dp dt, so multiply by r^2*sin(p).",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for r. Treat p like a number.",
+            "text": "integrate(r^2*sin(p), r, 0, 3)",
+            "tex": "\\int_{0}^{3} r^{2} \\sin\\left(p\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^3*sin(p)/3",
+            "tex": "\\frac{r^{3} \\sin\\left(p\\right)}{3}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "9sin(p)",
+            "tex": "9 \\sin\\left(p\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for p.",
+            "text": "integrate(9sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} 9 \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-9cos(p)",
+            "tex": "-9 \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "18",
+            "tex": "18"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(18, t, 0, 2pi) = 36pi",
+            "tex": "\\int_{0}^{2 \\pi} 18 \\, dt = 36 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "areafactor(r*cos(t), r*sin(t))",
+      "result": {
+        "typed": "\\operatorname{areafactor}\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right)\\right)",
+        "text": "r",
+        "tex": "r",
+        "steps": [
+          {
+            "say": "All the slopes, with a column for each letter (r, t):",
+            "text": "[[cos(t), -r*sin(t)], [sin(t), r*cos(t)]]",
+            "tex": "\\begin{bmatrix}\\cos\\left(t\\right) & -r \\sin\\left(t\\right) \\\\ \\sin\\left(t\\right) & r \\cos\\left(t\\right)\\end{bmatrix}"
+          },
+          {
+            "say": "The determinant:",
+            "text": "r",
+            "tex": "r"
+          }
+        ],
+        "note": "A small area gets this many times larger. In an integral, multiply by its absolute value."
+      }
+    },
+    {
+      "line": "averageover(x*y, (y, 0, 3), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{averageover}\\left(x y, \\left(y, 0, 3\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "All the values together: integrate x*y. That gives 9."
+          },
+          {
+            "say": "The area of the region: integrate 1. That gives 6."
+          },
+          {
+            "say": "Divide by the area.",
+            "text": "3/2",
+            "tex": "\\frac{3}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "balance(1, (y, 0, x), (x, 0, 3))",
+      "result": {
+        "typed": "\\operatorname{balance}\\left(1, \\left(y, 0, x\\right), \\left(x, 0, 3\\right)\\right)",
+        "text": "(2, 1)",
+        "tex": "\\text{(2, 1)}",
+        "steps": [
+          {
+            "say": "The mass: integrate 1. That gives 9/2."
+          },
+          {
+            "say": "With x as an extra factor: integrate x. That gives 9."
+          },
+          {
+            "say": "With y as an extra factor: integrate y. That gives 9/2."
+          },
+          {
+            "say": "Divide each of them by the mass."
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "mass",
+              "9/2"
+            ],
+            [
+              "integral with x",
+              "9"
+            ],
+            [
+              "integral with y",
+              "9/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inertia(1, (r, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inertia}\\left(1, \\left(r, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "The square of the distance from the origin:",
+            "text": "r^2",
+            "tex": "r^{2}"
+          },
+          {
+            "say": "Times the density: integrate r^3. That gives 8pi."
+          },
+          {
+            "say": "The mass: integrate r. That gives 4pi."
+          }
+        ],
+        "note": "The mass is 4pi. A ring with this mass turns just as hard if its radius is sqrt(2)."
+      }
+    },
+    {
+      "line": "gridsum(x*y, (x, 0, 2, 2), (y, 0, 4, 2))",
+      "result": {
+        "typed": "\\operatorname{gridsum}\\left(x y, \\left(x, 0, 2, 2\\right), \\left(y, 0, 4, 2\\right)\\right)",
+        "text": "16",
+        "tex": "16",
+        "steps": [
+          {
+            "say": "2 times 2 parts make 4 boxes. Each one is 1 by 2, so its bottom has the area 2."
+          },
+          {
+            "say": "The heights in the middle of the boxes add up to 8."
+          },
+          {
+            "say": "Multiply by the area of the bottom.",
+            "text": "16",
+            "tex": "16"
+          }
+        ],
+        "note": "This is only close to the real volume. More boxes come closer.",
+        "table": {
+          "head": [
+            "x and y",
+            "1",
+            "3"
+          ],
+          "rows": [
+            [
+              "1/2",
+              "1/2",
+              "3/2"
+            ],
+            [
+              "3/2",
+              "3/2",
+              "9/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "det([[1, 2], [3, 4]])",
       "result": {
         "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
@@ -15813,6 +16241,1914 @@
         "error": "SQ_MATH_DOMAIN",
         "message": "The point needs numbers, not letters.",
         "hint": ""
+      }
+    },
+    {
+      "line": "double(x*y, (y, 0, x), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(x y, \\left(y, 0, x\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(x*y, y, 0, x)",
+            "tex": "\\int_{0}^{x} x y \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*y^2/2",
+            "tex": "\\frac{x y^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "x^3/2",
+            "tex": "\\frac{x^{3}}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(x^3/2, x, 0, 2)",
+            "tex": "\\int_{0}^{2} \\frac{x^{3}}{2} \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^4/8",
+            "tex": "\\frac{x^{4}}{8}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "2",
+            "tex": "2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "triple(x, (z, 0, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{triple}\\left(x, \\left(z, 0, 1 - x - y\\right), \\left(y, 0, 1 - x\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "1/24",
+        "tex": "\\frac{1}{24}",
+        "decimal": "0.04166666667",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for z. Treat x like a number.",
+            "text": "integrate(x, z, 0, -x - y + 1)",
+            "tex": "\\int_{0}^{-x - y + 1} x \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*z",
+            "tex": "x z"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "x*(-x - y + 1)",
+            "tex": "x \\left(-x - y + 1\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for y. Treat x like a number.",
+            "text": "integrate(x*(-x - y + 1), y, 0, 1 - x)",
+            "tex": "\\int_{0}^{1 - x} x \\left(-x - y + 1\\right) \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*(-x*y - y^2/2 + y)",
+            "tex": "x \\left(-x y - \\frac{y^{2}}{2} + y\\right)"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "x*(x - 1)^2/2",
+            "tex": "\\frac{x \\left(x - 1\\right)^{2}}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(x*(x - 1)^2/2, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\frac{x \\left(x - 1\\right)^{2}}{2} \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^4/8 - x^3/3 + x^2/4",
+            "tex": "\\frac{x^{4}}{8} - \\frac{x^{3}}{3} + \\frac{x^{2}}{4}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "1/24",
+            "tex": "\\frac{1}{24}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "swaporder(e^(y^2), (y, x, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(e^{y^{2}}, \\left(y, x, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "double(e^(y^2), (x, 0, y), (y, 0, 1))",
+        "tex": "\\text{double(e^(y^2), (x, 0, y), (y, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to 1, and y from x to 1."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed y from 0 to 1, x goes from 0 to y."
+          }
+        ],
+        "note": "The value is e/2 - 1/2."
+      }
+    },
+    {
+      "line": "inpolar(x^2 + y^2, (r, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(x^{2} + y^{2}, \\left(r, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "r^2",
+            "tex": "r^{2}"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "r^3",
+            "tex": "r^{3}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r^3, r, 0, 2)",
+            "tex": "\\int_{0}^{2} r^{3} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^4/4",
+            "tex": "\\frac{r^{4}}{4}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(4, t, 0, 2pi) = 8pi",
+            "tex": "\\int_{0}^{2 \\pi} 4 \\, dt = 8 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "incylinder(z, (z, 0, 4 - r^2), (r, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{incylinder}\\left(z, \\left(z, 0, 4 - r^{2}\\right), \\left(r, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "32pi/3",
+        "tex": "\\frac{32 \\pi}{3}",
+        "decimal": "33.51032164",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "A small piece has the volume r dz dr dt, so multiply by r.",
+            "text": "r*z",
+            "tex": "r z"
+          },
+          {
+            "say": "First the inside. Integrate for z. Treat r like a number.",
+            "text": "integrate(r*z, z, 0, 4 - r^2)",
+            "tex": "\\int_{0}^{4 - r^{2}} r z \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r*z^2/2",
+            "tex": "\\frac{r z^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "r*(4 - r^2)^2/2",
+            "tex": "\\frac{r \\left(4 - r^{2}\\right)^{2}}{2}"
+          },
+          {
+            "say": "Now the next one. Integrate for r.",
+            "text": "integrate(r*(4 - r^2)^2/2, r, 0, 2)",
+            "tex": "\\int_{0}^{2} \\frac{r \\left(4 - r^{2}\\right)^{2}}{2} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-(4 - r^2)^3/12",
+            "tex": "-\\frac{\\left(4 - r^{2}\\right)^{3}}{12}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "16/3",
+            "tex": "\\frac{16}{3}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(16/3, t, 0, 2pi) = 32pi/3",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{16}{3} \\, dt = \\frac{32 \\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "insphere(1, (r, 0, 3), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{insphere}\\left(1, \\left(r, 0, 3\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "36pi",
+        "tex": "36 \\pi",
+        "decimal": "113.0973355",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t)*sin(p), y = r*sin(p)*sin(t), z = r*cos(p)",
+            "tex": "x = r \\cos\\left(t\\right) \\sin\\left(p\\right),\\; y = r \\sin\\left(p\\right) \\sin\\left(t\\right),\\; z = r \\cos\\left(p\\right)"
+          },
+          {
+            "say": "A small piece has the volume r^2*sin(p) dr dp dt, so multiply by r^2*sin(p).",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for r. Treat p like a number.",
+            "text": "integrate(r^2*sin(p), r, 0, 3)",
+            "tex": "\\int_{0}^{3} r^{2} \\sin\\left(p\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^3*sin(p)/3",
+            "tex": "\\frac{r^{3} \\sin\\left(p\\right)}{3}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "9sin(p)",
+            "tex": "9 \\sin\\left(p\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for p.",
+            "text": "integrate(9sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} 9 \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-9cos(p)",
+            "tex": "-9 \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "18",
+            "tex": "18"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(18, t, 0, 2pi) = 36pi",
+            "tex": "\\int_{0}^{2 \\pi} 18 \\, dt = 36 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "areafactor(r*cos(t), r*sin(t))",
+      "result": {
+        "typed": "\\operatorname{areafactor}\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right)\\right)",
+        "text": "r",
+        "tex": "r",
+        "steps": [
+          {
+            "say": "All the slopes, with a column for each letter (r, t):",
+            "text": "[[cos(t), -r*sin(t)], [sin(t), r*cos(t)]]",
+            "tex": "\\begin{bmatrix}\\cos\\left(t\\right) & -r \\sin\\left(t\\right) \\\\ \\sin\\left(t\\right) & r \\cos\\left(t\\right)\\end{bmatrix}"
+          },
+          {
+            "say": "The determinant:",
+            "text": "r",
+            "tex": "r"
+          }
+        ],
+        "note": "A small area gets this many times larger. In an integral, multiply by its absolute value."
+      }
+    },
+    {
+      "line": "areafactor(r*sin(p)*cos(t), r*sin(p)*sin(t), r*cos(p))",
+      "result": {
+        "typed": "\\operatorname{areafactor}\\left(r \\sin\\left(p\\right) \\cos\\left(t\\right), r \\sin\\left(p\\right) \\sin\\left(t\\right), r \\cos\\left(p\\right)\\right)",
+        "text": "-r^2*sin(p)",
+        "tex": "-r^{2} \\sin\\left(p\\right)",
+        "steps": [
+          {
+            "say": "All the slopes, with a column for each letter (p, r, t):",
+            "text": "[[r*cos(p)*cos(t), cos(t)*sin(p), -r*sin(p)*sin(t)], [r*cos(p)*sin(t), sin(p)*sin(t), r*cos(t)*sin(p)], [-r*sin(p), cos(p), 0]]",
+            "tex": "\\begin{bmatrix}r \\cos\\left(p\\right) \\cos\\left(t\\right) & \\cos\\left(t\\right) \\sin\\left(p\\right) & -r \\sin\\left(p\\right) \\sin\\left(t\\right) \\\\ r \\cos\\left(p\\right) \\sin\\left(t\\right) & \\sin\\left(p\\right) \\sin\\left(t\\right) & r \\cos\\left(t\\right) \\sin\\left(p\\right) \\\\ -r \\sin\\left(p\\right) & \\cos\\left(p\\right) & 0\\end{bmatrix}"
+          },
+          {
+            "say": "The determinant:",
+            "text": "-r^2*sin(p)",
+            "tex": "-r^{2} \\sin\\left(p\\right)"
+          }
+        ],
+        "note": "A small volume gets this many times larger. In an integral, multiply by its absolute value."
+      }
+    },
+    {
+      "line": "averageover(x*y, (y, 0, 3), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{averageover}\\left(x y, \\left(y, 0, 3\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "All the values together: integrate x*y. That gives 9."
+          },
+          {
+            "say": "The area of the region: integrate 1. That gives 6."
+          },
+          {
+            "say": "Divide by the area.",
+            "text": "3/2",
+            "tex": "\\frac{3}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "balance(1, (y, 0, x), (x, 0, 3))",
+      "result": {
+        "typed": "\\operatorname{balance}\\left(1, \\left(y, 0, x\\right), \\left(x, 0, 3\\right)\\right)",
+        "text": "(2, 1)",
+        "tex": "\\text{(2, 1)}",
+        "steps": [
+          {
+            "say": "The mass: integrate 1. That gives 9/2."
+          },
+          {
+            "say": "With x as an extra factor: integrate x. That gives 9."
+          },
+          {
+            "say": "With y as an extra factor: integrate y. That gives 9/2."
+          },
+          {
+            "say": "Divide each of them by the mass."
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "mass",
+              "9/2"
+            ],
+            [
+              "integral with x",
+              "9"
+            ],
+            [
+              "integral with y",
+              "9/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "balance(1, (r, 0, 2), (t, 0, pi))",
+      "result": {
+        "typed": "\\operatorname{balance}\\left(1, \\left(r, 0, 2\\right), \\left(t, 0, \\pi\\right)\\right)",
+        "text": "(0, 8/(3pi))",
+        "tex": "\\text{(0, 8/(3pi))}",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "The mass: integrate r. That gives 2pi."
+          },
+          {
+            "say": "With x as an extra factor: integrate r^2*cos(t). That gives 0."
+          },
+          {
+            "say": "With y as an extra factor: integrate r^2*sin(t). That gives 16/3."
+          },
+          {
+            "say": "Divide each of them by the mass."
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "mass",
+              "2pi"
+            ],
+            [
+              "integral with x",
+              "0"
+            ],
+            [
+              "integral with y",
+              "16/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "balance(1, (r, 0, 1), (p, 0, pi/2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{balance}\\left(1, \\left(r, 0, 1\\right), \\left(p, 0, \\frac{\\pi}{2}\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "(0, 0, 3/8)",
+        "tex": "\\text{(0, 0, 3/8)}",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "The mass: integrate r^2*sin(p). That gives 2pi/3."
+          },
+          {
+            "say": "With x as an extra factor: integrate r^3*cos(t)*sin(p)^2. That gives 0."
+          },
+          {
+            "say": "With y as an extra factor: integrate r^3*sin(p)^2*sin(t). That gives 0."
+          },
+          {
+            "say": "With z as an extra factor: integrate r^3*cos(p)*sin(p). That gives pi/4."
+          },
+          {
+            "say": "Divide each of them by the mass."
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "mass",
+              "2pi/3"
+            ],
+            [
+              "integral with x",
+              "0"
+            ],
+            [
+              "integral with y",
+              "0"
+            ],
+            [
+              "integral with z",
+              "pi/4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inertia(1, (r, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inertia}\\left(1, \\left(r, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "The square of the distance from the origin:",
+            "text": "r^2",
+            "tex": "r^{2}"
+          },
+          {
+            "say": "Times the density: integrate r^3. That gives 8pi."
+          },
+          {
+            "say": "The mass: integrate r. That gives 4pi."
+          }
+        ],
+        "note": "The mass is 4pi. A ring with this mass turns just as hard if its radius is sqrt(2)."
+      }
+    },
+    {
+      "line": "inertia(1, (r, 0, a), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inertia}\\left(1, \\left(r, 0, a\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "8pi*a^5/15",
+        "tex": "\\frac{8 \\pi a^{5}}{15}",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "The square of the distance from the z-axis:",
+            "text": "r^2*sin(p)^2",
+            "tex": "r^{2} \\sin^{2}\\left(p\\right)"
+          },
+          {
+            "say": "Times the density: integrate r^4*sin(p)^3. That gives 8pi*a^5/15."
+          },
+          {
+            "say": "The mass: integrate r^2*sin(p). That gives 4pi*a^3/3."
+          }
+        ]
+      }
+    },
+    {
+      "line": "gridsum(x*y, (x, 0, 2, 2), (y, 0, 4, 2))",
+      "result": {
+        "typed": "\\operatorname{gridsum}\\left(x y, \\left(x, 0, 2, 2\\right), \\left(y, 0, 4, 2\\right)\\right)",
+        "text": "16",
+        "tex": "16",
+        "steps": [
+          {
+            "say": "2 times 2 parts make 4 boxes. Each one is 1 by 2, so its bottom has the area 2."
+          },
+          {
+            "say": "The heights in the middle of the boxes add up to 8."
+          },
+          {
+            "say": "Multiply by the area of the bottom.",
+            "text": "16",
+            "tex": "16"
+          }
+        ],
+        "note": "This is only close to the real volume. More boxes come closer.",
+        "table": {
+          "head": [
+            "x and y",
+            "1",
+            "3"
+          ],
+          "rows": [
+            [
+              "1/2",
+              "1/2",
+              "3/2"
+            ],
+            [
+              "3/2",
+              "3/2",
+              "9/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gridsum(x^2+y^2, (x, 0, 1, 20), (y, 0, 1, 20))",
+      "result": {
+        "typed": "\\operatorname{gridsum}\\left(x^{2} + y^{2}, \\left(x, 0, 1, 20\\right), \\left(y, 0, 1, 20\\right)\\right)",
+        "text": "0.66625",
+        "tex": "0.66625",
+        "steps": [
+          {
+            "say": "20 times 20 parts make 400 boxes. Each one is 1/20 by 1/20, so its bottom has the area 1/400."
+          },
+          {
+            "say": "Add the heights in the middle of all the boxes, and multiply by the area."
+          }
+        ],
+        "note": "This is a decimal, and only close to the real volume."
+      }
+    },
+    {
+      "line": "double(e^(y^2), (y, x, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(e^{y^{2}}, \\left(y, x, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "0.8591409142",
+        "tex": "0.8591409142",
+        "steps": [
+          {
+            "say": "First the inside. SparkQuill finds no antiderivative for y, so it adds up very many small parts.",
+            "text": "integrate(e^(y^2), y, x, 1)",
+            "tex": "\\int_{x}^{1} e^{y^{2}} \\, dy"
+          }
+        ],
+        "note": "This is a decimal. In another order, there may be an exact value. Try swaporder."
+      }
+    },
+    {
+      "line": "double(x*e^(x*y), (x, 0, 1), (y, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(x e^{x y}, \\left(x, 0, 1\\right), \\left(y, 0, 1\\right)\\right)",
+        "text": "e - 2",
+        "tex": "e - 2",
+        "decimal": "0.7182818285",
+        "steps": [
+          {
+            "say": "In this order, there is no antiderivative. All the borders are numbers, so the other order gives the same."
+          },
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(x*e^(x*y), y, 0, 1)",
+            "tex": "\\int_{0}^{1} x e^{x y} \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "e^(x*y)",
+            "tex": "e^{x y}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "e^x - 1",
+            "tex": "e^{x} - 1"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(e^x - 1, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(e^{x} - 1\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "e^x - x",
+            "tex": "e^{x} - x"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "e - 2",
+            "tex": "e - 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(sin(x)/x, (y, 0, x), (x, 0, pi))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(\\frac{\\sin\\left(x\\right)}{x}, \\left(y, 0, x\\right), \\left(x, 0, \\pi\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(sin(x)/x, y, 0, x)",
+            "tex": "\\int_{0}^{x} \\frac{\\sin\\left(x\\right)}{x} \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "y*sin(x)/x",
+            "tex": "\\frac{y \\sin\\left(x\\right)}{x}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "sin(x)",
+            "tex": "\\sin\\left(x\\right)"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(sin(x), x, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} \\sin\\left(x\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-cos(x)",
+            "tex": "-\\cos\\left(x\\right)"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "2",
+            "tex": "2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inpolar(e^(-x^2-y^2), (r, 0, inf), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(e^{-x^{2} - y^{2}}, \\left(r, 0, \\infty\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "pi",
+        "tex": "\\pi",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "1/e^(r^2)",
+            "tex": "\\frac{1}{e^{r^{2}}}"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "r/e^(r^2)",
+            "tex": "\\frac{r}{e^{r^{2}}}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r/e^(r^2), r, 0, inf)",
+            "tex": "\\int_{0}^{\\infty} \\frac{r}{e^{r^{2}}} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-1/(2e^(r^2))",
+            "tex": "-\\frac{1}{2e^{r^{2}}}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1/2, t, 0, 2pi) = pi",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{1}{2} \\, dt = \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inpolar(sqrt(4 - x^2 - y^2), (r, 0, 2cos(t)), (t, -pi/2, pi/2))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(\\sqrt{4 - x^{2} - y^{2}}, \\left(r, 0, 2 \\cos\\left(t\\right)\\right), \\left(t, -\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)\\right)",
+        "text": "8pi/3 - 32/9",
+        "tex": "\\frac{8 \\pi}{3} - \\frac{32}{9}",
+        "decimal": "4.822024854",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "sqrt(4 - r^2)",
+            "tex": "\\sqrt{4 - r^{2}}"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "r*sqrt(4 - r^2)",
+            "tex": "r \\sqrt{4 - r^{2}}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r*sqrt(4 - r^2), r, 0, 2cos(t))",
+            "tex": "\\int_{0}^{2 \\cos\\left(t\\right)} r \\sqrt{4 - r^{2}} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-(4 - r^2)^(3/2)/3",
+            "tex": "-\\frac{\\left(4 - r^{2}\\right)^{\\frac{3}{2}}}{3}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "8/3 - 8abs(sin(t))^3/3",
+            "tex": "\\frac{8}{3} - \\frac{8 \\left|\\sin\\left(t\\right)\\right|^{3}}{3}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(8/3 - 8abs(sin(t))^3/3, t, -pi/2, pi/2) = 8pi/3 - 32/9",
+            "tex": "\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\left(\\frac{8}{3} - \\frac{8 \\left|\\sin\\left(t\\right)\\right|^{3}}{3}\\right) \\, dt = \\frac{8 \\pi}{3} - \\frac{32}{9}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inpolar(1, (r, 0, 2cos(3t)), (t, -pi/6, pi/6))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(1, \\left(r, 0, 2 \\cos\\left(3t\\right)\\right), \\left(t, -\\frac{\\pi}{6}, \\frac{\\pi}{6}\\right)\\right)",
+        "text": "pi/3",
+        "tex": "\\frac{\\pi}{3}",
+        "decimal": "1.047197551",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r, r, 0, 2cos(3t))",
+            "tex": "\\int_{0}^{2 \\cos\\left(3t\\right)} r \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^2/2",
+            "tex": "\\frac{r^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "2cos(3t)^2",
+            "tex": "2 \\cos^{2}\\left(3t\\right)"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(2cos(3t)^2, t, -pi/6, pi/6)",
+            "tex": "\\int_{-\\frac{\\pi}{6}}^{\\frac{\\pi}{6}} 2 \\cos^{2}\\left(3t\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t + sin(6t)/6",
+            "tex": "t + \\frac{\\sin\\left(6t\\right)}{6}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "pi/3",
+            "tex": "\\frac{\\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "swaporder(x*y, (y, x^2, x), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(x y, \\left(y, x^{2}, x\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "double(x*y, (x, y, sqrt(y)), (y, 0, 1))",
+        "tex": "\\text{double(x*y, (x, y, sqrt(y)), (y, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to 1, and y from x^2 to x."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed y from 0 to 1, x goes from y to sqrt(y)."
+          }
+        ],
+        "note": "The value is 1/24."
+      }
+    },
+    {
+      "line": "swaporder(x, (y, 0, 4 - x^2), (x, -1, 2))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(x, \\left(y, 0, 4 - x^{2}\\right), \\left(x, -1, 2\\right)\\right)",
+        "text": "double(x, (x, -1, sqrt(4 - y)), (y, 0, 3)) + double(x, (x, -sqrt(4 - y), sqrt(4 - y)), (y, 3, 4))",
+        "tex": "\\text{double(x, (x, -1, sqrt(4 - y)), (y, 0, 3)) + double(x, (x, -sqrt(4 - y), sqrt(4 - y)), (y, 3, 4))}",
+        "steps": [
+          {
+            "say": "The region: x goes from -1 to 2, and y from 0 to 4 - x^2."
+          },
+          {
+            "say": "Now y comes first. The region has to be cut, and it goes from 0 to 3 and from 3 to 4."
+          },
+          {
+            "say": "For a fixed y from 0 to 3, x goes from -1 to sqrt(4 - y)."
+          },
+          {
+            "say": "For a fixed y from 3 to 4, x goes from -sqrt(4 - y) to sqrt(4 - y)."
+          }
+        ],
+        "note": "The value is 9/4."
+      }
+    },
+    {
+      "line": "swaporder(x, (y, 0, sin(x)), (x, 0, pi/2))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(x, \\left(y, 0, \\sin\\left(x\\right)\\right), \\left(x, 0, \\frac{\\pi}{2}\\right)\\right)",
+        "text": "double(x, (x, asin(y), pi/2), (y, 0, 1))",
+        "tex": "\\text{double(x, (x, asin(y), pi/2), (y, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to pi/2, and y from 0 to sin(x)."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed y from 0 to 1, x goes from asin(y) to pi/2."
+          }
+        ],
+        "note": "The value is 1."
+      }
+    },
+    {
+      "line": "swaporder(x, (y, 0, sin(x)), (x, 0, pi))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(x, \\left(y, 0, \\sin\\left(x\\right)\\right), \\left(x, 0, \\pi\\right)\\right)",
+        "text": "double(x, (x, asin(y), pi - asin(y)), (y, 0, 1))",
+        "tex": "\\text{double(x, (x, asin(y), pi - asin(y)), (y, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to pi, and y from 0 to sin(x)."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed y from 0 to 1, x goes from asin(y) to pi - asin(y)."
+          }
+        ],
+        "note": "The value is pi."
+      }
+    },
+    {
+      "line": "swaporder(e^(-y), (y, x, inf), (x, 0, inf))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(e^{-y}, \\left(y, x, \\infty\\right), \\left(x, 0, \\infty\\right)\\right)",
+        "text": "double(1/e^y, (x, 0, y), (y, 0, inf))",
+        "tex": "\\text{double(1/e^y, (x, 0, y), (y, 0, inf))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to inf, and y from x to inf."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to inf."
+          },
+          {
+            "say": "For a fixed y from 0 to inf, x goes from 0 to y."
+          }
+        ],
+        "note": "The value is 1."
+      }
+    },
+    {
+      "line": "double(1/(x+y)^2, (y, 1, 2), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(\\frac{1}{\\left(x + y\\right)^{2}}, \\left(y, 1, 2\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "ln(4/3)",
+        "tex": "\\ln\\left(\\frac{4}{3}\\right)",
+        "decimal": "0.2876820725",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(1/(x + y)^2, y, 1, 2)",
+            "tex": "\\int_{1}^{2} \\frac{1}{\\left(x + y\\right)^{2}} \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-1/(x + y)",
+            "tex": "-\\frac{1}{x + y}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "1/(x^2 + 3x + 2)",
+            "tex": "\\frac{1}{x^{2} + 3x + 2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(1/(x^2 + 3x + 2), x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\frac{1}{x^{2} + 3x + 2} \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "ln(abs(x + 1)/abs(x + 2))",
+            "tex": "\\ln\\left(\\frac{\\left|x + 1\\right|}{\\left|x + 2\\right|}\\right)"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "ln(4/3)",
+            "tex": "\\ln\\left(\\frac{4}{3}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(1/(x+y)^2, (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This integral does not settle on a value: it grows without end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "double(1/(x-y), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This integral does not exist: the function has no value somewhere in the region, or it grows without end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "double(1, (y, -sqrt(1-x^2), sqrt(1-x^2)), (x, -1, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(1, \\left(y, -\\sqrt{1 - x^{2}}, \\sqrt{1 - x^{2}}\\right), \\left(x, -1, 1\\right)\\right)",
+        "text": "pi",
+        "tex": "\\pi",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(1, y, -sqrt(1 - x^2), sqrt(1 - x^2)) = 2sqrt(1 - x^2)",
+            "tex": "\\int_{-\\sqrt{1 - x^{2}}}^{\\sqrt{1 - x^{2}}} 1 \\, dy = 2 \\sqrt{1 - x^{2}}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(2sqrt(1 - x^2), x, -1, 1)",
+            "tex": "\\int_{-1}^{1} 2 \\sqrt{1 - x^{2}} \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*sqrt(1 - x^2) + asin(x)",
+            "tex": "x \\sqrt{1 - x^{2}} + \\sin^{-1}\\left(x\\right)"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "pi",
+            "tex": "\\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(x^2+y^2, (y, -sqrt(4-x^2), sqrt(4-x^2)), (x, -2, 2))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(x^{2} + y^{2}, \\left(y, -\\sqrt{4 - x^{2}}, \\sqrt{4 - x^{2}}\\right), \\left(x, -2, 2\\right)\\right)",
+        "text": "8pi",
+        "tex": "8 \\pi",
+        "decimal": "25.13274123",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(x^2 + y^2, y, -sqrt(4 - x^2), sqrt(4 - x^2))",
+            "tex": "\\int_{-\\sqrt{4 - x^{2}}}^{\\sqrt{4 - x^{2}}} \\left(x^{2} + y^{2}\\right) \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^2*y + y^3/3",
+            "tex": "x^{2}y + \\frac{y^{3}}{3}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "2x^2*sqrt(4 - x^2) + 2(4 - x^2)^(3/2)/3",
+            "tex": "2x^{2} \\sqrt{4 - x^{2}} + \\frac{2 \\left(4 - x^{2}\\right)^{\\frac{3}{2}}}{3}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(2x^2*sqrt(4 - x^2) + 2(4 - x^2)^(3/2)/3, x, -2, 2)",
+            "tex": "\\int_{-2}^{2} \\left(2x^{2} \\sqrt{4 - x^{2}} + \\frac{2 \\left(4 - x^{2}\\right)^{\\frac{3}{2}}}{3}\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^3*sqrt(4 - x^2)/3 + 2x*sqrt(4 - x^2)/3 + 8asin(x/2)",
+            "tex": "\\frac{x^{3} \\sqrt{4 - x^{2}}}{3} + \\frac{2x \\sqrt{4 - x^{2}}}{3} + 8 \\sin^{-1}\\left(\\frac{x}{2}\\right)"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "8pi",
+            "tex": "8 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(cos(x^2+y^2), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(\\cos\\left(x^{2} + y^{2}\\right), \\left(y, 0, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "0.7218976779",
+        "tex": "0.7218976779",
+        "steps": [
+          {
+            "say": "First the inside. SparkQuill finds no antiderivative for y, so it adds up very many small parts.",
+            "text": "integrate(cos(x^2 + y^2), y, 0, 1)",
+            "tex": "\\int_{0}^{1} \\cos\\left(x^{2} + y^{2}\\right) \\, dy"
+          }
+        ],
+        "note": "This is a decimal. In another order, there may be an exact value. Try swaporder."
+      }
+    },
+    {
+      "line": "triple(x*y*z, (z, 0, 1), (y, 0, 2), (x, 0, 3))",
+      "result": {
+        "typed": "\\operatorname{triple}\\left(x y z, \\left(z, 0, 1\\right), \\left(y, 0, 2\\right), \\left(x, 0, 3\\right)\\right)",
+        "text": "9/2",
+        "tex": "\\frac{9}{2}",
+        "decimal": "4.5",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for z. Treat x and y like numbers.",
+            "text": "integrate(x*y*z, z, 0, 1)",
+            "tex": "\\int_{0}^{1} x y z \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*y*z^2/2",
+            "tex": "\\frac{x y z^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "x*y/2",
+            "tex": "\\frac{x y}{2}"
+          },
+          {
+            "say": "Now the next one. Integrate for y. Treat x like a number.",
+            "text": "integrate(x*y/2, y, 0, 2)",
+            "tex": "\\int_{0}^{2} \\frac{x y}{2} \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*y^2/4",
+            "tex": "\\frac{x y^{2}}{4}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(x, x, 0, 3)",
+            "tex": "\\int_{0}^{3} x \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^2/2",
+            "tex": "\\frac{x^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "9/2",
+            "tex": "\\frac{9}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(abs(x-y), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(\\left|x - y\\right|, \\left(y, 0, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "1/3",
+        "tex": "\\frac{1}{3}",
+        "decimal": "0.3333333333",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(abs(x - y), y, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left|x - y\\right| \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-(x - y)*abs(x - y)/2",
+            "tex": "-\\frac{\\left(x - y\\right) \\left|x - y\\right|}{2}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "x^2 - x + 1/2",
+            "tex": "x^{2} - x + \\frac{1}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(x^2 - x + 1/2, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(x^{2} - x + \\frac{1}{2}\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^3/3 - x^2/2 + x/2",
+            "tex": "\\frac{x^{3}}{3} - \\frac{x^{2}}{2} + \\frac{x}{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "1/3",
+            "tex": "\\frac{1}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(x*y, (y, 0, a), (x, 0, b))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(x y, \\left(y, 0, a\\right), \\left(x, 0, b\\right)\\right)",
+        "text": "a^2*b^2/4",
+        "tex": "\\frac{a^{2}b^{2}}{4}",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(x*y, y, 0, a)",
+            "tex": "\\int_{0}^{a} x y \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*y^2/2",
+            "tex": "\\frac{x y^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "a^2*x/2",
+            "tex": "\\frac{a^{2}x}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x. Treat a like a number.",
+            "text": "integrate(a^2*x/2, x, 0, b)",
+            "tex": "\\int_{0}^{b} \\frac{a^{2}x}{2} \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "a^2*x^2/4",
+            "tex": "\\frac{a^{2}x^{2}}{4}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "a^2*b^2/4",
+            "tex": "\\frac{a^{2}b^{2}}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(x, (y, x, 0), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(x, \\left(y, x, 0\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "-1/3",
+        "tex": "-\\frac{1}{3}",
+        "decimal": "-0.3333333333",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(x, y, x, 0)",
+            "tex": "\\int_{x}^{0} x \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*y",
+            "tex": "x y"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "-x^2",
+            "tex": "-x^{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(-x^2, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(-x^{2}\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-x^3/3",
+            "tex": "-\\frac{x^{3}}{3}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "-1/3",
+            "tex": "-\\frac{1}{3}"
+          }
+        ],
+        "note": "In a part of the region, the lower border of y is above the upper one. This part counts with a minus."
+      }
+    },
+    {
+      "line": "averageover(sqrt(x^2+y^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{averageover}\\left(\\sqrt{x^{2} + y^{2}}, \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2/3",
+        "tex": "\\frac{2}{3}",
+        "decimal": "0.6666666667",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "All the values together: integrate r^2. That gives 2pi/3."
+          },
+          {
+            "say": "The area of the region: integrate r. That gives pi."
+          },
+          {
+            "say": "Divide by the area.",
+            "text": "2/3",
+            "tex": "\\frac{2}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "averageover(sqrt(x^2+y^2+z^2), (r, 0, 1), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{averageover}\\left(\\sqrt{x^{2} + y^{2} + z^{2}}, \\left(r, 0, 1\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "3/4",
+        "tex": "\\frac{3}{4}",
+        "decimal": "0.75",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "All the values together: integrate r^3*sin(p). That gives pi."
+          },
+          {
+            "say": "The volume of the region: integrate r^2*sin(p). That gives 4pi/3."
+          },
+          {
+            "say": "Divide by the volume.",
+            "text": "3/4",
+            "tex": "\\frac{3}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "insphere(z, (r, 0, 2), (p, 0, pi/4), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{insphere}\\left(z, \\left(r, 0, 2\\right), \\left(p, 0, \\frac{\\pi}{4}\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t)*sin(p), y = r*sin(p)*sin(t), z = r*cos(p)",
+            "tex": "x = r \\cos\\left(t\\right) \\sin\\left(p\\right),\\; y = r \\sin\\left(p\\right) \\sin\\left(t\\right),\\; z = r \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "r*cos(p)",
+            "tex": "r \\cos\\left(p\\right)"
+          },
+          {
+            "say": "A small piece has the volume r^2*sin(p) dr dp dt, so multiply by r^2*sin(p).",
+            "text": "r^3*cos(p)*sin(p)",
+            "tex": "r^{3} \\cos\\left(p\\right) \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for r. Treat p like a number.",
+            "text": "integrate(r^3*cos(p)*sin(p), r, 0, 2)",
+            "tex": "\\int_{0}^{2} r^{3} \\cos\\left(p\\right) \\sin\\left(p\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^4*cos(p)*sin(p)/4",
+            "tex": "\\frac{r^{4} \\cos\\left(p\\right) \\sin\\left(p\\right)}{4}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "4cos(p)*sin(p)",
+            "tex": "4 \\cos\\left(p\\right) \\sin\\left(p\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for p.",
+            "text": "integrate(4cos(p)*sin(p), p, 0, pi/4)",
+            "tex": "\\int_{0}^{\\frac{\\pi}{4}} 4 \\cos\\left(p\\right) \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2sin(p)^2",
+            "tex": "2 \\sin^{2}\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "insphere(1, (r, 0, 1), (p, 0, pi/3), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{insphere}\\left(1, \\left(r, 0, 1\\right), \\left(p, 0, \\frac{\\pi}{3}\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "pi/3",
+        "tex": "\\frac{\\pi}{3}",
+        "decimal": "1.047197551",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t)*sin(p), y = r*sin(p)*sin(t), z = r*cos(p)",
+            "tex": "x = r \\cos\\left(t\\right) \\sin\\left(p\\right),\\; y = r \\sin\\left(p\\right) \\sin\\left(t\\right),\\; z = r \\cos\\left(p\\right)"
+          },
+          {
+            "say": "A small piece has the volume r^2*sin(p) dr dp dt, so multiply by r^2*sin(p).",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for r. Treat p like a number.",
+            "text": "integrate(r^2*sin(p), r, 0, 1)",
+            "tex": "\\int_{0}^{1} r^{2} \\sin\\left(p\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^3*sin(p)/3",
+            "tex": "\\frac{r^{3} \\sin\\left(p\\right)}{3}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "sin(p)/3",
+            "tex": "\\frac{\\sin\\left(p\\right)}{3}"
+          },
+          {
+            "say": "Now the next one. Integrate for p.",
+            "text": "integrate(sin(p)/3, p, 0, pi/3)",
+            "tex": "\\int_{0}^{\\frac{\\pi}{3}} \\frac{\\sin\\left(p\\right)}{3} \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-cos(p)/3",
+            "tex": "-\\frac{\\cos\\left(p\\right)}{3}"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "1/6",
+            "tex": "\\frac{1}{6}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1/6, t, 0, 2pi) = pi/3",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{1}{6} \\, dt = \\frac{\\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "incylinder(x^2, (z, r, 1), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{incylinder}\\left(x^{2}, \\left(z, r, 1\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "pi/20",
+        "tex": "\\frac{\\pi}{20}",
+        "decimal": "0.1570796327",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "r^2*cos(t)^2",
+            "tex": "r^{2} \\cos^{2}\\left(t\\right)"
+          },
+          {
+            "say": "A small piece has the volume r dz dr dt, so multiply by r.",
+            "text": "r^3*cos(t)^2",
+            "tex": "r^{3} \\cos^{2}\\left(t\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for z. Treat r and t like numbers.",
+            "text": "integrate(r^3*cos(t)^2, z, r, 1)",
+            "tex": "\\int_{r}^{1} r^{3} \\cos^{2}\\left(t\\right) \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^3*z*cos(t)^2",
+            "tex": "r^{3}z \\cos^{2}\\left(t\\right)"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "r^3*cos(t)^2 - r^4*cos(t)^2",
+            "tex": "r^{3} \\cos^{2}\\left(t\\right) - r^{4} \\cos^{2}\\left(t\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for r. Treat t like a number.",
+            "text": "integrate(r^3*cos(t)^2 - r^4*cos(t)^2, r, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(r^{3} \\cos^{2}\\left(t\\right) - r^{4} \\cos^{2}\\left(t\\right)\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^4*cos(t)^2/4 - r^5*cos(t)^2/5",
+            "tex": "\\frac{r^{4} \\cos^{2}\\left(t\\right)}{4} - \\frac{r^{5} \\cos^{2}\\left(t\\right)}{5}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "cos(t)^2/20",
+            "tex": "\\frac{\\cos^{2}\\left(t\\right)}{20}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(cos(t)^2/20, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{\\cos^{2}\\left(t\\right)}{20} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t/40 + sin(2t)/80",
+            "tex": "\\frac{t}{40} + \\frac{\\sin\\left(2t\\right)}{80}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "pi/20",
+            "tex": "\\frac{\\pi}{20}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "double(1, (y, x, 1), (y, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Every range needs a letter of its own.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "inpolar(1, (r, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a range for r, the distance, and one for t, the angle.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "double(1/(x-2y), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This integral does not exist: the function has no value somewhere in the region, or it grows without end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "double(1/sqrt(x+y), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{double}\\left(\\frac{1}{\\sqrt{x + y}}, \\left(y, 0, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "8sqrt(2)/3 - 8/3",
+        "tex": "\\frac{8 \\sqrt{2}}{3} - \\frac{8}{3}",
+        "decimal": "1.1045695",
+        "steps": [
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(1/sqrt(x + y), y, 0, 1)",
+            "tex": "\\int_{0}^{1} \\frac{1}{\\sqrt{x + y}} \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2sqrt(x + y)",
+            "tex": "2 \\sqrt{x + y}"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "2sqrt(x + 1) - 2sqrt(x)",
+            "tex": "2 \\sqrt{x + 1} - 2 \\sqrt{x}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(2sqrt(x + 1) - 2sqrt(x), x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(2 \\sqrt{x + 1} - 2 \\sqrt{x}\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "4((x + 1)^(3/2) - x*sqrt(x))/3",
+            "tex": "\\frac{4 \\left(\\left(x + 1\\right)^{\\frac{3}{2}} - x \\sqrt{x}\\right)}{3}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "8sqrt(2)/3 - 8/3",
+            "tex": "\\frac{8 \\sqrt{2}}{3} - \\frac{8}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inpolar(1, (r, 0, 2cos(3t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(1, \\left(r, 0, 2 \\cos\\left(3t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r, r, 0, 2cos(3t))",
+            "tex": "\\int_{0}^{2 \\cos\\left(3t\\right)} r \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^2/2",
+            "tex": "\\frac{r^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "2cos(3t)^2",
+            "tex": "2 \\cos^{2}\\left(3t\\right)"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(2cos(3t)^2, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 2 \\cos^{2}\\left(3t\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t + sin(6t)/6",
+            "tex": "t + \\frac{\\sin\\left(6t\\right)}{6}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "2pi",
+            "tex": "2 \\pi"
+          }
+        ],
+        "note": "r goes below 0 in a part of the region. The factor has to be a distance."
+      }
+    },
+    {
+      "line": "averageover(x, (y, 0, 1), (z, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{averageover}\\left(x, \\left(y, 0, 1\\right), \\left(z, 0, 1\\right)\\right)",
+        "text": "x",
+        "tex": "x",
+        "steps": [
+          {
+            "say": "All the values together: integrate x. That gives x."
+          },
+          {
+            "say": "The area of the region: integrate 1. That gives 1."
+          },
+          {
+            "say": "Divide by the area.",
+            "text": "x",
+            "tex": "x"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inpolar(ln(x^2+y^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(\\ln\\left(x^{2} + y^{2}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "-pi",
+        "tex": "-\\pi",
+        "decimal": "-3.141592654",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "ln(r^2)",
+            "tex": "\\ln\\left(r^{2}\\right)"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "r*ln(r^2)",
+            "tex": "r \\ln\\left(r^{2}\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r*ln(r^2), r, 0, 1)",
+            "tex": "\\int_{0}^{1} r \\ln\\left(r^{2}\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "(r^2*ln(r^2) - r^2)/2",
+            "tex": "\\frac{r^{2} \\ln\\left(r^{2}\\right) - r^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "-1/2",
+            "tex": "-\\frac{1}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(-1/2, t, 0, 2pi) = -pi",
+            "tex": "\\int_{0}^{2 \\pi} \\left(-\\frac{1}{2}\\right) \\, dt = -\\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inpolar(1/sqrt(x^2+y^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{inpolar}\\left(\\frac{1}{\\sqrt{x^{2} + y^{2}}}, \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "Write the coordinates with the new letters.",
+            "text": "x = r*cos(t), y = r*sin(t)",
+            "tex": "x = r \\cos\\left(t\\right),\\; y = r \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Then the function is:",
+            "text": "1/r",
+            "tex": "\\frac{1}{r}"
+          },
+          {
+            "say": "A small piece has the area r dr dt, so multiply by r.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(1, r, 0, 1) = 1",
+            "tex": "\\int_{0}^{1} 1 \\, dr = 1"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "inpolar(1/(x^2+y^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This integral does not settle on a value: it grows without end.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "balance(x + y, (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{balance}\\left(x + y, \\left(y, 0, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "(7/12, 7/12)",
+        "tex": "\\text{(7/12, 7/12)}",
+        "steps": [
+          {
+            "say": "The mass: integrate x + y. That gives 1."
+          },
+          {
+            "say": "With x as an extra factor: integrate x*(x + y). That gives 7/12."
+          },
+          {
+            "say": "With y as an extra factor: integrate y*(x + y). That gives 7/12."
+          },
+          {
+            "say": "Divide each of them by the mass."
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "mass",
+              "1"
+            ],
+            [
+              "integral with x",
+              "7/12"
+            ],
+            [
+              "integral with y",
+              "7/12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "balance(k*z, (z, 0, h), (r, 0, R), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{balance}\\left(k z, \\left(z, 0, h\\right), \\left(r, 0, R\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "(0, 0, 2h/3)",
+        "tex": "\\text{(0, 0, 2h/3)}",
+        "steps": [
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "The mass: integrate k*r*z. That gives pi*R^2*h^2*k/2."
+          },
+          {
+            "say": "With x as an extra factor: integrate k*r^2*z*cos(t). That gives 0."
+          },
+          {
+            "say": "With y as an extra factor: integrate k*r^2*z*sin(t). That gives 0."
+          },
+          {
+            "say": "With z as an extra factor: integrate k*r*z^2. That gives pi*R^2*h^3*k/3."
+          },
+          {
+            "say": "Divide each of them by the mass."
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "mass",
+              "pi*R^2*h^2*k/2"
+            ],
+            [
+              "integral with x",
+              "0"
+            ],
+            [
+              "integral with y",
+              "0"
+            ],
+            [
+              "integral with z",
+              "pi*R^2*h^3*k/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "swaporder(x, (y, 0, cos(x)), (x, 0, pi/2))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(x, \\left(y, 0, \\cos\\left(x\\right)\\right), \\left(x, 0, \\frac{\\pi}{2}\\right)\\right)",
+        "text": "double(x, (x, 0, acos(y)), (y, 0, 1))",
+        "tex": "\\text{double(x, (x, 0, acos(y)), (y, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to pi/2, and y from 0 to cos(x)."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed y from 0 to 1, x goes from 0 to acos(y)."
+          }
+        ],
+        "note": "The value is pi/2 - 1."
+      }
+    },
+    {
+      "line": "swaporder(1, (y, x^3, 8), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(1, \\left(y, x^{3}, 8\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "double(1, (x, 0, cbrt(y)), (y, 0, 8))",
+        "tex": "\\text{double(1, (x, 0, cbrt(y)), (y, 0, 8))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 0 to 2, and y from x^3 to 8."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 8."
+          },
+          {
+            "say": "For a fixed y from 0 to 8, x goes from 0 to cbrt(y)."
+          }
+        ],
+        "note": "The value is 12."
+      }
+    },
+    {
+      "line": "swaporder(1, (y, 0, 1/x), (x, 1, inf))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(1, \\left(y, 0, \\frac{1}{x}\\right), \\left(x, 1, \\infty\\right)\\right)",
+        "text": "double(1, (x, 1, 1/y), (y, 0, 1))",
+        "tex": "\\text{double(1, (x, 1, 1/y), (y, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: x goes from 1 to inf, and y from 0 to 1/x."
+          },
+          {
+            "say": "Now y comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed y from 0 to 1, x goes from 1 to 1/y."
+          }
+        ]
+      }
+    },
+    {
+      "line": "swaporder(1, (x, 0, ln(y)), (y, 1, e))",
+      "result": {
+        "typed": "\\operatorname{swaporder}\\left(1, \\left(x, 0, \\ln\\left(y\\right)\\right), \\left(y, 1, e\\right)\\right)",
+        "text": "double(1, (y, e^x, e), (x, 0, 1))",
+        "tex": "\\text{double(1, (y, e^x, e), (x, 0, 1))}",
+        "steps": [
+          {
+            "say": "The region: y goes from 1 to e, and x from 0 to ln(y)."
+          },
+          {
+            "say": "Now x comes first. It goes from 0 to 1."
+          },
+          {
+            "say": "For a fixed x from 0 to 1, y goes from e^x to e."
+          }
+        ],
+        "note": "The value is 1."
       }
     },
     {

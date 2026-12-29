@@ -3337,6 +3337,1670 @@
       "answer": "A",
       "category": "MV31: The map of a landscape",
       "explanation": "The hard part is usually to find the function."
+    },
+    {
+      "id": "mv32-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a double integral of a positive function measure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The volume between the ground and the surface"
+        },
+        {
+          "id": "B",
+          "text": "The area of the surface itself"
+        },
+        {
+          "id": "C",
+          "text": "The length of the way around the region"
+        },
+        {
+          "id": "D",
+          "text": "The height of the highest point"
+        }
+      ],
+      "answer": "A",
+      "category": "MV32: Under the roof",
+      "explanation": "It adds up height times a tiny area, over the whole region."
+    },
+    {
+      "id": "mv32-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`dA`$ stand for in $`\\iint_D f \\, dA`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The height of one tower"
+        },
+        {
+          "id": "B",
+          "text": "The slope of the surface"
+        },
+        {
+          "id": "C",
+          "text": "The area of the whole region"
+        },
+        {
+          "id": "D",
+          "text": "The tiny area at the bottom of one tower"
+        }
+      ],
+      "answer": "D",
+      "category": "MV32: Under the roof",
+      "explanation": "Height times this area is the volume of one thin tower."
+    },
+    {
+      "id": "mv32-q3",
+      "type": "multiple-choice",
+      "prompt": "A box in the sum is as high as the surface above one point of its bottom. Which point works best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The corner with the smallest height"
+        },
+        {
+          "id": "B",
+          "text": "The middle of the bottom"
+        },
+        {
+          "id": "C",
+          "text": "The corner with the largest height"
+        },
+        {
+          "id": "D",
+          "text": "Always the corner next to the origin"
+        }
+      ],
+      "answer": "B",
+      "category": "MV32: Under the roof",
+      "explanation": "In the middle, too much on one side and too little on the other side almost cancel out."
+    },
+    {
+      "id": "mv32-q4",
+      "type": "multiple-choice",
+      "prompt": "A function is 3 on one half of a region with the area 10, and -3 on the other half. What's its double integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "15"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "-30"
+        }
+      ],
+      "answer": "C",
+      "category": "MV32: Under the roof",
+      "explanation": "What's below the ground counts with a minus: $`3 \\cdot 5 - 3 \\cdot 5`$."
+    },
+    {
+      "id": "mv33-q1",
+      "type": "multiple-choice",
+      "prompt": "$`\\int_0^2 \\int_0^3 f \\, dy \\, dx`$. Which integral comes first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one for y, from 0 to 3"
+        },
+        {
+          "id": "B",
+          "text": "The one for x, from 0 to 2"
+        },
+        {
+          "id": "C",
+          "text": "The one for y, from 0 to 2"
+        },
+        {
+          "id": "D",
+          "text": "It makes no difference which limits you take"
+        }
+      ],
+      "answer": "A",
+      "category": "MV33: Slice the loaf",
+      "explanation": "Work from the inside to the outside. The inner sign belongs to the inner letter."
+    },
+    {
+      "id": "mv33-q2",
+      "type": "multiple-choice",
+      "prompt": "You integrate for y. What do you do with x?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Set it to 0"
+        },
+        {
+          "id": "B",
+          "text": "Integrate it at the same time"
+        },
+        {
+          "id": "C",
+          "text": "Treat it like a number"
+        },
+        {
+          "id": "D",
+          "text": "Replace it with y"
+        }
+      ],
+      "answer": "C",
+      "category": "MV33: Slice the loaf",
+      "explanation": "It's a partial derivative backwards: only one letter moves."
+    },
+    {
+      "id": "mv33-q3",
+      "type": "multiple-choice",
+      "prompt": "After the inner integral for y, there's still a y in the result. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, that's how it should be"
+        },
+        {
+          "id": "B",
+          "text": "The outer integral will remove it"
+        },
+        {
+          "id": "C",
+          "text": "The function has no antiderivative"
+        },
+        {
+          "id": "D",
+          "text": "The limits for y haven't been put in correctly"
+        }
+      ],
+      "answer": "D",
+      "category": "MV33: Slice the loaf",
+      "explanation": "After the first step, the inner letter has to be gone."
+    },
+    {
+      "id": "mv33-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\int_0^1 2xy \\, dy`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "x"
+        },
+        {
+          "id": "C",
+          "text": "$`xy^2`$"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "category": "MV33: Slice the loaf",
+      "explanation": "$`xy^2`$ at 1 minus the same at 0."
+    },
+    {
+      "id": "mv34-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Fubini's theorem say for a rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both integrals always have the same value"
+        },
+        {
+          "id": "B",
+          "text": "The order of the two integrals doesn't matter"
+        },
+        {
+          "id": "C",
+          "text": "The inner integral has to be the one for x"
+        },
+        {
+          "id": "D",
+          "text": "A double integral is the sum of two integrals"
+        }
+      ],
+      "answer": "B",
+      "category": "MV34: Either way around",
+      "explanation": "You can slice a loaf lengthwise or across. The volume stays the same."
+    },
+    {
+      "id": "mv34-q2",
+      "type": "multiple-choice",
+      "prompt": "When may you multiply two single integrals?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always, if both letters are positive"
+        },
+        {
+          "id": "B",
+          "text": "If the function is a product, and all limits are numbers"
+        },
+        {
+          "id": "C",
+          "text": "If the function is a sum of two parts"
+        },
+        {
+          "id": "D",
+          "text": "Only if both integrals have the same limits"
+        }
+      ],
+      "answer": "B",
+      "category": "MV34: Either way around",
+      "explanation": "One factor with only x, one with only y, over a rectangle."
+    },
+    {
+      "id": "mv34-q3",
+      "type": "multiple-choice",
+      "prompt": "You turn the order around. What happens to the limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They stay where they are"
+        },
+        {
+          "id": "B",
+          "text": "They move together with their letter"
+        },
+        {
+          "id": "C",
+          "text": "They change their signs"
+        },
+        {
+          "id": "D",
+          "text": "The upper one becomes the lower one"
+        }
+      ],
+      "answer": "B",
+      "category": "MV34: Either way around",
+      "explanation": "If x went from 0 to 2, it still does."
+    },
+    {
+      "id": "mv34-q4",
+      "type": "multiple-choice",
+      "prompt": "Which order is easier for $`y e^{xy}`$, over a rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First y, because it stands in front"
+        },
+        {
+          "id": "B",
+          "text": "First x, because y is the inner derivative"
+        },
+        {
+          "id": "C",
+          "text": "Both take the same amount of work"
+        },
+        {
+          "id": "D",
+          "text": "Neither, there's no antiderivative"
+        }
+      ],
+      "answer": "B",
+      "category": "MV34: Either way around",
+      "explanation": "$`\\int y e^{xy} \\, dx = e^{xy}`$. For y, you'd need parts."
+    },
+    {
+      "id": "mv35-q1",
+      "type": "multiple-choice",
+      "prompt": "In $`\\int_0^2 \\int_0^x f \\, dy \\, dx`$, what does the x at the inner integral say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The region is a square"
+        },
+        {
+          "id": "B",
+          "text": "x gets integrated twice"
+        },
+        {
+          "id": "C",
+          "text": "The stroke at x ends at the height x"
+        },
+        {
+          "id": "D",
+          "text": "The outer limit is 2x"
+        }
+      ],
+      "answer": "C",
+      "category": "MV35: Borders that bend",
+      "explanation": "The region is the triangle below the line $`y = x`$."
+    },
+    {
+      "id": "mv35-q2",
+      "type": "multiple-choice",
+      "prompt": "Which limits must be numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The inner ones"
+        },
+        {
+          "id": "B",
+          "text": "The outer ones"
+        },
+        {
+          "id": "C",
+          "text": "The lower ones"
+        },
+        {
+          "id": "D",
+          "text": "All four of them"
+        }
+      ],
+      "answer": "B",
+      "category": "MV35: Borders that bend",
+      "explanation": "The inner ones may use the outer letter. Outside, no letter is left."
+    },
+    {
+      "id": "mv35-q3",
+      "type": "multiple-choice",
+      "prompt": "A region lies between $`y = x^2`$ and $`y = 4`$. What are the inner limits for y?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From 0 to 4"
+        },
+        {
+          "id": "B",
+          "text": "From 4 to $`x^2`$"
+        },
+        {
+          "id": "C",
+          "text": "From -2 to 2"
+        },
+        {
+          "id": "D",
+          "text": "From $`x^2`$ to 4"
+        }
+      ],
+      "answer": "D",
+      "category": "MV35: Borders that bend",
+      "explanation": "The stroke goes in at the parabola and out at the line."
+    },
+    {
+      "id": "mv35-q4",
+      "type": "multiple-choice",
+      "prompt": "What should you do before you write down any limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find the antiderivative"
+        },
+        {
+          "id": "B",
+          "text": "Multiply everything out"
+        },
+        {
+          "id": "C",
+          "text": "Replace y with x"
+        },
+        {
+          "id": "D",
+          "text": "Sketch the region"
+        }
+      ],
+      "answer": "D",
+      "category": "MV35: Borders that bend",
+      "explanation": "Most mistakes here are wrong limits, and a sketch shows them."
+    },
+    {
+      "id": "mv36-q1",
+      "type": "multiple-choice",
+      "prompt": "Why would you change the order of a double integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value gets larger that way"
+        },
+        {
+          "id": "B",
+          "text": "The region gets smaller that way"
+        },
+        {
+          "id": "C",
+          "text": "Fubini's theorem demands it"
+        },
+        {
+          "id": "D",
+          "text": "The inner integral may have no antiderivative"
+        }
+      ],
+      "answer": "D",
+      "category": "MV36: Turn it around",
+      "explanation": "$`e^{y^2}`$ can't be done for y, but for x it's just a number."
+    },
+    {
+      "id": "mv36-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you change the order if the limits have letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Swap the two integral signs with their limits"
+        },
+        {
+          "id": "B",
+          "text": "Swap the letters x and y in the function"
+        },
+        {
+          "id": "C",
+          "text": "Sketch the region, and describe it again"
+        },
+        {
+          "id": "D",
+          "text": "Put a minus in front of the integral"
+        }
+      ],
+      "answer": "C",
+      "category": "MV36: Turn it around",
+      "explanation": "With strokes in the other direction, the limits are new ones."
+    },
+    {
+      "id": "mv36-q3",
+      "type": "multiple-choice",
+      "prompt": "The border is $`y = x^3`$. What is it for strokes to the side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\sqrt[3]{y}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = y^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 3y^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`y = \\sqrt[3]{x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV36: Turn it around",
+      "explanation": "Solve the curve for the other letter."
+    },
+    {
+      "id": "mv36-q4",
+      "type": "multiple-choice",
+      "prompt": "The strokes to the side start at a line in the lower part, and at a curve in the upper part. What now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the average of the two borders"
+        },
+        {
+          "id": "B",
+          "text": "Give up, the order can't be changed"
+        },
+        {
+          "id": "C",
+          "text": "Use only the longer one of the two parts"
+        },
+        {
+          "id": "D",
+          "text": "Cut the region, and add two integrals"
+        }
+      ],
+      "answer": "D",
+      "category": "MV36: Turn it around",
+      "explanation": "Each part has its own limits."
+    },
+    {
+      "id": "mv37-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get the area of a region from a double integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integrate the function x"
+        },
+        {
+          "id": "B",
+          "text": "Integrate and divide by 2"
+        },
+        {
+          "id": "C",
+          "text": "Integrate the number 1"
+        },
+        {
+          "id": "D",
+          "text": "Take the derivative of the border"
+        }
+      ],
+      "answer": "C",
+      "category": "MV37: The average height",
+      "explanation": "A roof of the height 1 has a volume as large as the area below."
+    },
+    {
+      "id": "mv37-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the average of a function over a region?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its value in the middle of the region"
+        },
+        {
+          "id": "B",
+          "text": "Its integral, divided by the area"
+        },
+        {
+          "id": "C",
+          "text": "The mean of its smallest and largest value"
+        },
+        {
+          "id": "D",
+          "text": "Its integral, divided by the way around"
+        }
+      ],
+      "answer": "B",
+      "category": "MV37: The average height",
+      "explanation": "Imagine the roof is made of sand, and you shake it until it's flat."
+    },
+    {
+      "id": "mv37-q3",
+      "type": "multiple-choice",
+      "prompt": "A function on a region is between 2 and 7. Which average is impossible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2.5"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "6.9"
+        }
+      ],
+      "answer": "B",
+      "category": "MV37: The average height",
+      "explanation": "The average always lies between the smallest and the largest value."
+    },
+    {
+      "id": "mv37-q4",
+      "type": "multiple-choice",
+      "prompt": "You integrate the number of trees per hectare over a forest. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of trees"
+        },
+        {
+          "id": "B",
+          "text": "The area of the forest"
+        },
+        {
+          "id": "C",
+          "text": "The trees per hectare on average"
+        },
+        {
+          "id": "D",
+          "text": "The distance between two trees"
+        }
+      ],
+      "answer": "A",
+      "category": "MV37: The average height",
+      "explanation": "A density times a tiny area, added up, is the total."
+    },
+    {
+      "id": "mv38-q1",
+      "type": "multiple-choice",
+      "prompt": "Which factor comes with polar coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "r"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV38: Round regions",
+      "explanation": "A small piece has the sides dr and r dt."
+    },
+    {
+      "id": "mv38-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is a small piece further out larger, for the same angle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its arc is longer, because it's r times the angle"
+        },
+        {
+          "id": "B",
+          "text": "Its side dr gets longer"
+        },
+        {
+          "id": "C",
+          "text": "The function is larger there"
+        },
+        {
+          "id": "D",
+          "text": "The angle grows with the distance"
+        }
+      ],
+      "answer": "A",
+      "category": "MV38: Round regions",
+      "explanation": "The rays move apart from each other."
+    },
+    {
+      "id": "mv38-q3",
+      "type": "multiple-choice",
+      "prompt": "Which function calls for polar coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{x + y}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{x^2 + y^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x + 2y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sin x \\cdot \\cos y`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV38: Round regions",
+      "explanation": "$`x^2 + y^2`$ becomes $`r^2`$."
+    },
+    {
+      "id": "mv38-q4",
+      "type": "multiple-choice",
+      "prompt": "$`\\int_0^{2\\pi} \\int_1^2 f \\, r \\, dr \\, dt`$. What does the region look like?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A full disk"
+        },
+        {
+          "id": "B",
+          "text": "A half disk"
+        },
+        {
+          "id": "C",
+          "text": "A square"
+        },
+        {
+          "id": "D",
+          "text": "A ring"
+        }
+      ],
+      "answer": "D",
+      "category": "MV38: Round regions",
+      "explanation": "The distance goes from 1 to 2, all the way around."
+    },
+    {
+      "id": "mv39-q1",
+      "type": "multiple-choice",
+      "prompt": "What tells you the inner limits in polar coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the region touches the x-axis"
+        },
+        {
+          "id": "B",
+          "text": "Where a ray goes into the region and out of it"
+        },
+        {
+          "id": "C",
+          "text": "The largest distance from the origin"
+        },
+        {
+          "id": "D",
+          "text": "The angle between the two axes"
+        }
+      ],
+      "answer": "B",
+      "category": "MV39: Petals and rings",
+      "explanation": "Turn a ray around the origin, and look at each angle."
+    },
+    {
+      "id": "mv39-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the line $`x = 3`$ in polar coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r = 3\\cos t`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r = \\frac{3}{\\cos t}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r = 3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`t = 3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV39: Petals and rings",
+      "explanation": "$`r\\cos t = 3`$, solved for r."
+    },
+    {
+      "id": "mv39-q3",
+      "type": "multiple-choice",
+      "prompt": "Where is the circle $`r = 4\\sin t`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It touches the origin and lies above it"
+        },
+        {
+          "id": "B",
+          "text": "Its middle is the origin"
+        },
+        {
+          "id": "C",
+          "text": "It touches the origin and lies to its right"
+        },
+        {
+          "id": "D",
+          "text": "It has the radius 4"
+        }
+      ],
+      "answer": "A",
+      "category": "MV39: Petals and rings",
+      "explanation": "$`x^2 + y^2 = 4y`$: the middle is $`(0, 2)`$, and the radius is 2."
+    },
+    {
+      "id": "mv39-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do you integrate one petal of a rose, and not once around?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The petals are not equally large"
+        },
+        {
+          "id": "B",
+          "text": "The antiderivative only exists for one petal"
+        },
+        {
+          "id": "C",
+          "text": "The petals don't touch each other"
+        },
+        {
+          "id": "D",
+          "text": "The formula for r gets negative in between"
+        }
+      ],
+      "answer": "D",
+      "category": "MV39: Petals and rings",
+      "explanation": "r is a distance here. Take one petal, and multiply."
+    },
+    {
+      "id": "mv40-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the first step to find $`\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find the antiderivative with parts"
+        },
+        {
+          "id": "B",
+          "text": "Replace x with $`\\cos t`$"
+        },
+        {
+          "id": "C",
+          "text": "Square it, and write it as a double integral"
+        },
+        {
+          "id": "D",
+          "text": "Cut it off at 1"
+        }
+      ],
+      "answer": "C",
+      "category": "MV40: The secret of the bell",
+      "explanation": "Then the function is $`e^{-x^2 - y^2}`$, and that's round."
+    },
+    {
+      "id": "mv40-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the extra r do in this problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has to be divided away again"
+        },
+        {
+          "id": "B",
+          "text": "It makes an antiderivative possible"
+        },
+        {
+          "id": "C",
+          "text": "It turns the result negative"
+        },
+        {
+          "id": "D",
+          "text": "It cuts the hill off at the edge"
+        }
+      ],
+      "answer": "B",
+      "category": "MV40: The secret of the bell",
+      "explanation": "$`r e^{-r^2}`$ has the antiderivative $`-\\frac{1}{2}e^{-r^2}`$."
+    },
+    {
+      "id": "mv40-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is there a $`\\pi`$ in the bell curve of statistics?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Body heights depend on circles"
+        },
+        {
+          "id": "B",
+          "text": "It's a random choice of the inventor"
+        },
+        {
+          "id": "C",
+          "text": "The hill above the plane is round"
+        },
+        {
+          "id": "D",
+          "text": "The curve is half of a circle"
+        }
+      ],
+      "answer": "C",
+      "category": "MV40: The secret of the bell",
+      "explanation": "The square of its area is a volume with a full turn in it."
+    },
+    {
+      "id": "mv40-q4",
+      "type": "multiple-choice",
+      "prompt": "How large is $`\\int_{-\\infty}^{\\infty} e^{-(x-5)^2} \\, dx`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{\\pi}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5\\sqrt{\\pi}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{\\pi} - 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV40: The secret of the bell",
+      "explanation": "Moving a curve to the side doesn't change its area."
+    },
+    {
+      "id": "mv41-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the x-coordinate of the center of mass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The integral of $`x\\rho`$, divided by the mass"
+        },
+        {
+          "id": "B",
+          "text": "The integral of $`\\rho`$, divided by the area"
+        },
+        {
+          "id": "C",
+          "text": "Half of the width of the plate"
+        },
+        {
+          "id": "D",
+          "text": "The integral of x, times the mass"
+        }
+      ],
+      "answer": "A",
+      "category": "MV41: Where it balances",
+      "explanation": "It's the average of x, with heavy places counted more."
+    },
+    {
+      "id": "mv41-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does a triangle with the same density everywhere balance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the middle of its longest side"
+        },
+        {
+          "id": "B",
+          "text": "At the corner with the largest angle"
+        },
+        {
+          "id": "C",
+          "text": "At the mean of its three corners"
+        },
+        {
+          "id": "D",
+          "text": "In the middle of its height"
+        }
+      ],
+      "answer": "C",
+      "category": "MV41: Where it balances",
+      "explanation": "One third of the height above each side."
+    },
+    {
+      "id": "mv41-q3",
+      "type": "multiple-choice",
+      "prompt": "A plate is the same on the left and on the right of the y-axis. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mass is 0"
+        },
+        {
+          "id": "B",
+          "text": "The balance point has $`x = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "The balance point is the origin"
+        },
+        {
+          "id": "D",
+          "text": "The density is the same everywhere"
+        }
+      ],
+      "answer": "B",
+      "category": "MV41: Where it balances",
+      "explanation": "Both sides pull equally hard."
+    },
+    {
+      "id": "mv41-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does a ring balance?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On its inner edge"
+        },
+        {
+          "id": "B",
+          "text": "In the middle of its hole"
+        },
+        {
+          "id": "C",
+          "text": "On its outer edge"
+        },
+        {
+          "id": "D",
+          "text": "Halfway between both edges"
+        }
+      ],
+      "answer": "B",
+      "category": "MV41: Where it balances",
+      "explanation": "The balance point doesn't have to be in the plate."
+    },
+    {
+      "id": "mv42-q1",
+      "type": "multiple-choice",
+      "prompt": "Which mass is harder to turn, 1 kg at a distance of 3 m or 3 kg at a distance of 1 m?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 kg at 1 m"
+        },
+        {
+          "id": "B",
+          "text": "Both are the same"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the direction"
+        },
+        {
+          "id": "D",
+          "text": "1 kg at 3 m"
+        }
+      ],
+      "answer": "D",
+      "category": "MV42: Hard to turn",
+      "explanation": "$`m r^2`$ is 9 for the first one and 3 for the second one."
+    },
+    {
+      "id": "mv42-q2",
+      "type": "multiple-choice",
+      "prompt": "A disk and a thin ring have the same mass and radius. Which one is easier to spin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The disk, because more mass is close to the axis"
+        },
+        {
+          "id": "B",
+          "text": "The ring, because it has a hole"
+        },
+        {
+          "id": "C",
+          "text": "Both are the same, because the masses are"
+        },
+        {
+          "id": "D",
+          "text": "The ring, because its area is smaller"
+        }
+      ],
+      "answer": "A",
+      "category": "MV42: Hard to turn",
+      "explanation": "$`\\frac{1}{2}MR^2`$ for the disk, and $`MR^2`$ for the ring."
+    },
+    {
+      "id": "mv42-q3",
+      "type": "multiple-choice",
+      "prompt": "A beam is made twice as high, with the same width. How much stiffer is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 times"
+        },
+        {
+          "id": "B",
+          "text": "8 times"
+        },
+        {
+          "id": "C",
+          "text": "4 times"
+        },
+        {
+          "id": "D",
+          "text": "16 times"
+        }
+      ],
+      "answer": "B",
+      "category": "MV42: Hard to turn",
+      "explanation": "The height counts three times: $`\\frac{bh^3}{12}`$."
+    },
+    {
+      "id": "mv42-q4",
+      "type": "multiple-choice",
+      "prompt": "The axis moves away from the center of mass by a distance d. What gets added to the moment of inertia?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`M d`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 M d`$"
+        },
+        {
+          "id": "C",
+          "text": "$`M d^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2} M d`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV42: Hard to turn",
+      "explanation": "That's Steiner's rule."
+    },
+    {
+      "id": "mv43-q1",
+      "type": "multiple-choice",
+      "prompt": "In a triple integral with dz inside, what are the inner limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The smallest and the largest z of the solid"
+        },
+        {
+          "id": "B",
+          "text": "Always 0 and 1"
+        },
+        {
+          "id": "C",
+          "text": "The surfaces where an upright stroke goes in and out"
+        },
+        {
+          "id": "D",
+          "text": "The borders of the shadow"
+        }
+      ],
+      "answer": "C",
+      "category": "MV43: One more letter",
+      "explanation": "They can depend on x and y."
+    },
+    {
+      "id": "mv43-q2",
+      "type": "multiple-choice",
+      "prompt": "What's left for the two outer integrals?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shadow of the solid on the ground"
+        },
+        {
+          "id": "B",
+          "text": "The surface of the solid"
+        },
+        {
+          "id": "C",
+          "text": "The height of the solid"
+        },
+        {
+          "id": "D",
+          "text": "A cut through its middle"
+        }
+      ],
+      "answer": "A",
+      "category": "MV43: One more letter",
+      "explanation": "It's a flat region, and that's a double integral."
+    },
+    {
+      "id": "mv43-q3",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\iiint_K 1 \\, dV`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The surface of K"
+        },
+        {
+          "id": "B",
+          "text": "The mass of K, for any density"
+        },
+        {
+          "id": "C",
+          "text": "The number 1"
+        },
+        {
+          "id": "D",
+          "text": "The volume of K"
+        }
+      ],
+      "answer": "D",
+      "category": "MV43: One more letter",
+      "explanation": "It adds up the tiny volumes."
+    },
+    {
+      "id": "mv43-q4",
+      "type": "multiple-choice",
+      "prompt": "Which letters may the limits of the middle integral use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All three letters"
+        },
+        {
+          "id": "B",
+          "text": "The letter of the innermost one"
+        },
+        {
+          "id": "C",
+          "text": "Only the letter of the outermost one"
+        },
+        {
+          "id": "D",
+          "text": "None at all"
+        }
+      ],
+      "answer": "C",
+      "category": "MV43: One more letter",
+      "explanation": "With every step to the outside, one letter is lost."
+    },
+    {
+      "id": "mv44-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`z = r`$ describe in cylindrical coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A tube around the z-axis"
+        },
+        {
+          "id": "B",
+          "text": "A slanted plane"
+        },
+        {
+          "id": "C",
+          "text": "A cone with its tip at the origin"
+        },
+        {
+          "id": "D",
+          "text": "A sphere"
+        }
+      ],
+      "answer": "C",
+      "category": "MV44: Cans and cones",
+      "explanation": "The height is as large as the distance from the axis."
+    },
+    {
+      "id": "mv44-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the factor in cylindrical coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "r"
+        },
+        {
+          "id": "B",
+          "text": "$`r^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r^2 \\sin t`$"
+        },
+        {
+          "id": "D",
+          "text": "z"
+        }
+      ],
+      "answer": "A",
+      "category": "MV44: Cans and cones",
+      "explanation": "The bottom of a small piece is the same as in polar coordinates."
+    },
+    {
+      "id": "mv44-q3",
+      "type": "multiple-choice",
+      "prompt": "Which solid is a good one for cylindrical coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bottle"
+        },
+        {
+          "id": "B",
+          "text": "A pyramid with a square bottom"
+        },
+        {
+          "id": "C",
+          "text": "A brick"
+        },
+        {
+          "id": "D",
+          "text": "A cube on its tip"
+        }
+      ],
+      "answer": "A",
+      "category": "MV44: Cans and cones",
+      "explanation": "It's round around an axis."
+    },
+    {
+      "id": "mv44-q4",
+      "type": "multiple-choice",
+      "prompt": "A solid is above the bowl $`z = r^2`$ and below $`z = 5`$. Where does the upright stroke start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At $`z = r^2`$"
+        },
+        {
+          "id": "B",
+          "text": "At $`z = 0`$"
+        },
+        {
+          "id": "C",
+          "text": "At $`z = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "At $`r = 0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV44: Cans and cones",
+      "explanation": "From 0 to $`r^2`$ is the space under the bowl."
+    },
+    {
+      "id": "mv45-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the angle p measure in spherical coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How far you've turned around the z-axis"
+        },
+        {
+          "id": "B",
+          "text": "The distance from the origin"
+        },
+        {
+          "id": "C",
+          "text": "How far you've turned away from the z-axis"
+        },
+        {
+          "id": "D",
+          "text": "The height above the ground"
+        }
+      ],
+      "answer": "C",
+      "category": "MV45: The layers of a ball",
+      "explanation": "It's 0 at the north pole and $`\\pi`$ at the south pole."
+    },
+    {
+      "id": "mv45-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the factor in spherical coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r \\sin p`$"
+        },
+        {
+          "id": "B",
+          "text": "$`r^2 \\sin p`$"
+        },
+        {
+          "id": "C",
+          "text": "$`r^2 \\cos p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r^3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV45: The layers of a ball",
+      "explanation": "The three sides of a piece are dr, r dp and $`r \\sin p`$ dt."
+    },
+    {
+      "id": "mv45-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is there a sine in this factor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ball is cut in half"
+        },
+        {
+          "id": "B",
+          "text": "The angle t is measured in degrees"
+        },
+        {
+          "id": "C",
+          "text": "The circles around the axis get small near the poles"
+        },
+        {
+          "id": "D",
+          "text": "The height is always positive"
+        }
+      ],
+      "answer": "C",
+      "category": "MV45: The layers of a ball",
+      "explanation": "Their radius is $`r\\sin p`$."
+    },
+    {
+      "id": "mv45-q4",
+      "type": "multiple-choice",
+      "prompt": "From where to where does p go for a whole ball?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From 0 to $`2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "From $`-\\pi`$ to $`\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "From 0 to $`\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "From 0 to $`\\frac{\\pi}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV45: The layers of a ball",
+      "explanation": "From pole to pole. The full turn is the job of t."
+    },
+    {
+      "id": "mv46-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the Jacobian tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How steep the surface is"
+        },
+        {
+          "id": "B",
+          "text": "How many solutions there are"
+        },
+        {
+          "id": "C",
+          "text": "How many times larger a small area gets"
+        },
+        {
+          "id": "D",
+          "text": "In which order to integrate"
+        }
+      ],
+      "answer": "C",
+      "category": "MV46: The stretching factor",
+      "explanation": "It's the determinant of the two arrows that span a small cell."
+    },
+    {
+      "id": "mv46-q2",
+      "type": "multiple-choice",
+      "prompt": "The Jacobian is -4. Which factor goes into the integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "-4"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV46: The stretching factor",
+      "explanation": "An area isn't negative, so take the absolute value."
+    },
+    {
+      "id": "mv46-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you choose good new letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Jacobian becomes 0 everywhere"
+        },
+        {
+          "id": "B",
+          "text": "Both letters go from 0 to infinity"
+        },
+        {
+          "id": "C",
+          "text": "The region becomes a rectangle, or the function gets simple"
+        },
+        {
+          "id": "D",
+          "text": "The new letters come before x in the alphabet"
+        }
+      ],
+      "answer": "C",
+      "category": "MV46: The stretching factor",
+      "explanation": "Look at the borders: $`x + y = 1`$ asks for $`u = x + y`$."
+    },
+    {
+      "id": "mv46-q4",
+      "type": "multiple-choice",
+      "prompt": "A disk is stretched 3 times to the side and 5 times upward. How many times larger is its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8 times"
+        },
+        {
+          "id": "B",
+          "text": "9 times"
+        },
+        {
+          "id": "C",
+          "text": "15 times"
+        },
+        {
+          "id": "D",
+          "text": "34 times"
+        }
+      ],
+      "answer": "C",
+      "category": "MV46: The stretching factor",
+      "explanation": "The determinant is $`3 \\cdot 5`$."
+    },
+    {
+      "id": "mv47-q1",
+      "type": "multiple-choice",
+      "prompt": "What do good coordinates do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They make the volume smaller"
+        },
+        {
+          "id": "B",
+          "text": "They remove the function"
+        },
+        {
+          "id": "C",
+          "text": "They change the order of the letters"
+        },
+        {
+          "id": "D",
+          "text": "They turn the region into a box"
+        }
+      ],
+      "answer": "D",
+      "category": "MV47: Which coordinates",
+      "explanation": "Then all the limits are numbers."
+    },
+    {
+      "id": "mv47-q2",
+      "type": "multiple-choice",
+      "prompt": "A solid lies between two spheres with the same middle. Which coordinates do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cylindrical ones"
+        },
+        {
+          "id": "B",
+          "text": "x, y and z"
+        },
+        {
+          "id": "C",
+          "text": "Polar ones"
+        },
+        {
+          "id": "D",
+          "text": "Spherical ones"
+        }
+      ],
+      "answer": "D",
+      "category": "MV47: Which coordinates",
+      "explanation": "The distance from the middle goes from one number to another one."
+    },
+    {
+      "id": "mv47-q3",
+      "type": "multiple-choice",
+      "prompt": "You integrate $`x^3`$ over a disk around the origin. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, by symmetry it's 0"
+        },
+        {
+          "id": "B",
+          "text": "Use the Jacobian of an ellipse"
+        },
+        {
+          "id": "C",
+          "text": "Change the order twice"
+        },
+        {
+          "id": "D",
+          "text": "Add the integral of $`y^3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV47: Which coordinates",
+      "explanation": "The left half and the right half cancel each other out."
+    },
+    {
+      "id": "mv47-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you test whether the size of a result is believable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Calculate it again in the same way"
+        },
+        {
+          "id": "B",
+          "text": "Check whether it's a whole number"
+        },
+        {
+          "id": "C",
+          "text": "Take its square root"
+        },
+        {
+          "id": "D",
+          "text": "Compare it with a simple shape that's a bit larger"
+        }
+      ],
+      "answer": "D",
+      "category": "MV47: Which coordinates",
+      "explanation": "A box or a ball around the region gives an upper limit."
     }
   ]
 }

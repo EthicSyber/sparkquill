@@ -750,7 +750,7 @@ export function definite(e, x, a, b) {
   if (isEndless(low) || isEndless(high)) throw new MathDomainError('This integral does not settle on a value: it grows without end.');
   const out = upright(simplify(sub(high, low)));
   // a polynomial has a value everywhere
-  if (![out, a, b].some((v) => letters(v).length) && !coefficients(e, x)) {
+  if (![...letters(e).filter((n) => n !== x), ...letters(a), ...letters(b)].length && !coefficients(e, x)) {
     let guess = attempt(() => quad(compileReal(e), x, evalf(a), evalf(b)), MathDomainError, MathConvergenceError);
     if (guess === null && isRightInside(e, f, x, a, b)) guess = evalf(out);
     if (guess === null || Math.abs(guess - evalf(out)) > 1e-4 * Math.max(1, Math.abs(guess))) throw new MathDomainError(NOT_THERE);

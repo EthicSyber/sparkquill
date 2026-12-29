@@ -2942,6 +2942,148 @@ def check_peaks(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_volumes(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about double and triple integrals. The integral in the prompt is read and added up from small pieces."""
+    from .test_surface_lessons import far, slope
+    from .test_volume_lessons import FULL, HALF, UNIT, add_up, around, factor, in_ball
+    from .texmath import value, zeros
+    prompt, right = q["prompt"], q["answer"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    said = [float(v) for v in re.findall(r"\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    spots = [tuple(float(v) for v in line.strip("()").split(",")) for line in lines if re.fullmatch(r"\([-\d, ]+\)", line)]
+    near = lambda a, b, room=1e-6: abs(a - b) < room * (1 + abs(a))  # noqa: E731
+    at = lambda tex, **letters: value(tex, {**letters, "e": math.e})  # noqa: E731
+    rule = lambda tex, names="xyz": lambda *p: at(tex.split("=")[-1], **dict(zip(names, p)))  # noqa: E731
+    f = rule(lines[-1 if kind == "vol-layers" else 0], {"vol-layers": "r", "vol-can": "z"}.get(kind, "xyz")) if lines else None
+
+    def parts(tex: str) -> tuple:
+        """The limits, the function and the letters, all from the outside to the inside."""
+        limits = re.findall(r"\\int_\{(.+?)\}\^\{(.+?)\} ", tex)
+        body = re.sub(r"\\int_\{.+?\}\^\{.+?\} ", "", tex).split(r" \, d")
+        return limits, body[0], [name[0] for name in body[1:]][::-1]
+
+    def integral(tex: str, pieces: int = 1, **known) -> float:
+        limits, body, names = parts(tex)
+        border = lambda side: lambda *p: at(side, **dict(zip(names, p)))  # noqa: E731
+        return add_up(lambda *p: at(body, **dict(zip(names, p)), **known), *((border(a), border(b)) for a, b in limits), pieces=pieces)
+
+    def ends(line: str) -> tuple:
+        low, _, high = line.split(r"\le")
+        return value(low), value(high)
+
+    if kind == "vol-inner":
+        ok = lambda t: all(near(integral(lines[0], x=x), at(t, x=x)) for x in (1.7, -0.6))  # noqa: E731
+    elif kind == "vol-border":
+        ok = lambda t: at(t, x=0.0) == spots[2][1] and at(t, x=spots[1][0]) == 0  # noqa: E731
+    elif kind in ("vol-swap-line", "vol-swap-curve"):
+        (_, a), (low, high) = parts(lines[0])[0]
+        full = max(at(side, x=float(a)) for side in (low, high))
+
+        def border(y: float) -> float:
+            """The first or the last x with a stroke that reaches the height y."""
+            hit = [x for x in (float(a) * i / 4000 for i in range(4001)) if at(low, x=x) <= y <= at(high, x=x)]
+            return hit[0] if "lower" in plain else hit[-1]
+        ok = lambda t: all(abs(border(k * full) - at(t, y=k * full)) < 1e-3 * float(a) for k in (0.37, 0.81))  # noqa: E731
+    elif kind == "vol-polar":
+        ok = lambda t: all(near(f(r * math.cos(1), r * math.sin(1)), at(t, r=r)) for r in (0.7, 2.3))  # noqa: E731
+    elif kind == "vol-edge":
+        left, side = lines[0].split("=")
+
+        def ok(t):
+            on = [(at(t.split("=")[1], t=a) * math.cos(a), at(t.split("=")[1], t=a) * math.sin(a)) for a in (0.4, 1.1)]
+            return all(near(at(left, x=x, y=y), at(side, x=x, y=y)) for x, y in on)
+    elif kind == "vol-bent":
+        new = [rule(line, "uv") for line in lines[:2]]
+        ok = lambda t: all(near(factor(*new, *p), at(t, u=p[0], v=p[1]), 1e-4) for p in ((1.3, 0.7), (0.6, -1.9)))  # noqa: E731
+    elif kind == "vol-which":
+        way = ("Spherical coordinates" if re.search("ball|sphere", plain) else "Cylindrical coordinates" if re.search("solid|can ", plain)
+               else "Polar coordinates" if re.search("disk|ring", plain) else "The letters x and y, with straight strokes")
+        ok = lambda t: t == way  # noqa: E731
+    else:
+        if kind in ("vol-box", "vol-four"):
+            n = 1 if kind == "vol-box" else 2
+            w, h = (v / n for v in spots[1])
+            true = sum(f((i + 0.5) * w, (j + 0.5) * h) * w * h for i in range(n) for j in range(n))
+        elif kind in ("vol-rect", "vol-powers", "vol-zero", "vol-triangle", "vol-between", "vol-brick", "vol-disk"):
+            true = integral(lines[0])
+        elif kind == "vol-swap-done":
+            true = integral(lines[0], pieces=2)
+        elif kind == "vol-split":
+            pieces = [(float(line.split("=")[1]), float(parts(line)[0][0][1])) for line in lines[:2]]
+            g, h = (lambda v, total=total, end=end: 2 * total * v / end ** 2 for total, end in pieces)
+            true = integral(lines[2], g=g, h=h)
+        elif kind == "vol-area":
+            curve, line = map(rule, lines)
+            true = add_up(lambda x: line(x) - curve(x), (0, max(zeros(lambda x: line(x) - curve(x)))))
+        elif kind == "vol-pyramid":
+            f, end = (rule(lines[0].split("=")[0]), float(lines[0].split("=")[1]))
+            p, slant = end / f(1.0, 0.0, 0.0), lambda x: (0, (end - f(x, 0.0, 0.0)) / f(0.0, 1.0, 0.0))
+            true = add_up(lambda x, y: (end - f(x, y, 0.0)) / f(0.0, 0.0, 1.0), (0, p), (lambda x: 0, lambda x: slant(x)[1]), pieces=1)
+        elif kind == "vol-average":
+            true = said[2] / (said[0] * said[1])
+        elif kind in ("vol-plane", "vol-mean-product"):
+            w, h = spots[1]
+            true = add_up(f, (0, w), (0, h), pieces=1) / (w * h)
+        elif kind == "vol-mass":
+            true = add_up(rule(lines[2]), *map(ends, lines[:2]), pieces=1)
+        elif kind == "vol-corners":
+            a, b, c = spots
+            place = lambda i: 2 * add_up(lambda u, v: a[i] + u * (b[i] - a[i]) + v * (c[i] - a[i]), UNIT, (0, lambda u: 1 - u), pieces=1)  # noqa: E731
+            ok = lambda t: all(near(place(i), float(v)) for i, v in enumerate(t.strip("()").split(",")))  # noqa: E731
+        elif kind == "vol-heavy":
+            density = rule(lines[2])
+            true = add_up(lambda x: x * density(x), (0, spots[1][0])) / add_up(density, (0, spots[1][0]))
+        elif kind == "vol-spin":
+            m, r = said
+            true = m * r * r if "ring" in plain else add_up(lambda s: m / (math.pi * r * r) * s * s * 2 * math.pi * s, (0, r))
+        elif kind == "vol-axis":
+            m, inside, d = said
+            s = (inside / m) ** 0.5
+            true = m / 2 * ((d - s) ** 2 + (d + s) ** 2)
+        elif kind == "vol-hill":
+            true = around(f, FULL, (0, max(zeros(lambda r: f(r, 0.0)))))
+        elif kind == "vol-ring":
+            true = around(f, FULL, ends(lines[1]))
+        elif kind == "vol-slice":
+            true = around(f, ends(lines[2]), ends(lines[1]))
+        elif kind == "vol-bell":
+            (low, _), = parts(lines[0])[0]
+            true = add_up(lambda x: at(parts(lines[0])[1], x=x), (0 if low == "0" else -8, 14), pieces=60)
+        elif kind == "vol-petal":
+            true = add_up(lambda t: rule(lines[0], "t")(t) ** 2 / 2, tuple(value(line.split("=")[1]) for line in lines[1:]))
+        elif kind == "vol-bowl":
+            true = around(lambda x, y: said[-1] - f(x, y), FULL, (0, max(zeros(lambda r: f(r, 0.0) - said[-1]))))
+        elif kind == "vol-can":
+            true = add_up(lambda t, r, z: f(z) * r, FULL, (0, said[0]), (0, said[1]), pieces=1)
+        elif kind == "vol-drill":
+            ball, high = said[0], said[1] / 2
+            true = add_up(lambda z: math.pi * ((ball ** 2 - z * z) - (ball ** 2 - high ** 2)), (-high, high))
+        elif kind == "vol-shell":
+            true = in_ball(lambda *p: 1, HALF, (said[0] if len(said) > 1 else 0, said[-1]))
+        elif kind == "vol-layers":
+            true = in_ball(lambda *p: f(far(*p)), HALF, (0, said[0]))
+        elif kind == "vol-scoop":
+            true = in_ball(lambda *p: 1, (0, value(lines[1])), (0, float(lines[0].split(r"\le")[1])))
+        elif kind == "vol-far":
+            true = far(*spots[0])
+        elif kind == "vol-jacobian":
+            true = abs(factor(*(rule(line, "uv") for line in lines), 1.3, 0.7))
+        elif kind == "vol-ellipse":
+            left = rule(lines[0].split(r"\le")[0])
+            true = add_up(lambda t: 1 / (2 * left(math.cos(t), math.sin(t))), FULL, pieces=16)
+        else:
+            assert kind == "vol-undo", kind
+            u, v = map(rule, lines[:2])
+            true = 1 / abs(slope(u, 0, 1.3, 0.7) * slope(v, 1, 1.3, 0.7) - slope(u, 1, 1.3, 0.7) * slope(v, 0, 1.3, 0.7))
+        if kind != "vol-corners":
+            ok = lambda t: near(true, value(t, {"e": math.e}), 1e-5)  # noqa: E731
+    assert [i for i, t in choices.items() if ok(t)] == [right], (prompt, choices, right)
+    if asked and "accept" in asked:
+        typed = asked["accept"][0]
+        assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
+
+
 def check_surfaces(kind: str, q: dict, asked: dict | None) -> None:
     """A question about a function of two letters. Slopes are measured with small steps, so nothing is shared with the code that wrote the question."""
     from .texmath import value
@@ -4158,6 +4300,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("pks-"):
             check_peaks(kind, q, asked)
+            continue
+        if kind.startswith("vol-"):
+            check_volumes(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

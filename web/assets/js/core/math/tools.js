@@ -49,6 +49,7 @@ import * as vec from './vectors.js';
 import * as ra from './ratios.js';
 import * as sg from './signs.js';
 import * as te from './tenths.js';
+import * as vo from './volumes.js';
 import * as wh from './wholes.js';
 import { TOOLS } from './catalog.js';
 // prettier-ignore
@@ -1427,6 +1428,33 @@ function partialTool(e, names) {
   return explained(sf.partialOfEquation(e.left, e.right, names[0]));
 }
 
+/** A letter with its two borders, such as (x, 0, 2). */
+function spanOf(v, count = 3) {
+  if (!Array.isArray(v) || v.length !== count || !v.every(isExpr) || v[0].kind !== 's')
+    throw new MathSyntaxError(
+      count === 3
+        ? 'This needs a range: a letter, where it starts and where it ends, such as (x, 0, 2).'
+        : 'This needs a range with a number of parts, such as (x, 0, 2, 4).',
+    );
+  return [v[0].name, ...v.slice(1)];
+}
+
+function gridOf(v) {
+  const [x, a, b, n] = spanOf(v, 4);
+  return [x, a, b, small(n)];
+}
+
+/** A tool for a function and two or three ranges. */
+const withSpans =
+  (work) =>
+  (e, ...ranges) =>
+    explained(
+      work(
+        expression(e),
+        ranges.map((r) => spanOf(r)),
+      ),
+    );
+
 /** A letter and what it stands for, from `x = t^2`. */
 function lagrangeTool(e, ...rules) {
   if (!rules.every(isEquation)) throw new MathSyntaxError('The rule is an equation, such as x + y = 10.');
@@ -2396,6 +2424,17 @@ const RUN = {
   lagrange: lagrangeTool,
   within: withinTool,
   descend: (e, start, size, count) => explained(pk.descend(expression(e), mx.vector(start), expression(size), small(count))),
+  double: withSpans(vo.several),
+  triple: withSpans(vo.several),
+  swaporder: withSpans(vo.swapOrder),
+  inpolar: withSpans((e, spans) => vo.inRound(e, spans, 'polar')),
+  incylinder: withSpans((e, spans) => vo.inRound(e, spans, 'cylinder')),
+  insphere: withSpans((e, spans) => vo.inRound(e, spans, 'sphere')),
+  areafactor: (...formulas) => explained(vo.areaFactor(formulas.map(expression))),
+  averageover: withSpans(vo.averageOver),
+  balance: withSpans(vo.balance),
+  inertia: withSpans(vo.inertia),
+  gridsum: (e, ...ranges) => explained(vo.gridSum(expression(e), ranges.map(gridOf))),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),

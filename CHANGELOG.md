@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.79.0] - 2026-12-29
+
+### Added
+
+- **Calculus with several variables, unit 3: double and triple integrals.** 16 lessons, MV32 to MV47: under the roof, slice the loaf, either way around, borders that bend, turn it around, the average height, round regions, petals and rings, the secret of the bell, where it balances, hard to turn, one more letter, cans and cones, the layers of a ball, the stretching factor, and which coordinates.
+- **Double and triple integrals**, a deck of 62 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless double and triple integrals**: 44 kinds of questions with new numbers on every run, on the site and with `sparkquill generate double-and-triple-integrals`.
+- **Eleven math tools for areas and solids**, all with steps: `double` and `triple` integrate one letter after the other, `swaporder` turns a double integral around, `inpolar`, `incylinder` and `insphere` use round coordinates, `areafactor` finds the determinant for new letters, `averageover` the average, `balance` the center of mass, `inertia` how hard something is to turn, and `gridsum` adds up boxes.
+
+### Fixed
+
+- **`integrate` with borders works if the function has other letters in it**, as in `integrate(k*cos(t), t, 0, 2pi)`. It used to say that the integral doesn't exist.
+
 ## [2.78.0] - 2026-12-29
 
 ### Added
@@ -3161,7 +3174,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.78.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.79.0...HEAD
+[2.79.0]: https://github.com/EthicSyber/sparkquill/compare/v2.78.0...v2.79.0
 [2.78.0]: https://github.com/EthicSyber/sparkquill/compare/v2.77.0...v2.78.0
 [2.77.0]: https://github.com/EthicSyber/sparkquill/compare/v2.76.0...v2.77.0
 [2.76.0]: https://github.com/EthicSyber/sparkquill/compare/v2.75.0...v2.76.0
