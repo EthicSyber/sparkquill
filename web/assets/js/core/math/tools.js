@@ -23,6 +23,7 @@ import * as di from './distributions.js';
 import * as dq from './diffeq.js';
 import * as en from './endless.js';
 import * as fi from './fields.js';
+import * as fl from './flows.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
 import * as lk from './locks.js';
@@ -1458,6 +1459,33 @@ function workTool(field, ...way) {
   );
 }
 
+/** Something that takes a path with a range, or points. */
+const pathOr = (first, more, alongIt, points) =>
+  explained(more.length === 1 && isSpan(more[0]) ? alongIt(mx.vector(first), spanOf(more[0])) : points([first, ...more].map((p) => mx.vector(p))));
+
+const fluxAcrossTool = (field, first, ...more) => {
+  const f = mx.vector(field);
+  return pathOr(
+    first,
+    more,
+    (curve, r) => fl.fluxAcross(f, curve, r),
+    (corners) => fl.fluxAcrossLines(f, corners),
+  );
+};
+const enclosedTool = (first, ...more) => pathOr(first, more, fl.enclosed, fl.enclosedCorners);
+
+const spansOf = (ranges) => ranges.map((r) => spanOf(r));
+/** A tool for a field or a surface, and ranges. */
+const overRanges =
+  (work) =>
+  (first, ...ranges) =>
+    explained(work(mx.vector(first), spansOf(ranges)));
+/** A tool for a field, a surface and two ranges. */
+const throughSurface =
+  (work) =>
+  (field, surface, ...ranges) =>
+    explained(work(mx.vector(field), mx.vector(surface), spansOf(ranges)));
+
 /** A tool for a function and two or three ranges. */
 const withSpans =
   (work) =>
@@ -2460,6 +2488,16 @@ const RUN = {
   divergence: (field, at) => explained(fi.divergence(mx.vector(field), at ? mx.vector(at) : null)),
   curl: (field, at) => explained(fi.curl(mx.vector(field), at ? mx.vector(at) : null)),
   drift: (field, start, size, count) => explained(fi.drift(mx.vector(field), mx.vector(start), expression(size), small(count))),
+  fluxacross: fluxAcrossTool,
+  enclosed: enclosedTool,
+  circulation: overRanges(fl.circulation),
+  outflow: overRanges(fl.outflow),
+  surfacenormal: (surface, at) => explained(fl.normalTo(mx.vector(surface), at ? mx.vector(at) : null)),
+  surfacearea: overRanges(fl.surfaceArea),
+  oversurface: (e, surface, ...ranges) => explained(fl.overSurface(expression(e), mx.vector(surface), spansOf(ranges))),
+  flux: throughSurface(fl.flux),
+  stokes: throughSurface(fl.stokes),
+  laplacian: (e, at) => explained(fl.laplacian(expression(e), at ? mx.vector(at) : null)),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),

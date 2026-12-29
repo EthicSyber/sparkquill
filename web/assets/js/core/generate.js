@@ -16854,6 +16854,422 @@ function fldSign(rng) {
   return { prompt: `The ${name} of a field in the plane is ${f(String(n))} at a point. What's there for sure?`, right, wrong, why };
 }
 
+const OINT = '\\oint';
+const ANGLE_FIELD = '\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)';
+/** [a, b, s] so that the plane z = ax + by is s times as large as the floor below it. */
+const FLOW_ROOFS = [[2, 2, 3], [4, 8, 9], [8, 4, 9], [12, 12, 17], [6, 18, 19], [18, 6, 19]]; // prettier-ignore
+const FLOW_THEOREMS = ["Green's theorem", "Stokes' theorem", "Gauss's theorem", 'The theorem about gradients'];
+const FLOW_JOBS = [
+  [0, 'a loop in the plane into an integral over the flat region inside'],
+  [0, 'a walk around a flat field on the ground into a sum of all the small wheels in it'],
+  [0, 'the area of a flat region into an integral along its edge'],
+  [1, 'a loop in space into an integral over a surface that has this loop as its edge'],
+  [1, 'the flux of a curl through a dome into an integral along the edge of the dome'],
+  [1, 'the way around a bent wire into a flux through the soap film in it'],
+  [2, 'the flux out of a closed surface into an integral over the solid inside'],
+  [2, 'the flux through all six sides of a box into one integral over the box'],
+  [2, 'a sum of all the sources in a ball into what flows out of the sphere around it'],
+  [3, 'the way along a curve through the field of a hill into a difference of two heights'],
+  [3, 'the work of a field with a potential into the values at the two ends'],
+];
+const ofUV = (...terms) => ofLetters('uv', terms);
+
+function wayRound(rng) {
+  const way = rng.pick([1, 1, -1]);
+  return [way, way > 0 ? 'counterclockwise' : 'clockwise'];
+}
+
+function flwWind(rng) {
+  const [p, q, a] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6), rng.int(1, 6)];
+  let b = rng.int(0, 6);
+  if (p * b === q * a) b += 1;
+  const ask = `The wind is ${f(tuple(p, q))} everywhere, and you walk along a straight fence from ${f('(0, 0)')} to ${f(tuple(a, b))}. How much wind crosses it from your left to your right?`;
+  const wrong = [[q * a - p * b, 1], [p * a + q * b, 1], [p * b + q * a, 1], [p + q, 1]]; // prettier-ignore
+  return volIs(ask, [p * b - q * a, 1], wrong, f(`P \\, dy - Q \\, dx = ${p} ${DOT} ${b} - ${inBrackets(q)} ${DOT} ${a}`));
+}
+
+function flwTurn(rng) {
+  const [a, b] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  const side = rng.pick(['right', 'left']);
+  const right = side === 'right' ? [b, -a] : [-b, a];
+  const why = `To the ${side}, ${f('(dx, dy)')} becomes ${f(side === 'right' ? '(dy, -dx)' : '(-dy, dx)')}.`;
+  return fldAt(`You turn the arrow ${f(tuple(a, b))} by a quarter to the ${side}. What comes out?`, right, [[-right[0], -right[1]], [b, a], [-a, -b], [a, -b]], why); // prettier-ignore
+}
+
+function flwRound(rng) {
+  const [k, r] = [rng.int(1, 6), rng.int(1, 6)];
+  const ask = `How much of the field ${f(`(${lead(k)}x, ${lead(k)}y)`)} flows out of the circle around the origin with the radius ${r}?`;
+  const why = `The arrows point straight out and have the length ${k * r}, and the circle is ${f(ofPi(2 * r, 1))} long.`;
+  return volPi(ask, [2 * k * r * r, 1], [[2 * k * r, 1], [k * r * r, 1], [4 * k * r * r, 1], [k * r, 1]], why); // prettier-ignore
+}
+
+function flwInside(rng) {
+  const a = rng.int(1, 6);
+  let b = rng.int(1, 6);
+  const [x, y] = [nonzero(rng, -4, 4), rng.int(1, 4)];
+  if (2 * b === a) b += 1;
+  const ask = `Which number does Green's theorem add up at the point ${f(tuple(x, y))} for the field ${f(tuple(ofTwo([a, 1, 1]), ofTwo([b, 2, 0])))}?`;
+  const wrong = [[(2 * b + a) * x, 1], [(a - 2 * b) * x, 1], [(b - a) * x, 1], [a * y, 1]]; // prettier-ignore
+  return volIs(ask, [(2 * b - a) * x, 1], wrong, f(`Q_x - P_y = ${2 * b}x - ${lead(a)}x`));
+}
+
+function flwBox(rng) {
+  const a = nonzero(rng, -6, 6);
+  let b = nonzero(rng, -6, 6);
+  const [w, h] = [rng.int(1, 6), rng.int(1, 6)];
+  if (a === b) b = -a;
+  const [way, word] = wayRound(rng);
+  const total = way * (b - a) * w * h;
+  const ask = `What does the field ${f(`(${lead(a)}y, ${lead(b)}x)`)} give once around the rectangle from ${f('(0, 0)')} to ${f(tuple(w, h))}, ${word}?`;
+  const wrong = [[-total, 1], [way * (a + b) * w * h, 1], [way * (b - a) * (w + h), 1], [way * (b - a), 1]]; // prettier-ignore
+  const why = `The curl is ${f(`${b} - ${inBrackets(a)} = ${b - a}`)} everywhere, and the area is ${w * h}.${way > 0 ? '' : ' Clockwise, the sign changes.'}`;
+  return volIs(ask, [total, 1], wrong, why);
+}
+
+function flwDisk(rng) {
+  const a = nonzero(rng, -5, 5);
+  let b = nonzero(rng, -5, 5);
+  const r = rng.int(1, 6);
+  if (a === b) b = -a;
+  const [way, word] = wayRound(rng);
+  const total = way * (b - a) * r * r;
+  const ask = `What does the field ${f(`(${lead(a)}y, ${lead(b)}x)`)} give along the circle around the origin with the radius ${r}, once ${word}?`;
+  const wrong = [[-total, 1], [way * (a + b) * r * r, 1], [2 * way * (b - a) * r, 1], [way * (b - a), 1]]; // prettier-ignore
+  const why = `The curl is ${f(`${b} - ${inBrackets(a)} = ${b - a}`)} everywhere, and the area is ${f(ofPi(r * r, 1))}.${way > 0 ? '' : ' Clockwise, the sign changes.'}`;
+  return volPi(ask, [total, 1], wrong, why);
+}
+
+function flwRing(rng) {
+  const [k, r, d] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 3)];
+  const big = r + d;
+  const part = big * big - r * r;
+  const ring = `A ring around the origin has the inner radius ${r} and the outer radius ${big}. You walk along its whole edge, with the ring always on your left.`;
+  const wrong = [[2 * k * (big * big + r * r), 1], [2 * k * big * big, 1], [k * part, 1], [2 * k * d * d, 1]]; // prettier-ignore
+  const why = `The curl is ${2 * k}, and the area of the ring is ${f(`${big * big}${PI} - ${lead(r * r)}${PI}`)}.`;
+  return volPi(`${ring} What does the field ${f(`(-${lead(k)}y, ${lead(k)}x)`)} give?`, [2 * k * part, 1], wrong, why);
+}
+
+function flwWinding(rng) {
+  const m = rng.int(1, 6);
+  let n = rng.int(1, 6);
+  if (m === n) n = m + 1;
+  const times = (k) => (k === 1 ? 'once' : `${k} times`);
+  const loop = `A loop runs ${times(m)} around the origin counterclockwise and then ${times(n)} clockwise.`;
+  const wrong = [[2 * (m + n), 1], [m - n, 1], [2 * (n - m), 1], [2 * m, 1]]; // prettier-ignore
+  return volPi(
+    `${loop} What does the field ${f(ANGLE_FIELD)} give along it?`,
+    [2 * (m - n), 1],
+    wrong,
+    `Each time around gives ${f(ofPi(2, 1))}, with a minus if it's clockwise.`,
+  );
+}
+
+function flwGrow(rng) {
+  const a = rng.int(1, 5);
+  let b = rng.int(1, 5);
+  const [w, h] = [rng.int(1, 4), rng.int(1, 5)];
+  if (2 * b === a) b += 1;
+  const k = 2 * b - a;
+  const curl = ofTwo([k, 1, 0]);
+  const ask = `What does the field ${f(tuple(ofTwo([a, 1, 1]), ofTwo([b, 2, 0])))} give once around the rectangle from ${f('(0, 0)')} to ${f(tuple(w, h))}, counterclockwise?`;
+  const wrong = [[k * w * w * h, 1], [k * w * h, 1], [(2 * b + a) * w * w * h, 2], [-k * w * w * h, 2]]; // prettier-ignore
+  return volIs(ask, [k * w * w * h, 2], wrong, `The curl is ${f(curl)}, so it's ${f(`${h} ${DOT} ${integralFrom(0, w)}${curl} \\, dx`)}.`);
+}
+
+function flwCorners(rng) {
+  const [a, b, c] = [rng.int(1, 8), rng.int(0, 5), rng.int(0, 6)];
+  let d = rng.int(2, 8);
+  if (a * d <= b * c) d += b * c;
+  const size = a * d - b * c;
+  const ask = `What's the area of the triangle with the corners ${f('(0, 0)')}, ${f(tuple(a, b))} and ${f(tuple(c, d))}?`;
+  const wrong = [[size, 1], [a * d + b * c, 2], [a * d, 2], [a * c + b * d, 2]]; // prettier-ignore
+  return volIs(ask, [size, 2], wrong, f(`\\frac{1}{2}(${a} ${DOT} ${d} - ${c} ${DOT} ${b})`));
+}
+
+function flwKite(rng) {
+  const [a, b, c, d] = [rng.int(1, 5), rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)];
+  const [x, y] = [rng.int(-2, 3), rng.int(-2, 3)];
+  const area = (a + c) * (b + d);
+  const points = [[x - a, y], [x, y - b], [x + c, y], [x, y + d]].map((p) => f(tuple(...p))); // prettier-ignore
+  const ask = `What's the area of the region with the corners ${points[0]}, ${points[1]}, ${points[2]} and ${points[3]}, in this order?`;
+  const why = 'The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum.';
+  return volIs(ask, [area, 2], [[area, 1], [a + b + c + d, 1], [area, 4], [a * b + c * d, 1]], why); // prettier-ignore
+}
+
+function flwEllipse(rng) {
+  const a = rng.int(1, 9);
+  let b = rng.int(1, 9);
+  if (a === b) b = a + 1;
+  const ask = `Which area does the curve ${f(`(${lead(a)}${COS} t, ${lead(b)}${SIN} t)`)} enclose, with ${f('t')} from 0 to ${f(ofPi(2, 1))}?`;
+  const why = f(`${OINT} x \\, dy = ${lead(a * b)}${integralFrom(0, ofPi(2, 1))}${COS}^2 t \\, dt`);
+  return volPi(ask, [a * b, 1], [[2 * a * b, 1], [a + b, 1], [a * a, 1], [b * b, 1]], why); // prettier-ignore
+}
+
+function flwSprings(rng) {
+  const [a, b, c, d] = fourOf(rng);
+  const size = rng.int(2, 12);
+  const wrong = [[(c - b) * size, 1], [a + d, 1], [(a - d) * size, 1], [-(a + d) * size, 1]]; // prettier-ignore
+  const why = `The divergence is ${f(`${a} + ${inBrackets(d)} = ${a + d}`)} everywhere.`;
+  return volIs(
+    `A region in the plane has the area ${size}. How much of the field ${f(evenField(a, b, c, d))} flows out of it?`,
+    [(a + d) * size, 1],
+    wrong,
+    why,
+  );
+}
+
+function flwPond(rng) {
+  const [a, b, w, h] = [rng.int(1, 4), rng.int(1, 6), rng.int(1, 4), rng.int(1, 5)];
+  const spread = ofTwo([2 * a, 1, 0], [b, 0, 0]);
+  const ask = `How much of the field ${f(tuple(ofTwo([a, 2, 0]), ofTwo([b, 0, 1])))} flows out of the rectangle from ${f('(0, 0)')} to ${f(tuple(w, h))}?`;
+  const wrong = [[h * (2 * a * w * w + b * w), 1], [h * a * w * w, 1], [(2 * a + b) * w * h, 1], [h * b * w, 1]]; // prettier-ignore
+  const why = `The divergence is ${f(spread)}, so it's ${f(`${h} ${DOT} ${integralFrom(0, w)}(${spread}) \\, dx`)}.`;
+  return volIs(ask, [h * (a * w * w + b * w), 1], wrong, why);
+}
+
+function flwBalance(rng) {
+  const [a, b, c] = [nonzero(rng, -9, 9), nonzero(rng, -7, 7), nonzero(rng, -7, 7)];
+  const field = `(kx ${b < 0 ? '-' : '+'} ${ofTwo([abs(b), 0, 1])}, ${ofTwo([c, 1, 0], [a, 0, 1])})`;
+  const ask = `For which ${f('k')} does the field ${f(field)} flow out of each region as much as in?`;
+  return volIs(ask, [-a, 1], [[a, 1], [-b, 1], [c, 1], [-a - 1, 1]], `The divergence ${f(`k + ${inBrackets(a)}`)} has to be 0.`); // prettier-ignore
+}
+
+function flwSpot(rng) {
+  const [a, b, u, v] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 5), rng.int(1, 5)];
+  const surface = `(${ofUV([a, 1, 0], [1, 0, 1])}, ${ofUV([1, 1, 0], [-b, 0, 1])}, uv)`;
+  const wrong = [[a * u + v, u + b * v, u * v], [a * v + u, v - b * u, u * v], [a * u + v, u - b * v, u + v], [a + u + v, u - b - v, u * v]]; // prettier-ignore
+  const ask = `Which point of the surface ${f(surface)} belongs to ${f(`u = ${u}`)} and ${f(`v = ${v}`)}?`;
+  return fldAt(ask, [a * u + v, u - b * v, u * v], wrong, `You put in ${u} for ${f('u')} and ${v} for ${f('v')}.`);
+}
+
+function flwNormal(rng) {
+  const [a, b, x, y] = [nonzero(rng, -3, 3), nonzero(rng, -3, 3), nonzero(rng, -3, 3), nonzero(rng, -3, 3)];
+  const [p, q] = [2 * a * x, 2 * b * y];
+  const point = tuple(x, y, a * x * x + b * y * y);
+  const ask = `Which normal does the graph ${f(`z = ${ofTwo([a, 2, 0], [b, 0, 2])}`)} have at the point ${f(point)}, if its last number is 1?`;
+  const why = `${f('(-f_x, -f_y, 1)')} with ${f(`f_x = ${ofTwo([2 * a, 1, 0])}`)} and ${f(`f_y = ${ofTwo([2 * b, 0, 1])}`)}`;
+  return fldAt(ask, [-p, -q, 1], [[p, q, 1], [-q, -p, 1], [-a * x, -b * y, 1], [p, -q, 1]], why); // prettier-ignore
+}
+
+function flwCross(rng) {
+  const [a, b, u, v] = [rng.int(1, 4), nonzero(rng, -5, 5), rng.int(1, 4), rng.int(1, 4)];
+  const [alongU, alongV] = [a * v + b, a * u];
+  const height = ofUV([a, 1, 1], [b, 1, 0]);
+  const ask = `A surface is ${f(`${VEC}{r} = (u, v, ${height})`)}. What's ${f(`${VEC}{r}_u ${TIMES} ${VEC}{r}_v`)} at ${f(`u = ${u}`)}, ${f(`v = ${v}`)}?`;
+  const wrong = [[alongU, alongV, 1], [alongU, alongV, -1], [-alongV, 0 - alongU, 1], [0, 0, alongU * alongV]]; // prettier-ignore
+  return fldAt(ask, [0 - alongU, -alongV, 1], wrong, f(`(1, 0, ${alongU}) ${TIMES} (0, 1, ${alongV})`));
+}
+
+function flwBall(rng) {
+  const r = rng.int(1, 15);
+  const wrong = [[r * r, 1], [4 * r ** 3, 3], [2 * r, 1], [2 * r * r, 1]]; // prettier-ignore
+  return volPi(`What's the area of a sphere with the radius ${r}?`, [4 * r * r, 1], wrong, f(`4${PI} R^2 = 4${PI} ${DOT} ${r * r}`));
+}
+
+function flwRoof(rng) {
+  const [a, b, s] = rng.pick(FLOW_ROOFS);
+  const [w, h] = [rng.int(1, 6), rng.int(1, 6)];
+  const ask = `How large is the part of the plane ${f(`z = ${a}x + ${b}y`)} above the rectangle from ${f('(0, 0)')} to ${f(tuple(w, h))}?`;
+  const wrong = [[(a + b) * w * h, 1], [w * h, 1], [(a + b + 1) * w * h, 1], [s * s * w * h, 1]]; // prettier-ignore
+  return volIs(ask, [s * w * h, 1], wrong, `The factor is ${f(`${ROOT}{1 + ${a * a} + ${b * b}} = ${s}`)} everywhere.`);
+}
+
+function flwPipe(rng) {
+  const [r, h] = [rng.int(1, 9), rng.int(2, 12)];
+  const ask = `A tube has the radius ${r} cm and the height ${h} cm. How large is its side, without the two lids, in cm²?`;
+  const wrong = [[r * h, 1], [r * r * h, 1], [2 * r * h + 2 * r * r, 1], [2 * (r + h), 1]]; // prettier-ignore
+  return volPi(ask, [2 * r * h, 1], wrong, `Rolled out flat, it's a rectangle with the sides ${f(ofPi(2 * r, 1))} and ${h}.`);
+}
+
+function flwBand(rng) {
+  const r = rng.int(3, 15);
+  const h = rng.int(1, r - 1);
+  const ask = `You cut a band with the height ${h} out of a sphere with the radius ${r}, with two parallel cuts. How large is the area of the band?`;
+  return volPi(ask, [2 * r * h, 1], [[4 * r * h, 1], [r * h, 1], [2 * h * h, 1], [r * r * h, 1]], `${f(`2${PI} R h`)}, wherever the band is`); // prettier-ignore
+}
+
+function flwCoat(rng) {
+  const [r, k] = [rng.int(1, 8), rng.int(2, 9)];
+  const ask = `A thin shell has the shape of a sphere with the radius ${r} m, and each square meter weighs ${k} kg. How many kilograms does the shell weigh?`;
+  const wrong = [[4 * k * r ** 3, 3], [k * r * r, 1], [4 * r * r, 1], [2 * k * r, 1]]; // prettier-ignore
+  return volPi(ask, [4 * k * r * r, 1], wrong, `Its area is ${f(ofPi(4 * r * r, 1))} m².`);
+}
+
+function flwHeight(rng) {
+  const r = rng.int(4, 15);
+  let low = rng.int(-r, r - 2);
+  const high = rng.int(low + 1, r);
+  if (low + high === 0) low += 1;
+  const ask = `S is the part of the sphere around the origin with the radius ${r} between ${f(`z = ${low}`)} and ${f(`z = ${high}`)}. What's the average of ${f('z')} on S?`;
+  const why = 'Bands of the same height have the same area, so the average is in the middle.';
+  return volIs(ask, [low + high, 2], [[low + high, 1], [high - low, 2], [r, 2], [high, 1]], why); // prettier-ignore
+}
+
+function flwNet(rng) {
+  const [p, q, s, size] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(2, 12)];
+  const way = rng.pick([1, 1, -1]);
+  const flow = `A flat net with the area ${size} lies on the ground, in a flow of ${f(tuple(p, q, s))}.`;
+  const wrong = [[-way * s * size, 1], [way * (p + q + s) * size, 1], [way * s, 1], [way * p * size, 1]]; // prettier-ignore
+  const why = 'Only the upright part of the flow goes through the net.';
+  return volIs(`${flow} How much goes through it, if you count ${way > 0 ? 'up' : 'down'} as positive?`, [way * s * size, 1], wrong, why);
+}
+
+function flwSlope(rng) {
+  const [a, b, w, h] = [nonzero(rng, -3, 3), nonzero(rng, -3, 3), rng.int(1, 4), rng.int(1, 4)];
+  const [p, q] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  let s = rng.int(1, 9);
+  if (s === a * p + b * q) s += 1;
+  const each = s - a * p - b * q;
+  const plane = `the part of the plane ${f(`z = ${ofTwo([a, 1, 0], [b, 0, 1])}`)} above the rectangle from ${f('(0, 0)')} to ${f(tuple(w, h))}`;
+  const wrong = [[(s + a * p + b * q) * w * h, 1], [s * w * h, 1], [each, 1], [-each * w * h, 1]]; // prettier-ignore
+  const why = `With the normal ${f(tuple(-a, -b, 1))}, the dot product is ${each} everywhere, and the floor has the area ${w * h}.`;
+  return volIs(`How much of the steady flow ${f(tuple(p, q, s))} goes up through ${plane}?`, [each * w * h, 1], wrong, why);
+}
+
+function flwGlobe(rng) {
+  const [k, r] = [rng.int(1, 6), rng.int(1, 5)];
+  const ask = `How much of the field ${f(`(${lead(k)}x, ${lead(k)}y, ${lead(k)}z)`)} flows out of the sphere around the origin with the radius ${r}?`;
+  const wrong = [[4 * k * r * r, 1], [4 * k * r ** 3, 3], [3 * k * r ** 3, 1], [2 * k * r * r, 1]]; // prettier-ignore
+  const why = `The arrows point straight out and have the length ${k * r}, and the area is ${f(ofPi(4 * r * r, 1))}.`;
+  return volPi(ask, [4 * k * r ** 3, 1], wrong, why);
+}
+
+function flwSide(rng) {
+  const [k, r, h] = [rng.int(1, 5), rng.int(1, 5), rng.int(1, 6)];
+  const ask = `How much of the field ${f(`(${lead(k)}x, ${lead(k)}y, 0)`)} flows out through the side of the tube around the z-axis with the radius ${r} and the height ${h}?`;
+  const wrong = [[2 * k * r * h, 1], [k * r * r * h, 1], [4 * k * r * r * h, 1], [2 * k * r * r, 1]]; // prettier-ignore
+  const why = `The arrows point straight out and have the length ${k * r}, and the side has the area ${f(ofPi(2 * r * h, 1))}.`;
+  return volPi(ask, [2 * k * r * r * h, 1], wrong, why);
+}
+
+function flwFilm(rng) {
+  const [a, b, c, r] = [nonzero(rng, -7, 7), nonzero(rng, -7, 7), nonzero(rng, -7, 7), rng.int(1, 6)];
+  const ask = `The curl of a field is ${f(tuple(a, b, c))} everywhere. What does the field give along a flat circle on the ground with the radius ${r}, once counterclockwise?`;
+  const wrong = [[(a + b + c) * r * r, 1], [2 * c * r, 1], [-c * r * r, 1], [a * r * r, 1]]; // prettier-ignore
+  return volPi(ask, [c * r * r, 1], wrong, `Only the upright part of the curl counts, times the area ${f(ofPi(r * r, 1))}.`);
+}
+
+function flwDome(rng) {
+  const [k, r] = [rng.int(1, 6), rng.int(1, 6)];
+  const ask = `How much of the curl of ${f(`(-${lead(k)}y, ${lead(k)}x, z)`)} flows up through the dome ${f(`z = ${r * r} - x^2 - y^2`)} above the ground?`;
+  const wrong = [[k * r * r, 1], [2 * k * r ** 4, 1], [2 * k * r, 1], [4 * k * r * r, 1]]; // prettier-ignore
+  const why = `The curl is ${f(`(0, 0, ${2 * k})`)}, and the flat disk with the radius ${r} has the same edge as the dome.`;
+  return volPi(ask, [2 * k * r * r, 1], wrong, why);
+}
+
+function flwWire(rng) {
+  const [a, b, c] = [rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)];
+  const [p, q, s] = [rng.int(1, 6), rng.int(1, 6), rng.int(1, 6)];
+  const total = p * b * c + q * c * a + s * a * b;
+  const way = `from ${f(tuple(a, 0, 0))} over ${f(tuple(0, b, 0))} and ${f(tuple(0, 0, c))} back to the start`;
+  const wrong = [[total, 1], [s * a * b, 2], [p * a + q * b + s * c, 2], [(p + q + s) * a * b * c, 6]]; // prettier-ignore
+  const why = `The dot product of the curl and ${f(`\\frac{1}{2}${tuple(b * c, c * a, a * b)}`)}, the normal that's as long as the area`;
+  return volIs(`The curl of a field is ${f(tuple(p, q, s))} everywhere. What does the field give along the triangle ${way}?`, [total, 2], wrong, why);
+}
+
+function flwSource(rng) {
+  const a = nonzero(rng, -9, 9);
+  let b = nonzero(rng, -9, 9);
+  const c = rng.int(1, 6);
+  if (a + b === 0) b += b === -1 ? 2 : 1;
+  const field = `(${ofTwo([a, 1, 0], [c, 0, 1])}, ${lead(b)}y, kz)`;
+  const wrong = [[a + b, 1], [-a - b - c, 1], [a - b, 1], [-a * b, 1]]; // prettier-ignore
+  return volIs(
+    `For which ${f('k')} can the field ${f(field)} be the curl of another one?`,
+    [-a - b, 1],
+    wrong,
+    `The divergence ${f(`${a} + ${inBrackets(b)} + k`)} has to be 0.`,
+  );
+}
+
+function flwSolid(rng) {
+  const [a, b] = [nonzero(rng, -6, 6), nonzero(rng, -6, 6)];
+  let [c, size] = [nonzero(rng, -6, 6), rng.int(2, 12)];
+  if (a + b + c === 0) [size, c] = [size + 1, c + (c === -1 ? 2 : 1)];
+  const each = a + b + c;
+  const ask = `A stone has the volume ${size}. How much of the field ${f(`(${lead(a)}x, ${lead(b)}y, ${lead(c)}z)`)} flows out of it?`;
+  const wrong = [[-each * size, 1], [each, 1], [3 * size, 1], [a * b * c * size, 1]]; // prettier-ignore
+  return volIs(ask, [each * size, 1], wrong, `The divergence is ${f(`${a} + ${inBrackets(b)} + ${inBrackets(c)} = ${each}`)} everywhere.`);
+}
+
+function flwBrick(rng) {
+  const [a, b, c] = [rng.int(1, 4), rng.int(1, 5), rng.int(1, 5)];
+  const [x, y, z] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)];
+  const room = x * y * z;
+  const field = `(${ofTwo([a, 2, 0])}, ${lead(b)}y, ${lead(c)}z)`;
+  const wrong = [[(2 * a * x + b + c) * room, 1], [(2 * a + b + c) * room, 1], [(a + b + c) * room, 1], [a * x * room, 1]]; // prettier-ignore
+  const why = `The divergence is ${f(ofTwo([2 * a, 1, 0], [b + c, 0, 0]))}. On average it's ${a * x + b + c}, and the volume is ${room}.`;
+  return volIs(
+    `How much of the field ${f(field)} flows out of the box from ${f('(0, 0, 0)')} to ${f(tuple(x, y, z))}?`,
+    [(a * x + b + c) * room, 1],
+    wrong,
+    why,
+  );
+}
+
+function flwCubes(rng) {
+  const [k, r] = [rng.int(1, 6), rng.int(1, 3)];
+  const ask = `How much of the field ${f(`(${lead(k)}x^3, ${lead(k)}y^3, ${lead(k)}z^3)`)} flows out of the sphere around the origin with the radius ${r}?`;
+  const wrong = [[4 * k * r ** 5, 1], [12 * k * r ** 4, 4], [4 * k * r ** 5, 5], [12 * k * r ** 5, 1]]; // prettier-ignore
+  return volPi(ask, [12 * k * r ** 5, 5], wrong, f(`${integralFrom(0, r)}${3 * k}r^2 ${DOT} 4${PI} r^2 \\, dr`));
+}
+
+function flwCharges(rng) {
+  const a = nonzero(rng, -9, 9);
+  let b = nonzero(rng, -9, 9);
+  const [c, d] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9)];
+  if (a + b === 0) b += b === -1 ? 2 : 1;
+  const start = `Each unit of charge sends a flux of 1 out of a closed surface around it. The charges ${a} and ${b} are inside, and ${c} and ${d} are outside.`;
+  const wrong = [[a + b + c + d, 1], [c + d, 1], [a - b, 1], [a + b - c - d, 1]]; // prettier-ignore
+  return volIs(`${start} What's the flux out of the surface?`, [a + b, 1], wrong, "Only what's inside counts.");
+}
+
+function flwPlanet(rng) {
+  const [n, k] = [rng.int(2, 6), rng.int(1, 6)];
+  if (rng.int(0, 1)) {
+    const pull = k * n;
+    const start = `A planet has the same density everywhere, and its pull at the surface is ${pull} m/s².`;
+    const wrong = [[k, n], [pull * n, 1], [pull, 1], [pull * n * n, 1]]; // prettier-ignore
+    const why = `Only ${f(frac(1, n ** 3))} of the mass is left below you, but you're ${n} times as close.`;
+    return volIs(`${start} How strong is it in a tunnel, at ${f(frac(1, n))} of the radius from the middle, in m/s²?`, [k, 1], wrong, why);
+  }
+  const pull = k * n * n;
+  const ask = `The pull at the surface of a planet is ${pull} m/s². How strong is it at ${n} times the distance from the middle, in m/s²?`;
+  return volIs(ask, [k, 1], [[k * n, 1], [pull, 1], [k, n], [pull - n, 1]], `The same flux goes through a sphere that's ${n * n} times as large.`); // prettier-ignore
+}
+
+function flwLap(rng) {
+  const a = nonzero(rng, -8, 8);
+  let b = nonzero(rng, -8, 8);
+  const c = nonzero(rng, -8, 8);
+  if (a + b === 0) b += b === -1 ? 2 : 1;
+  const wrong = [[a + b, 1], [2 * (a + b) + c, 1], [2 * (a - b), 1], [4 * a * b, 1]]; // prettier-ignore
+  const why = `${f('f_{xx} + f_{yy}')}: ${f(`${2 * a} + ${inBrackets(2 * b)}`)}`;
+  return volIs(`What's the Laplacian of ${f(`f = ${ofTwo([a, 2, 0], [c, 1, 1], [b, 0, 2])}`)}?`, [2 * (a + b), 1], wrong, why);
+}
+
+function flwLapAt(rng) {
+  const a = nonzero(rng, -3, 3);
+  let b = nonzero(rng, -5, 5);
+  const [x, y] = [nonzero(rng, -4, 4), nonzero(rng, -4, 4)];
+  if (3 * a + b === 0) b += 1;
+  const each = 6 * a + 2 * b;
+  const wrong = [[6 * a * x, 1], [each * y, 1], [(3 * a + b) * x, 1], [(6 * a - 2 * b) * x, 1]]; // prettier-ignore
+  const why = f(`f_{xx} + f_{yy} = ${ofTwo([6 * a, 1, 0])} + ${inBrackets(2 * b)}x`);
+  return volIs(`What's the Laplacian of ${f(`f = ${ofTwo([a, 3, 0], [b, 1, 2])}`)} at the point ${f(tuple(x, y))}?`, [each * x, 1], wrong, why);
+}
+
+function flwTheorem(rng) {
+  const [which, job] = rng.pick(FLOW_JOBS);
+  const right = FLOW_THEOREMS[which];
+  return {
+    prompt: `Which theorem turns ${job}?`,
+    right,
+    wrong: FLOW_THEOREMS.filter((name) => name !== right),
+    why: "A derivative, added up inside, gives what's on the edge.",
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -18324,6 +18740,46 @@ export const KINDS = Object.freeze({
   'fld-curl-at': kind('curves-and-vector-fields', 'Sources and whirls', 'advanced', fldCurlAt),
   'fld-wheel': kind('curves-and-vector-fields', 'Sources and whirls', 'intermediate', fldWheel),
   'fld-sign': kind('curves-and-vector-fields', 'Sources and whirls', 'entry', fldSign, false),
+  'flw-wind': kind('flux-and-the-big-theorems', 'Across a curve', 'entry', flwWind),
+  'flw-turn': kind('flux-and-the-big-theorems', 'Across a curve', 'entry', flwTurn),
+  'flw-round': kind('flux-and-the-big-theorems', 'Across a curve', 'intermediate', flwRound),
+  'flw-springs': kind('flux-and-the-big-theorems', 'Across a curve', 'entry', flwSprings),
+  'flw-pond': kind('flux-and-the-big-theorems', 'Across a curve', 'intermediate', flwPond),
+  'flw-balance': kind('flux-and-the-big-theorems', 'Across a curve', 'intermediate', flwBalance),
+  'flw-inside': kind('flux-and-the-big-theorems', 'Around the edge', 'entry', flwInside),
+  'flw-box': kind('flux-and-the-big-theorems', 'Around the edge', 'entry', flwBox),
+  'flw-disk': kind('flux-and-the-big-theorems', 'Around the edge', 'intermediate', flwDisk),
+  'flw-ring': kind('flux-and-the-big-theorems', 'Around the edge', 'advanced', flwRing),
+  'flw-winding': kind('flux-and-the-big-theorems', 'Around the edge', 'intermediate', flwWinding),
+  'flw-grow': kind('flux-and-the-big-theorems', 'Around the edge', 'advanced', flwGrow),
+  'flw-corners': kind('flux-and-the-big-theorems', 'Around the edge', 'entry', flwCorners),
+  'flw-kite': kind('flux-and-the-big-theorems', 'Around the edge', 'intermediate', flwKite),
+  'flw-ellipse': kind('flux-and-the-big-theorems', 'Around the edge', 'intermediate', flwEllipse),
+  'flw-spot': kind('flux-and-the-big-theorems', 'Surfaces and normals', 'entry', flwSpot),
+  'flw-normal': kind('flux-and-the-big-theorems', 'Surfaces and normals', 'intermediate', flwNormal),
+  'flw-cross': kind('flux-and-the-big-theorems', 'Surfaces and normals', 'advanced', flwCross),
+  'flw-ball': kind('flux-and-the-big-theorems', 'Area and weight', 'entry', flwBall),
+  'flw-roof': kind('flux-and-the-big-theorems', 'Area and weight', 'intermediate', flwRoof),
+  'flw-pipe': kind('flux-and-the-big-theorems', 'Area and weight', 'entry', flwPipe),
+  'flw-band': kind('flux-and-the-big-theorems', 'Area and weight', 'intermediate', flwBand),
+  'flw-coat': kind('flux-and-the-big-theorems', 'Area and weight', 'entry', flwCoat),
+  'flw-height': kind('flux-and-the-big-theorems', 'Area and weight', 'advanced', flwHeight),
+  'flw-net': kind('flux-and-the-big-theorems', 'Through a surface', 'entry', flwNet),
+  'flw-slope': kind('flux-and-the-big-theorems', 'Through a surface', 'intermediate', flwSlope),
+  'flw-globe': kind('flux-and-the-big-theorems', 'Through a surface', 'intermediate', flwGlobe),
+  'flw-side': kind('flux-and-the-big-theorems', 'Through a surface', 'intermediate', flwSide),
+  'flw-film': kind('flux-and-the-big-theorems', 'Films in a wire', 'entry', flwFilm),
+  'flw-dome': kind('flux-and-the-big-theorems', 'Films in a wire', 'intermediate', flwDome),
+  'flw-wire': kind('flux-and-the-big-theorems', 'Films in a wire', 'advanced', flwWire),
+  'flw-source': kind('flux-and-the-big-theorems', 'Films in a wire', 'intermediate', flwSource),
+  'flw-solid': kind('flux-and-the-big-theorems', 'Closed boxes', 'entry', flwSolid),
+  'flw-brick': kind('flux-and-the-big-theorems', 'Closed boxes', 'intermediate', flwBrick),
+  'flw-cubes': kind('flux-and-the-big-theorems', 'Closed boxes', 'advanced', flwCubes),
+  'flw-charges': kind('flux-and-the-big-theorems', 'Closed boxes', 'entry', flwCharges),
+  'flw-planet': kind('flux-and-the-big-theorems', 'Closed boxes', 'intermediate', flwPlanet),
+  'flw-lap': kind('flux-and-the-big-theorems', 'Closed boxes', 'entry', flwLap),
+  'flw-lap-at': kind('flux-and-the-big-theorems', 'Closed boxes', 'intermediate', flwLapAt),
+  'flw-theorem': kind('flux-and-the-big-theorems', 'Closed boxes', 'entry', flwTheorem, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

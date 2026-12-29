@@ -5916,6 +5916,483 @@
       }
     },
     {
+      "line": "fluxacross((x, y), (cos(t), sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{fluxacross}\\left(\\left(x, y\\right), \\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[cos(t), sin(t)]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Turn it by a quarter to the right. This arrow points across the curve:",
+            "text": "[cos(t), sin(t)]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The dot product of the field and this arrow:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(1, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "Arrows that cross from left to right count with a plus. For a loop that runs counterclockwise, that's out of the inside."
+      }
+    },
+    {
+      "line": "enclosed((3cos(t), 2sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(3 \\cos\\left(t\\right), 2 \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "6pi",
+        "tex": "6 \\pi",
+        "decimal": "18.84955592",
+        "steps": [
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-3sin(t), 2cos(t)]",
+            "tex": "\\left[-3 \\sin\\left(t\\right), 2 \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Half of x times y' minus y times x':",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Integrate it once around.",
+            "text": "integrate(3, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 3 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(3, t, 0, 2pi) = 6pi",
+            "tex": "\\int_{0}^{2 \\pi} 3 \\, dt = 6 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "circulation((-y, x), (y, 0, x), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{circulation}\\left(\\left(-y, x\\right), \\left(y, 0, x\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "By Green's theorem, add it up over the region."
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(2, y, 0, x) = 2x",
+            "tex": "\\int_{0}^{x} 2 \\, dy = 2x"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(2x, x, 0, 2)",
+            "tex": "\\int_{0}^{2} 2x \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^2",
+            "tex": "x^{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "4",
+            "tex": "4"
+          }
+        ],
+        "note": "That's the integral along the edge, counterclockwise."
+      }
+    },
+    {
+      "line": "outflow((x, y, z), (r, 0, 2), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{outflow}\\left(\\left(x, y, z\\right), \\left(r, 0, 2\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "32pi",
+        "tex": "32 \\pi",
+        "decimal": "100.5309649",
+        "steps": [
+          {
+            "say": "The divergence of the field:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "By Gauss's theorem, add it up over the solid."
+          },
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for r. Treat p like a number.",
+            "text": "integrate(3r^2*sin(p), r, 0, 2)",
+            "tex": "\\int_{0}^{2} 3r^{2} \\sin\\left(p\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^3*sin(p)",
+            "tex": "r^{3} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "8sin(p)",
+            "tex": "8 \\sin\\left(p\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for p.",
+            "text": "integrate(8sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} 8 \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-8cos(p)",
+            "tex": "-8 \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "16",
+            "tex": "16"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(16, t, 0, 2pi) = 32pi",
+            "tex": "\\int_{0}^{2 \\pi} 16 \\, dt = 32 \\pi"
+          }
+        ],
+        "note": "That's what flows out across the whole surface."
+      }
+    },
+    {
+      "line": "surfacenormal((r*cos(t), r*sin(t), r^2), (1, 0))",
+      "result": {
+        "typed": "\\operatorname{surfacenormal}\\left(\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), r^{2}\\right), \\left(1, 0\\right)\\right)",
+        "text": "[-2, 0, 1]",
+        "tex": "\\left[-2, 0, 1\\right]",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), 2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-2r^2*cos(t), -2r^2*sin(t), r]",
+            "tex": "\\left[-2r^{2} \\cos\\left(t\\right), -2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "Put in r = 1 and t = 0.",
+            "text": "[-2, 0, 1]",
+            "tex": "\\left[-2, 0, 1\\right]"
+          },
+          {
+            "say": "The plane through (1, 0, 1) with this normal touches the surface:",
+            "text": "z - 2x = -1",
+            "tex": "z - 2x = -1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea((r*cos(t), r*sin(t), r^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), r^{2}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "5sqrt(5)*pi/6 - pi/6",
+        "tex": "\\frac{5 \\sqrt{5} \\pi}{6} - \\frac{\\pi}{6}",
+        "decimal": "5.3304135",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), 2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-2r^2*cos(t), -2r^2*sin(t), r]",
+            "tex": "\\left[-2r^{2} \\cos\\left(t\\right), -2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "r*sqrt(4r^2 + 1)",
+            "tex": "r \\sqrt{4r^{2} + 1}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r*sqrt(4r^2 + 1), r, 0, 1)",
+            "tex": "\\int_{0}^{1} r \\sqrt{4r^{2} + 1} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "(4r^2 + 1)^(3/2)/12",
+            "tex": "\\frac{\\left(4r^{2} + 1\\right)^{\\frac{3}{2}}}{12}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "(5sqrt(5) - 1)/12",
+            "tex": "\\frac{5 \\sqrt{5} - 1}{12}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate((5sqrt(5) - 1)/12, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{5 \\sqrt{5} - 1}{12} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "5sqrt(5)*t/12 - t/12",
+            "tex": "\\frac{5 \\sqrt{5}t}{12} - \\frac{t}{12}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "5sqrt(5)*pi/6 - pi/6",
+            "tex": "\\frac{5 \\sqrt{5} \\pi}{6} - \\frac{\\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "oversurface(z, (cos(t), sin(t), z), (z, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{oversurface}\\left(z, \\left(\\cos\\left(t\\right), \\sin\\left(t\\right), z\\right), \\left(z, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "4pi",
+        "tex": "4 \\pi",
+        "decimal": "12.56637061",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only t grows:",
+            "text": "[-sin(t), cos(t), 0]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The one if only z grows:",
+            "text": "[0, 0, 1]",
+            "tex": "\\left[0, 0, 1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[cos(t), sin(t), 0]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "The function on the surface:",
+            "text": "z",
+            "tex": "z"
+          },
+          {
+            "say": "Multiply them.",
+            "text": "z",
+            "tex": "z"
+          },
+          {
+            "say": "First the inside. Integrate for z.",
+            "text": "integrate(z, z, 0, 2)",
+            "tex": "\\int_{0}^{2} z \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "z^2/2",
+            "tex": "\\frac{z^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(2, t, 0, 2pi) = 4pi",
+            "tex": "\\int_{0}^{2 \\pi} 2 \\, dt = 4 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "flux((x, y, z), (x, y, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{flux}\\left(\\left(x, y, z\\right), \\left(x, y, 1 - x - y\\right), \\left(y, 0, 1 - x\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only x grows:",
+            "text": "[1, 0, -1]",
+            "tex": "\\left[1, 0, -1\\right]"
+          },
+          {
+            "say": "The one if only y grows:",
+            "text": "[0, 1, -1]",
+            "tex": "\\left[0, 1, -1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[x, y, -x - y + 1]",
+            "tex": "\\left[x, y, -x - y + 1\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(1, y, 0, 1 - x) = 1 - x",
+            "tex": "\\int_{0}^{1 - x} 1 \\, dy = 1 - x"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(1 - x, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(1 - x\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x - x^2/2",
+            "tex": "x - \\frac{x^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "What flows along the normal counts with a plus. For the other side, change the sign."
+      }
+    },
+    {
+      "line": "stokes((-y, x, z), (r*cos(t), r*sin(t), 1 - r^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{stokes}\\left(\\left(-y, x, z\\right), \\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), 1 - r^{2}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "[0, 0, 2]",
+            "tex": "\\left[0, 0, 2\\right]"
+          },
+          {
+            "say": "By Stokes' theorem, its flux through the surface is the integral along the edge."
+          },
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), -2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), -2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[2r^2*cos(t), 2r^2*sin(t), r]",
+            "tex": "\\left[2r^{2} \\cos\\left(t\\right), 2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[0, 0, 2]",
+            "tex": "\\left[0, 0, 2\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "2r",
+            "tex": "2r"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(2r, r, 0, 1)",
+            "tex": "\\int_{0}^{1} 2r \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^2",
+            "tex": "r^{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "Seen from the tip of the normal, the edge runs counterclockwise."
+      }
+    },
+    {
+      "line": "laplacian(x^2*y - y^3/3)",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(x^{2}y - \\frac{y^{3}}{3}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[2x*y, x^2 - y^2]",
+            "tex": "\\left[2x y, x^{2} - y^{2}\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[2y, -2y]",
+            "tex": "\\left[2y, -2y\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "This function is harmonic: each value is the average of the values around it."
+      }
+    },
+    {
       "line": "det([[1, 2], [3, 4]])",
       "result": {
         "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
@@ -19227,6 +19704,2588 @@
     },
     {
       "line": "work((1/x, 0), (t, 0), (t, -1, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The function has no value somewhere between the limits, so this integral does not exist.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fluxacross((x, y), (cos(t), sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{fluxacross}\\left(\\left(x, y\\right), \\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[cos(t), sin(t)]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Turn it by a quarter to the right. This arrow points across the curve:",
+            "text": "[cos(t), sin(t)]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The dot product of the field and this arrow:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(1, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "Arrows that cross from left to right count with a plus. For a loop that runs counterclockwise, that's out of the inside."
+      }
+    },
+    {
+      "line": "fluxacross((-y, x), (2cos(t), 2sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{fluxacross}\\left(\\left(-y, x\\right), \\left(2 \\cos\\left(t\\right), 2 \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[-2sin(t), 2cos(t)]",
+            "tex": "\\left[-2 \\sin\\left(t\\right), 2 \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-2sin(t), 2cos(t)]",
+            "tex": "\\left[-2 \\sin\\left(t\\right), 2 \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Turn it by a quarter to the right. This arrow points across the curve:",
+            "text": "[2cos(t), 2sin(t)]",
+            "tex": "\\left[2 \\cos\\left(t\\right), 2 \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The dot product of the field and this arrow:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(0, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 0 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(0, t, 0, 2pi) = 0",
+            "tex": "\\int_{0}^{2 \\pi} 0 \\, dt = 0"
+          }
+        ],
+        "note": "Arrows that cross from left to right count with a plus. For a loop that runs counterclockwise, that's out of the inside."
+      }
+    },
+    {
+      "line": "fluxacross((2, 3), (0, 0), (4, 0))",
+      "result": {
+        "typed": "\\operatorname{fluxacross}\\left(\\left(2, 3\\right), \\left(0, 0\\right), \\left(4, 0\\right)\\right)",
+        "text": "-12",
+        "tex": "-12",
+        "steps": [
+          {
+            "say": "Turn the field by a quarter to the left. What crosses the way now points along it.",
+            "text": "[-3, 2]",
+            "tex": "\\left[-3, 2\\right]"
+          },
+          {
+            "say": "From (0, 0) to (4, 0), the way is (4t, 0), for t from 0 to 1. The integral of -12 is -12."
+          }
+        ],
+        "note": "Arrows that cross from left to right count with a plus. For a loop that runs counterclockwise, that's out of the inside."
+      }
+    },
+    {
+      "line": "fluxacross((x, y), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{fluxacross}\\left(\\left(x, y\\right), \\left(0, 0\\right), \\left(1, 0\\right), \\left(1, 1\\right), \\left(0, 1\\right), \\left(0, 0\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Turn the field by a quarter to the left. What crosses the way now points along it.",
+            "text": "[-y, x]",
+            "tex": "\\left[-y, x\\right]"
+          },
+          {
+            "say": "From (0, 0) to (1, 0), the way is (t, 0), for t from 0 to 1. The integral of 0 is 0."
+          },
+          {
+            "say": "From (1, 0) to (1, 1), the way is (1, t), for t from 0 to 1. The integral of 1 is 1."
+          },
+          {
+            "say": "From (1, 1) to (0, 1), the way is (1 - t, 1), for t from 0 to 1. The integral of 1 is 1."
+          },
+          {
+            "say": "From (0, 1) to (0, 0), the way is (0, 1 - t), for t from 0 to 1. The integral of 0 is 0."
+          },
+          {
+            "say": "Add the pieces.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "Arrows that cross from left to right count with a plus. For a loop that runs counterclockwise, that's out of the inside."
+      }
+    },
+    {
+      "line": "fluxacross((x*y, y), (t, t^2), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{fluxacross}\\left(\\left(x y, y\\right), \\left(t, t^{2}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "1/15",
+        "tex": "\\frac{1}{15}",
+        "decimal": "0.06666666667",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[t^3, t^2]",
+            "tex": "\\left[t^{3}, t^{2}\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[1, 2t]",
+            "tex": "\\left[1, 2t\\right]"
+          },
+          {
+            "say": "Turn it by a quarter to the right. This arrow points across the curve:",
+            "text": "[2t, -1]",
+            "tex": "\\left[2t, -1\\right]"
+          },
+          {
+            "say": "The dot product of the field and this arrow:",
+            "text": "2t^4 - t^2",
+            "tex": "2t^{4} - t^{2}"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(2t^4 - t^2, t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(2t^{4} - t^{2}\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2t^5/5 - t^3/3",
+            "tex": "\\frac{2t^{5}}{5} - \\frac{t^{3}}{3}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "1/15",
+            "tex": "\\frac{1}{15}"
+          }
+        ],
+        "note": "Arrows that cross from left to right count with a plus. For a loop that runs counterclockwise, that's out of the inside."
+      }
+    },
+    {
+      "line": "fluxacross((x/(x^2 + y^2), y/(x^2 + y^2)), (3cos(t), 3sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{fluxacross}\\left(\\left(\\frac{x}{x^{2} + y^{2}}, \\frac{y}{x^{2} + y^{2}}\\right), \\left(3 \\cos\\left(t\\right), 3 \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[cos(t)/3, sin(t)/3]",
+            "tex": "\\left[\\frac{\\cos\\left(t\\right)}{3}, \\frac{\\sin\\left(t\\right)}{3}\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-3sin(t), 3cos(t)]",
+            "tex": "\\left[-3 \\sin\\left(t\\right), 3 \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Turn it by a quarter to the right. This arrow points across the curve:",
+            "text": "[3cos(t), 3sin(t)]",
+            "tex": "\\left[3 \\cos\\left(t\\right), 3 \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The dot product of the field and this arrow:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(1, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "Arrows that cross from left to right count with a plus. For a loop that runs counterclockwise, that's out of the inside."
+      }
+    },
+    {
+      "line": "enclosed((3cos(t), 2sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(3 \\cos\\left(t\\right), 2 \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "6pi",
+        "tex": "6 \\pi",
+        "decimal": "18.84955592",
+        "steps": [
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-3sin(t), 2cos(t)]",
+            "tex": "\\left[-3 \\sin\\left(t\\right), 2 \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Half of x times y' minus y times x':",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Integrate it once around.",
+            "text": "integrate(3, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 3 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(3, t, 0, 2pi) = 6pi",
+            "tex": "\\int_{0}^{2 \\pi} 3 \\, dt = 6 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "enclosed((a*cos(t), b*sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(a \\cos\\left(t\\right), b \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "pi*a*b",
+        "tex": "\\pi a b",
+        "steps": [
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-a*sin(t), b*cos(t)]",
+            "tex": "\\left[-a \\sin\\left(t\\right), b \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Half of x times y' minus y times x':",
+            "text": "a*b/2",
+            "tex": "\\frac{a b}{2}"
+          },
+          {
+            "say": "Integrate it once around.",
+            "text": "integrate(a*b/2, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{a b}{2} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "a*b*t/2",
+            "tex": "\\frac{a b t}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "pi*a*b",
+            "tex": "\\pi a b"
+          }
+        ]
+      }
+    },
+    {
+      "line": "enclosed((cos(t)^3, sin(t)^3), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(\\cos^{3}\\left(t\\right), \\sin^{3}\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "3pi/8",
+        "tex": "\\frac{3 \\pi}{8}",
+        "decimal": "1.178097245",
+        "steps": [
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-3cos(t)^2*sin(t), 3cos(t)*sin(t)^2]",
+            "tex": "\\left[-3 \\cos^{2}\\left(t\\right) \\sin\\left(t\\right), 3 \\cos\\left(t\\right) \\sin^{2}\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Half of x times y' minus y times x':",
+            "text": "3cos(t)^2/2 - 3cos(t)^4/2",
+            "tex": "\\frac{3 \\cos^{2}\\left(t\\right)}{2} - \\frac{3 \\cos^{4}\\left(t\\right)}{2}"
+          },
+          {
+            "say": "Integrate it once around.",
+            "text": "integrate(3cos(t)^2/2 - 3cos(t)^4/2, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\left(\\frac{3 \\cos^{2}\\left(t\\right)}{2} - \\frac{3 \\cos^{4}\\left(t\\right)}{2}\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "3t/16 - 3sin(4t)/64",
+            "tex": "\\frac{3t}{16} - \\frac{3 \\sin\\left(4t\\right)}{64}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "3pi/8",
+            "tex": "\\frac{3 \\pi}{8}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "enclosed((sin(t), cos(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(\\sin\\left(t\\right), \\cos\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "pi",
+        "tex": "\\pi",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "The velocity along the curve:",
+            "text": "[cos(t), -sin(t)]",
+            "tex": "\\left[\\cos\\left(t\\right), -\\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Half of x times y' minus y times x':",
+            "text": "-1/2",
+            "tex": "-\\frac{1}{2}"
+          },
+          {
+            "say": "Integrate it once around.",
+            "text": "integrate(-1/2, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\left(-\\frac{1}{2}\\right) \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(-1/2, t, 0, 2pi) = -pi",
+            "tex": "\\int_{0}^{2 \\pi} \\left(-\\frac{1}{2}\\right) \\, dt = -\\pi"
+          },
+          {
+            "say": "The edge runs clockwise, so change the sign.",
+            "text": "pi",
+            "tex": "\\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "enclosed((0, 0), (4, 0), (1, 3))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(0, 0\\right), \\left(4, 0\\right), \\left(1, 3\\right)\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "From (0, 0) to (4, 0): the first x times the second y, minus the second x times the first y. That gives 0."
+          },
+          {
+            "say": "From (4, 0) to (1, 3): the first x times the second y, minus the second x times the first y. That gives 12."
+          },
+          {
+            "say": "From (1, 3) to (0, 0): the first x times the second y, minus the second x times the first y. That gives 0."
+          },
+          {
+            "say": "Add them, and take half of it.",
+            "text": "6",
+            "tex": "6"
+          }
+        ]
+      }
+    },
+    {
+      "line": "enclosed((0, 0), (0, 2), (2, 2), (2, 0), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(0, 0\\right), \\left(0, 2\\right), \\left(2, 2\\right), \\left(2, 0\\right), \\left(0, 0\\right)\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "From (0, 0) to (0, 2): the first x times the second y, minus the second x times the first y. That gives 0."
+          },
+          {
+            "say": "From (0, 2) to (2, 2): the first x times the second y, minus the second x times the first y. That gives -4."
+          },
+          {
+            "say": "From (2, 2) to (2, 0): the first x times the second y, minus the second x times the first y. That gives -4."
+          },
+          {
+            "say": "From (2, 0) to (0, 0): the first x times the second y, minus the second x times the first y. That gives 0."
+          },
+          {
+            "say": "Add them, and take half of it.",
+            "text": "-4",
+            "tex": "-4"
+          },
+          {
+            "say": "The edge runs clockwise, so change the sign.",
+            "text": "4",
+            "tex": "4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "enclosed((t^2 - 1, t^3 - t), (t, -1, 1))",
+      "result": {
+        "typed": "\\operatorname{enclosed}\\left(\\left(t^{2} - 1, t^{3} - t\\right), \\left(t, -1, 1\\right)\\right)",
+        "text": "8/15",
+        "tex": "\\frac{8}{15}",
+        "decimal": "0.5333333333",
+        "steps": [
+          {
+            "say": "The velocity along the curve:",
+            "text": "[2t, 3t^2 - 1]",
+            "tex": "\\left[2t, 3t^{2} - 1\\right]"
+          },
+          {
+            "say": "Half of x times y' minus y times x':",
+            "text": "t^4/2 - t^2 + 1/2",
+            "tex": "\\frac{t^{4}}{2} - t^{2} + \\frac{1}{2}"
+          },
+          {
+            "say": "Integrate it once around.",
+            "text": "integrate(t^4/2 - t^2 + 1/2, t, -1, 1)",
+            "tex": "\\int_{-1}^{1} \\left(\\frac{t^{4}}{2} - t^{2} + \\frac{1}{2}\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t^5/10 - t^3/3 + t/2",
+            "tex": "\\frac{t^{5}}{10} - \\frac{t^{3}}{3} + \\frac{t}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "8/15",
+            "tex": "\\frac{8}{15}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "circulation((-y, x), (y, 0, x), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{circulation}\\left(\\left(-y, x\\right), \\left(y, 0, x\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "By Green's theorem, add it up over the region."
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(2, y, 0, x) = 2x",
+            "tex": "\\int_{0}^{x} 2 \\, dy = 2x"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(2x, x, 0, 2)",
+            "tex": "\\int_{0}^{2} 2x \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^2",
+            "tex": "x^{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "4",
+            "tex": "4"
+          }
+        ],
+        "note": "That's the integral along the edge, counterclockwise."
+      }
+    },
+    {
+      "line": "circulation((x*y, x^2), (y, 0, 1), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{circulation}\\left(\\left(x y, x^{2}\\right), \\left(y, 0, 1\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "By Green's theorem, add it up over the region."
+          },
+          {
+            "say": "First the inside. Integrate for y. Treat x like a number.",
+            "text": "integrate(x, y, 0, 1)",
+            "tex": "\\int_{0}^{1} x \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x*y",
+            "tex": "x y"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "x",
+            "tex": "x"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(x, x, 0, 2)",
+            "tex": "\\int_{0}^{2} x \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^2/2",
+            "tex": "\\frac{x^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "That's the integral along the edge, counterclockwise."
+      }
+    },
+    {
+      "line": "circulation((-y^3, x^3), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{circulation}\\left(\\left(-y^{3}, x^{3}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "3pi/2",
+        "tex": "\\frac{3 \\pi}{2}",
+        "decimal": "4.71238898",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "3x^2 + 3y^2",
+            "tex": "3x^{2} + 3y^{2}"
+          },
+          {
+            "say": "By Green's theorem, add it up over the region."
+          },
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "With the new letters, it's:",
+            "text": "3r^2",
+            "tex": "3r^{2}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(3r^3, r, 0, 1)",
+            "tex": "\\int_{0}^{1} 3r^{3} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "3r^4/4",
+            "tex": "\\frac{3r^{4}}{4}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "3/4",
+            "tex": "\\frac{3}{4}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(3/4, t, 0, 2pi) = 3pi/2",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{3}{4} \\, dt = \\frac{3 \\pi}{2}"
+          }
+        ],
+        "note": "That's the integral along the edge, counterclockwise."
+      }
+    },
+    {
+      "line": "circulation((-y/(x^2 + y^2), x/(x^2 + y^2)), (r, 1, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{circulation}\\left(\\left(-\\frac{y}{x^{2} + y^{2}}, \\frac{x}{x^{2} + y^{2}}\\right), \\left(r, 1, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "By Green's theorem, add it up over the region."
+          },
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(0, r, 1, 2) = 0",
+            "tex": "\\int_{1}^{2} 0 \\, dr = 0"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(0, t, 0, 2pi) = 0",
+            "tex": "\\int_{0}^{2 \\pi} 0 \\, dt = 0"
+          }
+        ],
+        "note": "The field has places without a value. If one of them is inside, the edge tells something else."
+      }
+    },
+    {
+      "line": "circulation((e^x, y^2), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{circulation}\\left(\\left(e^{x}, y^{2}\\right), \\left(y, 0, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "By Green's theorem, add it up over the region."
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(0, y, 0, 1) = 0",
+            "tex": "\\int_{0}^{1} 0 \\, dy = 0"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(0, x, 0, 1) = 0",
+            "tex": "\\int_{0}^{1} 0 \\, dx = 0"
+          }
+        ],
+        "note": "That's the integral along the edge, counterclockwise."
+      }
+    },
+    {
+      "line": "outflow((x, y, z), (r, 0, 2), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{outflow}\\left(\\left(x, y, z\\right), \\left(r, 0, 2\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "32pi",
+        "tex": "32 \\pi",
+        "decimal": "100.5309649",
+        "steps": [
+          {
+            "say": "The divergence of the field:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "By Gauss's theorem, add it up over the solid."
+          },
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for r. Treat p like a number.",
+            "text": "integrate(3r^2*sin(p), r, 0, 2)",
+            "tex": "\\int_{0}^{2} 3r^{2} \\sin\\left(p\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^3*sin(p)",
+            "tex": "r^{3} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "8sin(p)",
+            "tex": "8 \\sin\\left(p\\right)"
+          },
+          {
+            "say": "Now the next one. Integrate for p.",
+            "text": "integrate(8sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} 8 \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-8cos(p)",
+            "tex": "-8 \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "16",
+            "tex": "16"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(16, t, 0, 2pi) = 32pi",
+            "tex": "\\int_{0}^{2 \\pi} 16 \\, dt = 32 \\pi"
+          }
+        ],
+        "note": "That's what flows out across the whole surface."
+      }
+    },
+    {
+      "line": "outflow((x^2, y^2, z^2), (z, 0, 1), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{outflow}\\left(\\left(x^{2}, y^{2}, z^{2}\\right), \\left(z, 0, 1\\right), \\left(y, 0, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "The divergence of the field:",
+            "text": "2x + 2y + 2z",
+            "tex": "2x + 2y + 2z"
+          },
+          {
+            "say": "By Gauss's theorem, add it up over the solid."
+          },
+          {
+            "say": "First the inside. Integrate for z. Treat x and y like numbers.",
+            "text": "integrate(2x + 2y + 2z, z, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(2x + 2y + 2z\\right) \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2x*z + 2y*z + z^2",
+            "tex": "2x z + 2y z + z^{2}"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "2x + 2y + 1",
+            "tex": "2x + 2y + 1"
+          },
+          {
+            "say": "Now the next one. Integrate for y. Treat x like a number.",
+            "text": "integrate(2x + 2y + 1, y, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(2x + 2y + 1\\right) \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2x*y + y^2 + y",
+            "tex": "2x y + y^{2} + y"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "2x + 2",
+            "tex": "2x + 2"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(2x + 2, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(2x + 2\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x^2 + 2x",
+            "tex": "x^{2} + 2x"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "3",
+            "tex": "3"
+          }
+        ],
+        "note": "That's what flows out across the whole surface."
+      }
+    },
+    {
+      "line": "outflow((x*y, y), (y, 0, 1), (x, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{outflow}\\left(\\left(x y, y\\right), \\left(y, 0, 1\\right), \\left(x, 0, 2\\right)\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "The divergence of the field:",
+            "text": "y + 1",
+            "tex": "y + 1"
+          },
+          {
+            "say": "By Green's theorem, add it up over the region."
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(y + 1, y, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(y + 1\\right) \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "y^2/2 + y",
+            "tex": "\\frac{y^{2}}{2} + y"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "3/2",
+            "tex": "\\frac{3}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(3/2, x, 0, 2) = 3",
+            "tex": "\\int_{0}^{2} \\frac{3}{2} \\, dx = 3"
+          }
+        ],
+        "note": "That's what flows out across the whole edge."
+      }
+    },
+    {
+      "line": "outflow((x^3, y^3, z^3), (r, 0, 1), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{outflow}\\left(\\left(x^{3}, y^{3}, z^{3}\\right), \\left(r, 0, 1\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "12pi/5",
+        "tex": "\\frac{12 \\pi}{5}",
+        "decimal": "7.539822369",
+        "steps": [
+          {
+            "say": "The divergence of the field:",
+            "text": "3x^2 + 3y^2 + 3z^2",
+            "tex": "3x^{2} + 3y^{2} + 3z^{2}"
+          },
+          {
+            "say": "By Gauss's theorem, add it up over the solid."
+          },
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r^2*sin(p)",
+            "tex": "r^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "With the new letters, it's:",
+            "text": "3r^2",
+            "tex": "3r^{2}"
+          },
+          {
+            "say": "First the inside. Integrate for r. Treat p like a number.",
+            "text": "integrate(3r^4*sin(p), r, 0, 1)",
+            "tex": "\\int_{0}^{1} 3r^{4} \\sin\\left(p\\right) \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "3r^5*sin(p)/5",
+            "tex": "\\frac{3r^{5} \\sin\\left(p\\right)}{5}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "3sin(p)/5",
+            "tex": "\\frac{3 \\sin\\left(p\\right)}{5}"
+          },
+          {
+            "say": "Now the next one. Integrate for p.",
+            "text": "integrate(3sin(p)/5, p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} \\frac{3 \\sin\\left(p\\right)}{5} \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-3cos(p)/5",
+            "tex": "-\\frac{3 \\cos\\left(p\\right)}{5}"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "6/5",
+            "tex": "\\frac{6}{5}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(6/5, t, 0, 2pi) = 12pi/5",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{6}{5} \\, dt = \\frac{12 \\pi}{5}"
+          }
+        ],
+        "note": "That's what flows out across the whole surface."
+      }
+    },
+    {
+      "line": "outflow((x, y, z^2), (z, 0, 3), (r, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{outflow}\\left(\\left(x, y, z^{2}\\right), \\left(z, 0, 3\\right), \\left(r, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "60pi",
+        "tex": "60 \\pi",
+        "decimal": "188.4955592",
+        "steps": [
+          {
+            "say": "The divergence of the field:",
+            "text": "2z + 2",
+            "tex": "2z + 2"
+          },
+          {
+            "say": "By Gauss's theorem, add it up over the solid."
+          },
+          {
+            "say": "In round coordinates, a small piece comes with this factor:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "First the inside. Integrate for z. Treat r like a number.",
+            "text": "integrate(2r*z + 2r, z, 0, 3)",
+            "tex": "\\int_{0}^{3} \\left(2r z + 2r\\right) \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r*z^2 + 2r*z",
+            "tex": "r z^{2} + 2r z"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "15r",
+            "tex": "15r"
+          },
+          {
+            "say": "Now the next one. Integrate for r.",
+            "text": "integrate(15r, r, 0, 2)",
+            "tex": "\\int_{0}^{2} 15r \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "15r^2/2",
+            "tex": "\\frac{15r^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "30",
+            "tex": "30"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(30, t, 0, 2pi) = 60pi",
+            "tex": "\\int_{0}^{2 \\pi} 30 \\, dt = 60 \\pi"
+          }
+        ],
+        "note": "That's what flows out across the whole surface."
+      }
+    },
+    {
+      "line": "surfacenormal((r*cos(t), r*sin(t), r^2), (1, 0))",
+      "result": {
+        "typed": "\\operatorname{surfacenormal}\\left(\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), r^{2}\\right), \\left(1, 0\\right)\\right)",
+        "text": "[-2, 0, 1]",
+        "tex": "\\left[-2, 0, 1\\right]",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), 2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-2r^2*cos(t), -2r^2*sin(t), r]",
+            "tex": "\\left[-2r^{2} \\cos\\left(t\\right), -2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "Put in r = 1 and t = 0.",
+            "text": "[-2, 0, 1]",
+            "tex": "\\left[-2, 0, 1\\right]"
+          },
+          {
+            "say": "The plane through (1, 0, 1) with this normal touches the surface:",
+            "text": "z - 2x = -1",
+            "tex": "z - 2x = -1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacenormal((x, y, x^2 + y^2))",
+      "result": {
+        "typed": "\\operatorname{surfacenormal}\\left(\\left(x, y, x^{2} + y^{2}\\right)\\right)",
+        "text": "[-2x, -2y, 1]",
+        "tex": "\\left[-2x, -2y, 1\\right]",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only x grows:",
+            "text": "[1, 0, 2x]",
+            "tex": "\\left[1, 0, 2x\\right]"
+          },
+          {
+            "say": "The one if only y grows:",
+            "text": "[0, 1, 2y]",
+            "tex": "\\left[0, 1, 2y\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-2x, -2y, 1]",
+            "tex": "\\left[-2x, -2y, 1\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacenormal((u + v, u - v, u*v), (1, 2))",
+      "result": {
+        "typed": "\\operatorname{surfacenormal}\\left(\\left(u + v, u - v, u v\\right), \\left(1, 2\\right)\\right)",
+        "text": "[3, 1, -2]",
+        "tex": "\\left[3, 1, -2\\right]",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only u grows:",
+            "text": "[1, 1, v]",
+            "tex": "\\left[1, 1, v\\right]"
+          },
+          {
+            "say": "The one if only v grows:",
+            "text": "[1, -1, u]",
+            "tex": "\\left[1, -1, u\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[u + v, v - u, -2]",
+            "tex": "\\left[u + v, v - u, -2\\right]"
+          },
+          {
+            "say": "Put in u = 1 and v = 2.",
+            "text": "[3, 1, -2]",
+            "tex": "\\left[3, 1, -2\\right]"
+          },
+          {
+            "say": "The plane through (3, -1, 2) with this normal touches the surface:",
+            "text": "3x + y - 2z = 4",
+            "tex": "3x + y - 2z = 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacenormal((r*cos(t), r*sin(t), r), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{surfacenormal}\\left(\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), r\\right), \\left(0, 0\\right)\\right)",
+        "text": "[0, 0, 0]",
+        "tex": "\\left[0, 0, 0\\right]",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), 1]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-r*cos(t), -r*sin(t), r]",
+            "tex": "\\left[-r \\cos\\left(t\\right), -r \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "Put in r = 0 and t = 0.",
+            "text": "[0, 0, 0]",
+            "tex": "\\left[0, 0, 0\\right]"
+          }
+        ],
+        "note": "The arrow is 0 here, so the two letters give no direction at this place."
+      }
+    },
+    {
+      "line": "surfacearea((r*cos(t), r*sin(t), r^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), r^{2}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "5sqrt(5)*pi/6 - pi/6",
+        "tex": "\\frac{5 \\sqrt{5} \\pi}{6} - \\frac{\\pi}{6}",
+        "decimal": "5.3304135",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), 2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-2r^2*cos(t), -2r^2*sin(t), r]",
+            "tex": "\\left[-2r^{2} \\cos\\left(t\\right), -2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "r*sqrt(4r^2 + 1)",
+            "tex": "r \\sqrt{4r^{2} + 1}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r*sqrt(4r^2 + 1), r, 0, 1)",
+            "tex": "\\int_{0}^{1} r \\sqrt{4r^{2} + 1} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "(4r^2 + 1)^(3/2)/12",
+            "tex": "\\frac{\\left(4r^{2} + 1\\right)^{\\frac{3}{2}}}{12}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "(5sqrt(5) - 1)/12",
+            "tex": "\\frac{5 \\sqrt{5} - 1}{12}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate((5sqrt(5) - 1)/12, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{5 \\sqrt{5} - 1}{12} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "5sqrt(5)*t/12 - t/12",
+            "tex": "\\frac{5 \\sqrt{5}t}{12} - \\frac{t}{12}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "5sqrt(5)*pi/6 - pi/6",
+            "tex": "\\frac{5 \\sqrt{5} \\pi}{6} - \\frac{\\pi}{6}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea((2sin(p)*cos(t), 2sin(p)*sin(t), 2cos(p)), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(2 \\sin\\left(p\\right) \\cos\\left(t\\right), 2 \\sin\\left(p\\right) \\sin\\left(t\\right), 2 \\cos\\left(p\\right)\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "16pi",
+        "tex": "16 \\pi",
+        "decimal": "50.26548246",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only p grows:",
+            "text": "[2cos(p)*cos(t), 2cos(p)*sin(t), -2sin(p)]",
+            "tex": "\\left[2 \\cos\\left(p\\right) \\cos\\left(t\\right), 2 \\cos\\left(p\\right) \\sin\\left(t\\right), -2 \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-2sin(p)*sin(t), 2cos(t)*sin(p), 0]",
+            "tex": "\\left[-2 \\sin\\left(p\\right) \\sin\\left(t\\right), 2 \\cos\\left(t\\right) \\sin\\left(p\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[4cos(t)*sin(p)^2, 4sin(p)^2*sin(t), 4cos(p)*sin(p)]",
+            "tex": "\\left[4 \\cos\\left(t\\right) \\sin^{2}\\left(p\\right), 4 \\sin^{2}\\left(p\\right) \\sin\\left(t\\right), 4 \\cos\\left(p\\right) \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "4sin(p)",
+            "tex": "4 \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for p.",
+            "text": "integrate(4sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} 4 \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-4cos(p)",
+            "tex": "-4 \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "8",
+            "tex": "8"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(8, t, 0, 2pi) = 16pi",
+            "tex": "\\int_{0}^{2 \\pi} 8 \\, dt = 16 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea((R*sin(p)*cos(t), R*sin(p)*sin(t), R*cos(p)), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(R \\sin\\left(p\\right) \\cos\\left(t\\right), R \\sin\\left(p\\right) \\sin\\left(t\\right), R \\cos\\left(p\\right)\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "4pi*R^2",
+        "tex": "4 \\pi R^{2}",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only p grows:",
+            "text": "[R*cos(p)*cos(t), R*cos(p)*sin(t), -R*sin(p)]",
+            "tex": "\\left[R \\cos\\left(p\\right) \\cos\\left(t\\right), R \\cos\\left(p\\right) \\sin\\left(t\\right), -R \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-R*sin(p)*sin(t), R*cos(t)*sin(p), 0]",
+            "tex": "\\left[-R \\sin\\left(p\\right) \\sin\\left(t\\right), R \\cos\\left(t\\right) \\sin\\left(p\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[R^2*cos(t)*sin(p)^2, R^2*sin(p)^2*sin(t), R^2*cos(p)*sin(p)]",
+            "tex": "\\left[R^{2} \\cos\\left(t\\right) \\sin^{2}\\left(p\\right), R^{2} \\sin^{2}\\left(p\\right) \\sin\\left(t\\right), R^{2} \\cos\\left(p\\right) \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "R^2*sin(p)",
+            "tex": "R^{2} \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for p. Treat R like a number.",
+            "text": "integrate(R^2*sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} R^{2} \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-R^2*cos(p)",
+            "tex": "-R^{2} \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "2R^2",
+            "tex": "2R^{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for t. Treat R like a number.",
+            "text": "integrate(2R^2, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 2R^{2} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2R^2*t",
+            "tex": "2R^{2}t"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "4pi*R^2",
+            "tex": "4 \\pi R^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea((3cos(t), 3sin(t), z), (z, 0, 5), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(3 \\cos\\left(t\\right), 3 \\sin\\left(t\\right), z\\right), \\left(z, 0, 5\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "30pi",
+        "tex": "30 \\pi",
+        "decimal": "94.24777961",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only t grows:",
+            "text": "[-3sin(t), 3cos(t), 0]",
+            "tex": "\\left[-3 \\sin\\left(t\\right), 3 \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The one if only z grows:",
+            "text": "[0, 0, 1]",
+            "tex": "\\left[0, 0, 1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[3cos(t), 3sin(t), 0]",
+            "tex": "\\left[3 \\cos\\left(t\\right), 3 \\sin\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "First the inside. Integrate for z.",
+            "text": "integrate(3, z, 0, 5) = 15",
+            "tex": "\\int_{0}^{5} 3 \\, dz = 15"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(15, t, 0, 2pi) = 30pi",
+            "tex": "\\int_{0}^{2 \\pi} 15 \\, dt = 30 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea((r*cos(t), r*sin(t), r), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), r\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "sqrt(2)*pi",
+        "tex": "\\sqrt{2} \\pi",
+        "decimal": "4.442882938",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), 1]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-r*cos(t), -r*sin(t), r]",
+            "tex": "\\left[-r \\cos\\left(t\\right), -r \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "sqrt(2)*r",
+            "tex": "\\sqrt{2}r"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(sqrt(2)*r, r, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{2}r \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(2)*r^2/2",
+            "tex": "\\frac{\\sqrt{2}r^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "sqrt(2)/2",
+            "tex": "\\frac{\\sqrt{2}}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(sqrt(2)/2, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{\\sqrt{2}}{2} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(2)*t/2",
+            "tex": "\\frac{\\sqrt{2}t}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "sqrt(2)*pi",
+            "tex": "\\sqrt{2} \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea((x, y, 2x + 2y), (y, 0, 1), (x, 0, 3))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(x, y, 2x + 2y\\right), \\left(y, 0, 1\\right), \\left(x, 0, 3\\right)\\right)",
+        "text": "9",
+        "tex": "9",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only x grows:",
+            "text": "[1, 0, 2]",
+            "tex": "\\left[1, 0, 2\\right]"
+          },
+          {
+            "say": "The one if only y grows:",
+            "text": "[0, 1, 2]",
+            "tex": "\\left[0, 1, 2\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-2, -2, 1]",
+            "tex": "\\left[-2, -2, 1\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(3, y, 0, 1) = 3",
+            "tex": "\\int_{0}^{1} 3 \\, dy = 3"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(3, x, 0, 3) = 9",
+            "tex": "\\int_{0}^{3} 3 \\, dx = 9"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea(((3 + cos(p))*cos(t), (3 + cos(p))*sin(t), sin(p)), (p, 0, 2pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(\\left(3 + \\cos\\left(p\\right)\\right) \\cos\\left(t\\right), \\left(3 + \\cos\\left(p\\right)\\right) \\sin\\left(t\\right), \\sin\\left(p\\right)\\right), \\left(p, 0, 2 \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "118.4352528",
+        "tex": "118.4352528",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only p grows:",
+            "text": "[-cos(t)*sin(p), -sin(p)*sin(t), cos(p)]",
+            "tex": "\\left[-\\cos\\left(t\\right) \\sin\\left(p\\right), -\\sin\\left(p\\right) \\sin\\left(t\\right), \\cos\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-sin(t)(cos(p) + 3), cos(t)(cos(p) + 3), 0]",
+            "tex": "\\left[-\\sin\\left(t\\right) \\left(\\cos\\left(p\\right) + 3\\right), \\cos\\left(t\\right) \\left(\\cos\\left(p\\right) + 3\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-cos(p)^2*cos(t) - 3cos(p)*cos(t), -cos(p)^2*sin(t) - 3cos(p)*sin(t), -cos(p)*sin(p) - 3sin(p)]",
+            "tex": "\\left[-\\cos^{2}\\left(p\\right) \\cos\\left(t\\right) - 3 \\cos\\left(p\\right) \\cos\\left(t\\right), -\\cos^{2}\\left(p\\right) \\sin\\left(t\\right) - 3 \\cos\\left(p\\right) \\sin\\left(t\\right), -\\cos\\left(p\\right) \\sin\\left(p\\right) - 3 \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "sqrt(cos(p)^2 + 6cos(p) + 9)",
+            "tex": "\\sqrt{\\cos^{2}\\left(p\\right) + 6 \\cos\\left(p\\right) + 9}"
+          },
+          {
+            "say": "First the inside. SparkQuill finds no antiderivative for p, so it adds up very many small parts.",
+            "text": "integrate(sqrt(cos(p)^2 + 6cos(p) + 9), p, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\sqrt{\\cos^{2}\\left(p\\right) + 6 \\cos\\left(p\\right) + 9} \\, dp"
+          }
+        ],
+        "note": "This is a decimal."
+      }
+    },
+    {
+      "line": "surfacearea((r*cos(t), r*sin(t), t), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), t\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "sqrt(2)*pi + pi*ln(1 + sqrt(2))",
+        "tex": "\\sqrt{2} \\pi + \\pi \\ln\\left(1 + \\sqrt{2}\\right)",
+        "decimal": "7.211799724",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), 0]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 1]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[sin(t), -cos(t), r]",
+            "tex": "\\left[\\sin\\left(t\\right), -\\cos\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "sqrt(r^2 + 1)",
+            "tex": "\\sqrt{r^{2} + 1}"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(sqrt(r^2 + 1), r, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{r^{2} + 1} \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r*sqrt(r^2 + 1)/2 + ln(abs(r + sqrt(r^2 + 1)))/2",
+            "tex": "\\frac{r \\sqrt{r^{2} + 1}}{2} + \\frac{\\ln\\left(\\left|r + \\sqrt{r^{2} + 1}\\right|\\right)}{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "sqrt(2)/2 + ln(1 + sqrt(2))/2",
+            "tex": "\\frac{\\sqrt{2}}{2} + \\frac{\\ln\\left(1 + \\sqrt{2}\\right)}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(sqrt(2)/2 + ln(1 + sqrt(2))/2, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\left(\\frac{\\sqrt{2}}{2} + \\frac{\\ln\\left(1 + \\sqrt{2}\\right)}{2}\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(2)*t/2 + t*ln(1 + sqrt(2))/2",
+            "tex": "\\frac{\\sqrt{2}t}{2} + \\frac{t \\ln\\left(1 + \\sqrt{2}\\right)}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "sqrt(2)*pi + pi*ln(1 + sqrt(2))",
+            "tex": "\\sqrt{2} \\pi + \\pi \\ln\\left(1 + \\sqrt{2}\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "surfacearea((x, y, x*y), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{surfacearea}\\left(\\left(x, y, x y\\right), \\left(y, 0, 1\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "1.280789275",
+        "tex": "1.280789275",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only x grows:",
+            "text": "[1, 0, y]",
+            "tex": "\\left[1, 0, y\\right]"
+          },
+          {
+            "say": "The one if only y grows:",
+            "text": "[0, 1, x]",
+            "tex": "\\left[0, 1, x\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[-y, -x, 1]",
+            "tex": "\\left[-y, -x, 1\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "sqrt(x^2 + y^2 + 1)",
+            "tex": "\\sqrt{x^{2} + y^{2} + 1}"
+          },
+          {
+            "say": "First the inside. SparkQuill finds no antiderivative for y, so it adds up very many small parts.",
+            "text": "integrate(sqrt(x^2 + y^2 + 1), y, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{x^{2} + y^{2} + 1} \\, dy"
+          }
+        ],
+        "note": "This is a decimal."
+      }
+    },
+    {
+      "line": "oversurface(z, (cos(t), sin(t), z), (z, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{oversurface}\\left(z, \\left(\\cos\\left(t\\right), \\sin\\left(t\\right), z\\right), \\left(z, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "4pi",
+        "tex": "4 \\pi",
+        "decimal": "12.56637061",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only t grows:",
+            "text": "[-sin(t), cos(t), 0]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The one if only z grows:",
+            "text": "[0, 0, 1]",
+            "tex": "\\left[0, 0, 1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[cos(t), sin(t), 0]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "The function on the surface:",
+            "text": "z",
+            "tex": "z"
+          },
+          {
+            "say": "Multiply them.",
+            "text": "z",
+            "tex": "z"
+          },
+          {
+            "say": "First the inside. Integrate for z.",
+            "text": "integrate(z, z, 0, 2)",
+            "tex": "\\int_{0}^{2} z \\, dz"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "z^2/2",
+            "tex": "\\frac{z^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for z, and subtract.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(2, t, 0, 2pi) = 4pi",
+            "tex": "\\int_{0}^{2 \\pi} 2 \\, dt = 4 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "oversurface(z, (sin(p)*cos(t), sin(p)*sin(t), cos(p)), (p, 0, pi/2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{oversurface}\\left(z, \\left(\\sin\\left(p\\right) \\cos\\left(t\\right), \\sin\\left(p\\right) \\sin\\left(t\\right), \\cos\\left(p\\right)\\right), \\left(p, 0, \\frac{\\pi}{2}\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "pi",
+        "tex": "\\pi",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only p grows:",
+            "text": "[cos(p)*cos(t), cos(p)*sin(t), -sin(p)]",
+            "tex": "\\left[\\cos\\left(p\\right) \\cos\\left(t\\right), \\cos\\left(p\\right) \\sin\\left(t\\right), -\\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-sin(p)*sin(t), cos(t)*sin(p), 0]",
+            "tex": "\\left[-\\sin\\left(p\\right) \\sin\\left(t\\right), \\cos\\left(t\\right) \\sin\\left(p\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[cos(t)*sin(p)^2, sin(p)^2*sin(t), cos(p)*sin(p)]",
+            "tex": "\\left[\\cos\\left(t\\right) \\sin^{2}\\left(p\\right), \\sin^{2}\\left(p\\right) \\sin\\left(t\\right), \\cos\\left(p\\right) \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "sin(p)",
+            "tex": "\\sin\\left(p\\right)"
+          },
+          {
+            "say": "The function on the surface:",
+            "text": "cos(p)",
+            "tex": "\\cos\\left(p\\right)"
+          },
+          {
+            "say": "Multiply them.",
+            "text": "cos(p)*sin(p)",
+            "tex": "\\cos\\left(p\\right) \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for p.",
+            "text": "integrate(cos(p)*sin(p), p, 0, pi/2)",
+            "tex": "\\int_{0}^{\\frac{\\pi}{2}} \\cos\\left(p\\right) \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sin(p)^2/2",
+            "tex": "\\frac{\\sin^{2}\\left(p\\right)}{2}"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1/2, t, 0, 2pi) = pi",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{1}{2} \\, dt = \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "oversurface(x + y + z, (x, y, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{oversurface}\\left(x + y + z, \\left(x, y, 1 - x - y\\right), \\left(y, 0, 1 - x\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "sqrt(3)/2",
+        "tex": "\\frac{\\sqrt{3}}{2}",
+        "decimal": "0.8660254038",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only x grows:",
+            "text": "[1, 0, -1]",
+            "tex": "\\left[1, 0, -1\\right]"
+          },
+          {
+            "say": "The one if only y grows:",
+            "text": "[0, 1, -1]",
+            "tex": "\\left[0, 1, -1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "sqrt(3)",
+            "tex": "\\sqrt{3}"
+          },
+          {
+            "say": "The function on the surface:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Multiply them.",
+            "text": "sqrt(3)",
+            "tex": "\\sqrt{3}"
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(sqrt(3), y, 0, 1 - x)",
+            "tex": "\\int_{0}^{1 - x} \\sqrt{3} \\, dy"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(3)*y",
+            "tex": "\\sqrt{3}y"
+          },
+          {
+            "say": "Put in the borders for y, and subtract.",
+            "text": "sqrt(3)(1 - x)",
+            "tex": "\\sqrt{3} \\left(1 - x\\right)"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(sqrt(3)(1 - x), x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{3} \\left(1 - x\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(3)(x - x^2/2)",
+            "tex": "\\sqrt{3} \\left(x - \\frac{x^{2}}{2}\\right)"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "sqrt(3)/2",
+            "tex": "\\frac{\\sqrt{3}}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "oversurface(x^2 + y^2, (2sin(p)*cos(t), 2sin(p)*sin(t), 2cos(p)), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{oversurface}\\left(x^{2} + y^{2}, \\left(2 \\sin\\left(p\\right) \\cos\\left(t\\right), 2 \\sin\\left(p\\right) \\sin\\left(t\\right), 2 \\cos\\left(p\\right)\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "128pi/3",
+        "tex": "\\frac{128 \\pi}{3}",
+        "decimal": "134.0412866",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only p grows:",
+            "text": "[2cos(p)*cos(t), 2cos(p)*sin(t), -2sin(p)]",
+            "tex": "\\left[2 \\cos\\left(p\\right) \\cos\\left(t\\right), 2 \\cos\\left(p\\right) \\sin\\left(t\\right), -2 \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-2sin(p)*sin(t), 2cos(t)*sin(p), 0]",
+            "tex": "\\left[-2 \\sin\\left(p\\right) \\sin\\left(t\\right), 2 \\cos\\left(t\\right) \\sin\\left(p\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[4cos(t)*sin(p)^2, 4sin(p)^2*sin(t), 4cos(p)*sin(p)]",
+            "tex": "\\left[4 \\cos\\left(t\\right) \\sin^{2}\\left(p\\right), 4 \\sin^{2}\\left(p\\right) \\sin\\left(t\\right), 4 \\cos\\left(p\\right) \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The length of this arrow:",
+            "text": "4sin(p)",
+            "tex": "4 \\sin\\left(p\\right)"
+          },
+          {
+            "say": "The function on the surface:",
+            "text": "4sin(p)^2",
+            "tex": "4 \\sin^{2}\\left(p\\right)"
+          },
+          {
+            "say": "Multiply them.",
+            "text": "16sin(p)^3",
+            "tex": "16 \\sin^{3}\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for p.",
+            "text": "integrate(16sin(p)^3, p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} 16 \\sin^{3}\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "16(cos(p)^3/3 - cos(p))",
+            "tex": "16 \\left(\\frac{\\cos^{3}\\left(p\\right)}{3} - \\cos\\left(p\\right)\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "64/3",
+            "tex": "\\frac{64}{3}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(64/3, t, 0, 2pi) = 128pi/3",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{64}{3} \\, dt = \\frac{128 \\pi}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "flux((x, y, z), (x, y, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{flux}\\left(\\left(x, y, z\\right), \\left(x, y, 1 - x - y\\right), \\left(y, 0, 1 - x\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only x grows:",
+            "text": "[1, 0, -1]",
+            "tex": "\\left[1, 0, -1\\right]"
+          },
+          {
+            "say": "The one if only y grows:",
+            "text": "[0, 1, -1]",
+            "tex": "\\left[0, 1, -1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[x, y, -x - y + 1]",
+            "tex": "\\left[x, y, -x - y + 1\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(1, y, 0, 1 - x) = 1 - x",
+            "tex": "\\int_{0}^{1 - x} 1 \\, dy = 1 - x"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(1 - x, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(1 - x\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "x - x^2/2",
+            "tex": "x - \\frac{x^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "What flows along the normal counts with a plus. For the other side, change the sign."
+      }
+    },
+    {
+      "line": "flux((x, y, z), (2sin(p)*cos(t), 2sin(p)*sin(t), 2cos(p)), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{flux}\\left(\\left(x, y, z\\right), \\left(2 \\sin\\left(p\\right) \\cos\\left(t\\right), 2 \\sin\\left(p\\right) \\sin\\left(t\\right), 2 \\cos\\left(p\\right)\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "32pi",
+        "tex": "32 \\pi",
+        "decimal": "100.5309649",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only p grows:",
+            "text": "[2cos(p)*cos(t), 2cos(p)*sin(t), -2sin(p)]",
+            "tex": "\\left[2 \\cos\\left(p\\right) \\cos\\left(t\\right), 2 \\cos\\left(p\\right) \\sin\\left(t\\right), -2 \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-2sin(p)*sin(t), 2cos(t)*sin(p), 0]",
+            "tex": "\\left[-2 \\sin\\left(p\\right) \\sin\\left(t\\right), 2 \\cos\\left(t\\right) \\sin\\left(p\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[4cos(t)*sin(p)^2, 4sin(p)^2*sin(t), 4cos(p)*sin(p)]",
+            "tex": "\\left[4 \\cos\\left(t\\right) \\sin^{2}\\left(p\\right), 4 \\sin^{2}\\left(p\\right) \\sin\\left(t\\right), 4 \\cos\\left(p\\right) \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[2cos(t)*sin(p), 2sin(p)*sin(t), 2cos(p)]",
+            "tex": "\\left[2 \\cos\\left(t\\right) \\sin\\left(p\\right), 2 \\sin\\left(p\\right) \\sin\\left(t\\right), 2 \\cos\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "8sin(p)",
+            "tex": "8 \\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for p.",
+            "text": "integrate(8sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} 8 \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-8cos(p)",
+            "tex": "-8 \\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "16",
+            "tex": "16"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(16, t, 0, 2pi) = 32pi",
+            "tex": "\\int_{0}^{2 \\pi} 16 \\, dt = 32 \\pi"
+          }
+        ],
+        "note": "What flows along the normal counts with a plus. For the other side, change the sign."
+      }
+    },
+    {
+      "line": "flux((0, 0, 1), (r*cos(t), r*sin(t), 1 - r^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{flux}\\left(\\left(0, 0, 1\\right), \\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), 1 - r^{2}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "pi",
+        "tex": "\\pi",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), -2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), -2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[2r^2*cos(t), 2r^2*sin(t), r]",
+            "tex": "\\left[2r^{2} \\cos\\left(t\\right), 2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[0, 0, 1]",
+            "tex": "\\left[0, 0, 1\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "r",
+            "tex": "r"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(r, r, 0, 1)",
+            "tex": "\\int_{0}^{1} r \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^2/2",
+            "tex": "\\frac{r^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1/2, t, 0, 2pi) = pi",
+            "tex": "\\int_{0}^{2 \\pi} \\frac{1}{2} \\, dt = \\pi"
+          }
+        ],
+        "note": "What flows along the normal counts with a plus. For the other side, change the sign."
+      }
+    },
+    {
+      "line": "flux((x, y, 0), (cos(t), sin(t), z), (z, 0, 2), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{flux}\\left(\\left(x, y, 0\\right), \\left(\\cos\\left(t\\right), \\sin\\left(t\\right), z\\right), \\left(z, 0, 2\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "4pi",
+        "tex": "4 \\pi",
+        "decimal": "12.56637061",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only t grows:",
+            "text": "[-sin(t), cos(t), 0]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The one if only z grows:",
+            "text": "[0, 0, 1]",
+            "tex": "\\left[0, 0, 1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[cos(t), sin(t), 0]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[cos(t), sin(t), 0]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "First the inside. Integrate for z.",
+            "text": "integrate(1, z, 0, 2) = 2",
+            "tex": "\\int_{0}^{2} 1 \\, dz = 2"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(2, t, 0, 2pi) = 4pi",
+            "tex": "\\int_{0}^{2 \\pi} 2 \\, dt = 4 \\pi"
+          }
+        ],
+        "note": "What flows along the normal counts with a plus. For the other side, change the sign."
+      }
+    },
+    {
+      "line": "flux((x/(x^2+y^2+z^2)^(3/2), y/(x^2+y^2+z^2)^(3/2), z/(x^2+y^2+z^2)^(3/2)), (3sin(p)*cos(t), 3sin(p)*sin(t), 3cos(p)), (p, 0, pi), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{flux}\\left(\\left(\\frac{x}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, \\frac{y}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, \\frac{z}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}\\right), \\left(3 \\sin\\left(p\\right) \\cos\\left(t\\right), 3 \\sin\\left(p\\right) \\sin\\left(t\\right), 3 \\cos\\left(p\\right)\\right), \\left(p, 0, \\pi\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "4pi",
+        "tex": "4 \\pi",
+        "decimal": "12.56637061",
+        "steps": [
+          {
+            "say": "The arrow along the surface if only p grows:",
+            "text": "[3cos(p)*cos(t), 3cos(p)*sin(t), -3sin(p)]",
+            "tex": "\\left[3 \\cos\\left(p\\right) \\cos\\left(t\\right), 3 \\cos\\left(p\\right) \\sin\\left(t\\right), -3 \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-3sin(p)*sin(t), 3cos(t)*sin(p), 0]",
+            "tex": "\\left[-3 \\sin\\left(p\\right) \\sin\\left(t\\right), 3 \\cos\\left(t\\right) \\sin\\left(p\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[9cos(t)*sin(p)^2, 9sin(p)^2*sin(t), 9cos(p)*sin(p)]",
+            "tex": "\\left[9 \\cos\\left(t\\right) \\sin^{2}\\left(p\\right), 9 \\sin^{2}\\left(p\\right) \\sin\\left(t\\right), 9 \\cos\\left(p\\right) \\sin\\left(p\\right)\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[cos(t)*sin(p)/9, sin(p)*sin(t)/9, cos(p)/9]",
+            "tex": "\\left[\\frac{\\cos\\left(t\\right) \\sin\\left(p\\right)}{9}, \\frac{\\sin\\left(p\\right) \\sin\\left(t\\right)}{9}, \\frac{\\cos\\left(p\\right)}{9}\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "sin(p)",
+            "tex": "\\sin\\left(p\\right)"
+          },
+          {
+            "say": "First the inside. Integrate for p.",
+            "text": "integrate(sin(p), p, 0, pi)",
+            "tex": "\\int_{0}^{\\pi} \\sin\\left(p\\right) \\, dp"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-cos(p)",
+            "tex": "-\\cos\\left(p\\right)"
+          },
+          {
+            "say": "Put in the borders for p, and subtract.",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(2, t, 0, 2pi) = 4pi",
+            "tex": "\\int_{0}^{2 \\pi} 2 \\, dt = 4 \\pi"
+          }
+        ],
+        "note": "What flows along the normal counts with a plus. For the other side, change the sign."
+      }
+    },
+    {
+      "line": "stokes((-y, x, z), (r*cos(t), r*sin(t), 1 - r^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{stokes}\\left(\\left(-y, x, z\\right), \\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), 1 - r^{2}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "[0, 0, 2]",
+            "tex": "\\left[0, 0, 2\\right]"
+          },
+          {
+            "say": "By Stokes' theorem, its flux through the surface is the integral along the edge."
+          },
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), -2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), -2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[2r^2*cos(t), 2r^2*sin(t), r]",
+            "tex": "\\left[2r^{2} \\cos\\left(t\\right), 2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[0, 0, 2]",
+            "tex": "\\left[0, 0, 2\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "2r",
+            "tex": "2r"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(2r, r, 0, 1)",
+            "tex": "\\int_{0}^{1} 2r \\, dr"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "r^2",
+            "tex": "r^{2}"
+          },
+          {
+            "say": "Put in the borders for r, and subtract.",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "Seen from the tip of the normal, the edge runs counterclockwise."
+      }
+    },
+    {
+      "line": "stokes((z, x, y), (x, y, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{stokes}\\left(\\left(z, x, y\\right), \\left(x, y, 1 - x - y\\right), \\left(y, 0, 1 - x\\right), \\left(x, 0, 1\\right)\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "By Stokes' theorem, its flux through the surface is the integral along the edge."
+          },
+          {
+            "say": "The arrow along the surface if only x grows:",
+            "text": "[1, 0, -1]",
+            "tex": "\\left[1, 0, -1\\right]"
+          },
+          {
+            "say": "The one if only y grows:",
+            "text": "[0, 1, -1]",
+            "tex": "\\left[0, 1, -1\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "First the inside. Integrate for y.",
+            "text": "integrate(3, y, 0, 1 - x) = 3 - 3x",
+            "tex": "\\int_{0}^{1 - x} 3 \\, dy = 3 - 3x"
+          },
+          {
+            "say": "Now the outside. Integrate for x.",
+            "text": "integrate(3 - 3x, x, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(3 - 3x\\right) \\, dx"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "3x - 3x^2/2",
+            "tex": "3x - \\frac{3x^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for x, and subtract.",
+            "text": "3/2",
+            "tex": "\\frac{3}{2}"
+          }
+        ],
+        "note": "Seen from the tip of the normal, the edge runs counterclockwise."
+      }
+    },
+    {
+      "line": "stokes((2x, 2y, 2z), (r*cos(t), r*sin(t), 1 - r^2), (r, 0, 1), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{stokes}\\left(\\left(2x, 2y, 2z\\right), \\left(r \\cos\\left(t\\right), r \\sin\\left(t\\right), 1 - r^{2}\\right), \\left(r, 0, 1\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "[0, 0, 0]",
+            "tex": "\\left[0, 0, 0\\right]"
+          },
+          {
+            "say": "By Stokes' theorem, its flux through the surface is the integral along the edge."
+          },
+          {
+            "say": "The arrow along the surface if only r grows:",
+            "text": "[cos(t), sin(t), -2r]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), -2r\\right]"
+          },
+          {
+            "say": "The one if only t grows:",
+            "text": "[-r*sin(t), r*cos(t), 0]",
+            "tex": "\\left[-r \\sin\\left(t\\right), r \\cos\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product stands at a right angle to both. Its length says how large a small piece is:",
+            "text": "[2r^2*cos(t), 2r^2*sin(t), r]",
+            "tex": "\\left[2r^{2} \\cos\\left(t\\right), 2r^{2} \\sin\\left(t\\right), r\\right]"
+          },
+          {
+            "say": "The field on the surface:",
+            "text": "[0, 0, 0]",
+            "tex": "\\left[0, 0, 0\\right]"
+          },
+          {
+            "say": "The dot product of the field and the normal:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "First the inside. Integrate for r.",
+            "text": "integrate(0, r, 0, 1) = 0",
+            "tex": "\\int_{0}^{1} 0 \\, dr = 0"
+          },
+          {
+            "say": "Now the outside. Integrate for t.",
+            "text": "integrate(0, t, 0, 2pi) = 0",
+            "tex": "\\int_{0}^{2 \\pi} 0 \\, dt = 0"
+          }
+        ],
+        "note": "Seen from the tip of the normal, the edge runs counterclockwise."
+      }
+    },
+    {
+      "line": "laplacian(x^2*y - y^3/3)",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(x^{2}y - \\frac{y^{3}}{3}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[2x*y, x^2 - y^2]",
+            "tex": "\\left[2x y, x^{2} - y^{2}\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[2y, -2y]",
+            "tex": "\\left[2y, -2y\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "This function is harmonic: each value is the average of the values around it."
+      }
+    },
+    {
+      "line": "laplacian(x^2 + y^2)",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(x^{2} + y^{2}\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[2x, 2y]",
+            "tex": "\\left[2x, 2y\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[2, 2]",
+            "tex": "\\left[2, 2\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "4",
+            "tex": "4"
+          }
+        ],
+        "note": "The values around are higher on average."
+      }
+    },
+    {
+      "line": "laplacian(x^2*y*z)",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(x^{2}y z\\right)",
+        "text": "2y*z",
+        "tex": "2y z",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[2x*y*z, x^2*z, x^2*y]",
+            "tex": "\\left[2x y z, x^{2}z, x^{2}y\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[2y*z, 0, 0]",
+            "tex": "\\left[2y z, 0, 0\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "2y*z",
+            "tex": "2y z"
+          }
+        ]
+      }
+    },
+    {
+      "line": "laplacian(x^3 + y^2, (2, 1))",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(x^{3} + y^{2}, \\left(2, 1\\right)\\right)",
+        "text": "14",
+        "tex": "14",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[3x^2, 2y]",
+            "tex": "\\left[3x^{2}, 2y\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[6x, 2]",
+            "tex": "\\left[6x, 2\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "6x + 2",
+            "tex": "6x + 2"
+          },
+          {
+            "say": "Put in the point (2, 1).",
+            "text": "14",
+            "tex": "14"
+          }
+        ],
+        "note": "The values around are higher on average."
+      }
+    },
+    {
+      "line": "laplacian(ln(x^2 + y^2))",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(\\ln\\left(x^{2} + y^{2}\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[2x/(x^2 + y^2), 2y/(x^2 + y^2)]",
+            "tex": "\\left[\\frac{2x}{x^{2} + y^{2}}, \\frac{2y}{x^{2} + y^{2}}\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[2/(x^2 + y^2) - 4x^2/(x^2 + y^2)^2, 2/(x^2 + y^2) - 4y^2/(x^2 + y^2)^2]",
+            "tex": "\\left[\\frac{2}{x^{2} + y^{2}} - \\frac{4x^{2}}{\\left(x^{2} + y^{2}\\right)^{2}}, \\frac{2}{x^{2} + y^{2}} - \\frac{4y^{2}}{\\left(x^{2} + y^{2}\\right)^{2}}\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "This function is harmonic, wherever it has a value: each value is the average of the values around it."
+      }
+    },
+    {
+      "line": "laplacian(1/sqrt(x^2 + y^2 + z^2))",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(\\frac{1}{\\sqrt{x^{2} + y^{2} + z^{2}}}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[-x/(x^2 + y^2 + z^2)^(3/2), -y/(x^2 + y^2 + z^2)^(3/2), -z/(x^2 + y^2 + z^2)^(3/2)]",
+            "tex": "\\left[-\\frac{x}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, -\\frac{y}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, -\\frac{z}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[(2x^2 - y^2 - z^2)/(x^2 + y^2 + z^2)^(5/2), (-x^2 + 2y^2 - z^2)/(x^2 + y^2 + z^2)^(5/2), (-x^2 - y^2 + 2z^2)/(x^2 + y^2 + z^2)^(5/2)]",
+            "tex": "\\left[\\frac{2x^{2} - y^{2} - z^{2}}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{5}{2}}}, \\frac{-x^{2} + 2y^{2} - z^{2}}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{5}{2}}}, \\frac{-x^{2} - y^{2} + 2z^{2}}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{5}{2}}}\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "This function is harmonic, wherever it has a value: each value is the average of the values around it."
+      }
+    },
+    {
+      "line": "laplacian(-x^2 - y^2, (0, 0))",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(-x^{2} - y^{2}, \\left(0, 0\\right)\\right)",
+        "text": "-4",
+        "tex": "-4",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[-2x, -2y]",
+            "tex": "\\left[-2x, -2y\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[-2, -2]",
+            "tex": "\\left[-2, -2\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "-4",
+            "tex": "-4"
+          },
+          {
+            "say": "Put in the point (0, 0).",
+            "text": "-4",
+            "tex": "-4"
+          }
+        ],
+        "note": "The values around are lower on average."
+      }
+    },
+    {
+      "line": "laplacian(e^x*sin(y))",
+      "result": {
+        "typed": "\\operatorname{laplacian}\\left(e^{x} \\sin\\left(y\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The gradient:",
+            "text": "[e^x*sin(y), e^x*cos(y)]",
+            "tex": "\\left[e^{x} \\sin\\left(y\\right), e^{x} \\cos\\left(y\\right)\\right]"
+          },
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[e^x*sin(y), -e^x*sin(y)]",
+            "tex": "\\left[e^{x} \\sin\\left(y\\right), -e^{x} \\sin\\left(y\\right)\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "This function is harmonic: each value is the average of the values around it."
+      }
+    },
+    {
+      "line": "fluxacross((x, y, z), (t, t), (t, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a field with two parts, for the plane.",
+        "hint": "In space, use flux with a surface."
+      }
+    },
+    {
+      "line": "fluxacross((x, z), (t, t), (t, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "A field with two parts can only use x and y.",
+        "hint": "In space, give it a third part, such as (y, z, 0)."
+      }
+    },
+    {
+      "line": "enclosed((t, t^2), (t, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This curve doesn't end where it starts, so there's no inside.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "enclosed((0, 0), (1, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs at least three corners.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "enclosed((0, 0, 1), (1, 1, 0), (2, 0, 0))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs points in the plane, with two parts.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "circulation((x, y, z), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a field with two parts, for the plane.",
+        "hint": "In space, use flux with a surface."
+      }
+    },
+    {
+      "line": "circulation((x, y), (u, 0, 1), (v, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The ranges need x and y, x, y and z, or round coordinates: r and t, r, t and z, or r, p and t.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "outflow((x, y, z), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "A field with two parts needs two ranges, and a field with three parts needs three.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "surfacenormal((t, t^2, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A surface needs two letters.",
+        "hint": "An example: (r*cos(t), r*sin(t), r^2)."
+      }
+    },
+    {
+      "line": "surfacenormal((x, y), (1, 2))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "A surface needs three parts, one for each coordinate.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "surfacearea((x, y, 1), (y, 0, 1), (y, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "Every range needs a letter of its own.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "surfacearea((x, y, 1), (y, 0, 1), (x, 0, 1), (z, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "surfacearea got 4 values.",
+        "hint": "Write surfacearea(surface, range, range), for example surfacearea((r*cos(t), r*sin(t), r^2), (r, 0, 1), (t, 0, 2pi))."
+      }
+    },
+    {
+      "line": "flux((x, y), (x, y, 1), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a field with three parts, for space.",
+        "hint": "In the plane, use fluxacross or circulation."
+      }
+    },
+    {
+      "line": "stokes((x, y), (x, y, 1), (y, 0, 1), (x, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a field with three parts, for space.",
+        "hint": "In the plane, use fluxacross or circulation."
+      }
+    },
+    {
+      "line": "laplacian(x*y*z, (1, 2))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The point needs a number for each letter.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "laplacian(x, (1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "That is not a vector.",
+        "hint": "Write one in brackets: [1, 2, 3]."
+      }
+    },
+    {
+      "line": "flux((1/x, 0, 0), (x, y, x), (y, 0, 1), (x, -1, 1))",
       "result": {
         "error": "SQ_MATH_DOMAIN",
         "message": "The function has no value somewhere between the limits, so this integral does not exist.",

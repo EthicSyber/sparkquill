@@ -87,6 +87,7 @@ TOPICS = (
     Topic("peaks-and-valleys", "Endless peaks and valleys", "Level places and what they are, the best line, the closest point, the best value in a region and on a curve, Lagrange multipliers, and gradient descent.", "math"),
     Topic("double-and-triple-integrals", "Endless double and triple integrals", "Volumes from slices, regions with any border, both orders, averages and balance points, round coordinates, solids, and the Jacobian.", "math"),
     Topic("curves-and-vector-fields", "Endless curves and vector fields", "Velocity and speed in space, lengths and bends, integrals along a wire and through a field, potentials, energy, divergence and curl.", "math"),
+    Topic("flux-and-the-big-theorems", "Endless flux and the big theorems", "Flux across curves and through surfaces, areas from an edge, normals, the size and weight of surfaces, and the theorems of Green, Stokes and Gauss.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -12721,6 +12722,331 @@ def _fld_sign(rng: Rng) -> Made:
     return {"prompt": f"The {name} of a field in the plane is {_f(str(n))} at a point. What's there for sure?", "right": right, "wrong": [text for *_, text in FIELD_SIGNS if text != right], "why": why}
 
 
+OINT = "\\oint"
+ANGLE_FIELD = "\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)"
+#: (a, b, s) so that the plane z = ax + by is s times as large as the floor below it.
+FLOW_ROOFS = ((2, 2, 3), (4, 8, 9), (8, 4, 9), (12, 12, 17), (6, 18, 19), (18, 6, 19))
+FLOW_THEOREMS = ("Green's theorem", "Stokes' theorem", "Gauss's theorem", "The theorem about gradients")
+FLOW_JOBS = (
+    (0, "a loop in the plane into an integral over the flat region inside"), (0, "a walk around a flat field on the ground into a sum of all the small wheels in it"), (0, "the area of a flat region into an integral along its edge"),
+    (1, "a loop in space into an integral over a surface that has this loop as its edge"), (1, "the flux of a curl through a dome into an integral along the edge of the dome"), (1, "the way around a bent wire into a flux through the soap film in it"),
+    (2, "the flux out of a closed surface into an integral over the solid inside"), (2, "the flux through all six sides of a box into one integral over the box"), (2, "a sum of all the sources in a ball into what flows out of the sphere around it"),
+    (3, "the way along a curve through the field of a hill into a difference of two heights"), (3, "the work of a field with a potential into the values at the two ends"),
+)
+
+
+def _way_round(rng: Rng) -> tuple[int, str]:
+    way = rng.pick((1, 1, -1))
+    return way, "counterclockwise" if way > 0 else "clockwise"
+
+
+def _flw_wind(rng: Rng) -> Made:
+    p, q, a, b = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(1, 6), rng.int(0, 6)
+    if p * b == q * a:
+        b += 1
+    return _vol_is(f"The wind is {_f(_tuple(p, q))} everywhere, and you walk along a straight fence from {_f('(0, 0)')} to {_f(_tuple(a, b))}. How much wind crosses it from your left to your right?", (p * b - q * a, 1),
+                   [(q * a - p * b, 1), (p * a + q * b, 1), (p * b + q * a, 1), (p + q, 1)], f"{_f(f'P {THIN} dy - Q {THIN} dx = {p} {DOT} {b} - {_held(q)} {DOT} {a}')}")
+
+
+def _flw_turn(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    side = rng.pick(("right", "left"))
+    right = (b, -a) if side == "right" else (-b, a)
+    return _fld_at(f"You turn the arrow {_f(_tuple(a, b))} by a quarter to the {side}. What comes out?", right, [(-right[0], -right[1]), (b, a), (-a, -b), (a, -b)],
+                   f"To the {side}, {_f('(dx, dy)')} becomes {_f('(dy, -dx)' if side == 'right' else '(-dy, dx)')}.")
+
+
+def _flw_round(rng: Rng) -> Made:
+    k, r = rng.int(1, 6), rng.int(1, 6)
+    return _vol_pi(f"How much of the field {_f(f'({_lead(k)}x, {_lead(k)}y)')} flows out of the circle around the origin with the radius {r}?", (2 * k * r * r, 1),
+                   [(2 * k * r, 1), (k * r * r, 1), (4 * k * r * r, 1), (k * r, 1)], f"The arrows point straight out and have the length {k * r}, and the circle is {_f(_of_pi(2 * r, 1))} long.")
+
+
+def _flw_inside(rng: Rng) -> Made:
+    a, b, x, y = rng.int(1, 6), rng.int(1, 6), _nonzero(rng, -4, 4), rng.int(1, 4)
+    if 2 * b == a:
+        b += 1
+    return _vol_is(f"Which number does Green's theorem add up at the point {_f(_tuple(x, y))} for the field {_f(_tuple(_of_two((a, 1, 1)), _of_two((b, 2, 0))))}?", ((2 * b - a) * x, 1),
+                   [((2 * b + a) * x, 1), ((a - 2 * b) * x, 1), ((b - a) * x, 1), (a * y, 1)], f"{_f(f'Q_x - P_y = {2 * b}x - {_lead(a)}x')}")
+
+
+def _flw_box(rng: Rng) -> Made:
+    a, b, w, h = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(1, 6), rng.int(1, 6)
+    if a == b:
+        b = -a
+    way, word = _way_round(rng)
+    total = way * (b - a) * w * h
+    return _vol_is(f"What does the field {_f(f'({_lead(a)}y, {_lead(b)}x)')} give once around the rectangle from {_f('(0, 0)')} to {_f(_tuple(w, h))}, {word}?", (total, 1),
+                   [(-total, 1), (way * (a + b) * w * h, 1), (way * (b - a) * (w + h), 1), (way * (b - a), 1)], f"The curl is {_f(f'{b} - {_held(a)} = {b - a}')} everywhere, and the area is {w * h}." + ("" if way > 0 else " Clockwise, the sign changes."))
+
+
+def _flw_disk(rng: Rng) -> Made:
+    a, b, r = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(1, 6)
+    if a == b:
+        b = -a
+    way, word = _way_round(rng)
+    total = way * (b - a) * r * r
+    return _vol_pi(f"What does the field {_f(f'({_lead(a)}y, {_lead(b)}x)')} give along the circle around the origin with the radius {r}, once {word}?", (total, 1),
+                   [(-total, 1), (way * (a + b) * r * r, 1), (2 * way * (b - a) * r, 1), (way * (b - a), 1)], f"The curl is {_f(f'{b} - {_held(a)} = {b - a}')} everywhere, and the area is {_f(_of_pi(r * r, 1))}." + ("" if way > 0 else " Clockwise, the sign changes."))
+
+
+def _flw_ring(rng: Rng) -> Made:
+    k, r, d = rng.int(1, 4), rng.int(1, 4), rng.int(1, 3)
+    big = r + d
+    part = big * big - r * r
+    return _vol_pi(f"A ring around the origin has the inner radius {r} and the outer radius {big}. You walk along its whole edge, with the ring always on your left. What does the field {_f(f'(-{_lead(k)}y, {_lead(k)}x)')} give?", (2 * k * part, 1),
+                   [(2 * k * (big * big + r * r), 1), (2 * k * big * big, 1), (k * part, 1), (2 * k * d * d, 1)], f"The curl is {2 * k}, and the area of the ring is {_f(f'{big * big}{PI} - {_lead(r * r)}{PI}')}.")
+
+
+def _flw_winding(rng: Rng) -> Made:
+    m, n = rng.int(1, 6), rng.int(1, 6)
+    if m == n:
+        n = m + 1
+    times = lambda k: "once" if k == 1 else f"{k} times"  # noqa: E731
+    return _vol_pi(f"A loop runs {times(m)} around the origin counterclockwise and then {times(n)} clockwise. What does the field {_f(ANGLE_FIELD)} give along it?", (2 * (m - n), 1),
+                   [(2 * (m + n), 1), (m - n, 1), (2 * (n - m), 1), (2 * m, 1)], f"Each time around gives {_f(_of_pi(2, 1))}, with a minus if it's clockwise.")
+
+
+def _flw_grow(rng: Rng) -> Made:
+    a, b, w, h = rng.int(1, 5), rng.int(1, 5), rng.int(1, 4), rng.int(1, 5)
+    if 2 * b == a:
+        b += 1
+    k = 2 * b - a
+    return _vol_is(f"What does the field {_f(_tuple(_of_two((a, 1, 1)), _of_two((b, 2, 0))))} give once around the rectangle from {_f('(0, 0)')} to {_f(_tuple(w, h))}, counterclockwise?", (k * w * w * h, 2),
+                   [(k * w * w * h, 1), (k * w * h, 1), ((2 * b + a) * w * w * h, 2), (-k * w * w * h, 2)], f"The curl is {_f(_of_two((k, 1, 0)))}, so it's {_f(f'{h} {DOT} {_int(0, w)}{_of_two((k, 1, 0))} {THIN} dx')}.")
+
+
+def _flw_corners(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 8), rng.int(0, 5), rng.int(0, 6), rng.int(2, 8)
+    if a * d <= b * c:
+        d += b * c
+    size = a * d - b * c
+    return _vol_is(f"What's the area of the triangle with the corners {_f('(0, 0)')}, {_f(_tuple(a, b))} and {_f(_tuple(c, d))}?", (size, 2), [(size, 1), (a * d + b * c, 2), (a * d, 2), (a * c + b * d, 2)],
+                   f"{_f(f'{FRAC}{{1}}{{2}}({a} {DOT} {d} - {c} {DOT} {b})')}")
+
+
+def _flw_kite(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 5), rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)
+    x, y = rng.int(-2, 3), rng.int(-2, 3)
+    area = (a + c) * (b + d)
+    points = [_f(_tuple(*p)) for p in ((x - a, y), (x, y - b), (x + c, y), (x, y + d))]
+    return _vol_is(f"What's the area of the region with the corners {points[0]}, {points[1]}, {points[2]} and {points[3]}, in this order?", (area, 2), [(area, 1), (a + b + c + d, 1), (area, 4), (a * b + c * d, 1)],
+                   "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum.")
+
+
+def _flw_ellipse(rng: Rng) -> Made:
+    a, b = rng.int(1, 9), rng.int(1, 9)
+    if a == b:
+        b = a + 1
+    return _vol_pi(f"Which area does the curve {_f(f'({_lead(a)}{COS} t, {_lead(b)}{SIN} t)')} enclose, with {_f('t')} from 0 to {_f(_of_pi(2, 1))}?", (a * b, 1), [(2 * a * b, 1), (a + b, 1), (a * a, 1), (b * b, 1)],
+                   f"{_f(f'{OINT} x {THIN} dy = {_lead(a * b)}{_int(0, _of_pi(2, 1))}{COS}^2 t {THIN} dt')}")
+
+
+def _flw_springs(rng: Rng) -> Made:
+    a, b, c, d = _four(rng)
+    size = rng.int(2, 12)
+    field = _tuple(_of_two((a, 1, 0), (b, 0, 1)), _of_two((c, 1, 0), (d, 0, 1)))
+    return _vol_is(f"A region in the plane has the area {size}. How much of the field {_f(field)} flows out of it?", ((a + d) * size, 1), [((c - b) * size, 1), (a + d, 1), ((a - d) * size, 1), (-(a + d) * size, 1)],
+                   f"The divergence is {_f(f'{a} + {_held(d)} = {a + d}')} everywhere.")
+
+
+def _flw_pond(rng: Rng) -> Made:
+    a, b, w, h = rng.int(1, 4), rng.int(1, 6), rng.int(1, 4), rng.int(1, 5)
+    total = h * (a * w * w + b * w)
+    return _vol_is(f"How much of the field {_f(_tuple(_of_two((a, 2, 0)), _of_two((b, 0, 1))))} flows out of the rectangle from {_f('(0, 0)')} to {_f(_tuple(w, h))}?", (total, 1),
+                   [(h * (2 * a * w * w + b * w), 1), (h * a * w * w, 1), ((2 * a + b) * w * h, 1), (h * b * w, 1)], f"The divergence is {_f(_of_two((2 * a, 1, 0), (b, 0, 0)))}, so it's {_f(f'{h} {DOT} {_int(0, w)}({_of_two((2 * a, 1, 0), (b, 0, 0))}) {THIN} dx')}.")
+
+
+def _flw_balance(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -9, 9), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+    field = f"(kx {'-' if b < 0 else '+'} {_of_two((abs(b), 0, 1))}, {_of_two((c, 1, 0), (a, 0, 1))})"
+    return _vol_is(f"For which {_f('k')} does the field {_f(field)} flow out of each region as much as in?", (-a, 1), [(a, 1), (-b, 1), (c, 1), (-a - 1, 1)], f"The divergence {_f(f'k + {_held(a)}')} has to be 0.")
+
+
+def _flw_spot(rng: Rng) -> Made:
+    a, b, u, v = rng.int(1, 4), rng.int(1, 4), rng.int(1, 5), rng.int(1, 5)
+    surface = f"({_of_two((a, 1, 0), (1, 0, 1), letters='uv')}, {_of_two((1, 1, 0), (-b, 0, 1), letters='uv')}, uv)"
+    return _fld_at(f"Which point of the surface {_f(surface)} belongs to {_f(f'u = {u}')} and {_f(f'v = {v}')}?", (a * u + v, u - b * v, u * v), [(a * u + v, u + b * v, u * v), (a * v + u, v - b * u, u * v), (a * u + v, u - b * v, u + v), (a + u + v, u - b - v, u * v)],
+                   f"You put in {u} for {_f('u')} and {v} for {_f('v')}.")
+
+
+def _flw_normal(rng: Rng) -> Made:
+    a, b, x, y = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    p, q = 2 * a * x, 2 * b * y
+    point = _tuple(x, y, a * x * x + b * y * y)
+    return _fld_at(f"Which normal does the graph {_f(f'z = {_of_two((a, 2, 0), (b, 0, 2))}')} have at the point {_f(point)}, if its last number is 1?", (-p, -q, 1), [(p, q, 1), (-q, -p, 1), (-a * x, -b * y, 1), (p, -q, 1)],
+                   f"{_f('(-f_x, -f_y, 1)')} with {_f(f'f_x = {_of_two((2 * a, 1, 0))}')} and {_f(f'f_y = {_of_two((2 * b, 0, 1))}')}")
+
+
+def _flw_cross(rng: Rng) -> Made:
+    a, b, u, v = rng.int(1, 4), _nonzero(rng, -5, 5), rng.int(1, 4), rng.int(1, 4)
+    along_u, along_v = a * v + b, a * u
+    height = _of_two((a, 1, 1), (b, 1, 0), letters="uv")
+    return _fld_at(f"A surface is {_f(f'{VEC}{{r}} = (u, v, {height})')}. What's {_f(f'{VEC}{{r}}_u {TIMES} {VEC}{{r}}_v')} at {_f(f'u = {u}')}, {_f(f'v = {v}')}?", (-along_u, -along_v, 1),
+                   [(along_u, along_v, 1), (along_u, along_v, -1), (-along_v, -along_u, 1), (0, 0, along_u * along_v)], f"{_f(f'(1, 0, {along_u}) {TIMES} (0, 1, {along_v})')}")
+
+
+def _flw_ball(rng: Rng) -> Made:
+    r = rng.int(1, 15)
+    return _vol_pi(f"What's the area of a sphere with the radius {r}?", (4 * r * r, 1), [(r * r, 1), (4 * r ** 3, 3), (2 * r, 1), (2 * r * r, 1)], f"{_f(f'4{PI} R^2 = 4{PI} {DOT} {r * r}')}")
+
+
+def _flw_roof(rng: Rng) -> Made:
+    a, b, s = rng.pick(FLOW_ROOFS)
+    w, h = rng.int(1, 6), rng.int(1, 6)
+    return _vol_is(f"How large is the part of the plane {_f(f'z = {a}x + {b}y')} above the rectangle from {_f('(0, 0)')} to {_f(_tuple(w, h))}?", (s * w * h, 1), [((a + b) * w * h, 1), (w * h, 1), ((a + b + 1) * w * h, 1), (s * s * w * h, 1)],
+                   f"The factor is {_f(f'{ROOT}{{1 + {a * a} + {b * b}}} = {s}')} everywhere.")
+
+
+def _flw_pipe(rng: Rng) -> Made:
+    r, h = rng.int(1, 9), rng.int(2, 12)
+    return _vol_pi(f"A tube has the radius {r} cm and the height {h} cm. How large is its side, without the two lids, in cm²?", (2 * r * h, 1), [(r * h, 1), (r * r * h, 1), (2 * r * h + 2 * r * r, 1), (2 * (r + h), 1)],
+                   f"Rolled out flat, it's a rectangle with the sides {_f(_of_pi(2 * r, 1))} and {h}.")
+
+
+def _flw_band(rng: Rng) -> Made:
+    r = rng.int(3, 15)
+    h = rng.int(1, r - 1)
+    return _vol_pi(f"You cut a band with the height {h} out of a sphere with the radius {r}, with two parallel cuts. How large is the area of the band?", (2 * r * h, 1), [(4 * r * h, 1), (r * h, 1), (2 * h * h, 1), (r * r * h, 1)],
+                   f"{_f(f'2{PI} R h')}, wherever the band is")
+
+
+def _flw_coat(rng: Rng) -> Made:
+    r, k = rng.int(1, 8), rng.int(2, 9)
+    return _vol_pi(f"A thin shell has the shape of a sphere with the radius {r} m, and each square meter weighs {k} kg. How many kilograms does the shell weigh?", (4 * k * r * r, 1), [(4 * k * r ** 3, 3), (k * r * r, 1), (4 * r * r, 1), (2 * k * r, 1)],
+                   f"Its area is {_f(_of_pi(4 * r * r, 1))} m².")
+
+
+def _flw_height(rng: Rng) -> Made:
+    r = rng.int(4, 15)
+    low = rng.int(-r, r - 2)
+    high = rng.int(low + 1, r)
+    if low + high == 0:
+        low += 1
+    return _vol_is(f"S is the part of the sphere around the origin with the radius {r} between {_f(f'z = {low}')} and {_f(f'z = {high}')}. What's the average of {_f('z')} on S?", (low + high, 2), [(low + high, 1), (high - low, 2), (r, 2), (high, 1)],
+                   "Bands of the same height have the same area, so the average is in the middle.")
+
+
+def _flw_net(rng: Rng) -> Made:
+    p, q, s, size = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(2, 12)
+    way = rng.pick((1, 1, -1))
+    return _vol_is(f"A flat net with the area {size} lies on the ground, in a flow of {_f(_tuple(p, q, s))}. How much goes through it, if you count {'up' if way > 0 else 'down'} as positive?", (way * s * size, 1),
+                   [(-way * s * size, 1), (way * (p + q + s) * size, 1), (way * s, 1), (way * p * size, 1)], "Only the upright part of the flow goes through the net.")
+
+
+def _flw_slope(rng: Rng) -> Made:
+    a, b, w, h = _nonzero(rng, -3, 3), _nonzero(rng, -3, 3), rng.int(1, 4), rng.int(1, 4)
+    p, q, s = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5), rng.int(1, 9)
+    if s == a * p + b * q:
+        s += 1
+    each = s - a * p - b * q
+    return _vol_is(f"How much of the steady flow {_f(_tuple(p, q, s))} goes up through the part of the plane {_f(f'z = {_of_two((a, 1, 0), (b, 0, 1))}')} above the rectangle from {_f('(0, 0)')} to {_f(_tuple(w, h))}?", (each * w * h, 1),
+                   [((s + a * p + b * q) * w * h, 1), (s * w * h, 1), (each, 1), (-each * w * h, 1)], f"With the normal {_f(_tuple(-a, -b, 1))}, the dot product is {each} everywhere, and the floor has the area {w * h}.")
+
+
+def _flw_globe(rng: Rng) -> Made:
+    k, r = rng.int(1, 6), rng.int(1, 5)
+    return _vol_pi(f"How much of the field {_f(f'({_lead(k)}x, {_lead(k)}y, {_lead(k)}z)')} flows out of the sphere around the origin with the radius {r}?", (4 * k * r ** 3, 1), [(4 * k * r * r, 1), (4 * k * r ** 3, 3), (3 * k * r ** 3, 1), (2 * k * r * r, 1)],
+                   f"The arrows point straight out and have the length {k * r}, and the area is {_f(_of_pi(4 * r * r, 1))}.")
+
+
+def _flw_side(rng: Rng) -> Made:
+    k, r, h = rng.int(1, 5), rng.int(1, 5), rng.int(1, 6)
+    return _vol_pi(f"How much of the field {_f(f'({_lead(k)}x, {_lead(k)}y, 0)')} flows out through the side of the tube around the z-axis with the radius {r} and the height {h}?", (2 * k * r * r * h, 1),
+                   [(2 * k * r * h, 1), (k * r * r * h, 1), (4 * k * r * r * h, 1), (2 * k * r * r, 1)], f"The arrows point straight out and have the length {k * r}, and the side has the area {_f(_of_pi(2 * r * h, 1))}.")
+
+
+def _flw_film(rng: Rng) -> Made:
+    a, b, c, r = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), _nonzero(rng, -7, 7), rng.int(1, 6)
+    return _vol_pi(f"The curl of a field is {_f(_tuple(a, b, c))} everywhere. What does the field give along a flat circle on the ground with the radius {r}, once counterclockwise?", (c * r * r, 1),
+                   [((a + b + c) * r * r, 1), (2 * c * r, 1), (-c * r * r, 1), (a * r * r, 1)], f"Only the upright part of the curl counts, times the area {_f(_of_pi(r * r, 1))}.")
+
+
+def _flw_dome(rng: Rng) -> Made:
+    k, r = rng.int(1, 6), rng.int(1, 6)
+    return _vol_pi(f"How much of the curl of {_f(f'(-{_lead(k)}y, {_lead(k)}x, z)')} flows up through the dome {_f(f'z = {r * r} - x^2 - y^2')} above the ground?", (2 * k * r * r, 1), [(k * r * r, 1), (2 * k * r ** 4, 1), (2 * k * r, 1), (4 * k * r * r, 1)],
+                   f"The curl is {_f(f'(0, 0, {2 * k})')}, and the flat disk with the radius {r} has the same edge as the dome.")
+
+
+def _flw_wire(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)
+    p, q, s = rng.int(1, 6), rng.int(1, 6), rng.int(1, 6)
+    total = p * b * c + q * c * a + s * a * b
+    return _vol_is(f"The curl of a field is {_f(_tuple(p, q, s))} everywhere. What does the field give along the triangle from {_f(_tuple(a, 0, 0))} over {_f(_tuple(0, b, 0))} and {_f(_tuple(0, 0, c))} back to the start?", (total, 2),
+                   [(total, 1), (s * a * b, 2), (p * a + q * b + s * c, 2), ((p + q + s) * a * b * c, 6)], f"The dot product of the curl and {_f(f'{FRAC}{{1}}{{2}}{_tuple(b * c, c * a, a * b)}')}, the normal that's as long as the area")
+
+
+def _flw_source(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(1, 6)
+    if a + b == 0:
+        b += 1 if b != -1 else 2
+    field = f"({_of_two((a, 1, 0), (c, 0, 1))}, {_lead(b)}y, kz)"
+    return _vol_is(f"For which {_f('k')} can the field {_f(field)} be the curl of another one?", (-a - b, 1), [(a + b, 1), (-a - b - c, 1), (a - b, 1), (-a * b, 1)], f"The divergence {_f(f'{a} + {_held(b)} + k')} has to be 0.")
+
+
+def _flw_solid(rng: Rng) -> Made:
+    a, b, c, size = _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), rng.int(2, 12)
+    if a + b + c == 0:
+        size, c = size + 1, c + (1 if c != -1 else 2)
+    each = a + b + c
+    field = f"({_lead(a)}x, {_lead(b)}y, {_lead(c)}z)"
+    return _vol_is(f"A stone has the volume {size}. How much of the field {_f(field)} flows out of it?", (each * size, 1), [(-each * size, 1), (each, 1), (3 * size, 1), (a * b * c * size, 1)], f"The divergence is {_f(f'{a} + {_held(b)} + {_held(c)} = {each}')} everywhere.")
+
+
+def _flw_brick(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 4), rng.int(1, 5), rng.int(1, 5)
+    x, y, z = rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)
+    room = x * y * z
+    return _vol_is(f"How much of the field {_f(f'({_of_two((a, 2, 0))}, {_lead(b)}y, {_lead(c)}z)')} flows out of the box from {_f('(0, 0, 0)')} to {_f(_tuple(x, y, z))}?", ((a * x + b + c) * room, 1),
+                   [((2 * a * x + b + c) * room, 1), ((2 * a + b + c) * room, 1), ((a + b + c) * room, 1), (a * x * room, 1)], f"The divergence is {_f(_of_two((2 * a, 1, 0), (b + c, 0, 0)))}. On average it's {a * x + b + c}, and the volume is {room}.")
+
+
+def _flw_cubes(rng: Rng) -> Made:
+    k, r = rng.int(1, 6), rng.int(1, 3)
+    return _vol_pi(f"How much of the field {_f(f'({_lead(k)}x^3, {_lead(k)}y^3, {_lead(k)}z^3)')} flows out of the sphere around the origin with the radius {r}?", (12 * k * r ** 5, 5),
+                   [(4 * k * r ** 5, 1), (12 * k * r ** 4, 4), (4 * k * r ** 5, 5), (12 * k * r ** 5, 1)], f"{_f(f'{_int(0, r)}{3 * k}r^2 {DOT} 4{PI} r^2 {THIN} dr')}")
+
+
+def _flw_charges(rng: Rng) -> Made:
+    a, b, c, d = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9)
+    if a + b == 0:
+        b += 1 if b != -1 else 2
+    return _vol_is(f"Each unit of charge sends a flux of 1 out of a closed surface around it. The charges {a} and {b} are inside, and {c} and {d} are outside. What's the flux out of the surface?", (a + b, 1),
+                   [(a + b + c + d, 1), (c + d, 1), (a - b, 1), (a + b - c - d, 1)], "Only what's inside counts.")
+
+
+def _flw_planet(rng: Rng) -> Made:
+    n, k = rng.int(2, 6), rng.int(1, 6)
+    if rng.int(0, 1):
+        pull = k * n
+        return _vol_is(f"A planet has the same density everywhere, and its pull at the surface is {pull} m/s². How strong is it in a tunnel, at {_f(_frac(1, n))} of the radius from the middle, in m/s²?", (k, 1),
+                       [(k, n), (pull * n, 1), (pull, 1), (pull * n * n, 1)], f"Only {_f(_frac(1, n ** 3))} of the mass is left below you, but you're {n} times as close.")
+    pull = k * n * n
+    return _vol_is(f"The pull at the surface of a planet is {pull} m/s². How strong is it at {n} times the distance from the middle, in m/s²?", (k, 1), [(k * n, 1), (pull, 1), (k, n), (pull - n, 1)],
+                   f"The same flux goes through a sphere that's {n * n} times as large.")
+
+
+def _flw_lap(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -8, 8), _nonzero(rng, -8, 8), _nonzero(rng, -8, 8)
+    if a + b == 0:
+        b += 1 if b != -1 else 2
+    return _vol_is(f"What's the Laplacian of {_f(f'f = {_of_two((a, 2, 0), (c, 1, 1), (b, 0, 2))}')}?", (2 * (a + b), 1), [(a + b, 1), (2 * (a + b) + c, 1), (2 * (a - b), 1), (4 * a * b, 1)], f"{_f('f_{xx} + f_{yy}')}: {_f(f'{2 * a} + {_held(2 * b)}')}")
+
+
+def _flw_lap_at(rng: Rng) -> Made:
+    a, b, x, y = _nonzero(rng, -3, 3), _nonzero(rng, -5, 5), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)
+    if 3 * a + b == 0:
+        b += 1
+    each = 6 * a + 2 * b
+    return _vol_is(f"What's the Laplacian of {_f(f'f = {_of_two((a, 3, 0), (b, 1, 2))}')} at the point {_f(_tuple(x, y))}?", (each * x, 1), [(6 * a * x, 1), (each * y, 1), ((3 * a + b) * x, 1), ((6 * a - 2 * b) * x, 1)],
+                   f"{_f(f'f_{{xx}} + f_{{yy}} = {_of_two((6 * a, 1, 0))} + {_held(2 * b)}x')}")
+
+
+def _flw_theorem(rng: Rng) -> Made:
+    which, job = rng.pick(FLOW_JOBS)
+    return {"prompt": f"Which theorem turns {job}?", "right": FLOW_THEOREMS[which], "wrong": [name for name in FLOW_THEOREMS if name != FLOW_THEOREMS[which]], "why": "A derivative, added up inside, gives what's on the edge."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -14107,6 +14433,46 @@ KINDS: dict[str, Kind] = {
     "fld-curl-at": Kind("curves-and-vector-fields", "Sources and whirls", "advanced", _fld_curl_at),
     "fld-wheel": Kind("curves-and-vector-fields", "Sources and whirls", "intermediate", _fld_wheel),
     "fld-sign": Kind("curves-and-vector-fields", "Sources and whirls", "entry", _fld_sign, typed=False),
+    "flw-wind": Kind("flux-and-the-big-theorems", "Across a curve", "entry", _flw_wind),
+    "flw-turn": Kind("flux-and-the-big-theorems", "Across a curve", "entry", _flw_turn),
+    "flw-round": Kind("flux-and-the-big-theorems", "Across a curve", "intermediate", _flw_round),
+    "flw-springs": Kind("flux-and-the-big-theorems", "Across a curve", "entry", _flw_springs),
+    "flw-pond": Kind("flux-and-the-big-theorems", "Across a curve", "intermediate", _flw_pond),
+    "flw-balance": Kind("flux-and-the-big-theorems", "Across a curve", "intermediate", _flw_balance),
+    "flw-inside": Kind("flux-and-the-big-theorems", "Around the edge", "entry", _flw_inside),
+    "flw-box": Kind("flux-and-the-big-theorems", "Around the edge", "entry", _flw_box),
+    "flw-disk": Kind("flux-and-the-big-theorems", "Around the edge", "intermediate", _flw_disk),
+    "flw-ring": Kind("flux-and-the-big-theorems", "Around the edge", "advanced", _flw_ring),
+    "flw-winding": Kind("flux-and-the-big-theorems", "Around the edge", "intermediate", _flw_winding),
+    "flw-grow": Kind("flux-and-the-big-theorems", "Around the edge", "advanced", _flw_grow),
+    "flw-corners": Kind("flux-and-the-big-theorems", "Around the edge", "entry", _flw_corners),
+    "flw-kite": Kind("flux-and-the-big-theorems", "Around the edge", "intermediate", _flw_kite),
+    "flw-ellipse": Kind("flux-and-the-big-theorems", "Around the edge", "intermediate", _flw_ellipse),
+    "flw-spot": Kind("flux-and-the-big-theorems", "Surfaces and normals", "entry", _flw_spot),
+    "flw-normal": Kind("flux-and-the-big-theorems", "Surfaces and normals", "intermediate", _flw_normal),
+    "flw-cross": Kind("flux-and-the-big-theorems", "Surfaces and normals", "advanced", _flw_cross),
+    "flw-ball": Kind("flux-and-the-big-theorems", "Area and weight", "entry", _flw_ball),
+    "flw-roof": Kind("flux-and-the-big-theorems", "Area and weight", "intermediate", _flw_roof),
+    "flw-pipe": Kind("flux-and-the-big-theorems", "Area and weight", "entry", _flw_pipe),
+    "flw-band": Kind("flux-and-the-big-theorems", "Area and weight", "intermediate", _flw_band),
+    "flw-coat": Kind("flux-and-the-big-theorems", "Area and weight", "entry", _flw_coat),
+    "flw-height": Kind("flux-and-the-big-theorems", "Area and weight", "advanced", _flw_height),
+    "flw-net": Kind("flux-and-the-big-theorems", "Through a surface", "entry", _flw_net),
+    "flw-slope": Kind("flux-and-the-big-theorems", "Through a surface", "intermediate", _flw_slope),
+    "flw-globe": Kind("flux-and-the-big-theorems", "Through a surface", "intermediate", _flw_globe),
+    "flw-side": Kind("flux-and-the-big-theorems", "Through a surface", "intermediate", _flw_side),
+    "flw-film": Kind("flux-and-the-big-theorems", "Films in a wire", "entry", _flw_film),
+    "flw-dome": Kind("flux-and-the-big-theorems", "Films in a wire", "intermediate", _flw_dome),
+    "flw-wire": Kind("flux-and-the-big-theorems", "Films in a wire", "advanced", _flw_wire),
+    "flw-source": Kind("flux-and-the-big-theorems", "Films in a wire", "intermediate", _flw_source),
+    "flw-solid": Kind("flux-and-the-big-theorems", "Closed boxes", "entry", _flw_solid),
+    "flw-brick": Kind("flux-and-the-big-theorems", "Closed boxes", "intermediate", _flw_brick),
+    "flw-cubes": Kind("flux-and-the-big-theorems", "Closed boxes", "advanced", _flw_cubes),
+    "flw-charges": Kind("flux-and-the-big-theorems", "Closed boxes", "entry", _flw_charges),
+    "flw-planet": Kind("flux-and-the-big-theorems", "Closed boxes", "intermediate", _flw_planet),
+    "flw-lap": Kind("flux-and-the-big-theorems", "Closed boxes", "entry", _flw_lap),
+    "flw-lap-at": Kind("flux-and-the-big-theorems", "Closed boxes", "intermediate", _flw_lap_at),
+    "flw-theorem": Kind("flux-and-the-big-theorems", "Closed boxes", "entry", _flw_theorem, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

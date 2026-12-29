@@ -3205,6 +3205,132 @@ def check_fields(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_flows(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about flux and the theorems of Green, Stokes and Gauss. If the question's reason uses one side of a theorem, the other side is added up here."""
+    from .test_flow_lessons import across, area, ball, fence, normal, out_of_box, over, ring, round_graph, swirl, through, tube
+    from .test_field_lessons import hole, spin, spread, walk, work
+    from .test_surface_lessons import grad
+    from .texmath import value
+    prompt, right = q["prompt"], q["answer"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    said = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    spots = [tuple(float(v) for v in line.strip("()").split(",")) for line in lines if re.fullmatch(r"\([-\d, ]+\)", line)]
+    near = lambda a, b, room=1e-4: abs(a - b) < room * (1 + abs(a))  # noqa: E731
+    rule = lambda tex, names="xyz", **known: lambda *p: value(tex.split("=")[-1], {**dict(zip(names, p)), **known})  # noqa: E731
+
+    def each(tex: str, names: str = "xyz", **known):
+        rules = [rule(part, names, **known) for part in tex[1:-1].split(", ")]
+        return lambda *p: tuple(r(*p) for r in rules)
+
+    name = kind[4:]
+    field = next((each(line) for line in lines if re.fullmatch(r"\(.*[xy].*, .*\)", line) and "k" not in line and "d" not in line and "frac" not in line and not re.search("[ut]", line)), None)
+    full, half, way = (0, 2 * math.pi), (0, math.pi), -1 if re.search(r"\bclockwise", plain) else 1
+    corners = lambda w, h: ((0, 0), (w, 0), (w, h), (0, h), (0, 0))  # noqa: E731
+    floor = lambda: tuple((0, v) for v in spots[-1])  # noqa: E731
+    true = ok = None
+    if name == "wind":
+        true = fence(lambda x, y: spots[0], *spots[1:])
+    elif name == "turn":
+        a, b = spots[0]
+        spun = complex(a, b) * (-1j if "right" in plain else 1j)
+        true = spun.real, spun.imag
+    elif name == "round":
+        true = across(field, ring(said[0]), full)
+    elif name == "springs":
+        side = math.sqrt(said[0])
+        true = fence(field, *corners(side, side))
+    elif name == "pond":
+        true = fence(field, *corners(*spots[-1]))
+    elif name == "balance":
+        ok = lambda t: near(across(each(lines[1], k=value(t)), ring(1.3, 0.4, 0.2), full), 0)  # noqa: E731
+    elif name == "inside":
+        true = spin(field, *spots[0])
+    elif name in ("box", "grow"):
+        true = way * walk(field, *corners(*spots[-1]))
+    elif name == "disk":
+        true = work(field, ring(said[0], way=way), full)
+    elif name == "ring":
+        true = work(field, ring(said[1]), full) + work(field, ring(said[0], way=-1), full)
+    elif name == "winding":
+        m, n = ([1.0] if words[0] else [float(words[1])] for words in re.findall(r"(once)|(\d+) times", plain))
+        true = work(hole, lambda t: (2 * math.cos(t), math.sin(t)), (0, 2 * math.pi)) * (m[0] - n[0])
+    elif name in ("corners", "kite"):
+        true = walk(lambda x, y: (0, x), *spots, spots[0])
+    elif name == "ellipse":
+        true = work(lambda x, y: (-y, 0), each(lines[0], "t"), full)
+    elif name == "spot":
+        true = each(lines[0], "uv")(*(float(line.split("=")[1]) for line in lines[1:]))
+    elif name == "normal":
+        true = normal(lambda x, y: (x, y, rule(lines[0])(x, y)), *spots[0][:2])
+    elif name == "cross":
+        true = normal(each(lines[0].split("= ")[1], "uv"), *(float(line.split("=")[1]) for line in lines[2:]))
+    elif name in ("ball", "coat"):
+        true = area(ball(said[0]), half, full) * (said[1] if name == "coat" else 1)
+    elif name == "roof":
+        true = area(lambda x, y: (x, y, rule(lines[0])(x, y)), *floor())
+    elif name == "pipe":
+        true = area(tube(said[0]), full, (0, said[1]))
+    elif name == "band":
+        h, r = said
+        true = area(ball(r), (math.acos(h / r), math.pi / 2), full)
+    elif name == "height":
+        low, high = (float(line.split("=")[1]) for line in lines[:2])
+        band = (math.acos(high / said[0]), math.acos(low / said[0])), full
+        true = over(lambda x, y, z: z, ball(said[0]), *band) / area(ball(said[0]), *band)
+    elif name == "net":
+        true = through(lambda *p: spots[0], lambda x, y: (x, y, 0), (0, said[0]), (0, 1)) * (1 if " up " in plain else -1)
+    elif name == "slope":
+        true = through(lambda *p: spots[0], lambda x, y: (x, y, rule(lines[1])(x, y)), *floor())
+    elif name in ("globe", "cubes"):
+        true = through(field, ball(said[0]), half, full)
+    elif name == "side":
+        true = through(field, tube(said[0]), full, (0, said[1]))
+    elif name == "film":
+        a, b, c = spots[0]
+        bent = round_graph(lambda r: said[0] ** 2 - r * r)
+        true = through(lambda *p: (a, b, c), bent, (0, said[0]), full)
+    elif name == "dome":
+        r = math.sqrt(rule(lines[1])(0, 0))
+        true = through(swirl(field), round_graph(lambda s: r * r - s * s), (0, r), full, pieces=1)
+    elif name == "wire":
+        a, b, c = spots[0]
+        true = walk(lambda x, y, z: ((b * z - c * y) / 2, (c * x - a * z) / 2, (a * y - b * x) / 2), *spots[1:], spots[1])
+    elif name == "source":
+        ok = lambda t: near(spread(each(lines[1], k=value(t)), 0.7, 1.3, -0.4), 0)  # noqa: E731
+    elif name == "solid":
+        size = said[0] ** (1 / 3)
+        true = size ** 3 * out_of_box(field)
+    elif name == "brick":
+        a, b, c = spots[1]
+        stretched = lambda x, y, z: tuple(v / s for v, s in zip(field(a * x, b * y, c * z), (a, b, c)))  # noqa: E731
+        true = a * b * c * out_of_box(stretched)
+    elif name == "charges":
+        true = sum(said[1:3])
+    elif name == "planet":
+        if "tunnel" in plain:
+            part = value(lines[0])
+            true = said[0] * part ** 3 / part ** 2
+        else:
+            true = said[0] / said[1] ** 2
+    elif name in ("lap", "lap-at"):
+        at = spots[0] if spots else (0.7, 1.3)
+        true = spread(lambda *p: grad(rule(lines[0]), *p), *at)
+    elif name == "theorem":
+        words = {"Green's theorem": r"flat (field|region)", "Stokes' theorem": r"in space|curl|soap", "Gauss's theorem": r"closed|box|ball", "The theorem about gradients": r"hill|potential"}
+        ok = lambda t: bool(re.search(words[t], plain))  # noqa: E731
+    else:
+        raise AssertionError(f"no check for {kind}")
+    if isinstance(true, tuple):
+        ok = lambda t: all(near(a, b) for a, b in zip(true, each(t)(), strict=True))  # noqa: E731
+    elif ok is None:
+        ok = lambda t: near(true, value(t))  # noqa: E731
+    assert [i for i, t in choices.items() if ok(t)] == [right], (prompt, choices, right, true)
+    if asked and "accept" in asked:
+        typed = asked["accept"][0]
+        assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
+
+
 def check_surfaces(kind: str, q: dict, asked: dict | None) -> None:
     """A question about a function of two letters. Slopes are measured with small steps, so nothing is shared with the code that wrote the question."""
     from .texmath import value
@@ -4427,6 +4553,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("fld-"):
             check_fields(kind, q, asked)
+            continue
+        if kind.startswith("flw-"):
+            check_flows(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

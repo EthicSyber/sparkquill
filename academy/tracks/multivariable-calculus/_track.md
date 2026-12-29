@@ -4,7 +4,7 @@ summary: "Surfaces instead of curves, and slopes in every direction: the mathema
 project: mountains, heat, wind and learning computers, read from their formulas
 school: Mathematics
 order: 109
-decks: [surfaces-and-slopes, peaks-and-valleys, double-and-triple-integrals, curves-and-vector-fields]
+decks: [surfaces-and-slopes, peaks-and-valleys, double-and-triple-integrals, curves-and-vector-fields, flux-and-the-big-theorems]
 quiz: multivariable-calculus-quiz
 tags: [multivariable-calculus]
 ---
@@ -26,9 +26,9 @@ Every lesson has one new idea, a picture, practice with full answers, and only u
 
 Do the practice problems on paper, and draw a small map whenever you can: a few level curves and an arrow often tell you more than the formula.
 
-The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. `critical` finds the peaks, the valleys and the passes, `secondtest` looks closely at one of them, and `closeup` finds the quadratic that fits best. `lagrange` looks for the best place on a curve, `within` in a region, and `descend` goes downhill in small steps. `double` and `triple` add up over areas and solids, `swaporder` turns the order around, `inpolar`, `incylinder` and `insphere` use round coordinates, and `areafactor` finds the factor for any new letters. `averageover`, `balance` and `inertia` answer questions about plates and solids, and `gridsum` adds up boxes. For curves, there are `velocity`, `tangentline`, `curvelength`, `curvature` and `motion`, and for fields `alongcurve`, `work`, `potential`, `divergence`, `curl` and `drift`. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
+The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. `critical` finds the peaks, the valleys and the passes, `secondtest` looks closely at one of them, and `closeup` finds the quadratic that fits best. `lagrange` looks for the best place on a curve, `within` in a region, and `descend` goes downhill in small steps. `double` and `triple` add up over areas and solids, `swaporder` turns the order around, `inpolar`, `incylinder` and `insphere` use round coordinates, and `areafactor` finds the factor for any new letters. `averageover`, `balance` and `inertia` answer questions about plates and solids, and `gridsum` adds up boxes. For curves, there are `velocity`, `tangentline`, `curvelength`, `curvature` and `motion`, and for fields `alongcurve`, `work`, `potential`, `divergence`, `curl` and `drift`. For flux and surfaces, there are `fluxacross`, `enclosed`, `circulation`, `outflow`, `surfacenormal`, `surfacearea`, `oversurface`, `flux`, `stokes` and `laplacian`. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
 
-After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:surfaces-and-slopes) has new functions on every run. In the [Surfaces and slopes](/decks/surfaces-and-slopes) deck, you type your answers.
+After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:surfaces-and-slopes), [Endless peaks and valleys](/decks/generate:peaks-and-valleys), [Endless double and triple integrals](/decks/generate:double-and-triple-integrals), [Endless curves and vector fields](/decks/generate:curves-and-vector-fields) and [Endless flux and the big theorems](/decks/generate:flux-and-the-big-theorems) have new numbers on every run. In the decks [Surfaces and slopes](/decks/surfaces-and-slopes), [Peaks and valleys](/decks/peaks-and-valleys), [Double and triple integrals](/decks/double-and-triple-integrals), [Curves and vector fields](/decks/curves-and-vector-fields) and [Flux and the big theorems](/decks/flux-and-the-big-theorems), you type your answers.
 
 ## The path
 
@@ -116,6 +116,27 @@ After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:
 | MV62 | The curl says how fast a small wheel spins |
 | MV63 | Look at the field first, then calculate |
 
+### Unit 5: Flux and the big theorems
+
+| Lesson | The new idea |
+|---|---|
+| MV64 | Only what's at a right angle to a curve crosses it |
+| MV65 | The way around the edge is the sum of all the wheels inside |
+| MV66 | An edge is enough to find an area |
+| MV67 | What flows out has its source inside |
+| MV68 | Around a hole, the shape of a loop doesn't matter |
+| MV69 | Two letters are enough for a surface |
+| MV70 | A cross product points straight out |
+| MV71 | Its length is the size of a small piece |
+| MV72 | Add up a density on a surface |
+| MV73 | A surface has two sides, and you choose one |
+| MV74 | In a flux, the root disappears |
+| MV75 | The curl through a film is the way around its wire |
+| MV76 | Films with the same edge give the same |
+| MV77 | The flux out of a solid is the sum of its sources |
+| MV78 | From far away, only the total inside counts |
+| MV79 | All the big theorems are one |
+
 ### Where to go from here
 
-The track is still growing. Next come flux and the theorems of Green, Stokes and Gauss.
+That's the whole track, and with it, all of calculus. [Linear algebra](/tracks/linear-algebra) shows what's behind matrices and determinants, and it explains the test for peaks and valleys once more, with eigenvalues. In [Statistics and probability](/tracks/statistics), the bell curve is waiting. And if you haven't seen them yet, the [differential equations](/tracks/calculus) at the end of the calculus track are where most laws of nature live.

@@ -154,4 +154,4 @@ After each lesson, take its quiz. [Endless derivatives](/decks/generate:derivati
 
 ### Where to go from here
 
-That's calculus with one variable, all of it. The next step is more than one variable: surfaces instead of curves, and slopes in every direction. If you'd like something quite different first, [Statistics and probability from the ground up](/tracks/statistics) starts with nothing but a list of numbers.
+That's calculus with one variable, all of it. The next step is [Calculus with several variables](/tracks/multivariable-calculus): surfaces instead of curves, and slopes in every direction. If you'd like something quite different first, [Statistics and probability from the ground up](/tracks/statistics) starts with nothing but a list of numbers.

@@ -6665,6 +6665,1670 @@
       "answer": "A",
       "category": "MV63: Read a field",
       "explanation": "It's the same everywhere, so nothing is added and nothing spins."
+    },
+    {
+      "id": "mv64-q1",
+      "type": "multiple-choice",
+      "prompt": "Which part of the field counts for the flux across a curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The part along the curve"
+        },
+        {
+          "id": "B",
+          "text": "The whole length of each arrow"
+        },
+        {
+          "id": "C",
+          "text": "Only the part that points up"
+        },
+        {
+          "id": "D",
+          "text": "The part at a right angle to the curve"
+        }
+      ],
+      "answer": "D",
+      "category": "MV64: Across the fence",
+      "explanation": "What runs along the fence doesn't cross it."
+    },
+    {
+      "id": "mv64-q2",
+      "type": "multiple-choice",
+      "prompt": "You turn $`(dx, dy)`$ by a quarter to the right. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-dy, dx)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-dx, -dy)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(dy, -dx)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(dy, dx)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV64: Across the fence",
+      "explanation": "Try it with $`(1, 0)`$: it becomes $`(0, -1)`$, straight down."
+    },
+    {
+      "id": "mv64-q3",
+      "type": "multiple-choice",
+      "prompt": "You walk around a region counterclockwise. What does a positive flux mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "More flows in than out"
+        },
+        {
+          "id": "B",
+          "text": "The wind helps you on the way"
+        },
+        {
+          "id": "C",
+          "text": "More flows out than in"
+        },
+        {
+          "id": "D",
+          "text": "The region gets larger"
+        }
+      ],
+      "answer": "C",
+      "category": "MV64: Across the fence",
+      "explanation": "The inside is on your left, and left to right counts with a plus."
+    },
+    {
+      "id": "mv64-q4",
+      "type": "multiple-choice",
+      "prompt": "How much of the whirl $`(-y, x)`$ flows across a circle around the origin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "Twice the area"
+        },
+        {
+          "id": "C",
+          "text": "The length of the circle"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the radius"
+        }
+      ],
+      "answer": "A",
+      "category": "MV64: Across the fence",
+      "explanation": "All its arrows run along the circle."
+    },
+    {
+      "id": "mv65-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you add up inside the region in Green's theorem, if you walk along the edge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The potential"
+        },
+        {
+          "id": "B",
+          "text": "The length of the arrows"
+        },
+        {
+          "id": "C",
+          "text": "The curl"
+        },
+        {
+          "id": "D",
+          "text": "The gradient"
+        }
+      ],
+      "answer": "C",
+      "category": "MV65: What the edge knows",
+      "explanation": "All the small wheels together make the way around the edge."
+    },
+    {
+      "id": "mv65-q2",
+      "type": "multiple-choice",
+      "prompt": "Two small boxes share a side. Why does this side count for nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The field is always 0 there"
+        },
+        {
+          "id": "B",
+          "text": "It's too short to matter"
+        },
+        {
+          "id": "C",
+          "text": "You walk along it once in each direction"
+        },
+        {
+          "id": "D",
+          "text": "It's inside, and the curl is 0 there"
+        }
+      ],
+      "answer": "C",
+      "category": "MV65: What the edge knows",
+      "explanation": "Up for one box and down for the other one."
+    },
+    {
+      "id": "mv65-q3",
+      "type": "multiple-choice",
+      "prompt": "Around a region with the area 5, you integrate $`(-y, x)`$ counterclockwise. What comes out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "25"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "D",
+      "category": "MV65: What the edge knows",
+      "explanation": "The curl is 2 everywhere."
+    },
+    {
+      "id": "mv65-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Green's theorem need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A curve that's a circle"
+        },
+        {
+          "id": "B",
+          "text": "A field that has a potential"
+        },
+        {
+          "id": "C",
+          "text": "A region with straight sides"
+        },
+        {
+          "id": "D",
+          "text": "A closed curve, and a field without holes inside"
+        }
+      ],
+      "answer": "D",
+      "category": "MV65: What the edge knows",
+      "explanation": "The shape doesn't matter, but the field needs a value everywhere inside."
+    },
+    {
+      "id": "mv66-q1",
+      "type": "multiple-choice",
+      "prompt": "Which integral around the edge gives the area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\oint x \\, dx`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\oint x \\, dy`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\oint y \\, dy`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\oint 1 \\, ds`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV66: Around the lake",
+      "explanation": "The field $`(0, x)`$ has the curl 1."
+    },
+    {
+      "id": "mv66-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you need for the shoelace formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The corners, in their order around the region"
+        },
+        {
+          "id": "B",
+          "text": "The lengths of all the sides"
+        },
+        {
+          "id": "C",
+          "text": "All the angles, in any order"
+        },
+        {
+          "id": "D",
+          "text": "The height and the longest side"
+        }
+      ],
+      "answer": "A",
+      "category": "MV66: Around the lake",
+      "explanation": "From corner to corner, you multiply crosswise."
+    },
+    {
+      "id": "mv66-q3",
+      "type": "multiple-choice",
+      "prompt": "The area comes out as $`-12`$. What happened?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The region has a hole"
+        },
+        {
+          "id": "B",
+          "text": "The region lies below the x-axis"
+        },
+        {
+          "id": "C",
+          "text": "You went around clockwise"
+        },
+        {
+          "id": "D",
+          "text": "You forgot the factor $`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV66: Around the lake",
+      "explanation": "Its size is 12."
+    },
+    {
+      "id": "mv66-q4",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\oint x \\, dy - y \\, dx`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twice the area"
+        },
+        {
+          "id": "B",
+          "text": "The area"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "The length of the edge"
+        }
+      ],
+      "answer": "A",
+      "category": "MV66: Around the lake",
+      "explanation": "That's why there's a $`\\frac{1}{2}`$ in front of it in the formula."
+    },
+    {
+      "id": "mv67-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you add up inside a region to get the flux out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The curl"
+        },
+        {
+          "id": "B",
+          "text": "The speed at the edge"
+        },
+        {
+          "id": "C",
+          "text": "The potential"
+        },
+        {
+          "id": "D",
+          "text": "The divergence"
+        }
+      ],
+      "answer": "D",
+      "category": "MV67: Count the taps",
+      "explanation": "What leaves has to come from somewhere."
+    },
+    {
+      "id": "mv67-q2",
+      "type": "multiple-choice",
+      "prompt": "A field has the divergence 0 everywhere. What do you know about the flux out of a region?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the area of the region"
+        },
+        {
+          "id": "B",
+          "text": "It's 0"
+        },
+        {
+          "id": "C",
+          "text": "It's 0 only if the region is a disk"
+        },
+        {
+          "id": "D",
+          "text": "It's the length of the edge"
+        }
+      ],
+      "answer": "B",
+      "category": "MV67: Count the taps",
+      "explanation": "As much comes in as goes out."
+    },
+    {
+      "id": "mv67-q3",
+      "type": "multiple-choice",
+      "prompt": "The flux out of a pond is 0. What can you say about springs in it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There may be some, if there are drains as well"
+        },
+        {
+          "id": "B",
+          "text": "There's none for sure"
+        },
+        {
+          "id": "C",
+          "text": "There's exactly one"
+        },
+        {
+          "id": "D",
+          "text": "There are only springs, and no drains"
+        }
+      ],
+      "answer": "A",
+      "category": "MV67: Count the taps",
+      "explanation": "The edge only knows the sum."
+    },
+    {
+      "id": "mv67-q4",
+      "type": "multiple-choice",
+      "prompt": "Out of a region with the area 3 flows $`(x, y)`$. How much is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "C",
+      "category": "MV67: Count the taps",
+      "explanation": "The divergence is 2."
+    },
+    {
+      "id": "mv68-q1",
+      "type": "multiple-choice",
+      "prompt": "How many edges does a ring have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "D",
+      "category": "MV68: Loops with holes",
+      "explanation": "One outside and one inside."
+    },
+    {
+      "id": "mv68-q2",
+      "type": "multiple-choice",
+      "prompt": "The curl is 0 everywhere but in a hole. Two loops go once around the hole, in the same direction. What do they give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both of them give 0"
+        },
+        {
+          "id": "B",
+          "text": "The longer one gives more"
+        },
+        {
+          "id": "C",
+          "text": "One gives the negative of the other"
+        },
+        {
+          "id": "D",
+          "text": "The same"
+        }
+      ],
+      "answer": "D",
+      "category": "MV68: Loops with holes",
+      "explanation": "In the ring between them, there's nothing that could make a difference."
+    },
+    {
+      "id": "mv68-q3",
+      "type": "multiple-choice",
+      "prompt": "Between two loops there's a hole of the field. May you pull one loop into the other one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always"
+        },
+        {
+          "id": "B",
+          "text": "No, a loop may not cross a hole"
+        },
+        {
+          "id": "C",
+          "text": "Yes, if both are circles"
+        },
+        {
+          "id": "D",
+          "text": "Yes, if both are equally long"
+        }
+      ],
+      "answer": "B",
+      "category": "MV68: Loops with holes",
+      "explanation": "The integral can change when you cross it."
+    },
+    {
+      "id": "mv68-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the winding number of a loop say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How long it is"
+        },
+        {
+          "id": "B",
+          "text": "How often it runs around a point"
+        },
+        {
+          "id": "C",
+          "text": "How many corners it has"
+        },
+        {
+          "id": "D",
+          "text": "How large the area inside is"
+        }
+      ],
+      "answer": "B",
+      "category": "MV68: Loops with holes",
+      "explanation": "Counterclockwise counts with a plus."
+    },
+    {
+      "id": "mv69-q1",
+      "type": "multiple-choice",
+      "prompt": "How many letters does a surface in space need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "It depends on its size"
+        }
+      ],
+      "answer": "B",
+      "category": "MV69: Two letters for a surface",
+      "explanation": "One letter only makes a curve."
+    },
+    {
+      "id": "mv69-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`(3\\cos t, 3\\sin t, z)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A tube"
+        },
+        {
+          "id": "B",
+          "text": "A sphere"
+        },
+        {
+          "id": "C",
+          "text": "A cone"
+        },
+        {
+          "id": "D",
+          "text": "A flat disk"
+        }
+      ],
+      "answer": "A",
+      "category": "MV69: Two letters for a surface",
+      "explanation": "The distance from the z-axis is always 3."
+    },
+    {
+      "id": "mv69-q3",
+      "type": "multiple-choice",
+      "prompt": "In the formula of a surface, you hold one letter still. What's left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A single point"
+        },
+        {
+          "id": "B",
+          "text": "A curve on the surface"
+        },
+        {
+          "id": "C",
+          "text": "A flat piece of the surface"
+        },
+        {
+          "id": "D",
+          "text": "The normal"
+        }
+      ],
+      "answer": "B",
+      "category": "MV69: Two letters for a surface",
+      "explanation": "These curves make the net on a drawing."
+    },
+    {
+      "id": "mv69-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get a sphere from spherical coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You hold the angle around the axis still"
+        },
+        {
+          "id": "B",
+          "text": "You hold the angle from the z-axis still"
+        },
+        {
+          "id": "C",
+          "text": "You hold the distance from the middle still"
+        },
+        {
+          "id": "D",
+          "text": "You set z to 0"
+        }
+      ],
+      "answer": "C",
+      "category": "MV69: Two letters for a surface",
+      "explanation": "Then the two angles are left."
+    },
+    {
+      "id": "mv70-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find a normal of a surface with two letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the cross product of the two derivatives"
+        },
+        {
+          "id": "B",
+          "text": "With the dot product of the two derivatives"
+        },
+        {
+          "id": "C",
+          "text": "By adding the two derivatives"
+        },
+        {
+          "id": "D",
+          "text": "With the second derivative"
+        }
+      ],
+      "answer": "A",
+      "category": "MV70: Straight out of the surface",
+      "explanation": "It stands at a right angle to both arrows."
+    },
+    {
+      "id": "mv70-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a normal of the graph $`z = f(x, y)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-f_x, -f_y, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(f_x, f_y, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(f_x, f_y, 0)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1, 1, f_x f_y)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV70: Straight out of the surface",
+      "explanation": "It leans away from the slope."
+    },
+    {
+      "id": "mv70-q3",
+      "type": "multiple-choice",
+      "prompt": "You swap the two arrows in the cross product. What happens to the normal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It points to the other side"
+        },
+        {
+          "id": "B",
+          "text": "Nothing changes at all"
+        },
+        {
+          "id": "C",
+          "text": "It gets twice as long"
+        },
+        {
+          "id": "D",
+          "text": "It lies along the surface"
+        }
+      ],
+      "answer": "A",
+      "category": "MV70: Straight out of the surface",
+      "explanation": "$`\\vec{a} \\times \\vec{b} = -\\vec{b} \\times \\vec{a}`$"
+    },
+    {
+      "id": "mv70-q4",
+      "type": "multiple-choice",
+      "prompt": "Which direction does the normal of a sphere around the origin have, at a point of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The same as the arrow from the origin to that point"
+        },
+        {
+          "id": "B",
+          "text": "Always straight up"
+        },
+        {
+          "id": "C",
+          "text": "Along the circle through this point"
+        },
+        {
+          "id": "D",
+          "text": "The same as the z-axis"
+        }
+      ],
+      "answer": "A",
+      "category": "MV70: Straight out of the surface",
+      "explanation": "Straight out is away from the middle."
+    },
+    {
+      "id": "mv71-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the length of $`\\vec{r}_u \\times \\vec{r}_v`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How far the point is from the origin"
+        },
+        {
+          "id": "B",
+          "text": "How steep the surface is along u"
+        },
+        {
+          "id": "C",
+          "text": "How large a small piece of the surface is"
+        },
+        {
+          "id": "D",
+          "text": "How long the edge of the surface is"
+        }
+      ],
+      "answer": "C",
+      "category": "MV71: How much paint",
+      "explanation": "It's the area of the small parallelogram."
+    },
+    {
+      "id": "mv71-q2",
+      "type": "multiple-choice",
+      "prompt": "A roof has the factor $`\\sqrt{1 + f_x^2 + f_y^2} = 2`$ everywhere. How large is it above a floor of 30 m²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60 m²"
+        },
+        {
+          "id": "B",
+          "text": "30 m²"
+        },
+        {
+          "id": "C",
+          "text": "15 m²"
+        },
+        {
+          "id": "D",
+          "text": "120 m²"
+        }
+      ],
+      "answer": "A",
+      "category": "MV71: How much paint",
+      "explanation": "Each piece of the roof is twice as large as the floor below it."
+    },
+    {
+      "id": "mv71-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the area of a sphere with the radius R?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{3}\\pi R^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\pi R^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\pi R^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi R`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV71: How much paint",
+      "explanation": "It's four times its shadow."
+    },
+    {
+      "id": "mv71-q4",
+      "type": "multiple-choice",
+      "prompt": "The radius of a sphere doubles. What happens to its area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doubles"
+        },
+        {
+          "id": "B",
+          "text": "It's 8 times as large"
+        },
+        {
+          "id": "C",
+          "text": "It grows by 4"
+        },
+        {
+          "id": "D",
+          "text": "It's 4 times as large"
+        }
+      ],
+      "answer": "D",
+      "category": "MV71: How much paint",
+      "explanation": "The volume is what gets 8 times as large."
+    },
+    {
+      "id": "mv72-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the mass of a thin shell?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You multiply its volume by the radius"
+        },
+        {
+          "id": "B",
+          "text": "You integrate the density along its edge"
+        },
+        {
+          "id": "C",
+          "text": "You integrate the density over the surface"
+        },
+        {
+          "id": "D",
+          "text": "You take the density at the middle"
+        }
+      ],
+      "answer": "C",
+      "category": "MV72: A shell with weight",
+      "explanation": "Density times area, piece by piece."
+    },
+    {
+      "id": "mv72-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\iint z \\, dS`$ over a whole sphere around the origin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "The radius"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV72: A shell with weight",
+      "explanation": "Each point above has one below with the same distance."
+    },
+    {
+      "id": "mv72-q3",
+      "type": "multiple-choice",
+      "prompt": "You cut a sphere into bands of the same height. Which one has the largest area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one at the equator"
+        },
+        {
+          "id": "B",
+          "text": "The one at the top"
+        },
+        {
+          "id": "C",
+          "text": "The one half way up"
+        },
+        {
+          "id": "D",
+          "text": "All of them are equally large"
+        }
+      ],
+      "answer": "D",
+      "category": "MV72: A shell with weight",
+      "explanation": "The upper ones are narrower, but flatter."
+    },
+    {
+      "id": "mv72-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get the average of a function on a surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Integrate it over the surface, and divide by 2"
+        },
+        {
+          "id": "B",
+          "text": "Integrate it over the surface, and divide by the area"
+        },
+        {
+          "id": "C",
+          "text": "Take the value at the highest point"
+        },
+        {
+          "id": "D",
+          "text": "Add the values along the edge"
+        }
+      ],
+      "answer": "B",
+      "category": "MV72: A shell with weight",
+      "explanation": "It works like the average over a region."
+    },
+    {
+      "id": "mv73-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you say which side of a surface is the front?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You choose one of the two normals"
+        },
+        {
+          "id": "B",
+          "text": "You color the larger side"
+        },
+        {
+          "id": "C",
+          "text": "You take the side with the longer edge"
+        },
+        {
+          "id": "D",
+          "text": "It's always the upper side"
+        }
+      ],
+      "answer": "A",
+      "category": "MV73: Which side is out",
+      "explanation": "And then you stay on this side everywhere."
+    },
+    {
+      "id": "mv73-q2",
+      "type": "multiple-choice",
+      "prompt": "Which normal do people take for a closed surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one that points in"
+        },
+        {
+          "id": "B",
+          "text": "The one that points out"
+        },
+        {
+          "id": "C",
+          "text": "The one that points up"
+        },
+        {
+          "id": "D",
+          "text": "The shorter one"
+        }
+      ],
+      "answer": "B",
+      "category": "MV73: Which side is out",
+      "explanation": "Then a positive flux means that something flows out."
+    },
+    {
+      "id": "mv73-q3",
+      "type": "multiple-choice",
+      "prompt": "You walk along the edge with your head in the direction of the normal. Where's the surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On your right"
+        },
+        {
+          "id": "B",
+          "text": "Behind you"
+        },
+        {
+          "id": "C",
+          "text": "Above you"
+        },
+        {
+          "id": "D",
+          "text": "On your left"
+        }
+      ],
+      "answer": "D",
+      "category": "MV73: Which side is out",
+      "explanation": "It's the same rule as in the plane."
+    },
+    {
+      "id": "mv73-q4",
+      "type": "multiple-choice",
+      "prompt": "What's special about a Möbius strip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has no edge"
+        },
+        {
+          "id": "B",
+          "text": "It has no area"
+        },
+        {
+          "id": "C",
+          "text": "It has only one side"
+        },
+        {
+          "id": "D",
+          "text": "It has three sides"
+        }
+      ],
+      "answer": "C",
+      "category": "MV73: Which side is out",
+      "explanation": "That's why you can't count a flow through it."
+    },
+    {
+      "id": "mv74-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is there no root in the flux through a surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of the normal cancels"
+        },
+        {
+          "id": "B",
+          "text": "The surface has to be flat"
+        },
+        {
+          "id": "C",
+          "text": "The field has the length 1"
+        },
+        {
+          "id": "D",
+          "text": "You leave it out, because it's small"
+        }
+      ],
+      "answer": "A",
+      "category": "MV74: Through the net",
+      "explanation": "You divide by it for $`\\vec{n}`$, and multiply by it for $`dS`$."
+    },
+    {
+      "id": "mv74-q2",
+      "type": "multiple-choice",
+      "prompt": "A steady flow goes straight up. What does the flux through a dome depend on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only on its shadow on the ground"
+        },
+        {
+          "id": "B",
+          "text": "On its height"
+        },
+        {
+          "id": "C",
+          "text": "On its whole area"
+        },
+        {
+          "id": "D",
+          "text": "On its steepest place"
+        }
+      ],
+      "answer": "A",
+      "category": "MV74: Through the net",
+      "explanation": "What goes through the dome went through the ground below it."
+    },
+    {
+      "id": "mv74-q3",
+      "type": "multiple-choice",
+      "prompt": "The field runs along the surface everywhere. How large is the flux?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As large as the area"
+        },
+        {
+          "id": "B",
+          "text": "As large as possible"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the side"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "MV74: Through the net",
+      "explanation": "Nothing goes through."
+    },
+    {
+      "id": "mv74-q4",
+      "type": "multiple-choice",
+      "prompt": "You choose the other side of a net as its front. What happens to the flux?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays the same"
+        },
+        {
+          "id": "B",
+          "text": "It becomes 0"
+        },
+        {
+          "id": "C",
+          "text": "It changes its sign"
+        },
+        {
+          "id": "D",
+          "text": "It doubles"
+        }
+      ],
+      "answer": "C",
+      "category": "MV74: Through the net",
+      "explanation": "What was out is in now."
+    },
+    {
+      "id": "mv75-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you integrate over the surface in Stokes' theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The flux of the field"
+        },
+        {
+          "id": "B",
+          "text": "The divergence"
+        },
+        {
+          "id": "C",
+          "text": "The flux of the curl"
+        },
+        {
+          "id": "D",
+          "text": "The length of the field"
+        }
+      ],
+      "answer": "C",
+      "category": "MV75: The soap film",
+      "explanation": "Each little wheel sits on the film."
+    },
+    {
+      "id": "mv75-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you get along the edge of the surface in Stokes' theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The flux across the edge"
+        },
+        {
+          "id": "B",
+          "text": "The integral of the field along the way"
+        },
+        {
+          "id": "C",
+          "text": "The length of the edge"
+        },
+        {
+          "id": "D",
+          "text": "The value of the potential"
+        }
+      ],
+      "answer": "B",
+      "category": "MV75: The soap film",
+      "explanation": "It's $`\\oint \\vec{F} \\cdot d\\vec{r}`$."
+    },
+    {
+      "id": "mv75-q3",
+      "type": "multiple-choice",
+      "prompt": "The surface lies flat on the ground. What does Stokes' theorem become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gauss's theorem"
+        },
+        {
+          "id": "B",
+          "text": "The chain rule"
+        },
+        {
+          "id": "C",
+          "text": "Green's theorem"
+        },
+        {
+          "id": "D",
+          "text": "The theorem of Pythagoras"
+        }
+      ],
+      "answer": "C",
+      "category": "MV75: The soap film",
+      "explanation": "Only the upright part of the curl is left."
+    },
+    {
+      "id": "mv75-q4",
+      "type": "multiple-choice",
+      "prompt": "A field is a gradient. What does Stokes say about a loop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gives the area of the film"
+        },
+        {
+          "id": "B",
+          "text": "It gives twice the area"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, it can be any number"
+        },
+        {
+          "id": "D",
+          "text": "It gives 0"
+        }
+      ],
+      "answer": "D",
+      "category": "MV75: The soap film",
+      "explanation": "The curl of a gradient is 0."
+    },
+    {
+      "id": "mv76-q1",
+      "type": "multiple-choice",
+      "prompt": "Two surfaces have the same edge. What's the same for both?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The flux of each field"
+        },
+        {
+          "id": "B",
+          "text": "The flux of a curl"
+        },
+        {
+          "id": "C",
+          "text": "The area"
+        },
+        {
+          "id": "D",
+          "text": "The normal"
+        }
+      ],
+      "answer": "B",
+      "category": "MV76: Any film will do",
+      "explanation": "Stokes only looks at the edge."
+    },
+    {
+      "id": "mv76-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the flux of a curl out of a closed surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "The area"
+        },
+        {
+          "id": "C",
+          "text": "The volume inside"
+        },
+        {
+          "id": "D",
+          "text": "Twice the curl"
+        }
+      ],
+      "answer": "A",
+      "category": "MV76: Any film will do",
+      "explanation": "There's no edge, and a curl has no sources."
+    },
+    {
+      "id": "mv76-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you test whether a field can be the curl of another one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its curl has to be 0"
+        },
+        {
+          "id": "B",
+          "text": "It has to be 0 at the origin"
+        },
+        {
+          "id": "C",
+          "text": "All its arrows need the same length"
+        },
+        {
+          "id": "D",
+          "text": "Its divergence has to be 0"
+        }
+      ],
+      "answer": "D",
+      "category": "MV76: Any film will do",
+      "explanation": "The divergence of a curl is always 0."
+    },
+    {
+      "id": "mv76-q4",
+      "type": "multiple-choice",
+      "prompt": "You look for the flux of a curl through a wild surface with a flat edge. What's the easiest way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cut the wild surface into triangles"
+        },
+        {
+          "id": "B",
+          "text": "Take the sphere with the same area"
+        },
+        {
+          "id": "C",
+          "text": "Make the surface smaller until it's a point"
+        },
+        {
+          "id": "D",
+          "text": "Take the flat surface with the same edge"
+        }
+      ],
+      "answer": "D",
+      "category": "MV76: Any film will do",
+      "explanation": "All films in the same wire give the same."
+    },
+    {
+      "id": "mv77-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Gauss's theorem turn the flux out of a solid into?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The integral of the divergence over the inside"
+        },
+        {
+          "id": "B",
+          "text": "The integral of the curl over the inside"
+        },
+        {
+          "id": "C",
+          "text": "The integral of the field along the edges"
+        },
+        {
+          "id": "D",
+          "text": "The volume, whatever the field is"
+        }
+      ],
+      "answer": "A",
+      "category": "MV77: Shut the box",
+      "explanation": "What comes out has its source inside."
+    },
+    {
+      "id": "mv77-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a surface have to be for Gauss's theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Flat"
+        },
+        {
+          "id": "B",
+          "text": "Round"
+        },
+        {
+          "id": "C",
+          "text": "Closed"
+        },
+        {
+          "id": "D",
+          "text": "Smaller than 1"
+        }
+      ],
+      "answer": "C",
+      "category": "MV77: Shut the box",
+      "explanation": "If there's an edge, close it with a lid first."
+    },
+    {
+      "id": "mv77-q3",
+      "type": "multiple-choice",
+      "prompt": "The field $`(x, y, z)`$ has the flux 30 out of a solid. What's the volume of the solid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "90"
+        },
+        {
+          "id": "C",
+          "text": "15"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "D",
+      "category": "MV77: Shut the box",
+      "explanation": "The divergence is 3."
+    },
+    {
+      "id": "mv77-q4",
+      "type": "multiple-choice",
+      "prompt": "Out of a cube flows a steady wind. How much is it, all sides together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Six times the wind"
+        },
+        {
+          "id": "B",
+          "text": "As much as through one side"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "It depends on how the cube is turned"
+        }
+      ],
+      "answer": "C",
+      "category": "MV77: Shut the box",
+      "explanation": "What comes in on one side leaves on another one."
+    },
+    {
+      "id": "mv78-q1",
+      "type": "multiple-choice",
+      "prompt": "A charge sits inside of a balloon. The balloon gets twice as large. What happens to the flux?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "It's cut in half"
+        },
+        {
+          "id": "C",
+          "text": "It's a quarter of what it was"
+        },
+        {
+          "id": "D",
+          "text": "It's four times as large"
+        }
+      ],
+      "answer": "A",
+      "category": "MV78: Only what's inside counts",
+      "explanation": "The field is a quarter as strong, but the area is four times as large."
+    },
+    {
+      "id": "mv78-q2",
+      "type": "multiple-choice",
+      "prompt": "A charge sits next to a closed surface, outside. What does it add to the flux?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of what it adds inside"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "The negative of what it adds inside"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the distance"
+        }
+      ],
+      "answer": "B",
+      "category": "MV78: Only what's inside counts",
+      "explanation": "What comes in from it goes out again."
+    },
+    {
+      "id": "mv78-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a round planet pull like a single point in its middle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its middle is much heavier than the rest"
+        },
+        {
+          "id": "B",
+          "text": "The outer layers cancel each other everywhere"
+        },
+        {
+          "id": "C",
+          "text": "The flux only depends on the mass inside"
+        },
+        {
+          "id": "D",
+          "text": "It's so far away that it looks like a point"
+        }
+      ],
+      "answer": "C",
+      "category": "MV78: Only what's inside counts",
+      "explanation": "And the pull is the same all around."
+    },
+    {
+      "id": "mv78-q4",
+      "type": "multiple-choice",
+      "prompt": "You're in the exact middle of a planet. How strong is its pull?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's as strong as at the surface"
+        },
+        {
+          "id": "B",
+          "text": "It grows without an end"
+        },
+        {
+          "id": "C",
+          "text": "It's twice as strong as at the surface"
+        },
+        {
+          "id": "D",
+          "text": "It's 0"
+        }
+      ],
+      "answer": "D",
+      "category": "MV78: Only what's inside counts",
+      "explanation": "There's no mass below you, and what's around you cancels."
+    },
+    {
+      "id": "mv79-q1",
+      "type": "multiple-choice",
+      "prompt": "What do the theorems of Green, Stokes and Gauss have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They only work for circles and spheres"
+        },
+        {
+          "id": "B",
+          "text": "They turn each integral into 0"
+        },
+        {
+          "id": "C",
+          "text": "A derivative, added up inside, gives what's on the edge"
+        },
+        {
+          "id": "D",
+          "text": "They need a field with a potential"
+        }
+      ],
+      "answer": "C",
+      "category": "MV79: One theorem for all",
+      "explanation": "It's the main theorem of calculus in more dimensions."
+    },
+    {
+      "id": "mv79-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the edge of a closed surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "There's none"
+        },
+        {
+          "id": "C",
+          "text": "The solid inside"
+        },
+        {
+          "id": "D",
+          "text": "Two points"
+        }
+      ],
+      "answer": "B",
+      "category": "MV79: One theorem for all",
+      "explanation": "The edge of an edge is always empty."
+    },
+    {
+      "id": "mv79-q3",
+      "type": "multiple-choice",
+      "prompt": "You look for the flux out of a closed surface. Which theorem do you try?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stokes"
+        },
+        {
+          "id": "B",
+          "text": "Gauss"
+        },
+        {
+          "id": "C",
+          "text": "The one for gradients"
+        },
+        {
+          "id": "D",
+          "text": "Pythagoras"
+        }
+      ],
+      "answer": "B",
+      "category": "MV79: One theorem for all",
+      "explanation": "The divergence inside is often much easier."
+    },
+    {
+      "id": "mv79-q4",
+      "type": "multiple-choice",
+      "prompt": "Which theorem do you take for a loop in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gauss"
+        },
+        {
+          "id": "B",
+          "text": "Stokes"
+        },
+        {
+          "id": "C",
+          "text": "The shoelace formula"
+        },
+        {
+          "id": "D",
+          "text": "Green"
+        }
+      ],
+      "answer": "B",
+      "category": "MV79: One theorem for all",
+      "explanation": "Green only works in the plane. In space, take a film in the loop."
     }
   ]
 }

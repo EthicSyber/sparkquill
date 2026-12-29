@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.81.0] - 2026-12-29
+
+### Added
+
+- **Calculus with several variables, unit 5: flux and the big theorems.** 16 lessons, MV64 to MV79: across the fence, what the edge knows, around the lake, count the taps, loops with holes, two letters for a surface, straight out of the surface, how much paint, a shell with weight, which side is out, through the net, the soap film, any film will do, shut the box, only what's inside counts, and one theorem for all. The track is complete: 80 lessons, from the first surface to the theorems of Green, Stokes and Gauss.
+- **Flux and the big theorems**, a deck of 64 questions with typed answers, 64 more questions in the lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless flux and the big theorems**: 40 kinds of questions with new numbers on every run, on the site and with `sparkquill generate flux-and-the-big-theorems`.
+- **Ten math tools for flux and surfaces**, with steps: `fluxacross` for a curve, `enclosed` finds an area from its edge, `circulation` and `outflow` use what's inside a region or a solid, `surfacenormal`, `surfacearea`, `oversurface` and `flux` work with a surface, `stokes` adds up the curl on a film, and `laplacian` compares a point with its neighbors.
+
 ## [2.80.0] - 2026-12-29
 
 ### Added
@@ -3183,7 +3192,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.80.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.81.0...HEAD
+[2.81.0]: https://github.com/EthicSyber/sparkquill/compare/v2.80.0...v2.81.0
 [2.80.0]: https://github.com/EthicSyber/sparkquill/compare/v2.79.0...v2.80.0
 [2.79.0]: https://github.com/EthicSyber/sparkquill/compare/v2.78.0...v2.79.0
 [2.78.0]: https://github.com/EthicSyber/sparkquill/compare/v2.77.0...v2.78.0

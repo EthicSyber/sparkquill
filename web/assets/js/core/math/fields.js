@@ -24,9 +24,9 @@ const TRIED = [-7.3, -2.1, -1, -0.4, 0, 0.3, 1, 1.7, 5.9];
 const PICKY = ['ln', 'log', 'tan', 'cot', 'sec', 'csc', 'asin', 'acos', 'sqrt'];
 
 const told = (words) => [words, null];
-const place = (p) => `(${p.map(say).join(', ')})`;
+export const place = (p) => `(${p.map(say).join(', ')})`;
 const range = (n) => [...Array(n).keys()];
-const isStill = (v) => v.every(isZero);
+export const isStill = (v) => v.every(isZero);
 const partsOf = (e, kind) => (e.kind === kind ? e.args : [e]);
 const together = (names, values) => Object.fromEntries(names.map((n, i) => [n, values[i]]));
 const isEven = (e) => isInt(e) && evalf(e) % 2 === 0;
@@ -35,7 +35,7 @@ const brief = (note) => note.split(' In another')[0];
 
 // --- helpers ------------------------------------------------------------------
 
-function sized(p, what) {
+export function sized(p, what) {
   if (p.length !== 2 && p.length !== 3) throw new MathShapeError(`${what} needs two or three parts, one for each coordinate.`);
   return p;
 }
@@ -50,7 +50,7 @@ function letterOf(p) {
 }
 
 /** As short as it gets, with sin(t)^2 + cos(t)^2 = 1. */
-const short = (e) => inNew(e, {}, []);
+export const short = (e) => inNew(e, {}, []);
 
 /** Whether something is above 0 wherever it's tried. */
 function isAbove(e) {
@@ -93,8 +93,8 @@ function root(whole) {
   return outside.length ? simplify(mul(...outside, power(mul(...inside), HALF))) : simplify(power(e, HALF));
 }
 
-const norm = (v) => root(add(...v.map((p) => power(p, TWO))));
-const slopesOf = (v, t) => v.map((p) => slope(p, t));
+export const norm = (v) => root(add(...v.map((p) => power(p, TWO))));
+export const slopesOf = (v, t) => v.map((p) => slope(p, t));
 const putAll = (v, t, at) => v.map((p) => put(p, { [t]: at }));
 
 function moment(at) {
@@ -102,21 +102,21 @@ function moment(at) {
   return at;
 }
 
-function axes(field) {
+export function axes(field) {
   const names = NAMES.slice(0, sized(field, 'A field').length);
   if (names.length === 2 && field.some((p) => has(p, 'z')))
     throw new MathShapeError('A field with two parts can only use x and y.', { hint: 'In space, give it a third part, such as (y, z, 0).' });
   return names;
 }
 
-const onCurve = (e, names, curve, r) => inNew(e, together(names, curve), [r]);
-const samePoint = (at, names) => {
+export const onCurve = (e, names, curve, r) => inNew(e, together(names, curve), [r]);
+export const samePoint = (at, names) => {
   if (at.length !== names.length) throw new MathShapeError('The field and the point need the same number of parts.');
   return together(names, numbers(at));
 };
 
 /** The integral with the steps that say how, without the first one if it says nothing new. */
-function added(whole, r) {
+export function added(whole, r) {
   const [out, how, note] = integral(whole, [r]);
   return [out, how.slice(how.length > 1 ? 1 : 0), brief(note)];
 }
@@ -238,7 +238,7 @@ export function alongCurve(e, curve, r) {
   return [out, [...steps, ...how], note, null];
 }
 
-function alongIt(field, curve, r) {
+export function alongIt(field, curve, r) {
   const names = axes(field);
   if (curve.length !== field.length) throw new MathShapeError('The field and the curve need the same number of parts.');
   const here = field.map((p) => onCurve(p, names, curve, r));
@@ -279,7 +279,7 @@ export function workOnLines(field, corners) {
   return [out, steps, about(field), null];
 }
 
-function swirl(field) {
+export function swirl(field) {
   const names = axes(field);
   const d = (i, j) => slope(field[i], names[j]);
   const flat = short(sub(d(1, 0), d(0, 1)));
@@ -298,7 +298,7 @@ const isNeverBelow = (e) =>
 const isNeverZero = (e) => (e.kind === 'c' || isNum(e) ? evalf(e) > 0 : isNeverBelow(e) && partsOf(e, '+').some(isNum));
 
 /** Whether a field may have no value at some places. */
-function hasHoles(field) {
+export function hasHoles(field) {
   const isSafe = (t) => {
     if (!letters(t).length) return true;
     if (t.kind === '^' && letters(t.args[0]).length) return (isInt(t.args[1]) && evalf(t.args[1]) > 0) || isNeverZero(t.args[0]);

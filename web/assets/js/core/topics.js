@@ -109,6 +109,12 @@ export const TOPICS = Object.freeze([
     title: 'Endless curves and vector fields',
     about: 'Velocity and speed in space, lengths and bends, integrals along a wire and through a field, potentials, energy, divergence and curl.',
   },
+  {
+    id: 'flux-and-the-big-theorems',
+    title: 'Endless flux and the big theorems',
+    about:
+      'Flux across curves and through surfaces, areas from an edge, normals, the size and weight of surfaces, and the theorems of Green, Stokes and Gauss.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

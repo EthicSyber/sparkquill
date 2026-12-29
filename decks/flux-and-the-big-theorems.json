@@ -1,0 +1,792 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "flux-and-the-big-theorems",
+  "title": "Flux and the big theorems",
+  "description": "Flux across curves and through surfaces, areas from an edge, surfaces and their normals, and the theorems of Green, Stokes and Gauss. You type every answer.",
+  "tags": [
+    "multivariable-calculus"
+  ],
+  "questions": [
+    {
+      "id": "acr-wind",
+      "type": "command",
+      "prompt": "The wind is $`(3, 5)`$ everywhere, and you walk along a fence from $`(0, 0)`$ straight to $`(0, 4)`$. How much wind crosses it from your left to your right?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "Only the part $`3`$ crosses the fence, and it's 4 long."
+    },
+    {
+      "id": "acr-turn",
+      "type": "command",
+      "prompt": "Turn the arrow $`(5, 2)`$ by a quarter to the right. What comes out? Write $`(x, y)`$.",
+      "accept": [
+        "(2, -5)"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`(dx, dy)`$ becomes $`(dy, -dx)`$."
+    },
+    {
+      "id": "acr-circle",
+      "type": "command",
+      "prompt": "How much of the field $`(2x, 2y)`$ flows out of the circle around the origin with the radius 3?",
+      "accept": [
+        "36pi"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 6, and the circle is $`6\\pi`$ long."
+    },
+    {
+      "id": "acr-parabola",
+      "type": "command",
+      "prompt": "How much of the field $`(y, x^2)`$ crosses the curve $`(t, t^2)`$ from left to right, from $`t = 0`$ to $`t = 1`$?",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^1 (t^2 \\cdot 2t - t^2) \\, dt`$"
+    },
+    {
+      "id": "acr-slanted",
+      "type": "command",
+      "prompt": "How much of the field $`(x, y)`$ crosses the straight line from $`(2, 0)`$ to $`(0, 2)`$, from left to right?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_C x \\, dy - y \\, dx = \\int_0^1 2(x + y) \\, dt`$, and $`x + y = 2`$ on the line."
+    },
+    {
+      "id": "acr-source",
+      "type": "command",
+      "prompt": "How much of $`\\left(\\frac{x}{x^2 + y^2}, \\frac{y}{x^2 + y^2}\\right)`$ flows out of the circle around the origin with the radius 7?",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "advanced",
+      "explanation": "The arrows have the length $`\\frac{1}{7}`$, and the circle is $`14\\pi`$ long."
+    },
+    {
+      "id": "gre-inside",
+      "type": "command",
+      "prompt": "Which number does Green's theorem add up at the point $`(2, 1)`$ for the field $`(xy, 3x)`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 3 - x`$"
+    },
+    {
+      "id": "gre-rectangle",
+      "type": "command",
+      "prompt": "What does $`(-2y, 5x)`$ give once around the rectangle from $`(0, 0)`$ to $`(4, 3)`$, counterclockwise?",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is 7 everywhere, and the area is 12."
+    },
+    {
+      "id": "gre-mixed",
+      "type": "command",
+      "prompt": "What does $`(xy, x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(3, 2)`$, counterclockwise?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^3 \\int_0^2 x \\, dy \\, dx`$"
+    },
+    {
+      "id": "gre-clockwise",
+      "type": "command",
+      "prompt": "What does $`(0, 5x)`$ give along the circle around the origin with the radius 2, once clockwise?",
+      "accept": [
+        "-20pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is 5 and the area is $`4\\pi`$, but you walk the other way."
+    },
+    {
+      "id": "gre-cubes",
+      "type": "command",
+      "prompt": "What does $`(-y^3, x^3)`$ give along the circle around the origin with the radius 2, once counterclockwise?",
+      "accept": [
+        "24pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_0^{2\\pi} \\int_0^2 3r^2 \\cdot r \\, dr \\, dt`$"
+    },
+    {
+      "id": "gre-ring",
+      "type": "command",
+      "prompt": "A ring lies between the circles with the radius 1 and 3. You walk along its whole edge with the ring on your left. What does $`(-y, x)`$ give?",
+      "accept": [
+        "16pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 2, and the area of the ring is $`8\\pi`$."
+    },
+    {
+      "id": "gre-twice",
+      "type": "command",
+      "prompt": "What does $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along a loop that runs twice around the origin, counterclockwise?",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, whatever the loop looks like."
+    },
+    {
+      "id": "gre-winding",
+      "type": "command",
+      "prompt": "The field that adds up the angle gives $`6\\pi`$ along a loop. What's its winding number around the origin?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "Once around is $`2\\pi`$."
+    },
+    {
+      "id": "are-triangle",
+      "type": "command",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(5, 1)`$ and $`(2, 4)`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(5 \\cdot 4 - 2 \\cdot 1)`$"
+    },
+    {
+      "id": "are-four",
+      "type": "command",
+      "prompt": "What's the area of the region with the corners $`(1, 1)`$, $`(4, 1)`$, $`(5, 3)`$ and $`(2, 5)`$, in this order?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2}(-3 + 7 + 19 - 3)`$"
+    },
+    {
+      "id": "are-ellipse",
+      "type": "command",
+      "prompt": "Which area does the curve $`(5\\cos t, 2\\sin t)`$ enclose?",
+      "accept": [
+        "10pi"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^{2\\pi} 5\\cos t \\cdot 2\\cos t \\, dt`$"
+    },
+    {
+      "id": "are-other",
+      "type": "command",
+      "prompt": "Once around a region, $`\\oint x \\, dy`$ is 14. What's $`\\oint y \\, dx`$ on the same way?",
+      "accept": [
+        "-14"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "advanced",
+      "explanation": "$`\\oint (y \\, dx + x \\, dy) = 0`$, because it's the gradient of $`xy`$."
+    },
+    {
+      "id": "spr-area",
+      "type": "command",
+      "prompt": "A region has the area 6. How much of $`(3x, 4y)`$ flows out of it?",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "entry",
+      "explanation": "The divergence is 7 everywhere."
+    },
+    {
+      "id": "spr-rectangle",
+      "type": "command",
+      "prompt": "How much of $`(x^2, 3y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(2, 1)`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^2 (2x + 3) \\, dx`$, times the height 1"
+    },
+    {
+      "id": "spr-cubes",
+      "type": "command",
+      "prompt": "How much of $`(x^3, y^3)`$ flows out of the circle around the origin with the radius 1?",
+      "accept": [
+        "3pi/2"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_0^{2\\pi} \\int_0^1 3r^2 \\cdot r \\, dr \\, dt`$"
+    },
+    {
+      "id": "spr-k",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`(kx, -5y)`$ flow out of each region as much as in?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Areas and springs",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k - 5`$ has to be 0."
+    },
+    {
+      "id": "sur-point",
+      "type": "command",
+      "prompt": "Which point of the surface $`(u + v, u - v, uv)`$ belongs to $`u = 3`$ and $`v = 1`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(4, 2, 3)"
+      ],
+      "match": "math",
+      "category": "Surfaces and their normals",
+      "difficulty": "entry",
+      "explanation": "You put in 3 for u and 1 for v."
+    },
+    {
+      "id": "sur-radius",
+      "type": "command",
+      "prompt": "What's the radius of the sphere $`(6\\sin p \\cos t, 6\\sin p \\sin t, 6\\cos p)`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Surfaces and their normals",
+      "difficulty": "entry",
+      "explanation": "All its points have the same distance from the origin."
+    },
+    {
+      "id": "sur-strip",
+      "type": "command",
+      "prompt": "What's the name of the strip that has only one side?",
+      "accept": [
+        "Möbius strip",
+        "Mobius strip",
+        "Möbius",
+        "Mobius",
+        "Moebius strip",
+        "Moebius",
+        "Möbius band",
+        "Mobius band",
+        "Moebius band"
+      ],
+      "category": "Surfaces and their normals",
+      "difficulty": "entry",
+      "explanation": "You take a strip of paper, turn one end by half, and glue the ends together."
+    },
+    {
+      "id": "sur-graph",
+      "type": "command",
+      "prompt": "Which normal does the graph $`z = x^2 + 3y`$ have at the point $`(2, 1, 7)`$, if its last number is 1? Write $`(x, y, z)`$.",
+      "accept": [
+        "(-4, -3, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and their normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = 2x`$"
+    },
+    {
+      "id": "sur-cross",
+      "type": "command",
+      "prompt": "A surface is $`\\vec{r} = (u, v, uv)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 2`$, $`v = 5`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(-5, -2, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and their normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(1, 0, 5) \\times (0, 1, 2)`$"
+    },
+    {
+      "id": "sur-sphere",
+      "type": "command",
+      "prompt": "The point $`(1, 2, 2)`$ lies on a sphere around the origin. Which normal with the length 1 points out there? Write $`(x, y, z)`$.",
+      "accept": [
+        "(1/3, 2/3, 2/3)"
+      ],
+      "match": "math",
+      "category": "Surfaces and their normals",
+      "difficulty": "intermediate",
+      "explanation": "It points away from the middle, and the radius is 3."
+    },
+    {
+      "id": "sur-upright",
+      "type": "command",
+      "prompt": "At which point of $`z = x^2 + y^2 - 4x`$ does the normal point straight up? Write $`(x, y, z)`$.",
+      "accept": [
+        "(2, 0, -4)"
+      ],
+      "match": "math",
+      "category": "Surfaces and their normals",
+      "difficulty": "advanced",
+      "explanation": "Both slopes have to be 0: $`2x - 4 = 0`$ and $`2y = 0`$"
+    },
+    {
+      "id": "pnt-sphere",
+      "type": "command",
+      "prompt": "What's the area of a sphere with the radius 3?",
+      "accept": [
+        "36pi"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2`$"
+    },
+    {
+      "id": "pnt-roof",
+      "type": "command",
+      "prompt": "The roof $`z = 2x + 2y`$ lies above a floor of 5 times 4 meters. How large is the roof, in m²?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{1 + 4 + 4} = 3`$, times 20"
+    },
+    {
+      "id": "pnt-tube",
+      "type": "command",
+      "prompt": "A tube has the radius 2 and the height 7. How large is its side, without the two lids?",
+      "accept": [
+        "28pi"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's $`4\\pi`$ times 7."
+    },
+    {
+      "id": "pnt-cone",
+      "type": "command",
+      "prompt": "How large is the cone $`(r\\cos t, r\\sin t, r)`$, with r from 0 to 2 and once around?",
+      "accept": [
+        "4sqrt(2)*pi"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{2} \\, r`$."
+    },
+    {
+      "id": "pnt-bowl",
+      "type": "command",
+      "prompt": "How large is the bowl $`z = \\frac{x^2 + y^2}{2}`$ above the disk around the origin with the radius $`\\sqrt{3}`$?",
+      "accept": [
+        "14pi/3"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "advanced",
+      "explanation": "$`2\\pi \\int_0^{\\sqrt{3}} r\\sqrt{1 + r^2} \\, dr = \\frac{2\\pi}{3}(8 - 1)`$"
+    },
+    {
+      "id": "pnt-band",
+      "type": "command",
+      "prompt": "You cut a band with the height 3 out of a sphere with the radius 10. How large is its area?",
+      "accept": [
+        "60pi"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "advanced",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "shl-even",
+      "type": "command",
+      "prompt": "A thin sphere with the radius 2 weighs 5 kg per unit of area. How many kilograms does it weigh?",
+      "accept": [
+        "80pi"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "entry",
+      "explanation": "Its area is $`16\\pi`$."
+    },
+    {
+      "id": "shl-tube",
+      "type": "command",
+      "prompt": "S is the side of the tube with the radius 1 around the z-axis, from $`z = 0`$ to $`z = 4`$. What's $`\\iint_S z \\, dS`$?",
+      "accept": [
+        "16pi"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^{2\\pi} \\int_0^4 z \\, dz \\, dt`$"
+    },
+    {
+      "id": "shl-square",
+      "type": "command",
+      "prompt": "S is the sphere around the origin with the radius 1. What's $`\\iint_S z^2 \\, dS`$?",
+      "accept": [
+        "4pi/3"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "advanced",
+      "explanation": "The squares of x, y and z give the same, and all three together give the area."
+    },
+    {
+      "id": "shl-height",
+      "type": "command",
+      "prompt": "What's the average height of the points on the upper half of the sphere around the origin with the radius 6?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Area and weight of a surface",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so it's half of the radius."
+    },
+    {
+      "id": "thr-angle",
+      "type": "command",
+      "prompt": "A flow with the speed 8 goes through a flat net of 5 m². It makes an angle of 60° with the normal. How much goes through, per second?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "$`8 \\cdot 5 \\cdot \\cos 60°`$"
+    },
+    {
+      "id": "thr-dome",
+      "type": "command",
+      "prompt": "The flow $`(0, 0, 6)`$ goes up through a dome that stands on the disk with the radius 2. How much goes through it?",
+      "accept": [
+        "24pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "It's what goes through the disk: 6 times $`4\\pi`$."
+    },
+    {
+      "id": "thr-sphere",
+      "type": "command",
+      "prompt": "How much of $`(x, y, z)`$ flows out of the sphere around the origin with the radius 2?",
+      "accept": [
+        "32pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 2, and the area is $`16\\pi`$."
+    },
+    {
+      "id": "thr-tube",
+      "type": "command",
+      "prompt": "How much of $`(x, y, 0)`$ flows out through the side of the tube with the radius 3 and the height 2 around the z-axis?",
+      "accept": [
+        "36pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The length is 3 everywhere, and the area is $`12\\pi`$."
+    },
+    {
+      "id": "thr-roof",
+      "type": "command",
+      "prompt": "How much of $`(3, 4, 20)`$ flows up through the roof $`z = 2x + y`$ above the floor from $`(0, 0)`$ to $`(1, 3)`$?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "$`(3, 4, 20) \\cdot (-2, -1, 1) = 10`$, and the floor has the area 3."
+    },
+    {
+      "id": "thr-triangle",
+      "type": "command",
+      "prompt": "How much of $`(x, y, z)`$ flows up through the part of $`2x + y + z = 4`$ where x, y and z aren't negative?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "advanced",
+      "explanation": "With the normal $`(2, 1, 1)`$, the dot product is 4 everywhere, and the floor has the area 4."
+    },
+    {
+      "id": "thr-square",
+      "type": "command",
+      "prompt": "How much of $`(0, 0, z^2)`$ flows up through the upper half of the sphere around the origin with the radius 1?",
+      "accept": [
+        "pi/2"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "advanced",
+      "explanation": "$`2\\pi \\int_0^{\\pi/2} \\cos^3 p \\, \\sin p \\, dp`$"
+    },
+    {
+      "id": "flm-flat",
+      "type": "command",
+      "prompt": "The curl of a field is $`(0, 0, 3)`$ everywhere. What does the field give along a flat circle on the ground with the radius 2, counterclockwise?",
+      "accept": [
+        "12pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "3 times the area of the disk"
+    },
+    {
+      "id": "flm-dome",
+      "type": "command",
+      "prompt": "How much of the curl of $`(-y, x, z)`$ flows up through the dome $`z = 9 - x^2 - y^2`$ above the ground?",
+      "accept": [
+        "18pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The flat disk with the radius 3 has the same edge, and the curl is $`(0, 0, 2)`$."
+    },
+    {
+      "id": "flm-triangle",
+      "type": "command",
+      "prompt": "What does $`(z, x, y)`$ give along the triangle from $`(2, 0, 0)`$ over $`(0, 2, 0)`$ and $`(0, 0, 2)`$ back to the start?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The curl $`(1, 1, 1)`$ with the normal $`(1, 1, 1)`$ gives 3, and the floor has the area 2."
+    },
+    {
+      "id": "flm-high",
+      "type": "command",
+      "prompt": "What does $`(yz, 3xz, x)`$ give along the circle with the radius 1 around the z-axis at the height $`z = 5`$, counterclockwise from above?",
+      "accept": [
+        "10pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The upright part of the curl is $`3z - z = 10`$."
+    },
+    {
+      "id": "flm-closed",
+      "type": "command",
+      "prompt": "How much of the curl of $`(x^2 z, xy, yz)`$ flows out of the whole sphere around the origin with the radius 3?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "A closed surface has no edge."
+    },
+    {
+      "id": "flm-k",
+      "type": "command",
+      "prompt": "For which $`k`$ can $`(x, y, kz)`$ be the curl of another field?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`1 + 1 + k`$ has to be 0."
+    },
+    {
+      "id": "flm-name",
+      "type": "command",
+      "prompt": "Whose theorem turns the way around a loop in space into the flux of the curl through a surface?",
+      "accept": [
+        "Stokes",
+        "Stokes'",
+        "Stokes' theorem",
+        "Stokes's theorem",
+        "Stokes theorem",
+        "Kelvin-Stokes",
+        "George Stokes"
+      ],
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "In the plane, it's Green's theorem."
+    },
+    {
+      "id": "box-volume",
+      "type": "command",
+      "prompt": "The flux of $`(x, y, z)`$ out of a stone is 45. What's its volume?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is 3."
+    },
+    {
+      "id": "box-cube",
+      "type": "command",
+      "prompt": "How much of $`(x^2, y, 3z)`$ flows out of the cube from $`(0, 0, 0)`$ to $`(2, 2, 2)`$?",
+      "accept": [
+        "48"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`2x + 4`$ is 6 on average, and the volume is 8."
+    },
+    {
+      "id": "box-can",
+      "type": "command",
+      "prompt": "How much of $`(x, y, z^2)`$ flows out of a closed can with the radius 2 around the z-axis, from $`z = 0`$ to $`z = 3`$?",
+      "accept": [
+        "60pi"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`4\\pi \\int_0^3 (2 + 2z) \\, dz`$"
+    },
+    {
+      "id": "box-cubes",
+      "type": "command",
+      "prompt": "How much of $`(x^3, y^3, z^3)`$ flows out of the sphere around the origin with the radius 1?",
+      "accept": [
+        "12pi/5"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_0^1 3r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "box-lid",
+      "type": "command",
+      "prompt": "How much of $`(x, y, 1)`$ flows out through the upper half of the sphere around the origin with the radius 3, without the floor?",
+      "accept": [
+        "45pi"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "With the floor it's 2 times the volume $`18\\pi`$, and $`-9\\pi`$ of this goes out through the floor."
+    },
+    {
+      "id": "chg-inside",
+      "type": "command",
+      "prompt": "Each unit of charge sends a flux of 1 out of a balloon around it. The charges 5 and -2 are inside, and 7 is outside. What's the flux out of the balloon?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "chg-cube",
+      "type": "command",
+      "prompt": "The field $`\\frac{(x, y, z)}{(x^2 + y^2 + z^2)^{3/2}}`$ flows out of a cube with the origin in its middle. How large is the flux?",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "It's the same as for a sphere, because nothing starts or ends between the two."
+    },
+    {
+      "id": "chg-tunnel",
+      "type": "command",
+      "prompt": "A planet has the same density everywhere, and its pull at the surface is 10 m/s². How strong is it halfway down to the middle, in m/s²?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{8}`$ of the mass is left below you, at half of the distance: $`10 \\cdot \\frac{1}{8} \\cdot 4`$"
+    },
+    {
+      "id": "lap-formula",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`x^3 + y^2 z`$? Write a formula with x, y and z.",
+      "accept": [
+        "6x + 2z"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} + f_{zz}`$"
+    },
+    {
+      "id": "lap-number",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`x^2 - 3y^2`$?",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`2 - 6`$"
+    },
+    {
+      "id": "lap-k",
+      "type": "command",
+      "prompt": "For which $`k`$ is the Laplacian of $`x^2 + ky^2 + z^2`$ 0 everywhere?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`2 + 2k + 2 = 0`$"
+    }
+  ]
+}

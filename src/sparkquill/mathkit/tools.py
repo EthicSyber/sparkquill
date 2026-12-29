@@ -28,6 +28,7 @@ from . import diffeq as dq
 from . import distributions as di
 from . import endless as en
 from . import fields as fi
+from . import flows as fl
 from . import hypotheses as hy
 from . import integrals as it
 from . import limits as li
@@ -1997,6 +1998,36 @@ def t_drift(field, start, size, count):
     return Answer(*fi.drift(_point(field), _point(start), _expr(size), _int(count)))
 
 
+def t_fluxacross(field, first, *more):
+    if len(more) == 1 and _is_span(more[0]):
+        return Answer(*fl.flux_across(_point(field), _point(first), _span(more[0])))
+    return Answer(*fl.flux_across_lines(_point(field), [_point(p) for p in (first, *more)]))
+
+
+def t_enclosed(first, *more):
+    if len(more) == 1 and _is_span(more[0]):
+        return Answer(*fl.enclosed(_point(first), _span(more[0])))
+    return Answer(*fl.enclosed_corners([_point(p) for p in (first, *more)]))
+
+
+def _over_ranges(work: Callable) -> Callable:
+    """A tool for a field or a surface, and ranges."""
+    return lambda first, *ranges: Answer(*work(_point(first), _spans(ranges)))
+
+
+def _on_surface(work: Callable) -> Callable:
+    """A tool for a field, a surface and two ranges."""
+    return lambda field, surface, *ranges: Answer(*work(_point(field), _point(surface), _spans(ranges)))
+
+
+def t_oversurface(e, surface, *ranges):
+    return Answer(*fl.over_surface(_expr(e), _point(surface), _spans(ranges)))
+
+
+def t_laplacian(e, at=None):
+    return Answer(*fl.laplacian(_expr(e), None if at is None else _point(at)))
+
+
 def t_planelimit(e, at):
     return Answer(*sf.plane_limit(_expr(e), _point(at)))
 
@@ -3112,6 +3143,16 @@ TOOLS = (
     _t(14, "divergence(field, point)", "How much more flows out of a small spot than into it.", "divergence((x*y, y^2, z))", _for_field(fi.divergence), 1, 2),
     _t(14, "curl(field, point)", "How a field makes a small wheel spin.", "curl((-y, x))", _for_field(fi.curl), 1, 2),
     _t(14, "drift(field, start, step, count)", "Where a leaf goes that follows the arrows of a field.", "drift((-y, x), (1, 0), 0.1, 10)", t_drift, 4),
+    _t(14, "fluxacross(field, curve, range)", "How much of a field flows across a curve. Points instead of the curve give straight ways: fluxacross((x, y), (0, 0), (1, 2)).", "fluxacross((x, y), (cos(t), sin(t)), (t, 0, 2pi))", t_fluxacross, 3, 12),
+    _t(14, "enclosed(curve, range)", "The area inside of a closed curve, from its edge. Corners give the area of a polygon: enclosed((0, 0), (4, 0), (1, 3)).", "enclosed((3cos(t), 2sin(t)), (t, 0, 2pi))", t_enclosed, 2, 12),
+    _t(14, "circulation(field, range, range)", "The integral of a field around a region, from the curl inside: Green's theorem.", "circulation((-y, x), (y, 0, x), (x, 0, 2))", _over_ranges(fl.circulation), 3),
+    _t(14, "outflow(field, range, range, ...)", "How much flows out of a region or a solid, from the divergence inside: Gauss's theorem.", "outflow((x, y, z), (r, 0, 2), (p, 0, pi), (t, 0, 2pi))", _over_ranges(fl.outflow), 3, 4),
+    _t(14, "surfacenormal(surface, point)", "The arrow at a right angle to a surface with two letters, and the plane that touches it.", "surfacenormal((r*cos(t), r*sin(t), r^2), (1, 0))", _for_field(fl.normal_to), 1, 2),
+    _t(14, "surfacearea(surface, range, range)", "The area of a bent surface.", "surfacearea((r*cos(t), r*sin(t), r^2), (r, 0, 1), (t, 0, 2pi))", _over_ranges(fl.surface_area), 3),
+    _t(14, "oversurface(expression, surface, range, range)", "A function added up over a surface, such as the mass of a shell.", "oversurface(z, (cos(t), sin(t), z), (z, 0, 2), (t, 0, 2pi))", t_oversurface, 4),
+    _t(14, "flux(field, surface, range, range)", "How much of a field flows through a surface.", "flux((x, y, z), (x, y, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))", _on_surface(fl.flux), 4),
+    _t(14, "stokes(field, surface, range, range)", "The integral along the edge of a surface, from the curl on it: Stokes' theorem.", "stokes((-y, x, z), (r*cos(t), r*sin(t), 1 - r^2), (r, 0, 1), (t, 0, 2pi))", _on_surface(fl.stokes), 4),
+    _t(14, "laplacian(expression, point)", "The divergence of the gradient: whether the values around are higher or lower.", "laplacian(x^2*y - y^3/3)", t_laplacian, 1, 2),
     _t(5, "det(matrix)", "The determinant.", "det([[1, 2], [3, 4]])", t_det, 1),
     _t(5, "inv(matrix)", "The inverse.", "inv([[2, 1], [5, 3]])", t_inv, 1),
     _t(5, "matmul(matrix, matrix)", "Two matrices multiplied, entry by entry.", "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])", t_matmul, 2),

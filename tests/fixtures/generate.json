@@ -192948,146 +192948,6467 @@
       "explanation": "The curl says how a small wheel turns there: with a plus counterclockwise, and with a minus clockwise."
     },
     {
-      "id": "angle-letter-t-9e3946d2",
+      "id": "flw-wind-t-9e3946d2",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 132) + (2x + 15) = 180`$",
+      "prompt": "The wind is $`(-5, -6)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(5, 4)`$. How much wind crosses it from your left to your right?",
       "shell": "answer>",
       "accept": [
-        "x = 11"
+        "10"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = -5 \\cdot 4 - (-6) \\cdot 5`$"
     },
     {
-      "id": "angle-letter-t-3c70c083",
+      "id": "flw-wind-t-3c70c083",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 104) + (2x + 4) = 180`$",
+      "prompt": "The wind is $`(6, -3)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(1, 6)`$. How much wind crosses it from your left to your right?",
       "shell": "answer>",
       "accept": [
-        "x = 24"
+        "39"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 108 = 180`$. Subtract $`108`$ from both sides: $`3x = 72`$. Then divide by $`3`$: $`x = 24`$."
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = 6 \\cdot 6 - (-3) \\cdot 1`$"
     },
     {
-      "id": "angle-letter-t-daa83a34",
+      "id": "flw-wind-t-daa83a34",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 9) = 180`$",
+      "prompt": "The wind is $`(6, -6)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(3, 4)`$. How much wind crosses it from your left to your right?",
       "shell": "answer>",
       "accept": [
-        "x = 25"
+        "42"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = 6 \\cdot 4 - (-6) \\cdot 3`$"
     },
     {
-      "id": "angle-letter-t-78dfb3e5",
+      "id": "flw-wind-t-78dfb3e5",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 13 = 4x - 4`$",
+      "prompt": "The wind is $`(-1, 1)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(4, 2)`$. How much wind crosses it from your left to your right?",
       "shell": "answer>",
       "accept": [
-        "x = 17"
+        "-6"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`13 = x - 4`$. Add $`4`$ to both sides: $`17 = x`$. So $`x = 17`$."
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = -1 \\cdot 2 - 1 \\cdot 4`$"
     },
     {
-      "id": "angle-letter-c-9e3946d2",
+      "id": "flw-wind-c-9e3946d2",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 132) + (2x + 15) = 180`$",
+      "prompt": "The wind is $`(-5, -6)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(5, 4)`$. How much wind crosses it from your left to your right?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 11`$"
+          "text": "$`20`$"
         },
         {
           "id": "B",
-          "text": "$`x = 26`$"
+          "text": "$`-10`$"
         },
         {
           "id": "C",
-          "text": "$`x = 60`$"
+          "text": "$`-49`$"
         },
         {
           "id": "D",
-          "text": "$`x = 13`$"
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = -5 \\cdot 4 - (-6) \\cdot 5`$"
+    },
+    {
+      "id": "flw-wind-c-3c70c083",
+      "type": "multiple-choice",
+      "prompt": "The wind is $`(6, -3)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(1, 6)`$. How much wind crosses it from your left to your right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`78`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = 6 \\cdot 6 - (-3) \\cdot 1`$"
+    },
+    {
+      "id": "flw-wind-c-daa83a34",
+      "type": "multiple-choice",
+      "prompt": "The wind is $`(6, -6)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(3, 4)`$. How much wind crosses it from your left to your right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`84`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-42`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = 6 \\cdot 4 - (-6) \\cdot 3`$"
+    },
+    {
+      "id": "flw-wind-c-78dfb3e5",
+      "type": "multiple-choice",
+      "prompt": "The wind is $`(-1, 1)`$ everywhere, and you walk along a straight fence from $`(0, 0)`$ to $`(4, 2)`$. How much wind crosses it from your left to your right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "$`P \\, dy - Q \\, dx = -1 \\cdot 2 - 1 \\cdot 4`$"
+    },
+    {
+      "id": "flw-turn-t-9e394733",
+      "type": "command",
+      "prompt": "You turn the arrow $`(9, 9)`$ by a quarter to the left. What comes out? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-9, 9)"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the left, $`(dx, dy)`$ becomes $`(-dy, dx)`$."
+    },
+    {
+      "id": "flw-turn-t-3c70c0e4",
+      "type": "command",
+      "prompt": "You turn the arrow $`(-7, 6)`$ by a quarter to the left. What comes out? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, -7)"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the left, $`(dx, dy)`$ becomes $`(-dy, dx)`$."
+    },
+    {
+      "id": "flw-turn-t-daa83a95",
+      "type": "command",
+      "prompt": "You turn the arrow $`(7, -4)`$ by a quarter to the right. What comes out? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-4, -7)"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the right, $`(dx, dy)`$ becomes $`(dy, -dx)`$."
+    },
+    {
+      "id": "flw-turn-t-78dfb446",
+      "type": "command",
+      "prompt": "You turn the arrow $`(-6, 8)`$ by a quarter to the left. What comes out? Answer as (x, y).",
+      "shell": "answer>",
+      "accept": [
+        "(-8, -6)"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the left, $`(dx, dy)`$ becomes $`(-dy, dx)`$."
+    },
+    {
+      "id": "flw-turn-c-9e394733",
+      "type": "multiple-choice",
+      "prompt": "You turn the arrow $`(9, 9)`$ by a quarter to the left. What comes out? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-9, 9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(9, -9)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-9, -9)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(9, 9)`$"
         }
       ],
       "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 147 = 180`$. Subtract $`147`$ from both sides: $`3x = 33`$. Then divide by $`3`$: $`x = 11`$."
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the left, $`(dx, dy)`$ becomes $`(-dy, dx)`$."
     },
     {
-      "id": "angle-letter-c-3c70c083",
+      "id": "flw-turn-c-3c70c0e4",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 104) + (2x + 4) = 180`$",
+      "prompt": "You turn the arrow $`(-7, 6)`$ by a quarter to the left. What comes out? Answer as (x, y).",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -6`$"
+          "text": "$`(6, 7)`$"
         },
         {
           "id": "B",
-          "text": "$`x = 26`$"
+          "text": "$`(6, -7)`$"
         },
         {
           "id": "C",
-          "text": "$`x = 23`$"
+          "text": "$`(-6, -7)`$"
         },
         {
           "id": "D",
-          "text": "$`x = 24`$"
+          "text": "$`(-7, -6)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the left, $`(dx, dy)`$ becomes $`(-dy, dx)`$."
+    },
+    {
+      "id": "flw-turn-c-daa83a95",
+      "type": "multiple-choice",
+      "prompt": "You turn the arrow $`(7, -4)`$ by a quarter to the right. What comes out? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-7, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, 7)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, -7)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(7, 4)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the right, $`(dx, dy)`$ becomes $`(dy, -dx)`$."
+    },
+    {
+      "id": "flw-turn-c-78dfb446",
+      "type": "multiple-choice",
+      "prompt": "You turn the arrow $`(-6, 8)`$ by a quarter to the left. What comes out? Answer as (x, y).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(8, 6)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(6, -8)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, -6)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, -8)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "To the left, $`(dx, dy)`$ becomes $`(-dy, dx)`$."
+    },
+    {
+      "id": "flw-round-t-9e394794",
+      "type": "command",
+      "prompt": "How much of the field $`(6x, 6y)`$ flows out of the circle around the origin with the radius 3?",
+      "shell": "answer>",
+      "accept": [
+        "108pi"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 18, and the circle is $`6\\pi`$ long."
+    },
+    {
+      "id": "flw-round-t-3c70c145",
+      "type": "command",
+      "prompt": "How much of the field $`(4x, 4y)`$ flows out of the circle around the origin with the radius 4?",
+      "shell": "answer>",
+      "accept": [
+        "128pi"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 16, and the circle is $`8\\pi`$ long."
+    },
+    {
+      "id": "flw-round-t-daa83af6",
+      "type": "command",
+      "prompt": "How much of the field $`(5x, 5y)`$ flows out of the circle around the origin with the radius 6?",
+      "shell": "answer>",
+      "accept": [
+        "360pi"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 30, and the circle is $`12\\pi`$ long."
+    },
+    {
+      "id": "flw-round-t-78dfb4a7",
+      "type": "command",
+      "prompt": "How much of the field $`(5x, 5y)`$ flows out of the circle around the origin with the radius 4?",
+      "shell": "answer>",
+      "accept": [
+        "160pi"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 20, and the circle is $`8\\pi`$ long."
+    },
+    {
+      "id": "flw-round-c-9e394794",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(6x, 6y)`$ flows out of the circle around the origin with the radius 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`108\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`54\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`109\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 18, and the circle is $`6\\pi`$ long."
+    },
+    {
+      "id": "flw-round-c-3c70c145",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(4x, 4y)`$ flows out of the circle around the origin with the radius 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`256\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`128\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 16, and the circle is $`8\\pi`$ long."
+    },
+    {
+      "id": "flw-round-c-daa83af6",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(5x, 5y)`$ flows out of the circle around the origin with the radius 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`360\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`361\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`720\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 30, and the circle is $`12\\pi`$ long."
+    },
+    {
+      "id": "flw-round-c-78dfb4a7",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(5x, 5y)`$ flows out of the circle around the origin with the radius 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`161\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`80\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`160\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 20, and the circle is $`8\\pi`$ long."
+    },
+    {
+      "id": "flw-springs-t-9e3947f5",
+      "type": "command",
+      "prompt": "A region in the plane has the area 3. How much of the field $`(-3x + 4y, 2x - 3y)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-3 + (-3) = -6`$ everywhere."
+    },
+    {
+      "id": "flw-springs-t-3c70c1a6",
+      "type": "command",
+      "prompt": "A region in the plane has the area 7. How much of the field $`(-x - 4y, -3x - 4y)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "-35"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-1 + (-4) = -5`$ everywhere."
+    },
+    {
+      "id": "flw-springs-t-daa83b57",
+      "type": "command",
+      "prompt": "A region in the plane has the area 8. How much of the field $`(6x - y, -7x + 7y)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "104"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`6 + 7 = 13`$ everywhere."
+    },
+    {
+      "id": "flw-springs-t-78dfb508",
+      "type": "command",
+      "prompt": "A region in the plane has the area 10. How much of the field $`(-7x + y, 6x + 8y)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-7 + 8 = 1`$ everywhere."
+    },
+    {
+      "id": "flw-springs-c-9e3947f5",
+      "type": "multiple-choice",
+      "prompt": "A region in the plane has the area 3. How much of the field $`(-3x + 4y, 2x - 3y)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-3 + (-3) = -6`$ everywhere."
+    },
+    {
+      "id": "flw-springs-c-3c70c1a6",
+      "type": "multiple-choice",
+      "prompt": "A region in the plane has the area 7. How much of the field $`(-x - 4y, -3x - 4y)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-70`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-1 + (-4) = -5`$ everywhere."
+    },
+    {
+      "id": "flw-springs-c-daa83b57",
+      "type": "multiple-choice",
+      "prompt": "A region in the plane has the area 8. How much of the field $`(6x - y, -7x + 7y)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`104`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-104`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`6 + 7 = 13`$ everywhere."
+    },
+    {
+      "id": "flw-springs-c-78dfb508",
+      "type": "multiple-choice",
+      "prompt": "A region in the plane has the area 10. How much of the field $`(-7x + y, 6x + 8y)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-150`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Across a curve",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-7 + 8 = 1`$ everywhere."
+    },
+    {
+      "id": "flw-pond-t-9e394856",
+      "type": "command",
+      "prompt": "How much of the field $`(3x^2, 5y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(4, 5)`$?",
+      "shell": "answer>",
+      "accept": [
+        "340"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`6x + 5`$, so it's $`5 \\cdot \\int_{0}^{4} (6x + 5) \\, dx`$."
+    },
+    {
+      "id": "flw-pond-t-3c70c207",
+      "type": "command",
+      "prompt": "How much of the field $`(2x^2, 6y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(1, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`4x + 6`$, so it's $`3 \\cdot \\int_{0}^{1} (4x + 6) \\, dx`$."
+    },
+    {
+      "id": "flw-pond-t-daa83bb8",
+      "type": "command",
+      "prompt": "How much of the field $`(2x^2, 4y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(1, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`4x + 4`$, so it's $`3 \\cdot \\int_{0}^{1} (4x + 4) \\, dx`$."
+    },
+    {
+      "id": "flw-pond-t-78dfb569",
+      "type": "command",
+      "prompt": "How much of the field $`(4x^2, y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(4, 4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "272"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`8x + 1`$, so it's $`4 \\cdot \\int_{0}^{4} (8x + 1) \\, dx`$."
+    },
+    {
+      "id": "flw-pond-c-9e394856",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(3x^2, 5y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(4, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`580`$"
+        },
+        {
+          "id": "B",
+          "text": "$`220`$"
+        },
+        {
+          "id": "C",
+          "text": "$`340`$"
+        },
+        {
+          "id": "D",
+          "text": "$`680`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`6x + 5`$, so it's $`5 \\cdot \\int_{0}^{4} (6x + 5) \\, dx`$."
+    },
+    {
+      "id": "flw-pond-c-3c70c207",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(2x^2, 6y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(1, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`4x + 6`$, so it's $`3 \\cdot \\int_{0}^{1} (4x + 6) \\, dx`$."
+    },
+    {
+      "id": "flw-pond-c-daa83bb8",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(2x^2, 4y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(1, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`4x + 4`$, so it's $`3 \\cdot \\int_{0}^{1} (4x + 4) \\, dx`$."
+    },
+    {
+      "id": "flw-pond-c-78dfb569",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(4x^2, y)`$ flows out of the rectangle from $`(0, 0)`$ to $`(4, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`528`$"
+        },
+        {
+          "id": "B",
+          "text": "$`272`$"
+        },
+        {
+          "id": "C",
+          "text": "$`544`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`8x + 1`$, so it's $`4 \\cdot \\int_{0}^{4} (8x + 1) \\, dx`$."
+    },
+    {
+      "id": "flw-balance-t-9e3948b7",
+      "type": "command",
+      "prompt": "For which $`k`$ does the field $`(kx + 7y, -3x - 2y)`$ flow out of each region as much as in?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + (-2)`$ has to be 0."
+    },
+    {
+      "id": "flw-balance-t-3c70c268",
+      "type": "command",
+      "prompt": "For which $`k`$ does the field $`(kx - 7y, -6x + 4y)`$ flow out of each region as much as in?",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + 4`$ has to be 0."
+    },
+    {
+      "id": "flw-balance-t-daa83c19",
+      "type": "command",
+      "prompt": "For which $`k`$ does the field $`(kx - 7y, -7x - 2y)`$ flow out of each region as much as in?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + (-2)`$ has to be 0."
+    },
+    {
+      "id": "flw-balance-t-78dfb5ca",
+      "type": "command",
+      "prompt": "For which $`k`$ does the field $`(kx + 3y, -2x + 8y)`$ flow out of each region as much as in?",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + 8`$ has to be 0."
+    },
+    {
+      "id": "flw-balance-c-9e3948b7",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the field $`(kx + 7y, -3x - 2y)`$ flow out of each region as much as in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + (-2)`$ has to be 0."
+    },
+    {
+      "id": "flw-balance-c-3c70c268",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the field $`(kx - 7y, -6x + 4y)`$ flow out of each region as much as in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + 4`$ has to be 0."
+    },
+    {
+      "id": "flw-balance-c-daa83c19",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the field $`(kx - 7y, -7x - 2y)`$ flow out of each region as much as in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + (-2)`$ has to be 0."
+    },
+    {
+      "id": "flw-balance-c-78dfb5ca",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ does the field $`(kx + 3y, -2x + 8y)`$ flow out of each region as much as in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Across a curve",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`k + 8`$ has to be 0."
+    },
+    {
+      "id": "flw-inside-t-9e394918",
+      "type": "command",
+      "prompt": "Which number does Green's theorem add up at the point $`(4, 4)`$ for the field $`(5xy, x^2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 2x - 5x`$"
+    },
+    {
+      "id": "flw-inside-t-3c70c2c9",
+      "type": "command",
+      "prompt": "Which number does Green's theorem add up at the point $`(1, 2)`$ for the field $`(5xy, x^2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 2x - 5x`$"
+    },
+    {
+      "id": "flw-inside-t-daa83c7a",
+      "type": "command",
+      "prompt": "Which number does Green's theorem add up at the point $`(-1, 2)`$ for the field $`(5xy, x^2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 2x - 5x`$"
+    },
+    {
+      "id": "flw-inside-t-78dfb62b",
+      "type": "command",
+      "prompt": "Which number does Green's theorem add up at the point $`(2, 4)`$ for the field $`(2xy, 6x^2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 12x - 2x`$"
+    },
+    {
+      "id": "flw-inside-c-9e394918",
+      "type": "multiple-choice",
+      "prompt": "Which number does Green's theorem add up at the point $`(4, 4)`$ for the field $`(5xy, x^2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 2x - 5x`$"
+    },
+    {
+      "id": "flw-inside-c-3c70c2c9",
+      "type": "multiple-choice",
+      "prompt": "Which number does Green's theorem add up at the point $`(1, 2)`$ for the field $`(5xy, x^2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 2x - 5x`$"
+    },
+    {
+      "id": "flw-inside-c-daa83c7a",
+      "type": "multiple-choice",
+      "prompt": "Which number does Green's theorem add up at the point $`(-1, 2)`$ for the field $`(5xy, x^2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 2x - 5x`$"
+    },
+    {
+      "id": "flw-inside-c-78dfb62b",
+      "type": "multiple-choice",
+      "prompt": "Which number does Green's theorem add up at the point $`(2, 4)`$ for the field $`(2xy, 6x^2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 12x - 2x`$"
+    },
+    {
+      "id": "flw-box-t-9e394979",
+      "type": "command",
+      "prompt": "What does the field $`(-3y, -5x)`$ give once around the rectangle from $`(0, 0)`$ to $`(1, 4)`$, clockwise?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`-5 - (-3) = -2`$ everywhere, and the area is 4. Clockwise, the sign changes."
+    },
+    {
+      "id": "flw-box-t-3c70c32a",
+      "type": "command",
+      "prompt": "What does the field $`(-5y, 6x)`$ give once around the rectangle from $`(0, 0)`$ to $`(5, 4)`$, clockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-220"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`6 - (-5) = 11`$ everywhere, and the area is 20. Clockwise, the sign changes."
+    },
+    {
+      "id": "flw-box-t-daa83cdb",
+      "type": "command",
+      "prompt": "What does the field $`(y, -x)`$ give once around the rectangle from $`(0, 0)`$ to $`(2, 6)`$, counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-24"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`-1 - 1 = -2`$ everywhere, and the area is 12."
+    },
+    {
+      "id": "flw-box-t-78dfb68c",
+      "type": "command",
+      "prompt": "What does the field $`(3y, -4x)`$ give once around the rectangle from $`(0, 0)`$ to $`(4, 2)`$, counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-56"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`-4 - 3 = -7`$ everywhere, and the area is 8."
+    },
+    {
+      "id": "flw-box-c-9e394979",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(-3y, -5x)`$ give once around the rectangle from $`(0, 0)`$ to $`(1, 4)`$, clockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`-5 - (-3) = -2`$ everywhere, and the area is 4. Clockwise, the sign changes."
+    },
+    {
+      "id": "flw-box-c-3c70c32a",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(-5y, 6x)`$ give once around the rectangle from $`(0, 0)`$ to $`(5, 4)`$, clockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-220`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`220`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-99`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`6 - (-5) = 11`$ everywhere, and the area is 20. Clockwise, the sign changes."
+    },
+    {
+      "id": "flw-box-c-daa83cdb",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(y, -x)`$ give once around the rectangle from $`(0, 0)`$ to $`(2, 6)`$, counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`-1 - 1 = -2`$ everywhere, and the area is 12."
+    },
+    {
+      "id": "flw-box-c-78dfb68c",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(3y, -4x)`$ give once around the rectangle from $`(0, 0)`$ to $`(4, 2)`$, counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-112`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-56`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "The curl is $`-4 - 3 = -7`$ everywhere, and the area is 8."
+    },
+    {
+      "id": "flw-disk-t-9e3949da",
+      "type": "command",
+      "prompt": "What does the field $`(-2y, -3x)`$ give along the circle around the origin with the radius 2, once clockwise?",
+      "shell": "answer>",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`-3 - (-2) = -1`$ everywhere, and the area is $`4\\pi`$. Clockwise, the sign changes."
+    },
+    {
+      "id": "flw-disk-t-3c70c38b",
+      "type": "command",
+      "prompt": "What does the field $`(-4y, -5x)`$ give along the circle around the origin with the radius 2, once counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-4pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`-5 - (-4) = -1`$ everywhere, and the area is $`4\\pi`$."
+    },
+    {
+      "id": "flw-disk-t-daa83d3c",
+      "type": "command",
+      "prompt": "What does the field $`(y, -3x)`$ give along the circle around the origin with the radius 1, once counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-4pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`-3 - 1 = -4`$ everywhere, and the area is $`\\pi`$."
+    },
+    {
+      "id": "flw-disk-t-78dfb6ed",
+      "type": "command",
+      "prompt": "What does the field $`(-4y, x)`$ give along the circle around the origin with the radius 6, once counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "180pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`1 - (-4) = 5`$ everywhere, and the area is $`36\\pi`$."
+    },
+    {
+      "id": "flw-disk-c-9e3949da",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(-2y, -3x)`$ give along the circle around the origin with the radius 2, once clockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`-3 - (-2) = -1`$ everywhere, and the area is $`4\\pi`$. Clockwise, the sign changes."
+    },
+    {
+      "id": "flw-disk-c-3c70c38b",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(-4y, -5x)`$ give along the circle around the origin with the radius 2, once counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`-5 - (-4) = -1`$ everywhere, and the area is $`4\\pi`$."
+    },
+    {
+      "id": "flw-disk-c-daa83d3c",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(y, -3x)`$ give along the circle around the origin with the radius 1, once counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-8\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-3\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`-3 - 1 = -4`$ everywhere, and the area is $`\\pi`$."
+    },
+    {
+      "id": "flw-disk-c-78dfb6ed",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(-4y, x)`$ give along the circle around the origin with the radius 6, once counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`180\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-108\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`360\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`1 - (-4) = 5`$ everywhere, and the area is $`36\\pi`$."
+    },
+    {
+      "id": "flw-ring-t-9e394a3b",
+      "type": "command",
+      "prompt": "A ring around the origin has the inner radius 3 and the outer radius 6. You walk along its whole edge, with the ring always on your left. What does the field $`(-3y, 3x)`$ give?",
+      "shell": "answer>",
+      "accept": [
+        "162pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 6, and the area of the ring is $`36\\pi - 9\\pi`$."
+    },
+    {
+      "id": "flw-ring-t-3c70c3ec",
+      "type": "command",
+      "prompt": "A ring around the origin has the inner radius 3 and the outer radius 6. You walk along its whole edge, with the ring always on your left. What does the field $`(-y, x)`$ give?",
+      "shell": "answer>",
+      "accept": [
+        "54pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 2, and the area of the ring is $`36\\pi - 9\\pi`$."
+    },
+    {
+      "id": "flw-ring-t-daa83d9d",
+      "type": "command",
+      "prompt": "A ring around the origin has the inner radius 4 and the outer radius 7. You walk along its whole edge, with the ring always on your left. What does the field $`(-2y, 2x)`$ give?",
+      "shell": "answer>",
+      "accept": [
+        "132pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 4, and the area of the ring is $`49\\pi - 16\\pi`$."
+    },
+    {
+      "id": "flw-ring-t-78dfb74e",
+      "type": "command",
+      "prompt": "A ring around the origin has the inner radius 2 and the outer radius 5. You walk along its whole edge, with the ring always on your left. What does the field $`(-2y, 2x)`$ give?",
+      "shell": "answer>",
+      "accept": [
+        "84pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 4, and the area of the ring is $`25\\pi - 4\\pi`$."
+    },
+    {
+      "id": "flw-ring-c-9e394a3b",
+      "type": "multiple-choice",
+      "prompt": "A ring around the origin has the inner radius 3 and the outer radius 6. You walk along its whole edge, with the ring always on your left. What does the field $`(-3y, 3x)`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`270\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`162\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 6, and the area of the ring is $`36\\pi - 9\\pi`$."
+    },
+    {
+      "id": "flw-ring-c-3c70c3ec",
+      "type": "multiple-choice",
+      "prompt": "A ring around the origin has the inner radius 3 and the outer radius 6. You walk along its whole edge, with the ring always on your left. What does the field $`(-y, x)`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`90\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 2, and the area of the ring is $`36\\pi - 9\\pi`$."
+    },
+    {
+      "id": "flw-ring-c-daa83d9d",
+      "type": "multiple-choice",
+      "prompt": "A ring around the origin has the inner radius 4 and the outer radius 7. You walk along its whole edge, with the ring always on your left. What does the field $`(-2y, 2x)`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`196\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`264\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`132\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 4, and the area of the ring is $`49\\pi - 16\\pi`$."
+    },
+    {
+      "id": "flw-ring-c-78dfb74e",
+      "type": "multiple-choice",
+      "prompt": "A ring around the origin has the inner radius 2 and the outer radius 5. You walk along its whole edge, with the ring always on your left. What does the field $`(-2y, 2x)`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`116\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`168\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`84\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`42\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is 4, and the area of the ring is $`25\\pi - 4\\pi`$."
+    },
+    {
+      "id": "flw-winding-t-9e394a9c",
+      "type": "command",
+      "prompt": "A loop runs once around the origin counterclockwise and then 5 times clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "shell": "answer>",
+      "accept": [
+        "-8pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-winding-t-3c70c44d",
+      "type": "command",
+      "prompt": "A loop runs 6 times around the origin counterclockwise and then once clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "shell": "answer>",
+      "accept": [
+        "10pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-winding-t-daa83dfe",
+      "type": "command",
+      "prompt": "A loop runs once around the origin counterclockwise and then 2 times clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "shell": "answer>",
+      "accept": [
+        "-2pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-winding-t-78dfb7af",
+      "type": "command",
+      "prompt": "A loop runs 6 times around the origin counterclockwise and then 2 times clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "shell": "answer>",
+      "accept": [
+        "8pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-winding-c-9e394a9c",
+      "type": "multiple-choice",
+      "prompt": "A loop runs once around the origin counterclockwise and then 5 times clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-16\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-8\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-winding-c-3c70c44d",
+      "type": "multiple-choice",
+      "prompt": "A loop runs 6 times around the origin counterclockwise and then once clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-10\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-winding-c-daa83dfe",
+      "type": "multiple-choice",
+      "prompt": "A loop runs once around the origin counterclockwise and then 2 times clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-4\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-winding-c-78dfb7af",
+      "type": "multiple-choice",
+      "prompt": "A loop runs 6 times around the origin counterclockwise and then 2 times clockwise. What does the field $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-8\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "Each time around gives $`2\\pi`$, with a minus if it's clockwise."
+    },
+    {
+      "id": "flw-grow-t-9e394afd",
+      "type": "command",
+      "prompt": "What does the field $`(5xy, x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(3, 2)`$, counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-27"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`-3x`$, so it's $`2 \\cdot \\int_{0}^{3} -3x \\, dx`$."
+    },
+    {
+      "id": "flw-grow-t-3c70c4ae",
+      "type": "command",
+      "prompt": "What does the field $`(4xy, 4x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(3, 1)`$, counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`4x`$, so it's $`1 \\cdot \\int_{0}^{3} 4x \\, dx`$."
+    },
+    {
+      "id": "flw-grow-t-daa83e5f",
+      "type": "command",
+      "prompt": "What does the field $`(3xy, 4x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(3, 4)`$, counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "90"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`5x`$, so it's $`4 \\cdot \\int_{0}^{3} 5x \\, dx`$."
+    },
+    {
+      "id": "flw-grow-t-78dfb810",
+      "type": "command",
+      "prompt": "What does the field $`(xy, x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(4, 3)`$, counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`x`$, so it's $`3 \\cdot \\int_{0}^{4} x \\, dx`$."
+    },
+    {
+      "id": "flw-grow-c-9e394afd",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(5xy, x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(3, 2)`$, counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{27}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`63`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`-3x`$, so it's $`2 \\cdot \\int_{0}^{3} -3x \\, dx`$."
+    },
+    {
+      "id": "flw-grow-c-3c70c4ae",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(4xy, 4x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(3, 1)`$, counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`4x`$, so it's $`1 \\cdot \\int_{0}^{3} 4x \\, dx`$."
+    },
+    {
+      "id": "flw-grow-c-daa83e5f",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(3xy, 4x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(3, 4)`$, counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`60`$"
+        },
+        {
+          "id": "B",
+          "text": "$`198`$"
+        },
+        {
+          "id": "C",
+          "text": "$`45`$"
+        },
+        {
+          "id": "D",
+          "text": "$`90`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`5x`$, so it's $`4 \\cdot \\int_{0}^{3} 5x \\, dx`$."
+    },
+    {
+      "id": "flw-grow-c-78dfb810",
+      "type": "multiple-choice",
+      "prompt": "What does the field $`(xy, x^2)`$ give once around the rectangle from $`(0, 0)`$ to $`(4, 3)`$, counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "advanced",
+      "explanation": "The curl is $`x`$, so it's $`3 \\cdot \\int_{0}^{4} x \\, dx`$."
+    },
+    {
+      "id": "flw-corners-t-9e394b5e",
+      "type": "command",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(2, 3)`$ and $`(6, 26)`$?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(2 \\cdot 26 - 6 \\cdot 3)`$"
+    },
+    {
+      "id": "flw-corners-t-3c70c50f",
+      "type": "command",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(5, 4)`$ and $`(6, 5)`$?",
+      "shell": "answer>",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(5 \\cdot 5 - 6 \\cdot 4)`$"
+    },
+    {
+      "id": "flw-corners-t-daa83ec0",
+      "type": "command",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(6, 4)`$ and $`(3, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(6 \\cdot 3 - 3 \\cdot 4)`$"
+    },
+    {
+      "id": "flw-corners-t-78dfb871",
+      "type": "command",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(2, 5)`$ and $`(1, 4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(2 \\cdot 4 - 1 \\cdot 5)`$"
+    },
+    {
+      "id": "flw-corners-c-9e394b5e",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(2, 3)`$ and $`(6, 26)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(2 \\cdot 26 - 6 \\cdot 3)`$"
+    },
+    {
+      "id": "flw-corners-c-3c70c50f",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(5, 4)`$ and $`(6, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{25}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{49}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(5 \\cdot 5 - 6 \\cdot 4)`$"
+    },
+    {
+      "id": "flw-corners-c-daa83ec0",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(6, 4)`$ and $`(3, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(6 \\cdot 3 - 3 \\cdot 4)`$"
+    },
+    {
+      "id": "flw-corners-c-78dfb871",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the triangle with the corners $`(0, 0)`$, $`(2, 5)`$ and $`(1, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2}(2 \\cdot 4 - 1 \\cdot 5)`$"
+    },
+    {
+      "id": "flw-kite-t-9e394bbf",
+      "type": "command",
+      "prompt": "What's the area of the region with the corners $`(0, -1)`$, $`(2, -2)`$, $`(6, -1)`$ and $`(2, 4)`$, in this order?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-kite-t-3c70c570",
+      "type": "command",
+      "prompt": "What's the area of the region with the corners $`(-1, 0)`$, $`(1, -1)`$, $`(2, 0)`$ and $`(1, 3)`$, in this order?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-kite-t-daa83f21",
+      "type": "command",
+      "prompt": "What's the area of the region with the corners $`(-2, -1)`$, $`(-1, -4)`$, $`(3, -1)`$ and $`(-1, 1)`$, in this order?",
+      "shell": "answer>",
+      "accept": [
+        "25/2"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-kite-t-78dfb8d2",
+      "type": "command",
+      "prompt": "What's the area of the region with the corners $`(-3, -2)`$, $`(-1, -4)`$, $`(1, -2)`$ and $`(-1, -1)`$, in this order?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-kite-c-9e394bbf",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the region with the corners $`(0, -1)`$, $`(2, -2)`$, $`(6, -1)`$ and $`(2, 4)`$, in this order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-kite-c-3c70c570",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the region with the corners $`(-1, 0)`$, $`(1, -1)`$, $`(2, 0)`$ and $`(1, 3)`$, in this order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-kite-c-daa83f21",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the region with the corners $`(-2, -1)`$, $`(-1, -4)`$, $`(3, -1)`$ and $`(-1, 1)`$, in this order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{25}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-kite-c-78dfb8d2",
+      "type": "multiple-choice",
+      "prompt": "What's the area of the region with the corners $`(-3, -2)`$, $`(-1, -4)`$, $`(1, -2)`$ and $`(-1, -1)`$, in this order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "The shoelace formula: from corner to corner, you multiply crosswise, and take half of the sum."
+    },
+    {
+      "id": "flw-ellipse-t-9e394c20",
+      "type": "command",
+      "prompt": "Which area does the curve $`(2\\cos t, 3\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "shell": "answer>",
+      "accept": [
+        "6pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 6\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-ellipse-t-3c70c5d1",
+      "type": "command",
+      "prompt": "Which area does the curve $`(8\\cos t, 9\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "shell": "answer>",
+      "accept": [
+        "72pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 72\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-ellipse-t-daa83f82",
+      "type": "command",
+      "prompt": "Which area does the curve $`(9\\cos t, 8\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "shell": "answer>",
+      "accept": [
+        "72pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 72\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-ellipse-t-78dfb933",
+      "type": "command",
+      "prompt": "Which area does the curve $`(\\cos t, 8\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "shell": "answer>",
+      "accept": [
+        "8pi"
+      ],
+      "match": "math",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 8\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-ellipse-c-9e394c20",
+      "type": "multiple-choice",
+      "prompt": "Which area does the curve $`(2\\cos t, 3\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 6\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-ellipse-c-3c70c5d1",
+      "type": "multiple-choice",
+      "prompt": "Which area does the curve $`(8\\cos t, 9\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`72\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 72\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-ellipse-c-daa83f82",
+      "type": "multiple-choice",
+      "prompt": "Which area does the curve $`(9\\cos t, 8\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`81\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 72\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-ellipse-c-78dfb933",
+      "type": "multiple-choice",
+      "prompt": "Which area does the curve $`(\\cos t, 8\\sin t)`$ enclose, with $`t`$ from 0 to $`2\\pi`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Around the edge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\oint x \\, dy = 8\\int_{0}^{2\\pi} \\cos^2 t \\, dt`$"
+    },
+    {
+      "id": "flw-spot-t-9e394c81",
+      "type": "command",
+      "prompt": "Which point of the surface $`(4u + v, u - v, uv)`$ belongs to $`u = 4`$ and $`v = 1`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(17, 3, 4)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 4 for $`u`$ and 1 for $`v`$."
+    },
+    {
+      "id": "flw-spot-t-3c70c632",
+      "type": "command",
+      "prompt": "Which point of the surface $`(3u + v, u - 2v, uv)`$ belongs to $`u = 4`$ and $`v = 5`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(17, -6, 20)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 4 for $`u`$ and 5 for $`v`$."
+    },
+    {
+      "id": "flw-spot-t-daa83fe3",
+      "type": "command",
+      "prompt": "Which point of the surface $`(4u + v, u - v, uv)`$ belongs to $`u = 1`$ and $`v = 3`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(7, -2, 3)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 1 for $`u`$ and 3 for $`v`$."
+    },
+    {
+      "id": "flw-spot-t-78dfb994",
+      "type": "command",
+      "prompt": "Which point of the surface $`(3u + v, u - v, uv)`$ belongs to $`u = 5`$ and $`v = 3`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(18, 2, 15)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 5 for $`u`$ and 3 for $`v`$."
+    },
+    {
+      "id": "flw-spot-c-9e394c81",
+      "type": "multiple-choice",
+      "prompt": "Which point of the surface $`(4u + v, u - v, uv)`$ belongs to $`u = 4`$ and $`v = 1`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(17, 3, 5)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(8, -3, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(9, 2, 4)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(17, 3, 4)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 4 for $`u`$ and 1 for $`v`$."
+    },
+    {
+      "id": "flw-spot-c-3c70c632",
+      "type": "multiple-choice",
+      "prompt": "Which point of the surface $`(3u + v, u - 2v, uv)`$ belongs to $`u = 4`$ and $`v = 5`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(17, -6, 9)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(12, -3, 20)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(17, -6, 20)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(19, -3, 20)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 4 for $`u`$ and 5 for $`v`$."
+    },
+    {
+      "id": "flw-spot-c-daa83fe3",
+      "type": "multiple-choice",
+      "prompt": "Which point of the surface $`(4u + v, u - v, uv)`$ belongs to $`u = 1`$ and $`v = 3`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(7, -2, 3)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(7, -2, 4)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(13, 2, 3)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(8, -3, 3)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 1 for $`u`$ and 3 for $`v`$."
+    },
+    {
+      "id": "flw-spot-c-78dfb994",
+      "type": "multiple-choice",
+      "prompt": "Which point of the surface $`(3u + v, u - v, uv)`$ belongs to $`u = 5`$ and $`v = 3`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(18, 2, 15)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(18, 8, 15)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(18, 2, 8)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(14, -2, 15)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Surfaces and normals",
+      "difficulty": "entry",
+      "explanation": "You put in 5 for $`u`$ and 3 for $`v`$."
+    },
+    {
+      "id": "flw-normal-t-9e394ce2",
+      "type": "command",
+      "prompt": "Which normal does the graph $`z = -2x^2 + y^2`$ have at the point $`(2, 2, -4)`$, if its last number is 1? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(8, -4, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = -4x`$ and $`f_y = 2y`$"
+    },
+    {
+      "id": "flw-normal-t-3c70c693",
+      "type": "command",
+      "prompt": "Which normal does the graph $`z = x^2 - y^2`$ have at the point $`(-2, -2, 0)`$, if its last number is 1? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(4, -4, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = 2x`$ and $`f_y = -2y`$"
+    },
+    {
+      "id": "flw-normal-t-daa84044",
+      "type": "command",
+      "prompt": "Which normal does the graph $`z = x^2 - 2y^2`$ have at the point $`(1, -1, -1)`$, if its last number is 1? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-2, -4, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = 2x`$ and $`f_y = -4y`$"
+    },
+    {
+      "id": "flw-normal-t-78dfb9f5",
+      "type": "command",
+      "prompt": "Which normal does the graph $`z = 3x^2 + y^2`$ have at the point $`(1, -2, 7)`$, if its last number is 1? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-6, 4, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = 6x`$ and $`f_y = 2y`$"
+    },
+    {
+      "id": "flw-normal-c-9e394ce2",
+      "type": "multiple-choice",
+      "prompt": "Which normal does the graph $`z = -2x^2 + y^2`$ have at the point $`(2, 2, -4)`$, if its last number is 1? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-8, 4, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(4, -2, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(8, -4, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-8, -4, 1)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = -4x`$ and $`f_y = 2y`$"
+    },
+    {
+      "id": "flw-normal-c-3c70c693",
+      "type": "multiple-choice",
+      "prompt": "Which normal does the graph $`z = x^2 - y^2`$ have at the point $`(-2, -2, 0)`$, if its last number is 1? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(4, -4, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(2, -2, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-4, -4, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-4, 4, 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = 2x`$ and $`f_y = -2y`$"
+    },
+    {
+      "id": "flw-normal-c-daa84044",
+      "type": "multiple-choice",
+      "prompt": "Which normal does the graph $`z = x^2 - 2y^2`$ have at the point $`(1, -1, -1)`$, if its last number is 1? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-4, -2, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-2, -4, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(2, 4, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1, -2, 1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = 2x`$ and $`f_y = -4y`$"
+    },
+    {
+      "id": "flw-normal-c-78dfb9f5",
+      "type": "multiple-choice",
+      "prompt": "Which normal does the graph $`z = 3x^2 + y^2`$ have at the point $`(1, -2, 7)`$, if its last number is 1? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-3, 2, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(6, 4, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(4, -6, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-6, 4, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Surfaces and normals",
+      "difficulty": "intermediate",
+      "explanation": "$`(-f_x, -f_y, 1)`$ with $`f_x = 6x`$ and $`f_y = 2y`$"
+    },
+    {
+      "id": "flw-cross-t-9e394d43",
+      "type": "command",
+      "prompt": "A surface is $`\\vec{r} = (u, v, uv + 4u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 2`$, $`v = 4`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-8, -2, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 8) \\times (0, 1, 2)`$"
+    },
+    {
+      "id": "flw-cross-t-3c70c6f4",
+      "type": "command",
+      "prompt": "A surface is $`\\vec{r} = (u, v, 3uv + u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 3`$, $`v = 4`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-13, -9, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 13) \\times (0, 1, 9)`$"
+    },
+    {
+      "id": "flw-cross-t-daa840a5",
+      "type": "command",
+      "prompt": "A surface is $`\\vec{r} = (u, v, uv - u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 4`$, $`v = 1`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(0, -4, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 0) \\times (0, 1, 4)`$"
+    },
+    {
+      "id": "flw-cross-t-78dfba56",
+      "type": "command",
+      "prompt": "A surface is $`\\vec{r} = (u, v, uv + 4u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 1`$, $`v = 3`$? Answer as (x, y, z).",
+      "shell": "answer>",
+      "accept": [
+        "(-7, -1, 1)"
+      ],
+      "match": "math",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 7) \\times (0, 1, 1)`$"
+    },
+    {
+      "id": "flw-cross-c-9e394d43",
+      "type": "multiple-choice",
+      "prompt": "A surface is $`\\vec{r} = (u, v, uv + 4u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 2`$, $`v = 4`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(8, 2, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-2, -8, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-8, -2, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, 0, 16)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 8) \\times (0, 1, 2)`$"
+    },
+    {
+      "id": "flw-cross-c-3c70c6f4",
+      "type": "multiple-choice",
+      "prompt": "A surface is $`\\vec{r} = (u, v, 3uv + u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 3`$, $`v = 4`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-13, -9, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(13, 9, -1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-9, -13, 1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(13, 9, 1)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 13) \\times (0, 1, 9)`$"
+    },
+    {
+      "id": "flw-cross-c-daa840a5",
+      "type": "multiple-choice",
+      "prompt": "A surface is $`\\vec{r} = (u, v, uv - u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 4`$, $`v = 1`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 4, 1)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 0, 0)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(0, 4, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(0, -4, 1)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 0) \\times (0, 1, 4)`$"
+    },
+    {
+      "id": "flw-cross-c-78dfba56",
+      "type": "multiple-choice",
+      "prompt": "A surface is $`\\vec{r} = (u, v, uv + 4u)`$. What's $`\\vec{r}_u \\times \\vec{r}_v`$ at $`u = 1`$, $`v = 3`$? Answer as (x, y, z).",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(0, 0, 7)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(-7, -1, 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(7, 1, -1)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1, -7, 1)`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Surfaces and normals",
+      "difficulty": "advanced",
+      "explanation": "$`(1, 0, 7) \\times (0, 1, 1)`$"
+    },
+    {
+      "id": "flw-ball-t-9e394da4",
+      "type": "command",
+      "prompt": "What's the area of a sphere with the radius 4?",
+      "shell": "answer>",
+      "accept": [
+        "64pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 16`$"
+    },
+    {
+      "id": "flw-ball-t-3c70c755",
+      "type": "command",
+      "prompt": "What's the area of a sphere with the radius 12?",
+      "shell": "answer>",
+      "accept": [
+        "576pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 144`$"
+    },
+    {
+      "id": "flw-ball-t-daa84106",
+      "type": "command",
+      "prompt": "What's the area of a sphere with the radius 3?",
+      "shell": "answer>",
+      "accept": [
+        "36pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 9`$"
+    },
+    {
+      "id": "flw-ball-t-78dfbab7",
+      "type": "command",
+      "prompt": "What's the area of a sphere with the radius 13?",
+      "shell": "answer>",
+      "accept": [
+        "676pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 169`$"
+    },
+    {
+      "id": "flw-ball-c-9e394da4",
+      "type": "multiple-choice",
+      "prompt": "What's the area of a sphere with the radius 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`128\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{256\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 16`$"
+    },
+    {
+      "id": "flw-ball-c-3c70c755",
+      "type": "multiple-choice",
+      "prompt": "What's the area of a sphere with the radius 12?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2304\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`576\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 144`$"
+    },
+    {
+      "id": "flw-ball-c-daa84106",
+      "type": "multiple-choice",
+      "prompt": "What's the area of a sphere with the radius 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`37\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 9`$"
+    },
+    {
+      "id": "flw-ball-c-78dfbab7",
+      "type": "multiple-choice",
+      "prompt": "What's the area of a sphere with the radius 13?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`676\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{8788\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`169\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "$`4\\pi R^2 = 4\\pi \\cdot 169`$"
+    },
+    {
+      "id": "flw-roof-t-9e394e05",
+      "type": "command",
+      "prompt": "How large is the part of the plane $`z = 18x + 6y`$ above the rectangle from $`(0, 0)`$ to $`(4, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "228"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 324 + 36} = 19`$ everywhere."
+    },
+    {
+      "id": "flw-roof-t-3c70c7b6",
+      "type": "command",
+      "prompt": "How large is the part of the plane $`z = 2x + 2y`$ above the rectangle from $`(0, 0)`$ to $`(2, 5)`$?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 4 + 4} = 3`$ everywhere."
+    },
+    {
+      "id": "flw-roof-t-daa84167",
+      "type": "command",
+      "prompt": "How large is the part of the plane $`z = 18x + 6y`$ above the rectangle from $`(0, 0)`$ to $`(1, 4)`$?",
+      "shell": "answer>",
+      "accept": [
+        "76"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 324 + 36} = 19`$ everywhere."
+    },
+    {
+      "id": "flw-roof-t-78dfbb18",
+      "type": "command",
+      "prompt": "How large is the part of the plane $`z = 6x + 18y`$ above the rectangle from $`(0, 0)`$ to $`(4, 5)`$?",
+      "shell": "answer>",
+      "accept": [
+        "380"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 36 + 324} = 19`$ everywhere."
+    },
+    {
+      "id": "flw-roof-c-9e394e05",
+      "type": "multiple-choice",
+      "prompt": "How large is the part of the plane $`z = 18x + 6y`$ above the rectangle from $`(0, 0)`$ to $`(4, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`456`$"
+        },
+        {
+          "id": "B",
+          "text": "$`228`$"
+        },
+        {
+          "id": "C",
+          "text": "$`288`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 324 + 36} = 19`$ everywhere."
+    },
+    {
+      "id": "flw-roof-c-3c70c7b6",
+      "type": "multiple-choice",
+      "prompt": "How large is the part of the plane $`z = 2x + 2y`$ above the rectangle from $`(0, 0)`$ to $`(2, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 4 + 4} = 3`$ everywhere."
+    },
+    {
+      "id": "flw-roof-c-daa84167",
+      "type": "multiple-choice",
+      "prompt": "How large is the part of the plane $`z = 18x + 6y`$ above the rectangle from $`(0, 0)`$ to $`(1, 4)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`76`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1444`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 324 + 36} = 19`$ everywhere."
+    },
+    {
+      "id": "flw-roof-c-78dfbb18",
+      "type": "multiple-choice",
+      "prompt": "How large is the part of the plane $`z = 6x + 18y`$ above the rectangle from $`(0, 0)`$ to $`(4, 5)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7220`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`380`$"
+        },
+        {
+          "id": "D",
+          "text": "$`760`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "The factor is $`\\sqrt{1 + 36 + 324} = 19`$ everywhere."
+    },
+    {
+      "id": "flw-pipe-t-9e394e66",
+      "type": "command",
+      "prompt": "A tube has the radius 1 cm and the height 4 cm. How large is its side, without the two lids, in cm²?",
+      "shell": "answer>",
+      "accept": [
+        "8pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`2\\pi`$ and 4."
+    },
+    {
+      "id": "flw-pipe-t-3c70c817",
+      "type": "command",
+      "prompt": "A tube has the radius 3 cm and the height 7 cm. How large is its side, without the two lids, in cm²?",
+      "shell": "answer>",
+      "accept": [
+        "42pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`6\\pi`$ and 7."
+    },
+    {
+      "id": "flw-pipe-t-daa841c8",
+      "type": "command",
+      "prompt": "A tube has the radius 6 cm and the height 6 cm. How large is its side, without the two lids, in cm²?",
+      "shell": "answer>",
+      "accept": [
+        "72pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`12\\pi`$ and 6."
+    },
+    {
+      "id": "flw-pipe-t-78dfbb79",
+      "type": "command",
+      "prompt": "A tube has the radius 8 cm and the height 10 cm. How large is its side, without the two lids, in cm²?",
+      "shell": "answer>",
+      "accept": [
+        "160pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`16\\pi`$ and 10."
+    },
+    {
+      "id": "flw-pipe-c-9e394e66",
+      "type": "multiple-choice",
+      "prompt": "A tube has the radius 1 cm and the height 4 cm. How large is its side, without the two lids, in cm²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`2\\pi`$ and 4."
+    },
+    {
+      "id": "flw-pipe-c-3c70c817",
+      "type": "multiple-choice",
+      "prompt": "A tube has the radius 3 cm and the height 7 cm. How large is its side, without the two lids, in cm²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`42\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`63\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`6\\pi`$ and 7."
+    },
+    {
+      "id": "flw-pipe-c-daa841c8",
+      "type": "multiple-choice",
+      "prompt": "A tube has the radius 6 cm and the height 6 cm. How large is its side, without the two lids, in cm²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`12\\pi`$ and 6."
+    },
+    {
+      "id": "flw-pipe-c-78dfbb79",
+      "type": "multiple-choice",
+      "prompt": "A tube has the radius 8 cm and the height 10 cm. How large is its side, without the two lids, in cm²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`160\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`288\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Rolled out flat, it's a rectangle with the sides $`16\\pi`$ and 10."
+    },
+    {
+      "id": "flw-band-t-9e394ec7",
+      "type": "command",
+      "prompt": "You cut a band with the height 6 out of a sphere with the radius 9, with two parallel cuts. How large is the area of the band?",
+      "shell": "answer>",
+      "accept": [
+        "108pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-band-t-3c70c878",
+      "type": "command",
+      "prompt": "You cut a band with the height 2 out of a sphere with the radius 4, with two parallel cuts. How large is the area of the band?",
+      "shell": "answer>",
+      "accept": [
+        "16pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-band-t-daa84229",
+      "type": "command",
+      "prompt": "You cut a band with the height 1 out of a sphere with the radius 6, with two parallel cuts. How large is the area of the band?",
+      "shell": "answer>",
+      "accept": [
+        "12pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-band-t-78dfbbda",
+      "type": "command",
+      "prompt": "You cut a band with the height 10 out of a sphere with the radius 12, with two parallel cuts. How large is the area of the band?",
+      "shell": "answer>",
+      "accept": [
+        "240pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-band-c-9e394ec7",
+      "type": "multiple-choice",
+      "prompt": "You cut a band with the height 6 out of a sphere with the radius 9, with two parallel cuts. How large is the area of the band?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`108\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`216\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`54\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-band-c-3c70c878",
+      "type": "multiple-choice",
+      "prompt": "You cut a band with the height 2 out of a sphere with the radius 4, with two parallel cuts. How large is the area of the band?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-band-c-daa84229",
+      "type": "multiple-choice",
+      "prompt": "You cut a band with the height 1 out of a sphere with the radius 6, with two parallel cuts. How large is the area of the band?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-band-c-78dfbbda",
+      "type": "multiple-choice",
+      "prompt": "You cut a band with the height 10 out of a sphere with the radius 12, with two parallel cuts. How large is the area of the band?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`480\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`241\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`240\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`200\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Area and weight",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\pi R h`$, wherever the band is"
+    },
+    {
+      "id": "flw-coat-t-9e394f28",
+      "type": "command",
+      "prompt": "A thin shell has the shape of a sphere with the radius 4 m, and each square meter weighs 7 kg. How many kilograms does the shell weigh?",
+      "shell": "answer>",
+      "accept": [
+        "448pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`64\\pi`$ m²."
+    },
+    {
+      "id": "flw-coat-t-3c70c8d9",
+      "type": "command",
+      "prompt": "A thin shell has the shape of a sphere with the radius 6 m, and each square meter weighs 3 kg. How many kilograms does the shell weigh?",
+      "shell": "answer>",
+      "accept": [
+        "432pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`144\\pi`$ m²."
+    },
+    {
+      "id": "flw-coat-t-daa8428a",
+      "type": "command",
+      "prompt": "A thin shell has the shape of a sphere with the radius 1 m, and each square meter weighs 4 kg. How many kilograms does the shell weigh?",
+      "shell": "answer>",
+      "accept": [
+        "16pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`4\\pi`$ m²."
+    },
+    {
+      "id": "flw-coat-t-78dfbc3b",
+      "type": "command",
+      "prompt": "A thin shell has the shape of a sphere with the radius 4 m, and each square meter weighs 3 kg. How many kilograms does the shell weigh?",
+      "shell": "answer>",
+      "accept": [
+        "192pi"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`64\\pi`$ m²."
+    },
+    {
+      "id": "flw-coat-c-9e394f28",
+      "type": "multiple-choice",
+      "prompt": "A thin shell has the shape of a sphere with the radius 4 m, and each square meter weighs 7 kg. How many kilograms does the shell weigh?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`112\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1792\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`896\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`448\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`64\\pi`$ m²."
+    },
+    {
+      "id": "flw-coat-c-3c70c8d9",
+      "type": "multiple-choice",
+      "prompt": "A thin shell has the shape of a sphere with the radius 6 m, and each square meter weighs 3 kg. How many kilograms does the shell weigh?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`432\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`864\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`216\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`144\\pi`$ m²."
+    },
+    {
+      "id": "flw-coat-c-daa8428a",
+      "type": "multiple-choice",
+      "prompt": "A thin shell has the shape of a sphere with the radius 1 m, and each square meter weighs 4 kg. How many kilograms does the shell weigh?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{16\\pi}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`4\\pi`$ m²."
+    },
+    {
+      "id": "flw-coat-c-78dfbc3b",
+      "type": "multiple-choice",
+      "prompt": "A thin shell has the shape of a sphere with the radius 4 m, and each square meter weighs 3 kg. How many kilograms does the shell weigh?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`192\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`64\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`384\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Area and weight",
+      "difficulty": "entry",
+      "explanation": "Its area is $`64\\pi`$ m²."
+    },
+    {
+      "id": "flw-height-t-9e394f89",
+      "type": "command",
+      "prompt": "S is the part of the sphere around the origin with the radius 9 between $`z = -9`$ and $`z = -3`$. What's the average of $`z`$ on S?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-height-t-3c70c93a",
+      "type": "command",
+      "prompt": "S is the part of the sphere around the origin with the radius 8 between $`z = -8`$ and $`z = 6`$. What's the average of $`z`$ on S?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-height-t-daa842eb",
+      "type": "command",
+      "prompt": "S is the part of the sphere around the origin with the radius 15 between $`z = 13`$ and $`z = 14`$. What's the average of $`z`$ on S?",
+      "shell": "answer>",
+      "accept": [
+        "27/2"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-height-t-78dfbc9c",
+      "type": "command",
+      "prompt": "S is the part of the sphere around the origin with the radius 13 between $`z = -3`$ and $`z = 12`$. What's the average of $`z`$ on S?",
+      "shell": "answer>",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-height-c-9e394f89",
+      "type": "multiple-choice",
+      "prompt": "S is the part of the sphere around the origin with the radius 9 between $`z = -9`$ and $`z = -3`$. What's the average of $`z`$ on S?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-height-c-3c70c93a",
+      "type": "multiple-choice",
+      "prompt": "S is the part of the sphere around the origin with the radius 8 between $`z = -8`$ and $`z = 6`$. What's the average of $`z`$ on S?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-height-c-daa842eb",
+      "type": "multiple-choice",
+      "prompt": "S is the part of the sphere around the origin with the radius 15 between $`z = 13`$ and $`z = 14`$. What's the average of $`z`$ on S?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{27}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-height-c-78dfbc9c",
+      "type": "multiple-choice",
+      "prompt": "S is the part of the sphere around the origin with the radius 13 between $`z = -3`$ and $`z = 12`$. What's the average of $`z`$ on S?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Area and weight",
+      "difficulty": "advanced",
+      "explanation": "Bands of the same height have the same area, so the average is in the middle."
+    },
+    {
+      "id": "flw-net-t-9e394fea",
+      "type": "command",
+      "prompt": "A flat net with the area 9 lies on the ground, in a flow of $`(8, 3, -4)`$. How much goes through it, if you count up as positive?",
+      "shell": "answer>",
+      "accept": [
+        "-36"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-net-t-3c70c99b",
+      "type": "command",
+      "prompt": "A flat net with the area 8 lies on the ground, in a flow of $`(-4, -5, 1)`$. How much goes through it, if you count up as positive?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-net-t-daa8434c",
+      "type": "command",
+      "prompt": "A flat net with the area 7 lies on the ground, in a flow of $`(1, 7, 7)`$. How much goes through it, if you count up as positive?",
+      "shell": "answer>",
+      "accept": [
+        "49"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-net-t-78dfbcfd",
+      "type": "command",
+      "prompt": "A flat net with the area 3 lies on the ground, in a flow of $`(1, -8, 9)`$. How much goes through it, if you count up as positive?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-net-c-9e394fea",
+      "type": "multiple-choice",
+      "prompt": "A flat net with the area 9 lies on the ground, in a flow of $`(8, 3, -4)`$. How much goes through it, if you count up as positive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-36`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-net-c-3c70c99b",
+      "type": "multiple-choice",
+      "prompt": "A flat net with the area 8 lies on the ground, in a flow of $`(-4, -5, 1)`$. How much goes through it, if you count up as positive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-net-c-daa8434c",
+      "type": "multiple-choice",
+      "prompt": "A flat net with the area 7 lies on the ground, in a flow of $`(1, 7, 7)`$. How much goes through it, if you count up as positive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`98`$"
+        },
+        {
+          "id": "B",
+          "text": "$`49`$"
+        },
+        {
+          "id": "C",
+          "text": "$`105`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{49}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-net-c-78dfbcfd",
+      "type": "multiple-choice",
+      "prompt": "A flat net with the area 3 lies on the ground, in a flow of $`(1, -8, 9)`$. How much goes through it, if you count up as positive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-27`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Through a surface",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the flow goes through the net."
+    },
+    {
+      "id": "flw-slope-t-9e39504b",
+      "type": "command",
+      "prompt": "How much of the steady flow $`(1, 4, 2)`$ goes up through the part of the plane $`z = -3x - 2y`$ above the rectangle from $`(0, 0)`$ to $`(1, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(3, 2, 1)`$, the dot product is 13 everywhere, and the floor has the area 1."
+    },
+    {
+      "id": "flw-slope-t-3c70c9fc",
+      "type": "command",
+      "prompt": "How much of the steady flow $`(-1, 2, 8)`$ goes up through the part of the plane $`z = -x + y`$ above the rectangle from $`(0, 0)`$ to $`(2, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(1, -1, 1)`$, the dot product is 5 everywhere, and the floor has the area 2."
+    },
+    {
+      "id": "flw-slope-t-daa843ad",
+      "type": "command",
+      "prompt": "How much of the steady flow $`(-2, 5, 2)`$ goes up through the part of the plane $`z = 2x - y`$ above the rectangle from $`(0, 0)`$ to $`(4, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "132"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(-2, 1, 1)`$, the dot product is 11 everywhere, and the floor has the area 12."
+    },
+    {
+      "id": "flw-slope-t-78dfbd5e",
+      "type": "command",
+      "prompt": "How much of the steady flow $`(2, -4, 7)`$ goes up through the part of the plane $`z = -3x - y`$ above the rectangle from $`(0, 0)`$ to $`(1, 2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(3, 1, 1)`$, the dot product is 9 everywhere, and the floor has the area 2."
+    },
+    {
+      "id": "flw-slope-c-9e39504b",
+      "type": "multiple-choice",
+      "prompt": "How much of the steady flow $`(1, 4, 2)`$ goes up through the part of the plane $`z = -3x - 2y`$ above the rectangle from $`(0, 0)`$ to $`(1, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(3, 2, 1)`$, the dot product is 13 everywhere, and the floor has the area 1."
+    },
+    {
+      "id": "flw-slope-c-3c70c9fc",
+      "type": "multiple-choice",
+      "prompt": "How much of the steady flow $`(-1, 2, 8)`$ goes up through the part of the plane $`z = -x + y`$ above the rectangle from $`(0, 0)`$ to $`(2, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(1, -1, 1)`$, the dot product is 5 everywhere, and the floor has the area 2."
+    },
+    {
+      "id": "flw-slope-c-daa843ad",
+      "type": "multiple-choice",
+      "prompt": "How much of the steady flow $`(-2, 5, 2)`$ goes up through the part of the plane $`z = 2x - y`$ above the rectangle from $`(0, 0)`$ to $`(4, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`132`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-132`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(-2, 1, 1)`$, the dot product is 11 everywhere, and the floor has the area 12."
+    },
+    {
+      "id": "flw-slope-c-78dfbd5e",
+      "type": "multiple-choice",
+      "prompt": "How much of the steady flow $`(2, -4, 7)`$ goes up through the part of the plane $`z = -3x - y`$ above the rectangle from $`(0, 0)`$ to $`(1, 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "With the normal $`(3, 1, 1)`$, the dot product is 9 everywhere, and the floor has the area 2."
+    },
+    {
+      "id": "flw-globe-t-9e3950ac",
+      "type": "command",
+      "prompt": "How much of the field $`(5x, 5y, 5z)`$ flows out of the sphere around the origin with the radius 3?",
+      "shell": "answer>",
+      "accept": [
+        "540pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 15, and the area is $`36\\pi`$."
+    },
+    {
+      "id": "flw-globe-t-3c70ca5d",
+      "type": "command",
+      "prompt": "How much of the field $`(x, y, z)`$ flows out of the sphere around the origin with the radius 1?",
+      "shell": "answer>",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 1, and the area is $`4\\pi`$."
+    },
+    {
+      "id": "flw-globe-t-daa8440e",
+      "type": "command",
+      "prompt": "How much of the field $`(4x, 4y, 4z)`$ flows out of the sphere around the origin with the radius 1?",
+      "shell": "answer>",
+      "accept": [
+        "16pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 4, and the area is $`4\\pi`$."
+    },
+    {
+      "id": "flw-globe-t-78dfbdbf",
+      "type": "command",
+      "prompt": "How much of the field $`(4x, 4y, 4z)`$ flows out of the sphere around the origin with the radius 4?",
+      "shell": "answer>",
+      "accept": [
+        "1024pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 16, and the area is $`64\\pi`$."
+    },
+    {
+      "id": "flw-globe-c-9e3950ac",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(5x, 5y, 5z)`$ flows out of the sphere around the origin with the radius 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1080\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`180\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`270\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`540\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 15, and the area is $`36\\pi`$."
+    },
+    {
+      "id": "flw-globe-c-3c70ca5d",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(x, y, z)`$ flows out of the sphere around the origin with the radius 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4\\pi}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 1, and the area is $`4\\pi`$."
+    },
+    {
+      "id": "flw-globe-c-daa8440e",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(4x, 4y, 4z)`$ flows out of the sphere around the origin with the radius 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{16\\pi}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 4, and the area is $`4\\pi`$."
+    },
+    {
+      "id": "flw-globe-c-78dfbdbf",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(4x, 4y, 4z)`$ flows out of the sphere around the origin with the radius 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1024\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1024\\pi}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`256\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2048\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 16, and the area is $`64\\pi`$."
+    },
+    {
+      "id": "flw-side-t-9e39510d",
+      "type": "command",
+      "prompt": "How much of the field $`(x, y, 0)`$ flows out through the side of the tube around the z-axis with the radius 1 and the height 5?",
+      "shell": "answer>",
+      "accept": [
+        "10pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 1, and the side has the area $`10\\pi`$."
+    },
+    {
+      "id": "flw-side-t-3c70cabe",
+      "type": "command",
+      "prompt": "How much of the field $`(4x, 4y, 0)`$ flows out through the side of the tube around the z-axis with the radius 5 and the height 6?",
+      "shell": "answer>",
+      "accept": [
+        "1200pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 20, and the side has the area $`60\\pi`$."
+    },
+    {
+      "id": "flw-side-t-daa8446f",
+      "type": "command",
+      "prompt": "How much of the field $`(5x, 5y, 0)`$ flows out through the side of the tube around the z-axis with the radius 5 and the height 4?",
+      "shell": "answer>",
+      "accept": [
+        "1000pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 25, and the side has the area $`40\\pi`$."
+    },
+    {
+      "id": "flw-side-t-78dfbe20",
+      "type": "command",
+      "prompt": "How much of the field $`(4x, 4y, 0)`$ flows out through the side of the tube around the z-axis with the radius 2 and the height 4?",
+      "shell": "answer>",
+      "accept": [
+        "128pi"
+      ],
+      "match": "math",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 8, and the side has the area $`16\\pi`$."
+    },
+    {
+      "id": "flw-side-c-9e39510d",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(x, y, 0)`$ flows out through the side of the tube around the z-axis with the radius 1 and the height 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`30\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 1, and the side has the area $`10\\pi`$."
+    },
+    {
+      "id": "flw-side-c-3c70cabe",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(4x, 4y, 0)`$ flows out through the side of the tube around the z-axis with the radius 5 and the height 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`600\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`200\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1200\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1201\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 20, and the side has the area $`60\\pi`$."
+    },
+    {
+      "id": "flw-side-c-daa8446f",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(5x, 5y, 0)`$ flows out through the side of the tube around the z-axis with the radius 5 and the height 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`500\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`250\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`200\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1000\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 25, and the side has the area $`40\\pi`$."
+    },
+    {
+      "id": "flw-side-c-78dfbe20",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(4x, 4y, 0)`$ flows out through the side of the tube around the z-axis with the radius 2 and the height 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`128\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`384\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`256\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Through a surface",
+      "difficulty": "intermediate",
+      "explanation": "The arrows point straight out and have the length 8, and the side has the area $`16\\pi`$."
+    },
+    {
+      "id": "flw-film-t-9e39516e",
+      "type": "command",
+      "prompt": "The curl of a field is $`(-7, 6, -1)`$ everywhere. What does the field give along a flat circle on the ground with the radius 4, once counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-16pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`16\\pi`$."
+    },
+    {
+      "id": "flw-film-t-3c70cb1f",
+      "type": "command",
+      "prompt": "The curl of a field is $`(-4, -4, -1)`$ everywhere. What does the field give along a flat circle on the ground with the radius 1, once counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`\\pi`$."
+    },
+    {
+      "id": "flw-film-t-daa844d0",
+      "type": "command",
+      "prompt": "The curl of a field is $`(-1, 4, -4)`$ everywhere. What does the field give along a flat circle on the ground with the radius 6, once counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "-144pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`36\\pi`$."
+    },
+    {
+      "id": "flw-film-t-78dfbe81",
+      "type": "command",
+      "prompt": "The curl of a field is $`(-6, -6, 2)`$ everywhere. What does the field give along a flat circle on the ground with the radius 5, once counterclockwise?",
+      "shell": "answer>",
+      "accept": [
+        "50pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`25\\pi`$."
+    },
+    {
+      "id": "flw-film-c-9e39516e",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(-7, 6, -1)`$ everywhere. What does the field give along a flat circle on the ground with the radius 4, once counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-112\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-15\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-16\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`16\\pi`$."
+    },
+    {
+      "id": "flw-film-c-3c70cb1f",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(-4, -4, -1)`$ everywhere. What does the field give along a flat circle on the ground with the radius 1, once counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\pi`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`\\pi`$."
+    },
+    {
+      "id": "flw-film-c-daa844d0",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(-1, 4, -4)`$ everywhere. What does the field give along a flat circle on the ground with the radius 6, once counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-36\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-72\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-144\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`36\\pi`$."
+    },
+    {
+      "id": "flw-film-c-78dfbe81",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(-6, -6, 2)`$ everywhere. What does the field give along a flat circle on the ground with the radius 5, once counterclockwise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-250\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-50\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Films in a wire",
+      "difficulty": "entry",
+      "explanation": "Only the upright part of the curl counts, times the area $`25\\pi`$."
+    },
+    {
+      "id": "flw-dome-t-9e3951cf",
+      "type": "command",
+      "prompt": "How much of the curl of $`(-2y, 2x, z)`$ flows up through the dome $`z = 1 - x^2 - y^2`$ above the ground?",
+      "shell": "answer>",
+      "accept": [
+        "4pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 4)`$, and the flat disk with the radius 1 has the same edge as the dome."
+    },
+    {
+      "id": "flw-dome-t-3c70cb80",
+      "type": "command",
+      "prompt": "How much of the curl of $`(-6y, 6x, z)`$ flows up through the dome $`z = 25 - x^2 - y^2`$ above the ground?",
+      "shell": "answer>",
+      "accept": [
+        "300pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 12)`$, and the flat disk with the radius 5 has the same edge as the dome."
+    },
+    {
+      "id": "flw-dome-t-daa84531",
+      "type": "command",
+      "prompt": "How much of the curl of $`(-2y, 2x, z)`$ flows up through the dome $`z = 9 - x^2 - y^2`$ above the ground?",
+      "shell": "answer>",
+      "accept": [
+        "36pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 4)`$, and the flat disk with the radius 3 has the same edge as the dome."
+    },
+    {
+      "id": "flw-dome-t-78dfbee2",
+      "type": "command",
+      "prompt": "How much of the curl of $`(-4y, 4x, z)`$ flows up through the dome $`z = 36 - x^2 - y^2`$ above the ground?",
+      "shell": "answer>",
+      "accept": [
+        "288pi"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 8)`$, and the flat disk with the radius 6 has the same edge as the dome."
+    },
+    {
+      "id": "flw-dome-c-9e3951cf",
+      "type": "multiple-choice",
+      "prompt": "How much of the curl of $`(-2y, 2x, z)`$ flows up through the dome $`z = 1 - x^2 - y^2`$ above the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 4)`$, and the flat disk with the radius 1 has the same edge as the dome."
+    },
+    {
+      "id": "flw-dome-c-3c70cb80",
+      "type": "multiple-choice",
+      "prompt": "How much of the curl of $`(-6y, 6x, z)`$ flows up through the dome $`z = 25 - x^2 - y^2`$ above the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`150\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7500\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`300\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`60\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 12)`$, and the flat disk with the radius 5 has the same edge as the dome."
+    },
+    {
+      "id": "flw-dome-c-daa84531",
+      "type": "multiple-choice",
+      "prompt": "How much of the curl of $`(-2y, 2x, z)`$ flows up through the dome $`z = 9 - x^2 - y^2`$ above the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`324\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 4)`$, and the flat disk with the radius 3 has the same edge as the dome."
+    },
+    {
+      "id": "flw-dome-c-78dfbee2",
+      "type": "multiple-choice",
+      "prompt": "How much of the curl of $`(-4y, 4x, z)`$ flows up through the dome $`z = 36 - x^2 - y^2`$ above the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`289\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10368\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`144\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`288\\pi`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The curl is $`(0, 0, 8)`$, and the flat disk with the radius 6 has the same edge as the dome."
+    },
+    {
+      "id": "flw-wire-t-9e395230",
+      "type": "command",
+      "prompt": "The curl of a field is $`(5, 6, 4)`$ everywhere. What does the field give along the triangle from $`(1, 0, 0)`$ over $`(0, 4, 0)`$ and $`(0, 0, 1)`$ back to the start?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(4, 1, 4)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-wire-t-3c70cbe1",
+      "type": "command",
+      "prompt": "The curl of a field is $`(1, 1, 5)`$ everywhere. What does the field give along the triangle from $`(2, 0, 0)`$ over $`(0, 1, 0)`$ and $`(0, 0, 3)`$ back to the start?",
+      "shell": "answer>",
+      "accept": [
+        "19/2"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(3, 6, 2)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-wire-t-daa84592",
+      "type": "command",
+      "prompt": "The curl of a field is $`(6, 3, 1)`$ everywhere. What does the field give along the triangle from $`(2, 0, 0)`$ over $`(0, 2, 0)`$ and $`(0, 0, 5)`$ back to the start?",
+      "shell": "answer>",
+      "accept": [
+        "47"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(10, 10, 4)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-wire-t-78dfbf43",
+      "type": "command",
+      "prompt": "The curl of a field is $`(4, 5, 4)`$ everywhere. What does the field give along the triangle from $`(1, 0, 0)`$ over $`(0, 2, 0)`$ and $`(0, 0, 2)`$ back to the start?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(4, 2, 2)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-wire-c-9e395230",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(5, 6, 4)`$ everywhere. What does the field give along the triangle from $`(1, 0, 0)`$ over $`(0, 4, 0)`$ and $`(0, 0, 1)`$ back to the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`42`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{33}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(4, 1, 4)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-wire-c-3c70cbe1",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(1, 1, 5)`$ everywhere. What does the field give along the triangle from $`(2, 0, 0)`$ over $`(0, 1, 0)`$ and $`(0, 0, 3)`$ back to the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{19}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(3, 6, 2)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-wire-c-daa84592",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(6, 3, 1)`$ everywhere. What does the field give along the triangle from $`(2, 0, 0)`$ over $`(0, 2, 0)`$ and $`(0, 0, 5)`$ back to the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{47}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{100}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`47`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(10, 10, 4)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-wire-c-78dfbf43",
+      "type": "multiple-choice",
+      "prompt": "The curl of a field is $`(4, 5, 4)`$ everywhere. What does the field give along the triangle from $`(1, 0, 0)`$ over $`(0, 2, 0)`$ and $`(0, 0, 2)`$ back to the start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`34`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Films in a wire",
+      "difficulty": "advanced",
+      "explanation": "The dot product of the curl and $`\\frac{1}{2}(4, 2, 2)`$, the normal that's as long as the area"
+    },
+    {
+      "id": "flw-source-t-9e395291",
+      "type": "command",
+      "prompt": "For which $`k`$ can the field $`(6x + 5y, -4y, kz)`$ be the curl of another one?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`6 + (-4) + k`$ has to be 0."
+    },
+    {
+      "id": "flw-source-t-3c70cc42",
+      "type": "command",
+      "prompt": "For which $`k`$ can the field $`(6x + 6y, 9y, kz)`$ be the curl of another one?",
+      "shell": "answer>",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`6 + 9 + k`$ has to be 0."
+    },
+    {
+      "id": "flw-source-t-daa845f3",
+      "type": "command",
+      "prompt": "For which $`k`$ can the field $`(-7x + 2y, 3y, kz)`$ be the curl of another one?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`-7 + 3 + k`$ has to be 0."
+    },
+    {
+      "id": "flw-source-t-78dfbfa4",
+      "type": "command",
+      "prompt": "For which $`k`$ can the field $`(-5x + 3y, 4y, kz)`$ be the curl of another one?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`-5 + 4 + k`$ has to be 0."
+    },
+    {
+      "id": "flw-source-c-9e395291",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ can the field $`(6x + 5y, -4y, kz)`$ be the curl of another one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`6 + (-4) + k`$ has to be 0."
+    },
+    {
+      "id": "flw-source-c-3c70cc42",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ can the field $`(6x + 6y, 9y, kz)`$ be the curl of another one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`6 + 9 + k`$ has to be 0."
+    },
+    {
+      "id": "flw-source-c-daa845f3",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ can the field $`(-7x + 2y, 3y, kz)`$ be the curl of another one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`-7 + 3 + k`$ has to be 0."
+    },
+    {
+      "id": "flw-source-c-78dfbfa4",
+      "type": "multiple-choice",
+      "prompt": "For which $`k`$ can the field $`(-5x + 3y, 4y, kz)`$ be the curl of another one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Films in a wire",
+      "difficulty": "intermediate",
+      "explanation": "The divergence $`-5 + 4 + k`$ has to be 0."
+    },
+    {
+      "id": "flw-solid-t-9e3952f2",
+      "type": "command",
+      "prompt": "A stone has the volume 2. How much of the field $`(-5x, -5y, 6z)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "-8"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-5 + (-5) + 6 = -4`$ everywhere."
+    },
+    {
+      "id": "flw-solid-t-3c70cca3",
+      "type": "command",
+      "prompt": "A stone has the volume 11. How much of the field $`(-5x, y, -6z)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "-110"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-5 + 1 + (-6) = -10`$ everywhere."
+    },
+    {
+      "id": "flw-solid-t-daa84654",
+      "type": "command",
+      "prompt": "A stone has the volume 4. How much of the field $`(6x, -3y, 2z)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`6 + (-3) + 2 = 5`$ everywhere."
+    },
+    {
+      "id": "flw-solid-t-78dfc005",
+      "type": "command",
+      "prompt": "A stone has the volume 13. How much of the field $`(-3x, -2y, 6z)`$ flows out of it?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-3 + (-2) + 6 = 1`$ everywhere."
+    },
+    {
+      "id": "flw-solid-c-9e3952f2",
+      "type": "multiple-choice",
+      "prompt": "A stone has the volume 2. How much of the field $`(-5x, -5y, 6z)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`300`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-5 + (-5) + 6 = -4`$ everywhere."
+    },
+    {
+      "id": "flw-solid-c-3c70cca3",
+      "type": "multiple-choice",
+      "prompt": "A stone has the volume 11. How much of the field $`(-5x, y, -6z)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`110`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-110`$"
+        },
+        {
+          "id": "C",
+          "text": "$`330`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-220`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-5 + 1 + (-6) = -10`$ everywhere."
+    },
+    {
+      "id": "flw-solid-c-daa84654",
+      "type": "multiple-choice",
+      "prompt": "A stone has the volume 4. How much of the field $`(6x, -3y, 2z)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`6 + (-3) + 2 = 5`$ everywhere."
+    },
+    {
+      "id": "flw-solid-c-78dfc005",
+      "type": "multiple-choice",
+      "prompt": "A stone has the volume 13. How much of the field $`(-3x, -2y, 6z)`$ flows out of it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`26`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`468`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "The divergence is $`-3 + (-2) + 6 = 1`$ everywhere."
+    },
+    {
+      "id": "flw-brick-t-9e395353",
+      "type": "command",
+      "prompt": "How much of the field $`(4x^2, y, 2z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(4, 4, 2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "608"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`8x + 3`$. On average it's 19, and the volume is 32."
+    },
+    {
+      "id": "flw-brick-t-3c70cd04",
+      "type": "command",
+      "prompt": "How much of the field $`(3x^2, 3y, z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(4, 2, 3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "384"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`6x + 4`$. On average it's 16, and the volume is 24."
+    },
+    {
+      "id": "flw-brick-t-daa846b5",
+      "type": "command",
+      "prompt": "How much of the field $`(x^2, 4y, 3z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(1, 3, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`2x + 7`$. On average it's 8, and the volume is 3."
+    },
+    {
+      "id": "flw-brick-t-78dfc066",
+      "type": "command",
+      "prompt": "How much of the field $`(3x^2, 3y, 4z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(2, 2, 2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "104"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`6x + 7`$. On average it's 13, and the volume is 8."
+    },
+    {
+      "id": "flw-brick-c-9e395353",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(4x^2, y, 2z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(4, 4, 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`512`$"
+        },
+        {
+          "id": "B",
+          "text": "$`352`$"
+        },
+        {
+          "id": "C",
+          "text": "$`608`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1216`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`8x + 3`$. On average it's 19, and the volume is 32."
+    },
+    {
+      "id": "flw-brick-c-3c70cd04",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(3x^2, 3y, z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(4, 2, 3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`672`$"
+        },
+        {
+          "id": "B",
+          "text": "$`768`$"
+        },
+        {
+          "id": "C",
+          "text": "$`240`$"
+        },
+        {
+          "id": "D",
+          "text": "$`384`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`6x + 4`$. On average it's 16, and the volume is 24."
+    },
+    {
+      "id": "flw-brick-c-daa846b5",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(x^2, 4y, 3z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(1, 3, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`2x + 7`$. On average it's 8, and the volume is 3."
+    },
+    {
+      "id": "flw-brick-c-78dfc066",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(3x^2, 3y, 4z)`$ flows out of the box from $`(0, 0, 0)`$ to $`(2, 2, 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`104`$"
+        },
+        {
+          "id": "B",
+          "text": "$`208`$"
+        },
+        {
+          "id": "C",
+          "text": "$`152`$"
+        },
+        {
+          "id": "D",
+          "text": "$`80`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The divergence is $`6x + 7`$. On average it's 13, and the volume is 8."
+    },
+    {
+      "id": "flw-cubes-t-9e3953b4",
+      "type": "command",
+      "prompt": "How much of the field $`(3x^3, 3y^3, 3z^3)`$ flows out of the sphere around the origin with the radius 3?",
+      "shell": "answer>",
+      "accept": [
+        "8748pi/5"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{3} 9r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-cubes-t-3c70cd65",
+      "type": "command",
+      "prompt": "How much of the field $`(3x^3, 3y^3, 3z^3)`$ flows out of the sphere around the origin with the radius 1?",
+      "shell": "answer>",
+      "accept": [
+        "36pi/5"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{1} 9r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-cubes-t-daa84716",
+      "type": "command",
+      "prompt": "How much of the field $`(x^3, y^3, z^3)`$ flows out of the sphere around the origin with the radius 3?",
+      "shell": "answer>",
+      "accept": [
+        "2916pi/5"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{3} 3r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-cubes-t-78dfc0c7",
+      "type": "command",
+      "prompt": "How much of the field $`(x^3, y^3, z^3)`$ flows out of the sphere around the origin with the radius 3?",
+      "shell": "answer>",
+      "accept": [
+        "2916pi/5"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{3} 3r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-cubes-c-9e3953b4",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(3x^3, 3y^3, 3z^3)`$ flows out of the sphere around the origin with the radius 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2916\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8748\\pi`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{17496\\pi}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{8748\\pi}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{3} 9r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-cubes-c-3c70cd65",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(3x^3, 3y^3, 3z^3)`$ flows out of the sphere around the origin with the radius 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{36\\pi}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{12\\pi}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36\\pi`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9\\pi`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{1} 9r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-cubes-c-daa84716",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(x^3, y^3, z^3)`$ flows out of the sphere around the origin with the radius 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2916\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{972\\pi}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2916\\pi}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`243\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{3} 3r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-cubes-c-78dfc0c7",
+      "type": "multiple-choice",
+      "prompt": "How much of the field $`(x^3, y^3, z^3)`$ flows out of the sphere around the origin with the radius 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`243\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5832\\pi}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2916\\pi}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`972\\pi`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_{0}^{3} 3r^2 \\cdot 4\\pi r^2 \\, dr`$"
+    },
+    {
+      "id": "flw-charges-t-9e395415",
+      "type": "command",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges 8 and -2 are inside, and 3 and 8 are outside. What's the flux out of the surface?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-charges-t-3c70cdc6",
+      "type": "command",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges -7 and -5 are inside, and 3 and 7 are outside. What's the flux out of the surface?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-charges-t-daa84777",
+      "type": "command",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges 4 and -1 are inside, and -3 and 6 are outside. What's the flux out of the surface?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-charges-t-78dfc128",
+      "type": "command",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges -7 and 6 are inside, and 6 and 1 are outside. What's the flux out of the surface?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-charges-c-9e395415",
+      "type": "multiple-choice",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges 8 and -2 are inside, and 3 and 8 are outside. What's the flux out of the surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-charges-c-3c70cdc6",
+      "type": "multiple-choice",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges -7 and -5 are inside, and 3 and 7 are outside. What's the flux out of the surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-charges-c-daa84777",
+      "type": "multiple-choice",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges 4 and -1 are inside, and -3 and 6 are outside. What's the flux out of the surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-charges-c-78dfc128",
+      "type": "multiple-choice",
+      "prompt": "Each unit of charge sends a flux of 1 out of a closed surface around it. The charges -7 and 6 are inside, and 6 and 1 are outside. What's the flux out of the surface?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-13`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "Only what's inside counts."
+    },
+    {
+      "id": "flw-planet-t-9e395476",
+      "type": "command",
+      "prompt": "A planet has the same density everywhere, and its pull at the surface is 10 m/s². How strong is it in a tunnel, at $`\\frac{1}{2}`$ of the radius from the middle, in m/s²?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "Only $`\\frac{1}{8}`$ of the mass is left below you, but you're 2 times as close."
+    },
+    {
+      "id": "flw-planet-t-3c70ce27",
+      "type": "command",
+      "prompt": "The pull at the surface of a planet is 24 m/s². How strong is it at 2 times the distance from the middle, in m/s²?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The same flux goes through a sphere that's 4 times as large."
+    },
+    {
+      "id": "flw-planet-t-daa847d8",
+      "type": "command",
+      "prompt": "A planet has the same density everywhere, and its pull at the surface is 4 m/s². How strong is it in a tunnel, at $`\\frac{1}{2}`$ of the radius from the middle, in m/s²?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "Only $`\\frac{1}{8}`$ of the mass is left below you, but you're 2 times as close."
+    },
+    {
+      "id": "flw-planet-t-78dfc189",
+      "type": "command",
+      "prompt": "A planet has the same density everywhere, and its pull at the surface is 30 m/s². How strong is it in a tunnel, at $`\\frac{1}{5}`$ of the radius from the middle, in m/s²?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "Only $`\\frac{1}{125}`$ of the mass is left below you, but you're 5 times as close."
+    },
+    {
+      "id": "flw-planet-c-9e395476",
+      "type": "multiple-choice",
+      "prompt": "A planet has the same density everywhere, and its pull at the surface is 10 m/s². How strong is it in a tunnel, at $`\\frac{1}{2}`$ of the radius from the middle, in m/s²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "Only $`\\frac{1}{8}`$ of the mass is left below you, but you're 2 times as close."
+    },
+    {
+      "id": "flw-planet-c-3c70ce27",
+      "type": "multiple-choice",
+      "prompt": "The pull at the surface of a planet is 24 m/s². How strong is it at 2 times the distance from the middle, in m/s²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "The same flux goes through a sphere that's 4 times as large."
+    },
+    {
+      "id": "flw-planet-c-daa847d8",
+      "type": "multiple-choice",
+      "prompt": "A planet has the same density everywhere, and its pull at the surface is 4 m/s². How strong is it in a tunnel, at $`\\frac{1}{2}`$ of the radius from the middle, in m/s²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "Only $`\\frac{1}{8}`$ of the mass is left below you, but you're 2 times as close."
+    },
+    {
+      "id": "flw-planet-c-78dfc189",
+      "type": "multiple-choice",
+      "prompt": "A planet has the same density everywhere, and its pull at the surface is 30 m/s². How strong is it in a tunnel, at $`\\frac{1}{5}`$ of the radius from the middle, in m/s²?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "Only $`\\frac{1}{125}`$ of the mass is left below you, but you're 5 times as close."
+    },
+    {
+      "id": "flw-lap-t-9e3954d7",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = x^2 - 2xy + y^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`2 + 2`$"
+    },
+    {
+      "id": "flw-lap-t-3c70ce88",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = x^2 + 5xy - 6y^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "-10"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`2 + (-12)`$"
+    },
+    {
+      "id": "flw-lap-t-daa84839",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = 6x^2 + 5xy - 5y^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`12 + (-10)`$"
+    },
+    {
+      "id": "flw-lap-t-78dfc1ea",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = -3x^2 + 6xy - 4y^2`$?",
+      "shell": "answer>",
+      "accept": [
+        "-14"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`-6 + (-8)`$"
+    },
+    {
+      "id": "flw-lap-c-9e3954d7",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = x^2 - 2xy + y^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`2 + 2`$"
+    },
+    {
+      "id": "flw-lap-c-3c70ce88",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = x^2 + 5xy - 6y^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`2 + (-12)`$"
+    },
+    {
+      "id": "flw-lap-c-daa84839",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = 6x^2 + 5xy - 5y^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-120`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`12 + (-10)`$"
+    },
+    {
+      "id": "flw-lap-c-78dfc1ea",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = -3x^2 + 6xy - 4y^2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-14`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "$`f_{xx} + f_{yy}`$: $`-6 + (-8)`$"
+    },
+    {
+      "id": "flw-lap-at-t-9e395538",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = -2x^3 + 3xy^2`$ at the point $`(1, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = -12x + 6x`$"
+    },
+    {
+      "id": "flw-lap-at-t-3c70cee9",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = 2x^3 + 5xy^2`$ at the point $`(-3, -3)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-66"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = 12x + 10x`$"
+    },
+    {
+      "id": "flw-lap-at-t-daa8489a",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = -x^3 - xy^2`$ at the point $`(-1, 2)`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = -6x + (-2)x`$"
+    },
+    {
+      "id": "flw-lap-at-t-78dfc24b",
+      "type": "command",
+      "prompt": "What's the Laplacian of $`f = -2x^3 - xy^2`$ at the point $`(4, 1)`$?",
+      "shell": "answer>",
+      "accept": [
+        "-56"
+      ],
+      "match": "math",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = -12x + (-2)x`$"
+    },
+    {
+      "id": "flw-lap-at-c-9e395538",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = -2x^3 + 3xy^2`$ at the point $`(1, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = -12x + 6x`$"
+    },
+    {
+      "id": "flw-lap-at-c-3c70cee9",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = 2x^3 + 5xy^2`$ at the point $`(-3, -3)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-66`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-132`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-36`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = 12x + 10x`$"
+    },
+    {
+      "id": "flw-lap-at-c-daa8489a",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = -x^3 - xy^2`$ at the point $`(-1, 2)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = -6x + (-2)x`$"
+    },
+    {
+      "id": "flw-lap-at-c-78dfc24b",
+      "type": "multiple-choice",
+      "prompt": "What's the Laplacian of $`f = -2x^3 - xy^2`$ at the point $`(4, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-56`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-112`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "intermediate",
+      "explanation": "$`f_{xx} + f_{yy} = -12x + (-2)x`$"
+    },
+    {
+      "id": "flw-theorem-c-9e395599",
+      "type": "multiple-choice",
+      "prompt": "Which theorem turns the flux out of a closed surface into an integral over the solid inside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gauss's theorem"
+        },
+        {
+          "id": "B",
+          "text": "Green's theorem"
+        },
+        {
+          "id": "C",
+          "text": "The theorem about gradients"
+        },
+        {
+          "id": "D",
+          "text": "Stokes' theorem"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "A derivative, added up inside, gives what's on the edge."
+    },
+    {
+      "id": "flw-theorem-c-3c70cf4a",
+      "type": "multiple-choice",
+      "prompt": "Which theorem turns the way around a bent wire into a flux through the soap film in it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gauss's theorem"
+        },
+        {
+          "id": "B",
+          "text": "Stokes' theorem"
+        },
+        {
+          "id": "C",
+          "text": "Green's theorem"
+        },
+        {
+          "id": "D",
+          "text": "The theorem about gradients"
+        }
+      ],
+      "answer": "B",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "A derivative, added up inside, gives what's on the edge."
+    },
+    {
+      "id": "flw-theorem-c-daa848fb",
+      "type": "multiple-choice",
+      "prompt": "Which theorem turns the work of a field with a potential into the values at the two ends?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The theorem about gradients"
+        },
+        {
+          "id": "B",
+          "text": "Gauss's theorem"
+        },
+        {
+          "id": "C",
+          "text": "Stokes' theorem"
+        },
+        {
+          "id": "D",
+          "text": "Green's theorem"
+        }
+      ],
+      "answer": "A",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "A derivative, added up inside, gives what's on the edge."
+    },
+    {
+      "id": "flw-theorem-c-78dfc2ac",
+      "type": "multiple-choice",
+      "prompt": "Which theorem turns a sum of all the sources in a ball into what flows out of the sphere around it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Stokes' theorem"
+        },
+        {
+          "id": "B",
+          "text": "The theorem about gradients"
+        },
+        {
+          "id": "C",
+          "text": "Gauss's theorem"
+        },
+        {
+          "id": "D",
+          "text": "Green's theorem"
+        }
+      ],
+      "answer": "C",
+      "category": "Closed boxes",
+      "difficulty": "entry",
+      "explanation": "A derivative, added up inside, gives what's on the edge."
+    },
+    {
+      "id": "angle-letter-t-9e3955fa",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 4x - 7`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = x - 7`$. Add $`7`$ to both sides: $`10 = x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-t-3c70cfab",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 38`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 14"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 38`$. Add $`38`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
+    },
+    {
+      "id": "angle-letter-t-daa8495c",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 7x - 27`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 15"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 3x - 27`$. Add $`27`$ to both sides: $`45 = 3x`$. So $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-t-78dfc30d",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 4x - 7`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 21"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = x - 7`$. Add $`7`$ to both sides: $`21 = x`$. So $`x = 21`$."
+    },
+    {
+      "id": "angle-letter-c-9e3955fa",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 4x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = x - 7`$. Add $`7`$ to both sides: $`10 = x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-c-3c70cfab",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 38`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = \\frac{50}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 14`$"
         }
       ],
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 108 = 180`$. Subtract $`108`$ from both sides: $`3x = 72`$. Then divide by $`3`$: $`x = 24`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 38`$. Add $`38`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-c-daa83a34",
+      "id": "angle-letter-c-daa8495c",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 96) + (2x + 9) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 7x - 27`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 34`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 25`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 24`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 60`$"
-        }
-      ],
-      "answer": "B",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 105 = 180`$. Subtract $`105`$ from both sides: $`3x = 75`$. Then divide by $`3`$: $`x = 25`$."
-    },
-    {
-      "id": "angle-letter-c-78dfb3e5",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 13 = 4x - 4`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 9`$"
+          "text": "$`x = \\frac{189}{11}`$"
         },
         {
           "id": "B",
@@ -193095,17 +199416,44 @@
         },
         {
           "id": "C",
-          "text": "$`x = \\frac{171}{7}`$"
+          "text": "$`x = 15`$"
         },
         {
           "id": "D",
-          "text": "$`x = 18`$"
+          "text": "$`x = 33`$"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`13 = x - 4`$. Add $`4`$ to both sides: $`17 = x`$. So $`x = 17`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 3x - 27`$. Add $`27`$ to both sides: $`45 = 3x`$. So $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-c-78dfc30d",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 4x - 7`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = x - 7`$. Add $`7`$ to both sides: $`21 = x`$. So $`x = 21`$."
     }
   ],
   "runs": [

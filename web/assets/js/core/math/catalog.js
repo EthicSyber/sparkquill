@@ -1720,6 +1720,96 @@ export const TOOLS = [
     "most": 4
   },
   {
+    "name": "fluxacross",
+    "call": "fluxacross(field, curve, range)",
+    "topic": "Several variables",
+    "about": "How much of a field flows across a curve. Points instead of the curve give straight ways: fluxacross((x, y), (0, 0), (1, 2)).",
+    "example": "fluxacross((x, y), (cos(t), sin(t)), (t, 0, 2pi))",
+    "least": 3,
+    "most": 12
+  },
+  {
+    "name": "enclosed",
+    "call": "enclosed(curve, range)",
+    "topic": "Several variables",
+    "about": "The area inside of a closed curve, from its edge. Corners give the area of a polygon: enclosed((0, 0), (4, 0), (1, 3)).",
+    "example": "enclosed((3cos(t), 2sin(t)), (t, 0, 2pi))",
+    "least": 2,
+    "most": 12
+  },
+  {
+    "name": "circulation",
+    "call": "circulation(field, range, range)",
+    "topic": "Several variables",
+    "about": "The integral of a field around a region, from the curl inside: Green's theorem.",
+    "example": "circulation((-y, x), (y, 0, x), (x, 0, 2))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "outflow",
+    "call": "outflow(field, range, range, ...)",
+    "topic": "Several variables",
+    "about": "How much flows out of a region or a solid, from the divergence inside: Gauss's theorem.",
+    "example": "outflow((x, y, z), (r, 0, 2), (p, 0, pi), (t, 0, 2pi))",
+    "least": 3,
+    "most": 4
+  },
+  {
+    "name": "surfacenormal",
+    "call": "surfacenormal(surface, point)",
+    "topic": "Several variables",
+    "about": "The arrow at a right angle to a surface with two letters, and the plane that touches it.",
+    "example": "surfacenormal((r*cos(t), r*sin(t), r^2), (1, 0))",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "surfacearea",
+    "call": "surfacearea(surface, range, range)",
+    "topic": "Several variables",
+    "about": "The area of a bent surface.",
+    "example": "surfacearea((r*cos(t), r*sin(t), r^2), (r, 0, 1), (t, 0, 2pi))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "oversurface",
+    "call": "oversurface(expression, surface, range, range)",
+    "topic": "Several variables",
+    "about": "A function added up over a surface, such as the mass of a shell.",
+    "example": "oversurface(z, (cos(t), sin(t), z), (z, 0, 2), (t, 0, 2pi))",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "flux",
+    "call": "flux(field, surface, range, range)",
+    "topic": "Several variables",
+    "about": "How much of a field flows through a surface.",
+    "example": "flux((x, y, z), (x, y, 1 - x - y), (y, 0, 1 - x), (x, 0, 1))",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "stokes",
+    "call": "stokes(field, surface, range, range)",
+    "topic": "Several variables",
+    "about": "The integral along the edge of a surface, from the curl on it: Stokes' theorem.",
+    "example": "stokes((-y, x, z), (r*cos(t), r*sin(t), 1 - r^2), (r, 0, 1), (t, 0, 2pi))",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "laplacian",
+    "call": "laplacian(expression, point)",
+    "topic": "Several variables",
+    "about": "The divergence of the gradient: whether the values around are higher or lower.",
+    "example": "laplacian(x^2*y - y^3/3)",
+    "least": 1,
+    "most": 2
+  },
+  {
     "name": "det",
     "call": "det(matrix)",
     "topic": "Linear algebra",

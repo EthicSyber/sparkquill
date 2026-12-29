@@ -51,7 +51,7 @@ function attempt(work, other) {
 }
 
 /** Checks that every border only needs letters that come later. */
-function checked(ranges) {
+export function checked(ranges) {
   const names = ranges.map(([n]) => n);
   if (new Set(names).size < names.length) throw new MathSyntaxError('Every range needs a letter of its own.');
   ranges.forEach(([n, a, b], i) => {
@@ -209,7 +209,7 @@ export function integral(e, ranges) {
 }
 
 /** A warning if a border is on the wrong side. */
-function signs(ranges) {
+export function signs(ranges) {
   if (!isKnown(ZERO, ranges)) return '';
   const runs = running(ranges);
   return attempt(() => {
@@ -421,7 +421,7 @@ export function swapOrder(e, ranges) {
 // --- averages, masses and balance -----------------------------------------------
 
 /** The coordinates in the letters of the ranges, the factor, which of them there are, and a step. */
-function spaceOf(ranges) {
+export function spaceOf(ranges) {
   const names = checked(ranges).map(([n]) => n);
   if (names.every((n) => 'xyz'.includes(n))) return [{}, ONE, [...names].sort(), []];
   const found = roundOf(names);
