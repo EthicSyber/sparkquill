@@ -4283,5 +4283,131 @@ export const TOOLS = [
     "example": "dominant([[4, 1], [1, 3]])",
     "least": 1,
     "most": 1
+  },
+  {
+    "name": "between",
+    "call": "between(point, point, place)",
+    "topic": "Numerical methods",
+    "about": "The value on the straight line between two points.",
+    "example": "between([10, 50], [20, 80], 14)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "turns",
+    "call": "turns(point, ...)",
+    "topic": "Numerical methods",
+    "about": "Lagrange's way to a polynomial through points: each point gets its turn.",
+    "example": "turns([0, 1], [1, 3], [2, 2])",
+    "least": 2,
+    "most": 12
+  },
+  {
+    "name": "divided",
+    "call": "divided(point, ...)",
+    "topic": "Numerical methods",
+    "about": "Newton's way: the table of divided differences.",
+    "example": "divided([0, 1], [1, 3], [2, 2])",
+    "least": 2,
+    "most": 12
+  },
+  {
+    "name": "neville",
+    "call": "neville(place, point, ...)",
+    "topic": "Numerical methods",
+    "about": "The value of the polynomial through points at one place, step by step.",
+    "example": "neville(1.5, [0, 1], [1, 3], [2, 2])",
+    "least": 3,
+    "most": 13
+  },
+  {
+    "name": "howoff",
+    "call": "howoff(function, [places], place)",
+    "topic": "Numerical methods",
+    "about": "How far the polynomial through some points of a curve is from the curve.",
+    "example": "howoff(sin(x), [0, 1, 2, 3], 1.5)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "chebyshev",
+    "call": "chebyshev(number, from, to)",
+    "topic": "Numerical methods",
+    "about": "The best places for the points of a polynomial.",
+    "example": "chebyshev(5, -1, 1)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "howclose",
+    "call": "howclose(function, from, to, points)",
+    "topic": "Numerical methods",
+    "about": "Four curves through points of a function, and the largest error of each one.",
+    "example": "howclose(1/(1 + 25x^2), -1, 1, 11)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "hermite",
+    "call": "hermite(point, slope, point, slope)",
+    "topic": "Numerical methods",
+    "about": "The cubic through two points with two slopes.",
+    "example": "hermite([0, 0], 1, [1, 2], 0)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "spline",
+    "call": "spline(point, ...)",
+    "topic": "Numerical methods",
+    "about": "The natural cubic spline, piece by piece.",
+    "example": "spline([0, 0], [1, 2], [2, 1], [3, 3])",
+    "least": 2,
+    "most": 12
+  },
+  {
+    "name": "clamped",
+    "call": "clamped(slope, slope, point, ...)",
+    "topic": "Numerical methods",
+    "about": "A cubic spline with given slopes at its ends.",
+    "example": "clamped(0, 0, [0, 0], [1, 2], [2, 1])",
+    "least": 4,
+    "most": 14
+  },
+  {
+    "name": "splineat",
+    "call": "splineat(place, point, ...)",
+    "topic": "Numerical methods",
+    "about": "The height of the natural spline at one place.",
+    "example": "splineat(1.5, [0, 0], [1, 2], [2, 1], [3, 3])",
+    "least": 3,
+    "most": 13
+  },
+  {
+    "name": "bezier",
+    "call": "bezier(point, ...)",
+    "topic": "Numerical methods",
+    "about": "The formulas of a Bézier curve.",
+    "example": "bezier([0, 0], [1, 2], [3, 0])",
+    "least": 2,
+    "most": 6
+  },
+  {
+    "name": "bezierat",
+    "call": "bezierat(t, point, ...)",
+    "topic": "Numerical methods",
+    "about": "One point of a Bézier curve, line after line, and how to cut the curve there.",
+    "example": "bezierat(1/2, [0, 0], [1, 2], [3, 0])",
+    "least": 3,
+    "most": 7
+  },
+  {
+    "name": "leaveout",
+    "call": "leaveout(point, ...)",
+    "topic": "Numerical methods",
+    "about": "Which degree guesses best what it hasn't seen.",
+    "example": "leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])",
+    "least": 4,
+    "most": 12
   }
 ];

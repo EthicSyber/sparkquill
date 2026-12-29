@@ -15547,6 +15547,495 @@
       }
     },
     {
+      "line": "between([10, 50], [20, 80], 14)",
+      "result": {
+        "typed": "\\operatorname{between}\\left(\\left[10, 50\\right], \\left[20, 80\\right], 14\\right)",
+        "text": "62",
+        "tex": "62",
+        "steps": [
+          {
+            "say": "From 10 to 20, how far along is 14? That's 2/5 of the way."
+          },
+          {
+            "say": "Go just as far from 50 to 80."
+          }
+        ]
+      }
+    },
+    {
+      "line": "turns([0, 1], [1, 3], [2, 2])",
+      "result": {
+        "typed": "\\operatorname{turns}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 2\\right]\\right)",
+        "text": "-3x^2/2 + 7x/2 + 1",
+        "tex": "-\\frac{3x^{2}}{2} + \\frac{7x}{2} + 1",
+        "steps": [
+          {
+            "say": "Each point gets a polynomial of its own. It's 0 at all the other places, and after the division, it's 1 at its own."
+          },
+          {
+            "say": "Multiply each one by its y, and add them all up."
+          }
+        ],
+        "table": {
+          "head": [
+            "Place",
+            "0 at the others",
+            "Divide by",
+            "Times"
+          ],
+          "rows": [
+            [
+              "0",
+              "(x - 1)(x - 2)",
+              "2",
+              "1"
+            ],
+            [
+              "1",
+              "x(x - 2)",
+              "-1",
+              "3"
+            ],
+            [
+              "2",
+              "x(x - 1)",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "divided([0, 1], [1, 3], [2, 2])",
+      "result": {
+        "typed": "\\operatorname{divided}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 2\\right]\\right)",
+        "text": "-3x^2/2 + 7x/2 + 1",
+        "tex": "-\\frac{3x^{2}}{2} + \\frac{7x}{2} + 1",
+        "steps": [
+          {
+            "say": "Each number is the difference of two neighbors in the column before, divided by the distance of the places that they reach from and to."
+          },
+          {
+            "say": "The first row has the numbers for the polynomial. Each new point adds one term:",
+            "text": "1 + 2x - (3/2)*x*(x - 1)",
+            "tex": "1 + 2x - \\frac{3}{2}x \\left(x - 1\\right)"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "Step 1",
+            "Step 2"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "2",
+              "-3/2"
+            ],
+            [
+              "1",
+              "3",
+              "-1",
+              ""
+            ],
+            [
+              "2",
+              "2",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "neville(1.5, [0, 1], [1, 3], [2, 2])",
+      "result": {
+        "typed": "\\operatorname{neville}\\left(1.5, \\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 2\\right]\\right)",
+        "text": "23/8",
+        "tex": "\\frac{23}{8}",
+        "decimal": "2.875",
+        "steps": [
+          {
+            "say": "Two neighbors in a column are the values at 3/2 of two polynomials. A line between them gives the value of the one through all their points."
+          }
+        ],
+        "note": "The last point changed the value by 1.13. That's a first idea of how good it is.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "2 points",
+            "3 points"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "4",
+              "23/8"
+            ],
+            [
+              "1",
+              "3",
+              "5/2",
+              ""
+            ],
+            [
+              "2",
+              "2",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howoff(sin(x), [0, 1, 2, 3], 1.5)",
+      "result": {
+        "typed": "\\operatorname{howoff}\\left(\\sin\\left(x\\right), \\left[0, 1, 2, 3\\right], 1.5\\right)",
+        "text": "0.0215078",
+        "tex": "0.0215078",
+        "steps": [
+          {
+            "say": "The polynomial goes through 4 points of the curve. At x = 1.5, it says 0.975987231. The true value is 0.9974949866."
+          },
+          {
+            "say": "The product of the distances to the places is 0.563. The error is this product, times a derivative of order 4, divided by 4!."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "Value"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0.8414709848"
+            ],
+            [
+              "2",
+              "0.9092974268"
+            ],
+            [
+              "3",
+              "0.1411200081"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chebyshev(5, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{chebyshev}\\left(5, -1, 1\\right)",
+        "text": "(-0.9510565163, -0.5877852523, 0, 0.5877852523, 0.9510565163)",
+        "tex": "\\left(-0.9510565163, -0.5877852523, 0, 0.5877852523, 0.9510565163\\right)",
+        "steps": [
+          {
+            "say": "Cut a half circle into 5 equal arcs, and look at the middle of each one from above."
+          },
+          {
+            "say": "Then stretch it to the range from -1 to 1."
+          }
+        ],
+        "note": "They're close together at both ends, where a polynomial likes to swing.",
+        "table": {
+          "head": [
+            "Point",
+            "x"
+          ],
+          "rows": [
+            [
+              "1",
+              "-0.9510565163"
+            ],
+            [
+              "2",
+              "-0.5877852523"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "4",
+              "0.5877852523"
+            ],
+            [
+              "5",
+              "0.9510565163"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howclose(1/(1 + 25x^2), -1, 1, 11)",
+      "result": {
+        "typed": "\\operatorname{howclose}\\left(\\frac{1}{1 + 25x^{2}}, -1, 1, 11\\right)",
+        "text": "spline",
+        "tex": "\\text{spline}",
+        "steps": [
+          {
+            "say": "Take 11 points of the curve. Draw a polynomial through even points and one through points that are closer together at the edges. Then join the even points with straight lines and with a spline."
+          },
+          {
+            "say": "Compare each curve with the function at 201 places, and keep the largest error."
+          }
+        ],
+        "note": "That's the one with the smallest error here.",
+        "table": {
+          "head": [
+            "Curve",
+            "Largest error",
+            "Near x"
+          ],
+          "rows": [
+            [
+              "even points",
+              "1.92",
+              "-0.94"
+            ],
+            [
+              "points at the edges",
+              "0.109",
+              "0.16"
+            ],
+            [
+              "broken line",
+              "0.0674",
+              "-0.06"
+            ],
+            [
+              "spline",
+              "0.022",
+              "0.12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "hermite([0, 0], 1, [1, 2], 0)",
+      "result": {
+        "typed": "\\operatorname{hermite}\\left(\\left[0, 0\\right], 1, \\left[1, 2\\right], 0\\right)",
+        "text": "-3x^3 + 4x^2 + x",
+        "tex": "-3x^{3} + 4x^{2} + x",
+        "steps": [
+          {
+            "say": "The straight way from point to point has the slope 2."
+          },
+          {
+            "say": "The curve starts with the slope 1 and ends with 0. With h = 1, that gives",
+            "text": "x + 4x^2 - 3x^3",
+            "tex": "x + 4x^{2} - 3x^{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "spline([0, 0], [1, 2], [2, 1], [3, 3])",
+      "result": {
+        "typed": "\\operatorname{spline}\\left(\\left[0, 0\\right], \\left[1, 2\\right], \\left[2, 1\\right], \\left[3, 3\\right]\\right)",
+        "text": "(3x - x^3, 2x^3 - 9x^2 + 12x - 3, -x^3 + 9x^2 - 24x + 21)",
+        "tex": "\\left(3x - x^{3}, 2x^{3} - 9x^{2} + 12x - 3, -x^{3} + 9x^{2} - 24x + 21\\right)",
+        "steps": [
+          {
+            "say": "Each piece is a cubic. At every point inside, two pieces have the same slope and the same second derivative."
+          },
+          {
+            "say": "At both ends, the second derivative is 0: the curve runs out straight."
+          },
+          {
+            "say": "That's a linear system for the slopes at the points: 3, 0, 0, 3"
+          }
+        ],
+        "note": "One formula for each piece.",
+        "table": {
+          "head": [
+            "x",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "0 to 1",
+              "3x - x^3"
+            ],
+            [
+              "1 to 2",
+              "2x^3 - 9x^2 + 12x - 3"
+            ],
+            [
+              "2 to 3",
+              "-x^3 + 9x^2 - 24x + 21"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clamped(0, 0, [0, 0], [1, 2], [2, 1])",
+      "result": {
+        "typed": "\\operatorname{clamped}\\left(0, 0, \\left[0, 0\\right], \\left[1, 2\\right], \\left[2, 1\\right]\\right)",
+        "text": "(21x^2/4 - 13x^3/4, 11x^3/4 - 51x^2/4 + 18x - 6)",
+        "tex": "\\left(\\frac{21x^{2}}{4} - \\frac{13x^{3}}{4}, \\frac{11x^{3}}{4} - \\frac{51x^{2}}{4} + 18x - 6\\right)",
+        "steps": [
+          {
+            "say": "Each piece is a cubic. At every point inside, two pieces have the same slope and the same second derivative."
+          },
+          {
+            "say": "At the ends, the slopes are 0 and 0."
+          },
+          {
+            "say": "That's a linear system for the slopes at the points: 0, 3/4, 0"
+          }
+        ],
+        "note": "One formula for each piece.",
+        "table": {
+          "head": [
+            "x",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "0 to 1",
+              "21x^2/4 - 13x^3/4"
+            ],
+            [
+              "1 to 2",
+              "11x^3/4 - 51x^2/4 + 18x - 6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "splineat(1.5, [0, 0], [1, 2], [2, 1], [3, 3])",
+      "result": {
+        "typed": "\\operatorname{splineat}\\left(1.5, \\left[0, 0\\right], \\left[1, 2\\right], \\left[2, 1\\right], \\left[3, 3\\right]\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "3/2 is in the piece from 1 to 2:",
+            "text": "2x^3 - 9x^2 + 12x - 3",
+            "tex": "2x^{3} - 9x^{2} + 12x - 3"
+          },
+          {
+            "say": "Put it in."
+          }
+        ]
+      }
+    },
+    {
+      "line": "bezier([0, 0], [1, 2], [3, 0])",
+      "result": {
+        "typed": "\\operatorname{bezier}\\left(\\left[0, 0\\right], \\left[1, 2\\right], \\left[3, 0\\right]\\right)",
+        "text": "(t^2 + 2t, 4t - 4t^2)",
+        "tex": "\\left(t^{2} + 2t, 4t - 4t^{2}\\right)",
+        "steps": [
+          {
+            "say": "Each point pulls with a weight that changes from t = 0 to t = 1: (1 - t)^2, 2(1 - t)t, t^2"
+          },
+          {
+            "say": "Multiply each point by its weight, and add them up."
+          }
+        ],
+        "note": "It starts at (0, 0) and ends at (3, 0). The points in between only pull."
+      }
+    },
+    {
+      "line": "bezierat(1/2, [0, 0], [1, 2], [3, 0])",
+      "result": {
+        "typed": "\\operatorname{bezierat}\\left(\\frac{1}{2}, \\left[0, 0\\right], \\left[1, 2\\right], \\left[3, 0\\right]\\right)",
+        "text": "(5/4, 1)",
+        "tex": "\\left(\\frac{5}{4}, 1\\right)",
+        "steps": [
+          {
+            "say": "On each line from one point to the next, go 1/2 of the way. Do the same with the new points, until there's only one."
+          },
+          {
+            "say": "The curve can be cut here. The first part has the points (0, 0) (1/2, 1) (5/4, 1), and the second one (5/4, 1) (2, 1) (3, 0)."
+          }
+        ],
+        "table": {
+          "head": [
+            "Round",
+            "Points"
+          ],
+          "rows": [
+            [
+              "0",
+              "(0, 0) (1, 2) (3, 0)"
+            ],
+            [
+              "1",
+              "(1/2, 1) (2, 1)"
+            ],
+            [
+              "2",
+              "(5/4, 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])",
+      "result": {
+        "typed": "\\operatorname{leaveout}\\left(\\left[0, 1\\right], \\left[1, 2.8\\right], \\left[2, 5.1\\right], \\left[3, 7.2\\right], \\left[4, 8.9\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Hide one point, fit a polynomial to all the others, and look how far it is from the hidden one. Do that for each point, and add up the squares."
+          }
+        ],
+        "note": "A higher degree always gets closer to the points that it knows. What counts is how close it gets to the ones that it doesn't know.",
+        "table": {
+          "head": [
+            "Degree",
+            "Squares, all points known",
+            "Squares, point hidden"
+          ],
+          "rows": [
+            [
+              "0",
+              "40.9",
+              "63.91"
+            ],
+            [
+              "1",
+              "0.096",
+              "0.2804"
+            ],
+            [
+              "2",
+              "0.08457",
+              "1.423"
+            ],
+            [
+              "3",
+              "0.003571",
+              "0.5382"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "critical(x^3 + y^3 - 3x*y)",
       "result": {
         "typed": "\\operatorname{critical}\\left(x^{3} + y^{3} - 3x y\\right)",
@@ -104714,6 +105203,1268 @@
         "typed": "\\operatorname{cuts}\\left(0, 1, 0.001\\right) + 1",
         "text": "11",
         "tex": "11"
+      }
+    },
+    {
+      "line": "between([10, 50], [20, 80], 14)",
+      "result": {
+        "typed": "\\operatorname{between}\\left(\\left[10, 50\\right], \\left[20, 80\\right], 14\\right)",
+        "text": "62",
+        "tex": "62",
+        "steps": [
+          {
+            "say": "From 10 to 20, how far along is 14? That's 2/5 of the way."
+          },
+          {
+            "say": "Go just as far from 50 to 80."
+          }
+        ]
+      }
+    },
+    {
+      "line": "between([0, 1/2], [3, -1], 4)",
+      "result": {
+        "typed": "\\operatorname{between}\\left(\\left[0, \\frac{1}{2}\\right], \\left[3, -1\\right], 4\\right)",
+        "text": "-3/2",
+        "tex": "-\\frac{3}{2}",
+        "decimal": "-1.5",
+        "steps": [
+          {
+            "say": "From 0 to 3, how far along is 4? That's 4/3 of the way."
+          },
+          {
+            "say": "Go just as far from 1/2 to -1."
+          }
+        ],
+        "note": "That's outside of the two points, so it's a forecast and not a value in between."
+      }
+    },
+    {
+      "line": "between([1, 2], [1, 3], 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Two of the points have the same x, and a function has only one value there.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "turns([0, 1], [1, 3], [2, 2])",
+      "result": {
+        "typed": "\\operatorname{turns}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 2\\right]\\right)",
+        "text": "-3x^2/2 + 7x/2 + 1",
+        "tex": "-\\frac{3x^{2}}{2} + \\frac{7x}{2} + 1",
+        "steps": [
+          {
+            "say": "Each point gets a polynomial of its own. It's 0 at all the other places, and after the division, it's 1 at its own."
+          },
+          {
+            "say": "Multiply each one by its y, and add them all up."
+          }
+        ],
+        "table": {
+          "head": [
+            "Place",
+            "0 at the others",
+            "Divide by",
+            "Times"
+          ],
+          "rows": [
+            [
+              "0",
+              "(x - 1)(x - 2)",
+              "2",
+              "1"
+            ],
+            [
+              "1",
+              "x(x - 2)",
+              "-1",
+              "3"
+            ],
+            [
+              "2",
+              "x(x - 1)",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "turns([-1, 2], [1/2, 0], [0, 3])",
+      "result": {
+        "typed": "\\operatorname{turns}\\left(\\left[-1, 2\\right], \\left[\\frac{1}{2}, 0\\right], \\left[0, 3\\right]\\right)",
+        "text": "-14x^2/3 - 11x/3 + 3",
+        "tex": "-\\frac{14x^{2}}{3} - \\frac{11x}{3} + 3",
+        "steps": [
+          {
+            "say": "Each point gets a polynomial of its own. It's 0 at all the other places, and after the division, it's 1 at its own."
+          },
+          {
+            "say": "Multiply each one by its y, and add them all up."
+          }
+        ],
+        "table": {
+          "head": [
+            "Place",
+            "0 at the others",
+            "Divide by",
+            "Times"
+          ],
+          "rows": [
+            [
+              "-1",
+              "(x - 1/2)x",
+              "3/2",
+              "2"
+            ],
+            [
+              "1/2",
+              "(x + 1)x",
+              "3/4",
+              "0"
+            ],
+            [
+              "0",
+              "(x + 1)(x - 1/2)",
+              "-1/2",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "turns([1, 2, 3], [2, 3, 4])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs 2 to 12 points with two numbers each.",
+        "hint": "An example: [0, 1], [1, 3], [2, 2]."
+      }
+    },
+    {
+      "line": "divided([0, 1], [1, 3], [2, 2])",
+      "result": {
+        "typed": "\\operatorname{divided}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 2\\right]\\right)",
+        "text": "-3x^2/2 + 7x/2 + 1",
+        "tex": "-\\frac{3x^{2}}{2} + \\frac{7x}{2} + 1",
+        "steps": [
+          {
+            "say": "Each number is the difference of two neighbors in the column before, divided by the distance of the places that they reach from and to."
+          },
+          {
+            "say": "The first row has the numbers for the polynomial. Each new point adds one term:",
+            "text": "1 + 2x - (3/2)*x*(x - 1)",
+            "tex": "1 + 2x - \\frac{3}{2}x \\left(x - 1\\right)"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "Step 1",
+            "Step 2"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "2",
+              "-3/2"
+            ],
+            [
+              "1",
+              "3",
+              "-1",
+              ""
+            ],
+            [
+              "2",
+              "2",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "divided([1, 0], [2, -1], [4, 5], [5, 5])",
+      "result": {
+        "typed": "\\operatorname{divided}\\left(\\left[1, 0\\right], \\left[2, -1\\right], \\left[4, 5\\right], \\left[5, 5\\right]\\right)",
+        "text": "-7x^3/12 + 65x^2/12 - 79x/6 + 25/3",
+        "tex": "-\\frac{7x^{3}}{12} + \\frac{65x^{2}}{12} - \\frac{79x}{6} + \\frac{25}{3}",
+        "steps": [
+          {
+            "say": "Each number is the difference of two neighbors in the column before, divided by the distance of the places that they reach from and to."
+          },
+          {
+            "say": "The first row has the numbers for the polynomial. Each new point adds one term:",
+            "text": "-(x - 1) + (4/3)(x - 1)(x - 2) - (7/12)(x - 1)(x - 2)(x - 4)",
+            "tex": "-\\left(x - 1\\right) + \\frac{4}{3} \\left(x - 1\\right) \\left(x - 2\\right) - \\frac{7}{12} \\left(x - 1\\right) \\left(x - 2\\right) \\left(x - 4\\right)"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "Step 1",
+            "Step 2",
+            "Step 3"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "-1",
+              "4/3",
+              "-7/12"
+            ],
+            [
+              "2",
+              "-1",
+              "3",
+              "-1",
+              ""
+            ],
+            [
+              "4",
+              "5",
+              "0",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "5",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "divided([0, 0], [1, 0])",
+      "result": {
+        "typed": "\\operatorname{divided}\\left(\\left[0, 0\\right], \\left[1, 0\\right]\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Each number is the difference of two neighbors in the column before, divided by the distance of the places that they reach from and to."
+          },
+          {
+            "say": "The first row has the numbers for the polynomial. Each new point adds one term:",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "Step 1"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "neville(1.5, [0, 1], [1, 3], [2, 2])",
+      "result": {
+        "typed": "\\operatorname{neville}\\left(1.5, \\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 2\\right]\\right)",
+        "text": "23/8",
+        "tex": "\\frac{23}{8}",
+        "decimal": "2.875",
+        "steps": [
+          {
+            "say": "Two neighbors in a column are the values at 3/2 of two polynomials. A line between them gives the value of the one through all their points."
+          }
+        ],
+        "note": "The last point changed the value by 1.13. That's a first idea of how good it is.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "2 points",
+            "3 points"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "4",
+              "23/8"
+            ],
+            [
+              "1",
+              "3",
+              "5/2",
+              ""
+            ],
+            [
+              "2",
+              "2",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "neville(5, [0, 1], [1, 3])",
+      "result": {
+        "typed": "\\operatorname{neville}\\left(5, \\left[0, 1\\right], \\left[1, 3\\right]\\right)",
+        "text": "11",
+        "tex": "11",
+        "steps": [
+          {
+            "say": "Two neighbors in a column are the values at 5 of two polynomials. A line between them gives the value of the one through all their points."
+          }
+        ],
+        "note": "The last point changed the value by 10. That's a first idea of how good it is. But this place is outside of the points, and there, the curve can run off anywhere.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "2 points"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "11"
+            ],
+            [
+              "1",
+              "3",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "neville(pi, [0, 1], [1, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs numbers such as 2, -0.5 or 3/4.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "neville(0, [-0.184, 0.6], [0.043, 0.7], [0.312, 0.8])",
+      "result": {
+        "typed": "\\operatorname{neville}\\left(0, \\left[-0.184, 0.6\\right], \\left[0.043, 0.7\\right], \\left[0.312, 0.8\\right]\\right)",
+        "text": "12912863/18929530",
+        "tex": "\\frac{12912863}{18929530}",
+        "decimal": "0.6821544433",
+        "steps": [
+          {
+            "say": "Two neighbors in a column are the values at 0 of two polynomials. A line between them gives the value of the one through all their points."
+          }
+        ],
+        "note": "The last point changed the value by 0.0011. That's a first idea of how good it is.",
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "2 points",
+            "3 points"
+          ],
+          "rows": [
+            [
+              "-23/125",
+              "3/5",
+              "773/1135",
+              "12912863/18929530"
+            ],
+            [
+              "43/1000",
+              "7/10",
+              "184/269",
+              ""
+            ],
+            [
+              "39/125",
+              "4/5",
+              "",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howoff(sin(x), [0, 1, 2, 3], 1.5)",
+      "result": {
+        "typed": "\\operatorname{howoff}\\left(\\sin\\left(x\\right), \\left[0, 1, 2, 3\\right], 1.5\\right)",
+        "text": "0.0215078",
+        "tex": "0.0215078",
+        "steps": [
+          {
+            "say": "The polynomial goes through 4 points of the curve. At x = 1.5, it says 0.975987231. The true value is 0.9974949866."
+          },
+          {
+            "say": "The product of the distances to the places is 0.563. The error is this product, times a derivative of order 4, divided by 4!."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "Value"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0.8414709848"
+            ],
+            [
+              "2",
+              "0.9092974268"
+            ],
+            [
+              "3",
+              "0.1411200081"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howoff(x^2, [0, 1, 2], 5)",
+      "result": {
+        "typed": "\\operatorname{howoff}\\left(x^{2}, \\left[0, 1, 2\\right], 5\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The polynomial goes through 3 points of the curve. At x = 5, it says 25. The true value is 25."
+          },
+          {
+            "say": "The product of the distances to the places is 60. The error is this product, times a derivative of order 3, divided by 3!."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "Value"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howoff(e^t, [1], 2)",
+      "result": {
+        "typed": "\\operatorname{howoff}\\left(e^{t}, \\left[1\\right], 2\\right)",
+        "text": "4.67077",
+        "tex": "4.67077",
+        "steps": [
+          {
+            "say": "The polynomial goes through one point of the curve. At t = 2, it says 2.718281828. The true value is 7.389056099."
+          },
+          {
+            "say": "The product of the distances to the places is 1. The error is this product, times a derivative of order 1, divided by 1!."
+          }
+        ],
+        "table": {
+          "head": [
+            "t",
+            "Value"
+          ],
+          "rows": [
+            [
+              "1",
+              "2.718281828"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howoff(x*y, [1, 2], 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a function with one letter.",
+        "hint": "An example: 1/(1 + x^2)."
+      }
+    },
+    {
+      "line": "howoff(sin(x), [1, 1], 2)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs 1 to 20 different places.",
+        "hint": "An example: howoff(sin(x), [0, 1, 2], 1.5)."
+      }
+    },
+    {
+      "line": "chebyshev(5, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{chebyshev}\\left(5, -1, 1\\right)",
+        "text": "(-0.9510565163, -0.5877852523, 0, 0.5877852523, 0.9510565163)",
+        "tex": "\\left(-0.9510565163, -0.5877852523, 0, 0.5877852523, 0.9510565163\\right)",
+        "steps": [
+          {
+            "say": "Cut a half circle into 5 equal arcs, and look at the middle of each one from above."
+          },
+          {
+            "say": "Then stretch it to the range from -1 to 1."
+          }
+        ],
+        "note": "They're close together at both ends, where a polynomial likes to swing.",
+        "table": {
+          "head": [
+            "Point",
+            "x"
+          ],
+          "rows": [
+            [
+              "1",
+              "-0.9510565163"
+            ],
+            [
+              "2",
+              "-0.5877852523"
+            ],
+            [
+              "3",
+              "0"
+            ],
+            [
+              "4",
+              "0.5877852523"
+            ],
+            [
+              "5",
+              "0.9510565163"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chebyshev(1, 0, 4)",
+      "result": {
+        "typed": "\\operatorname{chebyshev}\\left(1, 0, 4\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Cut a half circle into 1 equal arc, and look at the middle of each one from above."
+          },
+          {
+            "say": "Then stretch it to the range from 0 to 4."
+          }
+        ],
+        "note": "They're close together at both ends, where a polynomial likes to swing.",
+        "table": {
+          "head": [
+            "Point",
+            "x"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chebyshev(4, 0, pi)",
+      "result": {
+        "typed": "\\operatorname{chebyshev}\\left(4, 0, \\pi\\right)",
+        "text": "(0.1195697507, 0.9696785969, 2.171914057, 3.022022903)",
+        "tex": "\\left(0.1195697507, 0.9696785969, 2.171914057, 3.022022903\\right)",
+        "steps": [
+          {
+            "say": "Cut a half circle into 4 equal arcs, and look at the middle of each one from above."
+          },
+          {
+            "say": "Then stretch it to the range from 0 to 3.141592654."
+          }
+        ],
+        "note": "They're close together at both ends, where a polynomial likes to swing.",
+        "table": {
+          "head": [
+            "Point",
+            "x"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.1195697507"
+            ],
+            [
+              "2",
+              "0.9696785969"
+            ],
+            [
+              "3",
+              "2.171914057"
+            ],
+            [
+              "4",
+              "3.022022903"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "chebyshev(0, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number has to be from 1 to 20.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "chebyshev(3, 2, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first end has to be smaller than the second one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "howclose(1/(1 + 25x^2), -1, 1, 11)",
+      "result": {
+        "typed": "\\operatorname{howclose}\\left(\\frac{1}{1 + 25x^{2}}, -1, 1, 11\\right)",
+        "text": "spline",
+        "tex": "\\text{spline}",
+        "steps": [
+          {
+            "say": "Take 11 points of the curve. Draw a polynomial through even points and one through points that are closer together at the edges. Then join the even points with straight lines and with a spline."
+          },
+          {
+            "say": "Compare each curve with the function at 201 places, and keep the largest error."
+          }
+        ],
+        "note": "That's the one with the smallest error here.",
+        "table": {
+          "head": [
+            "Curve",
+            "Largest error",
+            "Near x"
+          ],
+          "rows": [
+            [
+              "even points",
+              "1.92",
+              "-0.94"
+            ],
+            [
+              "points at the edges",
+              "0.109",
+              "0.16"
+            ],
+            [
+              "broken line",
+              "0.0674",
+              "-0.06"
+            ],
+            [
+              "spline",
+              "0.022",
+              "0.12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howclose(sin(x), 0, pi, 6)",
+      "result": {
+        "typed": "\\operatorname{howclose}\\left(\\sin\\left(x\\right), 0, \\pi, 6\\right)",
+        "text": "spline",
+        "tex": "\\text{spline}",
+        "steps": [
+          {
+            "say": "Take 6 points of the curve. Draw a polynomial through even points and one through points that are closer together at the edges. Then join the even points with straight lines and with a spline."
+          },
+          {
+            "say": "Compare each curve with the function at 201 places, and keep the largest error."
+          }
+        ],
+        "note": "That's the one with the smallest error here.",
+        "table": {
+          "head": [
+            "Curve",
+            "Largest error",
+            "Near x"
+          ],
+          "rows": [
+            [
+              "even points",
+              "0.00131",
+              "0.2199"
+            ],
+            [
+              "points at the edges",
+              "0.00061",
+              "1.571"
+            ],
+            [
+              "broken line",
+              "0.0489",
+              "1.571"
+            ],
+            [
+              "spline",
+              "0.000447",
+              "1.571"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howclose(x^2, 0, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{howclose}\\left(x^{2}, 0, 2, 3\\right)",
+        "text": "even points",
+        "tex": "\\text{even points}",
+        "steps": [
+          {
+            "say": "Take 3 points of the curve. Draw a polynomial through even points and one through points that are closer together at the edges. Then join the even points with straight lines and with a spline."
+          },
+          {
+            "say": "Compare each curve with the function at 201 places, and keep the largest error."
+          }
+        ],
+        "note": "That's the one with the smallest error here.",
+        "table": {
+          "head": [
+            "Curve",
+            "Largest error",
+            "Near x"
+          ],
+          "rows": [
+            [
+              "even points",
+              "0",
+              ""
+            ],
+            [
+              "points at the edges",
+              "0",
+              ""
+            ],
+            [
+              "broken line",
+              "0.25",
+              "0.5"
+            ],
+            [
+              "spline",
+              "0.0741",
+              "0.33"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "howclose(1/x, -1, 1, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "howclose(x, 0, 1, 21)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of points has to be from 2 to 20.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "hermite([0, 0], 1, [1, 2], 0)",
+      "result": {
+        "typed": "\\operatorname{hermite}\\left(\\left[0, 0\\right], 1, \\left[1, 2\\right], 0\\right)",
+        "text": "-3x^3 + 4x^2 + x",
+        "tex": "-3x^{3} + 4x^{2} + x",
+        "steps": [
+          {
+            "say": "The straight way from point to point has the slope 2."
+          },
+          {
+            "say": "The curve starts with the slope 1 and ends with 0. With h = 1, that gives",
+            "text": "x + 4x^2 - 3x^3",
+            "tex": "x + 4x^{2} - 3x^{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "hermite([1, 2], -1, [3, 2], 1/2)",
+      "result": {
+        "typed": "\\operatorname{hermite}\\left(\\left[1, 2\\right], -1, \\left[3, 2\\right], \\frac{1}{2}\\right)",
+        "text": "-x^3/8 + 9x^2/8 - 23x/8 + 31/8",
+        "tex": "-\\frac{x^{3}}{8} + \\frac{9x^{2}}{8} - \\frac{23x}{8} + \\frac{31}{8}",
+        "steps": [
+          {
+            "say": "The straight way from point to point has the slope 0."
+          },
+          {
+            "say": "The curve starts with the slope -1 and ends with 1/2. With h = 2, that gives",
+            "text": "2 - (x - 1) + (3/4)(x - 1)^2 - (1/8)(x - 1)^3",
+            "tex": "2 - \\left(x - 1\\right) + \\frac{3}{4} \\left(x - 1\\right)^{2} - \\frac{1}{8} \\left(x - 1\\right)^{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "hermite([1, 0], 1, [0, 0], 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first point has to be on the left of the second one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "spline([0, 0], [1, 2], [2, 1], [3, 3])",
+      "result": {
+        "typed": "\\operatorname{spline}\\left(\\left[0, 0\\right], \\left[1, 2\\right], \\left[2, 1\\right], \\left[3, 3\\right]\\right)",
+        "text": "(3x - x^3, 2x^3 - 9x^2 + 12x - 3, -x^3 + 9x^2 - 24x + 21)",
+        "tex": "\\left(3x - x^{3}, 2x^{3} - 9x^{2} + 12x - 3, -x^{3} + 9x^{2} - 24x + 21\\right)",
+        "steps": [
+          {
+            "say": "Each piece is a cubic. At every point inside, two pieces have the same slope and the same second derivative."
+          },
+          {
+            "say": "At both ends, the second derivative is 0: the curve runs out straight."
+          },
+          {
+            "say": "That's a linear system for the slopes at the points: 3, 0, 0, 3"
+          }
+        ],
+        "note": "One formula for each piece.",
+        "table": {
+          "head": [
+            "x",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "0 to 1",
+              "3x - x^3"
+            ],
+            [
+              "1 to 2",
+              "2x^3 - 9x^2 + 12x - 3"
+            ],
+            [
+              "2 to 3",
+              "-x^3 + 9x^2 - 24x + 21"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "spline([2, 1], [0, 0])",
+      "result": {
+        "typed": "\\operatorname{spline}\\left(\\left[2, 1\\right], \\left[0, 0\\right]\\right)",
+        "text": "x/2",
+        "tex": "\\frac{x}{2}",
+        "steps": [
+          {
+            "say": "Each piece is a cubic. At every point inside, two pieces have the same slope and the same second derivative."
+          },
+          {
+            "say": "At both ends, the second derivative is 0: the curve runs out straight."
+          },
+          {
+            "say": "That's a linear system for the slopes at the points: 1/2, 1/2"
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "0 to 2",
+              "x/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "spline([0, 0], [0.5, 1], [2, -1])",
+      "result": {
+        "typed": "\\operatorname{spline}\\left(\\left[0, 0\\right], \\left[0.5, 1\\right], \\left[2, -1\\right]\\right)",
+        "text": "(29x/12 - 5x^3/3, 5x^3/9 - 10x^2/3 + 49x/12 - 5/18)",
+        "tex": "\\left(\\frac{29x}{12} - \\frac{5x^{3}}{3}, \\frac{5x^{3}}{9} - \\frac{10x^{2}}{3} + \\frac{49x}{12} - \\frac{5}{18}\\right)",
+        "steps": [
+          {
+            "say": "Each piece is a cubic. At every point inside, two pieces have the same slope and the same second derivative."
+          },
+          {
+            "say": "At both ends, the second derivative is 0: the curve runs out straight."
+          },
+          {
+            "say": "That's a linear system for the slopes at the points: 29/12, 7/6, -31/12"
+          }
+        ],
+        "note": "One formula for each piece.",
+        "table": {
+          "head": [
+            "x",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "0 to 1/2",
+              "29x/12 - 5x^3/3"
+            ],
+            [
+              "1/2 to 2",
+              "5x^3/9 - 10x^2/3 + 49x/12 - 5/18"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clamped(0, 0, [0, 0], [1, 2], [2, 1])",
+      "result": {
+        "typed": "\\operatorname{clamped}\\left(0, 0, \\left[0, 0\\right], \\left[1, 2\\right], \\left[2, 1\\right]\\right)",
+        "text": "(21x^2/4 - 13x^3/4, 11x^3/4 - 51x^2/4 + 18x - 6)",
+        "tex": "\\left(\\frac{21x^{2}}{4} - \\frac{13x^{3}}{4}, \\frac{11x^{3}}{4} - \\frac{51x^{2}}{4} + 18x - 6\\right)",
+        "steps": [
+          {
+            "say": "Each piece is a cubic. At every point inside, two pieces have the same slope and the same second derivative."
+          },
+          {
+            "say": "At the ends, the slopes are 0 and 0."
+          },
+          {
+            "say": "That's a linear system for the slopes at the points: 0, 3/4, 0"
+          }
+        ],
+        "note": "One formula for each piece.",
+        "table": {
+          "head": [
+            "x",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "0 to 1",
+              "21x^2/4 - 13x^3/4"
+            ],
+            [
+              "1 to 2",
+              "11x^3/4 - 51x^2/4 + 18x - 6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clamped(1, a, [0, 0], [1, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs numbers such as 2, -0.5 or 3/4.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "splineat(1.5, [0, 0], [1, 2], [2, 1], [3, 3])",
+      "result": {
+        "typed": "\\operatorname{splineat}\\left(1.5, \\left[0, 0\\right], \\left[1, 2\\right], \\left[2, 1\\right], \\left[3, 3\\right]\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "3/2 is in the piece from 1 to 2:",
+            "text": "2x^3 - 9x^2 + 12x - 3",
+            "tex": "2x^{3} - 9x^{2} + 12x - 3"
+          },
+          {
+            "say": "Put it in."
+          }
+        ]
+      }
+    },
+    {
+      "line": "splineat(4, [0, 0], [1, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A spline only knows the way from 0 to 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "bezier([0, 0], [1, 2], [3, 0])",
+      "result": {
+        "typed": "\\operatorname{bezier}\\left(\\left[0, 0\\right], \\left[1, 2\\right], \\left[3, 0\\right]\\right)",
+        "text": "(t^2 + 2t, 4t - 4t^2)",
+        "tex": "\\left(t^{2} + 2t, 4t - 4t^{2}\\right)",
+        "steps": [
+          {
+            "say": "Each point pulls with a weight that changes from t = 0 to t = 1: (1 - t)^2, 2(1 - t)t, t^2"
+          },
+          {
+            "say": "Multiply each point by its weight, and add them up."
+          }
+        ],
+        "note": "It starts at (0, 0) and ends at (3, 0). The points in between only pull."
+      }
+    },
+    {
+      "line": "bezier([0, 0], [0, 1], [1, 1], [1, 0])",
+      "result": {
+        "typed": "\\operatorname{bezier}\\left(\\left[0, 0\\right], \\left[0, 1\\right], \\left[1, 1\\right], \\left[1, 0\\right]\\right)",
+        "text": "(3t^2 - 2t^3, 3t - 3t^2)",
+        "tex": "\\left(3t^{2} - 2t^{3}, 3t - 3t^{2}\\right)",
+        "steps": [
+          {
+            "say": "Each point pulls with a weight that changes from t = 0 to t = 1: (1 - t)^3, 3(1 - t)^2t, 3(1 - t)t^2, t^3"
+          },
+          {
+            "say": "Multiply each point by its weight, and add them up."
+          }
+        ],
+        "note": "It starts at (0, 0) and ends at (1, 0). The points in between only pull."
+      }
+    },
+    {
+      "line": "bezier([0, 0, 1], [1, 2, 3])",
+      "result": {
+        "typed": "\\operatorname{bezier}\\left(\\left[0, 0, 1\\right], \\left[1, 2, 3\\right]\\right)",
+        "text": "(t, 2t, 2t + 1)",
+        "tex": "\\left(t, 2t, 2t + 1\\right)",
+        "steps": [
+          {
+            "say": "Each point pulls with a weight that changes from t = 0 to t = 1: (1 - t), t"
+          },
+          {
+            "say": "Multiply each point by its weight, and add them up."
+          }
+        ],
+        "note": "It starts at (0, 0, 1) and ends at (1, 2, 3)."
+      }
+    },
+    {
+      "line": "bezier([0, 0], [1, 2, 3])",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs 2 to 6 points with two or three numbers each.",
+        "hint": "An example: bezier([0, 0], [1, 2], [3, 0])."
+      }
+    },
+    {
+      "line": "bezierat(1/2, [0, 0], [1, 2], [3, 0])",
+      "result": {
+        "typed": "\\operatorname{bezierat}\\left(\\frac{1}{2}, \\left[0, 0\\right], \\left[1, 2\\right], \\left[3, 0\\right]\\right)",
+        "text": "(5/4, 1)",
+        "tex": "\\left(\\frac{5}{4}, 1\\right)",
+        "steps": [
+          {
+            "say": "On each line from one point to the next, go 1/2 of the way. Do the same with the new points, until there's only one."
+          },
+          {
+            "say": "The curve can be cut here. The first part has the points (0, 0) (1/2, 1) (5/4, 1), and the second one (5/4, 1) (2, 1) (3, 0)."
+          }
+        ],
+        "table": {
+          "head": [
+            "Round",
+            "Points"
+          ],
+          "rows": [
+            [
+              "0",
+              "(0, 0) (1, 2) (3, 0)"
+            ],
+            [
+              "1",
+              "(1/2, 1) (2, 1)"
+            ],
+            [
+              "2",
+              "(5/4, 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bezierat(2, [0, 0], [1, 2])",
+      "result": {
+        "typed": "\\operatorname{bezierat}\\left(2, \\left[0, 0\\right], \\left[1, 2\\right]\\right)",
+        "text": "(2, 4)",
+        "tex": "\\left(2, 4\\right)",
+        "steps": [
+          {
+            "say": "On each line from one point to the next, go 2 of the way. Do the same with the new points, until there's only one."
+          },
+          {
+            "say": "The curve can be cut here. The first part has the points (0, 0) (2, 4), and the second one (2, 4) (1, 2)."
+          }
+        ],
+        "note": "The curve itself only goes from t = 0 to t = 1.",
+        "table": {
+          "head": [
+            "Round",
+            "Points"
+          ],
+          "rows": [
+            [
+              "0",
+              "(0, 0) (1, 2)"
+            ],
+            [
+              "1",
+              "(2, 4)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bezierat(t, [0, 0], [1, 1])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs numbers such as 2, -0.5 or 3/4.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])",
+      "result": {
+        "typed": "\\operatorname{leaveout}\\left(\\left[0, 1\\right], \\left[1, 2.8\\right], \\left[2, 5.1\\right], \\left[3, 7.2\\right], \\left[4, 8.9\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Hide one point, fit a polynomial to all the others, and look how far it is from the hidden one. Do that for each point, and add up the squares."
+          }
+        ],
+        "note": "A higher degree always gets closer to the points that it knows. What counts is how close it gets to the ones that it doesn't know.",
+        "table": {
+          "head": [
+            "Degree",
+            "Squares, all points known",
+            "Squares, point hidden"
+          ],
+          "rows": [
+            [
+              "0",
+              "40.9",
+              "63.91"
+            ],
+            [
+              "1",
+              "0.096",
+              "0.2804"
+            ],
+            [
+              "2",
+              "0.08457",
+              "1.423"
+            ],
+            [
+              "3",
+              "0.003571",
+              "0.5382"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "leaveout([0, 0], [1, 1], [2, 4], [3, 9], [4, 16])",
+      "result": {
+        "typed": "\\operatorname{leaveout}\\left(\\left[0, 0\\right], \\left[1, 1\\right], \\left[2, 4\\right], \\left[3, 9\\right], \\left[4, 16\\right]\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Hide one point, fit a polynomial to all the others, and look how far it is from the hidden one. Do that for each point, and add up the squares."
+          }
+        ],
+        "note": "A higher degree always gets closer to the points that it knows. What counts is how close it gets to the ones that it doesn't know.",
+        "table": {
+          "head": [
+            "Degree",
+            "Squares, all points known",
+            "Squares, point hidden"
+          ],
+          "rows": [
+            [
+              "0",
+              "174",
+              "271.9"
+            ],
+            [
+              "1",
+              "14",
+              "60.33"
+            ],
+            [
+              "2",
+              "0",
+              "0"
+            ],
+            [
+              "3",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "leaveout([0, 0], [1, 1], [2, 2])",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "leaveout got 3 values.",
+        "hint": "Write leaveout(point, ...), for example leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])."
       }
     }
   ],

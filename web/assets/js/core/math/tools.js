@@ -10,6 +10,7 @@
 import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError } from '../errors.js';
 import * as al from './algebra.js';
 import * as bs from './bases.js';
+import * as be from './bends.js';
 import * as ca from './calculus.js';
 import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
@@ -1622,6 +1623,11 @@ function fixedPointTool(e, start, ...times) {
   return explained(gu.fixedPoint(expression(isEquation ? e.right : e), expression(start), ...times.map((n) => small(n))));
 }
 
+const onPoints =
+  (work) =>
+  (...points) =>
+    explained(work(points));
+
 function bundle(v) {
   if (isList(v)) return v;
   throw new MathShapeError('This needs several equations in brackets.', {
@@ -2578,6 +2584,20 @@ const RUN = {
   jacobi: rowByRow(gu.jacobi),
   seidel: rowByRow(gu.seidel),
   dominant: (m) => explained(gu.dominant(mx.check(m))),
+  between: (p, q, x) => explained(be.between(p, q, x)),
+  turns: onPoints(be.turns),
+  divided: onPoints(be.divided),
+  neville: (x, ...ps) => explained(be.neville(x, ps)),
+  howoff: (e, xs, x) => explained(be.howOff(expression(e), numbers([xs]), expression(x))),
+  chebyshev: (n, a, b) => explained(be.chebyshev(small(n), expression(a), expression(b))),
+  howclose: (e, a, b, n) => explained(be.howClose(expression(e), expression(a), expression(b), small(n))),
+  hermite: (...vs) => explained(be.hermite(...vs)),
+  spline: onPoints(be.spline),
+  clamped: (a, b, ...ps) => explained(be.spline(ps, a, b)),
+  splineat: (x, ...ps) => explained(be.splineAt(x, ps)),
+  bezier: onPoints(be.bezier),
+  bezierat: (t, ...ps) => explained(be.bezierAt(t, ps)),
+  leaveout: onPoints(be.leaveOut),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),

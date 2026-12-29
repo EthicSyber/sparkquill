@@ -126,6 +126,11 @@ export const TOPICS = Object.freeze([
     about:
       'Brackets and bisection, tangents and secants, the order of a method, fixed points, polynomials without a zero, pivots, and systems solved round by round.',
   },
+  {
+    id: 'curves-through-points',
+    title: 'Endless curves through points',
+    about: 'Lines between two points, polynomials through many and their errors, broken lines, splines, Bézier curves, and the right degree for noisy data.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

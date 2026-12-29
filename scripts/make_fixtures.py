@@ -1413,6 +1413,14 @@ pace([1, 0.1, 0.02], 0) | deflate(sin(x), 1) | deflate(x^2 - a, 1) | newtonsyste
 jacobi([[1, 9], [9, 1]], [1, 2], 30) | seidel([[4, 1], [1, 3]], [9, 5], 30) | jacobi([[4, a], [1, 3]], [9, 5]) | dominant([[1, 2, 3]]) | signchanges(x^2 - 4, 2, 1) | signchanges(x^2 - 4, 0, 4, 101)
 signchanges(x^2 - 4, 0, 4, 4) | cuts(2, 1, 1) | secant(x^2, 1, 1) | secant(ln(x), 3, 4) | safenewton(x^21 - 2, 0, 40, 30) | falseposition(x - 1, 1, 2) | safenewton(x^3, -1, 2, 5)
 newton(x^2 = 2, 1) | cuts(0, 1, 0.001) + 1
+between([10, 50], [20, 80], 14) | between([0, 1/2], [3, -1], 4) | between([1, 2], [1, 3], 1) | turns([0, 1], [1, 3], [2, 2]) | turns([-1, 2], [1/2, 0], [0, 3]) | turns([1, 2, 3], [2, 3, 4])
+divided([0, 1], [1, 3], [2, 2]) | divided([1, 0], [2, -1], [4, 5], [5, 5]) | divided([0, 0], [1, 0]) | neville(1.5, [0, 1], [1, 3], [2, 2]) | neville(5, [0, 1], [1, 3]) | neville(pi, [0, 1], [1, 2])
+neville(0, [-0.184, 0.6], [0.043, 0.7], [0.312, 0.8]) | howoff(sin(x), [0, 1, 2, 3], 1.5) | howoff(x^2, [0, 1, 2], 5) | howoff(e^t, [1], 2) | howoff(x*y, [1, 2], 2) | howoff(sin(x), [1, 1], 2)
+chebyshev(5, -1, 1) | chebyshev(1, 0, 4) | chebyshev(4, 0, pi) | chebyshev(0, 0, 1) | chebyshev(3, 2, 1) | howclose(1/(1 + 25x^2), -1, 1, 11)
+howclose(sin(x), 0, pi, 6) | howclose(x^2, 0, 2, 3) | howclose(1/x, -1, 1, 3) | howclose(x, 0, 1, 21) | hermite([0, 0], 1, [1, 2], 0) | hermite([1, 2], -1, [3, 2], 1/2)
+hermite([1, 0], 1, [0, 0], 1) | spline([0, 0], [1, 2], [2, 1], [3, 3]) | spline([2, 1], [0, 0]) | spline([0, 0], [0.5, 1], [2, -1]) | clamped(0, 0, [0, 0], [1, 2], [2, 1]) | clamped(1, a, [0, 0], [1, 2])
+splineat(1.5, [0, 0], [1, 2], [2, 1], [3, 3]) | splineat(4, [0, 0], [1, 2]) | bezier([0, 0], [1, 2], [3, 0]) | bezier([0, 0], [0, 1], [1, 1], [1, 0]) | bezier([0, 0, 1], [1, 2, 3]) | bezier([0, 0], [1, 2, 3])
+bezierat(1/2, [0, 0], [1, 2], [3, 0]) | bezierat(2, [0, 0], [1, 2]) | bezierat(t, [0, 0], [1, 1]) | leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9]) | leaveout([0, 0], [1, 1], [2, 4], [3, 9], [4, 16]) | leaveout([0, 0], [1, 1], [2, 2])
 """
 
 #: (typed, right, form, tolerance)

@@ -17959,6 +17959,447 @@ function slvFlat(rng) {
   return decimalIs(ask, e, places, wrong, f(`\\frac{${height}}{${m}}`));
 }
 
+const spotAt = (x, y) => f(`(${x}, ${y})`);
+/** The factor that's 0 at x. */
+const zeroAt = (x) => (x === 0 ? 'x' : `(x ${nextNumber(-x)})`);
+const bottomUp = (top, bottom) => (bottom < 0 ? [-top, -bottom] : [top, bottom]);
+const timesAll = (vs) => vs.reduce((a, b) => a * b, 1);
+
+function crvValue(rng) {
+  const [a, w, u, d] = [rng.int(-5, 5), rng.int(2, 6), rng.int(-9, 9), nonzero(rng, -9, 9)];
+  const k = rng.int(1, w - 1);
+  const ask = `A line goes through ${spotAt(a, u)} and ${spotAt(a + w, u + d)}. What's its value at ${a + k}?`;
+  const wrong = [[u * w - k * d, w], [(u + d) * w - k * d, w], [2 * u + d, 2], [u * w + (k + 1) * d, w]]; // prettier-ignore
+  return volIs(ask, [u * w + k * d, w], wrong, f(`${u} + ${over(k, w)} ${DOT} ${inBrackets(d)}`));
+}
+
+function crvPart(rng) {
+  const [a, w] = [rng.int(1, 40), rng.pick([4, 5, 8, 10, 20])];
+  const k = rng.int(1, w - 1);
+  const ask = `How much of the way from ${a} to ${a + w} is behind you at ${a + k}?`;
+  return volIs(ask, [k, w], [[w - k, w], [k, w + 1], [a + k, a + w], [k, w - k]], f(`\\frac{${a + k} - ${a}}{${a + w} - ${a}}`)); // prettier-ignore
+}
+
+function crvBack(rng) {
+  const [a, w, u, d, up] = [rng.int(0, 9), rng.int(2, 6), rng.int(-9, 9), rng.int(2, 9), rng.pick([1, -1])];
+  const j = rng.int(1, d - 1);
+  const ask = `A line goes through ${spotAt(a, u)} and ${spotAt(a + w, u + up * d)}. At which place is its value ${u + up * j}?`;
+  const wrong = [[(a + w) * d - w * j, d], [2 * a + w, 2], [a * d + w * (j + 1), d], [a * w + d * j, w]]; // prettier-ignore
+  return volIs(ask, [a * d + w * j, d], wrong, `That's ${f(over(j, d))} of the way. ${f(`${a} + ${over(j, d)} ${DOT} ${w}`)}`);
+}
+
+function crvMix(rng) {
+  const [u, d, k] = [rng.int(10, 20), nonzero(rng, -9, 9), rng.int(1, 9)];
+  const v = u + d;
+  const ask = `What's ${f(`(1 - t) ${DOT} ${u} + t ${DOT} ${v}`)} for ${f(`t = 0.${k}`)}?`;
+  const wrong = [[10 * v - k * d, 1], [5 * (u + v), 1], [10 * u + k * v, 1], [10 * u - k * d, 1]]; // prettier-ignore
+  return decimalIs(ask, 10 * u + k * d, 1, wrong, f(`${u} + 0.${k} ${DOT} ${inBrackets(d)}`));
+}
+
+function threePlaces(rng) {
+  const a = rng.int(-2, 3);
+  const b = a + rng.int(1, 3);
+  return [a, b, b + rng.int(1, 3)];
+}
+
+function crvBlock(rng) {
+  const [places, i] = [threePlaces(rng), rng.int(0, 2)];
+  const said = places.join(', ');
+  const [p] = places.splice(i, 1);
+  const [q, r] = places;
+  const right = (p - q) * (p - r);
+  const ask = `The places are ${said}. Lagrange's block for the place ${p} is ${f(zeroAt(q) + zeroAt(r))}, divided by a number. Which number?`;
+  const wrong = [[-right, 1], [2 * p - q - r, 1], [q * r, 1], [right + 1, 1], [right - 1, 1]]; // prettier-ignore
+  return volIs(ask, [right, 1], wrong, `That's what the product is worth at ${p}: ${f(`${inBrackets(p - q)} ${DOT} ${inBrackets(p - r)}`)}`);
+}
+
+function crvBlockAt(rng) {
+  const [places, i] = [threePlaces(rng), rng.int(0, 2)];
+  const x = places[2] + rng.int(1, 3);
+  const said = places.join(', ');
+  const [p] = places.splice(i, 1);
+  const [q, r] = places;
+  const [top, bottom] = [(x - q) * (x - r), (p - q) * (p - r)];
+  const ask = `The places are ${said}. What's Lagrange's block for the place ${p} worth at ${x}?`;
+  const wrong = [bottomUp(-top, bottom), [top, 1], bottomUp(top, bottom + bottom), bottomUp(bottom, top), [1, 1]];
+  return volIs(ask, bottomUp(top, bottom), wrong, f(`\\frac{${x - q} ${DOT} ${x - r}}{${inBrackets(p - q)} ${DOT} ${inBrackets(p - r)}}`));
+}
+
+function crvDivided(rng) {
+  const [a, w, u, d] = [rng.int(-4, 5), rng.int(2, 6), rng.int(-9, 9), nonzero(rng, -12, 12)];
+  const ask = `What's the divided difference of the points ${spotAt(a, u)} and ${spotAt(a + w, u + d)}?`;
+  const wrong = [[-d, w], bottomUp(w, d), [d, 1], [2 * u + d, w], [d, w + 1]]; // prettier-ignore
+  return volIs(ask, [d, w], wrong, f(`\\frac{${u + d} - ${inBrackets(u)}}{${a + w} - ${inBrackets(a)}}`));
+}
+
+function crvSecondStep(rng) {
+  const [a, p, q, s, d] = [rng.int(-3, 4), rng.int(1, 3), rng.int(1, 3), rng.int(-9, 9), nonzero(rng, -9, 9)];
+  const end = a + p + q;
+  const ask = `A table of divided differences has the places ${a}, ${a + p} and ${end}. The first step has the numbers ${s} and ${s + d}. Which number is in the second step?`;
+  const why = `${f(`\\frac{${s + d} - ${inBrackets(s)}}{${end} - ${inBrackets(a)}}`)}. Divide by the distance of the outer places.`;
+  return volIs(ask, [d, p + q], [[-d, p + q], [d, q], [d, p], [d, 3], [2 * s + d, p + q]], why); // prettier-ignore
+}
+
+function crvNewton(rng) {
+  const [a, w, c, d, k] = [rng.int(-2, 3), rng.int(1, 3), rng.int(-6, 9), nonzero(rng, -5, 5), nonzero(rng, -4, 4)];
+  const b = a + w;
+  const x = b + rng.int(1, 3);
+  const term = (n, factors) => `${n < 0 ? '-' : '+'} ${inFront(abs(n))}${factors}`;
+  const text = `${c} ${term(d, zeroAt(a))} ${term(k, zeroAt(a) + zeroAt(b))}`;
+  const [one, two] = [d * (x - a), k * (x - a) * (x - b)];
+  const wrong = [[c + one, 1], [c + one - two, 1], [c + one + k * (x - a), 1], [c - one + two, 1], [c + one + two + 1, 1]]; // prettier-ignore
+  return volIs(`${f(`p(x) = ${text}`)}. What's ${f(`p(${x})`)}?`, [c + one + two, 1], wrong, f(`${c} ${nextNumber(one)} ${nextNumber(two)}`));
+}
+
+function crvDegree(rng) {
+  const n = rng.int(3, 40);
+  return restIs(
+    `${n} points have different places. Which degree is always enough for a polynomial through all of them?`,
+    n - 1,
+    [n, n + 1, n - 2, 2 * n],
+    'One less than the number of points',
+  );
+}
+
+function crvNeville(rng) {
+  const [a, w, s, d] = [rng.int(-3, 5), rng.int(3, 7), rng.int(-9, 12), nonzero(rng, -9, 9)];
+  const k = rng.int(1, w - 1);
+  const ask = `You're at the place ${a + k}. One line starts at ${a} and says ${s} here. Another line ends at ${a + w} and says ${s + d} here. What does Neville's mix of the two say?`;
+  const wrong = [[(s + d) * w - k * d, w], [2 * s + d, 2], [s * w - k * d, w], [2 * s + d, 1]]; // prettier-ignore
+  return volIs(ask, [s * w + k * d, w], wrong, f(`${s} + ${over(k, w)} ${DOT} ${inBrackets(d)}`));
+}
+
+function crvParabola(rng) {
+  const [u, v, third, side] = [rng.int(-5, 9), rng.int(-5, 9), rng.int(-5, 9), rng.int(0, 1)];
+  const w = third + (2 * v - u === third ? 1 : 0);
+  const [x, right] = side ? [3, u - 3 * v + 3 * w] : [-1, 3 * u - 3 * v + w];
+  const line = side ? 2 * w - v : 2 * u - v;
+  const ask = `A parabola goes through ${spotAt(0, u)}, ${spotAt(1, v)} and ${spotAt(2, w)}. What's its value at ${x}?`;
+  const why = `The steps from place to place are ${f(String(v - u))} and ${f(String(w - v))}. They change by ${f(String(w - 2 * v + u))} each time.`;
+  return volIs(ask, [right, 1], [[line, 1], [2 * line - right, 1], [side ? w : u, 1], [right + 1, 1], [right - 1, 1]], why); // prettier-ignore
+}
+
+function crvProduct(rng) {
+  const [n, part, a] = [rng.int(2, 4), rng.int(0, 2), rng.int(0, 6)];
+  const j = Math.min(part, n - 2);
+  const halves = upTo(n, (i) => abs(2 * j + 1 - 2 * i));
+  const top = timesAll(halves);
+  const ask = `The places are ${upTo(n - 1, (i) => a + i).join(', ')} and ${a + n - 1}. How large is the product of the distances at ${a + j}.5? Leave the sign out.`;
+  const wrong = [[top, 2 ** (n - 1)], [top, 2], [top + 2, 2 ** n], [n, 2], [top, 2 ** (n + 1)]]; // prettier-ignore
+  return volIs(ask, [top, 2 ** n], wrong, f(halves.map((h) => decimal(5 * h, 1)).join(` ${DOT} `)));
+}
+
+function crvLimit(rng) {
+  const [n, p, m] = [rng.int(2, 4), rng.int(1, 9), rng.int(1, 6)];
+  const [big, name] = [[2, 6, 24][n - 2], ['second', 'third', 'fourth'][n - 2]];
+  const ask = `A polynomial goes through ${n} points of a function. At your place, the product of the distances is 0.${p}, and the ${name} derivative is at most ${m} in size. What's the limit for the error?`;
+  const wrong = [[p * m, 10], [p * m, 10 * n * big], [p * m, 10 * n], [p * m, 10 * (n + 1)]]; // prettier-ignore
+  return volIs(ask, [p * m, 10 * big], wrong, f(`\\frac{0.${p} ${DOT} ${m}}{${n}!}`));
+}
+
+function crvTable(rng) {
+  const [k, m] = [rng.int(1, 9), rng.int(1, 6)];
+  const top = k * k * m;
+  const ask = `A table has the step 0.${k}, and the second derivative of its function is at most ${m} in size. What's the limit for the error of a line between two neighbors?`;
+  return volIs(ask, [top, 800], [[top, 400], [top, 200], [k * m, 80], [top, 100]], f(`\\frac{0.${k}^2}{8} ${DOT} ${m}`)); // prettier-ignore
+}
+
+function crvStep(rng) {
+  const [k, m] = [rng.int(1, 9), rng.int(1, 8)];
+  const room = decimal(k * k * m * 125, 5);
+  const ask = `The second derivative is at most ${m} in size. You use lines between the points of a table and allow an error of ${room}. What's the largest step?`;
+  return decimalIs(ask, k, 1, [[k * k, 2], [2 * k, 1], [k, 2], [5 * k, 2]], f(`\\frac{h^2}{8} ${DOT} ${m} = ${room}`)); // prettier-ignore
+}
+
+function crvEdge(rng) {
+  const [n, m, s] = [rng.int(2, 3), rng.int(1, 9), rng.int(1, 6)];
+  const root = (size, k) => `${size}\\sqrt{${k}}`;
+  const ask = `You stretch the ${['two', 'three'][n - 2]} Chebyshev places to the range from ${m - 2 * s} to ${m + 2 * s}. What's the largest one?`;
+  const why = `The middle is ${m}, and half of the length is ${2 * s}. ${f(`${m} + ${2 * s} ${DOT} \\frac{\\sqrt{${n}}}{2}`)}`;
+  const wrong = [`${m} + ${root(inFront(s), 5 - n)}`, `${m} + ${root(2 * s, n)}`, `${m} - ${root(inFront(s), n)}`, String(m + 2 * s)];
+  return formulaIs(ask, `${m} + ${root(inFront(s), n)}`, wrong, why, `${m} + ${s}*sqrt(${n})`);
+}
+
+function crvSmallest(rng) {
+  const n = rng.int(3, 11);
+  const ask = `You take the ${n} Chebyshev places between ${f('-1')} and ${f('1')}. What's the largest size of the product of the distances?`;
+  return volIs(ask, [1, 2 ** (n - 1)], [[1, 2 ** n], [1, 2 ** (n - 2)], [1, n], [1, 2 * n]], f(over(1, `2^{${n} - 1}`))); // prettier-ignore
+}
+
+function crvOutside(rng) {
+  const n = rng.int(3, 4);
+  const x = n + rng.int(0, 4);
+  const gaps = upTo(n, (i) => x - i);
+  const right = timesAll(gaps);
+  const ask = `The places are ${upTo(n - 1, (i) => i).join(', ')} and ${n - 1}. How large is the product of the distances at ${x}?`;
+  return restIs(ask, right, [x ** n, div(right, x), right * (x + 1), n * x], f(gaps.join(` ${DOT} `)));
+}
+
+function crvForecast(rng) {
+  const things = [['A plant is', 'cm tall'], ['A pile of snow is', 'cm high'], ['A lake is', 'cm deeper than usual'], ['A shelf is', 'books full']]; // prettier-ignore
+  const [what, unit] = rng.pick(things);
+  const [u, d, n] = [rng.int(3, 30), rng.int(2, 9), rng.int(8, 40)];
+  const ask = `${what} ${u} ${unit} in week 1 and ${u + d} in week 2. What does the line through these two points say for week ${n}?`;
+  return restIs(
+    ask,
+    u + (n - 1) * d,
+    [u + n * d, n * (u + d), u + (n - 2) * d, n * d],
+    `${f(`${u} + ${n - 1} ${DOT} ${d}`)}. That's far outside of the points, so don't trust it.`,
+  );
+}
+
+function crvBeyond(rng) {
+  const [a, n, h] = [rng.int(0, 5), rng.int(3, 5), rng.int(1, 3)];
+  const end = a + (n - 1) * h;
+  const inside = [a * 10 + rng.int(1, 9), a * 10 + 10 * h + rng.int(1, 9), end * 10 - rng.int(1, 9)];
+  const right = decimal(end * 10 + rng.int(1, 9), 1);
+  const prompt = `You know a curve at the places ${upTo(n - 1, (i) => a + i * h).join(', ')} and ${end}. For which of these places do you need extrapolation?`;
+  const wrong = without(
+    inside.map((v) => decimal(v, 1)),
+    right,
+  );
+  return {
+    prompt,
+    right,
+    wrong,
+    more: upTo(4, (k) => decimal(a * 10 + 10 * h - 5 + k, 1)),
+    why: `It's beyond the last point, ${end}. All others are between known places.`,
+  };
+}
+
+function crvDots(rng) {
+  const [widths, ys, i] = [upTo(3, () => rng.int(2, 4)), upTo(4, () => rng.int(-6, 9)), rng.int(0, 2)];
+  const xs = upTo(4, (k) => widths.slice(0, k).reduce((p, q) => p + q, 0));
+  if (ys[i + 1] === ys[i]) ys[i + 1] += 1;
+  const [w, k] = [widths[i], rng.int(1, widths[i] - 1)];
+  const [u, d] = [ys[i], ys[i + 1] - ys[i]];
+  const spots = xs.map((x, n) => spotAt(x, ys[n]));
+  const ask = `The points ${spots.slice(0, 3).join(', ')} and ${spots[3]} are joined by lines. What's the value at ${xs[i] + k}?`;
+  const wrong = [[(u + d) * w - k * d, w], [u, 1], [u + d, 1], [u * w - k * d, w], [ys.reduce((p, q) => p + q, 0), 4]]; // prettier-ignore
+  return volIs(ask, [u * w + k * d, w], wrong, `It's on the piece from ${xs[i]} to ${xs[i + 1]}: ${f(`${u} + ${over(k, w)} ${DOT} ${inBrackets(d)}`)}`);
+}
+
+function crvFiner(rng) {
+  const [e, m] = [rng.int(1, 9), rng.pick([2, 3, 4, 5, 10])];
+  const ask = `The largest error of a broken line is ${decimal(e * m * m, 4)}. You make the pieces ${m} times as short. About how large is the error then?`;
+  return decimalIs(ask, e, 4, [[e * m, 4], [e * m * m, 4], [e, 3], [2 * e, 4]], `It gets ${f(`${m}^2 = ${m * m}`)} times smaller.`); // prettier-ignore
+}
+
+function crvMany(rng) {
+  const m = rng.int(2, 30);
+  const ask = `You want the error of a broken line to be ${m * m} times smaller. How many times as many pieces do you need?`;
+  return restIs(ask, m, [m * m, 2 * m, div(m * m, 2), m + 1], f(`${m}^2 = ${m * m}`));
+}
+
+function crvFind(rng) {
+  const size = rng.int(3, 95) * rng.pick([10, 100, 1000]);
+  let n = 0;
+  while (2 ** n < size) n += 1;
+  const ask = `A broken line has ${size} pieces. A program looks at the middle place and throws half of the pieces away, again and again. How many looks does it need at most to find the right piece?`;
+  return restIs(ask, n, [n - 1, n + 1, div(size, 2), 2 * n], `${f(`2^{${n}} = ${2 ** n}`)} is the first power of 2 that's at least ${size}.`);
+}
+
+function crvSoft(rng) {
+  const m = rng.pick([3, 4, 5, 6, 8, 10]);
+  const k = rng.int(1, m - 1);
+  const [top, cube] = [3 * k * k * m - 2 * k ** 3, m ** 3];
+  const ask = `Something moves gently from 0 to 1 along ${f('s(t) = 3t^2 - 2t^3')}. Where is it at ${f(`t = ${frac(k, m)}`)}?`;
+  const wrong = [[cube - top, cube], [k * k, m * m], [k ** 3, cube], [3 * k * k, m * m], [k, m]]; // prettier-ignore
+  return volIs(ask, [top, cube], wrong, f(`3 ${DOT} ${frac(k * k, m * m)} - 2 ${DOT} ${frac(k ** 3, cube)}`));
+}
+
+function crvSlope(rng) {
+  const [a, p, q, u, v, last] = [rng.int(-3, 4), rng.int(1, 3), rng.int(1, 3), rng.int(-6, 9), rng.int(-6, 9), rng.int(-6, 9)];
+  const [w, end] = [last + (last === u ? 1 : 0), a + p + q];
+  const ask = `Guess the slope of a smooth curve at ${spotAt(a + p, v)} from its neighbors ${spotAt(a, u)} and ${spotAt(end, w)}.`;
+  const why = `From neighbor to neighbor: ${f(`\\frac{${w} - ${inBrackets(u)}}{${end} - ${inBrackets(a)}}`)}`;
+  return volIs(ask, [w - u, p + q], [[v - u, p], [w - v, q], [u - w, p + q], [w - u, 1], [w - u, 2]], why); // prettier-ignore
+}
+
+function crvHermite(rng) {
+  const [d, m, w, cube] = [rng.int(-4, 5), rng.int(-4, 5), rng.int(-4, 5), rng.int(0, 1)];
+  const [three, two] = [m + w - 2 * d, 3 * d - 2 * m - w];
+  const [right, other] = cube ? [three, two] : [two, three];
+  const ask = `A cubic goes from ${spotAt(0, 0)} to ${spotAt(1, d)}. Its slope is ${m} at the start and ${w} at the end. Which number stands in front of ${f(cube ? 'x^3' : 'x^2')}?`;
+  const why = f(cube ? `${m} ${nextNumber(w)} - 2 ${DOT} ${inBrackets(d)}` : `3 ${DOT} ${inBrackets(d)} - 2 ${DOT} ${inBrackets(m)} - ${inBrackets(w)}`);
+  return volIs(ask, [right, 1], [[other, 1], [-right, 1], [right + 1, 1], [right - 1, 1], [right + 2, 1]], why); // prettier-ignore
+}
+
+function crvUnknown(rng) {
+  const n = rng.int(3, 40);
+  const ask = `A cubic spline goes through ${n} points. How many numbers do the formulas of all its pieces have together?`;
+  return restIs(ask, 4 * (n - 1), [4 * n, 3 * (n - 1), n - 1, 4 * (n + 1)], `${n - 1} pieces with 4 numbers each`);
+}
+
+const aPiece = (rng) => [nonzero(rng, -3, 3), rng.int(-4, 4), rng.int(-5, 5), rng.int(-5, 5), rng.int(1, 2)];
+
+function crvSeam(rng) {
+  const [a, b, c, d, x] = aPiece(rng);
+  const [right, bend, value] = [3 * a * x * x + 2 * b * x + c, 6 * a * x + 2 * b, a * x ** 3 + b * x * x + c * x + d];
+  const ask = `A spline has the piece ${f(poly([a, b, c, d]))} from 0 to ${x}. With which slope must the next piece start?`;
+  const wrong = [[bend, 1], [value, 1], [right - c, 1], [-right, 1], [right + 1, 1], [right - 1, 1]]; // prettier-ignore
+  return volIs(ask, [right, 1], wrong, `The slope is ${f(poly([3 * a, 2 * b, c]))}. Put in ${x}.`);
+}
+
+function crvBend(rng) {
+  const [a, b, c, d, x] = aPiece(rng);
+  const [right, slope] = [6 * a * x + 2 * b, 3 * a * x * x + 2 * b * x + c];
+  const ask = `A spline has the piece ${f(poly([a, b, c, d]))} from 0 to ${x}. Which second derivative must the next piece have at ${x}?`;
+  const wrong = [[slope, 1], [3 * a * x + 2 * b, 1], [6 * a * x + b, 1], [-right, 1], [right + 1, 1], [right - 1, 1]]; // prettier-ignore
+  return volIs(ask, [right, 1], wrong, `The second derivative is ${f(poly([6 * a, 2 * b]))}. Put in ${x}.`);
+}
+
+function crvRightSide(rng) {
+  const [x, u, v, w] = [rng.int(0, 6), rng.int(-6, 9), rng.int(-6, 9), rng.int(-6, 9)];
+  const right = 3 * (w - u);
+  const ask = `A spline goes through ${spotAt(x, u)}, ${spotAt(x + 1, v)} and ${spotAt(x + 2, w)}, among other points. The equation for its slopes there starts with ${f(`m_${x} + 4m_${x + 1} + m_${x + 2}`)}. What's on the right side?`;
+  const wrong = [[w - u, 1], [3 * (w - 2 * v + u), 1], [-right, 1], [3 * (w - v), 1], [right + 3, 1], [right - 3, 1]]; // prettier-ignore
+  return volIs(ask, [right, 1], wrong, f(`3 ${DOT} (${v - u} ${nextNumber(w - v)})`));
+}
+
+function crvClamped(rng) {
+  const [u, v, w, m, n] = [rng.int(-4, 6), rng.int(-4, 6), rng.int(-4, 6), rng.int(-3, 4), rng.int(-3, 4)];
+  const top = 3 * (w - u) - m - n;
+  const ask = `A spline goes through ${spotAt(0, u)}, ${spotAt(1, v)} and ${spotAt(2, w)}. Its slope is ${m} at the start and ${n} at the end. What's its slope in the middle?`;
+  const wrong = [[w - u, 2], [3 * (w - u), 4], [top, 2], [3 * (w - u) + m + n, 4], [m + n, 2], [-1, 1]]; // prettier-ignore
+  return volIs(ask, [top, 4], wrong, f(`${m} + 4m_1 ${nextNumber(n)} = 3 ${DOT} (${v - u} ${nextNumber(w - v)})`));
+}
+
+function crvHill(rng) {
+  const [x, y, size, up] = [rng.int(-5, 6), rng.int(-5, 6), rng.int(1, 12), rng.pick([1, -1])];
+  const h = up * size;
+  const ask = `A natural spline goes through ${spotAt(x, y)}, ${spotAt(x + 1, y + h)} and ${spotAt(x + 2, y)}. What's its slope at the start?`;
+  return volIs(ask, [3 * h, 2], [[h, 1], [3 * h, 1], [2 * h, 1], [-3 * h, 2], [h, 2]], `In the middle, the slope is 0. So ${f(`2m_0 + 0 = 3 ${DOT} ${inBrackets(h)}`)}.`); // prettier-ignore
+}
+
+function crvHalf(rng) {
+  const [xs, ys] = [upTo(3, () => rng.int(-3, 9)), upTo(3, () => rng.int(-6, 9))];
+  const [p, q, r] = ys;
+  const spots = xs.map((x, k) => spotAt(x, ys[k]));
+  const ask = `A Bézier curve has the points ${spots[0]}, ${spots[1]} and ${spots[2]}. What's its height at ${f('t = \\frac{1}{2}')}?`;
+  const wrong = [[q, 1], [p + q + r, 3], [p + r, 2], [p + q, 2], [p + 2 * q + r, 2], [-1, 1]]; // prettier-ignore
+  return volIs(
+    ask,
+    [p + 2 * q + r, 4],
+    wrong,
+    f(`\\frac{1}{4} ${DOT} ${inBrackets(p)} + \\frac{1}{2} ${DOT} ${inBrackets(q)} + \\frac{1}{4} ${DOT} ${inBrackets(r)}`),
+  );
+}
+
+function crvFour(rng) {
+  const [xs, ys] = [upTo(4, () => rng.int(-3, 9)), upTo(4, () => rng.int(-6, 9))];
+  const [p, q, r, s] = ys;
+  const top = p + 3 * q + 3 * r + s;
+  const spots = xs.map((x, k) => spotAt(x, ys[k]));
+  const ask = `A Bézier curve has the points ${spots.slice(0, 3).join(', ')} and ${spots[3]}. What's its height at ${f('t = \\frac{1}{2}')}?`;
+  const wrong = [[p + q + r + s, 4], [q + r, 2], [p + 2 * q + 2 * r + s, 6], [p + s, 2], [top, 4], [-1, 1]]; // prettier-ignore
+  return volIs(ask, [top, 8], wrong, f(`\\frac{${p} + 3 ${DOT} ${inBrackets(q)} + 3 ${DOT} ${inBrackets(r)} + ${inBrackets(s)}}{8}`));
+}
+
+function crvWeight(rng) {
+  const [m, i] = [rng.int(2, 9), rng.int(0, 2)];
+  const k = rng.int(1, m - 1);
+  const tops = [(m - k) ** 2, 2 * k * (m - k), k * k];
+  const ask = `A Bézier curve has three points. How large is the weight of the ${['first', 'second', 'third'][i]} one at ${f(`t = ${frac(k, m)}`)}?`;
+  const wrong = [[tops[(i + 1) % 3], m * m], [tops[(i + 2) % 3], m * m], [k, m], [k * (m - k), m * m], [1, 3]]; // prettier-ignore
+  return volIs(ask, [tops[i], m * m], wrong, `The weights are ${f('(1 - t)^2')}, ${f('2(1 - t)t')} and ${f('t^2')}.`);
+}
+
+function crvStart(rng) {
+  const [a, w, u, d, end] = [rng.int(-4, 5), rng.int(1, 5), rng.int(-6, 7), nonzero(rng, -9, 9), rng.int(0, 1)];
+  const [far, high] = [a + w + rng.int(1, 4), rng.int(-6, 9)];
+  const two = [[a, u], [a + w, u + d]]; // prettier-ignore
+  const points = end ? [[a - rng.int(1, 4), high], ...two] : [...two, [far, high]];
+  const spots = points.map((p) => spotAt(...p));
+  const ask = `A Bézier curve has the points ${spots[0]}, ${spots[1]} and ${spots[2]}. What's its slope at the ${end ? 'end' : 'start'}?`;
+  const [first, , last] = points;
+  const wrong = [[-d, w], bottomUp(w, d), [last[1] - first[1], last[0] - first[0]], [d, 1], [d, w + 1]]; // prettier-ignore
+  return volIs(ask, [d, w], wrong, `It ${end ? 'arrives from' : 'starts toward'} ${spots[1]}.`);
+}
+
+function crvCast(rng) {
+  const [a, b, p, d, m] = [rng.int(-5, 9), rng.int(-5, 9), rng.int(-6, 9), nonzero(rng, -9, 9), rng.int(2, 5)];
+  const ask = `De Casteljau's algorithm goes ${f(over(1, m))} of the way from ${spotAt(a, p)} to ${spotAt(b, p + d)}. How high is the new point?`;
+  const wrong = [[p * m - d, m], [(p + d) * m - d, m], [d, m], [p + d, m], [2 * p + d, 2]]; // prettier-ignore
+  return volIs(ask, [p * m + d, m], wrong, f(`${p} + ${over(1, m)} ${DOT} ${inBrackets(d)}`));
+}
+
+function crvJoint(rng) {
+  const [a, b, c, height] = [rng.int(-5, 9), rng.int(-5, 9), rng.int(-5, 9), rng.int(-5, 9)];
+  const d = height + (height === b ? 1 : 0);
+  const ask = `Two Bézier curves meet at ${spotAt(c, d)} without a corner. The last pulling point of the first one is ${spotAt(a, b)}. The next pulling point is just as far away on the other side. How high is it?`;
+  const wrong = [[b, 1], [2 * c - a, 1], [d - b, 1], [2 * b - d, 1], [d + b, 1], [2 * d - b + 1, 1]]; // prettier-ignore
+  return volIs(ask, [2 * d - b, 1], wrong, f(`${d} + (${d} - ${inBrackets(b)})`));
+}
+
+function crvMixes(rng) {
+  const n = rng.int(3, 20);
+  const right = (n * (n - 1)) / 2;
+  const ask = `A Bézier curve has ${n} points. How many times does de Casteljau's algorithm have to mix two points to find one point of the curve?`;
+  return restIs(ask, right, [(n * (n + 1)) / 2, n - 1, n * n, right + n - 1], `${f(`${n - 1} + ${n - 2}`)} and so on, down to 1`);
+}
+
+function crvHide(rng) {
+  const [x, u, d, g, i] = [rng.int(0, 5), rng.int(-5, 9), rng.int(-5, 5), nonzero(rng, -6, 6), rng.int(0, 2)];
+  const ys = [u, u + d, u + 2 * d];
+  ys[i] += g;
+  const spots = ys.map((y, k) => spotAt(x + k, y));
+  const ask = `The points are ${spots[0]}, ${spots[1]} and ${spots[2]}. Hide the ${['first', 'middle', 'last'][i]} one, and guess it with the line through the other two. What's the square of the gap?`;
+  return restIs(
+    ask,
+    g * g,
+    [abs(g), 2 * abs(g), (abs(g) + 1) ** 2, g * g + abs(g)],
+    `The line says ${f(String(u + i * d))}, and the point says ${f(String(ys[i]))}.`,
+  );
+}
+
+function crvChoose(rng) {
+  const best = rng.int(0, 3);
+  const known = [rng.int(60, 90), rng.int(30, 50), rng.int(10, 25), rng.int(1, 8)];
+  const low = known[best] + rng.int(1, 9);
+  const unseen = known.map((v, k) => (k === best ? low : Math.max(low, v) + rng.int(3, 40)));
+  const line = (vs) => `${vs[0]}, ${vs[1]}, ${vs[2]} and ${vs[3]}`;
+  const ask = `You fit polynomials of the degrees 0, 1, 2 and 3 to noisy points. The squares of the gaps add up to ${line(known)}. With one point hidden each time, they add up to ${line(unseen)}. Which degree do you choose?`;
+  return restIs(
+    ask,
+    best,
+    [0, 1, 2, 3].filter((k) => k !== best),
+    'Only the hidden points tell you the truth. The first four numbers always get smaller.',
+  );
+}
+
+const CURVE_NAMES = ['A broken line', 'A cubic spline', 'Hermite pieces', 'A Bézier curve', 'A best fit', "Chebyshev's places"];
+const CURVE_JOBS = [
+  ['A tax table has {n} fixed amounts, and between them, the tax grows evenly.', 0],
+  ["You need a quick value between two of {n} lines in a table, and corners don't matter.", 0],
+  ['A machine cuts a part along {n} exact points, and the way has to be smooth, without a sudden change of the bending.', 1],
+  ['You have {n} exact values of a smooth curve at fixed places and want a smooth picture.', 1],
+  ['A ship has sent its position and its speed {n} times.', 2],
+  ['A camera has to be at {n} places, and you know its speed at each of them.', 2],
+  ['A designer draws a letter in size {n} and pulls at it until it looks right.', 3],
+  ['An artist wants a round shape with {n} handles to pull at.', 3],
+  ['{n} people told you their age and their income.', 4],
+  ["You've measured the same spring {n} times with a shaky hand.", 4],
+  ['A slow function has to be stored as one polynomial. You may work it out at {n} places of your choice.', 5],
+  ['You want one polynomial of degree {n} for a smooth function, with a small error up to both edges, and you choose where to look.', 5],
+];
+const CURVE_REASONS = [
+  'Straight pieces are enough here, and they never swing.',
+  "It goes through all points, and its slope and its bending don't jump.",
+  'They fit a value and a slope at each point.',
+  'Its points pull, and you see at once what they do.',
+  "Noisy points aren't there to be hit exactly.",
+  'They keep the error small at the edges, too.',
+];
+
+function crvWhich(rng) {
+  const [text, i] = rng.pick(CURVE_JOBS);
+  const others = CURVE_NAMES.filter((_, k) => k !== i);
+  const start = rng.int(0, 4);
+  const prompt = `${text.replace('{n}', String(rng.int(8, 40)))} What do you take?`;
+  return { prompt, right: CURVE_NAMES[i], wrong: upTo(3, (k) => others[(start + k) % 5]), why: CURVE_REASONS[i] };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -19546,6 +19987,50 @@ export const KINDS = Object.freeze({
   'slv-jacobi': kind('solving-step-by-step', 'Polynomials and systems', 'intermediate', slvJacobi),
   'slv-seidel': kind('solving-step-by-step', 'Polynomials and systems', 'intermediate', slvSeidel),
   'slv-strong': kind('solving-step-by-step', 'Polynomials and systems', 'entry', slvStrong, false),
+  'crv-value': kind('curves-through-points', 'Between two points', 'entry', crvValue),
+  'crv-part': kind('curves-through-points', 'Between two points', 'entry', crvPart),
+  'crv-back': kind('curves-through-points', 'Between two points', 'intermediate', crvBack),
+  'crv-mix': kind('curves-through-points', 'Between two points', 'entry', crvMix),
+  'crv-block': kind('curves-through-points', 'One curve through all', 'entry', crvBlock),
+  'crv-block-at': kind('curves-through-points', 'One curve through all', 'intermediate', crvBlockAt),
+  'crv-divided': kind('curves-through-points', 'One curve through all', 'entry', crvDivided),
+  'crv-second-step': kind('curves-through-points', 'One curve through all', 'intermediate', crvSecondStep),
+  'crv-newton': kind('curves-through-points', 'One curve through all', 'intermediate', crvNewton),
+  'crv-degree': kind('curves-through-points', 'One curve through all', 'entry', crvDegree),
+  'crv-neville': kind('curves-through-points', 'One curve through all', 'intermediate', crvNeville),
+  'crv-parabola': kind('curves-through-points', 'One curve through all', 'advanced', crvParabola),
+  'crv-product': kind('curves-through-points', 'How far off?', 'entry', crvProduct),
+  'crv-limit': kind('curves-through-points', 'How far off?', 'intermediate', crvLimit),
+  'crv-table': kind('curves-through-points', 'How far off?', 'intermediate', crvTable),
+  'crv-step': kind('curves-through-points', 'How far off?', 'advanced', crvStep),
+  'crv-edge': kind('curves-through-points', 'How far off?', 'advanced', crvEdge),
+  'crv-smallest': kind('curves-through-points', 'How far off?', 'intermediate', crvSmallest),
+  'crv-outside': kind('curves-through-points', 'How far off?', 'entry', crvOutside),
+  'crv-forecast': kind('curves-through-points', 'How far off?', 'entry', crvForecast),
+  'crv-beyond': kind('curves-through-points', 'How far off?', 'entry', crvBeyond, false),
+  'crv-dots': kind('curves-through-points', 'Pieces', 'entry', crvDots),
+  'crv-finer': kind('curves-through-points', 'Pieces', 'intermediate', crvFiner),
+  'crv-many': kind('curves-through-points', 'Pieces', 'intermediate', crvMany),
+  'crv-find': kind('curves-through-points', 'Pieces', 'intermediate', crvFind),
+  'crv-soft': kind('curves-through-points', 'Pieces', 'intermediate', crvSoft),
+  'crv-slope': kind('curves-through-points', 'Pieces', 'entry', crvSlope),
+  'crv-hermite': kind('curves-through-points', 'Pieces', 'advanced', crvHermite),
+  'crv-unknown': kind('curves-through-points', 'Splines', 'entry', crvUnknown),
+  'crv-seam': kind('curves-through-points', 'Splines', 'intermediate', crvSeam),
+  'crv-bend': kind('curves-through-points', 'Splines', 'intermediate', crvBend),
+  'crv-right-side': kind('curves-through-points', 'Splines', 'intermediate', crvRightSide),
+  'crv-clamped': kind('curves-through-points', 'Splines', 'advanced', crvClamped),
+  'crv-hill': kind('curves-through-points', 'Splines', 'advanced', crvHill),
+  'crv-half': kind('curves-through-points', 'Pulled curves', 'intermediate', crvHalf),
+  'crv-four': kind('curves-through-points', 'Pulled curves', 'intermediate', crvFour),
+  'crv-weight': kind('curves-through-points', 'Pulled curves', 'intermediate', crvWeight),
+  'crv-start': kind('curves-through-points', 'Pulled curves', 'entry', crvStart),
+  'crv-cast': kind('curves-through-points', 'Pulled curves', 'entry', crvCast),
+  'crv-joint': kind('curves-through-points', 'Pulled curves', 'entry', crvJoint),
+  'crv-mixes': kind('curves-through-points', 'Pulled curves', 'intermediate', crvMixes),
+  'crv-hide': kind('curves-through-points', 'Which curve?', 'intermediate', crvHide),
+  'crv-choose': kind('curves-through-points', 'Which curve?', 'entry', crvChoose),
+  'crv-which': kind('curves-through-points', 'Which curve?', 'entry', crvWhich, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

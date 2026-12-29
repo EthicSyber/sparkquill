@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.84.0] - 2026-12-29
+
+### Added
+
+- **Numerical methods, unit 3: curves through points.** 16 lessons, NM32 to NM47: between two measurements, everyone gets a turn, one more point, no formula needed, how far off in between, more points and more trouble, crowd the edges, don't trust the outside, dot to dot, slopes count too, a ruler that bends, one sweep for every slope, pull and don't touch, line after line, too clever for the data, and which curve.
+- **Curves through points**, a deck of 62 questions with typed answers, 64 more questions in the lesson quiz, and 16 achievements.
+- **Endless curves through points**: 44 kinds of questions with new numbers on every run, on the site and with `sparkquill generate curves-through-points`.
+- **Fourteen math tools for curves through points**: `between` goes part of the way on a line, `turns`, `divided` and `neville` find the polynomial through points in three ways, `howoff` and `howclose` measure how far a curve is from the truth, `chebyshev` finds the best places, `hermite`, `spline`, `clamped` and `splineat` make smooth pieces, `bezier` and `bezierat` work with Bézier curves, and `leaveout` finds the degree that guesses best.
+
 ## [2.83.0] - 2026-12-29
 
 ### Added
@@ -3214,7 +3223,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.83.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.84.0...HEAD
+[2.84.0]: https://github.com/EthicSyber/sparkquill/compare/v2.83.0...v2.84.0
 [2.83.0]: https://github.com/EthicSyber/sparkquill/compare/v2.82.0...v2.83.0
 [2.82.0]: https://github.com/EthicSyber/sparkquill/compare/v2.81.0...v2.82.0
 [2.81.0]: https://github.com/EthicSyber/sparkquill/compare/v2.80.0...v2.81.0

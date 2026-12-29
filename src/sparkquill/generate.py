@@ -90,6 +90,7 @@ TOPICS = (
     Topic("flux-and-the-big-theorems", "Endless flux and the big theorems", "Flux across curves and through surfaces, areas from an edge, normals, the size and weight of surfaces, and the theorems of Green, Stokes and Gauss.", "math"),
     Topic("rounding-and-errors", "Endless rounding and errors", "Absolute and relative errors, digits that count, base 2, the numbers in a computer, a machine with few digits, cancellation, condition and order.", "math"),
     Topic("solving-step-by-step", "Endless solving step by step", "Brackets and bisection, tangents and secants, the order of a method, fixed points, polynomials without a zero, pivots, and systems solved round by round.", "math"),
+    Topic("curves-through-points", "Endless curves through points", "Lines between two points, polynomials through many and their errors, broken lines, splines, Bézier curves, and the right degree for noisy data.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -13581,6 +13582,368 @@ def _slv_flat(rng: Rng) -> Made:
     return _decimal_is(f"The value at your guess is {_decimal(e * m, places)}, and the slope there is {m}. About how far are you from the zero?", e, places, [(e * m * m, places), (e * m, places), (e, places + 1), (e, places - 1)], _f(f"{FRAC}{{{_decimal(e * m, places)}}}{{{m}}}"))
 
 
+def _spot_at(x: int, y: int) -> str:
+    return _f(f"({x}, {y})")
+
+
+def _zero_at(x: int) -> str:
+    """The factor that's 0 at x."""
+    return "x" if x == 0 else f"(x {_poly_next_number(-x)})"
+
+
+def _upward(top: int, bottom: int) -> tuple[int, int]:
+    return (-top, -bottom) if bottom < 0 else (top, bottom)
+
+
+def _crv_value(rng: Rng) -> Made:
+    a, w, u, d = rng.int(-5, 5), rng.int(2, 6), rng.int(-9, 9), _nonzero(rng, -9, 9)
+    k = rng.int(1, w - 1)
+    ask = f"A line goes through {_spot_at(a, u)} and {_spot_at(a + w, u + d)}. What's its value at {a + k}?"
+    return _vol_is(ask, (u * w + k * d, w), [(u * w - k * d, w), ((u + d) * w - k * d, w), (2 * u + d, 2), (u * w + (k + 1) * d, w)], _f(f"{u} + {_over(k, w)} {DOT} {_held(d)}"))
+
+
+def _crv_part(rng: Rng) -> Made:
+    a, w = rng.int(1, 40), rng.pick((4, 5, 8, 10, 20))
+    k = rng.int(1, w - 1)
+    return _vol_is(f"How much of the way from {a} to {a + w} is behind you at {a + k}?", (k, w), [(w - k, w), (k, w + 1), (a + k, a + w), (k, w - k)], _f(f"{FRAC}{{{a + k} - {a}}}{{{a + w} - {a}}}"))
+
+
+def _crv_back(rng: Rng) -> Made:
+    a, w, u, d, up = rng.int(0, 9), rng.int(2, 6), rng.int(-9, 9), rng.int(2, 9), rng.pick((1, -1))
+    j = rng.int(1, d - 1)
+    ask = f"A line goes through {_spot_at(a, u)} and {_spot_at(a + w, u + up * d)}. At which place is its value {u + up * j}?"
+    return _vol_is(ask, (a * d + w * j, d), [((a + w) * d - w * j, d), (2 * a + w, 2), (a * d + w * (j + 1), d), (a * w + d * j, w)], f"That's {_f(_over(j, d))} of the way. {_f(f'{a} + {_over(j, d)} {DOT} {w}')}")
+
+
+def _crv_mix(rng: Rng) -> Made:
+    u, d, k = rng.int(10, 20), _nonzero(rng, -9, 9), rng.int(1, 9)
+    v = u + d
+    ask = f"What's {_f(f'(1 - t) {DOT} {u} + t {DOT} {v}')} for {_f(f't = 0.{k}')}?"
+    return _decimal_is(ask, 10 * u + k * d, 1, [(10 * v - k * d, 1), (5 * (u + v), 1), (10 * u + k * v, 1), (10 * u - k * d, 1)], _f(f"{u} + 0.{k} {DOT} {_held(d)}"))
+
+
+def _three_places(rng: Rng) -> list[int]:
+    a = rng.int(-2, 3)
+    b = a + rng.int(1, 3)
+    return [a, b, b + rng.int(1, 3)]
+
+
+def _crv_block(rng: Rng) -> Made:
+    places, i = _three_places(rng), rng.int(0, 2)
+    p = places.pop(i)
+    q, r = places
+    right = (p - q) * (p - r)
+    ask = f"The places are {', '.join(map(str, sorted([p, q, r])))}. Lagrange's block for the place {p} is {_f(_zero_at(q) + _zero_at(r))}, divided by a number. Which number?"
+    return _vol_is(ask, (right, 1), [(-right, 1), (2 * p - q - r, 1), (q * r, 1), (right + 1, 1), (right - 1, 1)], f"That's what the product is worth at {p}: {_f(f'{_held(p - q)} {DOT} {_held(p - r)}')}")
+
+
+def _crv_block_at(rng: Rng) -> Made:
+    places, i = _three_places(rng), rng.int(0, 2)
+    x = places[2] + rng.int(1, 3)
+    p = places.pop(i)
+    q, r = places
+    top, bottom = (x - q) * (x - r), (p - q) * (p - r)
+    ask = f"The places are {', '.join(map(str, sorted([p, q, r])))}. What's Lagrange's block for the place {p} worth at {x}?"
+    return _vol_is(ask, _upward(top, bottom), [_upward(-top, bottom), (top, 1), _upward(top, bottom + bottom), _upward(bottom, top), (1, 1)], _f(f"{FRAC}{{{x - q} {DOT} {x - r}}}{{{_held(p - q)} {DOT} {_held(p - r)}}}"))
+
+
+def _crv_divided(rng: Rng) -> Made:
+    a, w, u, d = rng.int(-4, 5), rng.int(2, 6), rng.int(-9, 9), _nonzero(rng, -12, 12)
+    ask = f"What's the divided difference of the points {_spot_at(a, u)} and {_spot_at(a + w, u + d)}?"
+    return _vol_is(ask, (d, w), [(-d, w), _upward(w, d), (d, 1), (2 * u + d, w), (d, w + 1)], _f(f"{FRAC}{{{u + d} - {_held(u)}}}{{{a + w} - {_held(a)}}}"))
+
+
+def _crv_second_step(rng: Rng) -> Made:
+    a, p, q, s, d = rng.int(-3, 4), rng.int(1, 3), rng.int(1, 3), rng.int(-9, 9), _nonzero(rng, -9, 9)
+    ask = f"A table of divided differences has the places {a}, {a + p} and {a + p + q}. The first step has the numbers {s} and {s + d}. Which number is in the second step?"
+    return _vol_is(ask, (d, p + q), [(-d, p + q), (d, q), (d, p), (d, 3), (2 * s + d, p + q)], f"{_f(f'{FRAC}{{{s + d} - {_held(s)}}}{{{a + p + q} - {_held(a)}}}')}. Divide by the distance of the outer places.")
+
+
+def _crv_newton(rng: Rng) -> Made:
+    a, w, c, d, k = rng.int(-2, 3), rng.int(1, 3), rng.int(-6, 9), _nonzero(rng, -5, 5), _nonzero(rng, -4, 4)
+    b = a + w
+    x = b + rng.int(1, 3)
+    size = lambda n: _in_front(abs(n))  # noqa: E731
+    text = f"{c} {'-' if d < 0 else '+'} {size(d)}{_zero_at(a)} {'-' if k < 0 else '+'} {size(k)}{_zero_at(a)}{_zero_at(b)}"
+    one, two = d * (x - a), k * (x - a) * (x - b)
+    return _vol_is(f"{_f('p(x) = ' + text)}. What's {_f(f'p({x})')}?", (c + one + two, 1), [(c + one, 1), (c + one - two, 1), (c + one + k * (x - a), 1), (c - one + two, 1), (c + one + two + 1, 1)], _f(f"{c} {_poly_next_number(one)} {_poly_next_number(two)}"))
+
+
+def _crv_degree(rng: Rng) -> Made:
+    n = rng.int(3, 40)
+    return _rest_is(f"{n} points have different places. Which degree is always enough for a polynomial through all of them?", n - 1, [n, n + 1, n - 2, 2 * n], "One less than the number of points")
+
+
+def _crv_neville(rng: Rng) -> Made:
+    a, w, s, d = rng.int(-3, 5), rng.int(3, 7), rng.int(-9, 12), _nonzero(rng, -9, 9)
+    k = rng.int(1, w - 1)
+    ask = f"You're at the place {a + k}. One line starts at {a} and says {s} here. Another line ends at {a + w} and says {s + d} here. What does Neville's mix of the two say?"
+    return _vol_is(ask, (s * w + k * d, w), [((s + d) * w - k * d, w), (2 * s + d, 2), (s * w - k * d, w), (2 * s + d, 1)], _f(f"{s} + {_over(k, w)} {DOT} {_held(d)}"))
+
+
+def _crv_parabola(rng: Rng) -> Made:
+    u, v, w, side = rng.int(-5, 9), rng.int(-5, 9), rng.int(-5, 9), rng.int(0, 1)
+    w += 2 * v - u == w
+    x, right = (3, u - 3 * v + 3 * w) if side else (-1, 3 * u - 3 * v + w)
+    line = 2 * w - v if side else 2 * u - v
+    ask = f"A parabola goes through {_spot_at(0, u)}, {_spot_at(1, v)} and {_spot_at(2, w)}. What's its value at {x}?"
+    return _vol_is(ask, (right, 1), [(line, 1), (2 * line - right, 1), (w if side else u, 1), (right + 1, 1), (right - 1, 1)], f"The steps from place to place are {_f(str(v - u))} and {_f(str(w - v))}. They change by {_f(str(w - 2 * v + u))} each time.")
+
+
+def _crv_product(rng: Rng) -> Made:
+    n, j, a = rng.int(2, 4), rng.int(0, 2), rng.int(0, 6)
+    j = min(j, n - 2)
+    top = math.prod(abs(2 * j + 1 - 2 * i) for i in range(n))
+    ask = f"The places are {', '.join(str(a + i) for i in range(n - 1))} and {a + n - 1}. How large is the product of the distances at {a + j}.5? Leave the sign out."
+    return _vol_is(ask, (top, 2 ** n), [(top, 2 ** (n - 1)), (top, 2), (top + 2, 2 ** n), (n, 2), (top, 2 ** (n + 1))], _f(f" {DOT} ".join(_decimal(5 * abs(2 * j + 1 - 2 * i), 1) for i in range(n))))
+
+
+def _crv_limit(rng: Rng) -> Made:
+    n, p, m = rng.int(2, 4), rng.int(1, 9), rng.int(1, 6)
+    big, name = math.factorial(n), ("second", "third", "fourth")[n - 2]
+    ask = f"A polynomial goes through {n} points of a function. At your place, the product of the distances is 0.{p}, and the {name} derivative is at most {m} in size. What's the limit for the error?"
+    return _vol_is(ask, (p * m, 10 * big), [(p * m, 10), (p * m, 10 * n * big), (p * m, 10 * n), (p * m, 10 * (n + 1))], _f(f"{FRAC}{{0.{p} {DOT} {m}}}{{{n}!}}"))
+
+
+def _crv_table(rng: Rng) -> Made:
+    k, m = rng.int(1, 9), rng.int(1, 6)
+    ask = f"A table has the step 0.{k}, and the second derivative of its function is at most {m} in size. What's the limit for the error of a line between two neighbors?"
+    return _vol_is(ask, (k * k * m, 800), [(k * k * m, 400), (k * k * m, 200), (k * m, 80), (k * k * m, 100)], _f(f"{FRAC}{{0.{k}^2}}{{8}} {DOT} {m}"))
+
+
+def _crv_step(rng: Rng) -> Made:
+    k, m = rng.int(1, 9), rng.int(1, 8)
+    room = _decimal(k * k * m * 125, 5)
+    ask = f"The second derivative is at most {m} in size. You use lines between the points of a table and allow an error of {room}. What's the largest step?"
+    return _decimal_is(ask, k, 1, [(k * k, 2), (2 * k, 1), (k, 2), (5 * k, 2)], _f(f"{FRAC}{{h^2}}{{8}} {DOT} {m} = {room}"))
+
+
+def _crv_edge(rng: Rng) -> Made:
+    n, m, s = rng.int(2, 3), rng.int(1, 9), rng.int(1, 6)
+    other, size = 5 - n, _in_front(s)
+    ask = f"You stretch the {('two', 'three')[n - 2]} Chebyshev places to the range from {m - 2 * s} to {m + 2 * s}. What's the largest one?"
+    why = f"The middle is {m}, and half of the length is {2 * s}. {_f(f'{m} + {2 * s} {DOT} {FRAC}{{{ROOT}{{{n}}}}}{{2}}')}"
+    return _formula_is(ask, f"{m} + {size}{ROOT}{{{n}}}", [f"{m} + {size}{ROOT}{{{other}}}", f"{m} + {2 * s}{ROOT}{{{n}}}", f"{m} - {size}{ROOT}{{{n}}}", str(m + 2 * s)], why, f"{m} + {s}*sqrt({n})")
+
+
+def _crv_smallest(rng: Rng) -> Made:
+    n = rng.int(3, 11)
+    ask = f"You take the {n} Chebyshev places between {_f('-1')} and {_f('1')}. What's the largest size of the product of the distances?"
+    return _vol_is(ask, (1, 2 ** (n - 1)), [(1, 2 ** n), (1, 2 ** (n - 2)), (1, n), (1, 2 * n)], _f(_over(1, f"2^{{{n} - 1}}")))
+
+
+def _crv_outside(rng: Rng) -> Made:
+    n = rng.int(3, 4)
+    x = n + rng.int(0, 4)
+    right = math.prod(x - i for i in range(n))
+    ask = f"The places are {', '.join(str(i) for i in range(n - 1))} and {n - 1}. How large is the product of the distances at {x}?"
+    return _rest_is(ask, right, [x ** n, right // x, right * (x + 1), n * x], _f(f" {DOT} ".join(str(x - i) for i in range(n))))
+
+
+def _crv_forecast(rng: Rng) -> Made:
+    what, unit = rng.pick((("A plant is", "cm tall"), ("A pile of snow is", "cm high"), ("A lake is", "cm deeper than usual"), ("A shelf is", "books full")))
+    u, d, n = rng.int(3, 30), rng.int(2, 9), rng.int(8, 40)
+    ask = f"{what} {u} {unit} in week 1 and {u + d} in week 2. What does the line through these two points say for week {n}?"
+    return _rest_is(ask, u + (n - 1) * d, [u + n * d, n * (u + d), u + (n - 2) * d, n * d], f"{_f(f'{u} + {n - 1} {DOT} {d}')}. That's far outside of the points, so don't trust it.")
+
+
+def _crv_beyond(rng: Rng) -> Made:
+    a, n, h = rng.int(0, 5), rng.int(3, 5), rng.int(1, 3)
+    end = a + (n - 1) * h
+    inside = [a * 10 + rng.int(1, 9), a * 10 + 10 * h + rng.int(1, 9), end * 10 - rng.int(1, 9)]
+    right = _decimal(end * 10 + rng.int(1, 9), 1)
+    ask = f"You know a curve at the places {', '.join(str(a + i * h) for i in range(n - 1))} and {end}. For which of these places do you need extrapolation?"
+    return {"prompt": ask, "right": right, "wrong": _without([_decimal(v, 1) for v in inside], right), "more": [_decimal(a * 10 + 10 * h - 5 + k, 1) for k in range(4)], "why": f"It's beyond the last point, {end}. All others are between known places."}
+
+
+def _crv_dots(rng: Rng) -> Made:
+    widths, ys, i = [rng.int(2, 4) for _ in range(3)], [rng.int(-6, 9) for _ in range(4)], rng.int(0, 2)
+    xs = [sum(widths[:k]) for k in range(4)]
+    ys[i + 1] += ys[i + 1] == ys[i]
+    w, k = widths[i], rng.int(1, widths[i] - 1)
+    u, d = ys[i], ys[i + 1] - ys[i]
+    ask = f"The points {', '.join(_spot_at(x, y) for x, y in zip(xs[:3], ys))} and {_spot_at(xs[3], ys[3])} are joined by lines. What's the value at {xs[i] + k}?"
+    return _vol_is(ask, (u * w + k * d, w), [((u + d) * w - k * d, w), (u, 1), (u + d, 1), (u * w - k * d, w), (sum(ys), 4)], f"It's on the piece from {xs[i]} to {xs[i + 1]}: {_f(f'{u} + {_over(k, w)} {DOT} {_held(d)}')}")
+
+
+def _crv_finer(rng: Rng) -> Made:
+    e, m = rng.int(1, 9), rng.pick((2, 3, 4, 5, 10))
+    ask = f"The largest error of a broken line is {_decimal(e * m * m, 4)}. You make the pieces {m} times as short. About how large is the error then?"
+    return _decimal_is(ask, e, 4, [(e * m, 4), (e * m * m, 4), (e, 3), (2 * e, 4)], f"It gets {_f(f'{m}^2 = {m * m}')} times smaller.")
+
+
+def _crv_many(rng: Rng) -> Made:
+    m = rng.int(2, 30)
+    return _rest_is(f"You want the error of a broken line to be {m * m} times smaller. How many times as many pieces do you need?", m, [m * m, 2 * m, m * m // 2, m + 1], _f(f"{m}^2 = {m * m}"))
+
+
+def _crv_find(rng: Rng) -> Made:
+    size = rng.int(3, 95) * rng.pick((10, 100, 1000))
+    n = 0
+    while 2 ** n < size:
+        n += 1
+    return _rest_is(f"A broken line has {size} pieces. A program looks at the middle place and throws half of the pieces away, again and again. How many looks does it need at most to find the right piece?", n, [n - 1, n + 1, size // 2, 2 * n], f"{_f(f'2^{{{n}}} = {2 ** n}')} is the first power of 2 that's at least {size}.")
+
+
+def _crv_soft(rng: Rng) -> Made:
+    m = rng.pick((3, 4, 5, 6, 8, 10))
+    k = rng.int(1, m - 1)
+    top, cube = 3 * k * k * m - 2 * k ** 3, m ** 3
+    where = _frac(k, m)
+    ask = f"Something moves gently from 0 to 1 along {_f('s(t) = 3t^2 - 2t^3')}. Where is it at {_f(f't = {where}')}?"
+    return _vol_is(ask, (top, cube), [(cube - top, cube), (k * k, m * m), (k ** 3, cube), (3 * k * k, m * m), (k, m)], _f(f"3 {DOT} {_frac(k * k, m * m)} - 2 {DOT} {_frac(k ** 3, cube)}"))
+
+
+def _crv_slope(rng: Rng) -> Made:
+    a, p, q, u, v, w = rng.int(-3, 4), rng.int(1, 3), rng.int(1, 3), rng.int(-6, 9), rng.int(-6, 9), rng.int(-6, 9)
+    w += w == u
+    ask = f"Guess the slope of a smooth curve at {_spot_at(a + p, v)} from its neighbors {_spot_at(a, u)} and {_spot_at(a + p + q, w)}."
+    return _vol_is(ask, (w - u, p + q), [(v - u, p), (w - v, q), (u - w, p + q), (w - u, 1), (w - u, 2)], f"From neighbor to neighbor: {_f(f'{FRAC}{{{w} - {_held(u)}}}{{{a + p + q} - {_held(a)}}}')}")
+
+
+def _crv_hermite(rng: Rng) -> Made:
+    d, m, w, cube = rng.int(-4, 5), rng.int(-4, 5), rng.int(-4, 5), rng.int(0, 1)
+    three, two = m + w - 2 * d, 3 * d - 2 * m - w
+    right, other = (three, two) if cube else (two, three)
+    ask = f"A cubic goes from {_spot_at(0, 0)} to {_spot_at(1, d)}. Its slope is {m} at the start and {w} at the end. Which number stands in front of {_f('x^3' if cube else 'x^2')}?"
+    why = _f(f"{m} {_poly_next_number(w)} - 2 {DOT} {_held(d)}" if cube else f"3 {DOT} {_held(d)} - 2 {DOT} {_held(m)} - {_held(w)}")
+    return _vol_is(ask, (right, 1), [(other, 1), (-right, 1), (right + 1, 1), (right - 1, 1), (right + 2, 1)], why)
+
+
+def _crv_unknown(rng: Rng) -> Made:
+    n = rng.int(3, 40)
+    return _rest_is(f"A cubic spline goes through {n} points. How many numbers do the formulas of all its pieces have together?", 4 * (n - 1), [4 * n, 3 * (n - 1), n - 1, 4 * (n + 1)], f"{n - 1} pieces with 4 numbers each")
+
+
+def _a_piece(rng: Rng) -> tuple[int, int, int, int, int]:
+    return _nonzero(rng, -3, 3), rng.int(-4, 4), rng.int(-5, 5), rng.int(-5, 5), rng.int(1, 2)
+
+
+def _crv_seam(rng: Rng) -> Made:
+    a, b, c, d, x = _a_piece(rng)
+    right, bend, value = 3 * a * x * x + 2 * b * x + c, 6 * a * x + 2 * b, a * x ** 3 + b * x * x + c * x + d
+    ask = f"A spline has the piece {_f(_poly(a, b, c, d))} from 0 to {x}. With which slope must the next piece start?"
+    return _vol_is(ask, (right, 1), [(bend, 1), (value, 1), (right - c, 1), (-right, 1), (right + 1, 1), (right - 1, 1)], f"The slope is {_f(_poly(3 * a, 2 * b, c))}. Put in {x}.")
+
+
+def _crv_bend(rng: Rng) -> Made:
+    a, b, c, d, x = _a_piece(rng)
+    right, slope = 6 * a * x + 2 * b, 3 * a * x * x + 2 * b * x + c
+    ask = f"A spline has the piece {_f(_poly(a, b, c, d))} from 0 to {x}. Which second derivative must the next piece have at {x}?"
+    return _vol_is(ask, (right, 1), [(slope, 1), (3 * a * x + 2 * b, 1), (6 * a * x + b, 1), (-right, 1), (right + 1, 1), (right - 1, 1)], f"The second derivative is {_f(_poly(6 * a, 2 * b))}. Put in {x}.")
+
+
+def _crv_right_side(rng: Rng) -> Made:
+    x, u, v, w = rng.int(0, 6), rng.int(-6, 9), rng.int(-6, 9), rng.int(-6, 9)
+    right = 3 * (w - u)
+    ask = f"A spline goes through {_spot_at(x, u)}, {_spot_at(x + 1, v)} and {_spot_at(x + 2, w)}, among other points. The equation for its slopes there starts with {_f(f'm_{x} + 4m_{x + 1} + m_{x + 2}')}. What's on the right side?"
+    return _vol_is(ask, (right, 1), [(w - u, 1), (3 * (w - 2 * v + u), 1), (-right, 1), (3 * (w - v), 1), (right + 3, 1), (right - 3, 1)], _f(f"3 {DOT} ({v - u} {_poly_next_number(w - v)})"))
+
+
+def _crv_clamped(rng: Rng) -> Made:
+    u, v, w, m, n = rng.int(-4, 6), rng.int(-4, 6), rng.int(-4, 6), rng.int(-3, 4), rng.int(-3, 4)
+    top = 3 * (w - u) - m - n
+    ask = f"A spline goes through {_spot_at(0, u)}, {_spot_at(1, v)} and {_spot_at(2, w)}. Its slope is {m} at the start and {n} at the end. What's its slope in the middle?"
+    return _vol_is(ask, (top, 4), [(w - u, 2), (3 * (w - u), 4), (top, 2), (3 * (w - u) + m + n, 4), (m + n, 2), (-1, 1)], _f(f"{m} + 4m_1 {_poly_next_number(n)} = 3 {DOT} ({v - u} {_poly_next_number(w - v)})"))
+
+
+def _crv_hill(rng: Rng) -> Made:
+    x, y, h, up = rng.int(-5, 6), rng.int(-5, 6), rng.int(1, 12), rng.pick((1, -1))
+    ask = f"A natural spline goes through {_spot_at(x, y)}, {_spot_at(x + 1, y + up * h)} and {_spot_at(x + 2, y)}. What's its slope at the start?"
+    return _vol_is(ask, (3 * up * h, 2), [(up * h, 1), (3 * up * h, 1), (2 * up * h, 1), (-3 * up * h, 2), (up * h, 2)], f"In the middle, the slope is 0. So {_f(f'2m_0 + 0 = 3 {DOT} {_held(up * h)}')}.")
+
+
+def _crv_half(rng: Rng) -> Made:
+    xs, ys = [rng.int(-3, 9) for _ in range(3)], [rng.int(-6, 9) for _ in range(3)]
+    p, q, r = ys
+    ask = f"A Bézier curve has the points {_spot_at(xs[0], p)}, {_spot_at(xs[1], q)} and {_spot_at(xs[2], r)}. What's its height at {_f(f't = {FRAC}{{1}}{{2}}')}?"
+    return _vol_is(ask, (p + 2 * q + r, 4), [(q, 1), (p + q + r, 3), (p + r, 2), (p + q, 2), (p + 2 * q + r, 2), (-1, 1)], _f(f"{FRAC}{{1}}{{4}} {DOT} {_held(p)} + {FRAC}{{1}}{{2}} {DOT} {_held(q)} + {FRAC}{{1}}{{4}} {DOT} {_held(r)}"))
+
+
+def _crv_four(rng: Rng) -> Made:
+    xs, ys = [rng.int(-3, 9) for _ in range(4)], [rng.int(-6, 9) for _ in range(4)]
+    p, q, r, s = ys
+    points = ", ".join(_spot_at(x, y) for x, y in zip(xs[:3], ys))
+    ask = f"A Bézier curve has the points {points} and {_spot_at(xs[3], s)}. What's its height at {_f(f't = {FRAC}{{1}}{{2}}')}?"
+    return _vol_is(ask, (p + 3 * q + 3 * r + s, 8), [(p + q + r + s, 4), (q + r, 2), (p + 2 * q + 2 * r + s, 6), (p + s, 2), (p + 3 * q + 3 * r + s, 4), (-1, 1)], _f(f"{FRAC}{{{p} + 3 {DOT} {_held(q)} + 3 {DOT} {_held(r)} + {_held(s)}}}{{8}}"))
+
+
+def _crv_weight(rng: Rng) -> Made:
+    m, i = rng.int(2, 9), rng.int(0, 2)
+    k = rng.int(1, m - 1)
+    tops = ((m - k) ** 2, 2 * k * (m - k), k * k)
+    ask = f"A Bézier curve has three points. How large is the weight of the {('first', 'second', 'third')[i]} one at {_f(f't = {_frac(k, m)}')}?"
+    return _vol_is(ask, (tops[i], m * m), [(tops[(i + 1) % 3], m * m), (tops[(i + 2) % 3], m * m), (k, m), (k * (m - k), m * m), (1, 3)], f"The weights are {_f('(1 - t)^2')}, {_f('2(1 - t)t')} and {_f('t^2')}.")
+
+
+def _crv_start(rng: Rng) -> Made:
+    a, w, u, d, end = rng.int(-4, 5), rng.int(1, 5), rng.int(-6, 7), _nonzero(rng, -9, 9), rng.int(0, 1)
+    far, high = a + w + rng.int(1, 4), rng.int(-6, 9)
+    points = [(a, u), (a + w, u + d)]
+    points = [(a - rng.int(1, 4), high), *points] if end else [*points, (far, high)]
+    ask = f"A Bézier curve has the points {', '.join(_spot_at(*p) for p in points[:2])} and {_spot_at(*points[2])}. What's its slope at the {'end' if end else 'start'}?"
+    first, last = points[0], points[2]
+    why = f"It {'arrives from' if end else 'starts toward'} {_spot_at(*points[1])}."
+    return _vol_is(ask, (d, w), [(-d, w), _upward(w, d), (last[1] - first[1], last[0] - first[0]), (d, 1), (d, w + 1)], why)
+
+
+def _crv_cast(rng: Rng) -> Made:
+    a, b, p, d, m = rng.int(-5, 9), rng.int(-5, 9), rng.int(-6, 9), _nonzero(rng, -9, 9), rng.int(2, 5)
+    ask = f"De Casteljau's algorithm goes {_f(_over(1, m))} of the way from {_spot_at(a, p)} to {_spot_at(b, p + d)}. How high is the new point?"
+    return _vol_is(ask, (p * m + d, m), [(p * m - d, m), ((p + d) * m - d, m), (d, m), (p + d, m), (2 * p + d, 2)], _f(f"{p} + {_over(1, m)} {DOT} {_held(d)}"))
+
+
+def _crv_joint(rng: Rng) -> Made:
+    a, b, c, d = rng.int(-5, 9), rng.int(-5, 9), rng.int(-5, 9), rng.int(-5, 9)
+    d += d == b
+    ask = f"Two Bézier curves meet at {_spot_at(c, d)} without a corner. The last pulling point of the first one is {_spot_at(a, b)}. The next pulling point is just as far away on the other side. How high is it?"
+    return _vol_is(ask, (2 * d - b, 1), [(b, 1), (2 * c - a, 1), (d - b, 1), (2 * b - d, 1), (d + b, 1), (2 * d - b + 1, 1)], _f(f"{d} + ({d} - {_held(b)})"))
+
+
+def _crv_mixes(rng: Rng) -> Made:
+    n = rng.int(3, 20)
+    right = n * (n - 1) // 2
+    return _rest_is(f"A Bézier curve has {n} points. How many times does de Casteljau's algorithm have to mix two points to find one point of the curve?", right, [n * (n + 1) // 2, n - 1, n * n, right + n - 1], f"{_f(f'{n - 1} + {n - 2}')} and so on, down to 1")
+
+
+def _crv_hide(rng: Rng) -> Made:
+    x, u, d, g, i = rng.int(0, 5), rng.int(-5, 9), rng.int(-5, 5), _nonzero(rng, -6, 6), rng.int(0, 2)
+    ys = [u, u + d, u + 2 * d]
+    ys[i] += g
+    said, points = u + i * d, [_spot_at(x + k, y) for k, y in enumerate(ys)]
+    ask = f"The points are {points[0]}, {points[1]} and {points[2]}. Hide the {('first', 'middle', 'last')[i]} one, and guess it with the line through the other two. What's the square of the gap?"
+    return _rest_is(ask, g * g, [abs(g), 2 * abs(g), (abs(g) + 1) ** 2, g * g + abs(g)], f"The line says {_f(str(said))}, and the point says {_f(str(ys[i]))}.")
+
+
+def _crv_choose(rng: Rng) -> Made:
+    best = rng.int(0, 3)
+    known = [rng.int(60, 90), rng.int(30, 50), rng.int(10, 25), rng.int(1, 8)]
+    low = known[best] + rng.int(1, 9)
+    unseen = [max(low, known[k]) + rng.int(3, 40) if k != best else low for k in range(4)]
+    line = lambda vs: f"{vs[0]}, {vs[1]}, {vs[2]} and {vs[3]}"  # noqa: E731
+    ask = f"You fit polynomials of the degrees 0, 1, 2 and 3 to noisy points. The squares of the gaps add up to {line(known)}. With one point hidden each time, they add up to {line(unseen)}. Which degree do you choose?"
+    return _rest_is(ask, best, [k for k in range(4) if k != best], "Only the hidden points tell you the truth. The first four numbers always get smaller.")
+
+
+CURVE_NAMES = ("A broken line", "A cubic spline", "Hermite pieces", "A Bézier curve", "A best fit", "Chebyshev's places")
+CURVE_JOBS = (
+    ("A tax table has {n} fixed amounts, and between them, the tax grows evenly.", 0), ("You need a quick value between two of {n} lines in a table, and corners don't matter.", 0),
+    ("A machine cuts a part along {n} exact points, and the way has to be smooth, without a sudden change of the bending.", 1), ("You have {n} exact values of a smooth curve at fixed places and want a smooth picture.", 1),
+    ("A ship has sent its position and its speed {n} times.", 2), ("A camera has to be at {n} places, and you know its speed at each of them.", 2),
+    ("A designer draws a letter in size {n} and pulls at it until it looks right.", 3), ("An artist wants a round shape with {n} handles to pull at.", 3),
+    ("{n} people told you their age and their income.", 4), ("You've measured the same spring {n} times with a shaky hand.", 4),
+    ("A slow function has to be stored as one polynomial. You may work it out at {n} places of your choice.", 5), ("You want one polynomial of degree {n} for a smooth function, with a small error up to both edges, and you choose where to look.", 5))
+
+
+def _crv_which(rng: Rng) -> Made:
+    text, i = rng.pick(CURVE_JOBS)
+    others = [name for k, name in enumerate(CURVE_NAMES) if k != i]
+    start = rng.int(0, 4)
+    why = ("Straight pieces are enough here, and they never swing.", "It goes through all points, and its slope and its bending don't jump.", "They fit a value and a slope at each point.",
+           "Its points pull, and you see at once what they do.", "Noisy points aren't there to be hit exactly.", "They keep the error small at the edges, too.")[i]
+    return {"prompt": f"{text.replace('{n}', str(rng.int(8, 40)))} What do you take?", "right": CURVE_NAMES[i], "wrong": [others[(start + k) % 5] for k in range(3)], "why": why}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -15084,6 +15447,50 @@ KINDS: dict[str, Kind] = {
     "slv-jacobi": Kind("solving-step-by-step", "Polynomials and systems", "intermediate", _slv_jacobi),
     "slv-seidel": Kind("solving-step-by-step", "Polynomials and systems", "intermediate", _slv_seidel),
     "slv-strong": Kind("solving-step-by-step", "Polynomials and systems", "entry", _slv_strong, typed=False),
+    "crv-value": Kind("curves-through-points", "Between two points", "entry", _crv_value),
+    "crv-part": Kind("curves-through-points", "Between two points", "entry", _crv_part),
+    "crv-back": Kind("curves-through-points", "Between two points", "intermediate", _crv_back),
+    "crv-mix": Kind("curves-through-points", "Between two points", "entry", _crv_mix),
+    "crv-block": Kind("curves-through-points", "One curve through all", "entry", _crv_block),
+    "crv-block-at": Kind("curves-through-points", "One curve through all", "intermediate", _crv_block_at),
+    "crv-divided": Kind("curves-through-points", "One curve through all", "entry", _crv_divided),
+    "crv-second-step": Kind("curves-through-points", "One curve through all", "intermediate", _crv_second_step),
+    "crv-newton": Kind("curves-through-points", "One curve through all", "intermediate", _crv_newton),
+    "crv-degree": Kind("curves-through-points", "One curve through all", "entry", _crv_degree),
+    "crv-neville": Kind("curves-through-points", "One curve through all", "intermediate", _crv_neville),
+    "crv-parabola": Kind("curves-through-points", "One curve through all", "advanced", _crv_parabola),
+    "crv-product": Kind("curves-through-points", "How far off?", "entry", _crv_product),
+    "crv-limit": Kind("curves-through-points", "How far off?", "intermediate", _crv_limit),
+    "crv-table": Kind("curves-through-points", "How far off?", "intermediate", _crv_table),
+    "crv-step": Kind("curves-through-points", "How far off?", "advanced", _crv_step),
+    "crv-edge": Kind("curves-through-points", "How far off?", "advanced", _crv_edge),
+    "crv-smallest": Kind("curves-through-points", "How far off?", "intermediate", _crv_smallest),
+    "crv-outside": Kind("curves-through-points", "How far off?", "entry", _crv_outside),
+    "crv-forecast": Kind("curves-through-points", "How far off?", "entry", _crv_forecast),
+    "crv-beyond": Kind("curves-through-points", "How far off?", "entry", _crv_beyond, typed=False),
+    "crv-dots": Kind("curves-through-points", "Pieces", "entry", _crv_dots),
+    "crv-finer": Kind("curves-through-points", "Pieces", "intermediate", _crv_finer),
+    "crv-many": Kind("curves-through-points", "Pieces", "intermediate", _crv_many),
+    "crv-find": Kind("curves-through-points", "Pieces", "intermediate", _crv_find),
+    "crv-soft": Kind("curves-through-points", "Pieces", "intermediate", _crv_soft),
+    "crv-slope": Kind("curves-through-points", "Pieces", "entry", _crv_slope),
+    "crv-hermite": Kind("curves-through-points", "Pieces", "advanced", _crv_hermite),
+    "crv-unknown": Kind("curves-through-points", "Splines", "entry", _crv_unknown),
+    "crv-seam": Kind("curves-through-points", "Splines", "intermediate", _crv_seam),
+    "crv-bend": Kind("curves-through-points", "Splines", "intermediate", _crv_bend),
+    "crv-right-side": Kind("curves-through-points", "Splines", "intermediate", _crv_right_side),
+    "crv-clamped": Kind("curves-through-points", "Splines", "advanced", _crv_clamped),
+    "crv-hill": Kind("curves-through-points", "Splines", "advanced", _crv_hill),
+    "crv-half": Kind("curves-through-points", "Pulled curves", "intermediate", _crv_half),
+    "crv-four": Kind("curves-through-points", "Pulled curves", "intermediate", _crv_four),
+    "crv-weight": Kind("curves-through-points", "Pulled curves", "intermediate", _crv_weight),
+    "crv-start": Kind("curves-through-points", "Pulled curves", "entry", _crv_start),
+    "crv-cast": Kind("curves-through-points", "Pulled curves", "entry", _crv_cast),
+    "crv-joint": Kind("curves-through-points", "Pulled curves", "entry", _crv_joint),
+    "crv-mixes": Kind("curves-through-points", "Pulled curves", "intermediate", _crv_mixes),
+    "crv-hide": Kind("curves-through-points", "Which curve?", "intermediate", _crv_hide),
+    "crv-choose": Kind("curves-through-points", "Which curve?", "entry", _crv_choose),
+    "crv-which": Kind("curves-through-points", "Which curve?", "entry", _crv_which, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

@@ -3337,6 +3337,1670 @@
       "answer": "D",
       "category": "NM31: Which way?",
       "explanation": "It costs almost nothing and catches most mistakes."
+    },
+    {
+      "id": "nm32-q1",
+      "type": "multiple-choice",
+      "prompt": "You go $`\\frac{1}{4}`$ of the way from one measured place to the next. How far do you go between the two values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Halfway, because it's a guess"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{4}`$ of the way"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{16}`$ of the way"
+        },
+        {
+          "id": "D",
+          "text": "Also $`\\frac{1}{4}`$ of the way"
+        }
+      ],
+      "answer": "D",
+      "category": "NM32: Between two measurements",
+      "explanation": "The line changes evenly."
+    },
+    {
+      "id": "nm32-q2",
+      "type": "multiple-choice",
+      "prompt": "What does linear interpolation assume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That the change between two points is even"
+        },
+        {
+          "id": "B",
+          "text": "That both values are the same"
+        },
+        {
+          "id": "C",
+          "text": "That the values rise"
+        },
+        {
+          "id": "D",
+          "text": "That the measurements have no units"
+        }
+      ],
+      "answer": "A",
+      "category": "NM32: Between two measurements",
+      "explanation": "If something else happened in between, the line can't know."
+    },
+    {
+      "id": "nm32-q3",
+      "type": "multiple-choice",
+      "prompt": "In the mix $`(1 - t) \\cdot u + t \\cdot v`$, whose value counts more at $`t = 0.9`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first one, $`u`$"
+        },
+        {
+          "id": "B",
+          "text": "The second one, $`v`$"
+        },
+        {
+          "id": "C",
+          "text": "Both count the same"
+        },
+        {
+          "id": "D",
+          "text": "Neither, it's their product"
+        }
+      ],
+      "answer": "B",
+      "category": "NM32: Between two measurements",
+      "explanation": "Its weight is 0.9, because you're close to it."
+    },
+    {
+      "id": "nm32-q4",
+      "type": "multiple-choice",
+      "prompt": "You know the value and look for the place. What do you do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the mean of both places"
+        },
+        {
+          "id": "B",
+          "text": "Measure again at both places"
+        },
+        {
+          "id": "C",
+          "text": "Swap the roles of the place and the value"
+        },
+        {
+          "id": "D",
+          "text": "Turn the slope into its opposite"
+        }
+      ],
+      "answer": "C",
+      "category": "NM32: Between two measurements",
+      "explanation": "The line works in both directions, unless it's flat."
+    },
+    {
+      "id": "nm33-q1",
+      "type": "multiple-choice",
+      "prompt": "What's special about one of Lagrange's building blocks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's 1 at all the places"
+        },
+        {
+          "id": "B",
+          "text": "It's a line through two of the points"
+        },
+        {
+          "id": "C",
+          "text": "It has the value of its point everywhere"
+        },
+        {
+          "id": "D",
+          "text": "It's 1 at its own place and 0 at all the others"
+        }
+      ],
+      "answer": "D",
+      "category": "NM33: Everyone gets a turn",
+      "explanation": "So at each place, only one block speaks."
+    },
+    {
+      "id": "nm33-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a block get divided by a number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that its zeros move to the right places"
+        },
+        {
+          "id": "B",
+          "text": "So that its degree gets smaller"
+        },
+        {
+          "id": "C",
+          "text": "So that it's never negative"
+        },
+        {
+          "id": "D",
+          "text": "So that it's exactly 1 at its own place"
+        }
+      ],
+      "answer": "D",
+      "category": "NM33: Everyone gets a turn",
+      "explanation": "You divide by the value that the product has there."
+    },
+    {
+      "id": "nm33-q3",
+      "type": "multiple-choice",
+      "prompt": "Ten points have different places. How many polynomials with a degree of at most 9 go through all of them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "10"
+        },
+        {
+          "id": "C",
+          "text": "Infinitely many"
+        },
+        {
+          "id": "D",
+          "text": "Exactly 1"
+        }
+      ],
+      "answer": "D",
+      "category": "NM33: Everyone gets a turn",
+      "explanation": "The difference of two would have ten zeros, and that's too many for its degree."
+    },
+    {
+      "id": "nm33-q4",
+      "type": "multiple-choice",
+      "prompt": "All given values are 7. Which curve do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A parabola with its top at 7"
+        },
+        {
+          "id": "B",
+          "text": "The flat line at 7"
+        },
+        {
+          "id": "C",
+          "text": "A curve that swings around 7"
+        },
+        {
+          "id": "D",
+          "text": "None, because the values have to differ"
+        }
+      ],
+      "answer": "B",
+      "category": "NM33: Everyone gets a turn",
+      "explanation": "The blocks add up to 1 everywhere."
+    },
+    {
+      "id": "nm34-q1",
+      "type": "multiple-choice",
+      "prompt": "What's good about the Newton form if a new point comes in?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can leave out the oldest point"
+        },
+        {
+          "id": "B",
+          "text": "The degree stays the same"
+        },
+        {
+          "id": "C",
+          "text": "The curve doesn't change"
+        },
+        {
+          "id": "D",
+          "text": "You only add one term"
+        }
+      ],
+      "answer": "D",
+      "category": "NM34: One more point",
+      "explanation": "The new term is 0 at all the old places."
+    },
+    {
+      "id": "nm34-q2",
+      "type": "multiple-choice",
+      "prompt": "What's in the first step of the table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sums of neighbors"
+        },
+        {
+          "id": "B",
+          "text": "The values themselves"
+        },
+        {
+          "id": "C",
+          "text": "The zeros of the curve"
+        },
+        {
+          "id": "D",
+          "text": "Slopes between neighbors"
+        }
+      ],
+      "answer": "D",
+      "category": "NM34: One more point",
+      "explanation": "Difference of the values, divided by the difference of the places."
+    },
+    {
+      "id": "nm34-q3",
+      "type": "multiple-choice",
+      "prompt": "An entry in the second step reaches over three points. By what do you divide?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The distance between the first two"
+        },
+        {
+          "id": "B",
+          "text": "The number 2"
+        },
+        {
+          "id": "C",
+          "text": "The distance between the first and the last of them"
+        },
+        {
+          "id": "D",
+          "text": "The number of points"
+        }
+      ],
+      "answer": "C",
+      "category": "NM34: One more point",
+      "explanation": "Always take the outer places."
+    },
+    {
+      "id": "nm34-q4",
+      "type": "multiple-choice",
+      "prompt": "A whole column of the table is 0. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a mistake in the table"
+        },
+        {
+          "id": "B",
+          "text": "A smaller degree is already enough"
+        },
+        {
+          "id": "C",
+          "text": "All values are 0"
+        },
+        {
+          "id": "D",
+          "text": "The points are too close together"
+        }
+      ],
+      "answer": "B",
+      "category": "NM34: One more point",
+      "explanation": "There's nothing to add from there on."
+    },
+    {
+      "id": "nm35-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Neville's method mix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The largest and the smallest value"
+        },
+        {
+          "id": "B",
+          "text": "The place and the value"
+        },
+        {
+          "id": "C",
+          "text": "Two guesses from neighboring groups of points"
+        },
+        {
+          "id": "D",
+          "text": "A guess and a random number"
+        }
+      ],
+      "answer": "C",
+      "category": "NM35: No formula needed",
+      "explanation": "Each mix knows one more point."
+    },
+    {
+      "id": "nm35-q2",
+      "type": "multiple-choice",
+      "prompt": "Along the first row, the numbers hardly change anymore. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The points are on a parabola"
+        },
+        {
+          "id": "B",
+          "text": "There's a mistake in the last row"
+        },
+        {
+          "id": "C",
+          "text": "The curve is flat"
+        },
+        {
+          "id": "D",
+          "text": "The value has probably settled"
+        }
+      ],
+      "answer": "D",
+      "category": "NM35: No formula needed",
+      "explanation": "It isn't a proof, but it's a good hint."
+    },
+    {
+      "id": "nm35-q3",
+      "type": "multiple-choice",
+      "prompt": "You only want the value of the curve at one place. Do you need its formula?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, there's no other way"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but only its first number"
+        },
+        {
+          "id": "C",
+          "text": "No, the nearest point is always exact"
+        },
+        {
+          "id": "D",
+          "text": "No, the table gives you the value directly"
+        }
+      ],
+      "answer": "D",
+      "category": "NM35: No formula needed",
+      "explanation": "Mix two neighbors, again and again."
+    },
+    {
+      "id": "nm35-q4",
+      "type": "multiple-choice",
+      "prompt": "When can't you read a table of points backwards?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the same value comes up twice"
+        },
+        {
+          "id": "B",
+          "text": "If there are more than three points"
+        },
+        {
+          "id": "C",
+          "text": "If a value is negative"
+        },
+        {
+          "id": "D",
+          "text": "If the places aren't even"
+        }
+      ],
+      "answer": "A",
+      "category": "NM35: No formula needed",
+      "explanation": "Then one value would need two places."
+    },
+    {
+      "id": "nm36-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the parts of the error between the points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The distances to all places, a derivative and a factorial"
+        },
+        {
+          "id": "B",
+          "text": "The number of points and the largest of the given values"
+        },
+        {
+          "id": "C",
+          "text": "The slope at the first point and the length of the range"
+        },
+        {
+          "id": "D",
+          "text": "The sum of all values, divided by the number of points"
+        }
+      ],
+      "answer": "A",
+      "category": "NM36: How far off in between?",
+      "explanation": "The product of the distances is 0 at each point."
+    },
+    {
+      "id": "nm36-q2",
+      "type": "multiple-choice",
+      "prompt": "The second derivative is at most 1, and the step is $`h`$. What's the limit for a broken line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{h}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`h`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{h^2}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{h^3}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "NM36: How far off in between?",
+      "explanation": "Largest product $`\\frac{h^2}{4}`$, divided by 2!"
+    },
+    {
+      "id": "nm36-q3",
+      "type": "multiple-choice",
+      "prompt": "A table gets twice as many lines, so its step is half as long. What happens to the error of a line between neighbors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets about 2 times smaller"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It gets about 8 times smaller"
+        },
+        {
+          "id": "D",
+          "text": "It gets about 4 times smaller"
+        }
+      ],
+      "answer": "D",
+      "category": "NM36: How far off in between?",
+      "explanation": "The error has the factor $`h^2`$."
+    },
+    {
+      "id": "nm36-q4",
+      "type": "multiple-choice",
+      "prompt": "When does the error formula promise nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the function is a sine"
+        },
+        {
+          "id": "B",
+          "text": "If the values are measured with noise"
+        },
+        {
+          "id": "C",
+          "text": "If you look between two points"
+        },
+        {
+          "id": "D",
+          "text": "If there are four points or more"
+        }
+      ],
+      "answer": "B",
+      "category": "NM36: How far off in between?",
+      "explanation": "It needs a function with enough derivatives, and you have to know how large they are."
+    },
+    {
+      "id": "nm37-q1",
+      "type": "multiple-choice",
+      "prompt": "What's Runge's phenomenon?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A polynomial through many points has more zeros than its degree allows"
+        },
+        {
+          "id": "B",
+          "text": "The more points you take, the slower the computer finds the polynomial"
+        },
+        {
+          "id": "C",
+          "text": "Through many even points, a polynomial can swing wildly near the edges"
+        },
+        {
+          "id": "D",
+          "text": "The values in the middle of a table are always less exact than at its edges"
+        }
+      ],
+      "answer": "C",
+      "category": "NM37: More points, more trouble",
+      "explanation": "His hill is harmless, but the polynomial isn't."
+    },
+    {
+      "id": "nm37-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does the polynomial through many even points behave well?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At the edges"
+        },
+        {
+          "id": "B",
+          "text": "In the middle"
+        },
+        {
+          "id": "C",
+          "text": "Nowhere"
+        },
+        {
+          "id": "D",
+          "text": "Just outside of the points"
+        }
+      ],
+      "answer": "B",
+      "category": "NM37: More points, more trouble",
+      "explanation": "There, the product of the distances is small."
+    },
+    {
+      "id": "nm37-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do more even points help with the sine, but not with Runge's hill?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sine is 0 at 0"
+        },
+        {
+          "id": "B",
+          "text": "The sine goes on forever"
+        },
+        {
+          "id": "C",
+          "text": "The derivatives of the sine stay small"
+        },
+        {
+          "id": "D",
+          "text": "The hill has no derivatives"
+        }
+      ],
+      "answer": "C",
+      "category": "NM37: More points, more trouble",
+      "explanation": "For the hill, they grow faster than $`n!`$."
+    },
+    {
+      "id": "nm37-q4",
+      "type": "multiple-choice",
+      "prompt": "A curve goes through all your points. What should you still do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add up the values of all the points"
+        },
+        {
+          "id": "B",
+          "text": "Look at a drawing between the points"
+        },
+        {
+          "id": "C",
+          "text": "Raise the degree by one, to be sure"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because it can't be wrong"
+        }
+      ],
+      "answer": "B",
+      "category": "NM37: More points, more trouble",
+      "explanation": "Between the points, it can do anything."
+    },
+    {
+      "id": "nm38-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find Chebyshev's places?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take even steps on the line, and leave out every second one"
+        },
+        {
+          "id": "B",
+          "text": "Take random places, and keep those with the smallest values"
+        },
+        {
+          "id": "C",
+          "text": "Start in the middle, and double the distance with each step"
+        },
+        {
+          "id": "D",
+          "text": "Take even steps on a half circle, and look at it from above"
+        }
+      ],
+      "answer": "D",
+      "category": "NM38: Crowd the edges",
+      "explanation": "So they're crowded near both ends."
+    },
+    {
+      "id": "nm38-q2",
+      "type": "multiple-choice",
+      "prompt": "What do these places make as small as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of points"
+        },
+        {
+          "id": "B",
+          "text": "The derivative of the function"
+        },
+        {
+          "id": "C",
+          "text": "The largest product of the distances"
+        },
+        {
+          "id": "D",
+          "text": "The length of the range"
+        }
+      ],
+      "answer": "C",
+      "category": "NM38: Crowd the edges",
+      "explanation": "It's $`\\frac{1}{2^{n-1}}`$ on the range from -1 to 1."
+    },
+    {
+      "id": "nm38-q3",
+      "type": "multiple-choice",
+      "prompt": "When can't you use Chebyshev's places?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the function is smooth"
+        },
+        {
+          "id": "B",
+          "text": "If the range isn't from -1 to 1"
+        },
+        {
+          "id": "C",
+          "text": "If somebody else has fixed the places already"
+        },
+        {
+          "id": "D",
+          "text": "If you need more than ten points"
+        }
+      ],
+      "answer": "C",
+      "category": "NM38: Crowd the edges",
+      "explanation": "A station that measures every hour doesn't ask you."
+    },
+    {
+      "id": "nm38-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens to Runge's hill with more and more of Chebyshev's places?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The swings at the edges get wilder"
+        },
+        {
+          "id": "B",
+          "text": "The error gets smaller and smaller"
+        },
+        {
+          "id": "C",
+          "text": "The polynomial turns into a line"
+        },
+        {
+          "id": "D",
+          "text": "Nothing changes from 11 points on"
+        }
+      ],
+      "answer": "B",
+      "category": "NM38: Crowd the edges",
+      "explanation": "Same function, same kind of curve, only better places."
+    },
+    {
+      "id": "nm39-q1",
+      "type": "multiple-choice",
+      "prompt": "You extrapolate a curve. What are you doing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You guess between two known places"
+        },
+        {
+          "id": "B",
+          "text": "You guess beyond the known places"
+        },
+        {
+          "id": "C",
+          "text": "You raise its degree"
+        },
+        {
+          "id": "D",
+          "text": "You leave out its first point"
+        }
+      ],
+      "answer": "B",
+      "category": "NM39: Don't trust the outside",
+      "explanation": "Nobody holds the curve there."
+    },
+    {
+      "id": "nm39-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does a curve with a high degree run off so fast outside?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its highest power takes over"
+        },
+        {
+          "id": "B",
+          "text": "It has no value there"
+        },
+        {
+          "id": "C",
+          "text": "Its points get closer together"
+        },
+        {
+          "id": "D",
+          "text": "Its slope is 0 there"
+        }
+      ],
+      "answer": "A",
+      "category": "NM39: Don't trust the outside",
+      "explanation": "The product of the distances explodes."
+    },
+    {
+      "id": "nm39-q3",
+      "type": "multiple-choice",
+      "prompt": "The coffee curve said -86 degrees after an hour. What was missing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A fifth measurement during the first fifteen minutes"
+        },
+        {
+          "id": "B",
+          "text": "A polynomial with a higher degree than three"
+        },
+        {
+          "id": "C",
+          "text": "The knowledge that coffee doesn't get colder than the room"
+        },
+        {
+          "id": "D",
+          "text": "A thermometer that shows more digits after the point"
+        }
+      ],
+      "answer": "C",
+      "category": "NM39: Don't trust the outside",
+      "explanation": "Four numbers can't know that."
+    },
+    {
+      "id": "nm39-q4",
+      "type": "multiple-choice",
+      "prompt": "You need a forecast. What makes it better?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The highest degree that the points allow"
+        },
+        {
+          "id": "B",
+          "text": "A simple curve that fits what you know about the thing"
+        },
+        {
+          "id": "C",
+          "text": "As many digits as possible"
+        },
+        {
+          "id": "D",
+          "text": "A curve through every single point, even the noisy ones"
+        }
+      ],
+      "answer": "B",
+      "category": "NM39: Don't trust the outside",
+      "explanation": "And don't go far beyond the last point."
+    },
+    {
+      "id": "nm40-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can't a broken line swing up at the edges?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only uses the points in the middle"
+        },
+        {
+          "id": "B",
+          "text": "It has the same slope everywhere"
+        },
+        {
+          "id": "C",
+          "text": "It leaves out the outer points"
+        },
+        {
+          "id": "D",
+          "text": "Each piece only depends on its own two points"
+        }
+      ],
+      "answer": "D",
+      "category": "NM40: Dot to dot",
+      "explanation": "What happens far away doesn't touch it."
+    },
+    {
+      "id": "nm40-q2",
+      "type": "multiple-choice",
+      "prompt": "You want an error that's 100 times smaller with a broken line. How many times as many points do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 2 times"
+        },
+        {
+          "id": "B",
+          "text": "About 10 times"
+        },
+        {
+          "id": "C",
+          "text": "About 100 times"
+        },
+        {
+          "id": "D",
+          "text": "About 7 times"
+        }
+      ],
+      "answer": "B",
+      "category": "NM40: Dot to dot",
+      "explanation": "The error has the factor $`h^2`$."
+    },
+    {
+      "id": "nm40-q3",
+      "type": "multiple-choice",
+      "prompt": "How does a program find the right piece among a million points quickly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It starts at the first point and goes on until it has passed the place"
+        },
+        {
+          "id": "B",
+          "text": "It picks random points until one of them happens to fit the place"
+        },
+        {
+          "id": "C",
+          "text": "It sorts the points by their values and takes the largest one"
+        },
+        {
+          "id": "D",
+          "text": "It looks at the middle one, and throws half of them away each time"
+        }
+      ],
+      "answer": "D",
+      "category": "NM40: Dot to dot",
+      "explanation": "About 20 looks are enough."
+    },
+    {
+      "id": "nm40-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the weak spot of a broken line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It misses the given points"
+        },
+        {
+          "id": "B",
+          "text": "It's slow to work out"
+        },
+        {
+          "id": "C",
+          "text": "It has corners"
+        },
+        {
+          "id": "D",
+          "text": "It needs even places"
+        }
+      ],
+      "answer": "C",
+      "category": "NM40: Dot to dot",
+      "explanation": "The slope jumps at each point."
+    },
+    {
+      "id": "nm41-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does it take a cubic to fit two points and two slopes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A cubic has three zeros, one for each pair"
+        },
+        {
+          "id": "B",
+          "text": "That's four wishes, and a cubic has four numbers"
+        },
+        {
+          "id": "C",
+          "text": "Only a cubic can have a slope of 0 at one end"
+        },
+        {
+          "id": "D",
+          "text": "A parabola can't go through two points"
+        }
+      ],
+      "answer": "B",
+      "category": "NM41: Slopes count, too",
+      "explanation": "One number for each wish."
+    },
+    {
+      "id": "nm41-q2",
+      "type": "multiple-choice",
+      "prompt": "When do two neighboring pieces meet without a corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If they have the same length"
+        },
+        {
+          "id": "B",
+          "text": "If both of them are lines"
+        },
+        {
+          "id": "C",
+          "text": "If they have the same slope at the common point"
+        },
+        {
+          "id": "D",
+          "text": "If the common point is a zero"
+        }
+      ],
+      "answer": "C",
+      "category": "NM41: Slopes count, too",
+      "explanation": "The same value isn't enough."
+    },
+    {
+      "id": "nm41-q3",
+      "type": "multiple-choice",
+      "prompt": "What's special about $`3t^2 - 2t^3`$ between 0 and 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's the shortest way"
+        },
+        {
+          "id": "B",
+          "text": "It has its top in the middle"
+        },
+        {
+          "id": "C",
+          "text": "It's 0 at both ends"
+        },
+        {
+          "id": "D",
+          "text": "It starts flat and ends flat"
+        }
+      ],
+      "answer": "D",
+      "category": "NM41: Slopes count, too",
+      "explanation": "That's why things that move along it start and stop softly."
+    },
+    {
+      "id": "nm41-q4",
+      "type": "multiple-choice",
+      "prompt": "Nobody tells you the slope at a point. What's a good guess?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slope from the first point to the last one"
+        },
+        {
+          "id": "B",
+          "text": "Always 0"
+        },
+        {
+          "id": "C",
+          "text": "The value at the point, divided by its place"
+        },
+        {
+          "id": "D",
+          "text": "The slope from the point before it to the point after it"
+        }
+      ],
+      "answer": "D",
+      "category": "NM41: Slopes count, too",
+      "explanation": "Only the neighbors count."
+    },
+    {
+      "id": "nm42-q1",
+      "type": "multiple-choice",
+      "prompt": "On what do two pieces of a cubic spline agree where they meet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Value, slope and second derivative"
+        },
+        {
+          "id": "B",
+          "text": "Only the value"
+        },
+        {
+          "id": "C",
+          "text": "Value and slope, but not the bending"
+        },
+        {
+          "id": "D",
+          "text": "All derivatives, so they're the same cubic"
+        }
+      ],
+      "answer": "A",
+      "category": "NM42: A ruler that bends",
+      "explanation": "So nobody can see the seam."
+    },
+    {
+      "id": "nm42-q2",
+      "type": "multiple-choice",
+      "prompt": "What was a spline before it was math?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A thin strip of wood that shipbuilders bent"
+        },
+        {
+          "id": "B",
+          "text": "A string with knots for measuring fields"
+        },
+        {
+          "id": "C",
+          "text": "A wheel with teeth in an old clock"
+        },
+        {
+          "id": "D",
+          "text": "A chart with the depths of the sea"
+        }
+      ],
+      "answer": "A",
+      "category": "NM42: A ruler that bends",
+      "explanation": "It bends as little as it can between the weights."
+    },
+    {
+      "id": "nm42-q3",
+      "type": "multiple-choice",
+      "prompt": "What does \"natural\" mean for a spline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slope is 0 at both ends"
+        },
+        {
+          "id": "B",
+          "text": "It has no formula"
+        },
+        {
+          "id": "C",
+          "text": "The second derivative is 0 at both ends"
+        },
+        {
+          "id": "D",
+          "text": "It goes through whole numbers only"
+        }
+      ],
+      "answer": "C",
+      "category": "NM42: A ruler that bends",
+      "explanation": "It runs out straight, as the strip of wood does."
+    },
+    {
+      "id": "nm42-q4",
+      "type": "multiple-choice",
+      "prompt": "You move one point of a spline. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the two pieces next to it change, and all others stay"
+        },
+        {
+          "id": "B",
+          "text": "The whole curve moves up or down by the same distance"
+        },
+        {
+          "id": "C",
+          "text": "The whole curve changes, but far away only by a tiny bit"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because the slopes are fixed by the other points"
+        }
+      ],
+      "answer": "C",
+      "category": "NM42: A ruler that bends",
+      "explanation": "The change fades from point to point."
+    },
+    {
+      "id": "nm43-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you solve a system for if you want a spline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One zero for each piece"
+        },
+        {
+          "id": "B",
+          "text": "The length of each piece"
+        },
+        {
+          "id": "C",
+          "text": "One slope for each point"
+        },
+        {
+          "id": "D",
+          "text": "The places of the points"
+        }
+      ],
+      "answer": "C",
+      "category": "NM43: One sweep for every slope",
+      "explanation": "With the slopes, every piece is a Hermite piece."
+    },
+    {
+      "id": "nm43-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a tridiagonal matrix?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One with numbers only on the diagonal and right next to it"
+        },
+        {
+          "id": "B",
+          "text": "One with exactly three rows and three columns in it"
+        },
+        {
+          "id": "C",
+          "text": "One where every row holds the same three numbers"
+        },
+        {
+          "id": "D",
+          "text": "One with a 0 in each place of the main diagonal"
+        }
+      ],
+      "answer": "A",
+      "category": "NM43: One sweep for every slope",
+      "explanation": "Each equation only knows its neighbors."
+    },
+    {
+      "id": "nm43-q3",
+      "type": "multiple-choice",
+      "prompt": "A tridiagonal system gets twice as large. How much more work is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 4 times"
+        },
+        {
+          "id": "B",
+          "text": "About 2 times"
+        },
+        {
+          "id": "C",
+          "text": "About 8 times"
+        },
+        {
+          "id": "D",
+          "text": "About 16 times"
+        }
+      ],
+      "answer": "B",
+      "category": "NM43: One sweep for every slope",
+      "explanation": "One sweep down and one up."
+    },
+    {
+      "id": "nm43-q4",
+      "type": "multiple-choice",
+      "prompt": "You know the slopes at both ends of the real curve. Which spline do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A natural one"
+        },
+        {
+          "id": "B",
+          "text": "A broken one"
+        },
+        {
+          "id": "C",
+          "text": "One without its end pieces"
+        },
+        {
+          "id": "D",
+          "text": "A clamped one"
+        }
+      ],
+      "answer": "D",
+      "category": "NM43: One sweep for every slope",
+      "explanation": "Use what you know."
+    },
+    {
+      "id": "nm44-q1",
+      "type": "multiple-choice",
+      "prompt": "Which points does a Bézier curve always go through?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of them"
+        },
+        {
+          "id": "B",
+          "text": "Only the one in the middle"
+        },
+        {
+          "id": "C",
+          "text": "None of them"
+        },
+        {
+          "id": "D",
+          "text": "The first and the last one"
+        }
+      ],
+      "answer": "D",
+      "category": "NM44: Pull, don't touch",
+      "explanation": "The others only pull."
+    },
+    {
+      "id": "nm44-q2",
+      "type": "multiple-choice",
+      "prompt": "In which direction does the curve start?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Toward its second point"
+        },
+        {
+          "id": "B",
+          "text": "Toward its last point"
+        },
+        {
+          "id": "C",
+          "text": "Straight up"
+        },
+        {
+          "id": "D",
+          "text": "Toward the middle of all its points"
+        }
+      ],
+      "answer": "A",
+      "category": "NM44: Pull, don't touch",
+      "explanation": "So you can see the slopes in the drawing."
+    },
+    {
+      "id": "nm44-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't a Bézier curve swing far away from its points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its degree is never higher than two"
+        },
+        {
+          "id": "B",
+          "text": "It's a mix with weights that are never negative"
+        },
+        {
+          "id": "C",
+          "text": "It's cut off at the edges of the drawing"
+        },
+        {
+          "id": "D",
+          "text": "Its points are always on one line"
+        }
+      ],
+      "answer": "B",
+      "category": "NM44: Pull, don't touch",
+      "explanation": "A true mix stays in between."
+    },
+    {
+      "id": "nm44-q4",
+      "type": "multiple-choice",
+      "prompt": "You want to turn a letter made of Bézier curves. What do you turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every single dot of the curve"
+        },
+        {
+          "id": "B",
+          "text": "Only its points"
+        },
+        {
+          "id": "C",
+          "text": "The weights"
+        },
+        {
+          "id": "D",
+          "text": "The time $`t`$"
+        }
+      ],
+      "answer": "B",
+      "category": "NM44: Pull, don't touch",
+      "explanation": "The curve follows by itself."
+    },
+    {
+      "id": "nm45-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do in each round of de Casteljau's algorithm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Go halfway on the longest line and leave the others out"
+        },
+        {
+          "id": "B",
+          "text": "Draw a tangent at each point and see where they meet"
+        },
+        {
+          "id": "C",
+          "text": "Go the same part of the way on every line between neighbors"
+        },
+        {
+          "id": "D",
+          "text": "Move every point by one unit toward the origin"
+        }
+      ],
+      "answer": "C",
+      "category": "NM45: Line after line",
+      "explanation": "Each round has one point less, until there's only one."
+    },
+    {
+      "id": "nm45-q2",
+      "type": "multiple-choice",
+      "prompt": "What else do you get when you find a point this way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of the curve"
+        },
+        {
+          "id": "B",
+          "text": "The area below the curve"
+        },
+        {
+          "id": "C",
+          "text": "All the zeros of the curve"
+        },
+        {
+          "id": "D",
+          "text": "The points for both parts of the curve"
+        }
+      ],
+      "answer": "D",
+      "category": "NM45: Line after line",
+      "explanation": "So you can cut the curve there."
+    },
+    {
+      "id": "nm45-q3",
+      "type": "multiple-choice",
+      "prompt": "How does a computer draw a Bézier curve with lines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It draws lines between all pairs of its pulling points"
+        },
+        {
+          "id": "B",
+          "text": "It draws the first and the last tangent and rounds the corner"
+        },
+        {
+          "id": "C",
+          "text": "It draws a circle through three of its points"
+        },
+        {
+          "id": "D",
+          "text": "It cuts it again and again, until each piece is almost straight"
+        }
+      ],
+      "answer": "D",
+      "category": "NM45: Line after line",
+      "explanation": "The pieces get flat very quickly."
+    },
+    {
+      "id": "nm45-q4",
+      "type": "multiple-choice",
+      "prompt": "Two Bézier curves meet. When is there no corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If both curves have the same number of points and the same length"
+        },
+        {
+          "id": "B",
+          "text": "If the common point is on a line between the two pulling points next to it"
+        },
+        {
+          "id": "C",
+          "text": "If both pulling points next to it are at exactly the same place"
+        },
+        {
+          "id": "D",
+          "text": "If the common point is the highest point of both of the curves"
+        }
+      ],
+      "answer": "B",
+      "category": "NM45: Line after line",
+      "explanation": "Drawing programs keep both handles on one line."
+    },
+    {
+      "id": "nm46-q1",
+      "type": "multiple-choice",
+      "prompt": "What's overfitting?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A curve has too few numbers"
+        },
+        {
+          "id": "B",
+          "text": "A curve has learned the noise by heart"
+        },
+        {
+          "id": "C",
+          "text": "A curve doesn't reach the last point"
+        },
+        {
+          "id": "D",
+          "text": "A curve uses the wrong units"
+        }
+      ],
+      "answer": "B",
+      "category": "NM46: Too clever for the data",
+      "explanation": "It's perfect for the known points and poor for new ones."
+    },
+    {
+      "id": "nm46-q2",
+      "type": "multiple-choice",
+      "prompt": "The fit to the known points gets better with each higher degree. What does that prove?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The highest degree is the best one"
+        },
+        {
+          "id": "B",
+          "text": "The points have no noise"
+        },
+        {
+          "id": "C",
+          "text": "The points are on a parabola"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because it always does"
+        }
+      ],
+      "answer": "D",
+      "category": "NM46: Too clever for the data",
+      "explanation": "A higher degree can do everything that a lower one can."
+    },
+    {
+      "id": "nm46-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you test a curve without new measurements?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fit all the points twice, and see whether both of the curves agree"
+        },
+        {
+          "id": "B",
+          "text": "Hide a point, fit the rest, and see how close the curve gets to it"
+        },
+        {
+          "id": "C",
+          "text": "Take the mean of all points, and see whether the curve goes through"
+        },
+        {
+          "id": "D",
+          "text": "Raise the degree until the curve goes through each of the points"
+        }
+      ],
+      "answer": "B",
+      "category": "NM46: Too clever for the data",
+      "explanation": "Do it for every point, and add up the squares."
+    },
+    {
+      "id": "nm46-q4",
+      "type": "multiple-choice",
+      "prompt": "Your values are measured with a shaky hand. What kind of curve do you want?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One that goes through each point exactly"
+        },
+        {
+          "id": "B",
+          "text": "One with as many numbers as there are points"
+        },
+        {
+          "id": "C",
+          "text": "A broken line through all points, with every corner in it"
+        },
+        {
+          "id": "D",
+          "text": "One that passes close by, with fewer numbers than points"
+        }
+      ],
+      "answer": "D",
+      "category": "NM46: Too clever for the data",
+      "explanation": "You know that each point is a bit wrong."
+    },
+    {
+      "id": "nm47-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the first question before you choose a curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Which color should it have?"
+        },
+        {
+          "id": "B",
+          "text": "Is the number of points even?"
+        },
+        {
+          "id": "C",
+          "text": "Is the first value positive?"
+        },
+        {
+          "id": "D",
+          "text": "Are the values exact or noisy?"
+        }
+      ],
+      "answer": "D",
+      "category": "NM47: Which curve?",
+      "explanation": "Noisy values want a best fit."
+    },
+    {
+      "id": "nm47-q2",
+      "type": "multiple-choice",
+      "prompt": "You know the place and the speed of a ship every minute. Which curve uses both?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hermite pieces"
+        },
+        {
+          "id": "B",
+          "text": "A broken line"
+        },
+        {
+          "id": "C",
+          "text": "A polynomial at Chebyshev's places"
+        },
+        {
+          "id": "D",
+          "text": "A best line"
+        }
+      ],
+      "answer": "A",
+      "category": "NM47: Which curve?",
+      "explanation": "The speed is the slope."
+    },
+    {
+      "id": "nm47-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a natural spline do badly for $`e^x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^x`$ has no derivative at 0"
+        },
+        {
+          "id": "B",
+          "text": "The second derivative of $`e^x`$ isn't 0 at the ends"
+        },
+        {
+          "id": "C",
+          "text": "$`e^x`$ is never negative"
+        },
+        {
+          "id": "D",
+          "text": "$`e^x`$ grows too slowly for it"
+        }
+      ],
+      "answer": "B",
+      "category": "NM47: Which curve?",
+      "explanation": "The ends are forced to be straight."
+    },
+    {
+      "id": "nm47-q4",
+      "type": "multiple-choice",
+      "prompt": "You take twice as many points, and the curve hardly moves. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new points are useless mistakes"
+        },
+        {
+          "id": "B",
+          "text": "The function is a line"
+        },
+        {
+          "id": "C",
+          "text": "The curve is probably good"
+        },
+        {
+          "id": "D",
+          "text": "The curve has too many corners"
+        }
+      ],
+      "answer": "C",
+      "category": "NM47: Which curve?",
+      "explanation": "It has settled."
     }
   ]
 }

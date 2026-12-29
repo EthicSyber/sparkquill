@@ -16,6 +16,7 @@ from typing import Any, Callable
 from ..errors import MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxError, MathUnsolvedError
 from . import algebra as al
 from . import bases as bs
+from . import bends as be
 from . import calculus as ca
 from . import chance as pr
 from . import conics
@@ -2996,6 +2997,10 @@ def t_fixedpoint(e, start, *times):
     return Answer(*gu.fixed_point(_expr(e), _expr(start), *map(_int, times)))
 
 
+def _on_points(work: Callable) -> Callable:
+    return lambda *points: Answer(*work(list(points)))
+
+
 def _bundle(v) -> list:
     if not isinstance(v, list):
         raise MathShapeError("This needs several equations in brackets.", hint="An example: newtonsystem((x^2 + y^2 - 4, x*y - 1), (2, 0.5)).")
@@ -3493,6 +3498,20 @@ TOOLS = (
     _t(15, "jacobi(matrix, right side, times)", "A linear system, round by round, with the numbers of the round before.", "jacobi([[4, 1], [1, 3]], [9, 5])", _row_by_row(gu.jacobi), 2, 3),
     _t(15, "seidel(matrix, right side, times)", "A linear system, round by round, with each new number used at once.", "seidel([[4, 1], [1, 3]], [9, 5])", _row_by_row(gu.seidel), 2, 3),
     _t(15, "dominant(matrix)", "Whether the diagonal is strong enough for jacobi and seidel.", "dominant([[4, 1], [1, 3]])", lambda m: Answer(*gu.dominant(mx.check(m))), 1),
+    _t(15, "between(point, point, place)", "The value on the straight line between two points.", "between([10, 50], [20, 80], 14)", lambda p, q, x: Answer(*be.between(p, q, x)), 3),
+    _t(15, "turns(point, ...)", "Lagrange's way to a polynomial through points: each point gets its turn.", "turns([0, 1], [1, 3], [2, 2])", _on_points(be.turns), 2, 12),
+    _t(15, "divided(point, ...)", "Newton's way: the table of divided differences.", "divided([0, 1], [1, 3], [2, 2])", _on_points(be.divided), 2, 12),
+    _t(15, "neville(place, point, ...)", "The value of the polynomial through points at one place, step by step.", "neville(1.5, [0, 1], [1, 3], [2, 2])", lambda x, *ps: Answer(*be.neville(x, list(ps))), 3, 13),
+    _t(15, "howoff(function, [places], place)", "How far the polynomial through some points of a curve is from the curve.", "howoff(sin(x), [0, 1, 2, 3], 1.5)", lambda e, xs, x: Answer(*be.how_off(_expr(e), _numbers([xs]), _expr(x))), 3),
+    _t(15, "chebyshev(number, from, to)", "The best places for the points of a polynomial.", "chebyshev(5, -1, 1)", lambda n, a, b: Answer(*be.chebyshev(_int(n), _expr(a), _expr(b))), 3),
+    _t(15, "howclose(function, from, to, points)", "Four curves through points of a function, and the largest error of each one.", "howclose(1/(1 + 25x^2), -1, 1, 11)", lambda e, a, b, n: Answer(*be.how_close(_expr(e), _expr(a), _expr(b), _int(n))), 4),
+    _t(15, "hermite(point, slope, point, slope)", "The cubic through two points with two slopes.", "hermite([0, 0], 1, [1, 2], 0)", lambda *vs: Answer(*be.hermite(*vs)), 4),
+    _t(15, "spline(point, ...)", "The natural cubic spline, piece by piece.", "spline([0, 0], [1, 2], [2, 1], [3, 3])", _on_points(be.spline), 2, 12),
+    _t(15, "clamped(slope, slope, point, ...)", "A cubic spline with given slopes at its ends.", "clamped(0, 0, [0, 0], [1, 2], [2, 1])", lambda a, b, *ps: Answer(*be.spline(list(ps), a, b)), 4, 14),
+    _t(15, "splineat(place, point, ...)", "The height of the natural spline at one place.", "splineat(1.5, [0, 0], [1, 2], [2, 1], [3, 3])", lambda x, *ps: Answer(*be.spline_at(x, list(ps))), 3, 13),
+    _t(15, "bezier(point, ...)", "The formulas of a Bézier curve.", "bezier([0, 0], [1, 2], [3, 0])", _on_points(be.bezier), 2, 6),
+    _t(15, "bezierat(t, point, ...)", "One point of a Bézier curve, line after line, and how to cut the curve there.", "bezierat(1/2, [0, 0], [1, 2], [3, 0])", lambda t, *ps: Answer(*be.bezier_at(t, list(ps))), 3, 7),
+    _t(15, "leaveout(point, ...)", "Which degree guesses best what it hasn't seen.", "leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])", _on_points(be.leave_out), 4, 12),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)

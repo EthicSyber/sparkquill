@@ -1,0 +1,758 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "curves-through-points",
+  "title": "Curves through points",
+  "description": "Lines between two points, polynomials through many, their errors, broken lines, splines, Bézier curves, and the choice of a degree. You type every answer.",
+  "tags": [
+    "numerical-methods"
+  ],
+  "questions": [
+    {
+      "id": "crv-line",
+      "type": "command",
+      "prompt": "A line goes through $`(2, 7)`$ and $`(6, 15)`$. What's its value at 5?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "entry",
+      "explanation": "$`7 + \\frac{3}{4} \\cdot 8`$"
+    },
+    {
+      "id": "crv-line-down",
+      "type": "command",
+      "prompt": "A line goes through $`(0, 9)`$ and $`(10, 4)`$. What's its value at 4?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "entry",
+      "explanation": "It falls by 0.5 per step."
+    },
+    {
+      "id": "crv-part",
+      "type": "command",
+      "prompt": "How much of the way from 30 to 50 is behind you at 35? Give a fraction or a decimal.",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{35 - 30}{50 - 30}`$"
+    },
+    {
+      "id": "crv-mix",
+      "type": "command",
+      "prompt": "What's $`(1 - t) \\cdot 20 + t \\cdot 60`$ for $`t = 0.3`$?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "entry",
+      "explanation": "$`14 + 18`$"
+    },
+    {
+      "id": "crv-table",
+      "type": "command",
+      "prompt": "A table says that $`\\ln 5 \\approx 1.609`$ and $`\\ln 6 \\approx 1.792`$. What does the line between them say for $`\\ln 5.5`$? Give all four digits after the point.",
+      "accept": [
+        "1.7005"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "intermediate",
+      "explanation": "The mean of both. The true value is about 1.7047."
+    },
+    {
+      "id": "crv-back",
+      "type": "command",
+      "prompt": "It was 6 °C at 7 o'clock and 14 °C at 11 o'clock. At which hour does the line say 10 °C?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "intermediate",
+      "explanation": "4 of 8 degrees is half of the way."
+    },
+    {
+      "id": "crv-back-tank",
+      "type": "command",
+      "prompt": "A tank holds 300 liters at the start and 180 liters after 6 hours. After how many hours does the line say 220 liters?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "intermediate",
+      "explanation": "It loses 20 liters per hour."
+    },
+    {
+      "id": "crv-off-cube",
+      "type": "command",
+      "prompt": "$`x^3`$ is 1 at 1 and 27 at 3. By how much is the line between these points off at 2?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Between two points",
+      "difficulty": "intermediate",
+      "explanation": "The line says 14, and $`2^3 = 8`$."
+    },
+    {
+      "id": "crv-block",
+      "type": "command",
+      "prompt": "The places are 0, 2 and 3. Which value does $`(x - 2)(x - 3)`$ have at 0?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "entry",
+      "explanation": "$`(-2) \\cdot (-3)`$"
+    },
+    {
+      "id": "crv-block-own",
+      "type": "command",
+      "prompt": "The places are 1, 4 and 6. Lagrange's block for the place 4 is $`(x - 1)(x - 6)`$, divided by a number. By which number?",
+      "accept": [
+        "-6"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "entry",
+      "explanation": "$`(4 - 1)(4 - 6)`$"
+    },
+    {
+      "id": "crv-block-value",
+      "type": "command",
+      "prompt": "The places are 0, 1 and 2. What's Lagrange's block for the place 1 worth at 3?",
+      "accept": [
+        "-3"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3 \\cdot 1}{1 \\cdot (-1)}`$"
+    },
+    {
+      "id": "crv-block-sum",
+      "type": "command",
+      "prompt": "Lagrange's blocks for the places 1, 2, 5 and 9 are all worked out at 7. What do they add up to?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "They add up to 1 everywhere."
+    },
+    {
+      "id": "crv-parabola",
+      "type": "command",
+      "prompt": "Which polynomial with a degree of at most 2 goes through $`(0, 0)`$, $`(1, 1)`$ and $`(2, 4)`$?",
+      "accept": [
+        "x^2"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "There's only one, and $`x^2`$ does it."
+    },
+    {
+      "id": "crv-parabola-two",
+      "type": "command",
+      "prompt": "Which polynomial with a degree of at most 2 goes through $`(0, 1)`$, $`(1, 0)`$ and $`(2, 3)`$?",
+      "accept": [
+        "2x^2 - 3x + 1"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "advanced",
+      "explanation": "$`1 - x + 2x(x - 1)`$"
+    },
+    {
+      "id": "crv-degree",
+      "type": "command",
+      "prompt": "Nine points have different places. Which degree is always enough for a polynomial through all of them?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "entry",
+      "explanation": "One less than the number of points"
+    },
+    {
+      "id": "crv-divided-one",
+      "type": "command",
+      "prompt": "The points are $`(2, 3)`$ and $`(5, 15)`$. What's the divided difference of the two?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{15 - 3}{5 - 2}`$"
+    },
+    {
+      "id": "crv-divided-two",
+      "type": "command",
+      "prompt": "The points are $`(0, 1)`$, $`(1, 4)`$ and $`(3, 4)`$. What's the divided difference of all three?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0 - 3}{3 - 0}`$"
+    },
+    {
+      "id": "crv-newton-value",
+      "type": "command",
+      "prompt": "$`p(x) = 5 + 2x - 3x(x - 1)`$. What's $`p(2)`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "$`5 + 4 - 6`$"
+    },
+    {
+      "id": "crv-newton-next",
+      "type": "command",
+      "prompt": "$`p(x) = 1 + x + x(x - 1)`$ goes through three points. The new point is $`(3, 16)`$. Which number stands in front of the new term $`x(x - 1)(x - 2)`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "advanced",
+      "explanation": "$`p(3) = 10`$, so 6 is missing, and $`3 \\cdot 2 \\cdot 1 = 6`$."
+    },
+    {
+      "id": "crv-square-table",
+      "type": "command",
+      "prompt": "You make a table of divided differences for $`y = 4x^2 + x`$ at 0, 1, 3 and 8. Which number is in the whole second step?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "It's the number in front of $`x^2`$."
+    },
+    {
+      "id": "crv-neville",
+      "type": "command",
+      "prompt": "One line says 10 at your place, and another one says 6. The first one starts at the place 0, the second one ends at 5, and you're at 1. What does the mix say?",
+      "accept": [
+        "9.2"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4}{5} \\cdot 10 + \\frac{1}{5} \\cdot 6`$"
+    },
+    {
+      "id": "crv-neville-three",
+      "type": "command",
+      "prompt": "What's the value of the parabola through $`(0, 0)`$, $`(1, 2)`$ and $`(3, 0)`$ at 2?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "advanced",
+      "explanation": "The lines say 4 and 1, and you're $`\\frac{2}{3}`$ of the way from 0 to 3."
+    },
+    {
+      "id": "crv-inverse",
+      "type": "command",
+      "prompt": "$`f(2) = -3`$ and $`f(4) = 1`$. Swap the columns, and guess the zero with a line.",
+      "accept": [
+        "3.5"
+      ],
+      "match": "math",
+      "category": "One curve through all",
+      "difficulty": "intermediate",
+      "explanation": "0 is $`\\frac{3}{4}`$ of the way from -3 to 1."
+    },
+    {
+      "id": "crv-product",
+      "type": "command",
+      "prompt": "The places are 0, 1 and 3. How large is the product of the distances at 2? Leave the sign out.",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 1 \\cdot 1`$"
+    },
+    {
+      "id": "crv-limit",
+      "type": "command",
+      "prompt": "Three places are used, and the product of the distances is 0.3. The third derivative is at most 2 in size. What's the limit for the error?",
+      "accept": [
+        "0.1"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{0.3 \\cdot 2}{3!}`$"
+    },
+    {
+      "id": "crv-limit-line",
+      "type": "command",
+      "prompt": "A table of sines has the step 0.4. What's the limit for the error of a line between two neighbors?",
+      "accept": [
+        "0.02"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{h^2}{8}`$"
+    },
+    {
+      "id": "crv-step",
+      "type": "command",
+      "prompt": "The second derivative is at most 4 in size. You use lines and allow an error of 0.005. What's the largest step?",
+      "accept": [
+        "0.1"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{h^2}{8} \\cdot 4 = 0.005`$"
+    },
+    {
+      "id": "crv-at-point",
+      "type": "command",
+      "prompt": "The polynomial goes through the points of a function at 1, 2 and 4. How large is its error at 4?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "It goes through that point."
+    },
+    {
+      "id": "crv-runge",
+      "type": "command",
+      "prompt": "A polynomial through many even points swings wildly near the edges. After whom is this named?",
+      "accept": [
+        "Runge",
+        "Carl Runge",
+        "Runge's phenomenon"
+      ],
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "He showed it with a harmless little hill in 1901."
+    },
+    {
+      "id": "crv-hill",
+      "type": "command",
+      "prompt": "What's Runge's hill $`\\frac{1}{1 + 25x^2}`$ worth at 0.4?",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "entry",
+      "explanation": "$`25 \\cdot 0.16 = 4`$"
+    },
+    {
+      "id": "crv-cheb-two",
+      "type": "command",
+      "prompt": "What's the larger one of the two Chebyshev places between -1 and 1?",
+      "accept": [
+        "sqrt(2)/2"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\cos 45^\\circ`$"
+    },
+    {
+      "id": "crv-cheb-stretch",
+      "type": "command",
+      "prompt": "Chebyshev's three places between -1 and 1 are stretched to the range from 2 to 6. What's the largest one?",
+      "accept": [
+        "4 + sqrt(3)"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "advanced",
+      "explanation": "$`4 + 2 \\cdot \\frac{\\sqrt{3}}{2}`$"
+    },
+    {
+      "id": "crv-cheb-size",
+      "type": "command",
+      "prompt": "What's the largest product of the distances for 5 Chebyshev places between -1 and 1? Give a fraction.",
+      "accept": [
+        "1/16"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2^{n - 1}}`$"
+    },
+    {
+      "id": "crv-outside",
+      "type": "command",
+      "prompt": "The places are 0, 1, 2 and 3. How large is the product of the distances at 5?",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "$`5 \\cdot 4 \\cdot 3 \\cdot 2`$"
+    },
+    {
+      "id": "crv-forecast",
+      "type": "command",
+      "prompt": "A video has 100 views after one day and 180 after two. What does the line say for day 30?",
+      "accept": [
+        "2420"
+      ],
+      "match": "math",
+      "category": "How far off?",
+      "difficulty": "intermediate",
+      "explanation": "$`100 + 29 \\cdot 80`$. It's only a guess, and far outside."
+    },
+    {
+      "id": "crv-dots",
+      "type": "command",
+      "prompt": "The points $`(0, 4)`$, $`(3, 1)`$ and $`(5, 9)`$ are joined by lines. What's the value at 4?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "entry",
+      "explanation": "Halfway from 1 to 9"
+    },
+    {
+      "id": "crv-dots-error",
+      "type": "command",
+      "prompt": "A broken line with the step 0.2 is off by at most 0.036. About how large is the error with the step 0.1?",
+      "accept": [
+        "0.009"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "intermediate",
+      "explanation": "A quarter"
+    },
+    {
+      "id": "crv-dots-many",
+      "type": "command",
+      "prompt": "You want an error of a broken line that's 25 times smaller. How many times as many pieces do you need?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`5^2 = 25`$"
+    },
+    {
+      "id": "crv-find-piece",
+      "type": "command",
+      "prompt": "A program knows 2,000 places in order. How many looks at a middle place does it need at most to find the right piece?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`2^{11} = 2048`$"
+    },
+    {
+      "id": "crv-soft",
+      "type": "command",
+      "prompt": "$`s(t) = 3t^2 - 2t^3`$. What's $`s(0.1)`$?",
+      "accept": [
+        "0.028"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "entry",
+      "explanation": "$`0.03 - 0.002`$"
+    },
+    {
+      "id": "crv-soft-ride",
+      "type": "command",
+      "prompt": "A lift goes from 0 to 20 meters along $`20 \\cdot (3t^2 - 2t^3)`$. How high is it at $`t = \\frac{1}{4}`$?",
+      "accept": [
+        "3.125"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`20 \\cdot \\frac{5}{32}`$"
+    },
+    {
+      "id": "crv-hermite",
+      "type": "command",
+      "prompt": "A cubic goes from $`(0, 0)`$ to $`(1, 1)`$ with the slope 0 at the start and 3 at the end. What's its formula?",
+      "accept": [
+        "x^3"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "advanced",
+      "explanation": "$`1^3 = 1`$, and the slope $`3x^2`$ is 0 and 3 there."
+    },
+    {
+      "id": "crv-guess-slope",
+      "type": "command",
+      "prompt": "Guess the slope at the point $`(2, 5)`$ from its neighbors $`(1, 3)`$ and $`(5, 11)`$.",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Pieces",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{11 - 3}{5 - 1}`$"
+    },
+    {
+      "id": "crv-pieces",
+      "type": "command",
+      "prompt": "A cubic spline goes through 12 points. How many pieces does it have?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "entry",
+      "explanation": "One less than the number of points"
+    },
+    {
+      "id": "crv-unknown",
+      "type": "command",
+      "prompt": "A cubic spline goes through 7 points. How many numbers do all its pieces have together?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "intermediate",
+      "explanation": "$`6 \\cdot 4`$"
+    },
+    {
+      "id": "crv-seam-slope",
+      "type": "command",
+      "prompt": "A spline has the piece $`2 + x - x^3`$ from 0 to 1. With which slope must the next piece start?",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "intermediate",
+      "explanation": "$`1 - 3x^2`$ at 1"
+    },
+    {
+      "id": "crv-seam-bend",
+      "type": "command",
+      "prompt": "A spline has the piece $`x^3 - 3x^2 + 5`$ from 0 to 2. Which second derivative must the next piece have at 2?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "intermediate",
+      "explanation": "$`6x - 6`$ at 2"
+    },
+    {
+      "id": "crv-natural",
+      "type": "command",
+      "prompt": "A natural spline ends at $`x = 9`$. What's its second derivative there?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "entry",
+      "explanation": "That's what natural means."
+    },
+    {
+      "id": "crv-middle-slope",
+      "type": "command",
+      "prompt": "A natural spline goes through $`(0, 0)`$, $`(1, 2)`$ and $`(2, 0)`$. What's its slope at the start?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "advanced",
+      "explanation": "The slope in the middle is 0, and $`2m_0 + m_1 = 6`$."
+    },
+    {
+      "id": "crv-clamped",
+      "type": "command",
+      "prompt": "A spline goes through $`(0, 1)`$, $`(1, 3)`$ and $`(2, 7)`$ and has the slope 1 at the start and 5 at the end. What's the slope in the middle?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "advanced",
+      "explanation": "$`1 + 4m + 5 = 3 \\cdot (2 + 4)`$"
+    },
+    {
+      "id": "crv-row",
+      "type": "command",
+      "prompt": "How many numbers that aren't 0 does each row of a tridiagonal matrix have at most?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Splines",
+      "difficulty": "intermediate",
+      "explanation": "The unknown itself and its two neighbors"
+    },
+    {
+      "id": "crv-half",
+      "type": "command",
+      "prompt": "A Bézier curve has the points $`(0, 0)`$, $`(2, 6)`$ and $`(8, 0)`$. Where is it at $`t = \\frac{1}{2}`$?",
+      "accept": [
+        "(3, 3)"
+      ],
+      "match": "math",
+      "category": "Pulled curves",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{4} \\cdot 0 + \\frac{1}{2} \\cdot 2 + \\frac{1}{4} \\cdot 8`$, and the same for the heights"
+    },
+    {
+      "id": "crv-weight",
+      "type": "command",
+      "prompt": "A Bézier curve has three points. What's the weight of the middle one at $`t = \\frac{1}{3}`$? Give a fraction.",
+      "accept": [
+        "4/9"
+      ],
+      "match": "math",
+      "category": "Pulled curves",
+      "difficulty": "intermediate",
+      "explanation": "$`2 \\cdot \\frac{2}{3} \\cdot \\frac{1}{3}`$"
+    },
+    {
+      "id": "crv-top",
+      "type": "command",
+      "prompt": "A Bézier curve has the points $`(0, 0)`$, $`(1, 8)`$, $`(5, 8)`$ and $`(6, 0)`$. How high is it at $`t = \\frac{1}{2}`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Pulled curves",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{3}{8} \\cdot 8 + \\frac{3}{8} \\cdot 8`$"
+    },
+    {
+      "id": "crv-start",
+      "type": "command",
+      "prompt": "A Bézier curve has the points $`(2, 1)`$, $`(4, 9)`$ and $`(7, 3)`$. What's its slope at the start?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Pulled curves",
+      "difficulty": "entry",
+      "explanation": "It starts toward $`(4, 9)`$."
+    },
+    {
+      "id": "crv-cast",
+      "type": "command",
+      "prompt": "De Casteljau's first round at $`t = \\frac{1}{4}`$: which point do you get on the line from $`(0, 4)`$ to $`(8, 0)`$?",
+      "accept": [
+        "(2, 3)"
+      ],
+      "match": "math",
+      "category": "Pulled curves",
+      "difficulty": "intermediate",
+      "explanation": "A quarter of the way to the right and down"
+    },
+    {
+      "id": "crv-rounds",
+      "type": "command",
+      "prompt": "How many rounds does de Casteljau's algorithm take with 6 points?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Pulled curves",
+      "difficulty": "entry",
+      "explanation": "Each round has one point less."
+    },
+    {
+      "id": "crv-joint",
+      "type": "command",
+      "prompt": "Two Bézier curves meet at $`(4, 1)`$. The first one arrives from $`(1, 3)`$. Where's the next pulling point, just as far away on the other side?",
+      "accept": [
+        "(7, -1)"
+      ],
+      "match": "math",
+      "category": "Pulled curves",
+      "difficulty": "intermediate",
+      "explanation": "3 to the right and 2 down, once more"
+    },
+    {
+      "id": "crv-hide",
+      "type": "command",
+      "prompt": "Hide the middle one of the points $`(0, 2)`$, $`(1, 7)`$ and $`(2, 6)`$. The line through the others guesses it. What's the square of the gap?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Which degree?",
+      "difficulty": "intermediate",
+      "explanation": "The line says 4, and the point says 7."
+    },
+    {
+      "id": "crv-hide-all",
+      "type": "command",
+      "prompt": "The points are $`(0, 0)`$, $`(1, 2)`$ and $`(2, 1)`$. Hide each one, guess it with the line through the other two, and add up the squares. What do you get?",
+      "accept": [
+        "20.25"
+      ],
+      "match": "math",
+      "category": "Which degree?",
+      "difficulty": "advanced",
+      "explanation": "The gaps are 3, 1.5 and 3."
+    },
+    {
+      "id": "crv-choose-degree",
+      "type": "command",
+      "prompt": "With hidden points, the squares add up to 38 for degree 0, 6.1 for degree 1, 2.4 for degree 2, and 7.9 for degree 3. Which degree do you choose?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Which degree?",
+      "difficulty": "intermediate",
+      "explanation": "It guesses best what it hasn't seen."
+    },
+    {
+      "id": "crv-word",
+      "type": "command",
+      "prompt": "A curve has learned the noise in the data by heart. What's this called?",
+      "accept": [
+        "overfitting",
+        "over-fitting",
+        "overfit"
+      ],
+      "category": "Which degree?",
+      "difficulty": "intermediate",
+      "explanation": "It's perfect for the known points and poor for new ones."
+    }
+  ]
+}

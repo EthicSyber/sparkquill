@@ -3205,6 +3205,126 @@ def check_fields(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_bends(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about curves through points, answered again with the curves of the lesson test, in fractions."""
+    from .test_bend_lessons import at, block, edges, far, go, pulled, slope_at, spline, step
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    v = [Fraction(x) for x in re.findall(r"-?\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    spots = [tuple(Fraction(x) for x in t.strip("()").split(", ")) for t in lines if re.fullmatch(r"\(-?\d+, -?\d+\)", t)]
+    rule = lambda tex: lambda x: value(tex.split("=")[-1], {"x": x, "t": x})  # noqa: E731
+    flip = lambda points: [(y, x) for x, y in points]  # noqa: E731
+    slope = lambda f, x: (f(x + 1e-3) - f(x - 1e-3)) / 2e-3  # noqa: E731
+    ordinal = lambda *words: next(i for i, w in enumerate(words) if f"the {w} one" in plain)  # noqa: E731
+    ok, room = None, 1e-9
+    if name in ("value", "parabola", "dots"):
+        x = v[-1]
+        true = at(spots if name != "dots" else next([p, r] for p, r in zip(spots, spots[1:]) if p[0] < x < r[0]), x)
+    elif name == "part":
+        true = at([(v[0], 0), (v[1], 1)], v[2])
+    elif name == "back":
+        true = at(flip(spots), v[-1])
+    elif name == "mix":
+        true = Fraction(value(lines[0], {"t": float(value(lines[1].split("=")[1]))})).limit_denominator(1000)
+    elif name == "block":
+        ok = lambda t: abs(rule(lines[0].replace(")(", r") \cdot (").replace("x(", r"x \cdot (").replace(")x", r") \cdot x"))(float(v[3])) - value(t)) < 1e-9  # noqa: E731
+    elif name == "block-at":
+        true = block(v[:3], v[:3].index(v[3]), v[4])
+    elif name == "divided":
+        true = step(spots)
+    elif name == "second-step":
+        a, b, c, one, two = v
+        true = step([(a, 0), (b, one * (b - a)), (c, one * (b - a) + two * (c - b))])
+    elif name == "newton":
+        true = rule(re.sub(r"(?<=[\dx)])(?=\()|(?<=[\d)])(?=x)", r" \\cdot ", lines[0]))(float(re.search(r"\((-?\d+)\)", lines[1])[1]))
+    elif name == "degree":
+        n = int(v[0])
+        ok = lambda t: int(t) + 1 == n  # noqa: E731
+    elif name == "neville":
+        x, a, one, b, two = v
+        true = at([(a, one), (b, two)], x)
+    elif name in ("product", "outside"):
+        true = far(v[:-1], v[-1])
+    elif name == "limit":
+        true = v[1] * v[2] / math.factorial(int(v[0]))
+    elif name == "table":
+        true = max(k * (100 - k) for k in range(101)) * (v[0] / 100) ** 2 * v[1] / 2
+    elif name == "step":
+        ok = lambda t: Fraction(t) ** 2 / 8 * v[0] == v[1]  # noqa: E731
+    elif name == "edge":
+        n = 2 if "two" in plain else 3
+        true = float(v[0] + v[1]) / 2 + float(v[1] - v[0]) / 2 * max(edges(n))
+    elif name == "smallest":
+        true, room = max(abs(math.prod(x / 500 - c for c in edges(int(v[0])))) for x in range(-500, 501)), 1e-9
+    elif name == "forecast":
+        true = at([(v[1], v[0]), (v[3], v[2])], v[4])
+    elif name == "beyond":
+        ok = lambda t: not min(v) <= Fraction(t) <= max(v)  # noqa: E731
+    elif name == "finer":
+        ok = lambda t: Fraction(t) * v[1] ** 2 == v[0]  # noqa: E731
+    elif name == "many":
+        ok = lambda t: int(t) ** 2 == v[0]  # noqa: E731
+    elif name == "find":
+        ok = lambda t: 2 ** int(t) >= v[0] > 2 ** (int(t) - 1) if int(t) < 99 else False  # noqa: E731
+    elif name == "soft":
+        true = rule(lines[0])(value(lines[1].split("=")[1]))
+    elif name == "slope":
+        true = step(spots[1:])
+    elif name == "hermite":
+        (_, d), (m, w) = spots[1], v
+        cs = lambda c: [0, m, c, d - m - c] if lines[2] == "x^2" else [0, m, d - m - c, c]  # noqa: E731
+        ok = lambda t: abs(slope_at(cs(value(t)), 1) - w) < 1e-9  # noqa: E731
+    elif name == "unknown":
+        ok = lambda t: int(t) == sum(len(c) for c in spline([(k, k % 2) for k in range(int(v[0]))])) if v[0] < 9 else int(t) == (v[0] - 1) * 4  # noqa: E731
+    elif name == "seam":
+        true, room = slope(rule(lines[0]), float(v[1])), 1e-4
+    elif name == "bend":
+        f = rule(lines[0])
+        true, room = slope(lambda x: slope(f, x), float(v[1])), 1e-4
+    elif name == "right-side":
+        pieces = spline(spots)
+        m = [slope_at(pieces[0], spots[0][0]), slope_at(pieces[0], spots[1][0]), slope_at(pieces[1], spots[2][0])]
+        true = m[0] + 4 * m[1] + m[2]
+    elif name == "clamped":
+        true = slope_at(spline(spots, tuple(v[:2]))[0], 1)
+    elif name == "hill":
+        true = slope_at(spline(spots)[0], spots[0][0])
+    elif name in ("half", "four"):
+        true = pulled(spots, Fraction(1, 2))[1]
+    elif name == "weight":
+        i, t = ordinal("first", "second", "third"), Fraction(value(lines[0].split("=")[1])).limit_denominator(100)
+        true = pulled([(int(k == i),) for k in range(3)], t)[0]
+    elif name == "start":
+        true = step(spots[1:] if "at the end" in plain else spots[:2])
+    elif name == "cast":
+        true = go(*spots, Fraction(value(lines[0])).limit_denominator(100))[1]
+    elif name == "joint":
+        true = go(spots[1], spots[0], 2)[1]
+    elif name == "mixes":
+        n, true = int(v[0]), 0
+        while n > 1:
+            n, true = n - 1, true + n - 1
+    elif name == "hide":
+        i = ordinal("first", "middle", "last")
+        x, y = spots.pop(i)
+        true = (at(spots, x) - y) ** 2
+    elif name == "choose":
+        unseen = v[-4:]
+        ok = lambda t: unseen[int(t)] == min(unseen)  # noqa: E731
+    elif name == "which":
+        best = {"broken": ("tax", "quick value"), "spline": ("machine", "smooth picture"), "Hermite": ("speed",), "Bézier": ("designer", "artist"), "fit": ("people", "shaky"), "Chebyshev": ("stored", "both edges")}
+        ok = lambda t: any(w in t and any(s in prompt for s in signs) for w, signs in best.items())  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(value(t) - float(true)) < room * max(1, abs(float(true))))
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_guesses(kind: str, q: dict, asked: dict | None) -> None:
     """A question about solving step by step, answered again with the methods of the lesson test, in fractions."""
     from .test_guess_lessons import WILD, changes, chord, cuts, out_of, rounds, strong
@@ -4790,6 +4910,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("fld-"):
             check_fields(kind, q, asked)
+            continue
+        if kind.startswith("crv-"):
+            check_bends(kind, q, asked)
             continue
         if kind.startswith("slv-"):
             check_guesses(kind, q, asked)

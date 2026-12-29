@@ -4,7 +4,7 @@ summary: "How computers calculate: where rounding errors come from, how to solve
 project: equations, curves, areas and motion, worked out step by step to as many digits as you need
 school: Mathematics
 order: 110
-decks: [rounding-and-errors, solving-step-by-step]
+decks: [rounding-and-errors, solving-step-by-step, curves-through-points]
 quiz: numerical-methods-quiz
 tags: [numerical-methods]
 ---
@@ -30,7 +30,9 @@ The [math tools](/math) can play the small machine: `fewdigits(sqrt(101) - 10, 4
 
 For equations, `signchanges` looks for brackets and `cuts` counts the steps of a bisection. `falseposition`, `secant` and `safenewton` find a zero, `fixedpoint` goes round and round, and `settles` says whether that works. `speedup` jumps ahead, `pace` measures the speed, `deflate` takes a zero out of a polynomial, `newtonsystem` solves several equations at once, and `jacobi`, `seidel` and `dominant` work on linear systems.
 
-After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:rounding-and-errors) and [Endless solving step by step](/decks/generate:solving-step-by-step) have new numbers on every run. In the decks [Rounding and errors](/decks/rounding-and-errors) and [Solving step by step](/decks/solving-step-by-step), you type your answers.
+For curves, `between`, `turns`, `divided` and `neville` go through points, `howoff`, `howclose` and `chebyshev` show how far off they are, `hermite`, `spline`, `clamped` and `splineat` make smooth pieces, `bezier` and `bezierat` pull a curve into shape, and `leaveout` chooses a degree.
+
+After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:rounding-and-errors), [Endless solving step by step](/decks/generate:solving-step-by-step) and [Endless curves through points](/decks/generate:curves-through-points) have new numbers on every run. In the decks [Rounding and errors](/decks/rounding-and-errors), [Solving step by step](/decks/solving-step-by-step) and [Curves through points](/decks/curves-through-points), you type your answers.
 
 ## The path
 
@@ -76,6 +78,27 @@ After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:
 | NM30 | A small step and a small value can both fool you |
 | NM31 | Each problem has its own best way |
 
+### Unit 3: Curves through points
+
+| Lesson | The new idea |
+|---|---|
+| NM32 | A line is the simplest guess about what's in between |
+| NM33 | Blocks that are 1 at one place and 0 at the others make any curve |
+| NM34 | A new point only adds one term |
+| NM35 | Two guesses mix into a better one, without any formula |
+| NM36 | The error is a product of distances, times a derivative |
+| NM37 | More even points can make a polynomial worse |
+| NM38 | Places that are crowded at the edges tame it |
+| NM39 | Beyond the last point, nobody holds the curve |
+| NM40 | Many short lines never swing |
+| NM41 | A cubic fits two points and two slopes |
+| NM42 | Pieces that agree on their bending look like one curve |
+| NM43 | An almost empty system gives all the slopes in one sweep |
+| NM44 | Points can pull at a curve without being on it |
+| NM45 | Lines alone draw a round curve, and cut it |
+| NM46 | A curve through every noisy point has learned the noise |
+| NM47 | Each problem has its own curve |
+
 ### What comes next
 
-Unit 3 draws curves through points: what's between two measurements, and which curve is an honest guess? After that come slopes and areas from numbers, and at the end motion: springs, planets and epidemics, one small step after the other.
+Unit 4 asks numbers for slopes and areas: how steep is a curve, and how much is below it, if you only know some of its values? And at the end comes motion: springs, planets and epidemics, one small step after the other.
