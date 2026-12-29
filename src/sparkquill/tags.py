@@ -38,7 +38,7 @@ AREAS: dict[str, tuple[str, dict[str, str]]] = {
         "web": "Web development", "games": "Games", "assembly": "Assembly", "compilers": "Compilers",
     }),
     "databases": ("Databases", {"sql": "SQL", "nosql": "NoSQL", "kql": "KQL"}),
-    "math": ("Math", {"arithmetic": "Arithmetic", "algebra": "Algebra", "geometry": "Geometry", "algebra-2": "Algebra 2", "trigonometry": "Trigonometry", "precalculus": "Precalculus", "calculus": "Calculus", "multivariable-calculus": "Calculus with several variables", "statistics": "Statistics", "linear-algebra": "Linear algebra", "discrete-math": "Discrete math"}),
+    "math": ("Math", {"arithmetic": "Arithmetic", "algebra": "Algebra", "geometry": "Geometry", "algebra-2": "Algebra 2", "trigonometry": "Trigonometry", "precalculus": "Precalculus", "calculus": "Calculus", "multivariable-calculus": "Calculus with several variables", "numerical-methods": "Numerical methods", "statistics": "Statistics", "linear-algebra": "Linear algebra", "discrete-math": "Discrete math"}),
 }
 
 SYSTEMS: dict[str, str] = {

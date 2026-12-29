@@ -521,7 +521,7 @@ def fn(name: str, *args: Expr) -> Expr:
                 raise MathDomainError("The number of decimals must be a whole number up to 100.")
             places = args[1].args[0].numerator
         if not letters(a):
-            v = a.args[0] if a.kind == "n" else Q(evalf(a))
+            v = a.args[0] if a.kind == "n" else exactly(evalf(a))
             if name == "sign":
                 return num((v > 0) - (v < 0))
             if name == "floor":
@@ -669,6 +669,13 @@ def expand(e: Expr) -> Expr:
 
 
 # --- decimals -----------------------------------------------------------------
+
+def exactly(x: float) -> Fraction:
+    """The exact value of a decimal number."""
+    if x != x or abs(x) == math.inf:
+        raise MathLimitError("That number is too large.")
+    return Fraction(x)
+
 
 def as_float(q: Fraction) -> float:
     try:

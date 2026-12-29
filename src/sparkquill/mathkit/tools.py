@@ -43,6 +43,7 @@ from . import numbers as nt
 from . import parts as pt, ratios as ra, signs as sg, tenths as te
 from . import peaks as pk
 from . import perpendicular as pp
+from . import rounding as rd
 from . import samples as sa
 from . import series as se
 from . import shape as sh
@@ -60,6 +61,7 @@ from .algebra import number_tree, simplify
 from .expr import (HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, Expr, add, compile_real, decimal, div, evalf, expand, fn, from_tree, has, is_int, is_num,
                    is_zero, letters, mul, neg, num, parts_of, power, same_value, sub, subs, sym, terms_of,
                    tree_of, walk)
+from .precise import fine
 from .syntax import BACK, DEFINES, SLOPE, MAX_MATH, parse, plain_input, to_tex, to_text
 
 
@@ -296,7 +298,7 @@ def _matrix_sum(kind: str, kids: list):
 
 def _as_expr(v):
     """What another tool wrote in its own way, as an expression again."""
-    return from_tree(v) if isinstance(v, tuple) and v and v[0] in ("add", "neg", "mul", "div", "pow", "call") else v
+    return from_tree(v) if isinstance(v, tuple) and v and v[0] in ("num", "add", "neg", "mul", "div", "pow", "call") else v
 
 
 def _expr(v, what: str = "an expression") -> Expr:
@@ -2943,8 +2945,41 @@ class Tool:
 
 
 #: Subjects in the order people learn them.
+# --- calculating with few digits ---------------------------------------------------------
+
+def _value(v) -> Q:
+    """A number with about 60 digits, or exactly."""
+    return fine(_expr(v))
+
+
+def t_binary(v, places=None):
+    return Answer(*rd.binary(_exact(v), None if places is None else _int(places)))
+
+
+def t_fewdigits(t, digits, *known):
+    values = {}
+    for k in known:
+        if k[0] != "rel" or k[1] != "=" or k[2][0] != "sym":
+            raise MathSyntaxError("After the number of digits come the values of the letters.", hint="Try fewdigits(x^2 - 2, 4, x = 1.41).")
+        values[k[2][1]] = _value(value_of(k[3]))
+    return Answer(*rd.few_digits(t, _int(value_of(digits)), values))
+
+
+def t_addup(vs, digits):
+    if not isinstance(vs, list):
+        raise MathShapeError("This needs a list of numbers.", hint="Try addup([1000, 0.4, 0.4, 0.4], 4).")
+    return Answer(*rd.add_up([_value(v) for v in _data([vs])], _int(digits)))
+
+
+def t_orderof(errors, by=None):
+    if not isinstance(errors, list):
+        raise MathShapeError("This needs a list of errors.", hint="Try orderof([0.1, 0.025, 0.00625]).")
+    return Answer(*rd.order_of(_data([errors]), None if by is None else _expr(by)))
+
+
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
-          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption", "Arithmetic", "Several variables")
+          "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption", "Arithmetic", "Several variables",
+          "Numerical methods")
 
 
 def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
@@ -3401,6 +3436,20 @@ TOOLS = (
     _t(12, "fieldmul(a, b, m)", "Two rows of bits multiplied as polynomials, modulo a third one.", "fieldmul(87, 131, 283)", _whole(lk.field_times), 3),
     _t(12, "secret(p, point, ...)", "The secret behind shared pieces: the polynomial through them modulo p, at 0.", "secret(17, (1, 8), (3, 10))",
        lambda p, *points: Answer(*lk.shared_secret(_int(p), [_whole_point(v) for v in points])), 2, 12),
+    _t(15, "precisely(expression, digits)", "The value of an expression with up to 50 digits.", "precisely(sqrt(2), 40)", lambda e, n=num(30): Answer(*rd.many_digits(_expr(e), _int(n))), 1, 2),
+    _t(15, "sigfigs(number, digits)", "A number rounded to so many digits that count.", "sigfigs(0.0040371, 3)", lambda e, n: Answer(*rd.significant(_expr(e), _int(n))), 2),
+    _t(15, "offby(value, true value)", "How far a value is from the true one: the absolute error, and all the others.", "offby(3.14, pi)", lambda a, b: Answer(*rd.off_by(_expr(a), _expr(b))), 2),
+    _t(15, "relerror(value, true value)", "The error as a part of the true value.", "relerror(22/7, pi)", lambda a, b: Answer(*rd.relative_error(_expr(a), _expr(b))), 2),
+    _t(15, "binary(number, places)", "A number in base 2, also with digits after the point.", "binary(0.1)", t_binary, 1, 2),
+    _t(15, "frombinary(digits)", "The value of a number that's written in base 2.", "frombinary(101.011)", lambda t: Answer(*rd.from_binary(t)), 1),
+    _t(15, "stored(number)", "The number that a computer keeps in 64 bits instead of yours.", "stored(0.1)", lambda v: Answer(*rd.stored(_value(v))), 1),
+    _t(15, "spacing(number)", "How far it is from a number in a computer to the next one.", "spacing(1000)", lambda v: Answer(*rd.spacing(_value(v))), 1),
+    _t(15, "fewdigits(calculation, digits, x = value)", "A calculation where every step is rounded to so many digits, next to the true value.", "fewdigits(sqrt(101) - 10, 4)", t_fewdigits, 2, 6),
+    _t(15, "addup([numbers], digits)", "A long sum with few digits: in the given order, from small to large, and with a correction.", "addup([1000, 0.4, 0.4, 0.4], 4)", t_addup, 2),
+    _t(15, "condition(expression, value)", "How many times larger a small relative error gets in a function.", "condition(sqrt(x), 4)", lambda e, at=None: Answer(*rd.condition(_expr(e), None if at is None else _expr(at))), 1, 2),
+    _t(15, "horner(polynomial, value)", "The value of a polynomial with as few multiplications as possible.", "horner(2x^3 - 6x^2 + 2x - 1, 3)", lambda e, at: Answer(*rd.horner(_expr(e), _expr(at))), 2),
+    _t(15, "orderof([errors], factor)", "The order of a method, from its errors while the step shrinks. The factor is 2 if you leave it out.", "orderof([0.1, 0.025, 0.00625])", t_orderof, 1, 2),
+    _t(15, "tinysteps(expression, value, digits)", "A slope from two values with few digits, for smaller and smaller steps.", "tinysteps(x^2, 1, 6)", lambda e, at, n: Answer(*rd.tiny_steps(_expr(e), _expr(at), _int(n))), 3),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)
@@ -3422,7 +3471,7 @@ def _call(t) -> Answer:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
     if tool.name not in EQUATIONS and dq.has_marks(t):
         raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
-    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction", "walk", "gather", "signs", "opposite", "howfar", "percentof", "hundred", "afterpercent", "interest"):
+    if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction", "walk", "gather", "signs", "opposite", "howfar", "percentof", "hundred", "afterpercent", "interest", "frombinary", "fewdigits"):
         out = tool.run(*t[2:])
     elif tool.name in ("terms", "sum", "product") and t[3][0] == "sym" and _tool_with(t[2], t[3]):
         out = _one_by_one(tool.name, *t[2:])

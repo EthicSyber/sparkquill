@@ -17270,6 +17270,360 @@ function flwTheorem(rng) {
   };
 }
 
+const EPSILON = '\\varepsilon';
+const ROUND_NOUNS = [
+  'A town has {t} people, and a map says {v}.',
+  'A rope is {t} cm long, and somebody measures {v} cm.',
+  'A box weighs {t} g, and a scale shows {v} g.',
+  'A tank holds {t} liters, and its sign says {v}.',
+];
+const ORDINALS = ['second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
+const CALM_FACTORS = ['0.5', '-0.9', '0.99', '-0.1', '0.2', '-0.75'];
+const WILD_FACTORS = ['1.5', '-2', '-1.01', '1.1', '3', '-1.25'];
+const aDigit = (d) => `${d === 8 ? 'an' : 'a'} ${d}`;
+
+/** A whole number from 0 up, rounded to k digits that count. */
+function toDigits(n, k) {
+  const unit = 10 ** Math.max(0, String(n).length - k);
+  return div(n + div(unit, 2), unit) * unit;
+}
+
+/** So many sixteenths in base 2. */
+function inTwo(v) {
+  const tail = (v % 16).toString(2).padStart(4, '0').replace(/0+$/, '');
+  return div(v, 16).toString(2) + (tail ? `.${tail}` : '');
+}
+
+function rndAbs(rng) {
+  const [truth, places, gap, way] = [rng.int(101, 9999), rng.int(1, 3), rng.int(1, 60), rng.pick([1, -1])];
+  const near = truth + way * gap;
+  const wrong = [[gap, places - 1], [gap, places + 1], [near + truth, places], [2 * gap, places]]; // prettier-ignore
+  return decimalIs(`A value is ${decimal(near, places)}, and the true one is ${decimal(truth, places)}. What's the absolute error?`, gap, places, wrong, "It's the distance between the two."); // prettier-ignore
+}
+
+function rndRel(rng) {
+  const [p, truth, way] = [rng.int(1, 12), 100 * rng.int(1, 40), rng.pick([1, -1])];
+  const gap = div(p * truth, 100);
+  const story = rng
+    .pick(ROUND_NOUNS)
+    .replace('{t}', truth)
+    .replace('{v}', truth + way * gap);
+  return restIs(`${story} What's the relative error, in percent?`, p, [gap, 10 * p, 100 - p, 2 * p], f(`${over(gap, truth)} = ${decimal(p, 2)}`)); // prettier-ignore
+}
+
+function rndBound(rng) {
+  const [p, t] = [rng.int(1, 9), 10 * rng.int(2, 50)];
+  const wrong = [[p * t, 1], [p * t, 3], [p, 0], [2 * p * t, 2]]; // prettier-ignore
+  return decimalIs(`A scale is right up to ${p}%. It should show ${t} g. By how many grams can it be off at most?`, p * t, 2, wrong, f(`${decimal(p, 2)} ${DOT} ${t}`)); // prettier-ignore
+}
+
+function rndCount(rng) {
+  const [front, mid, tail] = [rng.int(0, 3), noZeroEnd(rng, 11, 9999), rng.int(0, 2)];
+  const n = String(mid).length;
+  const why = "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well.";
+  const ask = `How many significant digits does 0.${'0'.repeat(front)}${mid}${'0'.repeat(tail)} have?`;
+  return restIs(ask, n + tail, [n, front + n + tail, front + n + tail + 1, front + n], why);
+}
+
+function rndSmall(rng) {
+  const [n, more, k] = [noZeroEnd(rng, 10001, 99999), rng.int(0, 3), rng.int(2, 3)];
+  const unit = 10 ** (5 - k);
+  const [right, down] = [toDigits(n, k), div(n, unit) * unit];
+  if (div(right, unit) % 10 === 0) return rndSmall(rng);
+  const wrong = [
+    [right === down ? down + unit : down, 5 + more],
+    [toDigits(n, k + 1), 5 + more],
+    [toDigits(n, k - 1), 5 + more],
+    [right, 4 + more],
+  ];
+  const why = `The first ${k} digits that count are ${div(n, unit)}, and the next one is ${aDigit(div(n, div(unit, 10)) % 10)}.`;
+  return decimalIs(`Round ${decimal(n, 5 + more)} to ${k} significant digits.`, right, 5 + more, wrong, why);
+}
+
+function rndLarge(rng) {
+  const [n, k] = [noZeroEnd(rng, 10001, 999999), rng.int(2, 3)];
+  const unit = 10 ** (String(n).length - k);
+  const [right, down] = [toDigits(n, k), div(n, unit) * unit];
+  const wrong = [right === down ? down + unit : down, toDigits(n, k + 1), toDigits(n, k - 1), div(right, unit)];
+  const why = `The first ${k} digits are ${div(n, unit)}, and the next one is ${aDigit(div(n, div(unit, 10)) % 10)}. Fill up with zeros.`;
+  return restIs(`Round ${n} to ${k} significant digits.`, right, wrong, why);
+}
+
+function rndRead(rng) {
+  const [whole, rest] = [rng.int(1, 15), rng.int(1, 15)];
+  const v = 16 * whole + rest;
+  const tail = inTwo(v).split('.')[1];
+  const wrong = [
+    [whole * 10000 + parseInt(tail, 2) * 1000, 4],
+    [whole * 10000 + rest * 1250, 4],
+    [v * 1250, 4],
+    [v * 625 + 625, 4],
+  ];
+  const why = `In front of the point is ${whole}. After it, the places are worth a half, a quarter, an eighth and a sixteenth.`;
+  return decimalIs(`How much is \`${inTwo(v)}\` in base 2, as a decimal?`, v * 625, 4, wrong, why);
+}
+
+function rndWrite(rng) {
+  const v = 16 * rng.int(0, 7) + rng.int(1, 15);
+  const text = (w) => f(inTwo(w));
+  return {
+    prompt: `Write ${decimal(v * 625, 4)} in base 2, with a point.`,
+    right: text(v),
+    accept: [inTwo(v)],
+    match: 'math',
+    wrong: [...new Set([v + 1, 2 * v, v + 16])].map(text),
+    more: [v + 2, v + 3].map(text),
+    why: `It's ${f(over(v, 16))}. Double what's after the point, again and again, and take what's in front.`,
+  };
+}
+
+function rndEnds(rng) {
+  const some = (low) => {
+    let top = rng.int(1, low - 1);
+    while (gcd(top, low) > 1) top = (top % (low - 1)) + 1;
+    return f(over(top, low));
+  };
+  const low = rng.pick([4, 8, 16, 32, 64]);
+  const right = some(low);
+  const others = rng.shuffled([3, 5, 6, 7, 9, 10, 12, 20, 24, 40]).slice(0, 3);
+  const why = `${low} is a power of 2, and the other bottoms aren't.`;
+  return { prompt: 'Which of these fractions has digits that end in base 2?', right, wrong: others.map(some), why };
+}
+
+function rndPlace(rng) {
+  const k = rng.int(2, 7);
+  const ask = `What's the ${ORDINALS[k - 2]} place after the point worth in base 2, as a fraction?`;
+  const wrong = [[1, 2 * k + 1], [1, 2 ** (k - 1)], [1, 2 ** (k + 1)], [1, 10 ** k]]; // prettier-ignore
+  return part(ask, 1, 2 ** k, wrong, 'Each place is worth half as much as the one before, and the first one is a half.');
+}
+
+function rndExponent(rng) {
+  const e = rng.int(1, 10);
+  const n = rng.int(2 ** e, 2 ** (e + 1) - 1);
+  const why = `${f(`2^{${e}} = ${2 ** e}`)} is the largest power of two that fits into ${n}.`;
+  return restIs(`Write ${n} as a number from 1 to 2, times a power of two. What's the exponent?`, e, [e + 1, e - 1, 2 ** e, e + 2], why);
+}
+
+function rndFront(rng) {
+  const [e, eighths] = [rng.int(3, 8), rng.int(9, 15)];
+  const n = eighths * 2 ** (e - 3);
+  const wrong = [[eighths * 250, 3], [eighths * 625, 4], [eighths * 125 - 1000, 3], [e, 0]]; // prettier-ignore
+  const why = f(`${n} = ${decimal(eighths * 125, 3)} ${DOT} ${2 ** e}`);
+  return decimalIs(`Write ${n} as a number from 1 to 2, times a power of two. What's in front of the power?`, eighths * 125, 3, wrong, why);
+}
+
+function rndBias(rng) {
+  const e = nonzero(rng, -60, 60);
+  const ask = `A number in a computer has the exponent ${f(String(e))}. It's stored with 1023 added. Which number is stored?`;
+  return restIs(ask, 1023 + e, [1023 - e, 1024 + e, 1022 + e, abs(e)], f(`${e} + 1023`));
+}
+
+function rndGap(rng) {
+  const e = rng.int(1, 9);
+  const n = rng.int(2 ** e, 2 ** (e + 1) - 1);
+  const ask = `In a computer, the gap after 1 is ${f(EPSILON)}. How many ${f(EPSILON)} is the gap after ${n}?`;
+  const why = `The gap doubles at 2, 4, 8 and so on, and ${2 ** e} is the last of these numbers up to ${n}.`;
+  return restIs(ask, 2 ** e, [2 ** (e + 1), 2 ** (e - 1), n, e], why);
+}
+
+function rndToyGap(rng) {
+  const [k, d, a] = [rng.int(2, 5), rng.int(1, 4), rng.int(1, 9)];
+  const right = 10 ** (6 + d - k);
+  const ask = `A machine keeps ${k} significant digits in base 10. How large is the gap after ${a * 10 ** (d - 1)}?`;
+  const wrong = [[right * 10, 6], [div(right, 10), 6], [right * 100, 6], [right * 5, 6]]; // prettier-ignore
+  return decimalIs(ask, right, 6, wrong, `The last of the ${k} digits goes up by one.`);
+}
+
+function rndAdd(rng) {
+  const [a, b] = [rng.int(100, 999), rng.int(100, 999)];
+  const exact = 10 * a + b;
+  const right = toDigits(exact, 3);
+  const unit = 10 ** (String(exact).length - 3);
+  const down = div(exact, unit) * unit;
+  if (right === exact || 2 * (exact - down) === unit) return rndAdd(rng);
+  const ask = `A machine keeps 3 significant digits. What's ${f(`${decimal(a, 1)} + ${decimal(b, 2)}`)} for it?`;
+  const wrong = [[exact, 2], [right === down ? down + unit : down, 2], [toDigits(exact, 2), 2], [right + 2 * unit, 2]]; // prettier-ignore
+  return decimalIs(ask, right, 2, wrong, `The exact sum is ${decimal(exact, 2)}, and then it's rounded.`);
+}
+
+function rndLost(rng) {
+  const [big, s, m] = [100 * rng.int(1, 9) + rng.int(0, 99), rng.int(1, 4), rng.int(3, 8)];
+  const ask = `A machine keeps 3 significant digits. It starts with ${big} and adds 0.${s} to it ${m} times, one after the other. What does it get?`;
+  const wrong = [[10 * big + s * m, 1], [big + 1, 0], [big + m, 0], [10 * big + s, 1]]; // prettier-ignore
+  return decimalIs(ask, big, 0, wrong, `Each time, ${big}.${s} is rounded back to ${big}.`);
+}
+
+function rndFirst(rng) {
+  const [big, s] = [100 * rng.int(1, 9) + rng.int(0, 90), rng.int(1, 4)];
+  let m = rng.int(3, 8);
+  if ((s * m) % 10 === 5) m += 1;
+  const right = big + div(s * m + 5, 10);
+  const exact = 10 * big + s * m;
+  const ask = `A machine keeps 3 significant digits. It takes 0.${s} ${m} times first, and adds ${big} at the end. What does it get?`;
+  const wrong = [[exact, 1], [right === big ? big + 1 : big, 0], [right + 1, 0], [big + m, 0]]; // prettier-ignore
+  const why = `${f(`${decimal(s * m, 1)} + ${big} = ${decimal(exact, 1)}`)}, and only now, something is rounded.`;
+  return decimalIs(ask, right, 0, wrong, why);
+}
+
+function rndMul(rng) {
+  const [a, b] = [noZeroEnd(rng, 12, 99), noZeroEnd(rng, 12, 99)];
+  const exact = a * b;
+  const right = toDigits(exact, 2);
+  const unit = 10 ** (String(exact).length - 2);
+  const down = div(exact, unit) * unit;
+  if (right === exact || 2 * (exact - down) === unit) return rndMul(rng);
+  const ask = `A machine keeps 2 significant digits. What's ${f(`${decimal(a, 1)} ${DOT} ${decimal(b, 1)}`)} for it?`;
+  const wrong = [[exact, 2], [right === down ? down + unit : down, 2], [right + 2 * unit, 2], [right, 1]]; // prettier-ignore
+  return decimalIs(ask, right, 2, wrong, `The exact product is ${decimal(exact, 2)}, and then it's rounded.`);
+}
+
+function rndEven(rng) {
+  const n = rng.int(2, 60);
+  const right = n + (n % 2);
+  const other = 2 * n + 1 - right;
+  const ask = `A computer rounds halves to the even neighbor. What does it make of ${n}.5?`;
+  return restIs(ask, right, [other, n - 1, n + 2, 10 * n], `${right} is even, and ${other} isn't.`);
+}
+
+function rndCancel(rng) {
+  const n = rng.int(6, 16);
+  const same = rng.int(2, n - 2);
+  const ask = `You know two numbers to ${n} digits, and their first ${same} digits are the same. About how many good digits does their difference have?`;
+  return restIs(ask, n - same, [same, n, n - same + 1, n - same - 1, n + same], 'The digits that are the same cancel.');
+}
+
+function rndClever(rng) {
+  const [n, c] = [rng.int(3, 30), rng.int(2, 9)];
+  const root = `${ROOT}{${n * n + c}}`;
+  const why = f(`(${root} - ${n})(${root} + ${n}) = ${n * n + c} - ${n * n}`);
+  if (rng.int(0, 1)) return restIs(`${f(`${root} - ${n} = \\frac{${c}}{${root} + a}`)}. What's a?`, n, [n * n, c, n + c, n * n + c], why);
+  return restIs(`${f(`${root} - ${n} = \\frac{b}{${root} + ${n}}`)}. What's b?`, c, [n, n * n + c, 1, 2 * n], why);
+}
+
+function rndSquares(rng) {
+  const [d, a] = [rng.int(1, 3), rng.int(100, 9999)];
+  const wrong = [d * d, d > 1 ? 2 * a + d : 2 * a, d * 2 * a, d * (2 * a + d) + d];
+  const why = f(`(${a + d} - ${a})(${a + d} + ${a})`);
+  return restIs(`Work this out without squaring: ${f(`${a + d}^2 - ${a}^2`)}`, d * (2 * a + d), wrong, why);
+}
+
+function rndVieta(rng) {
+  const [a, p, s] = [rng.int(1, 5), rng.int(1, 9), 10 * rng.int(3, 9)];
+  const [b, c] = [a * s, a * p];
+  const why = "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation.";
+  const ask = `${f(`${poly([a, -b, c])} = 0`)} has one large and one tiny solution. What do you get if you multiply them?`;
+  return restIs(ask, p, [a > 1 ? c : c + 1, s, c * a + 2, b], why);
+}
+
+function rndHorner(rng) {
+  const [a, b, c, d] = [rng.int(1, 4), nonzero(rng, -6, 6), nonzero(rng, -6, 6), nonzero(rng, -9, 9)];
+  const x = rng.int(2, 4);
+  const second = a * x + b;
+  const third = second * x + c;
+  const last = third * x + d;
+  const wrong = [[last - 2 * d, 1], [third, 1], [last + x, 1], [last - x, 1]]; // prettier-ignore
+  const why = `In Horner's way, the sums are ${a}, ${second}, ${third} and ${last}.`;
+  return volIs(`What's ${f(poly([a, b, c, d]))} at ${f(`x = ${x}`)}?`, [last, 1], wrong, why);
+}
+
+function rndHornerStep(rng) {
+  const [a, b, c, x] = [rng.int(2, 9), nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(2, 6)];
+  const ask = `You work out ${f(poly([a, b, c]))} at ${f(`x = ${x}`)} in Horner's way. What's the second sum, after the ${a}?`;
+  const wrong = [[a * x, 1], [(a + b) * x, 1], [a * x - b, 1], [a * x + b + c, 1]]; // prettier-ignore
+  return volIs(ask, [a * x + b, 1], wrong, f(`${a} ${DOT} ${x} + ${inBrackets(b)}`));
+}
+
+function rndWork(rng) {
+  if (rng.int(0, 1)) {
+    const n = rng.int(5, 90);
+    const ask = `How many multiplications does Horner's way take for a polynomial with the power ${n}?`;
+    return restIs(ask, n, [(n * (n + 1)) / 2, 2 * n, n + 1, n - 1], `Times ${f('x')}, plus the next number, and that ${n} times`);
+  }
+  const n = rng.int(4, 20);
+  const ask = `Somebody works out every power on its own. How many multiplications does a polynomial with the power ${n} take?`;
+  return restIs(ask, (n * (n + 1)) / 2, [n, n * n, (n * (n - 1)) / 2, 2 * n], f(`\\frac{${n} ${DOT} ${n + 1}}{2}`));
+}
+
+function rndBag(rng) {
+  const [big, s] = [100 * rng.int(1, 9), rng.int(1, 4)];
+  let t = rng.int(1, 4);
+  if (s + t === 5) t = (t % 4) + 1;
+  const right = big + div(s + t + 5, 10);
+  const exact = 10 * big + s + t;
+  const ask = `A machine keeps 3 significant digits and uses Kahan's trick. The sum is ${big}, there's 0.${s} in the bag, and the next number is 0.${t}. What's the new sum?`;
+  const wrong = [[2 * big + 1 - right, 0], [exact, 1], [10 * big + t, 1], [big + 2, 0]]; // prettier-ignore
+  const why = `With the bag, it adds ${decimal(s + t, 1)}, and ${f(`${big} + ${decimal(s + t, 1)} = ${decimal(exact, 1)}`)} is rounded.`;
+  return decimalIs(ask, right, 0, wrong, why);
+}
+
+function rndPower(rng) {
+  const n = rng.int(3, 12);
+  if (rng.int(0, 1)) {
+    const wrong = [[1, n], [n - 1, 1], [n + 1, 1], [1, 1]]; // prettier-ignore
+    return volIs(`What's the condition number of ${f(`x^{${n}}`)}?`, [n, 1], wrong, "For a power, it's the exponent.");
+  }
+  const wrong = [[n, 1], [n - 1, n], [1, 1], [1, n + 1]]; // prettier-ignore
+  const why = `It's ${f(`x^{1/${n}}`)}, and for a power, the condition number is the exponent.`;
+  return volIs(`What's the condition number of ${f(`${ROOT}[${n}]{x}`)}?`, [1, n], wrong, why);
+}
+
+function rndDiff(rng) {
+  const [a, m] = [rng.int(1, 12), rng.pick([2, 4, 5, 10, 20, 25, 50, 100])];
+  const x = decimal(100 * a + div(100, m), 2);
+  const ask = `What's the condition number of ${f(`x - ${a}`)} at ${f(`x = ${x}`)}?`;
+  return restIs(ask, a * m + 1, [a * m, m, (a + 1) * m, a * m - 1], f(`\\frac{${x}}{${decimal(div(100, m), 2)}}`));
+}
+
+function rndLose(rng) {
+  const e = rng.int(1, 8);
+  const n = rng.int(e + 2, 16);
+  const size = f(`10^${e}`);
+  const ask = `A question has the condition number ${size}, and you know the input to ${n} digits. About how many good digits does the answer have?`;
+  return restIs(ask, n - e, [n, e, n - e + 1, n - e - 1, n + e], `A condition number of ${size} costs ${e} digit${plural(e)}.`);
+}
+
+function rndGrow(rng) {
+  const [err, places, q, s] = [rng.int(1, 9), rng.int(3, 6), rng.int(2, 5), rng.int(3, 5)];
+  const right = err * q ** s;
+  const ask = `A method multiplies the error by ${q} at each step. It starts with ${decimal(err, places)}. How large is it after ${s} steps?`;
+  const wrong = [[err * q * s, places], [err * q ** (s - 1), places], [right * q, places], [right, places + 1]]; // prettier-ignore
+  return decimalIs(ask, right, places, wrong, f(`${decimal(err, places)} ${DOT} ${q}^${s}`));
+}
+
+function rndStable(rng) {
+  const right = f(rng.pick(CALM_FACTORS));
+  const wrong = rng.shuffled(WILD_FACTORS).slice(0, 3).map(f);
+  const prompt = 'Four methods multiply the error by a number at each step. Which number belongs to a stable method?';
+  return { prompt, right, wrong, why: "Without its sign, it's below 1, so the error shrinks." };
+}
+
+function rndSlope(rng) {
+  const [c, a, p] = [rng.int(1, 4), rng.int(1, 9), rng.int(1, 3)];
+  const [unit, slope] = [10 ** p, 2 * c * a];
+  const ask = `For ${f(`f(x) = ${poly([c, 0, 0])}`)}, what's ${f(`\\frac{f(${a} + h) - f(${a})}{h}`)} with ${f(`h = ${decimal(1, p)}`)}?`;
+  const wrong = [[slope, 0], [slope * unit - c, p], [slope * unit + 2 * c, p], [slope * unit + 10 * c, p]]; // prettier-ignore
+  return decimalIs(ask, slope * unit + c, p, wrong, `It's ${f(`${slope} + ${inFront(c)}h`)}, and the true slope is ${slope}.`);
+}
+
+function rndBest(rng) {
+  const [m, p] = [rng.int(1, 9), rng.int(1, 3)];
+  const ask = `A method has the total error ${f(`h + \\frac{${decimal(m * m, 2 * p)}}{h}`)}. Which step ${f('h')} is best?`;
+  const why = 'The two parts have to be equal, so take the square root of the number on the top.';
+  return decimalIs(ask, m, p, [[m * m, 2 * p], [m, p + 1], [m, p - 1], [2 * m, p]], why); // prettier-ignore
+}
+
+function rndOrder(rng) {
+  const [p, err] = [rng.int(1, 6), rng.int(1, 9)];
+  const ask = `With half the step, an error goes from ${decimal(err * 2 ** p, 4)} to ${decimal(err, 4)}. What's the order of the method?`;
+  return restIs(ask, p, [2 ** p, p + 1, p - 1, 2 * p], `It got ${2 ** p} times smaller, and ${f(`${2 ** p} = 2^${p}`)}.`);
+}
+
+function rndFaster(rng) {
+  const [p, k] = [rng.int(2, 4), rng.int(2, 10)];
+  const ask = `A method has order ${p}. You make the step ${k} times smaller. How many times smaller does the error get?`;
+  return restIs(ask, k ** p, [k * p, k, k ** (p + 1), k + p, k ** (p - 1)], f(`${k}^${p}`));
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -18780,6 +19134,43 @@ export const KINDS = Object.freeze({
   'flw-lap': kind('flux-and-the-big-theorems', 'Closed boxes', 'entry', flwLap),
   'flw-lap-at': kind('flux-and-the-big-theorems', 'Closed boxes', 'intermediate', flwLapAt),
   'flw-theorem': kind('flux-and-the-big-theorems', 'Closed boxes', 'entry', flwTheorem, false),
+  'rnd-abs': kind('rounding-and-errors', 'Errors and digits', 'entry', rndAbs),
+  'rnd-rel': kind('rounding-and-errors', 'Errors and digits', 'entry', rndRel),
+  'rnd-bound': kind('rounding-and-errors', 'Errors and digits', 'intermediate', rndBound),
+  'rnd-count': kind('rounding-and-errors', 'Errors and digits', 'entry', rndCount),
+  'rnd-small': kind('rounding-and-errors', 'Errors and digits', 'intermediate', rndSmall),
+  'rnd-large': kind('rounding-and-errors', 'Errors and digits', 'entry', rndLarge),
+  'rnd-read': kind('rounding-and-errors', 'Base two', 'entry', rndRead),
+  'rnd-write': kind('rounding-and-errors', 'Base two', 'intermediate', rndWrite),
+  'rnd-ends': kind('rounding-and-errors', 'Base two', 'entry', rndEnds, false),
+  'rnd-place': kind('rounding-and-errors', 'Base two', 'entry', rndPlace),
+  'rnd-exponent': kind('rounding-and-errors', 'Numbers in a computer', 'entry', rndExponent),
+  'rnd-front': kind('rounding-and-errors', 'Numbers in a computer', 'intermediate', rndFront),
+  'rnd-bias': kind('rounding-and-errors', 'Numbers in a computer', 'intermediate', rndBias),
+  'rnd-gap': kind('rounding-and-errors', 'Numbers in a computer', 'intermediate', rndGap),
+  'rnd-toy-gap': kind('rounding-and-errors', 'Numbers in a computer', 'intermediate', rndToyGap),
+  'rnd-add': kind('rounding-and-errors', 'The small machine', 'entry', rndAdd),
+  'rnd-lost': kind('rounding-and-errors', 'The small machine', 'intermediate', rndLost),
+  'rnd-first': kind('rounding-and-errors', 'The small machine', 'intermediate', rndFirst),
+  'rnd-mul': kind('rounding-and-errors', 'The small machine', 'intermediate', rndMul),
+  'rnd-even': kind('rounding-and-errors', 'The small machine', 'entry', rndEven),
+  'rnd-cancel': kind('rounding-and-errors', 'The small machine', 'intermediate', rndCancel),
+  'rnd-clever': kind('rounding-and-errors', 'Better ways', 'intermediate', rndClever),
+  'rnd-squares': kind('rounding-and-errors', 'Better ways', 'entry', rndSquares),
+  'rnd-vieta': kind('rounding-and-errors', 'Better ways', 'intermediate', rndVieta),
+  'rnd-horner': kind('rounding-and-errors', 'Better ways', 'intermediate', rndHorner),
+  'rnd-horner-step': kind('rounding-and-errors', 'Better ways', 'intermediate', rndHornerStep),
+  'rnd-work': kind('rounding-and-errors', 'Better ways', 'entry', rndWork),
+  'rnd-bag': kind('rounding-and-errors', 'Better ways', 'advanced', rndBag),
+  'rnd-power': kind('rounding-and-errors', 'How errors grow', 'entry', rndPower),
+  'rnd-diff': kind('rounding-and-errors', 'How errors grow', 'intermediate', rndDiff),
+  'rnd-lose': kind('rounding-and-errors', 'How errors grow', 'intermediate', rndLose),
+  'rnd-grow': kind('rounding-and-errors', 'How errors grow', 'entry', rndGrow),
+  'rnd-stable': kind('rounding-and-errors', 'How errors grow', 'entry', rndStable, false),
+  'rnd-slope': kind('rounding-and-errors', 'How errors grow', 'intermediate', rndSlope),
+  'rnd-best': kind('rounding-and-errors', 'How errors grow', 'advanced', rndBest),
+  'rnd-order': kind('rounding-and-errors', 'How errors grow', 'intermediate', rndOrder),
+  'rnd-faster': kind('rounding-and-errors', 'How errors grow', 'entry', rndFaster),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

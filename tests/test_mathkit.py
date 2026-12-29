@@ -3205,6 +3205,115 @@ def check_fields(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_rounding(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about rounding and errors, answered again with Python's decimals and with its own numbers in 64 bits."""
+    from .test_rounding_lessons import D, Machine, ends_in_two, from_two, horner, touchy
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    said = re.findall(r"-?\d+(?:\.\d+)?", plain)
+    v = [Fraction(x) for x in said]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    machine = Machine(int(v[0])) if plain.startswith("A machine keeps") else None
+    binary = lambda text: from_two(text)  # noqa: E731
+    keep = lambda n, digits: Fraction(Machine(int(digits))(n))  # noqa: E731
+    rule = lambda tex: lambda x: value(tex, {"x": x})  # noqa: E731
+    ok = None
+    if name == "abs":
+        true = abs(v[0] - v[1])
+    elif name == "rel":
+        true = 100 * abs(v[0] - v[1]) / v[0]
+    elif name == "bound":
+        true = v[1] * v[0] / 100
+    elif name == "count":
+        true = len(D(said[0]).as_tuple().digits)
+    elif name in ("small", "large"):
+        true = keep(said[0], said[1])
+    elif name == "read":
+        true = from_two(re.search(r"`([01.]+)`", prompt)[1])
+    elif name == "write":
+        ok = lambda t: binary(t) == v[0]  # noqa: E731
+    elif name == "ends":
+        ok = lambda t: ends_in_two(Fraction(*map(int, re.findall(r"\d+", t)))) == "Yes"  # noqa: E731
+    elif name == "place":
+        true = Fraction(1, 2 ** (["first", "second", "third", "fourth", "fifth", "sixth", "seventh"].index(plain.split()[2]) + 1))
+    elif name == "exponent":
+        true = math.frexp(v[0])[1] - 1
+    elif name == "front":
+        true = 2 * math.frexp(v[0])[0]
+    elif name == "bias":
+        true = int(lines[0]) + 1023
+    elif name == "gap":
+        true = math.ulp(float(v[-1])) / math.ulp(1.0)
+    elif name == "toy-gap":
+        machine = Machine(int(v[0]))
+        true = Fraction(machine.context.next_plus(D(said[2])) - D(said[2]))
+    elif name == "add":
+        true = machine.add(*lines[0].split(" + "))
+    elif name == "mul":
+        true = machine.mul(*lines[0].split(r" \cdot "))
+    elif name == "lost":
+        true = machine.add(said[1], *[said[2]] * int(v[3]))
+    elif name == "first":
+        true = machine.add(*[said[1]] * int(v[2]), said[3])
+    elif name == "bag":
+        true = machine.add(said[1], machine.add(said[2], said[3]))
+    elif name == "even":
+        true = round(float(v[0]))
+    elif name == "cancel":
+        a, b = D(f"0.{'1' * int(v[0])}"), D(f"0.{'1' * int(v[1])}{'2' * int(v[0] - v[1])}")
+        true = len((b - a).as_tuple().digits)
+    elif name == "clever":
+        left, right = lines[0].split(" = ")
+        letter = plain[-2]
+        ok = lambda t: abs(value(left) - value(right, {letter: value(t)})) < 1e-9  # noqa: E731
+    elif name == "squares":
+        a, b = map(int, re.findall(r"(\d+)\^2", lines[0]))
+        true = a * a - b * b
+    elif name == "vieta":
+        f = rule(lines[0].split("=")[0])
+        c, a = f(0), (f(1) + f(-1)) / 2 - f(0)
+        b, root = f(1) - a - c, math.sqrt(((f(1) - f(-1)) / 2) ** 2 - 4 * a * c)
+        true = round((-b + root) / (2 * a) * (-b - root) / (2 * a), 9)
+    elif name == "horner":
+        true = rule(lines[0])(int(lines[1].split("= ")[1]))
+    elif name == "horner-step":
+        f = rule(lines[0])
+        a = round((f(1) + f(-1)) / 2 - f(0))
+        true = horner(int(lines[1].split("= ")[1]), a, round((f(1) - f(-1)) / 2), 0)[1]
+    elif name == "work":
+        true = v[0] if "Horner" in plain else sum(range(int(v[0]) + 1))
+    elif name in ("power", "diff"):
+        true = Fraction(touchy(rule(lines[0]), float(lines[1].split("= ")[1]) if name == "diff" else 1.3)).limit_denominator(2000)
+    elif name == "lose":
+        true = v[0] - int(lines[0].split("^")[1])
+    elif name == "grow":
+        true = v[1]
+        for _ in range(int(v[2])):
+            true *= v[0]
+    elif name == "stable":
+        ok = lambda t: abs(float(t) ** 500) < 1  # noqa: E731
+    elif name == "slope":
+        a, h = int(re.search(r"f\((\d) \+ h", lines[1])[1]), Fraction(lines[2].split("= ")[1])
+        c = int(re.match(r"f\(x\) = (\d?)x\^2", lines[0])[1] or 1)
+        true = (c * (a + h) ** 2 - c * a * a) / h
+    elif name == "best":
+        top = Fraction(re.search(r"frac\{([\d.]+)\}", lines[0])[1])
+        total = lambda h: h + top / h  # noqa: E731
+        ok = lambda t: all(total(Fraction(t)) <= total(Fraction(t) * k) for k in (Fraction(9, 10), Fraction(11, 10)))  # noqa: E731
+    elif name == "order":
+        true = Fraction(math.log2(v[0] / v[1])).limit_denominator(100)
+    elif name == "faster":
+        true = v[1] ** int(v[0])
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(value(t) - float(true)) < 1e-9 * max(1, abs(float(true))))
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good)
+    if asked and "accept" in asked:
+        assert judge(choices[q["answer"]] if name in ("write",) else typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_flows(kind: str, q: dict, asked: dict | None) -> None:
     """A question about flux and the theorems of Green, Stokes and Gauss. If the question's reason uses one side of a theorem, the other side is added up here."""
     from .test_flow_lessons import across, area, ball, fence, normal, out_of_box, over, ring, round_graph, swirl, through, tube
@@ -4553,6 +4662,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("fld-"):
             check_fields(kind, q, asked)
+            continue
+        if kind.startswith("rnd-"):
+            check_rounding(kind, q, asked)
             continue
         if kind.startswith("flw-"):
             check_flows(kind, q, asked)

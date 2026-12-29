@@ -49,11 +49,13 @@ import * as tr from './trig.js';
 import * as tri from './triangle.js';
 import * as vec from './vectors.js';
 import * as ra from './ratios.js';
+import * as rd from './rounding.js';
 import * as sg from './signs.js';
 import * as te from './tenths.js';
 import * as vo from './volumes.js';
 import * as wh from './wholes.js';
 import { TOOLS } from './catalog.js';
+import { fine } from './precise.js';
 // prettier-ignore
 import { Expr, HALF, I, INF, MINUS, ONE, PI, TWO, ZERO, add, compileReal, decimal, div, evalf, expand, fn, fromTree, has, isInt, isNum, isZero, letters,
   mul, neg, num, partsOf, power, sameValue, splitCoef, sub, subs, sym, termsOf, treeOf, walk, writtenTerms } from './expr.js';
@@ -1474,6 +1476,20 @@ const fluxAcrossTool = (field, first, ...more) => {
 };
 const enclosedTool = (first, ...more) => pathOr(first, more, fl.enclosed, fl.enclosedCorners);
 
+/** A number with about 60 digits, or exactly. */
+const fineValue = (v) => fine(expression(v));
+
+function fewDigitsTool(t, digits, ...known) {
+  const values = new Map();
+  for (const k of known) {
+    if (k[0] !== 'rel' || k[1] !== '=' || k[2][0] !== 'sym') {
+      throw new MathSyntaxError('After the number of digits come the values of the letters.', { hint: 'Try fewdigits(x^2 - 2, 4, x = 1.41).' });
+    }
+    values.set(k[2][1], fineValue(valueOf(k[3])));
+  }
+  return explained(rd.fewDigits(t, small(valueOf(digits)), values));
+}
+
 const spansOf = (ranges) => ranges.map((r) => spanOf(r));
 /** A tool for a field or a surface, and ranges. */
 const overRanges =
@@ -2498,6 +2514,26 @@ const RUN = {
   flux: throughSurface(fl.flux),
   stokes: throughSurface(fl.stokes),
   laplacian: (e, at) => explained(fl.laplacian(expression(e), at ? mx.vector(at) : null)),
+  precisely: (e, n) => explained(rd.manyDigits(expression(e), n ? small(n) : 30)),
+  sigfigs: (e, n) => explained(rd.significant(expression(e), small(n))),
+  offby: (a, b) => explained(rd.offBy(expression(a), expression(b))),
+  relerror: (a, b) => explained(rd.relativeError(expression(a), expression(b))),
+  binary: (v, places) => explained(rd.binary(exact(v), places ? small(places) : null)),
+  frombinary: (t) => explained(rd.fromBinary(t)),
+  stored: (v) => explained(rd.stored(fineValue(v))),
+  spacing: (v) => explained(rd.spacing(fineValue(v))),
+  fewdigits: fewDigitsTool,
+  addup: (vs, digits) => {
+    if (!isList(vs)) throw new MathShapeError('This needs a list of numbers.', { hint: 'Try addup([1000, 0.4, 0.4, 0.4], 4).' });
+    return explained(rd.addUp(data([vs]).map(fineValue), small(digits)));
+  },
+  condition: (e, at) => explained(rd.condition(expression(e), at ? expression(at) : null)),
+  horner: (e, at) => explained(rd.horner(expression(e), expression(at))),
+  orderof: (errors, by) => {
+    if (!isList(errors)) throw new MathShapeError('This needs a list of errors.', { hint: 'Try orderof([0.1, 0.025, 0.00625]).' });
+    return explained(rd.orderOf(data([errors]), by ? expression(by) : null));
+  },
+  tinysteps: (e, at, n) => explained(rd.tinySteps(expression(e), expression(at), small(n))),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),
@@ -2783,6 +2819,8 @@ const TAKES_TREES = new Set([
   'hundred',
   'afterpercent',
   'interest',
+  'frombinary',
+  'fewdigits',
 ]);
 
 function call(t) {
@@ -2802,7 +2840,7 @@ function call(t) {
   return out instanceof Answer ? out : new Answer(out);
 }
 
-const WRITTEN = new Set(['add', 'neg', 'mul', 'div', 'pow', 'call']);
+const WRITTEN = new Set(['num', 'add', 'neg', 'mul', 'div', 'pow', 'call']);
 
 /** What another tool wrote in its own way, as an expression again. */
 const asExpr = (v) => (Array.isArray(v) && WRITTEN.has(v[0]) ? fromTree(v) : v);

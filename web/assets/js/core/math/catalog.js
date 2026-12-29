@@ -4031,5 +4031,131 @@ export const TOOLS = [
     "example": "secret(17, (1, 8), (3, 10))",
     "least": 2,
     "most": 12
+  },
+  {
+    "name": "precisely",
+    "call": "precisely(expression, digits)",
+    "topic": "Numerical methods",
+    "about": "The value of an expression with up to 50 digits.",
+    "example": "precisely(sqrt(2), 40)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "sigfigs",
+    "call": "sigfigs(number, digits)",
+    "topic": "Numerical methods",
+    "about": "A number rounded to so many digits that count.",
+    "example": "sigfigs(0.0040371, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "offby",
+    "call": "offby(value, true value)",
+    "topic": "Numerical methods",
+    "about": "How far a value is from the true one: the absolute error, and all the others.",
+    "example": "offby(3.14, pi)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "relerror",
+    "call": "relerror(value, true value)",
+    "topic": "Numerical methods",
+    "about": "The error as a part of the true value.",
+    "example": "relerror(22/7, pi)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "binary",
+    "call": "binary(number, places)",
+    "topic": "Numerical methods",
+    "about": "A number in base 2, also with digits after the point.",
+    "example": "binary(0.1)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "frombinary",
+    "call": "frombinary(digits)",
+    "topic": "Numerical methods",
+    "about": "The value of a number that's written in base 2.",
+    "example": "frombinary(101.011)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "stored",
+    "call": "stored(number)",
+    "topic": "Numerical methods",
+    "about": "The number that a computer keeps in 64 bits instead of yours.",
+    "example": "stored(0.1)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "spacing",
+    "call": "spacing(number)",
+    "topic": "Numerical methods",
+    "about": "How far it is from a number in a computer to the next one.",
+    "example": "spacing(1000)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "fewdigits",
+    "call": "fewdigits(calculation, digits, x = value)",
+    "topic": "Numerical methods",
+    "about": "A calculation where every step is rounded to so many digits, next to the true value.",
+    "example": "fewdigits(sqrt(101) - 10, 4)",
+    "least": 2,
+    "most": 6
+  },
+  {
+    "name": "addup",
+    "call": "addup([numbers], digits)",
+    "topic": "Numerical methods",
+    "about": "A long sum with few digits: in the given order, from small to large, and with a correction.",
+    "example": "addup([1000, 0.4, 0.4, 0.4], 4)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "condition",
+    "call": "condition(expression, value)",
+    "topic": "Numerical methods",
+    "about": "How many times larger a small relative error gets in a function.",
+    "example": "condition(sqrt(x), 4)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "horner",
+    "call": "horner(polynomial, value)",
+    "topic": "Numerical methods",
+    "about": "The value of a polynomial with as few multiplications as possible.",
+    "example": "horner(2x^3 - 6x^2 + 2x - 1, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "orderof",
+    "call": "orderof([errors], factor)",
+    "topic": "Numerical methods",
+    "about": "The order of a method, from its errors while the step shrinks. The factor is 2 if you leave it out.",
+    "example": "orderof([0.1, 0.025, 0.00625])",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "tinysteps",
+    "call": "tinysteps(expression, value, digits)",
+    "topic": "Numerical methods",
+    "about": "A slope from two values with few digits, for smaller and smaller steps.",
+    "example": "tinysteps(x^2, 1, 6)",
+    "least": 3,
+    "most": 3
   }
 ];

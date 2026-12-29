@@ -199296,22 +199296,5855 @@
       "explanation": "A derivative, added up inside, gives what's on the edge."
     },
     {
-      "id": "angle-letter-t-9e3955fa",
+      "id": "rnd-abs-t-9e3955fa",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 4x - 7`$",
+      "prompt": "A value is 4.68, and the true one is 4.63. What's the absolute error?",
       "shell": "answer>",
       "accept": [
-        "x = 10"
+        "0.05"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-abs-t-3c70cfab",
+      "type": "command",
+      "prompt": "A value is 2.648, and the true one is 2.594. What's the absolute error?",
+      "shell": "answer>",
+      "accept": [
+        "0.054"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-abs-t-daa8495c",
+      "type": "command",
+      "prompt": "A value is 3.418, and the true one is 3.365. What's the absolute error?",
+      "shell": "answer>",
+      "accept": [
+        "0.053"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-abs-t-78dfc30d",
+      "type": "command",
+      "prompt": "A value is 69.47, and the true one is 69.07. What's the absolute error?",
+      "shell": "answer>",
+      "accept": [
+        "0.4"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-abs-c-9e3955fa",
+      "type": "multiple-choice",
+      "prompt": "A value is 4.68, and the true one is 4.63. What's the absolute error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9.31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.005`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.05`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-abs-c-3c70cfab",
+      "type": "multiple-choice",
+      "prompt": "A value is 2.648, and the true one is 2.594. What's the absolute error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0054`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.054`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.242`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-abs-c-daa8495c",
+      "type": "multiple-choice",
+      "prompt": "A value is 3.418, and the true one is 3.365. What's the absolute error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.53`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0053`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.053`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.106`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-abs-c-78dfc30d",
+      "type": "multiple-choice",
+      "prompt": "A value is 69.47, and the true one is 69.07. What's the absolute error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.04`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`138.54`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "It's the distance between the two."
+    },
+    {
+      "id": "rnd-rel-t-9e39565b",
+      "type": "command",
+      "prompt": "A town has 400 people, and a map says 436. What's the relative error, in percent?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{36}{400} = 0.09`$"
+    },
+    {
+      "id": "rnd-rel-t-3c70d00c",
+      "type": "command",
+      "prompt": "A rope is 2200 cm long, and somebody measures 2266 cm. What's the relative error, in percent?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{66}{2200} = 0.03`$"
+    },
+    {
+      "id": "rnd-rel-t-daa849bd",
+      "type": "command",
+      "prompt": "A town has 100 people, and a map says 95. What's the relative error, in percent?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{5}{100} = 0.05`$"
+    },
+    {
+      "id": "rnd-rel-t-78dfc36e",
+      "type": "command",
+      "prompt": "A tank holds 500 liters, and its sign says 490. What's the relative error, in percent?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{10}{500} = 0.02`$"
+    },
+    {
+      "id": "rnd-rel-c-9e39565b",
+      "type": "multiple-choice",
+      "prompt": "A town has 400 people, and a map says 436. What's the relative error, in percent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`91`$"
+        },
+        {
+          "id": "B",
+          "text": "$`90`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{36}{400} = 0.09`$"
+    },
+    {
+      "id": "rnd-rel-c-3c70d00c",
+      "type": "multiple-choice",
+      "prompt": "A rope is 2200 cm long, and somebody measures 2266 cm. What's the relative error, in percent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`66`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{66}{2200} = 0.03`$"
+    },
+    {
+      "id": "rnd-rel-c-daa849bd",
+      "type": "multiple-choice",
+      "prompt": "A town has 100 people, and a map says 95. What's the relative error, in percent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`95`$"
+        },
+        {
+          "id": "B",
+          "text": "$`50`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{5}{100} = 0.05`$"
+    },
+    {
+      "id": "rnd-rel-c-78dfc36e",
+      "type": "multiple-choice",
+      "prompt": "A tank holds 500 liters, and its sign says 490. What's the relative error, in percent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`98`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{10}{500} = 0.02`$"
+    },
+    {
+      "id": "rnd-bound-t-9e3956bc",
+      "type": "command",
+      "prompt": "A scale is right up to 2%. It should show 470 g. By how many grams can it be off at most?",
+      "shell": "answer>",
+      "accept": [
+        "9.4"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.02 \\cdot 470`$"
+    },
+    {
+      "id": "rnd-bound-t-3c70d06d",
+      "type": "command",
+      "prompt": "A scale is right up to 6%. It should show 310 g. By how many grams can it be off at most?",
+      "shell": "answer>",
+      "accept": [
+        "18.6"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.06 \\cdot 310`$"
+    },
+    {
+      "id": "rnd-bound-t-daa84a1e",
+      "type": "command",
+      "prompt": "A scale is right up to 9%. It should show 260 g. By how many grams can it be off at most?",
+      "shell": "answer>",
+      "accept": [
+        "23.4"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.09 \\cdot 260`$"
+    },
+    {
+      "id": "rnd-bound-t-78dfc3cf",
+      "type": "command",
+      "prompt": "A scale is right up to 2%. It should show 220 g. By how many grams can it be off at most?",
+      "shell": "answer>",
+      "accept": [
+        "4.4"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.02 \\cdot 220`$"
+    },
+    {
+      "id": "rnd-bound-c-9e3956bc",
+      "type": "multiple-choice",
+      "prompt": "A scale is right up to 2%. It should show 470 g. By how many grams can it be off at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.94`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`94`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.02 \\cdot 470`$"
+    },
+    {
+      "id": "rnd-bound-c-3c70d06d",
+      "type": "multiple-choice",
+      "prompt": "A scale is right up to 6%. It should show 310 g. By how many grams can it be off at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18.6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.86`$"
+        },
+        {
+          "id": "C",
+          "text": "$`37.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.06 \\cdot 310`$"
+    },
+    {
+      "id": "rnd-bound-c-daa84a1e",
+      "type": "multiple-choice",
+      "prompt": "A scale is right up to 9%. It should show 260 g. By how many grams can it be off at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`234`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.34`$"
+        },
+        {
+          "id": "C",
+          "text": "$`46.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23.4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.09 \\cdot 260`$"
+    },
+    {
+      "id": "rnd-bound-c-78dfc3cf",
+      "type": "multiple-choice",
+      "prompt": "A scale is right up to 2%. It should show 220 g. By how many grams can it be off at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4.4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "$`0.02 \\cdot 220`$"
+    },
+    {
+      "id": "rnd-count-t-9e39571d",
+      "type": "command",
+      "prompt": "How many significant digits does 0.0063100 have?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-count-t-3c70d0ce",
+      "type": "command",
+      "prompt": "How many significant digits does 0.008271 have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-count-t-daa84a7f",
+      "type": "command",
+      "prompt": "How many significant digits does 0.00408 have?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-count-t-78dfc430",
+      "type": "command",
+      "prompt": "How many significant digits does 0.74990 have?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-count-c-9e39571d",
+      "type": "multiple-choice",
+      "prompt": "How many significant digits does 0.0063100 have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-count-c-3c70d0ce",
+      "type": "multiple-choice",
+      "prompt": "How many significant digits does 0.008271 have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-count-c-daa84a7f",
+      "type": "multiple-choice",
+      "prompt": "How many significant digits does 0.00408 have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-count-c-78dfc430",
+      "type": "multiple-choice",
+      "prompt": "How many significant digits does 0.74990 have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well."
+    },
+    {
+      "id": "rnd-small-t-9e39577e",
+      "type": "command",
+      "prompt": "Round 0.0090126 to 3 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "0.00901"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 3 digits that count are 901, and the next one is a 2."
+    },
+    {
+      "id": "rnd-small-t-3c70d12f",
+      "type": "command",
+      "prompt": "Round 0.57402 to 3 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "0.574"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 3 digits that count are 574, and the next one is a 0."
+    },
+    {
+      "id": "rnd-small-t-daa84ae0",
+      "type": "command",
+      "prompt": "Round 0.26108 to 3 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "0.261"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 3 digits that count are 261, and the next one is a 0."
+    },
+    {
+      "id": "rnd-small-t-78dfc491",
+      "type": "command",
+      "prompt": "Round 0.18627 to 2 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "0.19"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 2 digits that count are 18, and the next one is a 6."
+    },
+    {
+      "id": "rnd-small-c-9e39577e",
+      "type": "multiple-choice",
+      "prompt": "Round 0.0090126 to 3 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.0901`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.00901`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.009013`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.00902`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 3 digits that count are 901, and the next one is a 2."
+    },
+    {
+      "id": "rnd-small-c-3c70d12f",
+      "type": "multiple-choice",
+      "prompt": "Round 0.57402 to 3 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5.74`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.57`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.575`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.574`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 3 digits that count are 574, and the next one is a 0."
+    },
+    {
+      "id": "rnd-small-c-daa84ae0",
+      "type": "multiple-choice",
+      "prompt": "Round 0.26108 to 3 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.262`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.261`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.61`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.2611`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 3 digits that count are 261, and the next one is a 0."
+    },
+    {
+      "id": "rnd-small-c-78dfc491",
+      "type": "multiple-choice",
+      "prompt": "Round 0.18627 to 2 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Errors and digits",
+      "difficulty": "intermediate",
+      "explanation": "The first 2 digits that count are 18, and the next one is a 6."
+    },
+    {
+      "id": "rnd-large-t-9e3957df",
+      "type": "command",
+      "prompt": "Round 942587 to 2 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "940000"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 2 digits are 94, and the next one is a 2. Fill up with zeros."
+    },
+    {
+      "id": "rnd-large-t-3c70d190",
+      "type": "command",
+      "prompt": "Round 700475 to 2 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "700000"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 2 digits are 70, and the next one is a 0. Fill up with zeros."
+    },
+    {
+      "id": "rnd-large-t-daa84b41",
+      "type": "command",
+      "prompt": "Round 29167 to 2 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "29000"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 2 digits are 29, and the next one is a 1. Fill up with zeros."
+    },
+    {
+      "id": "rnd-large-t-78dfc4f2",
+      "type": "command",
+      "prompt": "Round 703109 to 3 significant digits.",
+      "shell": "answer>",
+      "accept": [
+        "703000"
+      ],
+      "match": "math",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 3 digits are 703, and the next one is a 1. Fill up with zeros."
+    },
+    {
+      "id": "rnd-large-c-9e3957df",
+      "type": "multiple-choice",
+      "prompt": "Round 942587 to 2 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`950000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`940000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`94`$"
+        },
+        {
+          "id": "D",
+          "text": "$`943000`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 2 digits are 94, and the next one is a 2. Fill up with zeros."
+    },
+    {
+      "id": "rnd-large-c-3c70d190",
+      "type": "multiple-choice",
+      "prompt": "Round 700475 to 2 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`710000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`700001`$"
+        },
+        {
+          "id": "C",
+          "text": "$`70`$"
+        },
+        {
+          "id": "D",
+          "text": "$`700000`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 2 digits are 70, and the next one is a 0. Fill up with zeros."
+    },
+    {
+      "id": "rnd-large-c-daa84b41",
+      "type": "multiple-choice",
+      "prompt": "Round 29167 to 2 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29200`$"
+        },
+        {
+          "id": "B",
+          "text": "$`30000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29000`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 2 digits are 29, and the next one is a 1. Fill up with zeros."
+    },
+    {
+      "id": "rnd-large-c-78dfc4f2",
+      "type": "multiple-choice",
+      "prompt": "Round 703109 to 3 significant digits.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`703`$"
+        },
+        {
+          "id": "B",
+          "text": "$`704000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`703100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`703000`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Errors and digits",
+      "difficulty": "entry",
+      "explanation": "The first 3 digits are 703, and the next one is a 1. Fill up with zeros."
+    },
+    {
+      "id": "rnd-read-t-9e395840",
+      "type": "command",
+      "prompt": "How much is `1110.0111` in base 2, as a decimal?",
+      "shell": "answer>",
+      "accept": [
+        "14.4375"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 14. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-read-t-3c70d1f1",
+      "type": "command",
+      "prompt": "How much is `111.1001` in base 2, as a decimal?",
+      "shell": "answer>",
+      "accept": [
+        "7.5625"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 7. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-read-t-daa84ba2",
+      "type": "command",
+      "prompt": "How much is `1100.1` in base 2, as a decimal?",
+      "shell": "answer>",
+      "accept": [
+        "12.5"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 12. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-read-t-78dfc553",
+      "type": "command",
+      "prompt": "How much is `1.1101` in base 2, as a decimal?",
+      "shell": "answer>",
+      "accept": [
+        "1.8125"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 1. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-read-c-9e395840",
+      "type": "multiple-choice",
+      "prompt": "How much is `1110.0111` in base 2, as a decimal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14.875`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14.4375`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14.5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 14. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-read-c-3c70d1f1",
+      "type": "multiple-choice",
+      "prompt": "How much is `111.1001` in base 2, as a decimal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7.5625`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8.125`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15.125`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7.625`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 7. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-read-c-daa84ba2",
+      "type": "multiple-choice",
+      "prompt": "How much is `1100.1` in base 2, as a decimal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12.5625`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 12. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-read-c-78dfc553",
+      "type": "multiple-choice",
+      "prompt": "How much is `1.1101` in base 2, as a decimal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.875`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2.3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2.625`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.8125`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "In front of the point is 1. After it, the places are worth a half, a quarter, an eighth and a sixteenth."
+    },
+    {
+      "id": "rnd-write-t-9e3958a1",
+      "type": "command",
+      "prompt": "Write 5.125 in base 2, with a point.",
+      "shell": "answer>",
+      "accept": [
+        "101.001"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{82}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-write-t-3c70d252",
+      "type": "command",
+      "prompt": "Write 7.375 in base 2, with a point.",
+      "shell": "answer>",
+      "accept": [
+        "111.011"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{118}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-write-t-daa84c03",
+      "type": "command",
+      "prompt": "Write 0.3125 in base 2, with a point.",
+      "shell": "answer>",
+      "accept": [
+        "0.0101"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{5}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-write-t-78dfc5b4",
+      "type": "command",
+      "prompt": "Write 4.375 in base 2, with a point.",
+      "shell": "answer>",
+      "accept": [
+        "100.011"
+      ],
+      "match": "math",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{70}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-write-c-9e3958a1",
+      "type": "multiple-choice",
+      "prompt": "Write 5.125 in base 2, with a point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`101.001`$"
+        },
+        {
+          "id": "B",
+          "text": "$`101.0011`$"
+        },
+        {
+          "id": "C",
+          "text": "$`110.001`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1010.01`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{82}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-write-c-3c70d252",
+      "type": "multiple-choice",
+      "prompt": "Write 7.375 in base 2, with a point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`111.011`$"
+        },
+        {
+          "id": "B",
+          "text": "$`111.0111`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1000.011`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1110.11`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{118}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-write-c-daa84c03",
+      "type": "multiple-choice",
+      "prompt": "Write 0.3125 in base 2, with a point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.101`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.0101`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.0101`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.011`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{5}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-write-c-78dfc5b4",
+      "type": "multiple-choice",
+      "prompt": "Write 4.375 in base 2, with a point.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1000.11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`100.0111`$"
+        },
+        {
+          "id": "C",
+          "text": "$`100.011`$"
+        },
+        {
+          "id": "D",
+          "text": "$`101.011`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Base two",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\frac{70}{16}`$. Double what's after the point, again and again, and take what's in front."
+    },
+    {
+      "id": "rnd-ends-c-9e395902",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions has digits that end in base 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{20}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "8 is a power of 2, and the other bottoms aren't."
+    },
+    {
+      "id": "rnd-ends-c-3c70d2b3",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions has digits that end in base 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{32}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{37}{40}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{10}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "32 is a power of 2, and the other bottoms aren't."
+    },
+    {
+      "id": "rnd-ends-c-daa84c64",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions has digits that end in base 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{7}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{20}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{24}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{8}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "8 is a power of 2, and the other bottoms aren't."
+    },
+    {
+      "id": "rnd-ends-c-78dfc615",
+      "type": "multiple-choice",
+      "prompt": "Which of these fractions has digits that end in base 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{11}{12}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{37}{40}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "8 is a power of 2, and the other bottoms aren't."
+    },
+    {
+      "id": "rnd-place-t-9e395963",
+      "type": "command",
+      "prompt": "What's the fourth place after the point worth in base 2, as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "1/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-place-t-3c70d314",
+      "type": "command",
+      "prompt": "What's the fifth place after the point worth in base 2, as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "1/32"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-place-t-daa84cc5",
+      "type": "command",
+      "prompt": "What's the second place after the point worth in base 2, as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-place-t-78dfc676",
+      "type": "command",
+      "prompt": "What's the fourth place after the point worth in base 2, as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "1/16"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-place-c-9e395963",
+      "type": "multiple-choice",
+      "prompt": "What's the fourth place after the point worth in base 2, as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{10000}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{16}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{32}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-place-c-3c70d314",
+      "type": "multiple-choice",
+      "prompt": "What's the fifth place after the point worth in base 2, as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{32}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{100000}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{64}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-place-c-daa84cc5",
+      "type": "multiple-choice",
+      "prompt": "What's the second place after the point worth in base 2, as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{100}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-place-c-78dfc676",
+      "type": "multiple-choice",
+      "prompt": "What's the fourth place after the point worth in base 2, as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{32}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{10000}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Base two",
+      "difficulty": "entry",
+      "explanation": "Each place is worth half as much as the one before, and the first one is a half."
+    },
+    {
+      "id": "rnd-exponent-t-9e3959c4",
+      "type": "command",
+      "prompt": "Write 79 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{6} = 64`$ is the largest power of two that fits into 79."
+    },
+    {
+      "id": "rnd-exponent-t-3c70d375",
+      "type": "command",
+      "prompt": "Write 7 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{2} = 4`$ is the largest power of two that fits into 7."
+    },
+    {
+      "id": "rnd-exponent-t-daa84d26",
+      "type": "command",
+      "prompt": "Write 15 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{3} = 8`$ is the largest power of two that fits into 15."
+    },
+    {
+      "id": "rnd-exponent-t-78dfc6d7",
+      "type": "command",
+      "prompt": "Write 369 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{8} = 256`$ is the largest power of two that fits into 369."
+    },
+    {
+      "id": "rnd-exponent-c-9e3959c4",
+      "type": "multiple-choice",
+      "prompt": "Write 79 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{6} = 64`$ is the largest power of two that fits into 79."
+    },
+    {
+      "id": "rnd-exponent-c-3c70d375",
+      "type": "multiple-choice",
+      "prompt": "Write 7 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{2} = 4`$ is the largest power of two that fits into 7."
+    },
+    {
+      "id": "rnd-exponent-c-daa84d26",
+      "type": "multiple-choice",
+      "prompt": "Write 15 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{3} = 8`$ is the largest power of two that fits into 15."
+    },
+    {
+      "id": "rnd-exponent-c-78dfc6d7",
+      "type": "multiple-choice",
+      "prompt": "Write 369 as a number from 1 to 2, times a power of two. What's the exponent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "entry",
+      "explanation": "$`2^{8} = 256`$ is the largest power of two that fits into 369."
+    },
+    {
+      "id": "rnd-front-t-9e395a25",
+      "type": "command",
+      "prompt": "Write 88 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "shell": "answer>",
+      "accept": [
+        "1.375"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`88 = 1.375 \\cdot 64`$"
+    },
+    {
+      "id": "rnd-front-t-3c70d3d6",
+      "type": "command",
+      "prompt": "Write 30 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "shell": "answer>",
+      "accept": [
+        "1.875"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`30 = 1.875 \\cdot 16`$"
+    },
+    {
+      "id": "rnd-front-t-daa84d87",
+      "type": "command",
+      "prompt": "Write 208 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "shell": "answer>",
+      "accept": [
+        "1.625"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`208 = 1.625 \\cdot 128`$"
+    },
+    {
+      "id": "rnd-front-t-78dfc738",
+      "type": "command",
+      "prompt": "Write 9 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "shell": "answer>",
+      "accept": [
+        "1.125"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`9 = 1.125 \\cdot 8`$"
+    },
+    {
+      "id": "rnd-front-c-9e395a25",
+      "type": "multiple-choice",
+      "prompt": "Write 88 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.375`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.375`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.6875`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`88 = 1.375 \\cdot 64`$"
+    },
+    {
+      "id": "rnd-front-c-3c70d3d6",
+      "type": "multiple-choice",
+      "prompt": "Write 30 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.875`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.9375`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.875`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`30 = 1.875 \\cdot 16`$"
+    },
+    {
+      "id": "rnd-front-c-daa84d87",
+      "type": "multiple-choice",
+      "prompt": "Write 208 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.625`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.625`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3.25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.8125`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`208 = 1.625 \\cdot 128`$"
+    },
+    {
+      "id": "rnd-front-c-78dfc738",
+      "type": "multiple-choice",
+      "prompt": "Write 9 as a number from 1 to 2, times a power of two. What's in front of the power?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5625`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.125`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.125`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`9 = 1.125 \\cdot 8`$"
+    },
+    {
+      "id": "rnd-bias-t-9e395a86",
+      "type": "command",
+      "prompt": "A number in a computer has the exponent $`43`$. It's stored with 1023 added. Which number is stored?",
+      "shell": "answer>",
+      "accept": [
+        "1066"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`43 + 1023`$"
+    },
+    {
+      "id": "rnd-bias-t-3c70d437",
+      "type": "command",
+      "prompt": "A number in a computer has the exponent $`-54`$. It's stored with 1023 added. Which number is stored?",
+      "shell": "answer>",
+      "accept": [
+        "969"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`-54 + 1023`$"
+    },
+    {
+      "id": "rnd-bias-t-daa84de8",
+      "type": "command",
+      "prompt": "A number in a computer has the exponent $`-43`$. It's stored with 1023 added. Which number is stored?",
+      "shell": "answer>",
+      "accept": [
+        "980"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`-43 + 1023`$"
+    },
+    {
+      "id": "rnd-bias-t-78dfc799",
+      "type": "command",
+      "prompt": "A number in a computer has the exponent $`55`$. It's stored with 1023 added. Which number is stored?",
+      "shell": "answer>",
+      "accept": [
+        "1078"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`55 + 1023`$"
+    },
+    {
+      "id": "rnd-bias-c-9e395a86",
+      "type": "multiple-choice",
+      "prompt": "A number in a computer has the exponent $`43`$. It's stored with 1023 added. Which number is stored?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`980`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1065`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1066`$"
+        },
+        {
+          "id": "D",
+          "text": "$`43`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`43 + 1023`$"
+    },
+    {
+      "id": "rnd-bias-c-3c70d437",
+      "type": "multiple-choice",
+      "prompt": "A number in a computer has the exponent $`-54`$. It's stored with 1023 added. Which number is stored?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1077`$"
+        },
+        {
+          "id": "B",
+          "text": "$`54`$"
+        },
+        {
+          "id": "C",
+          "text": "$`969`$"
+        },
+        {
+          "id": "D",
+          "text": "$`970`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`-54 + 1023`$"
+    },
+    {
+      "id": "rnd-bias-c-daa84de8",
+      "type": "multiple-choice",
+      "prompt": "A number in a computer has the exponent $`-43`$. It's stored with 1023 added. Which number is stored?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1066`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43`$"
+        },
+        {
+          "id": "C",
+          "text": "$`980`$"
+        },
+        {
+          "id": "D",
+          "text": "$`979`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`-43 + 1023`$"
+    },
+    {
+      "id": "rnd-bias-c-78dfc799",
+      "type": "multiple-choice",
+      "prompt": "A number in a computer has the exponent $`55`$. It's stored with 1023 added. Which number is stored?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1077`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1079`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1078`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "$`55 + 1023`$"
+    },
+    {
+      "id": "rnd-gap-t-9e395ae7",
+      "type": "command",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 138?",
+      "shell": "answer>",
+      "accept": [
+        "128"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 128 is the last of these numbers up to 138."
+    },
+    {
+      "id": "rnd-gap-t-3c70d498",
+      "type": "command",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 5?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 4 is the last of these numbers up to 5."
+    },
+    {
+      "id": "rnd-gap-t-daa84e49",
+      "type": "command",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 24?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 16 is the last of these numbers up to 24."
+    },
+    {
+      "id": "rnd-gap-t-78dfc7fa",
+      "type": "command",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 18?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 16 is the last of these numbers up to 18."
+    },
+    {
+      "id": "rnd-gap-c-9e395ae7",
+      "type": "multiple-choice",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 138?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`128`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 128 is the last of these numbers up to 138."
+    },
+    {
+      "id": "rnd-gap-c-3c70d498",
+      "type": "multiple-choice",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 4 is the last of these numbers up to 5."
+    },
+    {
+      "id": "rnd-gap-c-daa84e49",
+      "type": "multiple-choice",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 24?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 16 is the last of these numbers up to 24."
+    },
+    {
+      "id": "rnd-gap-c-78dfc7fa",
+      "type": "multiple-choice",
+      "prompt": "In a computer, the gap after 1 is $`\\varepsilon`$. How many $`\\varepsilon`$ is the gap after 18?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The gap doubles at 2, 4, 8 and so on, and 16 is the last of these numbers up to 18."
+    },
+    {
+      "id": "rnd-toy-gap-t-9e395b48",
+      "type": "command",
+      "prompt": "A machine keeps 4 significant digits in base 10. How large is the gap after 3000?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 4 digits goes up by one."
+    },
+    {
+      "id": "rnd-toy-gap-t-3c70d4f9",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits in base 10. How large is the gap after 500?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 3 digits goes up by one."
+    },
+    {
+      "id": "rnd-toy-gap-t-daa84eaa",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits in base 10. How large is the gap after 2?",
+      "shell": "answer>",
+      "accept": [
+        "0.01"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 3 digits goes up by one."
+    },
+    {
+      "id": "rnd-toy-gap-t-78dfc85b",
+      "type": "command",
+      "prompt": "A machine keeps 5 significant digits in base 10. How large is the gap after 20?",
+      "shell": "answer>",
+      "accept": [
+        "0.001"
+      ],
+      "match": "math",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 5 digits goes up by one."
+    },
+    {
+      "id": "rnd-toy-gap-c-9e395b48",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 4 significant digits in base 10. How large is the gap after 3000?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 4 digits goes up by one."
+    },
+    {
+      "id": "rnd-toy-gap-c-3c70d4f9",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits in base 10. How large is the gap after 500?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 3 digits goes up by one."
+    },
+    {
+      "id": "rnd-toy-gap-c-daa84eaa",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits in base 10. How large is the gap after 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.001`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.01`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.05`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 3 digits goes up by one."
+    },
+    {
+      "id": "rnd-toy-gap-c-78dfc85b",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 5 significant digits in base 10. How large is the gap after 20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.01`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.005`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.001`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Numbers in a computer",
+      "difficulty": "intermediate",
+      "explanation": "The last of the 5 digits goes up by one."
+    },
+    {
+      "id": "rnd-add-t-9e395ba9",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. What's $`93.1 + 3.72`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "96.8"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 96.82, and then it's rounded."
+    },
+    {
+      "id": "rnd-add-t-3c70d55a",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. What's $`47.5 + 6.23`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "53.7"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 53.73, and then it's rounded."
+    },
+    {
+      "id": "rnd-add-t-daa84f0b",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. What's $`14.2 + 4.57`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "18.8"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 18.77, and then it's rounded."
+    },
+    {
+      "id": "rnd-add-t-78dfc8bc",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. What's $`22.7 + 6.41`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "29.1"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 29.11, and then it's rounded."
+    },
+    {
+      "id": "rnd-add-c-9e395ba9",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. What's $`93.1 + 3.72`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`96.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`96.82`$"
+        },
+        {
+          "id": "D",
+          "text": "$`97`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 96.82, and then it's rounded."
+    },
+    {
+      "id": "rnd-add-c-3c70d55a",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. What's $`47.5 + 6.23`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`53.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`53.9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`53.73`$"
+        },
+        {
+          "id": "D",
+          "text": "$`53.7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 53.73, and then it's rounded."
+    },
+    {
+      "id": "rnd-add-c-daa84f0b",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. What's $`14.2 + 4.57`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18.77`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18.8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 18.77, and then it's rounded."
+    },
+    {
+      "id": "rnd-add-c-78dfc8bc",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. What's $`22.7 + 6.41`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`29.11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29.3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29.1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "The exact sum is 29.11, and then it's rounded."
+    },
+    {
+      "id": "rnd-lost-t-9e395c0a",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It starts with 778 and adds 0.3 to it 8 times, one after the other. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "778"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 778.3 is rounded back to 778."
+    },
+    {
+      "id": "rnd-lost-t-3c70d5bb",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It starts with 192 and adds 0.2 to it 3 times, one after the other. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "192"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 192.2 is rounded back to 192."
+    },
+    {
+      "id": "rnd-lost-t-daa84f6c",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It starts with 375 and adds 0.4 to it 4 times, one after the other. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "375"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 375.4 is rounded back to 375."
+    },
+    {
+      "id": "rnd-lost-t-78dfc91d",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It starts with 379 and adds 0.4 to it 8 times, one after the other. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "379"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 379.4 is rounded back to 379."
+    },
+    {
+      "id": "rnd-lost-c-9e395c0a",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It starts with 778 and adds 0.3 to it 8 times, one after the other. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`779`$"
+        },
+        {
+          "id": "B",
+          "text": "$`778.3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`778`$"
+        },
+        {
+          "id": "D",
+          "text": "$`786`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 778.3 is rounded back to 778."
+    },
+    {
+      "id": "rnd-lost-c-3c70d5bb",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It starts with 192 and adds 0.2 to it 3 times, one after the other. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`192.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`192`$"
+        },
+        {
+          "id": "C",
+          "text": "$`193`$"
+        },
+        {
+          "id": "D",
+          "text": "$`192.6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 192.2 is rounded back to 192."
+    },
+    {
+      "id": "rnd-lost-c-daa84f6c",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It starts with 375 and adds 0.4 to it 4 times, one after the other. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`376.6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`379`$"
+        },
+        {
+          "id": "C",
+          "text": "$`375`$"
+        },
+        {
+          "id": "D",
+          "text": "$`376`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 375.4 is rounded back to 375."
+    },
+    {
+      "id": "rnd-lost-c-78dfc91d",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It starts with 379 and adds 0.4 to it 8 times, one after the other. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`380`$"
+        },
+        {
+          "id": "B",
+          "text": "$`379.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`379`$"
+        },
+        {
+          "id": "D",
+          "text": "$`382.2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "Each time, 379.4 is rounded back to 379."
+    },
+    {
+      "id": "rnd-first-t-9e395c6b",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.3 3 times first, and adds 536 at the end. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "537"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`0.9 + 536 = 536.9`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-first-t-3c70d61c",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.4 5 times first, and adds 834 at the end. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "836"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`2 + 834 = 836`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-first-t-daa84fcd",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.2 8 times first, and adds 876 at the end. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "878"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`1.6 + 876 = 877.6`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-first-t-78dfc97e",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.2 5 times first, and adds 346 at the end. What does it get?",
+      "shell": "answer>",
+      "accept": [
+        "347"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + 346 = 347`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-first-c-9e395c6b",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.3 3 times first, and adds 536 at the end. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`536.9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`536`$"
+        },
+        {
+          "id": "C",
+          "text": "$`539`$"
+        },
+        {
+          "id": "D",
+          "text": "$`537`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`0.9 + 536 = 536.9`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-first-c-3c70d61c",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.4 5 times first, and adds 834 at the end. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`837`$"
+        },
+        {
+          "id": "B",
+          "text": "$`834`$"
+        },
+        {
+          "id": "C",
+          "text": "$`839`$"
+        },
+        {
+          "id": "D",
+          "text": "$`836`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`2 + 834 = 836`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-first-c-daa84fcd",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.2 8 times first, and adds 876 at the end. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`877.6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`884`$"
+        },
+        {
+          "id": "C",
+          "text": "$`879`$"
+        },
+        {
+          "id": "D",
+          "text": "$`878`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`1.6 + 876 = 877.6`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-first-c-78dfc97e",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits. It takes 0.2 5 times first, and adds 346 at the end. What does it get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`347`$"
+        },
+        {
+          "id": "B",
+          "text": "$`351`$"
+        },
+        {
+          "id": "C",
+          "text": "$`348`$"
+        },
+        {
+          "id": "D",
+          "text": "$`346`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + 346 = 347`$, and only now, something is rounded."
+    },
+    {
+      "id": "rnd-mul-t-9e395ccc",
+      "type": "command",
+      "prompt": "A machine keeps 2 significant digits. What's $`3.4 \\cdot 8.7`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 29.58, and then it's rounded."
+    },
+    {
+      "id": "rnd-mul-t-3c70d67d",
+      "type": "command",
+      "prompt": "A machine keeps 2 significant digits. What's $`6.4 \\cdot 8.9`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "57"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 56.96, and then it's rounded."
+    },
+    {
+      "id": "rnd-mul-t-daa8502e",
+      "type": "command",
+      "prompt": "A machine keeps 2 significant digits. What's $`8.1 \\cdot 8.8`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "71"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 71.28, and then it's rounded."
+    },
+    {
+      "id": "rnd-mul-t-78dfc9df",
+      "type": "command",
+      "prompt": "A machine keeps 2 significant digits. What's $`1.3 \\cdot 3.3`$ for it?",
+      "shell": "answer>",
+      "accept": [
+        "4.3"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 4.29, and then it's rounded."
+    },
+    {
+      "id": "rnd-mul-c-9e395ccc",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 2 significant digits. What's $`3.4 \\cdot 8.7`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`300`$"
+        },
+        {
+          "id": "C",
+          "text": "$`29.58`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 29.58, and then it's rounded."
+    },
+    {
+      "id": "rnd-mul-c-3c70d67d",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 2 significant digits. What's $`6.4 \\cdot 8.9`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`57`$"
+        },
+        {
+          "id": "B",
+          "text": "$`570`$"
+        },
+        {
+          "id": "C",
+          "text": "$`59`$"
+        },
+        {
+          "id": "D",
+          "text": "$`56`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 56.96, and then it's rounded."
+    },
+    {
+      "id": "rnd-mul-c-daa8502e",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 2 significant digits. What's $`8.1 \\cdot 8.8`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`71`$"
+        },
+        {
+          "id": "B",
+          "text": "$`73`$"
+        },
+        {
+          "id": "C",
+          "text": "$`72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`71.28`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 71.28, and then it's rounded."
+    },
+    {
+      "id": "rnd-mul-c-78dfc9df",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 2 significant digits. What's $`1.3 \\cdot 3.3`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4.29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4.3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4.2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The exact product is 4.29, and then it's rounded."
+    },
+    {
+      "id": "rnd-even-t-9e395d2d",
+      "type": "command",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 22.5?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "22 is even, and 23 isn't."
+    },
+    {
+      "id": "rnd-even-t-3c70d6de",
+      "type": "command",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 11.5?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "12 is even, and 11 isn't."
+    },
+    {
+      "id": "rnd-even-t-daa8508f",
+      "type": "command",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 14.5?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "14 is even, and 15 isn't."
+    },
+    {
+      "id": "rnd-even-t-78dfca40",
+      "type": "command",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 11.5?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "12 is even, and 11 isn't."
+    },
+    {
+      "id": "rnd-even-c-9e395d2d",
+      "type": "multiple-choice",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 22.5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`220`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "22 is even, and 23 isn't."
+    },
+    {
+      "id": "rnd-even-c-3c70d6de",
+      "type": "multiple-choice",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 11.5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`110`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "12 is even, and 11 isn't."
+    },
+    {
+      "id": "rnd-even-c-daa8508f",
+      "type": "multiple-choice",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 14.5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`140`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "14 is even, and 15 isn't."
+    },
+    {
+      "id": "rnd-even-c-78dfca40",
+      "type": "multiple-choice",
+      "prompt": "A computer rounds halves to the even neighbor. What does it make of 11.5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`110`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The small machine",
+      "difficulty": "entry",
+      "explanation": "12 is even, and 11 isn't."
+    },
+    {
+      "id": "rnd-cancel-t-9e395d8e",
+      "type": "command",
+      "prompt": "You know two numbers to 12 digits, and their first 6 digits are the same. About how many good digits does their difference have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-cancel-t-3c70d73f",
+      "type": "command",
+      "prompt": "You know two numbers to 6 digits, and their first 2 digits are the same. About how many good digits does their difference have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-cancel-t-daa850f0",
+      "type": "command",
+      "prompt": "You know two numbers to 11 digits, and their first 2 digits are the same. About how many good digits does their difference have?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-cancel-t-78dfcaa1",
+      "type": "command",
+      "prompt": "You know two numbers to 12 digits, and their first 10 digits are the same. About how many good digits does their difference have?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-cancel-c-9e395d8e",
+      "type": "multiple-choice",
+      "prompt": "You know two numbers to 12 digits, and their first 6 digits are the same. About how many good digits does their difference have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-cancel-c-3c70d73f",
+      "type": "multiple-choice",
+      "prompt": "You know two numbers to 6 digits, and their first 2 digits are the same. About how many good digits does their difference have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-cancel-c-daa850f0",
+      "type": "multiple-choice",
+      "prompt": "You know two numbers to 11 digits, and their first 2 digits are the same. About how many good digits does their difference have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-cancel-c-78dfcaa1",
+      "type": "multiple-choice",
+      "prompt": "You know two numbers to 12 digits, and their first 10 digits are the same. About how many good digits does their difference have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The small machine",
+      "difficulty": "intermediate",
+      "explanation": "The digits that are the same cancel."
+    },
+    {
+      "id": "rnd-clever-t-9e395def",
+      "type": "command",
+      "prompt": "$`\\sqrt{106} - 10 = \\frac{b}{\\sqrt{106} + 10}`$. What's b?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{106} - 10)(\\sqrt{106} + 10) = 106 - 100`$"
+    },
+    {
+      "id": "rnd-clever-t-3c70d7a0",
+      "type": "command",
+      "prompt": "$`\\sqrt{106} - 10 = \\frac{b}{\\sqrt{106} + 10}`$. What's b?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{106} - 10)(\\sqrt{106} + 10) = 106 - 100`$"
+    },
+    {
+      "id": "rnd-clever-t-daa85151",
+      "type": "command",
+      "prompt": "$`\\sqrt{234} - 15 = \\frac{b}{\\sqrt{234} + 15}`$. What's b?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{234} - 15)(\\sqrt{234} + 15) = 234 - 225`$"
+    },
+    {
+      "id": "rnd-clever-t-78dfcb02",
+      "type": "command",
+      "prompt": "$`\\sqrt{176} - 13 = \\frac{7}{\\sqrt{176} + a}`$. What's a?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{176} - 13)(\\sqrt{176} + 13) = 176 - 169`$"
+    },
+    {
+      "id": "rnd-clever-c-9e395def",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{106} - 10 = \\frac{b}{\\sqrt{106} + 10}`$. What's b?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`106`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{106} - 10)(\\sqrt{106} + 10) = 106 - 100`$"
+    },
+    {
+      "id": "rnd-clever-c-3c70d7a0",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{106} - 10 = \\frac{b}{\\sqrt{106} + 10}`$. What's b?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`106`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{106} - 10)(\\sqrt{106} + 10) = 106 - 100`$"
+    },
+    {
+      "id": "rnd-clever-c-daa85151",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{234} - 15 = \\frac{b}{\\sqrt{234} + 15}`$. What's b?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{234} - 15)(\\sqrt{234} + 15) = 234 - 225`$"
+    },
+    {
+      "id": "rnd-clever-c-78dfcb02",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{176} - 13 = \\frac{7}{\\sqrt{176} + a}`$. What's a?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`169`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`(\\sqrt{176} - 13)(\\sqrt{176} + 13) = 176 - 169`$"
+    },
+    {
+      "id": "rnd-squares-t-9e395e50",
+      "type": "command",
+      "prompt": "Work this out without squaring: $`802^2 - 800^2`$",
+      "shell": "answer>",
+      "accept": [
+        "3204"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(802 - 800)(802 + 800)`$"
+    },
+    {
+      "id": "rnd-squares-t-3c70d801",
+      "type": "command",
+      "prompt": "Work this out without squaring: $`6214^2 - 6212^2`$",
+      "shell": "answer>",
+      "accept": [
+        "24852"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(6214 - 6212)(6214 + 6212)`$"
+    },
+    {
+      "id": "rnd-squares-t-daa851b2",
+      "type": "command",
+      "prompt": "Work this out without squaring: $`7413^2 - 7412^2`$",
+      "shell": "answer>",
+      "accept": [
+        "14825"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(7413 - 7412)(7413 + 7412)`$"
+    },
+    {
+      "id": "rnd-squares-t-78dfcb63",
+      "type": "command",
+      "prompt": "Work this out without squaring: $`5515^2 - 5513^2`$",
+      "shell": "answer>",
+      "accept": [
+        "22056"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(5515 - 5513)(5515 + 5513)`$"
+    },
+    {
+      "id": "rnd-squares-c-9e395e50",
+      "type": "multiple-choice",
+      "prompt": "Work this out without squaring: $`802^2 - 800^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1602`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3200`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3204`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3206`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(802 - 800)(802 + 800)`$"
+    },
+    {
+      "id": "rnd-squares-c-3c70d801",
+      "type": "multiple-choice",
+      "prompt": "Work this out without squaring: $`6214^2 - 6212^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24854`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24852`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24848`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(6214 - 6212)(6214 + 6212)`$"
+    },
+    {
+      "id": "rnd-squares-c-daa851b2",
+      "type": "multiple-choice",
+      "prompt": "Work this out without squaring: $`7413^2 - 7412^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14826`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14824`$"
+        },
+        {
+          "id": "C",
+          "text": "$`14825`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(7413 - 7412)(7413 + 7412)`$"
+    },
+    {
+      "id": "rnd-squares-c-78dfcb63",
+      "type": "multiple-choice",
+      "prompt": "Work this out without squaring: $`5515^2 - 5513^2`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11028`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22056`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22058`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`(5515 - 5513)(5515 + 5513)`$"
+    },
+    {
+      "id": "rnd-vieta-t-9e395eb1",
+      "type": "command",
+      "prompt": "$`5x^2 - 350x + 40 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-vieta-t-3c70d862",
+      "type": "command",
+      "prompt": "$`3x^2 - 150x + 21 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-vieta-t-daa85213",
+      "type": "command",
+      "prompt": "$`2x^2 - 160x + 10 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-vieta-t-78dfcbc4",
+      "type": "command",
+      "prompt": "$`4x^2 - 320x + 4 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-vieta-c-9e395eb1",
+      "type": "multiple-choice",
+      "prompt": "$`5x^2 - 350x + 40 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`202`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`70`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-vieta-c-3c70d862",
+      "type": "multiple-choice",
+      "prompt": "$`3x^2 - 150x + 21 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`65`$"
+        },
+        {
+          "id": "B",
+          "text": "$`150`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-vieta-c-daa85213",
+      "type": "multiple-choice",
+      "prompt": "$`2x^2 - 160x + 10 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`160`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-vieta-c-78dfcbc4",
+      "type": "multiple-choice",
+      "prompt": "$`4x^2 - 320x + 4 = 0`$ has one large and one tiny solution. What do you get if you multiply them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`320`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation."
+    },
+    {
+      "id": "rnd-horner-t-9e395f12",
+      "type": "command",
+      "prompt": "What's $`x^3 + 3x^2 + 4x + 2`$ at $`x = 3`$?",
+      "shell": "answer>",
+      "accept": [
+        "68"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, 6, 22 and 68."
+    },
+    {
+      "id": "rnd-horner-t-3c70d8c3",
+      "type": "command",
+      "prompt": "What's $`x^3 + 4x^2 - 2x - 5`$ at $`x = 3`$?",
+      "shell": "answer>",
+      "accept": [
+        "52"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, 7, 19 and 52."
+    },
+    {
+      "id": "rnd-horner-t-daa85274",
+      "type": "command",
+      "prompt": "What's $`x^3 - 4x^2 + 5x - 4`$ at $`x = 3`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, -1, 2 and 2."
+    },
+    {
+      "id": "rnd-horner-t-78dfcc25",
+      "type": "command",
+      "prompt": "What's $`x^3 - 3x^2 - 6x + 1`$ at $`x = 2`$?",
+      "shell": "answer>",
+      "accept": [
+        "-15"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, -1, -8 and -15."
+    },
+    {
+      "id": "rnd-horner-c-9e395f12",
+      "type": "multiple-choice",
+      "prompt": "What's $`x^3 + 3x^2 + 4x + 2`$ at $`x = 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`68`$"
+        },
+        {
+          "id": "B",
+          "text": "$`136`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`71`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, 6, 22 and 68."
+    },
+    {
+      "id": "rnd-horner-c-3c70d8c3",
+      "type": "multiple-choice",
+      "prompt": "What's $`x^3 + 4x^2 - 2x - 5`$ at $`x = 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`104`$"
+        },
+        {
+          "id": "C",
+          "text": "$`52`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, 7, 19 and 52."
+    },
+    {
+      "id": "rnd-horner-c-daa85274",
+      "type": "multiple-choice",
+      "prompt": "What's $`x^3 - 4x^2 + 5x - 4`$ at $`x = 3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, -1, 2 and 2."
+    },
+    {
+      "id": "rnd-horner-c-78dfcc25",
+      "type": "multiple-choice",
+      "prompt": "What's $`x^3 - 3x^2 - 6x + 1`$ at $`x = 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-30`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{15}{2}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "In Horner's way, the sums are 1, -1, -8 and -15."
+    },
+    {
+      "id": "rnd-horner-step-t-9e395f73",
+      "type": "command",
+      "prompt": "You work out $`7x^2 + 9x - 5`$ at $`x = 4`$ in Horner's way. What's the second sum, after the 7?",
+      "shell": "answer>",
+      "accept": [
+        "37"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 4 + 9`$"
+    },
+    {
+      "id": "rnd-horner-step-t-3c70d924",
+      "type": "command",
+      "prompt": "You work out $`4x^2 + 7x - 5`$ at $`x = 3`$ in Horner's way. What's the second sum, after the 4?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 3 + 7`$"
+    },
+    {
+      "id": "rnd-horner-step-t-daa852d5",
+      "type": "command",
+      "prompt": "You work out $`9x^2 + 9x + 5`$ at $`x = 6`$ in Horner's way. What's the second sum, after the 9?",
+      "shell": "answer>",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`9 \\cdot 6 + 9`$"
+    },
+    {
+      "id": "rnd-horner-step-t-78dfcc86",
+      "type": "command",
+      "prompt": "You work out $`9x^2 - x - 6`$ at $`x = 4`$ in Horner's way. What's the second sum, after the 9?",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`9 \\cdot 4 + (-1)`$"
+    },
+    {
+      "id": "rnd-horner-step-c-9e395f73",
+      "type": "multiple-choice",
+      "prompt": "You work out $`7x^2 + 9x - 5`$ at $`x = 4`$ in Horner's way. What's the second sum, after the 7?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`74`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`7 \\cdot 4 + 9`$"
+    },
+    {
+      "id": "rnd-horner-step-c-3c70d924",
+      "type": "multiple-choice",
+      "prompt": "You work out $`4x^2 + 7x - 5`$ at $`x = 3`$ in Horner's way. What's the second sum, after the 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`38`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 3 + 7`$"
+    },
+    {
+      "id": "rnd-horner-step-c-daa852d5",
+      "type": "multiple-choice",
+      "prompt": "You work out $`9x^2 + 9x + 5`$ at $`x = 6`$ in Horner's way. What's the second sum, after the 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`45`$"
+        },
+        {
+          "id": "C",
+          "text": "$`63`$"
+        },
+        {
+          "id": "D",
+          "text": "$`108`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`9 \\cdot 6 + 9`$"
+    },
+    {
+      "id": "rnd-horner-step-c-78dfcc86",
+      "type": "multiple-choice",
+      "prompt": "You work out $`9x^2 - x - 6`$ at $`x = 4`$ in Horner's way. What's the second sum, after the 9?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`37`$"
+        },
+        {
+          "id": "B",
+          "text": "$`70`$"
+        },
+        {
+          "id": "C",
+          "text": "$`35`$"
+        },
+        {
+          "id": "D",
+          "text": "$`29`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "intermediate",
+      "explanation": "$`9 \\cdot 4 + (-1)`$"
+    },
+    {
+      "id": "rnd-work-t-9e395fd4",
+      "type": "command",
+      "prompt": "How many multiplications does Horner's way take for a polynomial with the power 15?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "Times $`x`$, plus the next number, and that 15 times"
+    },
+    {
+      "id": "rnd-work-t-3c70d985",
+      "type": "command",
+      "prompt": "How many multiplications does Horner's way take for a polynomial with the power 40?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "Times $`x`$, plus the next number, and that 40 times"
+    },
+    {
+      "id": "rnd-work-t-daa85336",
+      "type": "command",
+      "prompt": "How many multiplications does Horner's way take for a polynomial with the power 23?",
+      "shell": "answer>",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "Times $`x`$, plus the next number, and that 23 times"
+    },
+    {
+      "id": "rnd-work-t-78dfcce7",
+      "type": "command",
+      "prompt": "Somebody works out every power on its own. How many multiplications does a polynomial with the power 6 take?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6 \\cdot 7}{2}`$"
+    },
+    {
+      "id": "rnd-work-c-9e395fd4",
+      "type": "multiple-choice",
+      "prompt": "How many multiplications does Horner's way take for a polynomial with the power 15?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "Times $`x`$, plus the next number, and that 15 times"
+    },
+    {
+      "id": "rnd-work-c-3c70d985",
+      "type": "multiple-choice",
+      "prompt": "How many multiplications does Horner's way take for a polynomial with the power 40?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`80`$"
+        },
+        {
+          "id": "B",
+          "text": "$`39`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`820`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "Times $`x`$, plus the next number, and that 40 times"
+    },
+    {
+      "id": "rnd-work-c-daa85336",
+      "type": "multiple-choice",
+      "prompt": "How many multiplications does Horner's way take for a polynomial with the power 23?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`46`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "Times $`x`$, plus the next number, and that 23 times"
+    },
+    {
+      "id": "rnd-work-c-78dfcce7",
+      "type": "multiple-choice",
+      "prompt": "Somebody works out every power on its own. How many multiplications does a polynomial with the power 6 take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Better ways",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6 \\cdot 7}{2}`$"
+    },
+    {
+      "id": "rnd-bag-t-9e396035",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 200, there's 0.3 in the bag, and the next number is 0.4. What's the new sum?",
+      "shell": "answer>",
+      "accept": [
+        "201"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.7, and $`200 + 0.7 = 200.7`$ is rounded."
+    },
+    {
+      "id": "rnd-bag-t-3c70d9e6",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 200, there's 0.3 in the bag, and the next number is 0.4. What's the new sum?",
+      "shell": "answer>",
+      "accept": [
+        "201"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.7, and $`200 + 0.7 = 200.7`$ is rounded."
+    },
+    {
+      "id": "rnd-bag-t-daa85397",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 800, there's 0.3 in the bag, and the next number is 0.3. What's the new sum?",
+      "shell": "answer>",
+      "accept": [
+        "801"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.6, and $`800 + 0.6 = 800.6`$ is rounded."
+    },
+    {
+      "id": "rnd-bag-t-78dfcd48",
+      "type": "command",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 200, there's 0.3 in the bag, and the next number is 0.1. What's the new sum?",
+      "shell": "answer>",
+      "accept": [
+        "200"
+      ],
+      "match": "math",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.4, and $`200 + 0.4 = 200.4`$ is rounded."
+    },
+    {
+      "id": "rnd-bag-c-9e396035",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 200, there's 0.3 in the bag, and the next number is 0.4. What's the new sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`200.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`201`$"
+        },
+        {
+          "id": "C",
+          "text": "$`200.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`202`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.7, and $`200 + 0.7 = 200.7`$ is rounded."
+    },
+    {
+      "id": "rnd-bag-c-3c70d9e6",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 200, there's 0.3 in the bag, and the next number is 0.4. What's the new sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`200.4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`200.7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`201`$"
+        },
+        {
+          "id": "D",
+          "text": "$`202`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.7, and $`200 + 0.7 = 200.7`$ is rounded."
+    },
+    {
+      "id": "rnd-bag-c-daa85397",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 800, there's 0.3 in the bag, and the next number is 0.3. What's the new sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`802`$"
+        },
+        {
+          "id": "B",
+          "text": "$`800`$"
+        },
+        {
+          "id": "C",
+          "text": "$`801`$"
+        },
+        {
+          "id": "D",
+          "text": "$`800.6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.6, and $`800 + 0.6 = 800.6`$ is rounded."
+    },
+    {
+      "id": "rnd-bag-c-78dfcd48",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 3 significant digits and uses Kahan's trick. The sum is 200, there's 0.3 in the bag, and the next number is 0.1. What's the new sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`200.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`201`$"
+        },
+        {
+          "id": "C",
+          "text": "$`200`$"
+        },
+        {
+          "id": "D",
+          "text": "$`200.4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Better ways",
+      "difficulty": "advanced",
+      "explanation": "With the bag, it adds 0.4, and $`200 + 0.4 = 200.4`$ is rounded."
+    },
+    {
+      "id": "rnd-power-t-9e396096",
+      "type": "command",
+      "prompt": "What's the condition number of $`x^{11}`$?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-power-t-3c70da47",
+      "type": "command",
+      "prompt": "What's the condition number of $`x^{7}`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-power-t-daa853f8",
+      "type": "command",
+      "prompt": "What's the condition number of $`x^{12}`$?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-power-t-78dfcda9",
+      "type": "command",
+      "prompt": "What's the condition number of $`x^{3}`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-power-c-9e396096",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x^{11}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-power-c-3c70da47",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x^{7}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-power-c-daa853f8",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x^{12}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{12}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-power-c-78dfcda9",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x^{3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "For a power, it's the exponent."
+    },
+    {
+      "id": "rnd-diff-t-9e3960f7",
+      "type": "command",
+      "prompt": "What's the condition number of $`x - 12`$ at $`x = 12.5`$?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{12.5}{0.5}`$"
+    },
+    {
+      "id": "rnd-diff-t-3c70daa8",
+      "type": "command",
+      "prompt": "What's the condition number of $`x - 1`$ at $`x = 1.02`$?",
+      "shell": "answer>",
+      "accept": [
+        "51"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1.02}{0.02}`$"
+    },
+    {
+      "id": "rnd-diff-t-daa85459",
+      "type": "command",
+      "prompt": "What's the condition number of $`x - 12`$ at $`x = 12.01`$?",
+      "shell": "answer>",
+      "accept": [
+        "1201"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{12.01}{0.01}`$"
+    },
+    {
+      "id": "rnd-diff-t-78dfce0a",
+      "type": "command",
+      "prompt": "What's the condition number of $`x - 5`$ at $`x = 5.5`$?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5.5}{0.5}`$"
+    },
+    {
+      "id": "rnd-diff-c-9e3960f7",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x - 12`$ at $`x = 12.5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{12.5}{0.5}`$"
+    },
+    {
+      "id": "rnd-diff-c-3c70daa8",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x - 1`$ at $`x = 1.02`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`51`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1.02}{0.02}`$"
+    },
+    {
+      "id": "rnd-diff-c-daa85459",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x - 12`$ at $`x = 12.01`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1199`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1300`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1200`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1201`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{12.01}{0.01}`$"
+    },
+    {
+      "id": "rnd-diff-c-78dfce0a",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x - 5`$ at $`x = 5.5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5.5}{0.5}`$"
+    },
+    {
+      "id": "rnd-lose-t-9e396158",
+      "type": "command",
+      "prompt": "A question has the condition number $`10^5`$, and you know the input to 12 digits. About how many good digits does the answer have?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^5`$ costs 5 digits."
+    },
+    {
+      "id": "rnd-lose-t-3c70db09",
+      "type": "command",
+      "prompt": "A question has the condition number $`10^8`$, and you know the input to 14 digits. About how many good digits does the answer have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^8`$ costs 8 digits."
+    },
+    {
+      "id": "rnd-lose-t-daa854ba",
+      "type": "command",
+      "prompt": "A question has the condition number $`10^4`$, and you know the input to 16 digits. About how many good digits does the answer have?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^4`$ costs 4 digits."
+    },
+    {
+      "id": "rnd-lose-t-78dfce6b",
+      "type": "command",
+      "prompt": "A question has the condition number $`10^6`$, and you know the input to 12 digits. About how many good digits does the answer have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^6`$ costs 6 digits."
+    },
+    {
+      "id": "rnd-lose-c-9e396158",
+      "type": "multiple-choice",
+      "prompt": "A question has the condition number $`10^5`$, and you know the input to 12 digits. About how many good digits does the answer have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^5`$ costs 5 digits."
+    },
+    {
+      "id": "rnd-lose-c-3c70db09",
+      "type": "multiple-choice",
+      "prompt": "A question has the condition number $`10^8`$, and you know the input to 14 digits. About how many good digits does the answer have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`22`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^8`$ costs 8 digits."
+    },
+    {
+      "id": "rnd-lose-c-daa854ba",
+      "type": "multiple-choice",
+      "prompt": "A question has the condition number $`10^4`$, and you know the input to 16 digits. About how many good digits does the answer have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^4`$ costs 4 digits."
+    },
+    {
+      "id": "rnd-lose-c-78dfce6b",
+      "type": "multiple-choice",
+      "prompt": "A question has the condition number $`10^6`$, and you know the input to 12 digits. About how many good digits does the answer have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "A condition number of $`10^6`$ costs 6 digits."
+    },
+    {
+      "id": "rnd-grow-t-9e3961b9",
+      "type": "command",
+      "prompt": "A method multiplies the error by 2 at each step. It starts with 0.000002. How large is it after 4 steps?",
+      "shell": "answer>",
+      "accept": [
+        "0.000032"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.000002 \\cdot 2^4`$"
+    },
+    {
+      "id": "rnd-grow-t-3c70db6a",
+      "type": "command",
+      "prompt": "A method multiplies the error by 3 at each step. It starts with 0.00006. How large is it after 4 steps?",
+      "shell": "answer>",
+      "accept": [
+        "0.00486"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.00006 \\cdot 3^4`$"
+    },
+    {
+      "id": "rnd-grow-t-daa8551b",
+      "type": "command",
+      "prompt": "A method multiplies the error by 5 at each step. It starts with 0.000001. How large is it after 3 steps?",
+      "shell": "answer>",
+      "accept": [
+        "0.000125"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.000001 \\cdot 5^3`$"
+    },
+    {
+      "id": "rnd-grow-t-78dfcecc",
+      "type": "command",
+      "prompt": "A method multiplies the error by 5 at each step. It starts with 0.009. How large is it after 3 steps?",
+      "shell": "answer>",
+      "accept": [
+        "1.125"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.009 \\cdot 5^3`$"
+    },
+    {
+      "id": "rnd-grow-c-9e3961b9",
+      "type": "multiple-choice",
+      "prompt": "A method multiplies the error by 2 at each step. It starts with 0.000002. How large is it after 4 steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.000064`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0000032`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.000016`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.000032`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.000002 \\cdot 2^4`$"
+    },
+    {
+      "id": "rnd-grow-c-3c70db6a",
+      "type": "multiple-choice",
+      "prompt": "A method multiplies the error by 3 at each step. It starts with 0.00006. How large is it after 4 steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.00072`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.00162`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.01458`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.00486`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.00006 \\cdot 3^4`$"
+    },
+    {
+      "id": "rnd-grow-c-daa8551b",
+      "type": "multiple-choice",
+      "prompt": "A method multiplies the error by 5 at each step. It starts with 0.000001. How large is it after 3 steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.000015`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.0000125`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.000025`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.000125`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.000001 \\cdot 5^3`$"
+    },
+    {
+      "id": "rnd-grow-c-78dfcecc",
+      "type": "multiple-choice",
+      "prompt": "A method multiplies the error by 5 at each step. It starts with 0.009. How large is it after 3 steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.125`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.225`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.135`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5.625`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`0.009 \\cdot 5^3`$"
+    },
+    {
+      "id": "rnd-stable-c-9e39621a",
+      "type": "multiple-choice",
+      "prompt": "Four methods multiply the error by a number at each step. Which number belongs to a stable method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.75`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "Without its sign, it's below 1, so the error shrinks."
+    },
+    {
+      "id": "rnd-stable-c-3c70dbcb",
+      "type": "multiple-choice",
+      "prompt": "Four methods multiply the error by a number at each step. Which number belongs to a stable method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-0.75`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "Without its sign, it's below 1, so the error shrinks."
+    },
+    {
+      "id": "rnd-stable-c-daa8557c",
+      "type": "multiple-choice",
+      "prompt": "Four methods multiply the error by a number at each step. Which number belongs to a stable method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-0.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-1.01`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "Without its sign, it's below 1, so the error shrinks."
+    },
+    {
+      "id": "rnd-stable-c-78dfcf2d",
+      "type": "multiple-choice",
+      "prompt": "Four methods multiply the error by a number at each step. Which number belongs to a stable method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1.25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.99`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "Without its sign, it's below 1, so the error shrinks."
+    },
+    {
+      "id": "rnd-slope-t-9e39627b",
+      "type": "command",
+      "prompt": "For $`f(x) = 3x^2`$, what's $`\\frac{f(8 + h) - f(8)}{h}`$ with $`h = 0.01`$?",
+      "shell": "answer>",
+      "accept": [
+        "48.03"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`48 + 3h`$, and the true slope is 48."
+    },
+    {
+      "id": "rnd-slope-t-3c70dc2c",
+      "type": "command",
+      "prompt": "For $`f(x) = 2x^2`$, what's $`\\frac{f(7 + h) - f(7)}{h}`$ with $`h = 0.001`$?",
+      "shell": "answer>",
+      "accept": [
+        "28.002"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`28 + 2h`$, and the true slope is 28."
+    },
+    {
+      "id": "rnd-slope-t-daa855dd",
+      "type": "command",
+      "prompt": "For $`f(x) = 2x^2`$, what's $`\\frac{f(4 + h) - f(4)}{h}`$ with $`h = 0.1`$?",
+      "shell": "answer>",
+      "accept": [
+        "16.2"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`16 + 2h`$, and the true slope is 16."
+    },
+    {
+      "id": "rnd-slope-t-78dfcf8e",
+      "type": "command",
+      "prompt": "For $`f(x) = 2x^2`$, what's $`\\frac{f(7 + h) - f(7)}{h}`$ with $`h = 0.01`$?",
+      "shell": "answer>",
+      "accept": [
+        "28.02"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`28 + 2h`$, and the true slope is 28."
+    },
+    {
+      "id": "rnd-slope-c-9e39627b",
+      "type": "multiple-choice",
+      "prompt": "For $`f(x) = 3x^2`$, what's $`\\frac{f(8 + h) - f(8)}{h}`$ with $`h = 0.01`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`48.06`$"
+        },
+        {
+          "id": "B",
+          "text": "$`47.97`$"
+        },
+        {
+          "id": "C",
+          "text": "$`48.03`$"
+        },
+        {
+          "id": "D",
+          "text": "$`48.3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`48 + 3h`$, and the true slope is 48."
+    },
+    {
+      "id": "rnd-slope-c-3c70dc2c",
+      "type": "multiple-choice",
+      "prompt": "For $`f(x) = 2x^2`$, what's $`\\frac{f(7 + h) - f(7)}{h}`$ with $`h = 0.001`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28.02`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28.002`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28.004`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`28 + 2h`$, and the true slope is 28."
+    },
+    {
+      "id": "rnd-slope-c-daa855dd",
+      "type": "multiple-choice",
+      "prompt": "For $`f(x) = 2x^2`$, what's $`\\frac{f(4 + h) - f(4)}{h}`$ with $`h = 0.1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`16 + 2h`$, and the true slope is 16."
+    },
+    {
+      "id": "rnd-slope-c-78dfcf8e",
+      "type": "multiple-choice",
+      "prompt": "For $`f(x) = 2x^2`$, what's $`\\frac{f(7 + h) - f(7)}{h}`$ with $`h = 0.01`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28.2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`28.02`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`28.04`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It's $`28 + 2h`$, and the true slope is 28."
+    },
+    {
+      "id": "rnd-best-t-9e3962dc",
+      "type": "command",
+      "prompt": "A method has the total error $`h + \\frac{0.49}{h}`$. Which step $`h`$ is best?",
+      "shell": "answer>",
+      "accept": [
+        "0.7"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-best-t-3c70dc8d",
+      "type": "command",
+      "prompt": "A method has the total error $`h + \\frac{0.81}{h}`$. Which step $`h`$ is best?",
+      "shell": "answer>",
+      "accept": [
+        "0.9"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-best-t-daa8563e",
+      "type": "command",
+      "prompt": "A method has the total error $`h + \\frac{0.16}{h}`$. Which step $`h`$ is best?",
+      "shell": "answer>",
+      "accept": [
+        "0.4"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-best-t-78dfcfef",
+      "type": "command",
+      "prompt": "A method has the total error $`h + \\frac{0.64}{h}`$. Which step $`h`$ is best?",
+      "shell": "answer>",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-best-c-9e3962dc",
+      "type": "multiple-choice",
+      "prompt": "A method has the total error $`h + \\frac{0.49}{h}`$. Which step $`h`$ is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.49`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.07`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-best-c-3c70dc8d",
+      "type": "multiple-choice",
+      "prompt": "A method has the total error $`h + \\frac{0.81}{h}`$. Which step $`h`$ is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.09`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1.8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-best-c-daa8563e",
+      "type": "multiple-choice",
+      "prompt": "A method has the total error $`h + \\frac{0.16}{h}`$. Which step $`h`$ is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.04`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-best-c-78dfcfef",
+      "type": "multiple-choice",
+      "prompt": "A method has the total error $`h + \\frac{0.64}{h}`$. Which step $`h`$ is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.08`$"
+        }
+      ],
+      "answer": "A",
+      "category": "How errors grow",
+      "difficulty": "advanced",
+      "explanation": "The two parts have to be equal, so take the square root of the number on the top."
+    },
+    {
+      "id": "rnd-order-t-9e39633d",
+      "type": "command",
+      "prompt": "With half the step, an error goes from 0.0192 to 0.0003. What's the order of the method?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 64 times smaller, and $`64 = 2^6`$."
+    },
+    {
+      "id": "rnd-order-t-3c70dcee",
+      "type": "command",
+      "prompt": "With half the step, an error goes from 0.0072 to 0.0009. What's the order of the method?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 8 times smaller, and $`8 = 2^3`$."
+    },
+    {
+      "id": "rnd-order-t-daa8569f",
+      "type": "command",
+      "prompt": "With half the step, an error goes from 0.0032 to 0.0002. What's the order of the method?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 16 times smaller, and $`16 = 2^4`$."
+    },
+    {
+      "id": "rnd-order-t-78dfd050",
+      "type": "command",
+      "prompt": "With half the step, an error goes from 0.0016 to 0.0001. What's the order of the method?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 16 times smaller, and $`16 = 2^4`$."
+    },
+    {
+      "id": "rnd-order-c-9e39633d",
+      "type": "multiple-choice",
+      "prompt": "With half the step, an error goes from 0.0192 to 0.0003. What's the order of the method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 64 times smaller, and $`64 = 2^6`$."
+    },
+    {
+      "id": "rnd-order-c-3c70dcee",
+      "type": "multiple-choice",
+      "prompt": "With half the step, an error goes from 0.0072 to 0.0009. What's the order of the method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 8 times smaller, and $`8 = 2^3`$."
+    },
+    {
+      "id": "rnd-order-c-daa8569f",
+      "type": "multiple-choice",
+      "prompt": "With half the step, an error goes from 0.0032 to 0.0002. What's the order of the method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 16 times smaller, and $`16 = 2^4`$."
+    },
+    {
+      "id": "rnd-order-c-78dfd050",
+      "type": "multiple-choice",
+      "prompt": "With half the step, an error goes from 0.0016 to 0.0001. What's the order of the method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "intermediate",
+      "explanation": "It got 16 times smaller, and $`16 = 2^4`$."
+    },
+    {
+      "id": "rnd-faster-t-9e39639e",
+      "type": "command",
+      "prompt": "A method has order 4. You make the step 7 times smaller. How many times smaller does the error get?",
+      "shell": "answer>",
+      "accept": [
+        "2401"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`7^4`$"
+    },
+    {
+      "id": "rnd-faster-t-3c70dd4f",
+      "type": "command",
+      "prompt": "A method has order 3. You make the step 7 times smaller. How many times smaller does the error get?",
+      "shell": "answer>",
+      "accept": [
+        "343"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`7^3`$"
+    },
+    {
+      "id": "rnd-faster-t-daa85700",
+      "type": "command",
+      "prompt": "A method has order 2. You make the step 3 times smaller. How many times smaller does the error get?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`3^2`$"
+    },
+    {
+      "id": "rnd-faster-t-78dfd0b1",
+      "type": "command",
+      "prompt": "A method has order 4. You make the step 10 times smaller. How many times smaller does the error get?",
+      "shell": "answer>",
+      "accept": [
+        "10000"
+      ],
+      "match": "math",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`10^4`$"
+    },
+    {
+      "id": "rnd-faster-c-9e39639e",
+      "type": "multiple-choice",
+      "prompt": "A method has order 4. You make the step 7 times smaller. How many times smaller does the error get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16807`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2401`$"
+        }
+      ],
+      "answer": "D",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`7^4`$"
+    },
+    {
+      "id": "rnd-faster-c-3c70dd4f",
+      "type": "multiple-choice",
+      "prompt": "A method has order 3. You make the step 7 times smaller. How many times smaller does the error get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2401`$"
+        },
+        {
+          "id": "B",
+          "text": "$`343`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`49`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`7^3`$"
+    },
+    {
+      "id": "rnd-faster-c-daa85700",
+      "type": "multiple-choice",
+      "prompt": "A method has order 2. You make the step 3 times smaller. How many times smaller does the error get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "C",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`3^2`$"
+    },
+    {
+      "id": "rnd-faster-c-78dfd0b1",
+      "type": "multiple-choice",
+      "prompt": "A method has order 4. You make the step 10 times smaller. How many times smaller does the error get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`100000`$"
+        }
+      ],
+      "answer": "B",
+      "category": "How errors grow",
+      "difficulty": "entry",
+      "explanation": "$`10^4`$"
+    },
+    {
+      "id": "angle-letter-t-9e3963ff",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 15 = 7x - 57`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 24"
       ],
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = x - 7`$. Add $`7`$ to both sides: $`10 = x`$. So $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`15 = 3x - 57`$. Add $`57`$ to both sides: $`72 = 3x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-t-3c70cfab",
+      "id": "angle-letter-t-3c70ddb0",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 38`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 87) + (4x + 8) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 17"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 95 = 180`$. Subtract $`95`$ from both sides: $`5x = 85`$. Then divide by $`5`$: $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-t-daa85761",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 17 = 4x - 11`$",
       "shell": "answer>",
       "accept": [
         "x = 14"
@@ -199319,25 +205152,12 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 38`$. Add $`38`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`17 = 2x - 11`$. Add $`11`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-t-daa8495c",
+      "id": "angle-letter-t-78dfd112",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 7x - 27`$",
-      "shell": "answer>",
-      "accept": [
-        "x = 15"
-      ],
-      "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 3x - 27`$. Add $`27`$ to both sides: $`45 = 3x`$. So $`x = 15`$."
-    },
-    {
-      "id": "angle-letter-t-78dfc30d",
-      "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 4x - 7`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 6x - 22`$",
       "shell": "answer>",
       "accept": [
         "x = 21"
@@ -199345,51 +205165,78 @@
       "match": "math",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = x - 7`$. Add $`7`$ to both sides: $`21 = x`$. So $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 2x - 22`$. Add $`22`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
     },
     {
-      "id": "angle-letter-c-9e3955fa",
+      "id": "angle-letter-c-9e3963ff",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 3 = 4x - 7`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 15 = 7x - 57`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = -4`$"
+          "text": "$`x = 23`$"
         },
         {
           "id": "B",
-          "text": "$`x = 11`$"
+          "text": "$`x = \\frac{222}{11}`$"
         },
         {
           "id": "C",
-          "text": "$`x = 10`$"
+          "text": "$`x = 24`$"
         },
         {
           "id": "D",
-          "text": "$`x = 9`$"
+          "text": "$`x = 26`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`3 = x - 7`$. Add $`7`$ to both sides: $`10 = x`$. So $`x = 10`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`15 = 3x - 57`$. Add $`57`$ to both sides: $`72 = 3x`$. So $`x = 24`$."
     },
     {
-      "id": "angle-letter-c-3c70cfab",
+      "id": "angle-letter-c-3c70ddb0",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 8x - 38`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 87) + (4x + 8) = 180`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = \\frac{50}{3}`$"
+          "text": "$`x = 18`$"
         },
         {
           "id": "B",
-          "text": "$`x = 16`$"
+          "text": "$`x = 17`$"
         },
         {
           "id": "C",
-          "text": "$`x = 32`$"
+          "text": "$`x = 25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 19`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`5x + 95 = 180`$. Subtract $`95`$ from both sides: $`5x = 85`$. Then divide by $`5`$: $`x = 17`$."
+    },
+    {
+      "id": "angle-letter-c-daa85761",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 17 = 4x - 11`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 13`$"
         },
         {
           "id": "D",
@@ -199399,39 +205246,12 @@
       "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 4x - 38`$. Add $`38`$ to both sides: $`56 = 4x`$. So $`x = 14`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`17 = 2x - 11`$. Add $`11`$ to both sides: $`28 = 2x`$. So $`x = 14`$."
     },
     {
-      "id": "angle-letter-c-daa8495c",
+      "id": "angle-letter-c-78dfd112",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 18 = 7x - 27`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = \\frac{189}{11}`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 17`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 15`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 33`$"
-        }
-      ],
-      "answer": "C",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`18 = 3x - 27`$. Add $`27`$ to both sides: $`45 = 3x`$. So $`x = 15`$."
-    },
-    {
-      "id": "angle-letter-c-78dfc30d",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 4x - 7`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 20 = 6x - 22`$",
       "choices": [
         {
           "id": "A",
@@ -199439,21 +205259,21 @@
         },
         {
           "id": "B",
-          "text": "$`x = 20`$"
+          "text": "$`x = -1`$"
         },
         {
           "id": "C",
-          "text": "$`x = 35`$"
+          "text": "$`x = 20`$"
         },
         {
           "id": "D",
-          "text": "$`x = 7`$"
+          "text": "$`x = \\frac{91}{5}`$"
         }
       ],
       "answer": "A",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = x - 7`$. Add $`7`$ to both sides: $`21 = x`$. So $`x = 21`$."
+      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`20 = 2x - 22`$. Add $`22`$ to both sides: $`42 = 2x`$. So $`x = 21`$."
     }
   ],
   "runs": [

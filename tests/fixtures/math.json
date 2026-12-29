@@ -14168,6 +14168,493 @@
       }
     },
     {
+      "line": "precisely(sqrt(2), 40)",
+      "result": {
+        "typed": "\\operatorname{precisely}\\left(\\sqrt{2}, 40\\right)",
+        "text": "1.414213562373095048801688724209698078570",
+        "tex": "1.414213562373095048801688724209698078570",
+        "note": "Rounded to 40 digits."
+      }
+    },
+    {
+      "line": "sigfigs(0.0040371, 3)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(0.0040371, 3\\right)",
+        "text": "0.00404",
+        "tex": "0.00404",
+        "steps": [
+          {
+            "say": "Start at the first digit that isn't 0. That's the 4."
+          },
+          {
+            "say": "Keep 3 digits: 403. The next one is 7, so round up."
+          }
+        ]
+      }
+    },
+    {
+      "line": "offby(3.14, pi)",
+      "result": {
+        "typed": "\\operatorname{offby}\\left(3.14, \\pi\\right)",
+        "text": "0.00159265",
+        "tex": "0.00159265",
+        "steps": [
+          {
+            "say": "The absolute error is the distance from the true value: |3.14 - 3.14159265358…| = 0.00159265."
+          },
+          {
+            "say": "The relative error compares it with the true value: 0.00159265 ÷ 3.14159265358… = 0.000506957. That's 0.0507%."
+          }
+        ],
+        "table": {
+          "head": [
+            "Error",
+            "Size"
+          ],
+          "rows": [
+            [
+              "Absolute error",
+              "0.00159265"
+            ],
+            [
+              "Relative error",
+              "0.000506957"
+            ],
+            [
+              "In percent",
+              "0.0507%"
+            ],
+            [
+              "Digits that are right",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "relerror(22/7, pi)",
+      "result": {
+        "typed": "\\operatorname{relerror}\\left(\\frac{22}{7}, \\pi\\right)",
+        "text": "0.000402499",
+        "tex": "0.000402499",
+        "steps": [
+          {
+            "say": "The absolute error is the distance from the true value: |3.14285714285… - 3.14159265358…| = 0.00126449."
+          },
+          {
+            "say": "The relative error compares it with the true value: 0.00126449 ÷ 3.14159265358… = 0.000402499. That's 0.04025%."
+          }
+        ],
+        "table": {
+          "head": [
+            "Error",
+            "Size"
+          ],
+          "rows": [
+            [
+              "Absolute error",
+              "0.00126449"
+            ],
+            [
+              "Relative error",
+              "0.000402499"
+            ],
+            [
+              "In percent",
+              "0.04025%"
+            ],
+            [
+              "Digits that are right",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binary(0.1)",
+      "result": {
+        "typed": "\\operatorname{binary}\\left(0.1\\right)",
+        "text": "0.000110011…",
+        "tex": "\\text{0.000110011…}",
+        "steps": [
+          {
+            "say": "The whole number: 0 is 0 in base 2."
+          },
+          {
+            "say": "After the point: double what's left, again and again. If it gets to 1 or more, write a 1 and take the 1 away. If not, write a 0."
+          },
+          {
+            "say": "1/5 was left before, so from here on, everything repeats."
+          }
+        ],
+        "note": "The digits 0011 repeat without end.",
+        "table": {
+          "head": [
+            "What's left",
+            "Doubled",
+            "Digit"
+          ],
+          "rows": [
+            [
+              "1/10",
+              "1/5",
+              "0"
+            ],
+            [
+              "1/5",
+              "2/5",
+              "0"
+            ],
+            [
+              "2/5",
+              "4/5",
+              "0"
+            ],
+            [
+              "4/5",
+              "8/5",
+              "1"
+            ],
+            [
+              "3/5",
+              "6/5",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "frombinary(101.011)",
+      "result": {
+        "typed": "\\operatorname{frombinary}\\left(101.011\\right)",
+        "text": "43/8",
+        "tex": "\\frac{43}{8}",
+        "decimal": "5.375",
+        "steps": [
+          {
+            "say": "Each 1 is worth a power of two. Before the point it's 1, 2, 4, 8 and so on, and after it 1/2, 1/4, 1/8 and so on."
+          },
+          {
+            "say": "Add what the ones are worth:",
+            "text": "4 + 1 + 1/4 + 1/8",
+            "tex": "4 + 1 + \\frac{1}{4} + \\frac{1}{8}"
+          }
+        ],
+        "note": "As a decimal, that's 5.375."
+      }
+    },
+    {
+      "line": "stored(0.1)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(0.1\\right)",
+        "text": "0.1000000000000000055511151231257827021181583404541015625",
+        "tex": "0.1000000000000000055511151231257827021181583404541015625",
+        "steps": [
+          {
+            "say": "Write it as a number from 1 to 2, times a power of two: 1.6*2^-4."
+          },
+          {
+            "say": "In base 2, keep 52 digits after the point, and round the last one. That gives 7205759403792794*2^-56."
+          }
+        ],
+        "note": "It's stored 5.55*10^-18 too high.",
+        "table": {
+          "head": [
+            "Part",
+            "Bits",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Sign",
+              "0",
+              "plus"
+            ],
+            [
+              "Exponent",
+              "01111111011",
+              "1019 - 1023 = -4"
+            ],
+            [
+              "Digits",
+              "10011001100110011001100110 01100110011001100110011010",
+              "after 1. in base 2, 52 of them"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "spacing(1000)",
+      "result": {
+        "typed": "\\operatorname{spacing}\\left(1000\\right)",
+        "text": "2^(-43)",
+        "tex": "2^{-43}",
+        "steps": [
+          {
+            "say": "The number lies between 2^9 and 2^10."
+          },
+          {
+            "say": "With 52 digits after the first one, the last digit is worth 2^9 ÷ 2^52 = 2^-43."
+          }
+        ],
+        "note": "That's about 1.14*10^-13, or about 1.1*10^-16 of the number."
+      }
+    },
+    {
+      "line": "fewdigits(sqrt(101) - 10, 4)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(\\sqrt{101} - 10, 4\\right)",
+        "text": "0.05",
+        "tex": "0.05",
+        "steps": [
+          {
+            "say": "sqrt(101) = 10.049875… Rounded: 10.05."
+          },
+          {
+            "say": "10.05 - 10 = 0.05."
+          }
+        ],
+        "note": "With all the digits, it's 0.04987562112… The relative error is 0.249%."
+      }
+    },
+    {
+      "line": "addup([1000, 0.4, 0.4, 0.4], 4)",
+      "result": {
+        "typed": "\\operatorname{addup}\\left(\\left[1000, 0.4, 0.4, 0.4\\right], 4\\right)",
+        "text": "1000",
+        "tex": "1000",
+        "steps": [
+          {
+            "say": "1000 + 0.4 = 1000.4. Rounded: 1000."
+          },
+          {
+            "say": "1000 + 0.4 = 1000.4. Rounded: 1000."
+          },
+          {
+            "say": "1000 + 0.4 = 1000.4. Rounded: 1000."
+          }
+        ],
+        "note": "The correction keeps what gets lost in one step, and puts it back in the next one.",
+        "table": {
+          "head": [
+            "Way",
+            "Sum",
+            "Off by"
+          ],
+          "rows": [
+            [
+              "In this order",
+              "1000",
+              "1.2"
+            ],
+            [
+              "From small to large",
+              "1001",
+              "0.2"
+            ],
+            [
+              "With a correction",
+              "1001",
+              "0.2"
+            ],
+            [
+              "The true sum",
+              "1001.2",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "condition(sqrt(x), 4)",
+      "result": {
+        "typed": "\\operatorname{condition}\\left(\\sqrt{x}, 4\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "steps": [
+          {
+            "say": "The derivative says how much the result moves:",
+            "text": "1/(2sqrt(x))",
+            "tex": "\\frac{1}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "Relative errors compare with x and with the result, so it's x times the derivative, divided by the function:",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Put in x = 4:",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "If x is off by 1%, the result is off by about 0.5%."
+      }
+    },
+    {
+      "line": "horner(2x^3 - 6x^2 + 2x - 1, 3)",
+      "result": {
+        "typed": "\\operatorname{horner}\\left(2x^{3} - 6x^{2} + 2x - 1, 3\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Start with the first coefficient: 2."
+          },
+          {
+            "say": "Times 3, plus -6: 6 + (-6) = 0."
+          },
+          {
+            "say": "Times 3, plus 2: 0 + 2 = 2."
+          },
+          {
+            "say": "Times 3, plus -1: 6 + (-1) = 5."
+          }
+        ],
+        "note": "That's 3 multiplications. With every power on its own, it can take 6.",
+        "table": {
+          "head": [
+            "Coefficient",
+            "Times 3",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "2",
+              "",
+              "2"
+            ],
+            [
+              "-6",
+              "6",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "2"
+            ],
+            [
+              "-1",
+              "6",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orderof([0.1, 0.025, 0.00625])",
+      "result": {
+        "typed": "\\operatorname{orderof}\\left(\\left[0.1, 0.025, 0.00625\\right]\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Divide each error by the next one. The last time, that's 0.025 ÷ 0.00625 = 4."
+          },
+          {
+            "say": "Which power of 2 is that? The order is ln(4) ÷ ln(2) = 2."
+          }
+        ],
+        "note": "That's close to 2: with a step that's 2 times smaller, the error is about 4 times smaller.",
+        "table": {
+          "head": [
+            "Try",
+            "Error",
+            "Error before ÷ this one",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.025",
+              "4",
+              "2"
+            ],
+            [
+              "3",
+              "0.00625",
+              "4",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinysteps(x^2, 1, 6)",
+      "result": {
+        "typed": "\\operatorname{tinysteps}\\left(x^{2}, 1, 6\\right)",
+        "text": "0.001",
+        "tex": "0.001",
+        "steps": [
+          {
+            "say": "The true slope is 2."
+          },
+          {
+            "say": "Work out (f(x + h) - f(x)) ÷ h, and keep 6 digits each time."
+          }
+        ],
+        "note": "A large step isn't close enough, and with a tiny one, the digits cancel. Here, h = 10^-3 is best.",
+        "table": {
+          "head": [
+            "h",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "0.1",
+              "2.1",
+              "0.1"
+            ],
+            [
+              "0.01",
+              "2.01",
+              "0.01"
+            ],
+            [
+              "0.001",
+              "2",
+              "0"
+            ],
+            [
+              "10^-4",
+              "2",
+              "0"
+            ],
+            [
+              "10^-5",
+              "2",
+              "0"
+            ],
+            [
+              "10^-6",
+              "0",
+              "2"
+            ],
+            [
+              "10^-7",
+              "0",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "critical(x^3 + y^3 - 3x*y)",
       "result": {
         "typed": "\\operatorname{critical}\\left(x^{3} + y^{3} - 3x y\\right)",
@@ -98523,6 +99010,2018 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "precisely(sqrt(2), 40)",
+      "result": {
+        "typed": "\\operatorname{precisely}\\left(\\sqrt{2}, 40\\right)",
+        "text": "1.414213562373095048801688724209698078570",
+        "tex": "1.414213562373095048801688724209698078570",
+        "note": "Rounded to 40 digits."
+      }
+    },
+    {
+      "line": "precisely(1/4)",
+      "result": {
+        "typed": "\\operatorname{precisely}\\left(\\frac{1}{4}\\right)",
+        "text": "0.25",
+        "tex": "0.25",
+        "note": "That's exact."
+      }
+    },
+    {
+      "line": "precisely(pi)",
+      "result": {
+        "typed": "\\operatorname{precisely}\\left(\\pi\\right)",
+        "text": "3.14159265358979323846264338328",
+        "tex": "3.14159265358979323846264338328",
+        "note": "Rounded to 30 digits."
+      }
+    },
+    {
+      "line": "sigfigs(0.0040371, 3)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(0.0040371, 3\\right)",
+        "text": "0.00404",
+        "tex": "0.00404",
+        "steps": [
+          {
+            "say": "Start at the first digit that isn't 0. That's the 4."
+          },
+          {
+            "say": "Keep 3 digits: 403. The next one is 7, so round up."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sigfigs(12345, 2)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(12345, 2\\right)",
+        "text": "12000",
+        "tex": "12000",
+        "steps": [
+          {
+            "say": "Start at the first digit that isn't 0. That's the 1."
+          },
+          {
+            "say": "Keep 2 digits: 12. The next one is 3, so round down."
+          }
+        ],
+        "note": "The zeros at the end only hold the place. Written as 1.2*10^4, everybody sees which digits count."
+      }
+    },
+    {
+      "line": "sigfigs(1/3, 4)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(\\frac{1}{3}, 4\\right)",
+        "text": "0.3333",
+        "tex": "0.3333",
+        "steps": [
+          {
+            "say": "Start at the first digit that isn't 0. That's the 3."
+          },
+          {
+            "say": "Keep 4 digits: 3333. The next one is 3, so round down."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sigfigs(9.996, 3)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(9.996, 3\\right)",
+        "text": "10.0",
+        "tex": "10.0",
+        "steps": [
+          {
+            "say": "Start at the first digit that isn't 0. That's the 9."
+          },
+          {
+            "say": "Keep 3 digits: 999. The next one is 6, so round up."
+          }
+        ]
+      }
+    },
+    {
+      "line": "offby(3.14, pi)",
+      "result": {
+        "typed": "\\operatorname{offby}\\left(3.14, \\pi\\right)",
+        "text": "0.00159265",
+        "tex": "0.00159265",
+        "steps": [
+          {
+            "say": "The absolute error is the distance from the true value: |3.14 - 3.14159265358…| = 0.00159265."
+          },
+          {
+            "say": "The relative error compares it with the true value: 0.00159265 ÷ 3.14159265358… = 0.000506957. That's 0.0507%."
+          }
+        ],
+        "table": {
+          "head": [
+            "Error",
+            "Size"
+          ],
+          "rows": [
+            [
+              "Absolute error",
+              "0.00159265"
+            ],
+            [
+              "Relative error",
+              "0.000506957"
+            ],
+            [
+              "In percent",
+              "0.0507%"
+            ],
+            [
+              "Digits that are right",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "offby(2.5, 2)",
+      "result": {
+        "typed": "\\operatorname{offby}\\left(2.5, 2\\right)",
+        "text": "0.5",
+        "tex": "0.5",
+        "steps": [
+          {
+            "say": "The absolute error is the distance from the true value: |2.5 - 2| = 0.5."
+          },
+          {
+            "say": "The relative error compares it with the true value: 0.5 ÷ 2 = 0.25. That's 25%."
+          }
+        ],
+        "table": {
+          "head": [
+            "Error",
+            "Size"
+          ],
+          "rows": [
+            [
+              "Absolute error",
+              "0.5"
+            ],
+            [
+              "Relative error",
+              "0.25"
+            ],
+            [
+              "In percent",
+              "25%"
+            ],
+            [
+              "Digits that are right",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "relerror(22/7, pi)",
+      "result": {
+        "typed": "\\operatorname{relerror}\\left(\\frac{22}{7}, \\pi\\right)",
+        "text": "0.000402499",
+        "tex": "0.000402499",
+        "steps": [
+          {
+            "say": "The absolute error is the distance from the true value: |3.14285714285… - 3.14159265358…| = 0.00126449."
+          },
+          {
+            "say": "The relative error compares it with the true value: 0.00126449 ÷ 3.14159265358… = 0.000402499. That's 0.04025%."
+          }
+        ],
+        "table": {
+          "head": [
+            "Error",
+            "Size"
+          ],
+          "rows": [
+            [
+              "Absolute error",
+              "0.00126449"
+            ],
+            [
+              "Relative error",
+              "0.000402499"
+            ],
+            [
+              "In percent",
+              "0.04025%"
+            ],
+            [
+              "Digits that are right",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "relerror(1, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no relative error if the true value is 0.",
+        "hint": "Use offby for the absolute error."
+      }
+    },
+    {
+      "line": "offby(0.1, 0)",
+      "result": {
+        "typed": "\\operatorname{offby}\\left(0.1, 0\\right)",
+        "text": "0.1",
+        "tex": "0.1",
+        "steps": [
+          {
+            "say": "The absolute error is the distance from the true value: |0.1 - 0| = 0.1."
+          }
+        ],
+        "note": "The true value is 0, so there's no relative error.",
+        "table": {
+          "head": [
+            "Error",
+            "Size"
+          ],
+          "rows": [
+            [
+              "Absolute error",
+              "0.1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "offby(-3, -4)",
+      "result": {
+        "typed": "\\operatorname{offby}\\left(-3, -4\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The absolute error is the distance from the true value: |-3 - (-4)| = 1."
+          },
+          {
+            "say": "The relative error compares it with the true value: 1 ÷ 4 = 0.25. That's 25%."
+          }
+        ],
+        "table": {
+          "head": [
+            "Error",
+            "Size"
+          ],
+          "rows": [
+            [
+              "Absolute error",
+              "1"
+            ],
+            [
+              "Relative error",
+              "0.25"
+            ],
+            [
+              "In percent",
+              "25%"
+            ],
+            [
+              "Digits that are right",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binary(0.1)",
+      "result": {
+        "typed": "\\operatorname{binary}\\left(0.1\\right)",
+        "text": "0.000110011…",
+        "tex": "\\text{0.000110011…}",
+        "steps": [
+          {
+            "say": "The whole number: 0 is 0 in base 2."
+          },
+          {
+            "say": "After the point: double what's left, again and again. If it gets to 1 or more, write a 1 and take the 1 away. If not, write a 0."
+          },
+          {
+            "say": "1/5 was left before, so from here on, everything repeats."
+          }
+        ],
+        "note": "The digits 0011 repeat without end.",
+        "table": {
+          "head": [
+            "What's left",
+            "Doubled",
+            "Digit"
+          ],
+          "rows": [
+            [
+              "1/10",
+              "1/5",
+              "0"
+            ],
+            [
+              "1/5",
+              "2/5",
+              "0"
+            ],
+            [
+              "2/5",
+              "4/5",
+              "0"
+            ],
+            [
+              "4/5",
+              "8/5",
+              "1"
+            ],
+            [
+              "3/5",
+              "6/5",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binary(5.375)",
+      "result": {
+        "typed": "\\operatorname{binary}\\left(5.375\\right)",
+        "text": "101.011",
+        "tex": "\\text{101.011}",
+        "steps": [
+          {
+            "say": "The whole number: 5 is 101 in base 2."
+          },
+          {
+            "say": "After the point: double what's left, again and again. If it gets to 1 or more, write a 1 and take the 1 away. If not, write a 0."
+          }
+        ],
+        "note": "It ends, so this is exact.",
+        "table": {
+          "head": [
+            "What's left",
+            "Doubled",
+            "Digit"
+          ],
+          "rows": [
+            [
+              "3/8",
+              "3/4",
+              "0"
+            ],
+            [
+              "3/4",
+              "3/2",
+              "1"
+            ],
+            [
+              "1/2",
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binary(13)",
+      "result": {
+        "typed": "\\operatorname{binary}\\left(13\\right)",
+        "text": "1101",
+        "tex": "\\text{1101}",
+        "steps": [
+          {
+            "say": "The whole number: 13 is 1101 in base 2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "binary(-2/3)",
+      "result": {
+        "typed": "\\operatorname{binary}\\left(-\\frac{2}{3}\\right)",
+        "text": "-0.10101010…",
+        "tex": "\\text{-0.10101010…}",
+        "steps": [
+          {
+            "say": "The whole number: 0 is 0 in base 2."
+          },
+          {
+            "say": "After the point: double what's left, again and again. If it gets to 1 or more, write a 1 and take the 1 away. If not, write a 0."
+          },
+          {
+            "say": "2/3 was left before, so from here on, everything repeats."
+          }
+        ],
+        "note": "The digits 10 repeat without end.",
+        "table": {
+          "head": [
+            "What's left",
+            "Doubled",
+            "Digit"
+          ],
+          "rows": [
+            [
+              "2/3",
+              "4/3",
+              "1"
+            ],
+            [
+              "1/3",
+              "2/3",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binary(0.1, 10)",
+      "result": {
+        "typed": "\\operatorname{binary}\\left(0.1, 10\\right)",
+        "text": "0.0001100110…",
+        "tex": "\\text{0.0001100110…}",
+        "steps": [
+          {
+            "say": "The whole number: 0 is 0 in base 2."
+          },
+          {
+            "say": "After the point: double what's left, again and again. If it gets to 1 or more, write a 1 and take the 1 away. If not, write a 0."
+          }
+        ],
+        "note": "It goes on. In base 2, only fractions with 2, 4, 8, 16 and so on below the bar end.",
+        "table": {
+          "head": [
+            "What's left",
+            "Doubled",
+            "Digit"
+          ],
+          "rows": [
+            [
+              "1/10",
+              "1/5",
+              "0"
+            ],
+            [
+              "1/5",
+              "2/5",
+              "0"
+            ],
+            [
+              "2/5",
+              "4/5",
+              "0"
+            ],
+            [
+              "4/5",
+              "8/5",
+              "1"
+            ],
+            [
+              "3/5",
+              "6/5",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "frombinary(101.011)",
+      "result": {
+        "typed": "\\operatorname{frombinary}\\left(101.011\\right)",
+        "text": "43/8",
+        "tex": "\\frac{43}{8}",
+        "decimal": "5.375",
+        "steps": [
+          {
+            "say": "Each 1 is worth a power of two. Before the point it's 1, 2, 4, 8 and so on, and after it 1/2, 1/4, 1/8 and so on."
+          },
+          {
+            "say": "Add what the ones are worth:",
+            "text": "4 + 1 + 1/4 + 1/8",
+            "tex": "4 + 1 + \\frac{1}{4} + \\frac{1}{8}"
+          }
+        ],
+        "note": "As a decimal, that's 5.375."
+      }
+    },
+    {
+      "line": "frombinary(1101)",
+      "result": {
+        "typed": "\\operatorname{frombinary}\\left(1101\\right)",
+        "text": "13",
+        "tex": "13",
+        "steps": [
+          {
+            "say": "Each 1 is worth a power of two. Before the point it's 1, 2, 4, 8 and so on, and after it 1/2, 1/4, 1/8 and so on."
+          },
+          {
+            "say": "Add what the ones are worth:",
+            "text": "8 + 4 + 1",
+            "tex": "8 + 4 + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "frombinary(12)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a number in base 2, with the digits 0 and 1.",
+        "hint": "Try frombinary(101.011)."
+      }
+    },
+    {
+      "line": "frombinary(-0.1)",
+      "result": {
+        "typed": "\\operatorname{frombinary}\\left(-0.1\\right)",
+        "text": "-1/2",
+        "tex": "-\\frac{1}{2}",
+        "decimal": "-0.5",
+        "steps": [
+          {
+            "say": "Each 1 is worth a power of two. Before the point it's 1, 2, 4, 8 and so on, and after it 1/2, 1/4, 1/8 and so on."
+          },
+          {
+            "say": "Add what the ones are worth:",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "As a decimal, that's -0.5."
+      }
+    },
+    {
+      "line": "stored(0.1)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(0.1\\right)",
+        "text": "0.1000000000000000055511151231257827021181583404541015625",
+        "tex": "0.1000000000000000055511151231257827021181583404541015625",
+        "steps": [
+          {
+            "say": "Write it as a number from 1 to 2, times a power of two: 1.6*2^-4."
+          },
+          {
+            "say": "In base 2, keep 52 digits after the point, and round the last one. That gives 7205759403792794*2^-56."
+          }
+        ],
+        "note": "It's stored 5.55*10^-18 too high.",
+        "table": {
+          "head": [
+            "Part",
+            "Bits",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Sign",
+              "0",
+              "plus"
+            ],
+            [
+              "Exponent",
+              "01111111011",
+              "1019 - 1023 = -4"
+            ],
+            [
+              "Digits",
+              "10011001100110011001100110 01100110011001100110011010",
+              "after 1. in base 2, 52 of them"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stored(0.5)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(0.5\\right)",
+        "text": "0.5",
+        "tex": "0.5",
+        "steps": [
+          {
+            "say": "Write it as a number from 1 to 2, times a power of two: 1*2^-1."
+          },
+          {
+            "say": "In base 2, keep 52 digits after the point, and round the last one. That gives 4503599627370496*2^-53."
+          }
+        ],
+        "note": "It's stored exactly.",
+        "table": {
+          "head": [
+            "Part",
+            "Bits",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Sign",
+              "0",
+              "plus"
+            ],
+            [
+              "Exponent",
+              "01111111110",
+              "1022 - 1023 = -1"
+            ],
+            [
+              "Digits",
+              "00000000000000000000000000 00000000000000000000000000",
+              "after 1. in base 2, 52 of them"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stored(-3)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(-3\\right)",
+        "text": "-3",
+        "tex": "-3",
+        "steps": [
+          {
+            "say": "Write it as a number from 1 to 2, times a power of two: 1.5*2^1."
+          },
+          {
+            "say": "In base 2, keep 52 digits after the point, and round the last one. That gives 6755399441055744*2^-51."
+          }
+        ],
+        "note": "It's stored exactly.",
+        "table": {
+          "head": [
+            "Part",
+            "Bits",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Sign",
+              "1",
+              "minus"
+            ],
+            [
+              "Exponent",
+              "10000000000",
+              "1024 - 1023 = 1"
+            ],
+            [
+              "Digits",
+              "10000000000000000000000000 00000000000000000000000000",
+              "after 1. in base 2, 52 of them"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stored(10^30)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(10^{30}\\right)",
+        "text": "1000000000000000019884624838656",
+        "tex": "1000000000000000019884624838656",
+        "steps": [
+          {
+            "say": "Write it as a number from 1 to 2, times a power of two: 1.57772181044…*2^99."
+          },
+          {
+            "say": "In base 2, keep 52 digits after the point, and round the last one. That gives 7105427357601002*2^47."
+          }
+        ],
+        "note": "It's stored 19900000000000 too high.",
+        "table": {
+          "head": [
+            "Part",
+            "Bits",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Sign",
+              "0",
+              "plus"
+            ],
+            [
+              "Exponent",
+              "10001100010",
+              "1122 - 1023 = 99"
+            ],
+            [
+              "Digits",
+              "10010011111001011001001110 01101000001000110011101010",
+              "after 1. in base 2, 52 of them"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stored(pi)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(\\pi\\right)",
+        "text": "3.141592653589793115997963468544185161590576171875",
+        "tex": "3.141592653589793115997963468544185161590576171875",
+        "steps": [
+          {
+            "say": "Write it as a number from 1 to 2, times a power of two: 1.57079632679…*2^1."
+          },
+          {
+            "say": "In base 2, keep 52 digits after the point, and round the last one. That gives 7074237752028440*2^-51."
+          }
+        ],
+        "note": "It's stored 1.22*10^-16 too low.",
+        "table": {
+          "head": [
+            "Part",
+            "Bits",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Sign",
+              "0",
+              "plus"
+            ],
+            [
+              "Exponent",
+              "10000000000",
+              "1024 - 1023 = 1"
+            ],
+            [
+              "Digits",
+              "10010010000111111011010101 00010001000010110100011000",
+              "after 1. in base 2, 52 of them"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stored(10^400)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That's more than a computer can keep in 64 bits. It would say infinity.",
+        "hint": "The largest number is about 1.8*10^308."
+      }
+    },
+    {
+      "line": "spacing(1000)",
+      "result": {
+        "typed": "\\operatorname{spacing}\\left(1000\\right)",
+        "text": "2^(-43)",
+        "tex": "2^{-43}",
+        "steps": [
+          {
+            "say": "The number lies between 2^9 and 2^10."
+          },
+          {
+            "say": "With 52 digits after the first one, the last digit is worth 2^9 ÷ 2^52 = 2^-43."
+          }
+        ],
+        "note": "That's about 1.14*10^-13, or about 1.1*10^-16 of the number."
+      }
+    },
+    {
+      "line": "spacing(2^53)",
+      "result": {
+        "typed": "\\operatorname{spacing}\\left(2^{53}\\right)",
+        "text": "2^1",
+        "tex": "2^{1}",
+        "steps": [
+          {
+            "say": "The number lies between 2^53 and 2^54."
+          },
+          {
+            "say": "With 52 digits after the first one, the last digit is worth 2^53 ÷ 2^52 = 2^1."
+          }
+        ],
+        "note": "That's about 2, or about 2.2*10^-16 of the number."
+      }
+    },
+    {
+      "line": "spacing(1)",
+      "result": {
+        "typed": "\\operatorname{spacing}\\left(1\\right)",
+        "text": "2^(-52)",
+        "tex": "2^{-52}",
+        "steps": [
+          {
+            "say": "The number lies between 2^0 and 2^1."
+          },
+          {
+            "say": "With 52 digits after the first one, the last digit is worth 2^0 ÷ 2^52 = 2^-52."
+          }
+        ],
+        "note": "That's about 2.22*10^-16, or about 2.2*10^-16 of the number."
+      }
+    },
+    {
+      "line": "fewdigits(sqrt(101) - 10, 4)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(\\sqrt{101} - 10, 4\\right)",
+        "text": "0.05",
+        "tex": "0.05",
+        "steps": [
+          {
+            "say": "sqrt(101) = 10.049875… Rounded: 10.05."
+          },
+          {
+            "say": "10.05 - 10 = 0.05."
+          }
+        ],
+        "note": "With all the digits, it's 0.04987562112… The relative error is 0.249%."
+      }
+    },
+    {
+      "line": "fewdigits(x^2 - 2, 3, x = 1.414)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(x^{2} - 2, 3, x = 1.414\\right)",
+        "text": "-0.01",
+        "tex": "-0.01",
+        "steps": [
+          {
+            "say": "x is kept as 1.41."
+          },
+          {
+            "say": "1.41^2 = 1.9881. Rounded: 1.99."
+          },
+          {
+            "say": "1.99 - 2 = -0.01."
+          }
+        ],
+        "note": "With all the digits, it's -0.000604. The relative error is 1560%."
+      }
+    },
+    {
+      "line": "fewdigits(1/3 + 1/3 + 1/3, 3)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(\\frac{1}{3} + \\frac{1}{3} + \\frac{1}{3}, 3\\right)",
+        "text": "0.999",
+        "tex": "0.999",
+        "steps": [
+          {
+            "say": "1 ÷ 3 = 0.3333333… Rounded: 0.333."
+          },
+          {
+            "say": "1 ÷ 3 = 0.3333333… Rounded: 0.333."
+          },
+          {
+            "say": "0.333 + 0.333 = 0.666."
+          },
+          {
+            "say": "1 ÷ 3 = 0.3333333… Rounded: 0.333."
+          },
+          {
+            "say": "0.666 + 0.333 = 0.999."
+          }
+        ],
+        "note": "With all the digits, it's 1. The relative error is 0.1%."
+      }
+    },
+    {
+      "line": "fewdigits(2 + 2, 3)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(2 + 2, 3\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "2 + 2 = 4."
+          }
+        ],
+        "note": "That's exactly right."
+      }
+    },
+    {
+      "line": "fewdigits(5, 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a calculation, with an operation in it.",
+        "hint": "Try fewdigits(sqrt(101) - 10, 4)."
+      }
+    },
+    {
+      "line": "fewdigits(1/(1 - 0.9999), 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": "With so few digits, the number below the bar became 0."
+      }
+    },
+    {
+      "line": "addup([1000, 0.4, 0.4, 0.4], 4)",
+      "result": {
+        "typed": "\\operatorname{addup}\\left(\\left[1000, 0.4, 0.4, 0.4\\right], 4\\right)",
+        "text": "1000",
+        "tex": "1000",
+        "steps": [
+          {
+            "say": "1000 + 0.4 = 1000.4. Rounded: 1000."
+          },
+          {
+            "say": "1000 + 0.4 = 1000.4. Rounded: 1000."
+          },
+          {
+            "say": "1000 + 0.4 = 1000.4. Rounded: 1000."
+          }
+        ],
+        "note": "The correction keeps what gets lost in one step, and puts it back in the next one.",
+        "table": {
+          "head": [
+            "Way",
+            "Sum",
+            "Off by"
+          ],
+          "rows": [
+            [
+              "In this order",
+              "1000",
+              "1.2"
+            ],
+            [
+              "From small to large",
+              "1001",
+              "0.2"
+            ],
+            [
+              "With a correction",
+              "1001",
+              "0.2"
+            ],
+            [
+              "The true sum",
+              "1001.2",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "addup([1/3, 2/3], 3)",
+      "result": {
+        "typed": "\\operatorname{addup}\\left(\\left[\\frac{1}{3}, \\frac{2}{3}\\right], 3\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "0.333 + 0.667 = 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Way",
+            "Sum",
+            "Off by"
+          ],
+          "rows": [
+            [
+              "In this order",
+              "1",
+              "0"
+            ],
+            [
+              "From small to large",
+              "1",
+              "0"
+            ],
+            [
+              "With a correction",
+              "1",
+              "0"
+            ],
+            [
+              "The true sum",
+              "1",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "condition(sqrt(x), 4)",
+      "result": {
+        "typed": "\\operatorname{condition}\\left(\\sqrt{x}, 4\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "steps": [
+          {
+            "say": "The derivative says how much the result moves:",
+            "text": "1/(2sqrt(x))",
+            "tex": "\\frac{1}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "Relative errors compare with x and with the result, so it's x times the derivative, divided by the function:",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          },
+          {
+            "say": "Put in x = 4:",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "If x is off by 1%, the result is off by about 0.5%."
+      }
+    },
+    {
+      "line": "condition(x - 1, 1.01)",
+      "result": {
+        "typed": "\\operatorname{condition}\\left(x - 1, 1.01\\right)",
+        "text": "101",
+        "tex": "101",
+        "steps": [
+          {
+            "say": "The derivative says how much the result moves:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Relative errors compare with x and with the result, so it's x times the derivative, divided by the function:",
+            "text": "x/(x - 1)",
+            "tex": "\\frac{x}{x - 1}"
+          },
+          {
+            "say": "Put in x = 1.01:",
+            "text": "101",
+            "tex": "101"
+          }
+        ],
+        "note": "If x is off by 1%, the result is off by about 101%. You lose about 2 digits: a touchy question."
+      }
+    },
+    {
+      "line": "condition(x^3)",
+      "result": {
+        "typed": "\\operatorname{condition}\\left(x^{3}\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "The derivative says how much the result moves:",
+            "text": "3x^2",
+            "tex": "3x^{2}"
+          },
+          {
+            "say": "Relative errors compare with x and with the result, so it's x times the derivative, divided by the function:",
+            "text": "3",
+            "tex": "3"
+          }
+        ],
+        "note": "A small relative error of the number that goes in gets so many times as large."
+      }
+    },
+    {
+      "line": "condition(tan(x), 1.57)",
+      "result": {
+        "typed": "\\operatorname{condition}\\left(\\tan\\left(x\\right), 1.57\\right)",
+        "text": "157/(100cos(157/100)*sin(157/100))",
+        "tex": "\\frac{157}{100 \\cos\\left(\\frac{157}{100}\\right) \\sin\\left(\\frac{157}{100}\\right)}",
+        "steps": [
+          {
+            "say": "The derivative says how much the result moves:",
+            "text": "1/cos(x)^2",
+            "tex": "\\frac{1}{\\cos^{2}\\left(x\\right)}"
+          },
+          {
+            "say": "Relative errors compare with x and with the result, so it's x times the derivative, divided by the function:",
+            "text": "x/(cos(x)*sin(x))",
+            "tex": "\\frac{x}{\\cos\\left(x\\right) \\sin\\left(x\\right)}"
+          },
+          {
+            "say": "Put in x = 1.57:",
+            "text": "157/(100cos(157/100)*sin(157/100))",
+            "tex": "\\frac{157}{100 \\cos\\left(\\frac{157}{100}\\right) \\sin\\left(\\frac{157}{100}\\right)}"
+          }
+        ],
+        "note": "If x is off by 1%, the result is off by about 1970%. You lose about 3 digits: a touchy question."
+      }
+    },
+    {
+      "line": "condition(x-1, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The function is 0 there, so there's no relative error of the result.",
+        "hint": "Try a place close by."
+      }
+    },
+    {
+      "line": "horner(2x^3 - 6x^2 + 2x - 1, 3)",
+      "result": {
+        "typed": "\\operatorname{horner}\\left(2x^{3} - 6x^{2} + 2x - 1, 3\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "Start with the first coefficient: 2."
+          },
+          {
+            "say": "Times 3, plus -6: 6 + (-6) = 0."
+          },
+          {
+            "say": "Times 3, plus 2: 0 + 2 = 2."
+          },
+          {
+            "say": "Times 3, plus -1: 6 + (-1) = 5."
+          }
+        ],
+        "note": "That's 3 multiplications. With every power on its own, it can take 6.",
+        "table": {
+          "head": [
+            "Coefficient",
+            "Times 3",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "2",
+              "",
+              "2"
+            ],
+            [
+              "-6",
+              "6",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "2"
+            ],
+            [
+              "-1",
+              "6",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "horner(sin(x), 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a polynomial with one letter, and a number.",
+        "hint": "Try horner(2x^3 - 6x^2 + 2x - 1, 3)."
+      }
+    },
+    {
+      "line": "orderof([0.1, 0.025, 0.00625])",
+      "result": {
+        "typed": "\\operatorname{orderof}\\left(\\left[0.1, 0.025, 0.00625\\right]\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Divide each error by the next one. The last time, that's 0.025 ÷ 0.00625 = 4."
+          },
+          {
+            "say": "Which power of 2 is that? The order is ln(4) ÷ ln(2) = 2."
+          }
+        ],
+        "note": "That's close to 2: with a step that's 2 times smaller, the error is about 4 times smaller.",
+        "table": {
+          "head": [
+            "Try",
+            "Error",
+            "Error before ÷ this one",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.025",
+              "4",
+              "2"
+            ],
+            [
+              "3",
+              "0.00625",
+              "4",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orderof([0.1, 0.05, 0.026])",
+      "result": {
+        "typed": "\\operatorname{orderof}\\left(\\left[0.1, 0.05, 0.026\\right]\\right)",
+        "text": "0.9434",
+        "tex": "0.9434",
+        "steps": [
+          {
+            "say": "Divide each error by the next one. The last time, that's 0.05 ÷ 0.026 = 1.923."
+          },
+          {
+            "say": "Which power of 2 is that? The order is ln(1.923) ÷ ln(2) = 0.9434."
+          }
+        ],
+        "note": "That's close to 1: with a step that's 2 times smaller, the error is about 2 times smaller.",
+        "table": {
+          "head": [
+            "Try",
+            "Error",
+            "Error before ÷ this one",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.05",
+              "2",
+              "1"
+            ],
+            [
+              "3",
+              "0.026",
+              "1.923",
+              "0.9434"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orderof([1, 0.001], 10)",
+      "result": {
+        "typed": "\\operatorname{orderof}\\left(\\left[1, 0.001\\right], 10\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Divide each error by the next one. The last time, that's 1 ÷ 0.001 = 1000."
+          },
+          {
+            "say": "Which power of 10 is that? The order is ln(1000) ÷ ln(10) = 3."
+          }
+        ],
+        "note": "That's close to 3: with a step that's 10 times smaller, the error is about 1000 times smaller.",
+        "table": {
+          "head": [
+            "Try",
+            "Error",
+            "Error before ÷ this one",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.001",
+              "1000",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orderof([1, 0])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "An error of 0 says nothing about the order.",
+        "hint": "Try a larger step."
+      }
+    },
+    {
+      "line": "tinysteps(x^2, 1, 6)",
+      "result": {
+        "typed": "\\operatorname{tinysteps}\\left(x^{2}, 1, 6\\right)",
+        "text": "0.001",
+        "tex": "0.001",
+        "steps": [
+          {
+            "say": "The true slope is 2."
+          },
+          {
+            "say": "Work out (f(x + h) - f(x)) ÷ h, and keep 6 digits each time."
+          }
+        ],
+        "note": "A large step isn't close enough, and with a tiny one, the digits cancel. Here, h = 10^-3 is best.",
+        "table": {
+          "head": [
+            "h",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "0.1",
+              "2.1",
+              "0.1"
+            ],
+            [
+              "0.01",
+              "2.01",
+              "0.01"
+            ],
+            [
+              "0.001",
+              "2",
+              "0"
+            ],
+            [
+              "10^-4",
+              "2",
+              "0"
+            ],
+            [
+              "10^-5",
+              "2",
+              "0"
+            ],
+            [
+              "10^-6",
+              "0",
+              "2"
+            ],
+            [
+              "10^-7",
+              "0",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinysteps(e^x, 0, 8)",
+      "result": {
+        "typed": "\\operatorname{tinysteps}\\left(e^{x}, 0, 8\\right)",
+        "text": "0.0001",
+        "tex": "0.0001",
+        "steps": [
+          {
+            "say": "The true slope is 1."
+          },
+          {
+            "say": "Work out (f(x + h) - f(x)) ÷ h, and keep 8 digits each time."
+          }
+        ],
+        "note": "A large step isn't close enough, and with a tiny one, the digits cancel. Here, h = 10^-4 is best.",
+        "table": {
+          "head": [
+            "h",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "0.1",
+              "1.051709",
+              "0.0517"
+            ],
+            [
+              "0.01",
+              "1.00502",
+              "0.00502"
+            ],
+            [
+              "0.001",
+              "1.0005",
+              "0.0005"
+            ],
+            [
+              "10^-4",
+              "1",
+              "0"
+            ],
+            [
+              "10^-5",
+              "1",
+              "0"
+            ],
+            [
+              "10^-6",
+              "1",
+              "0"
+            ],
+            [
+              "10^-7",
+              "1",
+              "0"
+            ],
+            [
+              "10^-8",
+              "0",
+              "1"
+            ],
+            [
+              "10^-9",
+              "0",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stored(0)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "0 has its own pattern: 64 zeros."
+          }
+        ],
+        "note": "It's stored exactly."
+      }
+    },
+    {
+      "line": "stored(10^-400)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "That's too close to 0 for this tool.",
+        "hint": "It works from about 2.2*10^-308 up."
+      }
+    },
+    {
+      "line": "stored(1 - 10^-20)",
+      "result": {
+        "typed": "\\operatorname{stored}\\left(1 - 10^{-20}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Write it as a number from 1 to 2, times a power of two: 0.999999999999…*2^0."
+          },
+          {
+            "say": "In base 2, keep 52 digits after the point, and round the last one. That gives 4503599627370496*2^-52."
+          }
+        ],
+        "note": "It's stored 1*10^-20 too high.",
+        "table": {
+          "head": [
+            "Part",
+            "Bits",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Sign",
+              "0",
+              "plus"
+            ],
+            [
+              "Exponent",
+              "01111111111",
+              "1023 - 1023 = 0"
+            ],
+            [
+              "Digits",
+              "00000000000000000000000000 00000000000000000000000000",
+              "after 1. in base 2, 52 of them"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "spacing(0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a number that isn't 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "binary(1/7, 5)",
+      "result": {
+        "typed": "\\operatorname{binary}\\left(\\frac{1}{7}, 5\\right)",
+        "text": "0.00100…",
+        "tex": "\\text{0.00100…}",
+        "steps": [
+          {
+            "say": "The whole number: 0 is 0 in base 2."
+          },
+          {
+            "say": "After the point: double what's left, again and again. If it gets to 1 or more, write a 1 and take the 1 away. If not, write a 0."
+          }
+        ],
+        "note": "It goes on. In base 2, only fractions with 2, 4, 8, 16 and so on below the bar end.",
+        "table": {
+          "head": [
+            "What's left",
+            "Doubled",
+            "Digit"
+          ],
+          "rows": [
+            [
+              "1/7",
+              "2/7",
+              "0"
+            ],
+            [
+              "2/7",
+              "4/7",
+              "0"
+            ],
+            [
+              "4/7",
+              "8/7",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "binary(2^70)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This works for numbers below 2^64.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "binary(0.5, 99)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This shows 1 to 60 digits after the point.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "sigfigs(0, 2)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(0, 2\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "0 stays 0. It has no first digit that counts."
+          }
+        ]
+      }
+    },
+    {
+      "line": "sigfigs(5, 0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This works with 1 to 15 digits.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "sigfigs(-0.000000123456, 2)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(-0.000000123456, 2\\right)",
+        "text": "-1.2*10^(-7)",
+        "tex": "-1.2 \\cdot 10^{-7}",
+        "steps": [
+          {
+            "say": "Start at the first digit that isn't 0. That's the 1."
+          },
+          {
+            "say": "Keep 2 digits: 12. The next one is 3, so round down."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fewdigits(sin(0.5)/0.3 + 10%, 5)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(\\frac{\\sin\\left(0.5\\right)}{0.3} + 10\\%, 5\\right)",
+        "text": "1.6981",
+        "tex": "1.6981",
+        "steps": [
+          {
+            "say": "sin(0.5) = 0.479425538… Rounded: 0.47943."
+          },
+          {
+            "say": "0.47943 ÷ 0.3 = 1.5981."
+          },
+          {
+            "say": "1.5981 + 0.1 = 1.6981."
+          }
+        ],
+        "note": "With all the digits, it's 1.698085128… The relative error is 0.000876%."
+      }
+    },
+    {
+      "line": "fewdigits(y + 1, 3)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "The value of y is not known.",
+        "hint": "Say what it is after the number of digits: fewdigits(x^2 - 2, 4, x = 1.41)."
+      }
+    },
+    {
+      "line": "fewdigits(3!, 3)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(3!, 3\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "factorial(3) = 6."
+          }
+        ],
+        "note": "That's exactly right."
+      }
+    },
+    {
+      "line": "fewdigits(-2^2 * 1 1/3, 3)",
+      "result": {
+        "typed": "\\operatorname{fewdigits}\\left(-2^{2} \\cdot 1\\,\\frac{1}{3}, 3\\right)",
+        "text": "-5.32",
+        "tex": "-5.32",
+        "steps": [
+          {
+            "say": "2^2 = 4."
+          },
+          {
+            "say": "1 1/3 is kept as 1.33."
+          },
+          {
+            "say": "4 · 1.33 = 5.32."
+          }
+        ],
+        "note": "With all the digits, it's -5.333333333… The relative error is 0.25%."
+      }
+    },
+    {
+      "line": "fewdigits(sqrt(1 - 2), 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "An even root of a negative number is not real.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "addup([1, -1, 0.0005], 3)",
+      "result": {
+        "typed": "\\operatorname{addup}\\left(\\left[1, -1, 0.0005\\right], 3\\right)",
+        "text": "0.0005",
+        "tex": "0.0005",
+        "steps": [
+          {
+            "say": "1 + (-1) = 0."
+          },
+          {
+            "say": "0 + 0.0005 = 0.0005."
+          }
+        ],
+        "table": {
+          "head": [
+            "Way",
+            "Sum",
+            "Off by"
+          ],
+          "rows": [
+            [
+              "In this order",
+              "0.0005",
+              "0"
+            ],
+            [
+              "From small to large",
+              "0",
+              "0.0005"
+            ],
+            [
+              "With a correction",
+              "0.0005",
+              "0"
+            ],
+            [
+              "The true sum",
+              "0.0005",
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "addup(3, 2)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a list of numbers.",
+        "hint": "Try addup([1000, 0.4, 0.4, 0.4], 4)."
+      }
+    },
+    {
+      "line": "orderof(3)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a list of errors.",
+        "hint": "Try orderof([0.1, 0.025, 0.00625])."
+      }
+    },
+    {
+      "line": "orderof([1, 1])",
+      "result": {
+        "typed": "\\operatorname{orderof}\\left(\\left[1, 1\\right]\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Divide each error by the next one. The last time, that's 1 ÷ 1 = 1."
+          },
+          {
+            "say": "Which power of 2 is that? The order is ln(1) ÷ ln(2) = 0."
+          }
+        ],
+        "table": {
+          "head": [
+            "Try",
+            "Error",
+            "Error before ÷ this one",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "orderof([1, 0.5], 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The last number says how many times smaller the step gets, so it has to be more than 1.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "horner(x^2 + a*x, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a polynomial with one letter, and a number.",
+        "hint": "Try horner(2x^3 - 6x^2 + 2x - 1, 3)."
+      }
+    },
+    {
+      "line": "horner(x + 1, 1/3)",
+      "result": {
+        "typed": "\\operatorname{horner}\\left(x + 1, \\frac{1}{3}\\right)",
+        "text": "4/3",
+        "tex": "\\frac{4}{3}",
+        "decimal": "1.333333333",
+        "steps": [
+          {
+            "say": "Start with the first coefficient: 1."
+          },
+          {
+            "say": "Times 1/3, plus 1: 1/3 + 1 = 4/3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Coefficient",
+            "Times 1/3",
+            "Sum"
+          ],
+          "rows": [
+            [
+              "1",
+              "",
+              "1"
+            ],
+            [
+              "1",
+              "1/3",
+              "4/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinysteps(1/x, 3, 8)",
+      "result": {
+        "typed": "\\operatorname{tinysteps}\\left(\\frac{1}{x}, 3, 8\\right)",
+        "text": "0.0001",
+        "tex": "0.0001",
+        "steps": [
+          {
+            "say": "The true slope is -0.1111111111…"
+          },
+          {
+            "say": "Work out (f(x + h) - f(x)) ÷ h, and keep 8 digits each time."
+          }
+        ],
+        "note": "A large step isn't close enough, and with a tiny one, the digits cancel. Here, h = 10^-4 is best.",
+        "table": {
+          "head": [
+            "h",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "0.1",
+              "-0.1075268",
+              "0.00358"
+            ],
+            [
+              "0.01",
+              "-0.110742",
+              "0.000369"
+            ],
+            [
+              "0.001",
+              "-0.11107",
+              "0.0000411"
+            ],
+            [
+              "10^-4",
+              "-0.1111",
+              "0.0000111"
+            ],
+            [
+              "10^-5",
+              "-0.111",
+              "0.000111"
+            ],
+            [
+              "10^-6",
+              "-0.11",
+              "0.00111"
+            ],
+            [
+              "10^-7",
+              "-0.1",
+              "0.0111"
+            ],
+            [
+              "10^-8",
+              "0",
+              "0.111"
+            ],
+            [
+              "10^-9",
+              "0",
+              "0.111"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tinysteps(x^2, a, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a number for the letter.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "condition(1 - cos(x), 0.01)",
+      "result": {
+        "typed": "\\operatorname{condition}\\left(1 - \\cos\\left(x\\right), 0.01\\right)",
+        "text": "sin(1/100)/(100(1 - cos(1/100)))",
+        "tex": "\\frac{\\sin\\left(\\frac{1}{100}\\right)}{100 \\left(1 - \\cos\\left(\\frac{1}{100}\\right)\\right)}",
+        "steps": [
+          {
+            "say": "The derivative says how much the result moves:",
+            "text": "sin(x)",
+            "tex": "\\sin\\left(x\\right)"
+          },
+          {
+            "say": "Relative errors compare with x and with the result, so it's x times the derivative, divided by the function:",
+            "text": "x*sin(x)/(1 - cos(x))",
+            "tex": "\\frac{x \\sin\\left(x\\right)}{1 - \\cos\\left(x\\right)}"
+          },
+          {
+            "say": "Put in x = 0.01:",
+            "text": "sin(1/100)/(100(1 - cos(1/100)))",
+            "tex": "\\frac{\\sin\\left(\\frac{1}{100}\\right)}{100 \\left(1 - \\cos\\left(\\frac{1}{100}\\right)\\right)}"
+          }
+        ],
+        "note": "If x is off by 1%, the result is off by about 2%."
+      }
+    },
+    {
+      "line": "condition(5x)",
+      "result": {
+        "typed": "\\operatorname{condition}\\left(5x\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The derivative says how much the result moves:",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "Relative errors compare with x and with the result, so it's x times the derivative, divided by the function:",
+            "text": "1",
+            "tex": "1"
+          }
+        ],
+        "note": "A small relative error of the number that goes in gets so many times as large."
+      }
+    },
+    {
+      "line": "precisely(10^30 + 1/3, 45)",
+      "result": {
+        "typed": "\\operatorname{precisely}\\left(10^{30} + \\frac{1}{3}, 45\\right)",
+        "text": "1.00000000000000000000000000000033333333333333*10^30",
+        "tex": "1.00000000000000000000000000000033333333333333 \\cdot 10^{30}",
+        "note": "Rounded to 45 digits."
+      }
+    },
+    {
+      "line": "precisely(2, 60)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This shows 1 to 50 digits.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "frombinary(111111111111111111)",
+      "result": {
+        "typed": "\\operatorname{frombinary}\\left(111111111111111111\\right)",
+        "text": "262143",
+        "tex": "262143"
+      }
+    },
+    {
+      "line": "frombinary(x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a number in base 2, with the digits 0 and 1.",
+        "hint": "Try frombinary(101.011)."
+      }
+    },
+    {
+      "line": "2*sigfigs(pi, 3)",
+      "result": {
+        "typed": "2 \\operatorname{sigfigs}\\left(\\pi, 3\\right)",
+        "text": "157/25",
+        "tex": "\\frac{157}{25}",
+        "decimal": "6.28"
+      }
+    },
+    {
+      "line": "decimal(condition(x^3, 1.5))",
+      "result": {
+        "typed": "\\operatorname{decimal}\\left(\\operatorname{condition}\\left(x^{3}, 1.5\\right)\\right)",
+        "text": "3",
+        "tex": "3"
+      }
+    },
+    {
+      "line": "sigfigs(offby(3.14, pi), 2)",
+      "result": {
+        "typed": "\\operatorname{sigfigs}\\left(\\operatorname{offby}\\left(3.14, \\pi\\right), 2\\right)",
+        "text": "0.0016",
+        "tex": "0.0016",
+        "steps": [
+          {
+            "say": "Start at the first digit that isn't 0. That's the 1."
+          },
+          {
+            "say": "Keep 2 digits: 15. The next one is 9, so round up."
+          }
+        ]
       }
     }
   ],

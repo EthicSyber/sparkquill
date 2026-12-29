@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.82.0] - 2026-12-29
+
+### Added
+
+- **Numerical methods**, a new track about how computers calculate, with unit 1: rounding and errors. 16 lessons, NM0 to NM15: almost three tenths, how wrong is it, digits that count, base two after the point, a machine with four digits, sixty-four bits, gaps between numbers, round every time, when digits vanish, write it another way, small ones first, touchy questions, errors that grow, not too small, fewer steps, and check what you get.
+- **Rounding and errors**, a deck of 66 questions with typed answers, the lesson quiz of the new track with 64 questions, and 17 achievements.
+- **Endless rounding and errors**: 37 kinds of questions with new numbers on every run, on the site and with `sparkquill generate rounding-and-errors`.
+- **Fourteen math tools for rounding**: `precisely` shows up to 50 digits of a value, `sigfigs`, `offby` and `relerror` round and measure errors, `binary` and `frombinary` go to base 2 and back, `stored` and `spacing` look into the 64 bits of a number, `fewdigits` rounds after every step of a calculation, `addup` compares three ways to add, `condition` says how touchy a question is, `horner` saves steps, `orderof` measures how fast a method gets better, and `tinysteps` shows why a step can be too small.
+
+### Fixed
+
+- Rounding a number that's far too large, as in `floor(10^400)`, says so instead of failing with Python's own error.
+
 ## [2.81.0] - 2026-12-29
 
 ### Added
@@ -3192,7 +3205,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.81.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.82.0...HEAD
+[2.82.0]: https://github.com/EthicSyber/sparkquill/compare/v2.81.0...v2.82.0
 [2.81.0]: https://github.com/EthicSyber/sparkquill/compare/v2.80.0...v2.81.0
 [2.80.0]: https://github.com/EthicSyber/sparkquill/compare/v2.79.0...v2.80.0
 [2.79.0]: https://github.com/EthicSyber/sparkquill/compare/v2.78.0...v2.79.0

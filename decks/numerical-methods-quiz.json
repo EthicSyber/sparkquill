@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "numerical-methods-quiz",
+  "title": "Numerical methods: lesson quiz",
+  "description": "One short quiz per written lesson of the Numerical methods track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "numerical-methods"
+  ],
+  "questions": [
+    {
+      "id": "nm00-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does a computer get $`0.1 + 0.2`$ a tiny bit wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its adding unit is broken"
+        },
+        {
+          "id": "B",
+          "text": "It adds from right to left"
+        },
+        {
+          "id": "C",
+          "text": "It rounds down to save time"
+        },
+        {
+          "id": "D",
+          "text": "It can't store 0.1 exactly"
+        }
+      ],
+      "answer": "D",
+      "category": "NM0: Almost three tenths",
+      "explanation": "In base 2, the digits of 0.1 never end, so it keeps the closest number that fits."
+    },
+    {
+      "id": "nm00-q2",
+      "type": "multiple-choice",
+      "prompt": "About how many digits of a number does a normal computer keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "100"
+        },
+        {
+          "id": "C",
+          "text": "16"
+        },
+        {
+          "id": "D",
+          "text": "All of them"
+        }
+      ],
+      "answer": "C",
+      "category": "NM0: Almost three tenths",
+      "explanation": "That's enough for nearly everything, but it's not endless."
+    },
+    {
+      "id": "nm00-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the danger of tiny errors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They make a computer slow"
+        },
+        {
+          "id": "B",
+          "text": "They can grow from step to step"
+        },
+        {
+          "id": "C",
+          "text": "They use up its memory"
+        },
+        {
+          "id": "D",
+          "text": "They always add up to 1"
+        }
+      ],
+      "answer": "B",
+      "category": "NM0: Almost three tenths",
+      "explanation": "One error in the 16th digit is harmless. Many steps can move it to the front."
+    },
+    {
+      "id": "nm00-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the goal of a numerical method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exact answer in every case"
+        },
+        {
+          "id": "B",
+          "text": "A formula that's as short as possible"
+        },
+        {
+          "id": "C",
+          "text": "A program without any rounding"
+        },
+        {
+          "id": "D",
+          "text": "An answer that's close enough, and a way to know it"
+        }
+      ],
+      "answer": "D",
+      "category": "NM0: Almost three tenths",
+      "explanation": "Getting close is one half. Knowing that you're close is the other one."
+    },
+    {
+      "id": "nm01-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the absolute error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The distance from the true value"
+        },
+        {
+          "id": "B",
+          "text": "The true value without its sign"
+        },
+        {
+          "id": "C",
+          "text": "The largest digit that's wrong"
+        },
+        {
+          "id": "D",
+          "text": "The error, divided by the true value"
+        }
+      ],
+      "answer": "A",
+      "category": "NM1: How wrong is it?",
+      "explanation": "It has the same unit as the value itself."
+    },
+    {
+      "id": "nm01-q2",
+      "type": "multiple-choice",
+      "prompt": "A distance of 200 km is measured as 202 km. What's the relative error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2%"
+        },
+        {
+          "id": "B",
+          "text": "0.5%"
+        },
+        {
+          "id": "C",
+          "text": "1%"
+        },
+        {
+          "id": "D",
+          "text": "2 km"
+        }
+      ],
+      "answer": "C",
+      "category": "NM1: How wrong is it?",
+      "explanation": "$`\\frac{2}{200} = 0.01`$"
+    },
+    {
+      "id": "nm01-q3",
+      "type": "multiple-choice",
+      "prompt": "Which measurement is better, in relative terms: 1 cm off in 1 m, or 1 m off in 1 km?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 m off in 1 km"
+        },
+        {
+          "id": "B",
+          "text": "1 cm off in 1 m"
+        },
+        {
+          "id": "C",
+          "text": "Both are the same"
+        },
+        {
+          "id": "D",
+          "text": "That can't be compared"
+        }
+      ],
+      "answer": "A",
+      "category": "NM1: How wrong is it?",
+      "explanation": "One percent against a tenth of a percent."
+    },
+    {
+      "id": "nm01-q4",
+      "type": "multiple-choice",
+      "prompt": "When is there no relative error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the error is 0"
+        },
+        {
+          "id": "B",
+          "text": "If the value is negative"
+        },
+        {
+          "id": "C",
+          "text": "If the value is larger than 1"
+        },
+        {
+          "id": "D",
+          "text": "If the true value is 0"
+        }
+      ],
+      "answer": "D",
+      "category": "NM1: How wrong is it?",
+      "explanation": "You'd have to divide by 0."
+    },
+    {
+      "id": "nm02-q1",
+      "type": "multiple-choice",
+      "prompt": "How many significant digits does $`0.00450`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "B",
+      "category": "NM2: Digits that count",
+      "explanation": "The 4, the 5 and the 0 at the end. The zeros in front only move the point."
+    },
+    {
+      "id": "nm02-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`0.06274`$, rounded to 2 significant digits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0.06"
+        },
+        {
+          "id": "B",
+          "text": "0.0627"
+        },
+        {
+          "id": "C",
+          "text": "0.063"
+        },
+        {
+          "id": "D",
+          "text": "0.62"
+        }
+      ],
+      "answer": "C",
+      "category": "NM2: Digits that count",
+      "explanation": "After 6 and 2 comes a 7, so round up."
+    },
+    {
+      "id": "nm02-q3",
+      "type": "multiple-choice",
+      "prompt": "You multiply 2.0 by 3.14159, both measured. How many digits of the result make sense?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "C",
+      "category": "NM2: Digits that count",
+      "explanation": "The result is about as good as the worst of the two numbers."
+    },
+    {
+      "id": "nm02-q4",
+      "type": "multiple-choice",
+      "prompt": "You round after each of ten steps instead of once at the end. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The result gets more exact"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, rounding is always the same"
+        },
+        {
+          "id": "C",
+          "text": "The result has ten times as many digits"
+        },
+        {
+          "id": "D",
+          "text": "The errors can add up"
+        }
+      ],
+      "answer": "D",
+      "category": "NM2: Digits that count",
+      "explanation": "Every rounding costs a little. Pay only once."
+    },
+    {
+      "id": "nm03-q1",
+      "type": "multiple-choice",
+      "prompt": "How much is $`0.01`$ in base 2 worth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A half"
+        },
+        {
+          "id": "B",
+          "text": "A hundredth"
+        },
+        {
+          "id": "C",
+          "text": "A quarter"
+        },
+        {
+          "id": "D",
+          "text": "A tenth"
+        }
+      ],
+      "answer": "C",
+      "category": "NM3: Base two, after the point",
+      "explanation": "The places after the point are worth a half, a quarter, an eighth and so on."
+    },
+    {
+      "id": "nm03-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the digits of a fraction in base 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cut it in half until it's 0"
+        },
+        {
+          "id": "B",
+          "text": "Double it again and again, and take what's in front of the point"
+        },
+        {
+          "id": "C",
+          "text": "Write each digit in base 2 on its own"
+        },
+        {
+          "id": "D",
+          "text": "Divide 1 by it, and count the zeros"
+        }
+      ],
+      "answer": "B",
+      "category": "NM3: Base two, after the point",
+      "explanation": "Doubling moves the point by one place in base 2."
+    },
+    {
+      "id": "nm03-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these ends in base 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{16}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "NM3: Base two, after the point",
+      "explanation": "Only a power of 2 may be left in the bottom."
+    },
+    {
+      "id": "nm03-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do money programs often count whole cents?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most prices don't end in base 2"
+        },
+        {
+          "id": "B",
+          "text": "Whole numbers need no memory"
+        },
+        {
+          "id": "C",
+          "text": "Banks don't allow a point"
+        },
+        {
+          "id": "D",
+          "text": "Cents are faster to print"
+        }
+      ],
+      "answer": "A",
+      "category": "NM3: Base two, after the point",
+      "explanation": "Of the prices from 0.01 to 0.99, only 0.25, 0.50 and 0.75 are exact."
+    },
+    {
+      "id": "nm04-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the exponent of a floating-point number say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Where the point belongs"
+        },
+        {
+          "id": "B",
+          "text": "How many digits are right"
+        },
+        {
+          "id": "C",
+          "text": "How often it was rounded"
+        },
+        {
+          "id": "D",
+          "text": "Which sign it has"
+        }
+      ],
+      "answer": "A",
+      "category": "NM4: A machine with four digits",
+      "explanation": "The digits and the place of the point are stored separately."
+    },
+    {
+      "id": "nm04-q2",
+      "type": "multiple-choice",
+      "prompt": "A machine keeps 4 significant digits. What's $`7000 + 0.3`$ for it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7000.3"
+        },
+        {
+          "id": "B",
+          "text": "7000"
+        },
+        {
+          "id": "C",
+          "text": "7001"
+        },
+        {
+          "id": "D",
+          "text": "0.3"
+        }
+      ],
+      "answer": "B",
+      "category": "NM4: A machine with four digits",
+      "explanation": "The exact sum has five digits, and the last one is lost."
+    },
+    {
+      "id": "nm04-q3",
+      "type": "multiple-choice",
+      "prompt": "Where do the numbers of a computer lie closest together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Near the largest number"
+        },
+        {
+          "id": "B",
+          "text": "They have the same distance everywhere"
+        },
+        {
+          "id": "C",
+          "text": "Near 0"
+        },
+        {
+          "id": "D",
+          "text": "Around 100"
+        }
+      ],
+      "answer": "C",
+      "category": "NM4: A machine with four digits",
+      "explanation": "The gaps grow with the size of the numbers."
+    },
+    {
+      "id": "nm04-q4",
+      "type": "multiple-choice",
+      "prompt": "What can get lost completely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A small number that you add to a large one"
+        },
+        {
+          "id": "B",
+          "text": "A small number that you multiply by a large one"
+        },
+        {
+          "id": "C",
+          "text": "A large number that you divide by 2"
+        },
+        {
+          "id": "D",
+          "text": "The sign of a product"
+        }
+      ],
+      "answer": "A",
+      "category": "NM4: A machine with four digits",
+      "explanation": "In a product, only the last digits suffer."
+    },
+    {
+      "id": "nm05-q1",
+      "type": "multiple-choice",
+      "prompt": "How are the 64 bits of a number split up?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 for the sign, 11 for the exponent, 52 for the digits"
+        },
+        {
+          "id": "B",
+          "text": "32 in front of the point, 32 after it"
+        },
+        {
+          "id": "C",
+          "text": "1 for the sign, 31 for the digits, 32 for the exponent"
+        },
+        {
+          "id": "D",
+          "text": "8 for each of eight digits"
+        }
+      ],
+      "answer": "A",
+      "category": "NM5: Sixty-four bits",
+      "explanation": "The first digit is always a 1, so it isn't even stored."
+    },
+    {
+      "id": "nm05-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is the first digit of a stored number left out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In base 2, it's always a 1"
+        },
+        {
+          "id": "B",
+          "text": "It's always a 0"
+        },
+        {
+          "id": "C",
+          "text": "It's part of the sign"
+        },
+        {
+          "id": "D",
+          "text": "Nobody needs it"
+        }
+      ],
+      "answer": "A",
+      "category": "NM5: Sixty-four bits",
+      "explanation": "That's a free bit, so there are 53 digits in all."
+    },
+    {
+      "id": "nm05-q3",
+      "type": "multiple-choice",
+      "prompt": "What does a computer say if a number gets too large?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "nan"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "It stops at the largest number"
+        },
+        {
+          "id": "D",
+          "text": "inf"
+        }
+      ],
+      "answer": "D",
+      "category": "NM5: Sixty-four bits",
+      "explanation": "Above about $`1.8 \\cdot 10^{308}`$, there's no more room."
+    },
+    {
+      "id": "nm05-q4",
+      "type": "multiple-choice",
+      "prompt": "Write 12 as a number from 1 to 2, times a power of two. What's in front?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1.2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "1.5"
+        },
+        {
+          "id": "D",
+          "text": "0.75"
+        }
+      ],
+      "answer": "C",
+      "category": "NM5: Sixty-four bits",
+      "explanation": "$`12 = 1.5 \\cdot 2^3`$"
+    },
+    {
+      "id": "nm06-q1",
+      "type": "multiple-choice",
+      "prompt": "What's machine epsilon?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The gap between 1 and the next number"
+        },
+        {
+          "id": "B",
+          "text": "The smallest number above 0"
+        },
+        {
+          "id": "C",
+          "text": "The largest error that's possible"
+        },
+        {
+          "id": "D",
+          "text": "The gap between 0 and 1"
+        }
+      ],
+      "answer": "A",
+      "category": "NM6: Gaps between numbers",
+      "explanation": "With 64 bits, it's $`2^{-52}`$."
+    },
+    {
+      "id": "nm06-q2",
+      "type": "multiple-choice",
+      "prompt": "The gap after 1 is $`\\varepsilon`$. How large is it between 16 and 32?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\varepsilon`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16\\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4\\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32\\varepsilon`$"
+        }
+      ],
+      "answer": "B",
+      "category": "NM6: Gaps between numbers",
+      "explanation": "The gap doubles at 2, 4, 8 and 16."
+    },
+    {
+      "id": "nm06-q3",
+      "type": "multiple-choice",
+      "prompt": "Adding 1 to $`2^{53}`$ with 64 bits gives which number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2^{53}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2^{53} + 1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2^{54}`$"
+        },
+        {
+          "id": "D",
+          "text": "inf"
+        }
+      ],
+      "answer": "A",
+      "category": "NM6: Gaps between numbers",
+      "explanation": "Up there, the gap is 2, so the 1 gets lost."
+    },
+    {
+      "id": "nm06-q4",
+      "type": "multiple-choice",
+      "prompt": "What stays about the same for large and small numbers in a computer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The relative error of storing them"
+        },
+        {
+          "id": "B",
+          "text": "The absolute error of storing them"
+        },
+        {
+          "id": "C",
+          "text": "The gap to the next number"
+        },
+        {
+          "id": "D",
+          "text": "The number of digits after the point"
+        }
+      ],
+      "answer": "A",
+      "category": "NM6: Gaps between numbers",
+      "explanation": "The gap grows, but so does the number."
+    },
+    {
+      "id": "nm07-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a computer promise for one single step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exact result"
+        },
+        {
+          "id": "B",
+          "text": "A result without any error if both numbers are small"
+        },
+        {
+          "id": "C",
+          "text": "The exact result, rounded once"
+        },
+        {
+          "id": "D",
+          "text": "The first 8 digits of the result"
+        }
+      ],
+      "answer": "C",
+      "category": "NM7: Round every time",
+      "explanation": "Better isn't possible with so many digits."
+    },
+    {
+      "id": "nm07-q2",
+      "type": "multiple-choice",
+      "prompt": "Which rule doesn't always hold on a computer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a + b = b + a`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(a + b) + c = a + (b + c)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a \\cdot b = b \\cdot a`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a + 0 = a`$"
+        }
+      ],
+      "answer": "B",
+      "category": "NM7: Round every time",
+      "explanation": "Each side is rounded at another place."
+    },
+    {
+      "id": "nm07-q3",
+      "type": "multiple-choice",
+      "prompt": "To which whole number does a computer round 6.5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "It keeps 6.5"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "C",
+      "category": "NM7: Round every time",
+      "explanation": "A half goes to the even neighbor."
+    },
+    {
+      "id": "nm07-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do computers round halves to the even neighbor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because even numbers are faster"
+        },
+        {
+          "id": "B",
+          "text": "So that long sums don't creep upward"
+        },
+        {
+          "id": "C",
+          "text": "Because odd numbers can't be stored"
+        },
+        {
+          "id": "D",
+          "text": "Because it's what everybody learned in school"
+        }
+      ],
+      "answer": "B",
+      "category": "NM7: Round every time",
+      "explanation": "Half of the halves go up, and half of them go down."
+    },
+    {
+      "id": "nm08-q1",
+      "type": "multiple-choice",
+      "prompt": "When does cancellation strike?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When you subtract two nearly equal rounded numbers"
+        },
+        {
+          "id": "B",
+          "text": "When you add two large numbers"
+        },
+        {
+          "id": "C",
+          "text": "When you multiply by 0"
+        },
+        {
+          "id": "D",
+          "text": "When you divide by a large number"
+        }
+      ],
+      "answer": "A",
+      "category": "NM8: When digits vanish",
+      "explanation": "The good digits in front vanish, and the rounded ones are left."
+    },
+    {
+      "id": "nm08-q2",
+      "type": "multiple-choice",
+      "prompt": "You subtract 5.432 from 5.437, both rounded. How many good digits can be left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most 4"
+        },
+        {
+          "id": "B",
+          "text": "At most 1"
+        },
+        {
+          "id": "C",
+          "text": "At most 3"
+        },
+        {
+          "id": "D",
+          "text": "As many as you like"
+        }
+      ],
+      "answer": "B",
+      "category": "NM8: When digits vanish",
+      "explanation": "The difference is 0.005, and its only digit comes from the rounded last ones."
+    },
+    {
+      "id": "nm08-q3",
+      "type": "multiple-choice",
+      "prompt": "Two numbers are nearly equal and both are exact. What about subtracting them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That's no problem at all"
+        },
+        {
+          "id": "B",
+          "text": "All the digits are lost"
+        },
+        {
+          "id": "C",
+          "text": "The result is always 0"
+        },
+        {
+          "id": "D",
+          "text": "The relative error doubles"
+        }
+      ],
+      "answer": "A",
+      "category": "NM8: When digits vanish",
+      "explanation": "The minus only shows errors that were already there."
+    },
+    {
+      "id": "nm08-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one loses digits for a tiny $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 - \\cos x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 + \\cos x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2 \\cos x`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{\\cos x}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "NM8: When digits vanish",
+      "explanation": "The cosine is nearly 1, so the digits in front cancel."
+    },
+    {
+      "id": "nm09-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a better way to write $`\\sqrt{x + 1} - \\sqrt{x}`$ for a large $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{(x + 1) - x}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt{x}(\\sqrt{2} - 1)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(\\sqrt{x + 1} - \\sqrt{x})^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{\\sqrt{x + 1} + \\sqrt{x}}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "NM9: Write it another way",
+      "explanation": "It has the same value, and the minus is gone."
+    },
+    {
+      "id": "nm09-q2",
+      "type": "multiple-choice",
+      "prompt": "A quadratic equation has one large and one tiny solution. How do you get the tiny one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With the formula and a minus"
+        },
+        {
+          "id": "B",
+          "text": "From the product of both"
+        },
+        {
+          "id": "C",
+          "text": "By rounding the large one"
+        },
+        {
+          "id": "D",
+          "text": "By guessing a number near 0"
+        }
+      ],
+      "answer": "B",
+      "category": "NM9: Write it another way",
+      "explanation": "$`x_1 \\cdot x_2 = \\frac{c}{a}`$, and the large one has no cancellation."
+    },
+    {
+      "id": "nm09-q3",
+      "type": "multiple-choice",
+      "prompt": "Which form keeps more digits if $`x`$ and $`y`$ are nearly equal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^2 - y^2`$"
+        },
+        {
+          "id": "B",
+          "text": "Both keep the same"
+        },
+        {
+          "id": "C",
+          "text": "$`(x - y)(x + y)`$"
+        },
+        {
+          "id": "D",
+          "text": "Neither works at all"
+        }
+      ],
+      "answer": "C",
+      "category": "NM9: Write it another way",
+      "explanation": "Here, you subtract before anything gets rounded."
+    },
+    {
+      "id": "nm09-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the function $`expm1(x)`$ calculate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^x - 1`$, with all digits even for a tiny $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{x - 1}`$, only faster"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{-x}`$, for large numbers"
+        },
+        {
+          "id": "D",
+          "text": "The error of $`e^x`$"
+        }
+      ],
+      "answer": "A",
+      "category": "NM9: Write it another way",
+      "explanation": "The plain way would subtract two numbers that are nearly 1."
+    },
+    {
+      "id": "nm10-q1",
+      "type": "multiple-choice",
+      "prompt": "In which order should you add numbers of very different sizes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From large to small"
+        },
+        {
+          "id": "B",
+          "text": "From small to large"
+        },
+        {
+          "id": "C",
+          "text": "The order makes no difference"
+        },
+        {
+          "id": "D",
+          "text": "Large and small in turns"
+        }
+      ],
+      "answer": "B",
+      "category": "NM10: Small ones first",
+      "explanation": "The small ones still count as long as the sum is small."
+    },
+    {
+      "id": "nm10-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Kahan's trick do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sorts the numbers first"
+        },
+        {
+          "id": "B",
+          "text": "It throws away the smallest numbers"
+        },
+        {
+          "id": "C",
+          "text": "It keeps what gets lost in a step, and adds it to the next number"
+        },
+        {
+          "id": "D",
+          "text": "It adds each number twice, and cuts the sum in half"
+        }
+      ],
+      "answer": "C",
+      "category": "NM10: Small ones first",
+      "explanation": "It's like a small bag for what falls off."
+    },
+    {
+      "id": "nm10-q3",
+      "type": "multiple-choice",
+      "prompt": "On a computer with few digits, the sum $`1 + \\frac{1}{2} + \\frac{1}{3} + \\dots`$ stops growing. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The computer runs out of fractions"
+        },
+        {
+          "id": "B",
+          "text": "The terms get too small to change the sum"
+        },
+        {
+          "id": "C",
+          "text": "The sum has a limit in mathematics, too"
+        },
+        {
+          "id": "D",
+          "text": "The terms become negative"
+        }
+      ],
+      "answer": "B",
+      "category": "NM10: Small ones first",
+      "explanation": "In mathematics, it grows without end. The rounding stops it."
+    },
+    {
+      "id": "nm10-q4",
+      "type": "multiple-choice",
+      "prompt": "What does Python's $`math.fsum`$ do better than a simple loop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It works with whole numbers only"
+        },
+        {
+          "id": "B",
+          "text": "It leaves out the small numbers"
+        },
+        {
+          "id": "C",
+          "text": "It rounds only once, at the end"
+        },
+        {
+          "id": "D",
+          "text": "It uses fewer digits"
+        }
+      ],
+      "answer": "C",
+      "category": "NM10: Small ones first",
+      "explanation": "So ten times 0.1 is exactly 1.0."
+    },
+    {
+      "id": "nm11-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a condition number of 1000 mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The answer has 1000 digits"
+        },
+        {
+          "id": "B",
+          "text": "You need 1000 steps"
+        },
+        {
+          "id": "C",
+          "text": "A small relative error gets about 1000 times larger"
+        },
+        {
+          "id": "D",
+          "text": "The answer is off by 1000"
+        }
+      ],
+      "answer": "C",
+      "category": "NM11: Touchy questions",
+      "explanation": "That costs about three digits."
+    },
+    {
+      "id": "nm11-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the condition number of $`x^4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4x^3`$"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "D",
+      "category": "NM11: Touchy questions",
+      "explanation": "$`\\frac{x \\cdot 4x^3}{x^4} = 4`$"
+    },
+    {
+      "id": "nm11-q3",
+      "type": "multiple-choice",
+      "prompt": "A question is touchy. Which of these helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A better program"
+        },
+        {
+          "id": "B",
+          "text": "A faster computer"
+        },
+        {
+          "id": "C",
+          "text": "Rounding in the middle"
+        },
+        {
+          "id": "D",
+          "text": "Better measurements"
+        }
+      ],
+      "answer": "D",
+      "category": "NM11: Touchy questions",
+      "explanation": "The error comes from the input. No program can take it away."
+    },
+    {
+      "id": "nm11-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these makes a relative error smaller?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Squaring"
+        },
+        {
+          "id": "B",
+          "text": "Taking a square root"
+        },
+        {
+          "id": "C",
+          "text": "Multiplying by 10"
+        },
+        {
+          "id": "D",
+          "text": "Subtracting a number that's nearly equal"
+        }
+      ],
+      "answer": "B",
+      "category": "NM11: Touchy questions",
+      "explanation": "Its condition number is a half."
+    },
+    {
+      "id": "nm12-q1",
+      "type": "multiple-choice",
+      "prompt": "When is a method unstable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it needs many steps"
+        },
+        {
+          "id": "B",
+          "text": "If it gives a different answer on each run"
+        },
+        {
+          "id": "C",
+          "text": "If small errors grow from step to step"
+        },
+        {
+          "id": "D",
+          "text": "If it only works for whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "NM12: Errors that grow",
+      "explanation": "Even the tiniest rounding at the start can take over."
+    },
+    {
+      "id": "nm12-q2",
+      "type": "multiple-choice",
+      "prompt": "In a chain, the error is multiplied by 3 at each step. What about it after 4 steps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's 81 times as large"
+        },
+        {
+          "id": "B",
+          "text": "It's 12 times as large"
+        },
+        {
+          "id": "C",
+          "text": "It's 7 times as large"
+        },
+        {
+          "id": "D",
+          "text": "It's 64 times as large"
+        }
+      ],
+      "answer": "A",
+      "category": "NM12: Errors that grow",
+      "explanation": "$`3^4 = 81`$"
+    },
+    {
+      "id": "nm12-q3",
+      "type": "multiple-choice",
+      "prompt": "A rule from one number to the next multiplies the error by $`n`$. What often helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Use the rule backward"
+        },
+        {
+          "id": "B",
+          "text": "Take twice as many steps"
+        },
+        {
+          "id": "C",
+          "text": "Start with a smaller number"
+        },
+        {
+          "id": "D",
+          "text": "Use the rule twice at each step"
+        }
+      ],
+      "answer": "A",
+      "category": "NM12: Errors that grow",
+      "explanation": "Then the error is divided by $`n`$."
+    },
+    {
+      "id": "nm12-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a touchy question and an unstable method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's none"
+        },
+        {
+          "id": "B",
+          "text": "The question can't be helped, but the method can be changed"
+        },
+        {
+          "id": "C",
+          "text": "The method can't be helped, but the question can"
+        },
+        {
+          "id": "D",
+          "text": "Only touchy questions have rounding errors"
+        }
+      ],
+      "answer": "B",
+      "category": "NM12: Errors that grow",
+      "explanation": "So always look for another way first."
+    },
+    {
+      "id": "nm13-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a truncation error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The error that you make by rounding"
+        },
+        {
+          "id": "B",
+          "text": "The error of a measuring tool"
+        },
+        {
+          "id": "C",
+          "text": "A typing error"
+        },
+        {
+          "id": "D",
+          "text": "The error that you make by stopping early"
+        }
+      ],
+      "answer": "D",
+      "category": "NM13: Not too small",
+      "explanation": "You'd make it even with infinitely many digits."
+    },
+    {
+      "id": "nm13-q2",
+      "type": "multiple-choice",
+      "prompt": "You calculate a slope with a smaller and smaller step. What does the error do on a computer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First it shrinks, and then it grows"
+        },
+        {
+          "id": "B",
+          "text": "It shrinks all the time"
+        },
+        {
+          "id": "C",
+          "text": "It grows all the time"
+        },
+        {
+          "id": "D",
+          "text": "It stays the same"
+        }
+      ],
+      "answer": "A",
+      "category": "NM13: Not too small",
+      "explanation": "At first, the formula gets better. Then cancellation takes over."
+    },
+    {
+      "id": "nm13-q3",
+      "type": "multiple-choice",
+      "prompt": "Which step is about right for a slope from two points, with 16 digits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10^{-8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10^{-16}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10^{-1}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10^{-300}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "NM13: Not too small",
+      "explanation": "That's about the root of machine epsilon."
+    },
+    {
+      "id": "nm13-q4",
+      "type": "multiple-choice",
+      "prompt": "What does a computer give for the slope from two points with the step $`10^{-17}`$, at $`x = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The exact slope"
+        },
+        {
+          "id": "B",
+          "text": "Half of the slope"
+        },
+        {
+          "id": "C",
+          "text": "inf"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "D",
+      "category": "NM13: Not too small",
+      "explanation": "$`1 + 10^{-17}`$ is stored as 1, so both values are the same."
+    },
+    {
+      "id": "nm14-q1",
+      "type": "multiple-choice",
+      "prompt": "How does Horner's way start for $`4x^2 + 3x + 7`$ at $`x = 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With 2 squared, times 4"
+        },
+        {
+          "id": "B",
+          "text": "With 7 plus 3"
+        },
+        {
+          "id": "C",
+          "text": "With 3 times 2, plus 7"
+        },
+        {
+          "id": "D",
+          "text": "With 4 times 2, plus 3"
+        }
+      ],
+      "answer": "D",
+      "category": "NM14: Fewer steps",
+      "explanation": "Start with the first coefficient: times $`x`$, plus the next one."
+    },
+    {
+      "id": "nm14-q2",
+      "type": "multiple-choice",
+      "prompt": "How many multiplications does Horner's way need for the power 20?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "210"
+        },
+        {
+          "id": "B",
+          "text": "20"
+        },
+        {
+          "id": "C",
+          "text": "400"
+        },
+        {
+          "id": "D",
+          "text": "19"
+        }
+      ],
+      "answer": "B",
+      "category": "NM14: Fewer steps",
+      "explanation": "One for each step. With every power on its own, it can take 210."
+    },
+    {
+      "id": "nm14-q3",
+      "type": "multiple-choice",
+      "prompt": "Half the step makes the error 8 times smaller. What's the order of the method?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "A",
+      "category": "NM14: Fewer steps",
+      "explanation": "$`2^3 = 8`$"
+    },
+    {
+      "id": "nm14-q4",
+      "type": "multiple-choice",
+      "prompt": "A method has order 1. How do you get 100 times less error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With a step that's 10 times smaller"
+        },
+        {
+          "id": "B",
+          "text": "With a step that's 100 times smaller"
+        },
+        {
+          "id": "C",
+          "text": "With half the step"
+        },
+        {
+          "id": "D",
+          "text": "That's impossible"
+        }
+      ],
+      "answer": "B",
+      "category": "NM14: Fewer steps",
+      "explanation": "The error shrinks exactly like the step."
+    },
+    {
+      "id": "nm15-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you compare two results of a long calculation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Check if their difference is small enough"
+        },
+        {
+          "id": "B",
+          "text": "Check if they're exactly equal"
+        },
+        {
+          "id": "C",
+          "text": "Compare the first three digits only"
+        },
+        {
+          "id": "D",
+          "text": "Round both down and compare"
+        }
+      ],
+      "answer": "A",
+      "category": "NM15: Check what you get",
+      "explanation": "Different ways of rounding make tiny differences."
+    },
+    {
+      "id": "nm15-q2",
+      "type": "multiple-choice",
+      "prompt": "What happens if you calculate with nan?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It counts as 0"
+        },
+        {
+          "id": "B",
+          "text": "It turns into inf"
+        },
+        {
+          "id": "C",
+          "text": "The result is nan again"
+        },
+        {
+          "id": "D",
+          "text": "The number wins over it"
+        }
+      ],
+      "answer": "C",
+      "category": "NM15: Check what you get",
+      "explanation": "Look for the first place where it showed up."
+    },
+    {
+      "id": "nm15-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these is a good check for a result that nobody knows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look at how many digits it has"
+        },
+        {
+          "id": "B",
+          "text": "Do it again with a smaller step"
+        },
+        {
+          "id": "C",
+          "text": "Run the same program twice"
+        },
+        {
+          "id": "D",
+          "text": "Ask for more digits on the screen"
+        }
+      ],
+      "answer": "B",
+      "category": "NM15: Check what you get",
+      "explanation": "Digits that don't change are probably right."
+    },
+    {
+      "id": "nm15-q4",
+      "type": "multiple-choice",
+      "prompt": "Why did the clock of the missile system run away in 1991?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its battery was empty"
+        },
+        {
+          "id": "B",
+          "text": "It counted in base 10"
+        },
+        {
+          "id": "C",
+          "text": "It added a rounded 0.1 every tenth of a second"
+        },
+        {
+          "id": "D",
+          "text": "It was set to the wrong time zone"
+        }
+      ],
+      "answer": "C",
+      "category": "NM15: Check what you get",
+      "explanation": "After 100 hours, a tiny error had become a third of a second."
+    }
+  ]
+}

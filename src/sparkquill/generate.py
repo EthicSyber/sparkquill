@@ -88,6 +88,7 @@ TOPICS = (
     Topic("double-and-triple-integrals", "Endless double and triple integrals", "Volumes from slices, regions with any border, both orders, averages and balance points, round coordinates, solids, and the Jacobian.", "math"),
     Topic("curves-and-vector-fields", "Endless curves and vector fields", "Velocity and speed in space, lengths and bends, integrals along a wire and through a field, potentials, energy, divergence and curl.", "math"),
     Topic("flux-and-the-big-theorems", "Endless flux and the big theorems", "Flux across curves and through surfaces, areas from an edge, normals, the size and weight of surfaces, and the theorems of Green, Stokes and Gauss.", "math"),
+    Topic("rounding-and-errors", "Endless rounding and errors", "Absolute and relative errors, digits that count, base 2, the numbers in a computer, a machine with few digits, cancellation, condition and order.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -13047,6 +13048,279 @@ def _flw_theorem(rng: Rng) -> Made:
     return {"prompt": f"Which theorem turns {job}?", "right": FLOW_THEOREMS[which], "wrong": [name for name in FLOW_THEOREMS if name != FLOW_THEOREMS[which]], "why": "A derivative, added up inside, gives what's on the edge."}
 
 
+EPSILON = "\\varepsilon"
+ROUND_NOUNS = (("A town has {t} people, and a map says {v}."), ("A rope is {t} cm long, and somebody measures {v} cm."), ("A box weighs {t} g, and a scale shows {v} g."), ("A tank holds {t} liters, and its sign says {v}."))
+ORDINALS = ("second", "third", "fourth", "fifth", "sixth", "seventh")
+CALM_FACTORS, WILD_FACTORS = ("0.5", "-0.9", "0.99", "-0.1", "0.2", "-0.75"), ("1.5", "-2", "-1.01", "1.1", "3", "-1.25")
+
+
+def _to_digits(n: int, k: int) -> int:
+    """A whole number from 0 up, rounded to k digits that count."""
+    unit = 10 ** max(0, len(str(n)) - k)
+    return (n + unit // 2) // unit * unit
+
+
+def _in_two(v: int) -> str:
+    """So many sixteenths in base 2."""
+    tail = f"{v % 16:04b}".rstrip("0")
+    return f"{v // 16:b}" + (f".{tail}" if tail else "")
+
+
+def _rnd_abs(rng: Rng) -> Made:
+    true, places, gap, way = rng.int(101, 9999), rng.int(1, 3), rng.int(1, 60), rng.pick((1, -1))
+    near = true + way * gap
+    return _decimal_is(f"A value is {_decimal(near, places)}, and the true one is {_decimal(true, places)}. What's the absolute error?", gap, places, [(gap, places - 1), (gap, places + 1), (near + true, places), (2 * gap, places)], "It's the distance between the two.")
+
+
+def _rnd_rel(rng: Rng) -> Made:
+    p, true, way = rng.int(1, 12), 100 * rng.int(1, 40), rng.pick((1, -1))
+    gap = p * true // 100
+    story = rng.pick(ROUND_NOUNS).replace("{t}", str(true)).replace("{v}", str(true + way * gap))
+    return _rest_is(f"{story} What's the relative error, in percent?", p, [gap, 10 * p, 100 - p, 2 * p], _f(f"{_over(gap, true)} = {_decimal(p, 2)}"))
+
+
+def _rnd_bound(rng: Rng) -> Made:
+    p, t = rng.int(1, 9), 10 * rng.int(2, 50)
+    return _decimal_is(f"A scale is right up to {p}%. It should show {t} g. By how many grams can it be off at most?", p * t, 2, [(p * t, 1), (p * t, 3), (p, 0), (2 * p * t, 2)], _f(f"{_decimal(p, 2)} {DOT} {t}"))
+
+
+def _rnd_count(rng: Rng) -> Made:
+    front, mid, tail = rng.int(0, 3), _no_zero_end(rng, 11, 9999), rng.int(0, 2)
+    n = len(str(mid))
+    return _rest_is(f"How many significant digits does 0.{'0' * front}{mid}{'0' * tail} have?", n + tail, [n, front + n + tail, front + n + tail + 1, front + n], "Start at the first digit that isn't 0. From there on, each one counts, the zeros at the end as well.")
+
+
+def _rnd_small(rng: Rng) -> Made:
+    n, more, k = _no_zero_end(rng, 10001, 99999), rng.int(0, 3), rng.int(2, 3)
+    unit = 10 ** (5 - k)
+    right, down = _to_digits(n, k), n // unit * unit
+    if right // unit % 10 == 0:
+        return _rnd_small(rng)
+    digit = n // (unit // 10) % 10
+    return _decimal_is(f"Round {_decimal(n, 5 + more)} to {k} significant digits.", right, 5 + more, [(down + unit if right == down else down, 5 + more), (_to_digits(n, k + 1), 5 + more), (_to_digits(n, k - 1), 5 + more), (right, 4 + more)],
+                       f"The first {k} digits that count are {n // unit}, and the next one is {'an' if digit == 8 else 'a'} {digit}.")
+
+
+def _rnd_large(rng: Rng) -> Made:
+    n, k = _no_zero_end(rng, 10001, 999999), rng.int(2, 3)
+    unit = 10 ** (len(str(n)) - k)
+    right, down = _to_digits(n, k), n // unit * unit
+    digit = n // (unit // 10) % 10
+    return _rest_is(f"Round {n} to {k} significant digits.", right, [down + unit if right == down else down, _to_digits(n, k + 1), _to_digits(n, k - 1), right // unit], f"The first {k} digits are {n // unit}, and the next one is {'an' if digit == 8 else 'a'} {digit}. Fill up with zeros.")
+
+
+def _rnd_read(rng: Rng) -> Made:
+    whole, part = rng.int(1, 15), rng.int(1, 15)
+    v = 16 * whole + part
+    tail = _in_two(v).split(".")[1]
+    return _decimal_is(f"How much is `{_in_two(v)}` in base 2, as a decimal?", v * 625, 4, [(whole * 10000 + int(tail, 2) * 1000, 4), (whole * 10000 + part * 1250, 4), (v * 1250, 4), (v * 625 + 625, 4)],
+                       f"In front of the point is {whole}. After it, the places are worth a half, a quarter, an eighth and a sixteenth.")
+
+
+def _rnd_write(rng: Rng) -> Made:
+    v = 16 * rng.int(0, 7) + rng.int(1, 15)
+    return {"prompt": f"Write {_decimal(v * 625, 4)} in base 2, with a point.", "right": _f(_in_two(v)), "accept": [_in_two(v)], "match": "math", "wrong": [_f(_in_two(w)) for w in dict.fromkeys((v + 1, 2 * v, v + 16))],
+            "more": [_f(_in_two(w)) for w in (v + 2, v + 3)], "why": f"It's {_f(_over(v, 16))}. Double what's after the point, again and again, and take what's in front."}
+
+
+def _rnd_ends(rng: Rng) -> Made:
+    def some(low: int) -> str:
+        top = rng.int(1, low - 1)
+        while math.gcd(top, low) > 1:
+            top = top % (low - 1) + 1
+        return _f(_over(top, low))
+
+    low = rng.pick((4, 8, 16, 32, 64))
+    right = some(low)
+    others = rng.shuffled((3, 5, 6, 7, 9, 10, 12, 20, 24, 40))[:3]
+    return {"prompt": "Which of these fractions has digits that end in base 2?", "right": right, "wrong": [some(b) for b in others], "why": f"{low} is a power of 2, and the other bottoms aren't."}
+
+
+def _rnd_place(rng: Rng) -> Made:
+    k = rng.int(2, 7)
+    return _part(f"What's the {ORDINALS[k - 2]} place after the point worth in base 2, as a fraction?", 1, 2 ** k, [(1, 2 * k + 1), (1, 2 ** (k - 1)), (1, 2 ** (k + 1)), (1, 10 ** k)], "Each place is worth half as much as the one before, and the first one is a half.")
+
+
+def _rnd_exponent(rng: Rng) -> Made:
+    e = rng.int(1, 10)
+    n = rng.int(2 ** e, 2 ** (e + 1) - 1)
+    return _rest_is(f"Write {n} as a number from 1 to 2, times a power of two. What's the exponent?", e, [e + 1, e - 1, 2 ** e, e + 2], f"{_f(f'2^{{{e}}} = {2 ** e}')} is the largest power of two that fits into {n}.")
+
+
+def _rnd_front(rng: Rng) -> Made:
+    e, eighths = rng.int(3, 8), rng.int(9, 15)
+    n = eighths * 2 ** (e - 3)
+    return _decimal_is(f"Write {n} as a number from 1 to 2, times a power of two. What's in front of the power?", eighths * 125, 3, [(eighths * 250, 3), (eighths * 625, 4), (eighths * 125 - 1000, 3), (e, 0)], _f(f"{n} = {_decimal(eighths * 125, 3)} {DOT} {2 ** e}"))
+
+
+def _rnd_bias(rng: Rng) -> Made:
+    e = _nonzero(rng, -60, 60)
+    return _rest_is(f"A number in a computer has the exponent {_f(str(e))}. It's stored with 1023 added. Which number is stored?", 1023 + e, [1023 - e, 1024 + e, 1022 + e, abs(e)], _f(f"{e} + 1023"))
+
+
+def _rnd_gap(rng: Rng) -> Made:
+    e = rng.int(1, 9)
+    n = rng.int(2 ** e, 2 ** (e + 1) - 1)
+    return _rest_is(f"In a computer, the gap after 1 is {_f(EPSILON)}. How many {_f(EPSILON)} is the gap after {n}?", 2 ** e, [2 ** (e + 1), 2 ** (e - 1), n, e], f"The gap doubles at 2, 4, 8 and so on, and {2 ** e} is the last of these numbers up to {n}.")
+
+
+def _rnd_toy_gap(rng: Rng) -> Made:
+    k, d, a = rng.int(2, 5), rng.int(1, 4), rng.int(1, 9)
+    right = 10 ** (6 + d - k)
+    return _decimal_is(f"A machine keeps {k} significant digits in base 10. How large is the gap after {a * 10 ** (d - 1)}?", right, 6, [(right * 10, 6), (right // 10, 6), (right * 100, 6), (right * 5, 6)], f"The last of the {k} digits goes up by one.")
+
+
+def _rnd_add(rng: Rng) -> Made:
+    a, b = rng.int(100, 999), rng.int(100, 999)
+    exact = 10 * a + b
+    right = _to_digits(exact, 3)
+    unit = 10 ** (len(str(exact)) - 3)
+    down = exact // unit * unit
+    if right == exact or 2 * (exact - down) == unit:
+        return _rnd_add(rng)
+    return _decimal_is(f"A machine keeps 3 significant digits. What's {_f(f'{_decimal(a, 1)} + {_decimal(b, 2)}')} for it?", right, 2, [(exact, 2), (down + unit if right == down else down, 2), (_to_digits(exact, 2), 2), (right + 2 * unit, 2)], f"The exact sum is {_decimal(exact, 2)}, and then it's rounded.")
+
+
+def _rnd_lost(rng: Rng) -> Made:
+    big, s, m = 100 * rng.int(1, 9) + rng.int(0, 99), rng.int(1, 4), rng.int(3, 8)
+    return _decimal_is(f"A machine keeps 3 significant digits. It starts with {big} and adds 0.{s} to it {m} times, one after the other. What does it get?", big, 0, [(10 * big + s * m, 1), (big + 1, 0), (big + m, 0), (10 * big + s, 1)], f"Each time, {big}.{s} is rounded back to {big}.")
+
+
+def _rnd_first(rng: Rng) -> Made:
+    big, s, m = 100 * rng.int(1, 9) + rng.int(0, 90), rng.int(1, 4), rng.int(3, 8)
+    if s * m % 10 == 5:
+        m += 1
+    small = _decimal(s * m, 1)
+    right = big + (s * m + 5) // 10
+    return _decimal_is(f"A machine keeps 3 significant digits. It takes 0.{s} {m} times first, and adds {big} at the end. What does it get?", right, 0, [(10 * big + s * m, 1), (big if right != big else big + 1, 0), (right + 1, 0), (big + m, 0)], f"{_f(f'{small} + {big} = {_decimal(10 * big + s * m, 1)}')}, and only now, something is rounded.")
+
+
+def _rnd_mul(rng: Rng) -> Made:
+    a, b = _no_zero_end(rng, 12, 99), _no_zero_end(rng, 12, 99)
+    exact = a * b
+    right = _to_digits(exact, 2)
+    unit = 10 ** (len(str(exact)) - 2)
+    down = exact // unit * unit
+    if right == exact or 2 * (exact - down) == unit:
+        return _rnd_mul(rng)
+    return _decimal_is(f"A machine keeps 2 significant digits. What's {_f(f'{_decimal(a, 1)} {DOT} {_decimal(b, 1)}')} for it?", right, 2, [(exact, 2), (down + unit if right == down else down, 2), (right + 2 * unit, 2), (right, 1)], f"The exact product is {_decimal(exact, 2)}, and then it's rounded.")
+
+
+def _rnd_even(rng: Rng) -> Made:
+    n = rng.int(2, 60)
+    right = n + n % 2
+    return _rest_is(f"A computer rounds halves to the even neighbor. What does it make of {n}.5?", right, [2 * n + 1 - right, n - 1, n + 2, 10 * n], f"{right} is even, and {2 * n + 1 - right} isn't.")
+
+
+def _rnd_cancel(rng: Rng) -> Made:
+    n = rng.int(6, 16)
+    same = rng.int(2, n - 2)
+    return _rest_is(f"You know two numbers to {n} digits, and their first {same} digits are the same. About how many good digits does their difference have?", n - same, [same, n, n - same + 1, n - same - 1, n + same], "The digits that are the same cancel.")
+
+
+def _rnd_clever(rng: Rng) -> Made:
+    n, c = rng.int(3, 30), rng.int(2, 9)
+    root = f"{ROOT}{{{n * n + c}}}"
+    why = f"{_f(f'({root} - {n})({root} + {n}) = {n * n + c} - {n * n}')}"
+    if rng.int(0, 1):
+        return _rest_is(f"{_f(f'{root} - {n} = {FRAC}{{{c}}}{{{root} + a}}')}. What's a?", n, [n * n, c, n + c, n * n + c], why)
+    return _rest_is(f"{_f(f'{root} - {n} = {FRAC}{{b}}{{{root} + {n}}}')}. What's b?", c, [n, n * n + c, 1, 2 * n], why)
+
+
+def _rnd_squares(rng: Rng) -> Made:
+    d, a = rng.int(1, 3), rng.int(100, 9999)
+    return _rest_is(f"Work this out without squaring: {_f(f'{a + d}^2 - {a}^2')}", d * (2 * a + d), [d * d, 2 * a + d if d > 1 else 2 * a, d * 2 * a, d * (2 * a + d) + d], _f(f"({a + d} - {a})({a + d} + {a})"))
+
+
+def _rnd_vieta(rng: Rng) -> Made:
+    a, p, s = rng.int(1, 5), rng.int(1, 9), 10 * rng.int(3, 9)
+    b, c = a * s, a * p
+    return _rest_is(f"{_f(f'{_poly(a, -b, c)} = 0')} has one large and one tiny solution. What do you get if you multiply them?", p, [c if a > 1 else c + 1, s, c * a + 2, b], "It's the last number, divided by the first one. With it, you get the tiny solution without any cancellation.")
+
+
+def _rnd_horner(rng: Rng) -> Made:
+    a, b, c, d, x = rng.int(1, 4), _nonzero(rng, -6, 6), _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), rng.int(2, 4)
+    second = a * x + b
+    third = second * x + c
+    last = third * x + d
+    return _vol_is(f"What's {_f(_poly(a, b, c, d))} at {_f(f'x = {x}')}?", (last, 1), [(last - 2 * d, 1), (third, 1), (last + x, 1), (last - x, 1)], f"In Horner's way, the sums are {a}, {second}, {third} and {last}.")
+
+
+def _rnd_horner_step(rng: Rng) -> Made:
+    a, b, c, x = rng.int(2, 9), _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(2, 6)
+    return _vol_is(f"You work out {_f(_poly(a, b, c))} at {_f(f'x = {x}')} in Horner's way. What's the second sum, after the {a}?", (a * x + b, 1), [(a * x, 1), ((a + b) * x, 1), (a * x - b, 1), (a * x + b + c, 1)], _f(f"{a} {DOT} {x} + {_held(b)}"))
+
+
+def _rnd_work(rng: Rng) -> Made:
+    if rng.int(0, 1):
+        n = rng.int(5, 90)
+        return _rest_is(f"How many multiplications does Horner's way take for a polynomial with the power {n}?", n, [n * (n + 1) // 2, 2 * n, n + 1, n - 1], f"Times {_f('x')}, plus the next number, and that {n} times")
+    n = rng.int(4, 20)
+    return _rest_is(f"Somebody works out every power on its own. How many multiplications does a polynomial with the power {n} take?", n * (n + 1) // 2, [n, n * n, n * (n - 1) // 2, 2 * n], _f(f"{FRAC}{{{n} {DOT} {n + 1}}}{{2}}"))
+
+
+def _rnd_bag(rng: Rng) -> Made:
+    big, s, t = 100 * rng.int(1, 9), rng.int(1, 4), rng.int(1, 4)
+    if s + t == 5:
+        t = t % 4 + 1
+    right = big + (s + t + 5) // 10
+    return _decimal_is(f"A machine keeps 3 significant digits and uses Kahan's trick. The sum is {big}, there's 0.{s} in the bag, and the next number is 0.{t}. What's the new sum?", right, 0, [(2 * big + 1 - right, 0), (10 * big + s + t, 1), (10 * big + t, 1), (big + 2, 0)],
+                       f"With the bag, it adds {_decimal(s + t, 1)}, and {_f(f'{big} + {_decimal(s + t, 1)} = {_decimal(10 * big + s + t, 1)}')} is rounded.")
+
+
+def _rnd_power(rng: Rng) -> Made:
+    n = rng.int(3, 12)
+    if rng.int(0, 1):
+        return _vol_is(f"What's the condition number of {_f(f'x^{{{n}}}')}?", (n, 1), [(1, n), (n - 1, 1), (n + 1, 1), (1, 1)], "For a power, it's the exponent.")
+    return _vol_is(f"What's the condition number of {_f(f'{ROOT}[{n}]{{x}}')}?", (1, n), [(n, 1), (n - 1, n), (1, 1), (1, n + 1)], f"It's {_f(f'x^{{1/{n}}}')}, and for a power, the condition number is the exponent.")
+
+
+def _rnd_diff(rng: Rng) -> Made:
+    a, m = rng.int(1, 12), rng.pick((2, 4, 5, 10, 20, 25, 50, 100))
+    x = _decimal(100 * a + 100 // m, 2)
+    return _rest_is(f"What's the condition number of {_f(f'x - {a}')} at {_f(f'x = {x}')}?", a * m + 1, [a * m, m, (a + 1) * m, a * m - 1], _f(f"{FRAC}{{{x}}}{{{_decimal(100 // m, 2)}}}"))
+
+
+def _rnd_lose(rng: Rng) -> Made:
+    e = rng.int(1, 8)
+    n = rng.int(e + 2, 16)
+    return _rest_is(f"A question has the condition number {_f(f'10^{e}')}, and you know the input to {n} digits. About how many good digits does the answer have?", n - e, [n, e, n - e + 1, n - e - 1, n + e], f"A condition number of {_f(f'10^{e}')} costs {e} digit{'' if e == 1 else 's'}.")
+
+
+def _rnd_grow(rng: Rng) -> Made:
+    err, places, q, s = rng.int(1, 9), rng.int(3, 6), rng.int(2, 5), rng.int(3, 5)
+    right = err * q ** s
+    return _decimal_is(f"A method multiplies the error by {q} at each step. It starts with {_decimal(err, places)}. How large is it after {s} steps?", right, places, [(err * q * s, places), (err * q ** (s - 1), places), (right * q, places), (right, places + 1)], _f(f"{_decimal(err, places)} {DOT} {q}^{s}"))
+
+
+def _rnd_stable(rng: Rng) -> Made:
+    right = rng.pick(CALM_FACTORS)
+    wrong = rng.shuffled(WILD_FACTORS)[:3]
+    return {"prompt": "Four methods multiply the error by a number at each step. Which number belongs to a stable method?", "right": _f(right), "wrong": [_f(w) for w in wrong], "why": "Without its sign, it's below 1, so the error shrinks."}
+
+
+def _rnd_slope(rng: Rng) -> Made:
+    c, a, p = rng.int(1, 4), rng.int(1, 9), rng.int(1, 3)
+    unit, true = 10 ** p, 2 * c * a
+    return _decimal_is(f"For {_f(f'f(x) = {_poly(c, 0, 0)}')}, what's {_f(f'{FRAC}{{f({a} + h) - f({a})}}{{h}}')} with {_f(f'h = {_decimal(1, p)}')}?", true * unit + c, p, [(true, 0), (true * unit - c, p), (true * unit + 2 * c, p), (true * unit + 10 * c, p)],
+                       f"It's {_f(f'{true} + {_in_front(c)}h')}, and the true slope is {true}.")
+
+
+def _rnd_best(rng: Rng) -> Made:
+    m, p = rng.int(1, 9), rng.int(1, 3)
+    return _decimal_is(f"A method has the total error {_f(f'h + {FRAC}{{{_decimal(m * m, 2 * p)}}}{{h}}')}. Which step {_f('h')} is best?", m, p, [(m * m, 2 * p), (m, p + 1), (m, p - 1), (2 * m, p)], "The two parts have to be equal, so take the square root of the number on the top.")
+
+
+def _rnd_order(rng: Rng) -> Made:
+    p, err = rng.int(1, 6), rng.int(1, 9)
+    return _rest_is(f"With half the step, an error goes from {_decimal(err * 2 ** p, 4)} to {_decimal(err, 4)}. What's the order of the method?", p, [2 ** p, p + 1, p - 1, 2 * p], f"It got {2 ** p} times smaller, and {_f(f'{2 ** p} = 2^{p}')}.")
+
+
+def _rnd_faster(rng: Rng) -> Made:
+    p, k = rng.int(2, 4), rng.int(2, 10)
+    return _rest_is(f"A method has order {p}. You make the step {k} times smaller. How many times smaller does the error get?", k ** p, [k * p, k, k ** (p + 1), k + p, k ** (p - 1)], _f(f"{k}^{p}"))
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -14473,6 +14747,43 @@ KINDS: dict[str, Kind] = {
     "flw-lap": Kind("flux-and-the-big-theorems", "Closed boxes", "entry", _flw_lap),
     "flw-lap-at": Kind("flux-and-the-big-theorems", "Closed boxes", "intermediate", _flw_lap_at),
     "flw-theorem": Kind("flux-and-the-big-theorems", "Closed boxes", "entry", _flw_theorem, typed=False),
+    "rnd-abs": Kind("rounding-and-errors", "Errors and digits", "entry", _rnd_abs),
+    "rnd-rel": Kind("rounding-and-errors", "Errors and digits", "entry", _rnd_rel),
+    "rnd-bound": Kind("rounding-and-errors", "Errors and digits", "intermediate", _rnd_bound),
+    "rnd-count": Kind("rounding-and-errors", "Errors and digits", "entry", _rnd_count),
+    "rnd-small": Kind("rounding-and-errors", "Errors and digits", "intermediate", _rnd_small),
+    "rnd-large": Kind("rounding-and-errors", "Errors and digits", "entry", _rnd_large),
+    "rnd-read": Kind("rounding-and-errors", "Base two", "entry", _rnd_read),
+    "rnd-write": Kind("rounding-and-errors", "Base two", "intermediate", _rnd_write),
+    "rnd-ends": Kind("rounding-and-errors", "Base two", "entry", _rnd_ends, typed=False),
+    "rnd-place": Kind("rounding-and-errors", "Base two", "entry", _rnd_place),
+    "rnd-exponent": Kind("rounding-and-errors", "Numbers in a computer", "entry", _rnd_exponent),
+    "rnd-front": Kind("rounding-and-errors", "Numbers in a computer", "intermediate", _rnd_front),
+    "rnd-bias": Kind("rounding-and-errors", "Numbers in a computer", "intermediate", _rnd_bias),
+    "rnd-gap": Kind("rounding-and-errors", "Numbers in a computer", "intermediate", _rnd_gap),
+    "rnd-toy-gap": Kind("rounding-and-errors", "Numbers in a computer", "intermediate", _rnd_toy_gap),
+    "rnd-add": Kind("rounding-and-errors", "The small machine", "entry", _rnd_add),
+    "rnd-lost": Kind("rounding-and-errors", "The small machine", "intermediate", _rnd_lost),
+    "rnd-first": Kind("rounding-and-errors", "The small machine", "intermediate", _rnd_first),
+    "rnd-mul": Kind("rounding-and-errors", "The small machine", "intermediate", _rnd_mul),
+    "rnd-even": Kind("rounding-and-errors", "The small machine", "entry", _rnd_even),
+    "rnd-cancel": Kind("rounding-and-errors", "The small machine", "intermediate", _rnd_cancel),
+    "rnd-clever": Kind("rounding-and-errors", "Better ways", "intermediate", _rnd_clever),
+    "rnd-squares": Kind("rounding-and-errors", "Better ways", "entry", _rnd_squares),
+    "rnd-vieta": Kind("rounding-and-errors", "Better ways", "intermediate", _rnd_vieta),
+    "rnd-horner": Kind("rounding-and-errors", "Better ways", "intermediate", _rnd_horner),
+    "rnd-horner-step": Kind("rounding-and-errors", "Better ways", "intermediate", _rnd_horner_step),
+    "rnd-work": Kind("rounding-and-errors", "Better ways", "entry", _rnd_work),
+    "rnd-bag": Kind("rounding-and-errors", "Better ways", "advanced", _rnd_bag),
+    "rnd-power": Kind("rounding-and-errors", "How errors grow", "entry", _rnd_power),
+    "rnd-diff": Kind("rounding-and-errors", "How errors grow", "intermediate", _rnd_diff),
+    "rnd-lose": Kind("rounding-and-errors", "How errors grow", "intermediate", _rnd_lose),
+    "rnd-grow": Kind("rounding-and-errors", "How errors grow", "entry", _rnd_grow),
+    "rnd-stable": Kind("rounding-and-errors", "How errors grow", "entry", _rnd_stable, typed=False),
+    "rnd-slope": Kind("rounding-and-errors", "How errors grow", "intermediate", _rnd_slope),
+    "rnd-best": Kind("rounding-and-errors", "How errors grow", "advanced", _rnd_best),
+    "rnd-order": Kind("rounding-and-errors", "How errors grow", "intermediate", _rnd_order),
+    "rnd-faster": Kind("rounding-and-errors", "How errors grow", "entry", _rnd_faster),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 
