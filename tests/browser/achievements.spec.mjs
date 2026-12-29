@@ -44,3 +44,29 @@ test('work done before counts, and a link opens its set', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Close to unlocking' })).toBeVisible();
   await expect(page.locator('.achievements').first()).toContainText('Initial access');
 });
+
+test('a set gets its cards when it opens, and the rest follow in a quiet moment', async ({ page }) => {
+  const [first, second] = index.sets;
+  const cards = (id) => page.locator(`[id="${id}"] .achievement`);
+  await page.addInitScript(() => {
+    if (location.search !== '?busy') return;
+    window.requestIdleCallback = () => 1; // the quiet moment never comes
+    window.cancelIdleCallback = () => {};
+  });
+  await open(page, 'achievements.html?busy');
+  await expect(page.locator('.achievement-set')).toHaveCount(index.sets.length);
+  await expect(page.locator('.achievement')).toHaveCount(0);
+  await page.locator(`[id="${first.id}"] > summary`).click();
+  await expect(cards(first.id)).toHaveCount(first.achievements.length);
+  await page.locator(`[id="${second.id}"] > summary`).press('Enter');
+  await expect(cards(second.id)).toHaveCount(second.achievements.length);
+  await page.locator(`[id="${first.id}"] > summary`).click();
+  await page.locator(`[id="${first.id}"] > summary`).click();
+  await expect(cards(first.id)).toHaveCount(first.achievements.length); // not twice
+
+  await open(page, 'achievements.html');
+  await expect(page.locator('.achievement-set .achievement')).toHaveCount(total);
+  await page.getByRole('combobox', { name: /^Show/ }).selectOption('unlocked');
+  await page.getByRole('combobox', { name: /^Show/ }).selectOption('locked');
+  await expect(page.locator('.achievement-set .achievement')).toHaveCount(total);
+});

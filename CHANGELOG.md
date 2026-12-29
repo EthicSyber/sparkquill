@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.91.2] - 2026-12-29
+
+### Fixed
+
+- The achievements page made the cards of all its 1734 achievements before anyone could use it, which kept a slow phone busy and failed the page speed check on GitHub, so the site was not published. Now a set gets its cards when it opens or in a quiet moment, and the browser's search still finds all of them.
+- The quizzes page lays out a card only when it comes near the screen, and reads your past runs once instead of once for each deck.
+- The math page shows the form first, then works out the answer in the address, and lists the tools of a folded topic when it opens or in a quiet moment.
+
+### Added
+
+- `LIGHTHOUSE_CPU=8 npm run test:lighthouse` measures the pages with a processor twice as slow as usual, which is about what GitHub's machines are like.
+
 ## [2.91.1] - 2026-12-29
 
 ### Changed
@@ -3300,7 +3312,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.1...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.2...HEAD
+[2.91.2]: https://github.com/EthicSyber/sparkquill/compare/v2.91.1...v2.91.2
 [2.91.1]: https://github.com/EthicSyber/sparkquill/compare/v2.91.0...v2.91.1
 [2.91.0]: https://github.com/EthicSyber/sparkquill/compare/v2.90.0...v2.91.0
 [2.90.0]: https://github.com/EthicSyber/sparkquill/compare/v2.89.0...v2.90.0

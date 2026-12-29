@@ -1929,6 +1929,17 @@ math .math-cases mtd {
   margin-top: 1rem;
 }
 
+/* A long list: a card is laid out when it comes near the screen, and until then it only holds about its place. */
+.deck-grid > .deck-card,
+#endless-cards > .study-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 15rem;
+}
+
+.deck-grid > .deck-card {
+  contain-intrinsic-size: auto 18rem;
+}
+
 .deck-card {
   display: flex;
   flex-direction: column;

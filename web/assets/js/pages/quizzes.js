@@ -38,9 +38,9 @@ boot(async ({ store }) => {
     return inText && filters.matches(d.tags);
   }
 
-  function card(d, { custom = false } = {}) {
+  function card(d, scores, { custom = false } = {}) {
     const playId = custom ? `custom:${d.id}` : d.id;
-    const score = history()[playId];
+    const score = scores[playId];
     const resumable = hasSession(playId);
     return h(
       'article',
@@ -95,7 +95,11 @@ boot(async ({ store }) => {
 
   function renderBuiltin() {
     const shown = catalog.decks.filter(matches);
-    mount(grid, shown.length ? shown.map((d) => card(d)) : h('p', { class: 'empty' }, catalog.decks.length ? 'No decks match.' : 'No decks published yet.'));
+    const scores = history();
+    mount(
+      grid,
+      shown.length ? shown.map((d) => card(d, scores)) : h('p', { class: 'empty' }, catalog.decks.length ? 'No decks match.' : 'No decks published yet.'),
+    );
   }
 
   function renderCustom() {
@@ -107,10 +111,11 @@ boot(async ({ store }) => {
       count: d.questions.length,
     }));
     const shown = custom.filter(matches);
+    const scores = history();
     mount(
       customGrid,
       shown.length
-        ? shown.map((d) => card(d, { custom: true }))
+        ? shown.map((d) => card(d, scores, { custom: true }))
         : h(
             'p',
             { class: 'empty' },

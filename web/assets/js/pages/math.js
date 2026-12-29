@@ -8,6 +8,7 @@ import '../core/math/kit.js';
 import { boot } from '../ui/shell.js';
 import { $, formula, h, mount } from '../ui/dom.js';
 import { toast, toastError } from '../ui/fault.js';
+import { nextTask, whenIdle } from '../ui/idle.js';
 import { mathPad, showReading } from '../ui/mathpad.js';
 import { MathError } from '../core/errors.js';
 import { TOOLS } from '../core/math/catalog.js';
@@ -91,7 +92,7 @@ function resultCard(text, result) {
   );
 }
 
-boot(() => {
+boot(async () => {
   const results = h('div', { class: 'math-results', role: 'log', 'aria-label': 'Answers' });
   const reading = h('p', { class: 'math-read' });
   const problem = h('div', { role: 'alert' });
@@ -143,47 +144,49 @@ boot(() => {
     work(input.value);
   });
 
+  const toolItem = (t) =>
+    h(
+      'li',
+      {},
+      h('p', {}, h('code', {}, t.call), ' ', t.about),
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'chip',
+          onclick: () => {
+            fill(t.example);
+            work(t.example);
+            form.scrollIntoView({ block: 'start' });
+            input.focus({ preventScroll: true });
+          },
+        },
+        t.example,
+      ),
+    );
+
+  // A folded topic gets its tools when it opens, or in a quiet moment, because the browser's search finds text in it too.
+  const later = [];
+  function topicBox(topic) {
+    const list = h('ul', { class: 'math-topic__list' });
+    const show = () => {
+      if (!list.childElementCount) mount(list, TOOLS.filter((t) => t.topic === topic).map(toolItem));
+    };
+    later.push(show);
+    return h('details', { class: 'math-topic panel', open: topic === 'Algebra', ontoggle: show }, h('summary', { onclick: show }, topic), list);
+  }
+
   const topics = [...new Set(TOOLS.map((t) => t.topic))];
   const tools = h(
     'section',
     { class: 'math-tools' },
     h('h2', { class: 'section-title' }, `All ${TOOLS.length} tools`),
     h('p', { class: 'muted' }, 'Press an example to try it. Without a tool, an equation is solved and anything else is simplified.'),
-    topics.map((topic) =>
-      h(
-        'details',
-        { class: 'math-topic panel', open: topic === 'Algebra' },
-        h('summary', {}, topic),
-        h(
-          'ul',
-          { class: 'math-topic__list' },
-          TOOLS.filter((t) => t.topic === topic).map((t) =>
-            h(
-              'li',
-              {},
-              h('p', {}, h('code', {}, t.call), ' ', t.about),
-              h(
-                'button',
-                {
-                  type: 'button',
-                  class: 'chip',
-                  onclick: () => {
-                    fill(t.example);
-                    work(t.example);
-                    form.scrollIntoView({ block: 'start' });
-                    input.focus({ preventScroll: true });
-                  },
-                },
-                t.example,
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
+    topics.map(topicBox),
   );
 
-  mount($('#stage'), form, results, tools);
+  const stage = $('#stage');
+  mount(stage, form, results);
   const open = () => {
     let text = window.location.hash.slice(1);
     try {
@@ -196,5 +199,8 @@ boot(() => {
     work(input.value);
   };
   window.addEventListener('hashchange', open);
+  await nextTask();
   open();
+  stage.append(tools); // after the answer, which would push them down
+  whenIdle(later);
 });

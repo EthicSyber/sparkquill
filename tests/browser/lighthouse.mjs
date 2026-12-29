@@ -1,12 +1,13 @@
 /**
  * The Lighthouse budget (npm run test:lighthouse): one page of each kind must score at least BUDGET
  * for performance, accessibility and best practices, as a mid-range phone on a slow connection sees it.
- * Run `sparkquill build` first.
+ * Run `sparkquill build` first. LIGHTHOUSE_CPU=8 slows the processor down twice as much as usual (4), to see how
+ * much room a page has: GitHub's machines are slower than most.
  */
 import { spawn } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import { launch } from 'chrome-launcher';
-import lighthouse from 'lighthouse';
+import lighthouse, { defaultConfig } from 'lighthouse';
 
 const BUDGET = 95;
 const TRIES = 3; // performance depends on how busy the machine is, so a page gets its best of three
@@ -30,6 +31,8 @@ const PAGES = [
   'data.html',
   'math.html#x^2 = 2',
 ];
+const CPU = Number(process.env.LIGHTHOUSE_CPU || 4);
+const SETTINGS = { throttling: { ...defaultConfig.settings.throttling, cpuSlowdownMultiplier: CPU } };
 const PORT = 8098;
 const BASE = `http://127.0.0.1:${PORT}/sparkquill/`;
 
@@ -41,7 +44,7 @@ try {
     const best = {};
     let notes = [];
     for (let i = 0; i < TRIES && !CATEGORIES.every((c) => best[c] >= BUDGET); i += 1) {
-      const { lhr } = await lighthouse(BASE + page, { port: chrome.port, onlyCategories: CATEGORIES, logLevel: 'error' });
+      const { lhr } = await lighthouse(BASE + page, { port: chrome.port, onlyCategories: CATEGORIES, logLevel: 'error', ...SETTINGS });
       if (lhr.runtimeError) throw new Error(`${page || 'home'}: ${lhr.runtimeError.message}`);
       for (const c of CATEGORIES) best[c] = Math.max(best[c] ?? 0, Math.round(lhr.categories[c].score * 100));
       notes = CATEGORIES.filter((c) => best[c] < BUDGET).flatMap((c) =>

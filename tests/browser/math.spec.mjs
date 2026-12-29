@@ -24,6 +24,8 @@ test('a line of math gives the answer, the steps and a graph, and has a link', a
 test('every tool on the page works out its example', async ({ page }) => {
   await open(page, 'math.html');
   await page.locator('.math-topic').evaluateAll((all) => all.forEach((d) => (d.open = true)));
+  const [total] = (await page.getByRole('heading', { name: /All \d+ tools/ }).textContent()).match(/\d+/);
+  await expect(page.locator('.math-topic .chip')).toHaveCount(Number(total));
   const count = await page.locator('.math-topic .chip').count();
   expect(count).toBeGreaterThan(100);
   await page.locator('.math-topic .chip').evaluateAll((all) =>
@@ -103,4 +105,20 @@ test('a math question with a graph is written, checked, saved and played', async
   await input.fill('1/2');
   await input.press('Enter');
   await expect(page.locator('.verdict--ok')).toBeVisible();
+});
+
+test('every tool is listed, and a folded topic shows its tools when it opens', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (location.search !== '?busy') return;
+    window.requestIdleCallback = () => 1; // the quiet moment never comes
+  });
+  await open(page, 'math.html?busy');
+  const topic = page.locator('.math-topic', { has: page.getByText('Geometry', { exact: true }) }).first();
+  await expect(topic.locator('.chip')).toHaveCount(0);
+  await topic.locator('summary').click();
+  expect(await topic.locator('.chip').count()).toBeGreaterThan(5);
+
+  await open(page, 'math.html');
+  const [, total] = (await page.getByRole('heading', { name: /All \d+ tools/ }).textContent()).match(/(\d+)/);
+  await expect(page.locator('.math-topic .chip')).toHaveCount(Number(total));
 });

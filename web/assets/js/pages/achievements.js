@@ -1,6 +1,7 @@
 /** Achievements (achievements.html): what is unlocked, what is close, and what every one takes. */
 import { boot } from '../ui/shell.js';
 import { h, mount, $ } from '../ui/dom.js';
+import { whenIdle } from '../ui/idle.js';
 import { achievementCard, achievementPanel, tierLine } from '../ui/achievements.js';
 import { achievementProgress, achievementState, loadAchievements, nextUp, unlockReached } from '../core/achievements.js';
 import { loadProfile } from '../core/storage.js';
@@ -31,41 +32,59 @@ boot(async ({ store }) => {
     SHOW.map(([id, label]) => h('option', { value: id }, label)),
   );
   const sets = h('div');
+  const ofSet = new Map(index.sets.map((set) => [set, []]));
+  for (const a of list) ofSet.get(a.set).push(a);
+  let stopFilling = () => {};
+
+  /**
+   * One set, folded. There are far too many cards to make them all before the page can be used, so a set gets
+   * its cards when it opens, or in a quiet moment, because the browser's search finds text in folded sets too.
+   */
+  function setBox(set, all, isShown, isOpen, later) {
+    const cards = h('ul', { class: 'achievements' });
+    const fill = () => {
+      if (!cards.childElementCount)
+        mount(
+          cards,
+          all.filter(isShown).map((a) => achievementCard(a)),
+        );
+    };
+    if (isOpen) fill();
+    else later.push(fill);
+    return h(
+      'details',
+      { class: 'achievement-set', id: set.id, open: isOpen, ontoggle: fill },
+      h(
+        'summary',
+        { onclick: fill },
+        h('span', { class: 'achievement-set__title' }, set.title),
+        h('span', { class: 'muted' }, `${all.filter((a) => a.day).length} of ${all.length} unlocked`),
+      ),
+      cards,
+    );
+  }
 
   function draw() {
+    stopFilling();
+    const later = [];
     const isShown = (a) => show.value === 'all' || (show.value === 'unlocked') === Boolean(a.day);
     const wanted = location.hash.slice(1);
     const groups = index.groups.map((group) => {
       const inGroup = index.sets
         .filter((set) => set.group === group.id)
-        .map((set) => ({ set, all: list.filter((a) => a.set === set) }))
+        .map((set) => ({ set, all: ofSet.get(set) }))
         .filter(({ all }) => all.some(isShown));
       return inGroup.length
         ? h(
             'section',
             { class: 'achievement-group' },
             h('h2', { class: 'section-title' }, group.title),
-            inGroup.map(({ set, all }) =>
-              h(
-                'details',
-                { class: 'achievement-set', id: set.id, open: set.id === wanted || show.value === 'unlocked' },
-                h(
-                  'summary',
-                  {},
-                  h('span', { class: 'achievement-set__title' }, set.title),
-                  h('span', { class: 'muted' }, `${all.filter((a) => a.day).length} of ${all.length} unlocked`),
-                ),
-                h(
-                  'ul',
-                  { class: 'achievements' },
-                  all.filter(isShown).map((a) => achievementCard(a)),
-                ),
-              ),
-            ),
+            inGroup.map(({ set, all }) => setBox(set, all, isShown, set.id === wanted || show.value === 'unlocked', later)),
           )
         : null;
     });
     mount(sets, groups.some(Boolean) ? groups : h('p', { class: 'empty' }, 'Nothing here yet. Finish a lesson or clear a lab to unlock your first one.'));
+    stopFilling = whenIdle(later);
   }
 
   show.addEventListener('change', draw);
