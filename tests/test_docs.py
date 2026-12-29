@@ -65,6 +65,15 @@ def test_only_a_fully_tested_site_is_published():
     assert "site" in names and sorted(needs) == sorted(set(names) - {"deploy"})
 
 
+def test_ci_runs_every_part_of_the_browser_tests():
+    """A part that's missing from the matrix would be skipped without a word, and each part opens the build that gets published."""
+    jobs = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    parts = [int(n) for n in re.search(r"part: \[(.*?)\]", jobs).group(1).split(", ")]
+    shards = re.findall(r"--shard=\$\{\{ matrix\.part \}\}/(\d+)", jobs)
+    assert shards == [str(len(parts))] and parts == list(range(1, len(parts) + 1))
+    assert jobs.count("sparkquill build --out _site") == 1 and jobs.count("name: github-pages") == 3   # two downloads and the deploy's environment
+
+
 def test_package_ships_the_decks():
     """`python -m build` makes the wheel from the sdist, so both must carry decks/."""
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")

@@ -187,6 +187,28 @@ test('removing the copy keeps progress and what other sites on the address saved
   expect(left).toEqual([true, 1, '1']); // the 1: that nothing is wanted
 });
 
+test('a page that asks for the state during the removal does not start the download again', async ({ page, site }) => {
+  await save(page, site, 'Quizzes, labs and tools');
+  // Every open page asks every ten seconds, so a question can come at any moment of the removal.
+  const files = await page.evaluate(async () => {
+    const { active } = await navigator.serviceWorker.getRegistration();
+    const name = (await caches.keys()).find((key) => key.startsWith('sparkquill-offline:'));
+    const count = async () => (await (await caches.open(name)).keys()).length;
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    active.postMessage({ type: 'status' });
+    active.postMessage({ type: 'remove' });
+    for (let i = 0; i < 60; i += 1) {
+      active.postMessage({ type: 'status' });
+      await wait(5);
+    }
+    for (let i = 0; i < 40 && (await count()) > 1; i += 1) await wait(100);
+    await wait(1000);
+    return count();
+  });
+  expect(files).toBe(1); // that nothing is wanted
+  await expect(state(page)).toHaveText('Nothing is saved yet. SparkQuill needs a connection.');
+});
+
 test('the installed app saves the small copy by itself, unless it was removed', async ({ page, site }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
   await open(page, site.url);

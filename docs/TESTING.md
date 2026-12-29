@@ -11,7 +11,7 @@ sparkquill build && npm run test:browser        # the built site in a real brows
 npm run test:lighthouse                         # speed, accessibility and best practices, at least 95 each
 ```
 
-CI runs these on Python 3.10 to 3.14 and Node 22. The site is published only when every job has passed, and what goes live is the same `_site/` the browser tests opened.
+CI runs these on Python 3.10 to 3.14 and Node 22. The site is published only when every job has passed, and what goes live is the same `_site/` the browser tests opened. The browser tests are split into three parts that run at the same time (`npm run test:browser -- --shard=1/3` runs the first one).
 
 ## In a browser
 
@@ -30,7 +30,7 @@ npx playwright install chromium     # or set BROWSER_PATH to a Chromium you alre
 
 A test has 30 seconds, and a machine in CI can be half as fast as yours. Keep a test under 10 seconds here: split a long one, or give it a limit that grows with the content, as `limitFor()` in `pages.spec.mjs` does.
 
-`npm run test:browser -- builder` runs one file, and `-- --ui` shows each step. When a test fails in CI, the run keeps a `browser-report` with a recording of what the page did.
+`npm run test:browser -- builder` runs one file, and `-- --ui` shows each step. When a test fails in CI, the run keeps a `browser-report` for that part, with a recording of what the page did.
 
 ## Deck wording
 

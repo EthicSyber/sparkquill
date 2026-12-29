@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.91.1] - 2026-12-29
+
+### Changed
+
+- CI builds the site once and then checks that build in four jobs at the same time: the browser tests in three parts, and the page speed. They were one job with a limit of 20 minutes, and the browser tests grow with every lesson. Every test still runs, and the site is still published only when every job has passed.
+
+### Fixed
+
+- Removing the offline copy could start its download again, when an open page asked for the state of the copy at that moment. Now it stays removed.
+
 ## [2.91.0] - 2026-12-29
 
 ### Added
@@ -3290,7 +3300,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.1...HEAD
+[2.91.1]: https://github.com/EthicSyber/sparkquill/compare/v2.91.0...v2.91.1
 [2.91.0]: https://github.com/EthicSyber/sparkquill/compare/v2.90.0...v2.91.0
 [2.90.0]: https://github.com/EthicSyber/sparkquill/compare/v2.89.0...v2.90.0
 [2.89.0]: https://github.com/EthicSyber/sparkquill/compare/v2.88.0...v2.89.0

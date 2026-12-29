@@ -67,6 +67,7 @@ function changeState(change) {
 let job = null;
 let progress = null;
 let stopped = false;
+let clearing = Promise.resolve(); // the removal of the files
 let lastAnnounced = 0;
 const downloads = new Set(); // what can be stopped
 
@@ -185,6 +186,7 @@ function update() {
   job ??= (async () => {
     stopped = false;
     try {
+      await clearing.catch(() => {}); // a file that stayed is known by its content, so it does no harm
       await changeState({ tried: Date.now(), problem: null });
       let want;
       do {
@@ -203,14 +205,23 @@ function update() {
   return job;
 }
 
+/**
+ * Pages can ask for something at any moment of this. So "nothing is wanted" is written first and never deleted
+ * (it also keeps the installed app from saving it all again), and a new download waits until the old files are gone.
+ */
 async function removeCopy() {
-  stopped = true;
-  for (const download of downloads) download.abort();
-  await job;
-  copy = null;
-  const store = await openCache();
-  for (const request of await store.keys()) await store.delete(request);
-  await changeState({ want: null }); // stays, so the installed app doesn't save it all again
+  await changeState({ want: null });
+  while (job) {
+    stopped = true;
+    for (const download of downloads) download.abort();
+    await job;
+  }
+  clearing = (async () => {
+    copy = null;
+    const store = await openCache();
+    for (const request of await store.keys()) if (request.url !== STATE) await store.delete(request);
+  })();
+  await clearing;
   await announce();
 }
 

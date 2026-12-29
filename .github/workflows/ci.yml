@@ -48,40 +48,74 @@ jobs:
       - run: npm run lint
       - run: npm test
 
+  # The site is built once. The jobs below open this very build, and the deploy publishes it.
   site:
-    name: site in a browser
+    name: build the site
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - run: pip install -e .
+      - run: sparkquill build --out _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # The browser tests grow with every lesson, so they are split into parts that run at the same time.
+  browser:
+    name: site in a browser (${{ matrix.part }} of 3)
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - run: pip install -e .
-      - run: sparkquill build --out _site
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+      - run: mkdir _site && tar -xf artifact.tar -C _site
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
-      - run: npm run test:lighthouse
+      - run: npm run test:browser -- --shard=${{ matrix.part }}/3
       - name: Keep the report when a test fails
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: browser-report
+          name: browser-report-${{ matrix.part }}
           path: playwright-report/
           retention-days: 7
-      - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+  lighthouse:
+    name: page speed
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          path: _site
+          node-version: 22
+          cache: npm
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+      - run: mkdir _site && tar -xf artifact.tar -C _site
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:lighthouse
 
   deploy:
     name: publish the site
-    needs: [python, web, site]
+    needs: [python, web, site, browser, lighthouse]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
