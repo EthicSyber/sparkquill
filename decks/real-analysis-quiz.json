@@ -3337,6 +3337,1670 @@
       "answer": "A",
       "category": "RA31: Dust",
       "explanation": "$`\\frac{1}{3} + \\frac{2}{9} + \\frac{4}{27} + \\dots = 1`$"
+    },
+    {
+      "id": "ra32-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the definition of $`\\lim_{x \\to a} f(x)`$ say $`0 < |x - a|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that $`x`$ stays above $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "The place $`a`$ itself shouldn't count"
+        },
+        {
+          "id": "C",
+          "text": "So that $`\\delta`$ can be 0"
+        },
+        {
+          "id": "D",
+          "text": "So that the function has a value at $`a`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA32: A limit at a place",
+      "explanation": "The function may have another value there, or none."
+    },
+    {
+      "id": "ra32-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the $`\\delta`$ in the definition of a limit measure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How far the value may be away from the limit"
+        },
+        {
+          "id": "B",
+          "text": "How steep the function is"
+        },
+        {
+          "id": "C",
+          "text": "How large the limit is"
+        },
+        {
+          "id": "D",
+          "text": "How close $`x`$ has to be to $`a`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA32: A limit at a place",
+      "explanation": "The band for the values is $`\\varepsilon`$."
+    },
+    {
+      "id": "ra32-q3",
+      "type": "multiple-choice",
+      "prompt": "The limits from both sides are 2 and 2, and the value there is 7. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "There's none"
+        },
+        {
+          "id": "C",
+          "text": "$`4.5`$"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "D",
+      "category": "RA32: A limit at a place",
+      "explanation": "The value at the place doesn't count."
+    },
+    {
+      "id": "ra32-q4",
+      "type": "multiple-choice",
+      "prompt": "One $`\\delta`$ works on the left, another one on the right. Which one do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The larger one"
+        },
+        {
+          "id": "B",
+          "text": "Their sum"
+        },
+        {
+          "id": "C",
+          "text": "Their average"
+        },
+        {
+          "id": "D",
+          "text": "The smaller one"
+        }
+      ],
+      "answer": "D",
+      "category": "RA32: A limit at a place",
+      "explanation": "It has to work on both sides."
+    },
+    {
+      "id": "ra33-q1",
+      "type": "multiple-choice",
+      "prompt": "In which order are the things chosen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\delta`$, then $`\\varepsilon`$, then $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\varepsilon`$, then $`\\delta`$, then $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$, then $`\\varepsilon`$, then $`\\delta`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\varepsilon`$, then $`x`$, then $`\\delta`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA33: Epsilon and delta",
+      "explanation": "Your $`\\delta`$ may depend on $`\\varepsilon`$, but not on $`x`$."
+    },
+    {
+      "id": "ra33-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you show that $`L`$ is **not** the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One $`\\varepsilon`$ for which no $`\\delta`$ works"
+        },
+        {
+          "id": "B",
+          "text": "One $`\\delta`$ that doesn't work"
+        },
+        {
+          "id": "C",
+          "text": "One place $`x`$ in the strip where $`f(x) \\ne L`$"
+        },
+        {
+          "id": "D",
+          "text": "A $`\\delta`$ for each $`\\varepsilon`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA33: Epsilon and delta",
+      "explanation": "The skeptic has to win a single round, against every strip."
+    },
+    {
+      "id": "ra33-q3",
+      "type": "multiple-choice",
+      "prompt": "You checked that $`\\varepsilon = 0.001`$ works. What have you proven?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That $`L`$ is the limit"
+        },
+        {
+          "id": "B",
+          "text": "That $`f`$ is continuous"
+        },
+        {
+          "id": "C",
+          "text": "Nothing about smaller ones"
+        },
+        {
+          "id": "D",
+          "text": "That each $`\\varepsilon`$ works"
+        }
+      ],
+      "answer": "C",
+      "category": "RA33: Epsilon and delta",
+      "explanation": "The proof needs a $`\\delta`$ for every $`\\varepsilon`$."
+    },
+    {
+      "id": "ra33-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the search for a $`\\delta`$ usually start with?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With a drawing of the strip around the place"
+        },
+        {
+          "id": "B",
+          "text": "With $`\\delta = 1`$"
+        },
+        {
+          "id": "C",
+          "text": "With the wish $`|f(x) - L| < \\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "With the value at $`a + \\delta`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA33: Epsilon and delta",
+      "explanation": "You go backwards from the wish. The proof then goes forwards."
+    },
+    {
+      "id": "ra34-q1",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`\\delta = \\frac{\\varepsilon}{|x + 3|}`$ allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It could be negative"
+        },
+        {
+          "id": "B",
+          "text": "It's too large"
+        },
+        {
+          "id": "C",
+          "text": "It doesn't get small"
+        },
+        {
+          "id": "D",
+          "text": "$`\\delta`$ may not depend on $`x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA34: Find the delta",
+      "explanation": "First comes $`\\delta`$, and then every $`x`$ in the strip is tried."
+    },
+    {
+      "id": "ra34-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do you first decide to stay at most 1 away from $`a`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because $`\\varepsilon`$ is always below 1"
+        },
+        {
+          "id": "B",
+          "text": "Because 1 is always the largest $`\\delta`$ that works"
+        },
+        {
+          "id": "C",
+          "text": "So that $`x`$ is a whole number"
+        },
+        {
+          "id": "D",
+          "text": "Then the other factor stays below a number"
+        }
+      ],
+      "answer": "D",
+      "category": "RA34: Find the delta",
+      "explanation": "Without a fixed distance, the factor could be as large as it likes."
+    },
+    {
+      "id": "ra34-q3",
+      "type": "multiple-choice",
+      "prompt": "Your other factor stays below 12. Which $`\\delta`$ do you take?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12\\varepsilon`$"
+        },
+        {
+          "id": "B",
+          "text": "The larger one of 1 and $`\\frac{\\varepsilon}{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "The smaller one of 1 and $`\\frac{\\varepsilon}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\varepsilon - 12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA34: Find the delta",
+      "explanation": "Both conditions have to hold."
+    },
+    {
+      "id": "ra34-q4",
+      "type": "multiple-choice",
+      "prompt": "What happens to the $`\\delta`$ for $`\\frac{1}{x}`$ if $`a`$ gets closer to 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stays the same"
+        },
+        {
+          "id": "B",
+          "text": "It can get larger"
+        },
+        {
+          "id": "C",
+          "text": "It has to get smaller and smaller"
+        },
+        {
+          "id": "D",
+          "text": "It only depends on $`\\varepsilon`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA34: Find the delta",
+      "explanation": "The function gets steeper there."
+    },
+    {
+      "id": "ra35-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ is continuous at $`a`$. What does that mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ has a value at $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "There's a tangent to the graph of $`f`$ at $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$ has a limit at $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "The limit at $`a`$ is the value $`f(a)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA35: No gap here",
+      "explanation": "There has to be a limit and a value, and both are the same."
+    },
+    {
+      "id": "ra35-q2",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ is continuous at 3, and $`f(3) = 0.01`$. What's sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`f`$ is positive at every place where it has a value"
+        },
+        {
+          "id": "B",
+          "text": "$`f`$ rises at 3"
+        },
+        {
+          "id": "C",
+          "text": "$`f`$ is positive in a strip around 3"
+        },
+        {
+          "id": "D",
+          "text": "$`f`$ is above 0.01 near 3"
+        }
+      ],
+      "answer": "C",
+      "category": "RA35: No gap here",
+      "explanation": "Take half of the value as $`\\varepsilon`$."
+    },
+    {
+      "id": "ra35-q3",
+      "type": "multiple-choice",
+      "prompt": "How many values can close a hole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly one"
+        },
+        {
+          "id": "B",
+          "text": "None"
+        },
+        {
+          "id": "C",
+          "text": "Two, one for each side"
+        },
+        {
+          "id": "D",
+          "text": "As many as you like"
+        }
+      ],
+      "answer": "A",
+      "category": "RA35: No gap here",
+      "explanation": "There's only one limit."
+    },
+    {
+      "id": "ra35-q4",
+      "type": "multiple-choice",
+      "prompt": "Is $`\\frac{1}{x}`$ continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, because of the pole at 0"
+        },
+        {
+          "id": "B",
+          "text": "Only for $`x > 0`$"
+        },
+        {
+          "id": "C",
+          "text": "Only on closed intervals"
+        },
+        {
+          "id": "D",
+          "text": "Yes, wherever it has a value"
+        }
+      ],
+      "answer": "D",
+      "category": "RA35: No gap here",
+      "explanation": "At 0, it has no value, so the question doesn't come up."
+    },
+    {
+      "id": "ra36-q1",
+      "type": "multiple-choice",
+      "prompt": "What's enough to show that $`f`$ has **no** limit at $`a`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two sequences whose values go to different numbers"
+        },
+        {
+          "id": "B",
+          "text": "One sequence to $`a`$ whose values go to some number"
+        },
+        {
+          "id": "C",
+          "text": "A place where $`f`$ has no value"
+        },
+        {
+          "id": "D",
+          "text": "A sequence that never reaches $`a`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA36: Sequences decide",
+      "explanation": "If there were a limit, all sequences would agree."
+    },
+    {
+      "id": "ra36-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you need to show **with sequences** that $`f`$ has the limit $`L`$ at $`a`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That one sequence to $`a`$ does it"
+        },
+        {
+          "id": "B",
+          "text": "That every sequence to $`a`$ has values that go to $`L`$"
+        },
+        {
+          "id": "C",
+          "text": "That two sequences agree"
+        },
+        {
+          "id": "D",
+          "text": "That the values of the sequence $`a + \\frac{1}{n}`$ go to $`L`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA36: Sequences decide",
+      "explanation": "A single one can be lucky."
+    },
+    {
+      "id": "ra36-q3",
+      "type": "multiple-choice",
+      "prompt": "When may you write $`\\lim f(x_n) = f(\\lim x_n)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "If $`f`$ has a value there"
+        },
+        {
+          "id": "C",
+          "text": "If $`f`$ is continuous at the limit of $`x_n`$"
+        },
+        {
+          "id": "D",
+          "text": "If $`x_n`$ rises"
+        }
+      ],
+      "answer": "C",
+      "category": "RA36: Sequences decide",
+      "explanation": "That's what continuous means in the language of sequences."
+    },
+    {
+      "id": "ra36-q4",
+      "type": "multiple-choice",
+      "prompt": "How does the proof build a bad sequence, if $`L`$ isn't the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes the places $`a + n`$"
+        },
+        {
+          "id": "B",
+          "text": "It cuts an interval in half again and again"
+        },
+        {
+          "id": "C",
+          "text": "It takes the places with the largest values of $`f`$"
+        },
+        {
+          "id": "D",
+          "text": "It takes one bad place from each strip $`\\frac{1}{n}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA36: Sequences decide",
+      "explanation": "The places go to $`a`$, but the values stay away from $`L`$."
+    },
+    {
+      "id": "ra37-q1",
+      "type": "multiple-choice",
+      "prompt": "Why are all polynomials continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have no zeros below"
+        },
+        {
+          "id": "B",
+          "text": "Their derivative is a polynomial of a lower degree again"
+        },
+        {
+          "id": "C",
+          "text": "They're bounded"
+        },
+        {
+          "id": "D",
+          "text": "They're made of constants and $`x`$ by adding and multiplying"
+        }
+      ],
+      "answer": "D",
+      "category": "RA37: Build new ones",
+      "explanation": "Sums and products of continuous functions are continuous."
+    },
+    {
+      "id": "ra37-q2",
+      "type": "multiple-choice",
+      "prompt": "In a chain $`f(g(x))`$, what does the strip for $`f`$ become?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The band for $`g`$"
+        },
+        {
+          "id": "B",
+          "text": "The strip for $`g`$"
+        },
+        {
+          "id": "C",
+          "text": "The $`\\delta`$ for the chain"
+        },
+        {
+          "id": "D",
+          "text": "The value of $`g`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA37: Build new ones",
+      "explanation": "It's passed on like in a relay race."
+    },
+    {
+      "id": "ra37-q3",
+      "type": "multiple-choice",
+      "prompt": "Where can $`\\frac{f}{g}`$ have a gap, if $`f`$ and $`g`$ are continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only where $`f`$ is 0"
+        },
+        {
+          "id": "B",
+          "text": "Only where $`g`$ is 0"
+        },
+        {
+          "id": "C",
+          "text": "Everywhere"
+        },
+        {
+          "id": "D",
+          "text": "Only where both are 0"
+        }
+      ],
+      "answer": "B",
+      "category": "RA37: Build new ones",
+      "explanation": "There, it has no value."
+    },
+    {
+      "id": "ra37-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f + g`$ is continuous. What do you know about $`f`$ and $`g`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing"
+        },
+        {
+          "id": "B",
+          "text": "Both are continuous"
+        },
+        {
+          "id": "C",
+          "text": "At least one is continuous"
+        },
+        {
+          "id": "D",
+          "text": "Both have a gap at the same place, or none"
+        }
+      ],
+      "answer": "A",
+      "category": "RA37: Build new ones",
+      "explanation": "With $`g = 5 - f`$, the sum is 5, whatever $`f`$ does."
+    },
+    {
+      "id": "ra38-q1",
+      "type": "multiple-choice",
+      "prompt": "Which kind of gap can be closed with one new value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A jump"
+        },
+        {
+          "id": "B",
+          "text": "A pole"
+        },
+        {
+          "id": "C",
+          "text": "A hole"
+        },
+        {
+          "id": "D",
+          "text": "A wild gap"
+        }
+      ],
+      "answer": "C",
+      "category": "RA38: Kinds of gaps",
+      "explanation": "Only there, both sides have the same limit."
+    },
+    {
+      "id": "ra38-q2",
+      "type": "multiple-choice",
+      "prompt": "Which gaps can a rising function have inside its interval?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only holes"
+        },
+        {
+          "id": "B",
+          "text": "Only jumps"
+        },
+        {
+          "id": "C",
+          "text": "Jumps and poles"
+        },
+        {
+          "id": "D",
+          "text": "None at all"
+        }
+      ],
+      "answer": "B",
+      "category": "RA38: Kinds of gaps",
+      "explanation": "From both sides, there's a limit: a supremum and an infimum."
+    },
+    {
+      "id": "ra38-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can a rising function have only countably many jumps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each jump has the same size"
+        },
+        {
+          "id": "B",
+          "text": "Between two jumps, there's always an interval"
+        },
+        {
+          "id": "C",
+          "text": "The jumps form a sequence that goes to 0"
+        },
+        {
+          "id": "D",
+          "text": "Each jump gets its own fraction"
+        }
+      ],
+      "answer": "D",
+      "category": "RA38: Kinds of gaps",
+      "explanation": "The empty spaces at the jumps don't overlap."
+    },
+    {
+      "id": "ra38-q4",
+      "type": "multiple-choice",
+      "prompt": "What's special about $`x\\sin(\\frac{1}{x})`$ at 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a pole"
+        },
+        {
+          "id": "B",
+          "text": "It swings endlessly often, but has the limit 0"
+        },
+        {
+          "id": "C",
+          "text": "It swings between $`-1`$ and 1 and has no limit"
+        },
+        {
+          "id": "D",
+          "text": "It jumps"
+        }
+      ],
+      "answer": "B",
+      "category": "RA38: Kinds of gaps",
+      "explanation": "It's trapped between $`-|x|`$ and $`|x|`$."
+    },
+    {
+      "id": "ra39-q1",
+      "type": "multiple-choice",
+      "prompt": "Where is Dirichlet's function continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nowhere"
+        },
+        {
+          "id": "B",
+          "text": "At the fractions"
+        },
+        {
+          "id": "C",
+          "text": "At 0 only"
+        },
+        {
+          "id": "D",
+          "text": "At the irrational numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "RA39: Strange functions",
+      "explanation": "Every strip has both kinds of numbers in it."
+    },
+    {
+      "id": "ra39-q2",
+      "type": "multiple-choice",
+      "prompt": "Where is Thomae's function continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nowhere"
+        },
+        {
+          "id": "B",
+          "text": "At the fractions"
+        },
+        {
+          "id": "C",
+          "text": "At 0 only"
+        },
+        {
+          "id": "D",
+          "text": "At the irrational numbers"
+        }
+      ],
+      "answer": "D",
+      "category": "RA39: Strange functions",
+      "explanation": "High points need small bottoms, and those are rare."
+    },
+    {
+      "id": "ra39-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is Thomae's function tiny near $`\\sqrt{2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are no fractions close by"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt{2}`$ is small"
+        },
+        {
+          "id": "C",
+          "text": "All the fractions close by are below it"
+        },
+        {
+          "id": "D",
+          "text": "Fractions close by have large bottoms"
+        }
+      ],
+      "answer": "D",
+      "category": "RA39: Strange functions",
+      "explanation": "In a small strip, all fractions with small bottoms are gone."
+    },
+    {
+      "id": "ra39-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = x`$ at the fractions, and 0 elsewhere. Where is it continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nowhere"
+        },
+        {
+          "id": "B",
+          "text": "At the fractions"
+        },
+        {
+          "id": "C",
+          "text": "At 0 only"
+        },
+        {
+          "id": "D",
+          "text": "Everywhere but at 0"
+        }
+      ],
+      "answer": "C",
+      "category": "RA39: Strange functions",
+      "explanation": "$`|f(x)| \\le |x|`$"
+    },
+    {
+      "id": "ra40-q1",
+      "type": "multiple-choice",
+      "prompt": "A set isn't open. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the points outside of it have room around them"
+        },
+        {
+          "id": "B",
+          "text": "It's bounded"
+        },
+        {
+          "id": "C",
+          "text": "It has no points"
+        },
+        {
+          "id": "D",
+          "text": "One of its points has no room around it"
+        }
+      ],
+      "answer": "D",
+      "category": "RA40: Open and closed",
+      "explanation": "Many sets are neither open nor closed."
+    },
+    {
+      "id": "ra40-q2",
+      "type": "multiple-choice",
+      "prompt": "What can't happen in a closed set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A sequence in it has no limit"
+        },
+        {
+          "id": "B",
+          "text": "It goes on forever"
+        },
+        {
+          "id": "C",
+          "text": "It has only one point"
+        },
+        {
+          "id": "D",
+          "text": "A sequence in it has a limit outside"
+        }
+      ],
+      "answer": "D",
+      "category": "RA40: Open and closed",
+      "explanation": "Limits can't leave a closed set."
+    },
+    {
+      "id": "ra40-q3",
+      "type": "multiple-choice",
+      "prompt": "What do endlessly many open sets have in common?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always an open set"
+        },
+        {
+          "id": "B",
+          "text": "It can be open or not"
+        },
+        {
+          "id": "C",
+          "text": "Always a closed set"
+        },
+        {
+          "id": "D",
+          "text": "Always nothing"
+        }
+      ],
+      "answer": "B",
+      "category": "RA40: Open and closed",
+      "explanation": "All the intervals $`(-\\frac{1}{n}, \\frac{1}{n})`$ only have 0 in common."
+    },
+    {
+      "id": "ra40-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ is continuous everywhere. What kind of set is $`\\{x : f(x) > 0\\}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Closed"
+        },
+        {
+          "id": "B",
+          "text": "Open"
+        },
+        {
+          "id": "C",
+          "text": "Compact"
+        },
+        {
+          "id": "D",
+          "text": "An interval"
+        }
+      ],
+      "answer": "B",
+      "category": "RA40: Open and closed",
+      "explanation": "$`(0, \\infty)`$ is open, and continuity carries that back."
+    },
+    {
+      "id": "ra41-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the theorem of Heine and Borel say about $`[a, b]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can be covered by finitely many points, if they're dense"
+        },
+        {
+          "id": "B",
+          "text": "It has only finitely many points"
+        },
+        {
+          "id": "C",
+          "text": "Every sequence in it has a limit"
+        },
+        {
+          "id": "D",
+          "text": "From any open cover, finitely many pieces are enough"
+        }
+      ],
+      "answer": "D",
+      "category": "RA41: Finitely many are enough",
+      "explanation": "Somebody else chooses the cover, and you cut it down."
+    },
+    {
+      "id": "ra41-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does it fail for $`(0, 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pieces $`(\\frac{1}{n}, 1)`$ cover it, but no finitely many do"
+        },
+        {
+          "id": "B",
+          "text": "$`(0, 1)`$ has endlessly many points"
+        },
+        {
+          "id": "C",
+          "text": "It can only be covered by endlessly many closed intervals"
+        },
+        {
+          "id": "D",
+          "text": "It isn't bounded"
+        }
+      ],
+      "answer": "A",
+      "category": "RA41: Finitely many are enough",
+      "explanation": "Near 0, something always stays bare."
+    },
+    {
+      "id": "ra41-q3",
+      "type": "multiple-choice",
+      "prompt": "Which sets of real numbers are compact?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The open and bounded ones"
+        },
+        {
+          "id": "B",
+          "text": "The countable ones"
+        },
+        {
+          "id": "C",
+          "text": "All intervals"
+        },
+        {
+          "id": "D",
+          "text": "The closed and bounded ones"
+        }
+      ],
+      "answer": "D",
+      "category": "RA41: Finitely many are enough",
+      "explanation": "You need both properties."
+    },
+    {
+      "id": "ra41-q4",
+      "type": "multiple-choice",
+      "prompt": "Why can't short intervals of the total length $`\\frac{1}{2}`$ cover $`[0, 1]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Finitely many would be enough, and those are too short in a row"
+        },
+        {
+          "id": "B",
+          "text": "There are only countably many of them, and that's never enough"
+        },
+        {
+          "id": "C",
+          "text": "They'd have to be closed"
+        },
+        {
+          "id": "D",
+          "text": "They'd miss all fractions"
+        }
+      ],
+      "answer": "A",
+      "category": "RA41: Finitely many are enough",
+      "explanation": "Heine and Borel turn the endless list into a finite one."
+    },
+    {
+      "id": "ra42-q1",
+      "type": "multiple-choice",
+      "prompt": "Which two things does the proof of the intermediate value theorem need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A slope and a tangent"
+        },
+        {
+          "id": "B",
+          "text": "A formula and a computer"
+        },
+        {
+          "id": "C",
+          "text": "Numbers without holes, and continuity"
+        },
+        {
+          "id": "D",
+          "text": "An open interval and a pole"
+        }
+      ],
+      "answer": "C",
+      "category": "RA42: Nothing is skipped",
+      "explanation": "One gives you the place, and the other one says that the value is right."
+    },
+    {
+      "id": "ra42-q2",
+      "type": "multiple-choice",
+      "prompt": "$`x^2 - 2`$ changes its sign between 1 and 2. Why does it have no zero among the fractions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It isn't continuous there"
+        },
+        {
+          "id": "B",
+          "text": "It has a jump at 1.5"
+        },
+        {
+          "id": "C",
+          "text": "It's never negative"
+        },
+        {
+          "id": "D",
+          "text": "There's a hole at $`\\sqrt{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA42: Nothing is skipped",
+      "explanation": "Without completeness, the theorem is false."
+    },
+    {
+      "id": "ra42-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f(0) = 3`$ and $`f(1) = 5`$, and $`f`$ is continuous. What does the theorem say about zeros?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's none"
+        },
+        {
+          "id": "B",
+          "text": "There's exactly one"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "There are two"
+        }
+      ],
+      "answer": "C",
+      "category": "RA42: Nothing is skipped",
+      "explanation": "Both ends are on the same side of 0."
+    },
+    {
+      "id": "ra42-q4",
+      "type": "multiple-choice",
+      "prompt": "A function never skips a height between two values. Is it continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always"
+        },
+        {
+          "id": "B",
+          "text": "Not always"
+        },
+        {
+          "id": "C",
+          "text": "Only if it has a zero"
+        },
+        {
+          "id": "D",
+          "text": "Never"
+        }
+      ],
+      "answer": "B",
+      "category": "RA42: Nothing is skipped",
+      "explanation": "$`\\sin(\\frac{1}{x})`$, with 0 at 0, is an example."
+    },
+    {
+      "id": "ra43-q1",
+      "type": "multiple-choice",
+      "prompt": "When does a continuous function surely have a largest value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On every interval"
+        },
+        {
+          "id": "B",
+          "text": "On every bounded set"
+        },
+        {
+          "id": "C",
+          "text": "On a closed, bounded interval"
+        },
+        {
+          "id": "D",
+          "text": "If it's bounded"
+        }
+      ],
+      "answer": "C",
+      "category": "RA43: Highest and lowest",
+      "explanation": "On other sets, the supremum may not be reached."
+    },
+    {
+      "id": "ra43-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the proof find the highest place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes places whose values go to the supremum, and a part that settles down"
+        },
+        {
+          "id": "B",
+          "text": "It looks for all places with the slope 0, and compares the values there"
+        },
+        {
+          "id": "C",
+          "text": "It cuts the interval in half and keeps the higher half"
+        },
+        {
+          "id": "D",
+          "text": "It compares both ends"
+        }
+      ],
+      "answer": "A",
+      "category": "RA43: Highest and lowest",
+      "explanation": "Compactness gives the part, and continuity finishes the job."
+    },
+    {
+      "id": "ra43-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f(x) = x`$ on $`(0, 1)`$. What's true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a largest value, and that's the number 1"
+        },
+        {
+          "id": "B",
+          "text": "It isn't bounded"
+        },
+        {
+          "id": "C",
+          "text": "It has a supremum, but no largest value"
+        },
+        {
+          "id": "D",
+          "text": "It isn't continuous"
+        }
+      ],
+      "answer": "C",
+      "category": "RA43: Highest and lowest",
+      "explanation": "1 is never reached."
+    },
+    {
+      "id": "ra43-q4",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ is continuous on $`[a, b]`$ and never 0. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's always positive"
+        },
+        {
+          "id": "B",
+          "text": "It has no lowest value"
+        },
+        {
+          "id": "C",
+          "text": "It comes as close to 0 as you like, but never reaches it"
+        },
+        {
+          "id": "D",
+          "text": "It stays away from 0 by some fixed distance"
+        }
+      ],
+      "answer": "D",
+      "category": "RA43: Highest and lowest",
+      "explanation": "$`|f|`$ has a lowest value, and that isn't 0."
+    },
+    {
+      "id": "ra44-q1",
+      "type": "multiple-choice",
+      "prompt": "What's different in **uniformly** continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\varepsilon`$ is chosen after $`\\delta`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\delta`$ is chosen before the place is known"
+        },
+        {
+          "id": "C",
+          "text": "The function has to have a slope at every place"
+        },
+        {
+          "id": "D",
+          "text": "$`\\delta`$ and $`\\varepsilon`$ are the same"
+        }
+      ],
+      "answer": "B",
+      "category": "RA44: One delta for all",
+      "explanation": "One strip width has to work everywhere."
+    },
+    {
+      "id": "ra44-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`x^2`$ uniformly continuous on all real numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has a gap somewhere far out on the right"
+        },
+        {
+          "id": "B",
+          "text": "It isn't bounded"
+        },
+        {
+          "id": "C",
+          "text": "Far out, it's too steep for any fixed strip"
+        },
+        {
+          "id": "D",
+          "text": "It's not one-to-one"
+        }
+      ],
+      "answer": "C",
+      "category": "RA44: One delta for all",
+      "explanation": "$`x`$ itself isn't bounded either, but it's uniformly continuous."
+    },
+    {
+      "id": "ra44-q3",
+      "type": "multiple-choice",
+      "prompt": "Which functions are uniformly continuous on $`[a, b]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only those with a slope"
+        },
+        {
+          "id": "B",
+          "text": "Only straight lines"
+        },
+        {
+          "id": "C",
+          "text": "All continuous ones"
+        },
+        {
+          "id": "D",
+          "text": "Only rising ones"
+        }
+      ],
+      "answer": "C",
+      "category": "RA44: One delta for all",
+      "explanation": "That's Heine's theorem."
+    },
+    {
+      "id": "ra44-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you beat somebody who claims that one $`\\delta`$ works everywhere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One place where the function goes up without any bound"
+        },
+        {
+          "id": "B",
+          "text": "Two places closer than $`\\delta`$ with values far apart"
+        },
+        {
+          "id": "C",
+          "text": "A place without a slope"
+        },
+        {
+          "id": "D",
+          "text": "A smaller $`\\delta`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA44: One delta for all",
+      "explanation": "For $`x^2`$, look far out."
+    },
+    {
+      "id": "ra45-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a Lipschitz function with the number $`L`$ never have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A corner"
+        },
+        {
+          "id": "B",
+          "text": "A value above $`L`$"
+        },
+        {
+          "id": "C",
+          "text": "Two points with a line steeper than $`L`$"
+        },
+        {
+          "id": "D",
+          "text": "A slope of 0"
+        }
+      ],
+      "answer": "C",
+      "category": "RA45: A limit on steepness",
+      "explanation": "Corners are fine, upright parts aren't."
+    },
+    {
+      "id": "ra45-q2",
+      "type": "multiple-choice",
+      "prompt": "Which $`\\delta`$ works for a Lipschitz function?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`L \\cdot \\varepsilon`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\varepsilon^L`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{\\varepsilon}{L}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\varepsilon - L`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA45: A limit on steepness",
+      "explanation": "It works at every place."
+    },
+    {
+      "id": "ra45-q3",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`\\sqrt{x}`$ a Lipschitz function on $`[0, 1]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Near 0, it gets as steep as you like"
+        },
+        {
+          "id": "B",
+          "text": "It has a gap at 0, where the root begins"
+        },
+        {
+          "id": "C",
+          "text": "It isn't bounded"
+        },
+        {
+          "id": "D",
+          "text": "It has a corner at 1"
+        }
+      ],
+      "answer": "A",
+      "category": "RA45: A limit on steepness",
+      "explanation": "The line from 0 to $`x`$ has the slope $`\\frac{1}{\\sqrt{x}}`$."
+    },
+    {
+      "id": "ra45-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Uniformly continuous functions are Lipschitz"
+        },
+        {
+          "id": "B",
+          "text": "Lipschitz functions are uniformly continuous"
+        },
+        {
+          "id": "C",
+          "text": "Continuous functions are Lipschitz"
+        },
+        {
+          "id": "D",
+          "text": "Lipschitz functions have a slope at every place"
+        }
+      ],
+      "answer": "B",
+      "category": "RA45: A limit on steepness",
+      "explanation": "$`\\sqrt{x}`$ and $`|x|`$ rule out the others."
+    },
+    {
+      "id": "ra46-q1",
+      "type": "multiple-choice",
+      "prompt": "When is a rising function on an interval continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always"
+        },
+        {
+          "id": "B",
+          "text": "If it has no zeros"
+        },
+        {
+          "id": "C",
+          "text": "If its values form an interval, too"
+        },
+        {
+          "id": "D",
+          "text": "If its values are fractions"
+        }
+      ],
+      "answer": "C",
+      "category": "RA46: The way back has no gap",
+      "explanation": "It can only jump, and a jump leaves out heights."
+    },
+    {
+      "id": "ra46-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is $`\\sqrt[7]{x}`$ continuous?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a polynomial"
+        },
+        {
+          "id": "B",
+          "text": "It's bounded"
+        },
+        {
+          "id": "C",
+          "text": "It's the way back of the strictly rising, continuous $`x^7`$"
+        },
+        {
+          "id": "D",
+          "text": "Its slope is never 0"
+        }
+      ],
+      "answer": "C",
+      "category": "RA46: The way back has no gap",
+      "explanation": "One theorem does all the roots at once."
+    },
+    {
+      "id": "ra46-q3",
+      "type": "multiple-choice",
+      "prompt": "What's true about the devil's staircase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It jumps at each step"
+        },
+        {
+          "id": "B",
+          "text": "It climbs at the same speed everywhere, like a ramp"
+        },
+        {
+          "id": "C",
+          "text": "It's flat everywhere"
+        },
+        {
+          "id": "D",
+          "text": "It's continuous, and flat nearly everywhere"
+        }
+      ],
+      "answer": "D",
+      "category": "RA46: The way back has no gap",
+      "explanation": "It climbs from 0 to 1 on a set of length zero."
+    },
+    {
+      "id": "ra46-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does the staircase climb?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the middle thirds"
+        },
+        {
+          "id": "B",
+          "text": "At the fractions"
+        },
+        {
+          "id": "C",
+          "text": "Between $`\\frac{1}{3}`$ and $`\\frac{2}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "Only on the Cantor set"
+        }
+      ],
+      "answer": "D",
+      "category": "RA46: The way back has no gap",
+      "explanation": "On every piece that was taken out, it's flat."
+    },
+    {
+      "id": "ra47-q1",
+      "type": "multiple-choice",
+      "prompt": "Which function does the proof of the fixed point theorem look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`g(x) + x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`g(x) - x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{g(x)}{x}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`g(g(x))`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA47: A point that stays",
+      "explanation": "It's at least 0 at the left end, and at most 0 at the right end."
+    },
+    {
+      "id": "ra47-q2",
+      "type": "multiple-choice",
+      "prompt": "Which condition does $`g(x) = x + 1`$ break?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It isn't continuous at every place of an interval"
+        },
+        {
+          "id": "B",
+          "text": "It isn't rising"
+        },
+        {
+          "id": "C",
+          "text": "It has two fixed points"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't send any bounded interval into itself"
+        }
+      ],
+      "answer": "D",
+      "category": "RA47: A point that stays",
+      "explanation": "So it's no contradiction that it has no fixed point."
+    },
+    {
+      "id": "ra47-q3",
+      "type": "multiple-choice",
+      "prompt": "The theorem promises a fixed point. Does $`x_{n + 1} = g(x_n)`$ find it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always"
+        },
+        {
+          "id": "B",
+          "text": "Only if you start at 0"
+        },
+        {
+          "id": "C",
+          "text": "Never"
+        },
+        {
+          "id": "D",
+          "text": "Not always"
+        }
+      ],
+      "answer": "D",
+      "category": "RA47: A point that stays",
+      "explanation": "For $`1 - x`$, the sequence can jump back and forth forever."
+    },
+    {
+      "id": "ra47-q4",
+      "type": "multiple-choice",
+      "prompt": "Which idea is behind most theorems about $`[a, b]`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every continuous function on it is a polynomial"
+        },
+        {
+          "id": "B",
+          "text": "It has a middle"
+        },
+        {
+          "id": "C",
+          "text": "A sequence in it has a part that goes to a point of it"
+        },
+        {
+          "id": "D",
+          "text": "All the points in it can be written down in one endless list"
+        }
+      ],
+      "answer": "C",
+      "category": "RA47: A point that stays",
+      "explanation": "That's compactness."
     }
   ]
 }

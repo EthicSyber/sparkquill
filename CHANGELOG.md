@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.94.0] - 2026-12-29
+
+### Added
+
+- **Real analysis, unit 3: continuity.** 16 lessons, RA32 to RA47: a limit at a place, epsilon and delta, find the delta, no gap here, sequences decide, build new ones, kinds of gaps, strange functions, open and closed, finitely many are enough, nothing is skipped, highest and lowest, one delta for all, a limit on steepness, the way back has no gap, and a point that stays. Every theorem comes with its proof.
+- **Continuity**, a deck of 64 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless continuity**: 42 kinds of questions with new numbers on every run, on the site and with `sparkquill generate continuity`.
+- **11 math tools for continuity**: `delta` finds the largest delta for an epsilon, `kindofgap` names a gap, `glue` makes two pieces meet, `openclosed` looks at the edges of a set, `subcover` finds the few intervals that are enough, `thomae` and `stairs` work out two strange functions, `lipschitz` and `onedelta` find numbers that work everywhere, `farapart` shows where one delta isn't enough, and `staysin` finds fixed points.
+
+### Fixed
+
+- `solve` says "Turn both sides upside down" for an equation such as 1/x = 5, and no longer "Take the 1th root".
+
 ## [2.93.0] - 2026-12-29
 
 ### Added
@@ -3341,7 +3354,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.93.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.94.0...HEAD
+[2.94.0]: https://github.com/EthicSyber/sparkquill/compare/v2.93.0...v2.94.0
 [2.93.0]: https://github.com/EthicSyber/sparkquill/compare/v2.92.0...v2.93.0
 [2.92.0]: https://github.com/EthicSyber/sparkquill/compare/v2.91.3...v2.92.0
 [2.91.3]: https://github.com/EthicSyber/sparkquill/compare/v2.91.2...v2.91.3

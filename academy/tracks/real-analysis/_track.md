@@ -4,7 +4,7 @@ summary: "Why calculus works: numbers without holes, limits, continuity and proo
 project: every rule of calculus, proven from one single property of the numbers
 school: Mathematics
 order: 112
-decks: [limits-of-sequences, infinite-sums]
+decks: [limits-of-sequences, infinite-sums, continuity]
 quiz: real-analysis-quiz
 tags: [real-analysis]
 ---
@@ -29,7 +29,9 @@ The [math tools](/math) help you to try things out. `supremum` and `infimum` fin
 
 For sums, `telescope` finds what cancels, `condense` looks only at the doubles, and `rootratio` prepares the two tests. `restafter` and `enoughterms` tell you what's still missing. `greedy` and `reorder` change the order of a sum, and `seriesproduct` multiplies two of them. `blanket`, `offthelist`, `cantor` and `dust` play with small sets.
 
-After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences) and [infinite sums](/decks/generate:infinite-sums) have new questions on every run. In the decks [Limits of sequences](/decks/limits-of-sequences) and [Infinite sums](/decks/infinite-sums), you type your answers.
+For continuity, `delta` answers an epsilon, `kindofgap` names a gap, and `glue` closes one between two pieces. `openclosed` and `subcover` look at sets. `lipschitz` and `onedelta` find numbers that work at every place, and `farapart` shows where that's impossible. `thomae` and `stairs` are two strange functions, and `staysin` finds fixed points.
+
+After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences), [infinite sums](/decks/generate:infinite-sums) and [continuity](/decks/generate:continuity) have new questions on every run. In the decks [Limits of sequences](/decks/limits-of-sequences), [Infinite sums](/decks/infinite-sums) and [Continuity](/decks/continuity), you type your answers.
 
 ## The path
 
@@ -74,3 +76,24 @@ After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:
 | RA29 | All fractions together have the length 0 |
 | RA30 | Every list of real numbers misses one |
 | RA31 | A set can have no length and still be uncountable |
+
+### Unit 3: Continuity
+
+| Lesson | The new idea |
+|---|---|
+| RA32 | A limit is a strip that keeps the graph in a band |
+| RA33 | First epsilon, then delta, and every x comes last |
+| RA34 | Stay close first, then the other factor can't run away |
+| RA35 | Continuous means that the limit is the value |
+| RA36 | A function has a limit if every sequence agrees |
+| RA37 | Sums, products and chains of continuous functions have no gaps |
+| RA38 | A function that only climbs can only jump |
+| RA39 | A function can know which numbers are fractions |
+| RA40 | Limits can't leave a closed set |
+| RA41 | Any cover of a closed, bounded interval can be cut down to finitely many pieces |
+| RA42 | Without gaps and without holes, no height is skipped |
+| RA43 | On a closed, bounded interval, the highest point is reached |
+| RA44 | One delta for all places comes for free on a closed, bounded interval |
+| RA45 | A limit on the steepness gives the simplest delta of all |
+| RA46 | The inverse of a climb without gaps has no gaps |
+| RA47 | A map of an interval into itself leaves a point where it is |

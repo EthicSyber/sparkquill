@@ -32,6 +32,7 @@ from . import distributions as di
 from . import endless as en
 from . import fields as fi
 from . import flows as fl
+from . import gaps as gg
 from . import guesses as gu
 from . import hypotheses as hy
 from . import insides as gi
@@ -3222,6 +3223,23 @@ def _bound(side: int):
     return tool
 
 
+def t_open_closed(v):
+    if isinstance(v, SetOf):
+        return Answer(*gg.open_closed(al.Solutions("x", exact=[_expr(x) for x in v.items]), False))
+    if not isinstance(v, Rel) and not (isinstance(v, tuple) and _is_compound(v)):
+        raise MathDomainError("This needs an inequality in one letter, such as x^2 < 2.")
+    found = t_solve(v).value
+    if not isinstance(found, al.Solutions):
+        raise MathDomainError("This needs an inequality in one letter, such as x^2 < 2.")
+    return Answer(*gg.open_closed(found))
+
+
+def _open_spans(v) -> list:
+    if not isinstance(v, list) or not all(isinstance(p, list) and len(p) == 2 for p in v):
+        raise MathDomainError("This needs a list of intervals with two ends each.", hint="An example: subcover([[-1, 1], [0, 2]], 0, 1).")
+    return [(_expr(a), _expr(b)) for a, b in v]
+
+
 def _ring_tool(work: Callable, read: Callable):
     """A tool for rings. Its value comes as a text that is read as math, a list of texts, or a set."""
     def tool(*given):
@@ -3963,6 +3981,17 @@ TOOLS = (
     _t(16, "dust(steps)", "What is left after some steps of taking out the middle thirds.", "dust(5)", lambda k: Answer(*tt.dust(_int(k))), 1),
     _t(16, "offthelist(numbers)", "A number that isn't on your list.", "offthelist([0.31, 1/3, 0.777])", lambda v: Answer(*tt.off_the_list([_expr(x) for x in v] if isinstance(v, list) else [])), 1),
     _t(16, "blanket(length, count)", "Short intervals that cover the fractions between 0 and 1.", "blanket(1/10, 8)", lambda h, k: Answer(*tt.blanket(_expr(h), _int(k))), 2),
+    _t(16, "delta(function, place, error)", "The largest delta for an epsilon at one place.", "delta(x^2, 3, 1/10)", lambda e, a, h: Answer(*gg.delta(_expr(e), _expr(a), _expr(h))), 3),
+    _t(16, "kindofgap(function, place)", "Whether a function has a gap at a place, and which kind.", "kindofgap(abs(x)/x, 0)", lambda e, a: Answer(*gg.kind_of_gap(_expr(e), _expr(a))), 2),
+    _t(16, "glue(left, right, place)", "The number that makes two pieces of a function meet.", "glue(x^2 + c, 3x, 2)", lambda f, g, a: Answer(*gg.glue(_expr(f), _expr(g), _expr(a))), 3),
+    _t(16, "openclosed(set)", "Whether a set of numbers is open, closed, bounded or compact.", "openclosed(x^2 <= 2)", t_open_closed, 1),
+    _t(16, "subcover(intervals, from, to)", "A few of the open intervals that already cover everything between two ends.", "subcover([[-1, 1/2], [0, 1/3], [1/4, 2]], 0, 1)", lambda v, a, b: Answer(*gg.sub_cover(_open_spans(v), _expr(a), _expr(b))), 3),
+    _t(16, "thomae(x, error)", "Thomae's function: 1/q at a fraction p/q, and 0 elsewhere. With an error, it finds the delta.", "thomae(sqrt(2), 1/10)", lambda x, h=None: Answer(*gg.thomae(_expr(x), None if h is None else _expr(h))), 1, 2),
+    _t(16, "stairs(x)", "The height of the devil's staircase, which climbs only on the Cantor set.", "stairs(1/4)", lambda x: Answer(*gg.stairs(_expr(x))), 1),
+    _t(16, "lipschitz(function, from, to)", "How many times their distance two values can be apart at most.", "lipschitz(x^2, 0, 3)", lambda e, a, b: Answer(*gg.lipschitz(_expr(e), _expr(a), _expr(b))), 3),
+    _t(16, "onedelta(function, from, to, error)", "One delta that works at all places between two ends.", "onedelta(x^2, 0, 3, 1/10)", lambda e, a, b, h: Answer(*gg.one_delta(_expr(e), _expr(a), _expr(b), _expr(h))), 4),
+    _t(16, "farapart(function, error, delta)", "Two places close together with values that are far apart.", "farapart(x^2, 1, 1/100)", lambda e, h, d: Answer(*gg.far_apart(_expr(e), _expr(h), _expr(d))), 3),
+    _t(16, "staysin(function, from, to)", "Whether a function sends an interval into itself, and which points stay.", "staysin(cos(x), 0, 1)", lambda g, a, b: Answer(*gg.stays_in(_expr(g), _expr(a), _expr(b))), 3),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),

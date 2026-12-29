@@ -22824,6 +22824,513 @@ function smsCantor(rng) {
   };
 }
 
+const GAP_WORDS = { hole: 'a hole', jump: 'a jump', pole: 'a pole', wild: 'a wild gap' };
+const GAP_WHYS = {
+  hole: 'Both sides have the same limit. With that number as its value, the gap is closed.',
+  jump: 'Both sides have a limit, but not the same one.',
+  pole: 'The values grow without end near 0.',
+  wild: "The values swing up and down endlessly often, and the swings don't get smaller.",
+};
+const SET_WORDS = { open: 'open', closed: 'closed', neither: 'neither of them', both: 'open and closed' };
+const GAPS_AT_0 = {
+  hole: ['\\frac{\\sin(x)}{x}', '\\frac{x^2}{x}', 'x\\sin(\\frac{1}{x})', '\\frac{x^2 + 3x}{x}', 'x^2\\cos(\\frac{1}{x})', '\\frac{x^3 - x}{x}'],
+  jump: ['\\frac{|x|}{x}', '\\frac{x + |x|}{x}', '\\frac{3|x|}{x}', 'x + \\frac{|x|}{x}', '\\frac{x}{|x|}', '\\frac{x^2 - |x|}{x}'],
+  pole: ['\\frac{1}{x}', '\\frac{1}{x^2}', '\\frac{\\cos(x)}{x}', '\\frac{x + 1}{x}', '\\frac{1}{|x|}', '\\frac{5}{x^3}'],
+  wild: ['\\sin(\\frac{1}{x})', '\\cos(\\frac{1}{x})', '\\sin(\\frac{1}{x^2})', '2\\cos(\\frac{3}{x})', '1 + \\sin(\\frac{2}{x})', 'x + \\cos(\\frac{1}{x})'],
+};
+const SETS_OPEN = ['(0, 1)', '\\{x : x \\ne 2\\}', '\\{x : x^2 > 4\\}', '(-\\infty, 3)', '(0, 1) \\cup (2, 5)', '\\{x : x^2 < 7\\}'];
+const SETS_CLOSED = ['[0, 1]', '\\{1, 2, 3\\}', '\\{x : x^2 \\ge 4\\}', '(-\\infty, 3]', '[0, 1] \\cup [2, 5]', '\\{x : x^3 = x\\}'];
+const SETS_NEITHER = ['[0, 1)', '(2, 7]', '[0, 1] \\cup (2, 5)', '\\{x : 0 < x \\le 3\\}', '(0, 1) \\cup \\{4\\}', '\\{x : 1 \\le x^2 < 9\\}'];
+const SETS_COMPACT = ['[2, 7]', '\\{1, 2, 3\\}', '[0, 1] \\cup [4, 5]', '\\{x : x^2 \\le 5\\}', '\\{x : x^3 = x\\}', '\\{x : 1 \\le x^2 \\le 9\\}'];
+const SETS_LOOSE = ['(0, 1)', '[0, 1)', '\\{x : x \\ge 0\\}', '\\{x : x^2 \\ge 4\\}', '(-\\infty, 3]', '\\{x : x^2 < 7\\}', '\\{x : 0 < x \\le 3\\}'];
+const ZERO_SURE = ['x^3 + x - 1', '\\cos(x) - x', 'x^5 - \\frac{1}{2}', '2^x - \\frac{3}{2}', 'x^2 + 3x - 2', '\\sqrt{x} - \\frac{1}{3}'];
+const ZERO_NOT = ['\\frac{1}{2x - 1}', 'x^2 + 1', '(2x - 1)^2', 'x^2 - x', '\\cos(x)', '2^x', '\\frac{1}{3x - 1}'];
+const ONE_FITS_ALL = [
+  '5x - 2 \\text{ on } (-\\infty, \\infty)',
+  '\\sin(x) \\text{ on } (-\\infty, \\infty)',
+  'x^2 \\text{ on } [0, 100]',
+  '\\sqrt{x} \\text{ on } [0, 1]',
+  '\\frac{1}{x} \\text{ on } [1, 2]',
+  'x^3 \\text{ on } [-5, 5]',
+];
+const ONE_IS_NOT_ENOUGH = [
+  'x^2 \\text{ on } (-\\infty, \\infty)',
+  '\\frac{1}{x} \\text{ on } (0, 1)',
+  '\\sin(\\frac{1}{x}) \\text{ on } (0, 1)',
+  'x^3 \\text{ on } [0, \\infty)',
+  '2^x \\text{ on } [0, \\infty)',
+  '\\frac{1}{x^2} \\text{ on } (0, 5]',
+];
+const DELTA = '\\delta';
+const epsIs = (e) => f(`${EPSILON} = ${frac(1, e)}`);
+const DELTA_F = f(DELTA);
+const EPS_F = f(EPSILON);
+const bothSides = (l) => f(`|f(x) - f(y)| ${LE} ${l}|x - y|`);
+
+function conLineDelta(rng) {
+  const [size, b, e] = [rng.int(2, 12), rng.int(-9, 9), rng.pick([2, 5, 10, 100])];
+  const m = rng.int(0, 1) === 1 ? -size : size;
+  const near = [
+    [1, e],
+    [size, e],
+    [1, size],
+    [1, size + e],
+  ];
+  const ask = `${f(`f(x) = ${poly([m, b])}`)} and ${epsIs(e)}. What's the largest ${DELTA_F} that works?`;
+  return partIs(
+    ask,
+    1,
+    size * e,
+    near,
+    `The distance of two values is ${f(String(size))} times the distance of their places, so divide ${EPS_F} by ${f(String(size))}.`,
+  );
+}
+
+function conLineReach(rng) {
+  const [m, b, d] = [rng.int(2, 12), rng.int(-9, 9), rng.int(2, 20)];
+  const near = [
+    [1, m * d],
+    [1, d],
+    [m, 1],
+    [d, m],
+  ];
+  const ask = `${f(`f(x) = ${poly([m, b])}`)}. You stay within a distance of ${f(frac(1, d))} of a place. How far can the value be from the value there at most?`;
+  return partIs(ask, m, d, near, `It's ${f(String(m))} times ${f(frac(1, d))}.`);
+}
+
+function conFactor(rng) {
+  const [a, b] = [rng.int(1, 12), rng.int(0, 12)];
+  const ask = `You stay less than 1 away from ${f(`a = ${a}`)}. What's the smallest number that ${f(`|${poly([1, b])}|`)} always stays below?`;
+  return restIs(ask, a + b + 1, [a + b, a + b + 2, b + 1, 2 * a + b], `There, ${f('x')} is below ${f(String(a + 1))}.`);
+}
+
+function conSquareDelta(rng) {
+  const [a, e] = [rng.int(1, 12), rng.pick([2, 5, 10, 100])];
+  const m = 2 * a + 1;
+  const near = [
+    [1, 2 * a * e],
+    [1, m],
+    [1, e],
+    [m, e],
+  ];
+  const ask = `${f('f(x) = x^2')} at ${f(`a = ${a}`)}. You stay less than 1 away from ${f('a')}, so ${f(`|x + ${a}| < ${m}`)}. Which ${DELTA_F} do you get for ${epsIs(e)} with the recipe?`;
+  return partIs(ask, 1, m * e, near, `It's ${EPS_F} divided by ${f(String(m))}, and that's below 1.`);
+}
+
+function conRootDelta(rng) {
+  const [k, e] = [rng.int(1, 9), rng.pick([2, 3, 4, 5, 10])];
+  const near = [
+    [2 * k * e + 1, e * e],
+    [1, e * e],
+    [2 * k, e],
+    [1, 2 * k * e],
+  ];
+  const ask = `${f('f(x) = \\sqrt{x}')} at ${f(`a = ${k * k}`)}, and ${epsIs(e)}. What's the largest ${DELTA_F} that works?`;
+  const why = `To the left, the root may go down to ${f(frac(k * e - 1, e))}, so ${f('x')} down to ${f(frac((k * e - 1) ** 2, e * e))}. To the right, there's more room.`;
+  return partIs(ask, 2 * k * e - 1, e * e, near, why);
+}
+
+function conOverDelta(rng) {
+  const k = rng.int(2, 15);
+  const near = [
+    [1, k * (k - 1)],
+    [1, k + 1],
+    [1, k * k],
+    [1, k],
+  ];
+  const ask = `${f(`f(x) = ${tall(1, 'x')}`)} at ${f(`a = ${frac(1, k)}`)}, and ${f(`${EPSILON} = 1`)}. What's the largest ${DELTA_F} that works?`;
+  const why = `The value is ${f(String(k))}. It reaches ${f(String(k + 1))} at ${f(frac(1, k + 1))}, and that's closer than the place on the right.`;
+  return partIs(ask, 1, k * (k + 1), near, why);
+}
+
+function conBothSides(rng) {
+  const [p, q] = [rng.int(2, 30), rng.int(31, 60)];
+  const [left, right] = rng.int(0, 1) === 1 ? [p, q] : [q, p];
+  const near = [
+    [1, p],
+    [1, p + q],
+    [p + q, p * q],
+    [1, q - p],
+  ];
+  const [one, other] = [left, right].map((n) => f(`${DELTA} = ${frac(1, n)}`));
+  const ask = `On the left of ${f('a')}, ${one} works, and on the right ${other}. What's the largest one that surely works on both sides?`;
+  return partIs(ask, 1, q, near, 'Take the smaller one. A narrower strip is always fine.');
+}
+
+function conHole(rng) {
+  const [first, b] = [rng.int(-9, 9), rng.int(-9, 9)];
+  const a = first || 10;
+  const ask = `What's the limit of ${f(tall(poly([1, b - a, -a * b]), poly([1, -a])))} at ${f(String(a))}?`;
+  return numIs(ask, a + b, [b - a, 0, a - b, b, 2 * a], `Above, there's a factor ${f(poly([1, -a]))}. Without it, ${f(poly([1, b]))} is left.`);
+}
+
+function conOneSide(rng) {
+  const [m, b, isRight] = [rng.int(1, 9), rng.int(-9, 9), rng.int(0, 1) === 1];
+  const out = isRight ? b + m : b - m;
+  const formula = `${tall(`${m === 1 ? '' : m}|x|`, 'x')}${b ? ` ${nextTerm(b)}` : ''}`;
+  const ask = `What does ${f(formula)} go to at 0, if you come from the ${isRight ? 'right' : 'left'}?`;
+  return numIs(ask, out, [2 * b - out, b, m, -m, 0], `On this side, the fraction is always ${f(String(isRight ? m : -m))}.`);
+}
+
+function conJumpSize(rng) {
+  const [k, m] = [rng.int(1, 9), rng.int(1, 9)];
+  const ask = `How far does ${f(tall(`${poly([k, 0])} + ${m === 1 ? '' : m}|x|`, 'x'))} jump at 0?`;
+  return restIs(ask, 2 * m, [m, k + m, abs(k - m), 2 * k, k], `On the left it's ${f(String(k - m))}, and on the right ${f(String(k + m))}.`);
+}
+
+function conGlue(rng) {
+  const a = rng.int(-6, 6);
+  const k = rng.int(-9, 9) || 10;
+  const end = k * a || 0;
+  const ask = `${f('f(x) = x^2 + c')} for ${f(`x ${LE} ${a}`)}, and ${f(`f(x) = ${poly([k, 0])}`)} for ${f(`x > ${a}`)}. For which ${f('c')} is there no gap?`;
+  return numIs(ask, end - a * a, [a * a - end, end, end + a * a, k - a * a, a * a], `The pieces end at ${f(`${a * a} + c`)} and ${f(String(end))}.`);
+}
+
+function conGlueFactor(rng) {
+  const a = rng.int(2, 9);
+  const b = rng.int(-9, 9) || 10;
+  const near = [
+    [a * a + b, a],
+    [a * a - b, 1],
+    [a, 1],
+    [b, a],
+  ];
+  const ask = `${f(`f(x) = cx ${nextTerm(b)}`)} for ${f(`x ${LE} ${a}`)}, and ${f('f(x) = x^2')} for ${f(`x > ${a}`)}. For which ${f('c')} is there no gap?`;
+  return partIs(ask, a * a - b, a, near, `At ${f(`x = ${a}`)}, both pieces have to have the height ${f(String(a * a))}. Solve for ${f('c')}.`);
+}
+
+const GAP_KINDS = Object.keys(GAPS_AT_0);
+
+function conKind(rng) {
+  const kind = rng.pick(GAP_KINDS);
+  return {
+    prompt: `Which kind of gap does ${f(rng.pick(GAPS_AT_0[kind]))} have at 0?`,
+    right: GAP_WORDS[kind],
+    wrong: GAP_KINDS.filter((k) => k !== kind).map((k) => GAP_WORDS[k]),
+    why: GAP_WHYS[kind],
+  };
+}
+
+function conWhichGap(rng) {
+  const kind = rng.pick(GAP_KINDS);
+  const right = f(rng.pick(GAPS_AT_0[kind]));
+  const wrong = GAP_KINDS.filter((k) => k !== kind).map((k) => f(rng.pick(GAPS_AT_0[k])));
+  return { prompt: `Which of these functions has ${GAP_WORDS[kind]} at 0?`, right, wrong, why: GAP_WHYS[kind] };
+}
+
+function conInside(rng) {
+  const [a, b, c] = [rng.int(1, 9), rng.int(-9, 9), rng.int(1, 9)];
+  const ask = `${f(`f(x) = ${poly([1, 0, b])}`)} and ${f(`x_n = ${tall(`${poly([a, 0], 'n')} + ${c}`, 'n')}`)}. What does ${f('f(x_n)')} go to?`;
+  return numIs(
+    ask,
+    a * a + b,
+    [a + b, (a + c) ** 2 + b, a * a, 2 * a + b],
+    `${f(`x_n ${TENDS} ${a}`)}, and ${f('f')} has no gap there. So it's ${f(`f(${a})`)}.`,
+  );
+}
+
+function conSwings(rng) {
+  const [k, up] = [rng.int(0, 3), rng.int(1, 9)];
+  const turn = ['', ' + \\frac{\\pi}{2}', ' + \\pi', ' + \\frac{3\\pi}{2}'][k];
+  const value = [0, up, 0, -up][k];
+  const ask = `${f(`f(x) = ${up === 1 ? '' : up}\\sin(\\frac{1}{x})`)} and ${f(`x_n = ${tall(1, `2\\pi n${turn}`)}`)}. What does ${f('f(x_n)')} go to?`;
+  return numIs(ask, value, [up, -up, 0, 2 * up], `All the values are ${f(String(value))}. Another sequence gives another number, so there's no limit at 0.`);
+}
+
+function conRecipe(rng) {
+  const k = rng.int(2, 15);
+  const c = k * (k - 1);
+  const why = `The limit goes inside the root, so ${f(`L^2 = L + ${c}`)}. The other solution is below 0.`;
+  return restIs(`${f(`x_{n + 1} = \\sqrt{x_n + ${c}}`)} goes to a number. Which one?`, k, [k - 1, c, k + 1, 2 * k], why);
+}
+
+function conSign(rng) {
+  const [v, a] = [rng.int(1, 40), rng.int(-9, 9)];
+  const near = [
+    [v, 1],
+    [0, 1],
+    [v, 4],
+    [3 * v, 2],
+  ];
+  const half = frac(v, 2);
+  const ask = `${f('f')} is continuous, and ${f(`f(${a}) = ${v}`)}. Around ${f(String(a))}, there's a strip in which ${f('f(x)')} stays above which number, if you take ${f(`${EPSILON} = ${half}`)}?`;
+  return partIs(ask, v, 2, near, f(`${v} - ${half}`));
+}
+
+function conThomae(rng) {
+  const [p, q] = shareOf(rng);
+  const k = rng.int(1, 6);
+  const near = [
+    [1, q * k],
+    [p, q],
+    [0, 1],
+    [1, p],
+  ];
+  const why = k > 1 ? `In lowest terms, it's ${f(frac(p, q))}, and the value` : "It's already in lowest terms. The value";
+  return partIs(`What's the value of Thomae's function at ${f(tall(p * k, q * k))}?`, 1, q, near, `${why} is one over the number below the line.`);
+}
+
+function conThomaeCount(rng) {
+  const n = rng.int(2, 9);
+  const between = range(2, n).map((q) => range(1, q - 1).filter((p) => gcd(p, q) === 1).length);
+  const count = 2 + sum(between);
+  const ask = `At how many places from 0 to 1, with both ends, is Thomae's function at least ${f(frac(1, n))}?`;
+  return restIs(ask, count, [count - 2, count - 1, n, (n * (n + 1)) / 2, 2 * n], `Count the fractions in lowest terms with a bottom up to ${n}, and 0 and 1.`);
+}
+
+function conThomaeDelta(rng) {
+  const n = rng.int(3, 40);
+  const m = n % 2 ? n : n - 1;
+  const near = [
+    [1, 2 * m + 2],
+    [1, m],
+    [1, 2],
+    [1, n * n],
+  ];
+  const ask = `How far is it from ${f(frac(1, 2))} to the closest other fraction with a bottom of at most ${n}?`;
+  return partIs(ask, 1, 2 * m, near, `It's ${f(frac((m - 1) / 2, m))}: the bottom has to be odd to come closest.`);
+}
+
+function conStairs(rng) {
+  const n = rng.int(2, 5);
+  const digits = range(1, n).map(() => 2 * rng.int(0, 1));
+  digits[n - 1] = 2;
+  const place = digits.join('');
+  const [height, size] = [parseInt(place.replaceAll('2', '1'), 2), parseInt(place, 3)];
+  const near = [
+    [size, 3 ** n],
+    [height, 3 ** n],
+    [2 ** n - height, 2 ** n],
+    [2 * height, 2 ** n],
+  ];
+  const ask = `In base three, a point of the Cantor set is ${f(`0.${place}`)}. How high is the devil's staircase there?`;
+  return partIs(ask, height, 2 ** n, near, `Turn each 2 into a 1, and read ${f(`0.${place.replaceAll('2', '1')}`)} in base two.`);
+}
+
+const SETS = { open: SETS_OPEN, closed: SETS_CLOSED, neither: SETS_NEITHER };
+const SET_WHYS = {
+  open: "Around each of its points, there's room in the set.",
+  closed: "Around each point outside, there's room outside. But an edge point is in the set, so it isn't open.",
+  neither: 'One edge point is in the set, and another one is missing.',
+};
+
+function conSetKind(rng) {
+  const kind = rng.pick(Object.keys(SETS));
+  const right = SET_WORDS[kind];
+  return {
+    prompt: `Is ${f(rng.pick(SETS[kind]))} open or closed?`,
+    right,
+    wrong: Object.values(SET_WORDS).filter((w) => w !== right),
+    why: SET_WHYS[kind],
+  };
+}
+
+function conRoom(rng) {
+  const [a, w, q] = [rng.int(-9, 9), rng.int(1, 4), rng.int(3, 9)];
+  const p = rng.int(1, w * q - 1);
+  const room = Math.min(p, w * q - p);
+  const near = [
+    [w * q - room, q],
+    [w, 2],
+    [w, 1],
+    [1, q],
+    [room, 2 * q],
+  ];
+  const ask = `${f(`x = ${frac(a * q + p, q)}`)} is in the open interval ${f(`(${a}, ${a + w})`)}. What's the largest ${f('r')} so that ${f('(x - r, x + r)')} stays in it?`;
+  return partIs(ask, room, q, near, "It's the distance to the closer end.");
+}
+
+const oneOf = (prompt, good, bad, why) => (rng) => {
+  const right = f(rng.pick(good));
+  return { prompt, right, wrong: rng.shuffled(bad).slice(0, 3).map(f), why };
+};
+const conCompact = oneOf(
+  'Which of these sets is compact?',
+  SETS_COMPACT,
+  SETS_LOOSE,
+  'It has to be closed and bounded. Each of the others misses an edge point or goes on forever.',
+);
+
+function conPieces(rng) {
+  const [p, q, w] = [rng.int(1, 5), rng.int(2, 12), rng.int(1, 5)];
+  const least = Math.floor((w * q) / p) + 1;
+  const more = (w * q) % p === 0 ? ` With ${f(String(least - 1))}, the length would be exactly ${f(String(w))}, and that isn't enough.` : '';
+  const ask = `How many open intervals of the length ${f(frac(p, q))} do you need at least to cover ${f(`[0, ${w}]`)}?`;
+  return restIs(ask, least, [least - 1, least + 1, 2 * least, w * q], `Together, they have to be longer than ${f(String(w))}, because they overlap.${more}`);
+}
+
+function conHalving(rng) {
+  const [a, k] = [rng.int(1, 6), rng.int(0, 1)];
+  const n = a * a + rng.int(1, 2 * a);
+  const low = 4 * a + [3, 2, 1, 0].find((step) => (4 * a + step) ** 2 <= 16 * n);
+  const near = [
+    [low + 1 - k, 4],
+    [2 * a + 1, 2],
+    [a, 1],
+    [a + 1, 1],
+    [low + 2, 4],
+  ];
+  const ask = `You look for a zero of ${f(poly([1, 0, -n]))} in ${f(`[${a}, ${a + 1}]`)} and cut the interval in half twice. What's the ${k ? 'right' : 'left'} end after that?`;
+  return partIs(ask, low + k, 4, near, `Keep the half where the sign changes. After two cuts, it's ${f(`[${frac(low, 4)}, ${frac(low + 1, 4)}]`)}.`);
+}
+
+function conCuts(rng) {
+  const [w, n] = [rng.int(1, 9), rng.pick([10, 50, 100, 200, 500, 1000, 5000, 10000])];
+  const k = range(0, 40).find((c) => 2 ** c > w * n);
+  const ask = `An interval has the length ${f(String(w))}. How often do you have to cut it in half until it's shorter than ${f(frac(1, n))}?`;
+  return restIs(ask, k, [k - 1, k + 1, w * n, 2 * k], `You need ${f(`2^k > ${w * n}`)}.`);
+}
+
+function conHeights(rng) {
+  const [a, p, other] = [rng.int(1, 9), rng.int(-20, 20), rng.int(-20, 20)];
+  const q = other === p ? p + 7 : other;
+  const way = abs(p - q);
+  const ask = `${f('f')} is continuous on ${f(`[0, ${a}]`)} with ${f(`f(0) = ${p}`)} and ${f(`f(${a}) = ${q}`)}. How many whole numbers does it reach for sure?`;
+  return restIs(
+    ask,
+    way + 1,
+    [way, way - 1, a + 1, abs(p + q)],
+    `No height is skipped, so all from ${f(String(Math.min(p, q)))} to ${f(String(Math.max(p, q)))} are reached.`,
+  );
+}
+
+const conZero = oneOf(
+  `For which of these functions does the intermediate value theorem promise a zero in ${f('[0, 1]')}, with values below 0 at one end and above 0 at the other?`,
+  ZERO_SURE,
+  ZERO_NOT,
+  "The others have a gap in the interval, or the values at the ends don't have different signs.",
+);
+
+function conHighest(rng) {
+  const [k, b] = [rng.int(2, 12), rng.int(1, 9)];
+  const isIn = 2 * b >= k;
+  const [top, low] = isIn ? [k * k, 4] : [b * (k - b), 1];
+  const near = [
+    [b * (k - b), 1],
+    [k * k, 4],
+    [k, 2],
+    [b, 1],
+    [0, 1],
+  ];
+  const why = `The top of the parabola is at ${f(frac(k, 2))}. That's ${isIn ? 'in the interval' : 'outside, so the right end is the highest place'}.`;
+  return partIs(`What's the largest value of ${f(`x(${k} - x)`)} on ${f(`[0, ${b}]`)}?`, top, low, near, why);
+}
+
+function conSpread(rng) {
+  const [h, b] = [rng.int(1, 6), rng.int(1, 12)];
+  const end = b * b - 2 * h * b;
+  const [low, high] = [b >= h ? -h * h : end, Math.max(0, end)];
+  const ask = `The values of ${f(poly([1, -2 * h, 0]))} on ${f(`[0, ${b}]`)} are the interval ${f('[m, M]')}. How long is it?`;
+  return restIs(ask, high - low, [abs(end), h * h, high, high - low + 1, b], `The lowest value is ${f(String(low))}, and the highest is ${f(String(high))}.`);
+}
+
+function conSteepest(rng) {
+  const [b, c] = [rng.int(-9, 9), rng.int(1, 9)];
+  const right = Math.max(abs(b), abs(2 * c + b));
+  const ask = `What's the smallest ${f('L')} with ${bothSides('L')} for ${f(`f(x) = ${poly([1, b, 0])}`)} on ${f(`[0, ${c}]`)}?`;
+  return restIs(
+    ask,
+    right,
+    [c + b, 2 * c, abs(b), 2 * c + abs(b), c * c, right + 1],
+    `The slope goes from ${f(String(b))} to ${f(String(2 * c + b))}. Its largest size counts.`,
+  );
+}
+
+function conSteepestOver(rng) {
+  const [a, p] = [rng.int(1, 9), rng.int(1, 6)];
+  const q = p + rng.int(1, 6);
+  const near = [
+    [a, q * q],
+    [a, p],
+    [a, p * q],
+    [a, 1],
+  ];
+  const ask = `What's the smallest ${f('L')} with ${bothSides('L')} for ${f(`f(x) = ${tall(a, 'x')}`)} on ${f(`[${p}, ${q}]`)}?`;
+  return partIs(ask, a, p * p, near, `The size of the slope is ${f(tall(a, 'x^2'))}, and it's largest at the left end.`);
+}
+
+function conOneDelta(rng) {
+  const [c, e] = [rng.int(1, 12), rng.pick([2, 5, 10, 100])];
+  const near = [
+    [1, c * e],
+    [1, 2 * c],
+    [2 * c, e],
+    [1, e],
+  ];
+  const ask = `On ${f(`[0, ${c}]`)}, ${f(`|x^2 - y^2| ${LE} ${2 * c}|x - y|`)}. Which ${DELTA_F} do you get from that for ${epsIs(e)} at all places at once?`;
+  return partIs(ask, 1, 2 * c * e, near, `It's ${EPS_F} divided by ${f(String(2 * c))}.`);
+}
+
+function conFurthest(rng) {
+  const [a, w, v, m] = [rng.int(-9, 9), rng.int(1, 9), rng.int(-9, 9), rng.int(2, 9)];
+  const isUp = rng.int(0, 1) === 1;
+  const way = isUp ? 1 : -1;
+  const out = v + way * m * w;
+  const ask = `${f('f')} is a Lipschitz function with ${f(`L = ${m}`)}, and ${f(`f(${a}) = ${v}`)}. What's the ${isUp ? 'largest' : 'smallest'} value that ${f(`f(${a + w})`)} can have?`;
+  return numIs(
+    ask,
+    out,
+    [2 * v - out, v + way * m, m * w, v + w],
+    `The places are ${f(String(w))} apart, so the values are at most ${f(String(m * w))} apart.`,
+  );
+}
+
+const conUniform = oneOf(
+  'Which of these functions is uniformly continuous there?',
+  ONE_FITS_ALL,
+  ONE_IS_NOT_ENOUGH,
+  "The others get steeper and steeper towards an end that doesn't belong to the set, so no single strip is narrow enough.",
+);
+
+function conRootAll(rng) {
+  const e = rng.int(2, 30);
+  const near = [
+    [1, e],
+    [1, 2 * e],
+    [2, e],
+    [1, e * e * e],
+  ];
+  const ask = `${f(`|\\sqrt{x} - \\sqrt{y}| ${LE} \\sqrt{|x - y|}`)}. Which ${DELTA_F} do you get from that for ${epsIs(e)}?`;
+  return partIs(ask, 1, e * e, near, `From ${f(`\\sqrt{${DELTA}} = ${EPSILON}`)}, you get ${f(`${DELTA} = ${EPSILON}^2`)}.`);
+}
+
+function conWayBack(rng) {
+  const [a, k, b] = [rng.int(-5, 5), rng.int(1, 9), rng.int(-9, 9)];
+  const y = a ** 3 + k * a + b;
+  const ask = `${f(`f(x) = ${poly([1, 0, k, b])}`)} is strictly rising. What's ${f(`f^{-1}(${y})`)}?`;
+  return numIs(ask, a, [-a, a + 1, a - 1, b, k], `${f(`f(${a}) = ${y}`)}, and no other place has this value.`);
+}
+
+function conStayLine(rng) {
+  const [p, q] = shareOf(rng);
+  const b = rng.int(1, 12);
+  const isMinus = rng.int(0, 1) === 1;
+  const low = isMinus ? q + p : q - p;
+  const near = [
+    [b * q, 2 * q - low],
+    [b * p, q],
+    [b, 1],
+    [b * low, q],
+  ];
+  const ask = `What's the fixed point of ${f(`g(x) = ${isMinus ? '-' : ''}${frac(p, q)}x + ${b}`)}?`;
+  return partIs(ask, b * q, low, near, `Solve ${f('g(x) = x')}: ${f(`${frac(low, q)}x = ${b}`)}.`);
+}
+
+function conStaySquare(rng) {
+  const [a, w] = [rng.int(1, 8), rng.int(1, 6)];
+  const b = a + w;
+  const isSmall = rng.int(0, 1) === 1;
+  const ask = `${f(`g(x) = ${tall(`x^2 + ${a * b}`, a + b)}`)} has two fixed points. What's the ${isSmall ? 'smaller' : 'larger'} one?`;
+  const why = `${f('g(x) = x')} gives ${f(`${poly([1, -a - b, a * b])} = 0`)}, with the zeros ${f(String(a))} and ${f(String(b))}.`;
+  return restIs(ask, isSmall ? a : b, [isSmall ? b : a, a + b, a * b, w], why);
+}
+
+function conStayRoot(rng) {
+  const n = rng.int(2, 20);
+  const ask = `What's the positive fixed point of ${f(`g(x) = ${frac(1, 2)}${inBig(`x + ${tall(n * n, 'x')}`)}`)}?`;
+  return restIs(ask, n, [n * n, 2 * n, n + 1, 1], `${f('g(x) = x')} gives ${f(`x^2 = ${n * n}`)}.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -24839,6 +25346,48 @@ export const KINDS = Object.freeze({
   'sms-blanket': kind('infinite-sums', 'Digits and small sets', 'intermediate', smsBlanket),
   'sms-dust': kind('infinite-sums', 'Digits and small sets', 'intermediate', smsDust),
   'sms-cantor': kind('infinite-sums', 'Digits and small sets', 'advanced', smsCantor, false),
+  'con-line-delta': kind('continuity', 'Epsilon and delta', 'entry', conLineDelta),
+  'con-line-reach': kind('continuity', 'Epsilon and delta', 'entry', conLineReach),
+  'con-factor': kind('continuity', 'Epsilon and delta', 'entry', conFactor),
+  'con-square-delta': kind('continuity', 'Epsilon and delta', 'intermediate', conSquareDelta),
+  'con-root-delta': kind('continuity', 'Epsilon and delta', 'advanced', conRootDelta),
+  'con-over-delta': kind('continuity', 'Epsilon and delta', 'advanced', conOverDelta),
+  'con-both-sides': kind('continuity', 'Epsilon and delta', 'entry', conBothSides),
+  'con-hole': kind('continuity', 'Limits and gaps', 'entry', conHole),
+  'con-one-side': kind('continuity', 'Limits and gaps', 'entry', conOneSide),
+  'con-jump-size': kind('continuity', 'Limits and gaps', 'intermediate', conJumpSize),
+  'con-glue': kind('continuity', 'Limits and gaps', 'entry', conGlue),
+  'con-glue-factor': kind('continuity', 'Limits and gaps', 'intermediate', conGlueFactor),
+  'con-kind': kind('continuity', 'Limits and gaps', 'intermediate', conKind, false),
+  'con-which-gap': kind('continuity', 'Limits and gaps', 'intermediate', conWhichGap, false),
+  'con-inside': kind('continuity', 'Limits and gaps', 'entry', conInside),
+  'con-swings': kind('continuity', 'Limits and gaps', 'intermediate', conSwings),
+  'con-recipe': kind('continuity', 'Limits and gaps', 'intermediate', conRecipe),
+  'con-sign': kind('continuity', 'Limits and gaps', 'entry', conSign),
+  'con-thomae': kind('continuity', 'Strange functions', 'entry', conThomae),
+  'con-thomae-count': kind('continuity', 'Strange functions', 'intermediate', conThomaeCount),
+  'con-thomae-delta': kind('continuity', 'Strange functions', 'advanced', conThomaeDelta),
+  'con-stairs': kind('continuity', 'Strange functions', 'intermediate', conStairs),
+  'con-set-kind': kind('continuity', 'Sets and covers', 'entry', conSetKind, false),
+  'con-room': kind('continuity', 'Sets and covers', 'intermediate', conRoom),
+  'con-compact': kind('continuity', 'Sets and covers', 'intermediate', conCompact, false),
+  'con-pieces': kind('continuity', 'Sets and covers', 'intermediate', conPieces),
+  'con-halving': kind('continuity', 'Nothing is skipped', 'intermediate', conHalving),
+  'con-cuts': kind('continuity', 'Nothing is skipped', 'intermediate', conCuts),
+  'con-heights': kind('continuity', 'Nothing is skipped', 'entry', conHeights),
+  'con-zero': kind('continuity', 'Nothing is skipped', 'intermediate', conZero, false),
+  'con-highest': kind('continuity', 'Nothing is skipped', 'intermediate', conHighest),
+  'con-spread': kind('continuity', 'Nothing is skipped', 'intermediate', conSpread),
+  'con-steepest': kind('continuity', 'One delta for all', 'intermediate', conSteepest),
+  'con-steepest-over': kind('continuity', 'One delta for all', 'intermediate', conSteepestOver),
+  'con-one-delta': kind('continuity', 'One delta for all', 'intermediate', conOneDelta),
+  'con-furthest': kind('continuity', 'One delta for all', 'entry', conFurthest),
+  'con-uniform': kind('continuity', 'One delta for all', 'intermediate', conUniform, false),
+  'con-root-all': kind('continuity', 'One delta for all', 'intermediate', conRootAll),
+  'con-way-back': kind('continuity', 'Ways back and fixed points', 'intermediate', conWayBack),
+  'con-stay-line': kind('continuity', 'Ways back and fixed points', 'intermediate', conStayLine),
+  'con-stay-square': kind('continuity', 'Ways back and fixed points', 'intermediate', conStaySquare),
+  'con-stay-root': kind('continuity', 'Ways back and fixed points', 'intermediate', conStayRoot),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

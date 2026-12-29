@@ -1,0 +1,762 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "continuity",
+  "title": "Continuity",
+  "description": "Real analysis, unit 3: a delta for each epsilon, kinds of gaps, strange functions, open, closed and compact sets, values in between, one delta for all places, and points that stay. You type every answer.",
+  "tags": [
+    "real-analysis"
+  ],
+  "questions": [
+    {
+      "id": "cod-line",
+      "type": "command",
+      "prompt": "$`f(x) = 8x - 3`$ and $`\\varepsilon = \\frac{1}{10}`$. What's the largest $`\\delta`$ that works?",
+      "accept": [
+        "1/80"
+      ],
+      "match": "math",
+      "category": "Epsilon and delta",
+      "difficulty": "entry",
+      "explanation": "Divide $`\\varepsilon`$ by the slope."
+    },
+    {
+      "id": "cod-flat",
+      "type": "command",
+      "prompt": "$`f(x) = \\frac{x}{4}`$ and $`\\varepsilon = \\frac{1}{10}`$. What's the largest $`\\delta`$ that works?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Epsilon and delta",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{10} : \\frac{1}{4}`$"
+    },
+    {
+      "id": "cod-factor",
+      "type": "command",
+      "prompt": "You stay less than 1 away from 6. Which number does $`|x + 6|`$ always stay below? Give the smallest one.",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Epsilon and delta",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is below 7 there."
+    },
+    {
+      "id": "cod-square",
+      "type": "command",
+      "prompt": "$`f(x) = x^2`$ at $`a = 6`$. You stay less than 1 away from 6. Which $`\\delta`$ does the recipe give for $`\\varepsilon = \\frac{1}{10}`$?",
+      "accept": [
+        "1/130"
+      ],
+      "match": "math",
+      "category": "Epsilon and delta",
+      "difficulty": "intermediate",
+      "explanation": "$`|x^2 - 36| < 13|x - 6|`$"
+    },
+    {
+      "id": "cod-min",
+      "type": "command",
+      "prompt": "$`f(x) = x^2`$ at $`a = 6`$ and $`\\varepsilon = 26`$. You stay less than 1 away from 6. Which $`\\delta`$ does the recipe give?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Epsilon and delta",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{26}{13}`$ is 2, and that's above 1. Take the smaller one."
+    },
+    {
+      "id": "cod-root",
+      "type": "command",
+      "prompt": "$`f(x) = \\sqrt{x}`$ at $`a = 25`$ and $`\\varepsilon = 1`$. What's the largest $`\\delta`$ that works?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Epsilon and delta",
+      "difficulty": "advanced",
+      "explanation": "To the left, the root may go down to 4, so $`x`$ down to 16."
+    },
+    {
+      "id": "cod-over",
+      "type": "command",
+      "prompt": "$`f(x) = \\frac{1}{x}`$ at $`a = \\frac{1}{4}`$ and $`\\varepsilon = 1`$. What's the largest $`\\delta`$ that works?",
+      "accept": [
+        "1/20"
+      ],
+      "match": "math",
+      "category": "Epsilon and delta",
+      "difficulty": "advanced",
+      "explanation": "The value 5 is reached at $`\\frac{1}{5}`$."
+    },
+    {
+      "id": "cod-first",
+      "type": "command",
+      "prompt": "Who comes first in the definition of a limit, epsilon or delta?",
+      "accept": [
+        "epsilon",
+        "ε"
+      ],
+      "category": "Epsilon and delta",
+      "difficulty": "entry",
+      "explanation": "First comes the band, and then you look for the strip."
+    },
+    {
+      "id": "cod-smaller",
+      "type": "command",
+      "prompt": "A certain $`\\delta`$ works. Does every smaller positive number work, too? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Epsilon and delta",
+      "difficulty": "entry",
+      "explanation": "A narrower strip has fewer places in it."
+    },
+    {
+      "id": "cod-place",
+      "type": "command",
+      "prompt": "Does $`\\lim_{x \\to a} f(x)`$ depend on the value $`f(a)`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Epsilon and delta",
+      "difficulty": "intermediate",
+      "explanation": "The place itself is left out: $`0 < |x - a|`$."
+    },
+    {
+      "id": "cog-hole",
+      "type": "command",
+      "prompt": "What's the limit of $`\\frac{x^2 - 49}{x - 7}`$ at 7?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "entry",
+      "explanation": "Apart from 7, it's $`x + 7`$."
+    },
+    {
+      "id": "cog-side",
+      "type": "command",
+      "prompt": "What does $`\\frac{5|x|}{x}`$ go to at 0 from the left?",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "entry",
+      "explanation": "There, $`|x| = -x`$."
+    },
+    {
+      "id": "cog-jump",
+      "type": "command",
+      "prompt": "How far does $`\\frac{x + 3|x|}{x}`$ jump at 0?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "From $`-2`$ up to 4."
+    },
+    {
+      "id": "cog-glue",
+      "type": "command",
+      "prompt": "$`f(x) = x^2 + c`$ for $`x \\le 4`$, and $`f(x) = 5x`$ for $`x > 4`$. For which $`c`$ is there no gap?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "entry",
+      "explanation": "$`16 + c = 20`$"
+    },
+    {
+      "id": "cog-glue-factor",
+      "type": "command",
+      "prompt": "$`f(x) = cx - 1`$ for $`x \\le 2`$, and $`f(x) = x^3`$ for $`x > 2`$. For which $`c`$ is there no gap?",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "$`2c - 1 = 8`$"
+    },
+    {
+      "id": "cog-value",
+      "type": "command",
+      "prompt": "Which value closes the gap of $`\\frac{\\sin(3x)}{x}`$ at 0?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{\\sin(3x)}{3x}`$ goes to 1."
+    },
+    {
+      "id": "cog-kind-pole",
+      "type": "command",
+      "prompt": "Which kind of gap does $`\\frac{1}{x^2}`$ have at 0: hole, jump, pole or wild?",
+      "accept": [
+        "pole",
+        "a pole"
+      ],
+      "category": "Limits and gaps",
+      "difficulty": "entry",
+      "explanation": "The values grow without end."
+    },
+    {
+      "id": "cog-kind-wild",
+      "type": "command",
+      "prompt": "Which kind of gap does $`\\cos(\\frac{1}{x})`$ have at 0: hole, jump, pole or wild?",
+      "accept": [
+        "wild",
+        "a wild gap",
+        "wild gap"
+      ],
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "The values swing between $`-1`$ and 1 endlessly often."
+    },
+    {
+      "id": "cog-kind-hole",
+      "type": "command",
+      "prompt": "Which kind of gap does $`x\\cos(\\frac{1}{x})`$ have at 0: hole, jump, pole or wild?",
+      "accept": [
+        "hole",
+        "a hole"
+      ],
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "By squeezing, the limit is 0."
+    },
+    {
+      "id": "cog-inside",
+      "type": "command",
+      "prompt": "$`f(x) = x^3`$ and $`x_n = \\frac{2n + 1}{n}`$. What does $`f(x_n)`$ go to?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "entry",
+      "explanation": "$`x_n \\to 2`$, and $`f`$ has no gap there."
+    },
+    {
+      "id": "cog-swing",
+      "type": "command",
+      "prompt": "$`f(x) = \\sin(\\frac{1}{x})`$ and $`x_n = \\frac{1}{2\\pi n + \\frac{\\pi}{2}}`$. What does $`f(x_n)`$ go to?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "All the values are $`\\sin(\\frac{\\pi}{2})`$."
+    },
+    {
+      "id": "cog-recipe",
+      "type": "command",
+      "prompt": "$`x_{n + 1} = \\sqrt{x_n + 12}`$ goes to a number. Which one?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = L + 12`$, and $`L`$ isn't below 0."
+    },
+    {
+      "id": "cog-one-sequence",
+      "type": "command",
+      "prompt": "$`f(\\frac{1}{n}) \\to 3`$. Does $`f`$ have to have the limit 3 at 0? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Limits and gaps",
+      "difficulty": "intermediate",
+      "explanation": "Other sequences can say something else."
+    },
+    {
+      "id": "cog-rising",
+      "type": "command",
+      "prompt": "A rising function on an interval can only have one kind of gap inside it. Which one?",
+      "accept": [
+        "jump",
+        "jumps",
+        "a jump"
+      ],
+      "category": "Limits and gaps",
+      "difficulty": "advanced",
+      "explanation": "From both sides, there's a limit: a supremum and an infimum."
+    },
+    {
+      "id": "cos-thomae",
+      "type": "command",
+      "prompt": "What's the value of Thomae's function at $`\\frac{10}{16}`$?",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "category": "Strange functions",
+      "difficulty": "entry",
+      "explanation": "In lowest terms, it's $`\\frac{5}{8}`$."
+    },
+    {
+      "id": "cos-thomae-root",
+      "type": "command",
+      "prompt": "What's the value of Thomae's function at $`\\sqrt{3}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Strange functions",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{3}`$ isn't a fraction."
+    },
+    {
+      "id": "cos-count",
+      "type": "command",
+      "prompt": "At how many places from 0 to 1, with both ends, is Thomae's function at least $`\\frac{1}{5}`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Strange functions",
+      "difficulty": "intermediate",
+      "explanation": "0, 1, and the fractions with a bottom from 2 to 5: 1 + 2 + 2 + 4."
+    },
+    {
+      "id": "cos-dirichlet",
+      "type": "command",
+      "prompt": "Dirichlet's function is 1 at the fractions and 0 elsewhere. Is it continuous anywhere? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Strange functions",
+      "difficulty": "entry",
+      "explanation": "In each strip, there are both kinds of numbers."
+    },
+    {
+      "id": "cos-thomae-pi",
+      "type": "command",
+      "prompt": "Is Thomae's function continuous at $`\\pi`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Strange functions",
+      "difficulty": "intermediate",
+      "explanation": "$`\\pi`$ isn't a fraction, and high points are far away."
+    },
+    {
+      "id": "cos-stairs",
+      "type": "command",
+      "prompt": "How high is the devil's staircase at $`\\frac{2}{3}`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Strange functions",
+      "difficulty": "intermediate",
+      "explanation": "It's the end of the middle third, where it's flat."
+    },
+    {
+      "id": "cos-stairs-quarter",
+      "type": "command",
+      "prompt": "In base three, $`\\frac{1}{4} = 0.0202\\dots`$ How high is the devil's staircase there?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Strange functions",
+      "difficulty": "advanced",
+      "explanation": "$`0.0101\\dots`$ in base two is $`\\frac{1}{4} + \\frac{1}{16} + \\dots`$"
+    },
+    {
+      "id": "cos-flat",
+      "type": "command",
+      "prompt": "How long are all the flat parts of the devil's staircase together?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Strange functions",
+      "difficulty": "advanced",
+      "explanation": "They're the pieces that are taken out for the Cantor set."
+    },
+    {
+      "id": "coc-half",
+      "type": "command",
+      "prompt": "Is $`[3, 8)`$ open, closed or neither?",
+      "accept": [
+        "neither"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "entry",
+      "explanation": "3 is in it, and 8 is missing."
+    },
+    {
+      "id": "coc-open",
+      "type": "command",
+      "prompt": "Is $`\\{x : x^2 < 9\\}`$ open, closed or neither?",
+      "accept": [
+        "open"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "entry",
+      "explanation": "It's $`(-3, 3)`$."
+    },
+    {
+      "id": "coc-ray",
+      "type": "command",
+      "prompt": "Is $`\\{x : x \\ge 5\\}`$ open, closed or neither?",
+      "accept": [
+        "closed"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "intermediate",
+      "explanation": "Its only edge point is in the set."
+    },
+    {
+      "id": "coc-points",
+      "type": "command",
+      "prompt": "Is $`\\{1, 2, 3\\}`$ open, closed or neither?",
+      "accept": [
+        "closed"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "intermediate",
+      "explanation": "Around each number outside, there's room."
+    },
+    {
+      "id": "coc-compact-ray",
+      "type": "command",
+      "prompt": "Is $`\\{x : x \\ge 5\\}`$ compact? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "entry",
+      "explanation": "It's closed, but it isn't bounded."
+    },
+    {
+      "id": "coc-cantor",
+      "type": "command",
+      "prompt": "Is the Cantor set compact? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "intermediate",
+      "explanation": "It's closed, and it's in $`[0, 1]`$."
+    },
+    {
+      "id": "coc-room",
+      "type": "command",
+      "prompt": "What's the largest $`r`$ so that $`(x - r, x + r)`$ stays in $`(2, 5)`$, for $`x = \\frac{5}{2}`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Sets and covers",
+      "difficulty": "entry",
+      "explanation": "It's the distance to the closer end."
+    },
+    {
+      "id": "coc-pieces",
+      "type": "command",
+      "prompt": "How many open intervals of the length $`\\frac{1}{4}`$ do you need at least to cover $`[0, 1]`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Sets and covers",
+      "difficulty": "intermediate",
+      "explanation": "4 of them have exactly the length 1, and that isn't enough."
+    },
+    {
+      "id": "coc-names",
+      "type": "command",
+      "prompt": "A set is compact exactly if it's closed and what?",
+      "accept": [
+        "bounded"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "intermediate",
+      "explanation": "That's the theorem of Heine and Borel."
+    },
+    {
+      "id": "coc-outside",
+      "type": "command",
+      "prompt": "A set is closed if everything outside of it is what?",
+      "accept": [
+        "open",
+        "open set",
+        "an open set"
+      ],
+      "category": "Sets and covers",
+      "difficulty": "entry",
+      "explanation": "Around each point outside, there's room."
+    },
+    {
+      "id": "cov-zero",
+      "type": "command",
+      "prompt": "Does the intermediate value theorem promise a zero of $`x^3 - 3x + 1`$ in $`[0, 1]`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Nothing is skipped",
+      "difficulty": "entry",
+      "explanation": "The values at the ends are 1 and $`-1`$."
+    },
+    {
+      "id": "cov-pole",
+      "type": "command",
+      "prompt": "Does it promise a zero of $`\\frac{1}{x - 2}`$ in $`[1, 3]`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Nothing is skipped",
+      "difficulty": "entry",
+      "explanation": "The function has a gap at 2."
+    },
+    {
+      "id": "cov-half",
+      "type": "command",
+      "prompt": "You look for a zero of $`x^2 - 5`$ in $`[2, 3]`$ and cut the interval in half twice. What's the right end after that?",
+      "accept": [
+        "9/4"
+      ],
+      "match": "math",
+      "category": "Nothing is skipped",
+      "difficulty": "intermediate",
+      "explanation": "First $`[2, \\frac{5}{2}]`$, then $`[2, \\frac{9}{4}]`$, because $`\\frac{81}{16}`$ is above 5."
+    },
+    {
+      "id": "cov-cuts",
+      "type": "command",
+      "prompt": "An interval has the length 1. How often do you have to cut it in half until it's shorter than $`\\frac{1}{1000}`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Nothing is skipped",
+      "difficulty": "intermediate",
+      "explanation": "$`2^{10} = 1024`$"
+    },
+    {
+      "id": "cov-heights",
+      "type": "command",
+      "prompt": "$`f`$ is continuous on $`[0, 1]`$ with $`f(0) = -2`$ and $`f(1) = 7`$. How many whole numbers does it reach for sure?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Nothing is skipped",
+      "difficulty": "entry",
+      "explanation": "All from $`-2`$ to 7."
+    },
+    {
+      "id": "cov-top",
+      "type": "command",
+      "prompt": "What's the largest value of $`x(6 - x)`$ on $`[0, 4]`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Nothing is skipped",
+      "difficulty": "entry",
+      "explanation": "The top is at 3, and that's in the interval."
+    },
+    {
+      "id": "cov-edge",
+      "type": "command",
+      "prompt": "What's the largest value of $`x(10 - x)`$ on $`[0, 4]`$?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Nothing is skipped",
+      "difficulty": "intermediate",
+      "explanation": "The top is at 5, outside. So the right end is the highest place."
+    },
+    {
+      "id": "cov-length",
+      "type": "command",
+      "prompt": "The values of $`x^2 - 6x`$ on $`[0, 7]`$ are a closed interval. How long is it?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Nothing is skipped",
+      "difficulty": "intermediate",
+      "explanation": "From $`-9`$ to 7."
+    },
+    {
+      "id": "cov-reached",
+      "type": "command",
+      "prompt": "$`f(x) = x`$ on $`[0, 1)`$. Does it have a largest value? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Nothing is skipped",
+      "difficulty": "intermediate",
+      "explanation": "The supremum is 1, and it isn't reached."
+    },
+    {
+      "id": "cov-odd",
+      "type": "command",
+      "prompt": "Does every polynomial of degree 5 have a real zero? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Nothing is skipped",
+      "difficulty": "intermediate",
+      "explanation": "Far out on both sides, it has different signs."
+    },
+    {
+      "id": "cou-square",
+      "type": "command",
+      "prompt": "Is $`x^2`$ uniformly continuous on all real numbers? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "One delta for all",
+      "difficulty": "entry",
+      "explanation": "Far out, it gets steeper and steeper."
+    },
+    {
+      "id": "cou-square-part",
+      "type": "command",
+      "prompt": "Is $`x^2`$ uniformly continuous on $`[-50, 50]`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "One delta for all",
+      "difficulty": "entry",
+      "explanation": "The interval is closed and bounded."
+    },
+    {
+      "id": "cou-over",
+      "type": "command",
+      "prompt": "Is $`\\frac{1}{x}`$ uniformly continuous on $`(0, 1)`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "One delta for all",
+      "difficulty": "intermediate",
+      "explanation": "Towards 0, it gets steeper and steeper."
+    },
+    {
+      "id": "cou-lipschitz",
+      "type": "command",
+      "prompt": "What's the smallest $`L`$ with $`|f(x) - f(y)| \\le L|x - y|`$ for $`f(x) = x^2`$ on $`[0, 8]`$?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "One delta for all",
+      "difficulty": "entry",
+      "explanation": "That's the slope at the right end."
+    },
+    {
+      "id": "cou-lipschitz-over",
+      "type": "command",
+      "prompt": "What's the smallest $`L`$ with $`|f(x) - f(y)| \\le L|x - y|`$ for $`f(x) = \\frac{1}{x}`$ on $`[2, 5]`$?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "One delta for all",
+      "difficulty": "intermediate",
+      "explanation": "The size of the slope is $`\\frac{1}{x^2}`$, and it's largest at 2."
+    },
+    {
+      "id": "cou-delta",
+      "type": "command",
+      "prompt": "$`f`$ is a Lipschitz function with $`L = 25`$. Which $`\\delta`$ do you get from that for $`\\varepsilon = \\frac{1}{2}`$?",
+      "accept": [
+        "1/50"
+      ],
+      "match": "math",
+      "category": "One delta for all",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{\\varepsilon}{L}`$"
+    },
+    {
+      "id": "cou-far",
+      "type": "command",
+      "prompt": "$`f`$ is a Lipschitz function with $`L = 2`$, and $`f(1) = 10`$. What's the smallest value that $`f(6)`$ can have?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "One delta for all",
+      "difficulty": "entry",
+      "explanation": "The places are 5 apart, so the values are at most 10 apart."
+    },
+    {
+      "id": "cou-root",
+      "type": "command",
+      "prompt": "Is $`\\sqrt{x}`$ a Lipschitz function on $`[0, 1]`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "One delta for all",
+      "difficulty": "advanced",
+      "explanation": "The lines from 0 have the slope $`\\frac{1}{\\sqrt{x}}`$, and that has no bound."
+    },
+    {
+      "id": "cof-line",
+      "type": "command",
+      "prompt": "What's the fixed point of $`g(x) = \\frac{x}{3} + 4`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Fixed points",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{2x}{3} = 4`$"
+    },
+    {
+      "id": "cof-square",
+      "type": "command",
+      "prompt": "$`g(x) = \\frac{x^2 + 6}{5}`$ has two fixed points. What's the larger one?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Fixed points",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2 - 5x + 6 = 0`$"
+    },
+    {
+      "id": "cof-back",
+      "type": "command",
+      "prompt": "$`f(x) = x^3 + 2x`$ is strictly rising. What's $`f^{-1}(33)`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Fixed points",
+      "difficulty": "intermediate",
+      "explanation": "$`27 + 6 = 33`$"
+    },
+    {
+      "id": "cof-open",
+      "type": "command",
+      "prompt": "$`g`$ is continuous and sends $`(0, 1)`$ into $`(0, 1)`$. Does it have to have a fixed point there? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Fixed points",
+      "difficulty": "intermediate",
+      "explanation": "$`x^2`$ has none there. The ends are missing."
+    }
+  ]
+}

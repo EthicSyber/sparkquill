@@ -15803,6 +15803,315 @@
       }
     },
     {
+      "line": "delta(x^2, 3, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(x^{2}, 3, \\frac{1}{10}\\right)",
+        "text": "sqrt(910)/10 - 3",
+        "tex": "\\frac{\\sqrt{910}}{10} - 3",
+        "decimal": "0.0166206258",
+        "steps": [
+          {
+            "say": "At x = 3, the value is 9."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(x^2 - 9) < 1/10",
+            "tex": "\\left|x^{2} - 9\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "-sqrt(910)/10 < x < -sqrt(890)/10 or sqrt(890)/10 < x < sqrt(910)/10",
+            "tex": "-\\frac{\\sqrt{910}}{10} < x < -\\frac{\\sqrt{890}}{10} \\text{ or } \\frac{\\sqrt{890}}{10} < x < \\frac{\\sqrt{910}}{10}"
+          },
+          {
+            "say": "To the left, there's room up to x = sqrt(890)/10. The distance is 3 - sqrt(890)/10."
+          },
+          {
+            "say": "To the right, there's room up to x = sqrt(910)/10. The distance is sqrt(910)/10 - 3."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.0166206. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "kindofgap(abs(x)/x, 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\frac{\\left|x\\right|}{x}, 0\\right)",
+        "text": "a jump",
+        "tex": "\\text{a jump}",
+        "steps": [
+          {
+            "say": "Both sides have a limit, but not the same one."
+          }
+        ],
+        "note": "It jumps by 2. No value can close this gap.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-1",
+              "none",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "glue(x^2 + c, 3x, 2)",
+      "result": {
+        "typed": "\\operatorname{glue}\\left(x^{2} + c, 3x, 2\\right)",
+        "text": "c = 2",
+        "tex": "c = 2",
+        "steps": [
+          {
+            "say": "Put x = 2 into both pieces. The two values have to be the same:",
+            "text": "c + 4 = 6",
+            "tex": "c + 4 = 6"
+          },
+          {
+            "say": "Subtract 4 from both sides.",
+            "text": "c = 2",
+            "tex": "c = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "openclosed(x^2 <= 2)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x^{2} \\le 2\\right)",
+        "text": "closed",
+        "tex": "\\text{closed}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "-sqrt(2) <= x <= sqrt(2)",
+            "tex": "-\\sqrt{2} \\le x \\le \\sqrt{2}"
+          },
+          {
+            "say": "The edge points are -sqrt(2), sqrt(2)."
+          },
+          {
+            "say": "In the set: -sqrt(2), sqrt(2). Around such a point, no interval stays in the set, so the set isn't open."
+          }
+        ],
+        "note": "It's closed and bounded, so it's compact.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "no",
+              "yes",
+              "yes",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subcover([[-1, 1/2], [0, 1/3], [1/4, 2]], 0, 1)",
+      "result": {
+        "typed": "\\operatorname{subcover}\\left(\\begin{bmatrix}-1 & \\frac{1}{2} \\\\ 0 & \\frac{1}{3} \\\\ \\frac{1}{4} & 2\\end{bmatrix}, 0, 1\\right)",
+        "text": "[1, 3]",
+        "tex": "\\left[1, 3\\right]",
+        "steps": [
+          {
+            "say": "0 is in number 1. Of all intervals around that point, it goes furthest to the right, up to 1/2."
+          },
+          {
+            "say": "1/2 is in number 3. Of all intervals around that point, it goes furthest to the right, up to 2."
+          }
+        ],
+        "note": "2 of 3 intervals are enough, and fewer don't do it.",
+        "table": {
+          "head": [
+            "number",
+            "interval",
+            "covers from"
+          ],
+          "rows": [
+            [
+              "1",
+              "(-1, 1/2)",
+              "0"
+            ],
+            [
+              "3",
+              "(1/4, 2)",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "thomae(sqrt(2), 1/10)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\sqrt{2}, \\frac{1}{10}\\right)",
+        "text": "sqrt(2) - 7/5",
+        "tex": "\\sqrt{2} - \\frac{7}{5}",
+        "decimal": "0.01421356237",
+        "steps": [
+          {
+            "say": "A value of 1/10 or more needs a fraction p/q with q at most 10."
+          },
+          {
+            "say": "The closest one is 7/5. The distance is sqrt(2) - 7/5."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.0142136. Between, all values are below 1/10."
+      }
+    },
+    {
+      "line": "stairs(1/4)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{1}{4}\\right)",
+        "text": "1/3",
+        "tex": "\\frac{1}{3}",
+        "decimal": "0.3333333333",
+        "steps": [
+          {
+            "say": "In base three, it's 0.(02), and what is in brackets repeats."
+          },
+          {
+            "say": "There's no 1 in it. Turn each 2 into a 1: 0.(01). Read that in base two."
+          }
+        ],
+        "note": "It's a point of the Cantor set, so the staircase climbs here."
+      }
+    },
+    {
+      "line": "lipschitz(x^2, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(x^{2}, 0, 3\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 6, at x = 3."
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 6 times the distance of their places.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end, lowest"
+            ],
+            [
+              "3",
+              "6",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "onedelta(x^2, 0, 3, 1/10)",
+      "result": {
+        "typed": "\\operatorname{onedelta}\\left(x^{2}, 0, 3, \\frac{1}{10}\\right)",
+        "text": "1/60",
+        "tex": "\\frac{1}{60}",
+        "decimal": "0.01666666667",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 6, at x = 3."
+          },
+          {
+            "say": "The slope never has a larger size than 6. So a distance below 1/10 : 6 is enough."
+          }
+        ],
+        "note": "This works at every place between the two ends. At some places, a larger one works, too."
+      }
+    },
+    {
+      "line": "farapart(x^2, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(x^{2}, 1, \\frac{1}{100}\\right)",
+        "text": "[128, 25601/200]",
+        "tex": "\\left[128, \\frac{25601}{200}\\right]",
+        "decimal": "128, 128.005",
+        "steps": [
+          {
+            "say": "The two places are less than 1/100 apart: the distance is 0.005."
+          },
+          {
+            "say": "The two values are 1.28003 apart, and that's at least 1."
+          }
+        ],
+        "note": "So delta = 1/100 isn't enough for all places at once.",
+        "table": {
+          "head": [
+            "x",
+            "value"
+          ],
+          "rows": [
+            [
+              "128",
+              "16384"
+            ],
+            [
+              "25601/200",
+              "655411201/40000"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "staysin(cos(x), 0, 1)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(\\cos\\left(x\\right), 0, 1\\right)",
+        "text": "[0.7390851332]",
+        "tex": "\\left[0.7390851332\\right]",
+        "steps": [
+          {
+            "say": "The smallest value is cos(1), at x = 1. The largest is 1, at x = 0."
+          },
+          {
+            "say": "So all values are from cos(1) to 1. That's inside the interval from 0 to 1."
+          },
+          {
+            "say": "Where x and the value are the same, the point stays:",
+            "text": "cos(x) = x",
+            "tex": "\\cos\\left(x\\right) = x"
+          }
+        ],
+        "note": "A function without gaps that sends an interval into itself always has a point that stays."
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -135002,6 +135311,2393 @@
             "say": "b(N + 1) goes to 0, so the sum is b(1) = -83/240."
           }
         ]
+      }
+    },
+    {
+      "line": "delta(x^2, 3, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(x^{2}, 3, \\frac{1}{10}\\right)",
+        "text": "sqrt(910)/10 - 3",
+        "tex": "\\frac{\\sqrt{910}}{10} - 3",
+        "decimal": "0.0166206258",
+        "steps": [
+          {
+            "say": "At x = 3, the value is 9."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(x^2 - 9) < 1/10",
+            "tex": "\\left|x^{2} - 9\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "-sqrt(910)/10 < x < -sqrt(890)/10 or sqrt(890)/10 < x < sqrt(910)/10",
+            "tex": "-\\frac{\\sqrt{910}}{10} < x < -\\frac{\\sqrt{890}}{10} \\text{ or } \\frac{\\sqrt{890}}{10} < x < \\frac{\\sqrt{910}}{10}"
+          },
+          {
+            "say": "To the left, there's room up to x = sqrt(890)/10. The distance is 3 - sqrt(890)/10."
+          },
+          {
+            "say": "To the right, there's room up to x = sqrt(910)/10. The distance is sqrt(910)/10 - 3."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.0166206. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(3x - 1, 2, 1/100)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(3x - 1, 2, \\frac{1}{100}\\right)",
+        "text": "1/300",
+        "tex": "\\frac{1}{300}",
+        "decimal": "0.003333333333",
+        "steps": [
+          {
+            "say": "At x = 2, the value is 5."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(3x - 6) < 1/100",
+            "tex": "\\left|3x - 6\\right| < \\frac{1}{100}"
+          },
+          {
+            "say": "The solution:",
+            "text": "599/300 < x < 601/300",
+            "tex": "\\frac{599}{300} < x < \\frac{601}{300}"
+          },
+          {
+            "say": "To the left, there's room up to x = 599/300. The distance is 1/300."
+          },
+          {
+            "say": "To the right, there's room up to x = 601/300. The distance is 1/300."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(1/x, 1/2, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\frac{1}{x}, \\frac{1}{2}, \\frac{1}{10}\\right)",
+        "text": "1/42",
+        "tex": "\\frac{1}{42}",
+        "decimal": "0.02380952381",
+        "steps": [
+          {
+            "say": "At x = 1/2, the value is 2."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(1/x - 2) < 1/10",
+            "tex": "\\left|\\frac{1}{x} - 2\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "10/21 < x < 10/19",
+            "tex": "\\frac{10}{21} < x < \\frac{10}{19}"
+          },
+          {
+            "say": "To the left, there's room up to x = 10/21. The distance is 1/42."
+          },
+          {
+            "say": "To the right, there's room up to x = 10/19. The distance is 1/38."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(sqrt(x), 4, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\sqrt{x}, 4, \\frac{1}{10}\\right)",
+        "text": "39/100",
+        "tex": "\\frac{39}{100}",
+        "decimal": "0.39",
+        "steps": [
+          {
+            "say": "At x = 4, the value is 2."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(sqrt(x) - 2) < 1/10",
+            "tex": "\\left|\\sqrt{x} - 2\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "361/100 < x < 441/100",
+            "tex": "\\frac{361}{100} < x < \\frac{441}{100}"
+          },
+          {
+            "say": "To the left, there's room up to x = 361/100. The distance is 39/100."
+          },
+          {
+            "say": "To the right, there's room up to x = 441/100. The distance is 41/100."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(sqrt(x), 0, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\sqrt{x}, 0, \\frac{1}{10}\\right)",
+        "text": "1/100",
+        "tex": "\\frac{1}{100}",
+        "decimal": "0.01",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(sqrt(x)) < 1/10",
+            "tex": "\\left|\\sqrt{x}\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "0 <= x < 1/100",
+            "tex": "0 \\le x < \\frac{1}{100}"
+          },
+          {
+            "say": "To the left of the place, the function has no values."
+          },
+          {
+            "say": "To the right, there's room up to x = 1/100. The distance is 1/100."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(sqrt(x), 1, 2)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\sqrt{x}, 1, 2\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "At x = 1, the value is 1."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(sqrt(x) - 1) < 2",
+            "tex": "\\left|\\sqrt{x} - 1\\right| < 2"
+          },
+          {
+            "say": "The solution:",
+            "text": "0 <= x < 9",
+            "tex": "0 \\le x < 9"
+          },
+          {
+            "say": "To the left, all values are close enough."
+          },
+          {
+            "say": "To the right, there's room up to x = 9. The distance is 8."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta((x^2 - 4)/(x - 2), 2, 1/100)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\frac{x^{2} - 4}{x - 2}, 2, \\frac{1}{100}\\right)",
+        "text": "1/100",
+        "tex": "\\frac{1}{100}",
+        "decimal": "0.01",
+        "steps": [
+          {
+            "say": "There is no value at x = 2, but the limit there is 4."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(x - 2) < 1/100",
+            "tex": "\\left|x - 2\\right| < \\frac{1}{100}"
+          },
+          {
+            "say": "The solution:",
+            "text": "199/100 < x < 201/100",
+            "tex": "\\frac{199}{100} < x < \\frac{201}{100}"
+          },
+          {
+            "say": "To the left, there's room up to x = 199/100. The distance is 1/100."
+          },
+          {
+            "say": "To the right, there's room up to x = 201/100. The distance is 1/100."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(abs(x)/x, 0, 1/2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: the two sides go to different values.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "delta(sin(x), 0, 1/2)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\sin\\left(x\\right), 0, \\frac{1}{2}\\right)",
+        "text": "pi/6",
+        "tex": "\\frac{\\pi}{6}",
+        "decimal": "0.5235987756",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(sin(x)) < 1/2",
+            "tex": "\\left|\\sin\\left(x\\right)\\right| < \\frac{1}{2}"
+          },
+          {
+            "say": "The solution:",
+            "text": "-19pi/6 < x < -17pi/6 or -13pi/6 < x < -11pi/6 or -7pi/6 < x < -5pi/6 or -pi/6 < x < pi/6 or 5pi/6 < x < 7pi/6 or 11pi/6 < x < 13pi/6 or 17pi/6 < x < 19pi/6",
+            "tex": "-\\frac{19 \\pi}{6} < x < -\\frac{17 \\pi}{6} \\text{ or } -\\frac{13 \\pi}{6} < x < -\\frac{11 \\pi}{6} \\text{ or } -\\frac{7 \\pi}{6} < x < -\\frac{5 \\pi}{6} \\text{ or } -\\frac{\\pi}{6} < x < \\frac{\\pi}{6} \\text{ or } \\frac{5 \\pi}{6} < x < \\frac{7 \\pi}{6} \\text{ or } \\frac{11 \\pi}{6} < x < \\frac{13 \\pi}{6} \\text{ or } \\frac{17 \\pi}{6} < x < \\frac{19 \\pi}{6}"
+          },
+          {
+            "say": "To the left, there's room up to x = -pi/6. The distance is pi/6."
+          },
+          {
+            "say": "To the right, there's room up to x = pi/6. The distance is pi/6."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.523599. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(sin(x/10), 0, 1/2)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\sin\\left(\\frac{x}{10}\\right), 0, \\frac{1}{2}\\right)",
+        "text": "5pi/3",
+        "tex": "\\frac{5 \\pi}{3}",
+        "decimal": "5.235987756",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(sin(x/10)) < 1/2",
+            "tex": "\\left|\\sin\\left(\\frac{x}{10}\\right)\\right| < \\frac{1}{2}"
+          },
+          {
+            "say": "The solution:",
+            "text": "-5pi/3 < x < 5pi/3",
+            "tex": "-\\frac{5 \\pi}{3} < x < \\frac{5 \\pi}{3}"
+          },
+          {
+            "say": "To the left, there's room up to x = -5pi/3. The distance is 5pi/3."
+          },
+          {
+            "say": "To the right, there's room up to x = 5pi/3. The distance is 5pi/3."
+          }
+        ],
+        "note": "This is the largest delta. That's about 5.23599. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(sin(x), 0, 3)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\sin\\left(x\\right), 0, 3\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(sin(x)) < 3",
+            "tex": "\\left|\\sin\\left(x\\right)\\right| < 3"
+          },
+          {
+            "say": "The solution:",
+            "text": "-1000 <= x <= 1000",
+            "tex": "-1000 \\le x \\le 1000"
+          },
+          {
+            "say": "To the left, all values are close enough."
+          },
+          {
+            "say": "To the right, all values are close enough."
+          }
+        ],
+        "note": "Any delta works."
+      }
+    },
+    {
+      "line": "delta(7, 2, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(7, 2, \\frac{1}{10}\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "At x = 2, the value is 7."
+          },
+          {
+            "say": "Here the distance is always 0:",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "Any delta works."
+      }
+    },
+    {
+      "line": "delta(1/x, 0, 1/10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no limit: the two sides go to different values.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "delta(x^3, 2, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(x^{3}, 2, \\frac{1}{10}\\right)",
+        "text": "3cbrt(300)/10 - 2",
+        "tex": "\\frac{3 \\sqrt[3]{300}}{10} - 2",
+        "decimal": "0.008298850247",
+        "steps": [
+          {
+            "say": "At x = 2, the value is 8."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(x^3 - 8) < 1/10",
+            "tex": "\\left|x^{3} - 8\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "cbrt(7900)/10 < x < 3cbrt(300)/10",
+            "tex": "\\frac{\\sqrt[3]{7900}}{10} < x < \\frac{3 \\sqrt[3]{300}}{10}"
+          },
+          {
+            "say": "To the left, there's room up to x = cbrt(7900)/10. The distance is 2 - cbrt(7900)/10."
+          },
+          {
+            "say": "To the right, there's room up to x = 3cbrt(300)/10. The distance is 3cbrt(300)/10 - 2."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.00829885. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(x^3 - x, 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(x^{3} - x, 1, \\frac{1}{10}\\right)",
+        "text": "0.046680532",
+        "tex": "0.046680532",
+        "steps": [
+          {
+            "say": "At x = 1, the value is 0."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(x^3 - x) < 1/10",
+            "tex": "\\left|x^{3} - x\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "-1.046680532 < x < -0.9456492739 or -0.1010312579 < x < 0.1010312579 or 0.9456492739 < x < 1.046680532",
+            "tex": "-1.046680532 < x < -0.9456492739 \\text{ or } -0.1010312579 < x < 0.1010312579 \\text{ or } 0.9456492739 < x < 1.046680532"
+          },
+          {
+            "say": "To the left, there's room up to x = 0.9456492739. The distance is 0.0543507261."
+          },
+          {
+            "say": "To the right, there's room up to x = 1.046680532. The distance is 0.046680532."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(exp(x), 0, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\exp\\left(x\\right), 0, \\frac{1}{10}\\right)",
+        "text": "ln(11/10)",
+        "tex": "\\ln\\left(\\frac{11}{10}\\right)",
+        "decimal": "0.0953101798",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 1."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(e^x - 1) < 1/10",
+            "tex": "\\left|e^{x} - 1\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "ln(9/10) < x < ln(11/10)",
+            "tex": "\\ln\\left(\\frac{9}{10}\\right) < x < \\ln\\left(\\frac{11}{10}\\right)"
+          },
+          {
+            "say": "To the left, there's room up to x = ln(9/10). The distance is -ln(9/10)."
+          },
+          {
+            "say": "To the right, there's room up to x = ln(11/10). The distance is ln(11/10)."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.0953102. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(abs(x), 0, 1/10)",
+      "result": {
+        "typed": "\\operatorname{delta}\\left(\\left|x\\right|, 0, \\frac{1}{10}\\right)",
+        "text": "1/10",
+        "tex": "\\frac{1}{10}",
+        "decimal": "0.1",
+        "steps": [
+          {
+            "say": "At x = 0, the value is 0."
+          },
+          {
+            "say": "Now solve this. It says that the value is close enough:",
+            "text": "abs(x) < 1/10",
+            "tex": "\\left|x\\right| < \\frac{1}{10}"
+          },
+          {
+            "say": "The solution:",
+            "text": "-1/10 < x < 1/10",
+            "tex": "-\\frac{1}{10} < x < \\frac{1}{10}"
+          },
+          {
+            "say": "To the left, there's room up to x = -1/10. The distance is 1/10."
+          },
+          {
+            "say": "To the right, there's room up to x = 1/10. The distance is 1/10."
+          }
+        ],
+        "note": "This is the largest delta. Every smaller one works, too."
+      }
+    },
+    {
+      "line": "delta(floor(x), 2, 1/2)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill has no exact method for this equation.",
+        "hint": "Try nsolve, or draw it."
+      }
+    },
+    {
+      "line": "delta(x^2, 0, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The error has to be a fraction above 0, such as 1/100.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "delta(x*y, 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a function with one letter.",
+        "hint": "An example: x^2 - 3x."
+      }
+    },
+    {
+      "line": "kindofgap(abs(x)/x, 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\frac{\\left|x\\right|}{x}, 0\\right)",
+        "text": "a jump",
+        "tex": "\\text{a jump}",
+        "steps": [
+          {
+            "say": "Both sides have a limit, but not the same one."
+          }
+        ],
+        "note": "It jumps by 2. No value can close this gap.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-1",
+              "none",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap((x^2 - 4)/(x - 2), 2)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\frac{x^{2} - 4}{x - 2}, 2\\right)",
+        "text": "a hole",
+        "tex": "\\text{a hole}",
+        "steps": [
+          {
+            "say": "The limit is there, but the value isn't."
+          }
+        ],
+        "note": "With the value 4 at x = 2, the gap is closed.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "4",
+              "none",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(1/x, 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\frac{1}{x}, 0\\right)",
+        "text": "a pole",
+        "tex": "\\text{a pole}",
+        "steps": [
+          {
+            "say": "From at least one side, the values grow without end."
+          }
+        ],
+        "note": "No value can close this gap.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "-inf",
+              "none",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(1/x^2, 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\frac{1}{x^{2}}, 0\\right)",
+        "text": "a pole",
+        "tex": "\\text{a pole}",
+        "steps": [
+          {
+            "say": "From at least one side, the values grow without end."
+          }
+        ],
+        "note": "No value can close this gap.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "inf",
+              "none",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(sin(1/x), 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\sin\\left(\\frac{1}{x}\\right), 0\\right)",
+        "text": "a wild gap",
+        "tex": "\\text{a wild gap}",
+        "steps": [
+          {
+            "say": "From at least one side, the values never settle down."
+          }
+        ],
+        "note": "There's no limit from that side, so no value can close the gap.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "no limit",
+              "none",
+              "no limit"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(x*sin(1/x), 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(x \\sin\\left(\\frac{1}{x}\\right), 0\\right)",
+        "text": "a hole",
+        "tex": "\\text{a hole}",
+        "steps": [
+          {
+            "say": "The limit is there, but the value isn't."
+          }
+        ],
+        "note": "With the value 0 at x = 0, the gap is closed.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "0",
+              "none",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(sin(x)/x, 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\frac{\\sin\\left(x\\right)}{x}, 0\\right)",
+        "text": "a hole",
+        "tex": "\\text{a hole}",
+        "steps": [
+          {
+            "say": "The limit is there, but the value isn't."
+          }
+        ],
+        "note": "With the value 1 at x = 0, the gap is closed.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "1",
+              "none",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(sqrt(x), 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\sqrt{x}, 0\\right)",
+        "text": "no gap",
+        "tex": "\\text{no gap}",
+        "steps": [
+          {
+            "say": "The limit is the value."
+          }
+        ],
+        "note": "The function is continuous there. The function only has values on one side, and only that side counts.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "no values",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(sqrt(x), -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The function has no values around this place.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "kindofgap(floor(x), 2)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\left\\lfloor x\\right\\rfloor, 2\\right)",
+        "text": "a jump",
+        "tex": "\\text{a jump}",
+        "steps": [
+          {
+            "say": "Both sides have a limit, but not the same one."
+          }
+        ],
+        "note": "It jumps by 1. No value can close this gap.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(x^2, 5)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(x^{2}, 5\\right)",
+        "text": "no gap",
+        "tex": "\\text{no gap}",
+        "steps": [
+          {
+            "say": "The limit is the value."
+          }
+        ],
+        "note": "The function is continuous there.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "25",
+              "25",
+              "25"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kindofgap(exp(1/x), 0)",
+      "result": {
+        "typed": "\\operatorname{kindofgap}\\left(\\exp\\left(\\frac{1}{x}\\right), 0\\right)",
+        "text": "a pole",
+        "tex": "\\text{a pole}",
+        "steps": [
+          {
+            "say": "From at least one side, the values grow without end."
+          }
+        ],
+        "note": "No value can close this gap.",
+        "table": {
+          "head": [
+            "from the left",
+            "value",
+            "from the right"
+          ],
+          "rows": [
+            [
+              "0",
+              "none",
+              "inf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "glue(x^2 + c, 3x, 2)",
+      "result": {
+        "typed": "\\operatorname{glue}\\left(x^{2} + c, 3x, 2\\right)",
+        "text": "c = 2",
+        "tex": "c = 2",
+        "steps": [
+          {
+            "say": "Put x = 2 into both pieces. The two values have to be the same:",
+            "text": "c + 4 = 6",
+            "tex": "c + 4 = 6"
+          },
+          {
+            "say": "Subtract 4 from both sides.",
+            "text": "c = 2",
+            "tex": "c = 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "glue(c*x + 1, x^2, 0)",
+      "result": {
+        "typed": "\\operatorname{glue}\\left(c x + 1, x^{2}, 0\\right)",
+        "text": "no solution",
+        "tex": "\\text{no solution}",
+        "steps": [
+          {
+            "say": "Put x = 0 into both pieces. The two values have to be the same:",
+            "text": "1 = 0",
+            "tex": "1 = 0"
+          },
+          {
+            "say": "What is left is never true."
+          }
+        ],
+        "note": "The two pieces can't meet there."
+      }
+    },
+    {
+      "line": "glue(c*x + 1, x^2, 3)",
+      "result": {
+        "typed": "\\operatorname{glue}\\left(c x + 1, x^{2}, 3\\right)",
+        "text": "c = 8/3",
+        "tex": "c = \\frac{8}{3}",
+        "decimal": "2.666666667",
+        "steps": [
+          {
+            "say": "Put x = 3 into both pieces. The two values have to be the same:",
+            "text": "3c + 1 = 9",
+            "tex": "3c + 1 = 9"
+          },
+          {
+            "say": "Subtract 1 from both sides.",
+            "text": "3c = 8",
+            "tex": "3c = 8"
+          },
+          {
+            "say": "Divide both sides by 3.",
+            "text": "c = 8/3",
+            "tex": "c = \\frac{8}{3}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "glue(x^2, 3x, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs one more letter, for the number that you look for.",
+        "hint": "An example: glue(x^2 + c, 3x, 2)."
+      }
+    },
+    {
+      "line": "glue(c^2, 4x, 1)",
+      "result": {
+        "typed": "\\operatorname{glue}\\left(c^{2}, 4x, 1\\right)",
+        "text": "c = -2 or c = 2",
+        "tex": "c = -2 \\text{ or } c = 2",
+        "steps": [
+          {
+            "say": "Put x = 1 into both pieces. The two values have to be the same:",
+            "text": "c^2 = 4",
+            "tex": "c^{2} = 4"
+          },
+          {
+            "say": "Get the square on its own.",
+            "text": "c^2 = 4",
+            "tex": "c^{2} = 4"
+          },
+          {
+            "say": "Take the square root of both sides. There are two: plus and minus.",
+            "text": "c = ±2",
+            "tex": "c = \\pm 2"
+          }
+        ]
+      }
+    },
+    {
+      "line": "openclosed(x^2 < 2)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x^{2} < 2\\right)",
+        "text": "open",
+        "tex": "\\text{open}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "-sqrt(2) < x < sqrt(2)",
+            "tex": "-\\sqrt{2} < x < \\sqrt{2}"
+          },
+          {
+            "say": "The edge points are -sqrt(2), sqrt(2)."
+          },
+          {
+            "say": "Not in the set: -sqrt(2), sqrt(2). A sequence in the set can go there, so the set isn't closed."
+          }
+        ],
+        "note": "It isn't compact: that needs both closed and bounded.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "yes",
+              "no",
+              "yes",
+              "no"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(x^2 <= 2)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x^{2} \\le 2\\right)",
+        "text": "closed",
+        "tex": "\\text{closed}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "-sqrt(2) <= x <= sqrt(2)",
+            "tex": "-\\sqrt{2} \\le x \\le \\sqrt{2}"
+          },
+          {
+            "say": "The edge points are -sqrt(2), sqrt(2)."
+          },
+          {
+            "say": "In the set: -sqrt(2), sqrt(2). Around such a point, no interval stays in the set, so the set isn't open."
+          }
+        ],
+        "note": "It's closed and bounded, so it's compact.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "no",
+              "yes",
+              "yes",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(0 < x and x <= 1)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(0 < x \\land x \\le 1\\right)",
+        "text": "neither",
+        "tex": "\\text{neither}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "0 < x <= 1",
+            "tex": "0 < x \\le 1"
+          },
+          {
+            "say": "The edge points are 0, 1."
+          },
+          {
+            "say": "In the set: 1. Around such a point, no interval stays in the set, so the set isn't open."
+          },
+          {
+            "say": "Not in the set: 0. A sequence in the set can go there, so the set isn't closed."
+          }
+        ],
+        "note": "It isn't compact: that needs both closed and bounded.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "no",
+              "no",
+              "yes",
+              "no"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(x >= 3)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x \\ge 3\\right)",
+        "text": "closed",
+        "tex": "\\text{closed}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "x >= 3",
+            "tex": "x \\ge 3"
+          },
+          {
+            "say": "The edge points are 3."
+          },
+          {
+            "say": "In the set: 3. Around such a point, no interval stays in the set, so the set isn't open."
+          }
+        ],
+        "note": "It isn't compact: that needs both closed and bounded.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "no",
+              "yes",
+              "no",
+              "no"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(x != 2)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x \\ne 2\\right)",
+        "text": "open",
+        "tex": "\\text{open}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "x < 2 or x > 2",
+            "tex": "x < 2 \\text{ or } x > 2"
+          },
+          {
+            "say": "The edge points are 2."
+          },
+          {
+            "say": "Not in the set: 2. A sequence in the set can go there, so the set isn't closed."
+          }
+        ],
+        "note": "It isn't compact: that needs both closed and bounded.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "yes",
+              "no",
+              "no",
+              "no"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed({1, 2, 3})",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(\\left\\{1, 2, 3\\right\\}\\right)",
+        "text": "closed",
+        "tex": "\\text{closed}",
+        "steps": [
+          {
+            "say": "The edge points are 1, 2, 3."
+          },
+          {
+            "say": "In the set: 1, 2, 3. Around such a point, no interval stays in the set, so the set isn't open."
+          }
+        ],
+        "note": "It's closed and bounded, so it's compact.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "no",
+              "yes",
+              "yes",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(x^2 >= 0)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x^{2} \\ge 0\\right)",
+        "text": "open and closed",
+        "tex": "\\text{open and closed}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "all real numbers",
+            "tex": "\\text{all real numbers}"
+          },
+          {
+            "say": "There are no edge points."
+          }
+        ],
+        "note": "It isn't compact: that needs both closed and bounded.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "yes",
+              "yes",
+              "no",
+              "no"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(x^2 < 0)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x^{2} < 0\\right)",
+        "text": "open and closed",
+        "tex": "\\text{open and closed}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "no solution",
+            "tex": "\\text{no solution}"
+          },
+          {
+            "say": "There are no edge points."
+          }
+        ],
+        "note": "It's closed and bounded, so it's compact.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(x^2 <= 0)",
+      "result": {
+        "typed": "\\operatorname{openclosed}\\left(x^{2} \\le 0\\right)",
+        "text": "closed",
+        "tex": "\\text{closed}",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "x = 0",
+            "tex": "x = 0"
+          },
+          {
+            "say": "The edge points are 0."
+          },
+          {
+            "say": "In the set: 0. Around such a point, no interval stays in the set, so the set isn't open."
+          }
+        ],
+        "note": "It's closed and bounded, so it's compact.",
+        "table": {
+          "head": [
+            "open",
+            "closed",
+            "bounded",
+            "compact"
+          ],
+          "rows": [
+            [
+              "no",
+              "yes",
+              "yes",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "openclosed(x + 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs an inequality in one letter, such as x^2 < 2.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "subcover([[-1, 1/2], [0, 1/3], [1/4, 2]], 0, 1)",
+      "result": {
+        "typed": "\\operatorname{subcover}\\left(\\begin{bmatrix}-1 & \\frac{1}{2} \\\\ 0 & \\frac{1}{3} \\\\ \\frac{1}{4} & 2\\end{bmatrix}, 0, 1\\right)",
+        "text": "[1, 3]",
+        "tex": "\\left[1, 3\\right]",
+        "steps": [
+          {
+            "say": "0 is in number 1. Of all intervals around that point, it goes furthest to the right, up to 1/2."
+          },
+          {
+            "say": "1/2 is in number 3. Of all intervals around that point, it goes furthest to the right, up to 2."
+          }
+        ],
+        "note": "2 of 3 intervals are enough, and fewer don't do it.",
+        "table": {
+          "head": [
+            "number",
+            "interval",
+            "covers from"
+          ],
+          "rows": [
+            [
+              "1",
+              "(-1, 1/2)",
+              "0"
+            ],
+            [
+              "3",
+              "(1/4, 2)",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subcover([[0, 1/2], [1/4, 2]], 0, 1)",
+      "result": {
+        "typed": "\\operatorname{subcover}\\left(\\begin{bmatrix}0 & \\frac{1}{2} \\\\ \\frac{1}{4} & 2\\end{bmatrix}, 0, 1\\right)",
+        "text": "not covered",
+        "tex": "\\text{not covered}",
+        "note": "The point 0 isn't in any of the intervals."
+      }
+    },
+    {
+      "line": "subcover([[-1, 1/2], [1/2, 2]], 0, 1)",
+      "result": {
+        "typed": "\\operatorname{subcover}\\left(\\begin{bmatrix}-1 & \\frac{1}{2} \\\\ \\frac{1}{2} & 2\\end{bmatrix}, 0, 1\\right)",
+        "text": "not covered",
+        "tex": "\\text{not covered}",
+        "steps": [
+          {
+            "say": "0 is in number 1. Of all intervals around that point, it goes furthest to the right, up to 1/2."
+          }
+        ],
+        "note": "The point 1/2 isn't in any of the intervals."
+      }
+    },
+    {
+      "line": "subcover([[-1, 3]], 0, 1)",
+      "result": {
+        "typed": "\\operatorname{subcover}\\left(\\begin{bmatrix}-1 & 3\\end{bmatrix}, 0, 1\\right)",
+        "text": "[1]",
+        "tex": "\\left[1\\right]",
+        "steps": [
+          {
+            "say": "0 is in number 1. Of all intervals around that point, it goes furthest to the right, up to 3."
+          }
+        ],
+        "note": "1 of 1 interval is enough, and fewer don't do it.",
+        "table": {
+          "head": [
+            "number",
+            "interval",
+            "covers from"
+          ],
+          "rows": [
+            [
+              "1",
+              "(-1, 3)",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subcover([1, 2], 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a list of intervals with two ends each.",
+        "hint": "An example: subcover([[-1, 1], [0, 2]], 0, 1)."
+      }
+    },
+    {
+      "line": "thomae(3/8)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\frac{3}{8}\\right)",
+        "text": "1/8",
+        "tex": "\\frac{1}{8}",
+        "decimal": "0.125",
+        "steps": [
+          {
+            "say": "In lowest terms, it's 3/8, and the number below the line is 8."
+          }
+        ],
+        "note": "There's a gap: right beside it, there are irrational numbers with the value 0."
+      }
+    },
+    {
+      "line": "thomae(6/8)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\frac{6}{8}\\right)",
+        "text": "1/4",
+        "tex": "\\frac{1}{4}",
+        "decimal": "0.25",
+        "steps": [
+          {
+            "say": "In lowest terms, it's 3/4, and the number below the line is 4."
+          }
+        ],
+        "note": "There's a gap: right beside it, there are irrational numbers with the value 0."
+      }
+    },
+    {
+      "line": "thomae(5)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(5\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "In lowest terms, it's 5, and the number below the line is 1."
+          }
+        ],
+        "note": "There's a gap: right beside it, there are irrational numbers with the value 0."
+      }
+    },
+    {
+      "line": "thomae(sqrt(2))",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\sqrt{2}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "sqrt(2) isn't a fraction, so the value is 0."
+          }
+        ],
+        "note": "The function has no gap there."
+      }
+    },
+    {
+      "line": "thomae(sqrt(2), 1/10)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\sqrt{2}, \\frac{1}{10}\\right)",
+        "text": "sqrt(2) - 7/5",
+        "tex": "\\sqrt{2} - \\frac{7}{5}",
+        "decimal": "0.01421356237",
+        "steps": [
+          {
+            "say": "A value of 1/10 or more needs a fraction p/q with q at most 10."
+          },
+          {
+            "say": "The closest one is 7/5. The distance is sqrt(2) - 7/5."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.0142136. Between, all values are below 1/10."
+      }
+    },
+    {
+      "line": "thomae(1/2, 1/5)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\frac{1}{2}, \\frac{1}{5}\\right)",
+        "text": "1/10",
+        "tex": "\\frac{1}{10}",
+        "decimal": "0.1",
+        "steps": [
+          {
+            "say": "A value of 1/5 or more needs a fraction p/q with q at most 5."
+          },
+          {
+            "say": "The closest one apart from the place itself is 2/5. The distance is 1/10."
+          }
+        ],
+        "note": "This is the largest delta. Between, all values are below 1/5, apart from the one at the place itself."
+      }
+    },
+    {
+      "line": "thomae(pi, 1/100)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\pi, \\frac{1}{100}\\right)",
+        "text": "pi - 311/99",
+        "tex": "\\pi - \\frac{311}{99}",
+        "decimal": "0.0001785121757",
+        "steps": [
+          {
+            "say": "A value of 1/100 or more needs a fraction p/q with q at most 100."
+          },
+          {
+            "say": "The closest one is 311/99. The distance is pi - 311/99."
+          }
+        ],
+        "note": "This is the largest delta. That's about 0.000178512. Between, all values are below 1/100."
+      }
+    },
+    {
+      "line": "thomae(pi + e)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "SparkQuill can't tell whether this number is a fraction.",
+        "hint": "Some examples: 3/8, sqrt(2), pi."
+      }
+    },
+    {
+      "line": "thomae(2sqrt(2)/3 + 1)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\frac{2 \\sqrt{2}}{3} + 1\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "1 + 2sqrt(2)/3 isn't a fraction, so the value is 0."
+          }
+        ],
+        "note": "The function has no gap there."
+      }
+    },
+    {
+      "line": "thomae(1/2, 2)",
+      "result": {
+        "typed": "\\operatorname{thomae}\\left(\\frac{1}{2}, 2\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "No value is above 1."
+          }
+        ],
+        "note": "Any delta works."
+      }
+    },
+    {
+      "line": "stairs(1/4)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{1}{4}\\right)",
+        "text": "1/3",
+        "tex": "\\frac{1}{3}",
+        "decimal": "0.3333333333",
+        "steps": [
+          {
+            "say": "In base three, it's 0.(02), and what is in brackets repeats."
+          },
+          {
+            "say": "There's no 1 in it. Turn each 2 into a 1: 0.(01). Read that in base two."
+          }
+        ],
+        "note": "It's a point of the Cantor set, so the staircase climbs here."
+      }
+    },
+    {
+      "line": "stairs(1/3)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{1}{3}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "In base three, it starts with 0.1. Keep everything up to the first 1."
+          },
+          {
+            "say": "Turn each 2 into a 1: 0.1. Read that in base two."
+          }
+        ],
+        "note": "Here a flat part of the staircase begins: step 1 takes out what comes next."
+      }
+    },
+    {
+      "line": "stairs(1/2)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{1}{2}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "In base three, it starts with 0.1. Keep everything up to the first 1."
+          },
+          {
+            "say": "Turn each 2 into a 1: 0.1. Read that in base two."
+          }
+        ],
+        "note": "All around it, the staircase is flat: it's in a part that step 1 takes out."
+      }
+    },
+    {
+      "line": "stairs(7/9)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{7}{9}\\right)",
+        "text": "3/4",
+        "tex": "\\frac{3}{4}",
+        "decimal": "0.75",
+        "steps": [
+          {
+            "say": "In base three, it starts with 0.21. Keep everything up to the first 1."
+          },
+          {
+            "say": "Turn each 2 into a 1: 0.11. Read that in base two."
+          }
+        ],
+        "note": "Here a flat part of the staircase begins: step 2 takes out what comes next."
+      }
+    },
+    {
+      "line": "stairs(3/10)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{3}{10}\\right)",
+        "text": "2/5",
+        "tex": "\\frac{2}{5}",
+        "decimal": "0.4",
+        "steps": [
+          {
+            "say": "In base three, it's 0.(0220), and what is in brackets repeats."
+          },
+          {
+            "say": "There's no 1 in it. Turn each 2 into a 1: 0.(0110). Read that in base two."
+          }
+        ],
+        "note": "It's a point of the Cantor set, so the staircase climbs here."
+      }
+    },
+    {
+      "line": "stairs(1)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(1\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "At the right end, it has reached 1."
+          }
+        ]
+      }
+    },
+    {
+      "line": "stairs(0)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(0\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "In base three, it's 0.(0), and what is in brackets repeats."
+          },
+          {
+            "say": "There's no 1 in it. Turn each 2 into a 1: 0.(0). Read that in base two."
+          }
+        ],
+        "note": "It's a point of the Cantor set, so the staircase climbs here."
+      }
+    },
+    {
+      "line": "stairs(5/9)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{5}{9}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "In base three, it starts with 0.1. Keep everything up to the first 1."
+          },
+          {
+            "say": "Turn each 2 into a 1: 0.1. Read that in base two."
+          }
+        ],
+        "note": "All around it, the staircase is flat: it's in a part that step 1 takes out."
+      }
+    },
+    {
+      "line": "stairs(1/1000)",
+      "result": {
+        "typed": "\\operatorname{stairs}\\left(\\frac{1}{1000}\\right)",
+        "text": "5/512",
+        "tex": "\\frac{5}{512}",
+        "decimal": "0.009765625",
+        "steps": [
+          {
+            "say": "In base three, it starts with 0.000000201. Keep everything up to the first 1."
+          },
+          {
+            "say": "Turn each 2 into a 1: 0.000000101. Read that in base two."
+          }
+        ],
+        "note": "All around it, the staircase is flat: it's in a part that step 9 takes out."
+      }
+    },
+    {
+      "line": "stairs(2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a fraction from 0 to 1.",
+        "hint": "An example: stairs(1/4)."
+      }
+    },
+    {
+      "line": "lipschitz(x^2, 0, 3)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(x^{2}, 0, 3\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 6, at x = 3."
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 6 times the distance of their places.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "end, lowest"
+            ],
+            [
+              "3",
+              "6",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "lipschitz(x^3 - 3x, -1, 1)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(x^{3} - 3x, -1, 1\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "3x^2 - 3",
+            "tex": "3x^{2} - 3"
+          },
+          {
+            "say": "The smallest value is -3, at x = 0. The largest is 0, at x = -1 and 1."
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 3 times the distance of their places.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "-1",
+              "0",
+              "end, highest"
+            ],
+            [
+              "0",
+              "-3",
+              "slope 0, lowest"
+            ],
+            [
+              "1",
+              "0",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "lipschitz(sin(x), 0, 1)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(\\sin\\left(x\\right), 0, 1\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "cos(x)",
+            "tex": "\\cos\\left(x\\right)"
+          },
+          {
+            "say": "The smallest value is cos(1), at x = 1. The largest is 1, at x = 0."
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 1 times the distance of their places.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "end, highest"
+            ],
+            [
+              "1",
+              "cos(1)",
+              "end, lowest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "lipschitz(5 - 2x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(5 - 2x, 0, 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The slope is the same everywhere:",
+            "text": "-2",
+            "tex": "-2"
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 2 times the distance of their places."
+      }
+    },
+    {
+      "line": "lipschitz(sqrt(x), 0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a slope that has a value everywhere between the two ends.",
+        "hint": "lipschitz(sqrt(x), 0, 1) can't work: the slope of the root has no bound at 0."
+      }
+    },
+    {
+      "line": "lipschitz(sqrt(x), 1, 4)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(\\sqrt{x}, 1, 4\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "1/(2sqrt(x))",
+            "tex": "\\frac{1}{2 \\sqrt{x}}"
+          },
+          {
+            "say": "The smallest value is 1/4, at x = 4. The largest is 1/2, at x = 1."
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 1/2 times the distance of their places.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "1",
+              "1/2",
+              "end, highest"
+            ],
+            [
+              "4",
+              "1/4",
+              "end, lowest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "lipschitz(1/x, 1/2, 3)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(\\frac{1}{x}, \\frac{1}{2}, 3\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "-1/x^2",
+            "tex": "-\\frac{1}{x^{2}}"
+          },
+          {
+            "say": "The smallest value is -4, at x = 1/2. The largest is -1/9, at x = 3."
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 4 times the distance of their places.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "1/2",
+              "-4",
+              "end, lowest"
+            ],
+            [
+              "3",
+              "-1/9",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "lipschitz(x^4 - x^3 + x, -1, 2)",
+      "result": {
+        "typed": "\\operatorname{lipschitz}\\left(x^{4} - x^{3} + x, -1, 2\\right)",
+        "text": "21",
+        "tex": "21",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "4x^3 - 3x^2 + 1",
+            "tex": "4x^{3} - 3x^{2} + 1"
+          },
+          {
+            "say": "The smallest value is -6, at x = -1. The largest is 21, at x = 2."
+          },
+          {
+            "say": "The largest size of the slope is the number."
+          }
+        ],
+        "note": "Two values are never further apart than 21 times the distance of their places.",
+        "table": {
+          "head": [
+            "x",
+            "value",
+            "what"
+          ],
+          "rows": [
+            [
+              "-1",
+              "-6",
+              "end, lowest"
+            ],
+            [
+              "0",
+              "1",
+              "slope 0"
+            ],
+            [
+              "1/2",
+              "3/4",
+              "slope 0"
+            ],
+            [
+              "2",
+              "21",
+              "end, highest"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "onedelta(x^2, 0, 3, 1/10)",
+      "result": {
+        "typed": "\\operatorname{onedelta}\\left(x^{2}, 0, 3, \\frac{1}{10}\\right)",
+        "text": "1/60",
+        "tex": "\\frac{1}{60}",
+        "decimal": "0.01666666667",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "2x",
+            "tex": "2x"
+          },
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 6, at x = 3."
+          },
+          {
+            "say": "The slope never has a larger size than 6. So a distance below 1/10 : 6 is enough."
+          }
+        ],
+        "note": "This works at every place between the two ends. At some places, a larger one works, too."
+      }
+    },
+    {
+      "line": "onedelta(1/x, 1, 2, 1/100)",
+      "result": {
+        "typed": "\\operatorname{onedelta}\\left(\\frac{1}{x}, 1, 2, \\frac{1}{100}\\right)",
+        "text": "1/100",
+        "tex": "\\frac{1}{100}",
+        "decimal": "0.01",
+        "steps": [
+          {
+            "say": "Take the derivative:",
+            "text": "-1/x^2",
+            "tex": "-\\frac{1}{x^{2}}"
+          },
+          {
+            "say": "The smallest value is -1, at x = 1. The largest is -1/4, at x = 2."
+          },
+          {
+            "say": "The slope never has a larger size than 1. So a distance below 1/100 : 1 is enough."
+          }
+        ],
+        "note": "This works at every place between the two ends. At some places, a larger one works, too."
+      }
+    },
+    {
+      "line": "onedelta(4, 1, 2, 1/100)",
+      "result": {
+        "typed": "\\operatorname{onedelta}\\left(4, 1, 2, \\frac{1}{100}\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "The slope is the same everywhere:",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "The function doesn't change, so any delta works."
+      }
+    },
+    {
+      "line": "farapart(x^2, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(x^{2}, 1, \\frac{1}{100}\\right)",
+        "text": "[128, 25601/200]",
+        "tex": "\\left[128, \\frac{25601}{200}\\right]",
+        "decimal": "128, 128.005",
+        "steps": [
+          {
+            "say": "The two places are less than 1/100 apart: the distance is 0.005."
+          },
+          {
+            "say": "The two values are 1.28003 apart, and that's at least 1."
+          }
+        ],
+        "note": "So delta = 1/100 isn't enough for all places at once.",
+        "table": {
+          "head": [
+            "x",
+            "value"
+          ],
+          "rows": [
+            [
+              "128",
+              "16384"
+            ],
+            [
+              "25601/200",
+              "655411201/40000"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farapart(1/x, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(\\frac{1}{x}, 1, \\frac{1}{100}\\right)",
+        "text": "[1/200, 1/400]",
+        "tex": "\\left[\\frac{1}{200}, \\frac{1}{400}\\right]",
+        "decimal": "0.005, 0.0025",
+        "steps": [
+          {
+            "say": "The two places are less than 1/100 apart: the distance is 0.0025."
+          },
+          {
+            "say": "The two values are 200 apart, and that's at least 1."
+          }
+        ],
+        "note": "So delta = 1/100 isn't enough for all places at once.",
+        "table": {
+          "head": [
+            "x",
+            "value"
+          ],
+          "rows": [
+            [
+              "1/200",
+              "200"
+            ],
+            [
+              "1/400",
+              "400"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farapart(2x, 1, 1/100)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(2x, 1, \\frac{1}{100}\\right)",
+        "text": "none found",
+        "tex": "\\text{none found}",
+        "steps": [
+          {
+            "say": "Places far out were tried, and places close to those without a value."
+          }
+        ],
+        "note": "That's no proof, but perhaps this delta works everywhere."
+      }
+    },
+    {
+      "line": "farapart(sqrt(x), 1/10, 1/100)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(\\sqrt{x}, \\frac{1}{10}, \\frac{1}{100}\\right)",
+        "text": "none found",
+        "tex": "\\text{none found}",
+        "steps": [
+          {
+            "say": "Places far out were tried, and places close to those without a value."
+          }
+        ],
+        "note": "That's no proof, but perhaps this delta works everywhere."
+      }
+    },
+    {
+      "line": "farapart(exp(x), 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(\\exp\\left(x\\right), 1, \\frac{1}{10}\\right)",
+        "text": "[4, 81/20]",
+        "tex": "\\left[4, \\frac{81}{20}\\right]",
+        "decimal": "4, 4.05",
+        "steps": [
+          {
+            "say": "The two places are less than 1/10 apart: the distance is 0.05."
+          },
+          {
+            "say": "The two values are 2.79931 apart, and that's at least 1."
+          }
+        ],
+        "note": "So delta = 1/10 isn't enough for all places at once.",
+        "table": {
+          "head": [
+            "x",
+            "value"
+          ],
+          "rows": [
+            [
+              "4",
+              "54.59815"
+            ],
+            [
+              "81/20",
+              "57.397457"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farapart(1/(x - 3), 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(\\frac{1}{x - 3}, 1, \\frac{1}{10}\\right)",
+        "text": "[61/20, 121/40]",
+        "tex": "\\left[\\frac{61}{20}, \\frac{121}{40}\\right]",
+        "decimal": "3.05, 3.025",
+        "steps": [
+          {
+            "say": "The two places are less than 1/10 apart: the distance is 0.025."
+          },
+          {
+            "say": "The two values are 20 apart, and that's at least 1."
+          }
+        ],
+        "note": "So delta = 1/10 isn't enough for all places at once.",
+        "table": {
+          "head": [
+            "x",
+            "value"
+          ],
+          "rows": [
+            [
+              "61/20",
+              "20"
+            ],
+            [
+              "121/40",
+              "40"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farapart(sin(1/x), 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(\\sin\\left(\\frac{1}{x}\\right), 1, \\frac{1}{10}\\right)",
+        "text": "[1/40, 1/80]",
+        "tex": "\\left[\\frac{1}{40}, \\frac{1}{80}\\right]",
+        "decimal": "0.025, 0.0125",
+        "steps": [
+          {
+            "say": "The two places are less than 1/10 apart: the distance is 0.0125."
+          },
+          {
+            "say": "The two values are 1.739 apart, and that's at least 1."
+          }
+        ],
+        "note": "So delta = 1/10 isn't enough for all places at once.",
+        "table": {
+          "head": [
+            "x",
+            "value"
+          ],
+          "rows": [
+            [
+              "1/40",
+              "0.74511316"
+            ],
+            [
+              "1/80",
+              "-0.99388865"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farapart(sin(x^2), 1, 1/10)",
+      "result": {
+        "typed": "\\operatorname{farapart}\\left(\\sin\\left(x^{2}\\right), 1, \\frac{1}{10}\\right)",
+        "text": "[2048, 40961/20]",
+        "tex": "\\left[2048, \\frac{40961}{20}\\right]",
+        "decimal": "2048, 2048.05",
+        "steps": [
+          {
+            "say": "The two places are less than 1/10 apart: the distance is 0.05."
+          },
+          {
+            "say": "The two values are 1.90546 apart, and that's at least 1."
+          }
+        ],
+        "note": "So delta = 1/10 isn't enough for all places at once.",
+        "table": {
+          "head": [
+            "x",
+            "value"
+          ],
+          "rows": [
+            [
+              "2048",
+              "0.97512939"
+            ],
+            [
+              "40961/20",
+              "-0.93032976"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "staysin(cos(x), 0, 1)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(\\cos\\left(x\\right), 0, 1\\right)",
+        "text": "[0.7390851332]",
+        "tex": "\\left[0.7390851332\\right]",
+        "steps": [
+          {
+            "say": "The smallest value is cos(1), at x = 1. The largest is 1, at x = 0."
+          },
+          {
+            "say": "So all values are from cos(1) to 1. That's inside the interval from 0 to 1."
+          },
+          {
+            "say": "Where x and the value are the same, the point stays:",
+            "text": "cos(x) = x",
+            "tex": "\\cos\\left(x\\right) = x"
+          }
+        ],
+        "note": "A function without gaps that sends an interval into itself always has a point that stays."
+      }
+    },
+    {
+      "line": "staysin(x^2, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(x^{2}, 0, 1\\right)",
+        "text": "[0, 1]",
+        "tex": "\\left[0, 1\\right]",
+        "steps": [
+          {
+            "say": "The smallest value is 0, at x = 0. The largest is 1, at x = 1."
+          },
+          {
+            "say": "So all values are from 0 to 1. That's inside the interval from 0 to 1."
+          },
+          {
+            "say": "Where x and the value are the same, the point stays:",
+            "text": "x^2 = x",
+            "tex": "x^{2} = x"
+          }
+        ],
+        "note": "A function without gaps that sends an interval into itself always has a point that stays."
+      }
+    },
+    {
+      "line": "staysin((x + 2/x)/2, 1, 2)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(\\frac{x + \\frac{2}{x}}{2}, 1, 2\\right)",
+        "text": "[sqrt(2)]",
+        "tex": "\\left[\\sqrt{2}\\right]",
+        "decimal": "1.414213562",
+        "steps": [
+          {
+            "say": "The smallest value is sqrt(2), at x = sqrt(2). The largest is 3/2, at x = 1 and 2."
+          },
+          {
+            "say": "So all values are from sqrt(2) to 3/2. That's inside the interval from 1 to 2."
+          },
+          {
+            "say": "Where x and the value are the same, the point stays:",
+            "text": "(x + 2/x)/2 = x",
+            "tex": "\\frac{x + \\frac{2}{x}}{2} = x"
+          }
+        ],
+        "note": "A function without gaps that sends an interval into itself always has a point that stays."
+      }
+    },
+    {
+      "line": "staysin(x + 1, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(x + 1, 0, 1\\right)",
+        "text": "no",
+        "tex": "\\text{no}",
+        "steps": [
+          {
+            "say": "The smallest value is 1, at x = 0. The largest is 2, at x = 1."
+          },
+          {
+            "say": "So all values are from 1 to 2. That's not all inside the interval from 0 to 1."
+          }
+        ],
+        "note": "The values leave the interval, so the theorem promises nothing here."
+      }
+    },
+    {
+      "line": "staysin(1 - x, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(1 - x, 0, 1\\right)",
+        "text": "[1/2]",
+        "tex": "\\left[\\frac{1}{2}\\right]",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The smallest value is 0, at x = 1. The largest is 1, at x = 0."
+          },
+          {
+            "say": "So all values are from 0 to 1. That's inside the interval from 0 to 1."
+          },
+          {
+            "say": "Where x and the value are the same, the point stays:",
+            "text": "1 - x = x",
+            "tex": "1 - x = x"
+          }
+        ],
+        "note": "A function without gaps that sends an interval into itself always has a point that stays."
+      }
+    },
+    {
+      "line": "staysin(3, 0, 5)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(3, 0, 5\\right)",
+        "text": "[3]",
+        "tex": "\\left[3\\right]",
+        "steps": [
+          {
+            "say": "The value is 3 everywhere."
+          },
+          {
+            "say": "So all values are from 3 to 3. That's inside the interval from 0 to 5."
+          },
+          {
+            "say": "Where x and the value are the same, the point stays:",
+            "text": "3 = x",
+            "tex": "3 = x"
+          }
+        ],
+        "note": "A function without gaps that sends an interval into itself always has a point that stays."
+      }
+    },
+    {
+      "line": "staysin(x^3 + 1/4, 0, 1)",
+      "result": {
+        "typed": "\\operatorname{staysin}\\left(x^{3} + \\frac{1}{4}, 0, 1\\right)",
+        "text": "[0.2695944364, 0.8375654353]",
+        "tex": "\\left[0.2695944364, 0.8375654353\\right]",
+        "steps": [
+          {
+            "say": "The smallest value is 1/4, at x = 0. The largest is 5/4, at x = 1."
+          },
+          {
+            "say": "So all values are from 1/4 to 5/4. That's not all inside the interval from 0 to 1."
+          },
+          {
+            "say": "Where x and the value are the same, the point stays:",
+            "text": "x^3 + 1/4 = x",
+            "tex": "x^{3} + \\frac{1}{4} = x"
+          }
+        ],
+        "note": "The values leave the interval, so the theorem promises nothing here."
       }
     }
   ],

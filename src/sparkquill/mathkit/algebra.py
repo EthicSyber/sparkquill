@@ -1937,7 +1937,7 @@ def _undo(f: Expr, v: Expr, x: str, out: Solutions, depth: int) -> list[Expr]:
                 say((f"{'A square root' if q.denominator == 2 else 'An even root'} is never negative, so no real number works.", None))
                 return []
             f, v = b, expand(power(v, num(1 / q)))
-            say((f"Raise both sides to the power {_by(num(1 / q))}." if q.numerator == 1 else f"Take the {ordinal(abs(q.numerator))} root of both sides."
+            say(("Turn both sides upside down." if q == -1 else f"Raise both sides to the power {_by(num(1 / q))}." if q.numerator == 1 else f"Take the {ordinal(abs(q.numerator))} root of both sides."
                  if q.denominator == 1 else "Undo the power.", equation(f, v)))
         elif f.kind == "^":
             b, e = f.args

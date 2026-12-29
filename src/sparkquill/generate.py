@@ -100,6 +100,7 @@ TOPICS = (
     Topic("fields-and-codes", "Endless fields and codes", "Finite fields, codes that repair errors, numbers made of roots, ruler and compass, and the groups of equations.", "math"),
     Topic("limits-of-sequences", "Endless limits of sequences", "Upper and lower edges, fractions between numbers, distances, finding the place for epsilon, limit rules, recursive sequences and cluster points.", "math"),
     Topic("infinite-sums", "Endless infinite sums", "Partial sums, telescopes, which series converge, ratios and roots, changing signs, another order, products, digits that repeat and the Cantor set.", "math"),
+    Topic("continuity", "Endless continuity", "Delta for an epsilon, limits at a place, kinds of gaps, strange functions, open and closed sets, covers, values in between, one delta for all places, inverses and points that stay.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -17175,6 +17176,309 @@ def _sms_cantor(rng: Rng) -> Made:
             "why": "You can write it in base three with the digits 0 and 2 only. The others fall into a middle third at one of the first steps."}
 
 
+EPS, DELTA, MINUS_ONE, SWING = "\\varepsilon", "\\delta", "-1", "\\sin(\\frac{1}{x})"
+GAP_WORDS = {"hole": "a hole", "jump": "a jump", "pole": "a pole", "wild": "a wild gap"}
+GAPS_AT_0 = {
+    "hole": ("\\frac{\\sin(x)}{x}", "\\frac{x^2}{x}", "x\\sin(\\frac{1}{x})", "\\frac{x^2 + 3x}{x}", "x^2\\cos(\\frac{1}{x})", "\\frac{x^3 - x}{x}"),
+    "jump": ("\\frac{|x|}{x}", "\\frac{x + |x|}{x}", "\\frac{3|x|}{x}", "x + \\frac{|x|}{x}", "\\frac{x}{|x|}", "\\frac{x^2 - |x|}{x}"),
+    "pole": ("\\frac{1}{x}", "\\frac{1}{x^2}", "\\frac{\\cos(x)}{x}", "\\frac{x + 1}{x}", "\\frac{1}{|x|}", "\\frac{5}{x^3}"),
+    "wild": ("\\sin(\\frac{1}{x})", "\\cos(\\frac{1}{x})", "\\sin(\\frac{1}{x^2})", "2\\cos(\\frac{3}{x})", "1 + \\sin(\\frac{2}{x})", "x + \\cos(\\frac{1}{x})"),
+}
+GAP_WHYS = {
+    "hole": "Both sides have the same limit. With that number as its value, the gap is closed.",
+    "jump": "Both sides have a limit, but not the same one.",
+    "pole": "The values grow without end near 0.",
+    "wild": "The values swing up and down endlessly often, and the swings don't get smaller.",
+}
+SET_WORDS = {"open": "open", "closed": "closed", "neither": "neither of them", "both": "open and closed"}
+SETS_OPEN = ("(0, 1)", "\\{x : x \\ne 2\\}", "\\{x : x^2 > 4\\}", "(-\\infty, 3)", "(0, 1) \\cup (2, 5)", "\\{x : x^2 < 7\\}")
+SETS_CLOSED = ("[0, 1]", "\\{1, 2, 3\\}", "\\{x : x^2 \\ge 4\\}", "(-\\infty, 3]", "[0, 1] \\cup [2, 5]", "\\{x : x^3 = x\\}")
+SETS_NEITHER = ("[0, 1)", "(2, 7]", "[0, 1] \\cup (2, 5)", "\\{x : 0 < x \\le 3\\}", "(0, 1) \\cup \\{4\\}", "\\{x : 1 \\le x^2 < 9\\}")
+SETS_COMPACT = ("[2, 7]", "\\{1, 2, 3\\}", "[0, 1] \\cup [4, 5]", "\\{x : x^2 \\le 5\\}", "\\{x : x^3 = x\\}", "\\{x : 1 \\le x^2 \\le 9\\}")
+SETS_LOOSE = ("(0, 1)", "[0, 1)", "\\{x : x \\ge 0\\}", "\\{x : x^2 \\ge 4\\}", "(-\\infty, 3]", "\\{x : x^2 < 7\\}", "\\{x : 0 < x \\le 3\\}")
+ZERO_SURE = ("x^3 + x - 1", "\\cos(x) - x", "x^5 - \\frac{1}{2}", "2^x - \\frac{3}{2}", "x^2 + 3x - 2", "\\sqrt{x} - \\frac{1}{3}")
+ZERO_NOT = ("\\frac{1}{2x - 1}", "x^2 + 1", "(2x - 1)^2", "x^2 - x", "\\cos(x)", "2^x", "\\frac{1}{3x - 1}")
+ONE_FITS_ALL = ("5x - 2 \\text{ on } (-\\infty, \\infty)", "\\sin(x) \\text{ on } (-\\infty, \\infty)", "x^2 \\text{ on } [0, 100]", "\\sqrt{x} \\text{ on } [0, 1]", "\\frac{1}{x} \\text{ on } [1, 2]", "x^3 \\text{ on } [-5, 5]")
+ONE_IS_NOT_ENOUGH = ("x^2 \\text{ on } (-\\infty, \\infty)", "\\frac{1}{x} \\text{ on } (0, 1)", "\\sin(\\frac{1}{x}) \\text{ on } (0, 1)", "x^3 \\text{ on } [0, \\infty)", "2^x \\text{ on } [0, \\infty)", "\\frac{1}{x^2} \\text{ on } (0, 5]")
+
+
+def _con_line_delta(rng: Rng) -> Made:
+    m, b, e = rng.int(2, 12), rng.int(-9, 9), rng.pick((2, 5, 10, 100))
+    if rng.int(0, 1) == 1:
+        m = -m
+    size = abs(m)
+    return _part_is(f"{_f('f(x) = ' + _poly(m, b))} and {_f(EPS + ' = ' + _frac(1, e))}. What's the largest {_f(DELTA)} that works?", 1, size * e, [(1, e), (size, e), (1, size), (1, size + e)],
+                    f"The distance of two values is {_f(str(size))} times the distance of their places, so divide {_f(EPS)} by {_f(str(size))}.")
+
+
+def _con_line_reach(rng: Rng) -> Made:
+    m, b, d = rng.int(2, 12), rng.int(-9, 9), rng.int(2, 20)
+    return _part_is(f"{_f('f(x) = ' + _poly(m, b))}. You stay within a distance of {_f(_frac(1, d))} of a place. How far can the value be from the value there at most?", m, d, [(1, m * d), (1, d), (m, 1), (d, m)],
+                    f"It's {_f(str(m))} times {_f(_frac(1, d))}.")
+
+
+def _con_factor(rng: Rng) -> Made:
+    a, b = rng.int(1, 12), rng.int(0, 12)
+    return _rest_is(f"You stay less than 1 away from {_f(f'a = {a}')}. What's the smallest number that {_f('|' + _poly(1, b) + '|')} always stays below?", a + b + 1, [a + b, a + b + 2, b + 1, 2 * a + b], f"There, {_f('x')} is below {_f(str(a + 1))}.")
+
+
+def _con_square_delta(rng: Rng) -> Made:
+    a, e = rng.int(1, 12), rng.pick((2, 5, 10, 100))
+    m = 2 * a + 1
+    return _part_is(f"{_f('f(x) = x^2')} at {_f(f'a = {a}')}. You stay less than 1 away from {_f('a')}, so {_f(f'|x + {a}| < {m}')}. Which {_f(DELTA)} do you get for {_f(EPS + ' = ' + _frac(1, e))} with the recipe?", 1, m * e, [(1, 2 * a * e), (1, m), (1, e), (m, e)],
+                    f"It's {_f(EPS)} divided by {_f(str(m))}, and that's below 1.")
+
+
+def _con_root_delta(rng: Rng) -> Made:
+    k, e = rng.int(1, 9), rng.pick((2, 3, 4, 5, 10))
+    low = _frac(k * e - 1, e)
+    return _part_is(f"{_f('f(x) = ' + ROOT + '{x}')} at {_f(f'a = {k * k}')}, and {_f(EPS + ' = ' + _frac(1, e))}. What's the largest {_f(DELTA)} that works?", 2 * k * e - 1, e * e, [(2 * k * e + 1, e * e), (1, e * e), (2 * k, e), (1, 2 * k * e)],
+                    f"To the left, the root may go down to {_f(low)}, so {_f('x')} down to {_f(_frac((k * e - 1) ** 2, e * e))}. To the right, there's more room.")
+
+
+def _con_over_delta(rng: Rng) -> Made:
+    k = rng.int(2, 15)
+    return _part_is(f"{_f('f(x) = ' + _tall(1, 'x'))} at {_f('a = ' + _frac(1, k))}, and {_f(EPS + ' = 1')}. What's the largest {_f(DELTA)} that works?", 1, k * (k + 1), [(1, k * (k - 1)), (1, k + 1), (1, k * k), (1, k)],
+                    f"The value is {_f(str(k))}. It reaches {_f(str(k + 1))} at {_f(_frac(1, k + 1))}, and that's closer than the place on the right.")
+
+
+def _con_both_sides(rng: Rng) -> Made:
+    p, q = rng.int(2, 30), rng.int(31, 60)
+    left, right = (p, q) if rng.int(0, 1) == 1 else (q, p)
+    return _part_is(f"On the left of {_f('a')}, {_f(DELTA + ' = ' + _frac(1, left))} works, and on the right {_f(DELTA + ' = ' + _frac(1, right))}. What's the largest one that surely works on both sides?", 1, q, [(1, p), (1, p + q), (p + q, p * q), (1, q - p)],
+                    "Take the smaller one. A narrower strip is always fine.")
+
+
+def _con_hole(rng: Rng) -> Made:
+    a, b = rng.int(-9, 9), rng.int(-9, 9)
+    if not a:
+        a = 10
+    top = _poly(1, b - a, -a * b)
+    return _num_is(f"What's the limit of {_f(_tall(top, _poly(1, -a)))} at {_f(str(a))}?", a + b, [b - a, 0, a - b, b, 2 * a], f"Above, there's a factor {_f(_poly(1, -a))}. Without it, {_f(_poly(1, b))} is left.")
+
+
+def _con_one_side(rng: Rng) -> Made:
+    m, b, right = rng.int(1, 9), rng.int(-9, 9), rng.int(0, 1) == 1
+    size = "|x|" if m == 1 else f"{m}|x|"
+    rest = "" if not b else f" + {b}" if b > 0 else f" - {-b}"
+    out = b + m if right else b - m
+    return _num_is(f"What does {_f(_tall(size, 'x') + rest)} go to at 0, if you come from the {'right' if right else 'left'}?", out, [2 * b - out, b, m, -m, 0], f"On this side, the fraction is always {_f(str(m if right else -m))}.")
+
+
+def _con_jump_size(rng: Rng) -> Made:
+    k, m = rng.int(1, 9), rng.int(1, 9)
+    top = f"{_poly(k, 0)} + {'' if m == 1 else m}|x|"
+    return _rest_is(f"How far does {_f(_tall(top, 'x'))} jump at 0?", 2 * m, [m, k + m, abs(k - m), 2 * k, k], f"On the left it's {_f(str(k - m))}, and on the right {_f(str(k + m))}.")
+
+
+def _con_glue(rng: Rng) -> Made:
+    a, k = rng.int(-6, 6), rng.int(-9, 9)
+    if k == 0:
+        k = 10
+    end = k * a
+    return _num_is(f"{_f('f(x) = x^2 + c')} for {_f(f'x {LE} {a}')}, and {_f('f(x) = ' + _poly(k, 0))} for {_f(f'x > {a}')}. For which {_f('c')} is there no gap?", end - a * a, [a * a - end, end, end + a * a, k - a * a, a * a],
+                    f"The pieces end at {_f(f'{a * a} + c')} and {_f(str(end))}.")
+
+
+def _con_glue_factor(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(-9, 9)
+    if b == 0:
+        b = 10
+    return _part_is(f"{_f('f(x) = ' + ('cx + ' if b > 0 else 'cx - ') + str(abs(b)))} for {_f(f'x {LE} {a}')}, and {_f('f(x) = x^2')} for {_f(f'x > {a}')}. For which {_f('c')} is there no gap?", a * a - b, a, [(a * a + b, a), (a * a - b, 1), (a, 1), (b, a)],
+                    f"At {_f(f'x = {a}')}, both pieces have to have the height {_f(str(a * a))}. Solve for {_f('c')}.")
+
+
+def _con_kind(rng: Rng) -> Made:
+    kind = rng.pick(tuple(GAPS_AT_0))
+    return {"prompt": f"Which kind of gap does {_f(rng.pick(GAPS_AT_0[kind]))} have at 0?", "right": GAP_WORDS[kind], "wrong": [w for k, w in GAP_WORDS.items() if k != kind], "why": GAP_WHYS[kind]}
+
+
+def _con_which_gap(rng: Rng) -> Made:
+    kind = rng.pick(tuple(GAPS_AT_0))
+    right = rng.pick(GAPS_AT_0[kind])
+    return {"prompt": f"Which of these functions has {GAP_WORDS[kind]} at 0?", "right": _f(right), "wrong": [_f(rng.pick(v)) for k, v in GAPS_AT_0.items() if k != kind], "why": GAP_WHYS[kind]}
+
+
+def _con_inside(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 9), rng.int(-9, 9), rng.int(1, 9)
+    row = _tall(f"{_poly(a, 0, letter='n')} + {c}", "n")
+    return _num_is(f"{_f('f(x) = ' + _poly(1, 0, b))} and {_f('x_n = ' + row)}. What does {_f('f(x_n)')} go to?", a * a + b, [a + b, (a + c) ** 2 + b, a * a, 2 * a + b], f"{_f(f'x_n {TENDS} {a}')}, and {_f('f')} has no gap there. So it's {_f(f'f({a})')}.")
+
+
+def _con_swings(rng: Rng) -> Made:
+    k, up = rng.int(0, 3), rng.int(1, 9)
+    turn = ("", " + \\frac{\\pi}{2}", " + \\pi", " + \\frac{3\\pi}{2}")[k]
+    value = (0, 1, 0, -1)[k]
+    size = "" if up == 1 else str(up)
+    row = _tall(1, "2\\pi n" + turn)
+    return _num_is(f"{_f('f(x) = ' + size + SWING)} and {_f('x_n = ' + row)}. What does {_f('f(x_n)')} go to?", up * value, [up, -up, 0, 2 * up], f"All the values are {_f(str(up * value))}. Another sequence gives another number, so there's no limit at 0.")
+
+
+def _con_recipe(rng: Rng) -> Made:
+    k = rng.int(2, 15)
+    c = k * (k - 1)
+    return _rest_is(f"{_f('x_{n + 1} = ' + ROOT + '{x_n + ' + str(c) + '}')} goes to a number. Which one?", k, [k - 1, c, k + 1, 2 * k], f"The limit goes inside the root, so {_f('L^2 = L + ' + str(c))}. The other solution is below 0.")
+
+
+def _con_sign(rng: Rng) -> Made:
+    v, a = rng.int(1, 40), rng.int(-9, 9)
+    return _part_is(f"{_f('f')} is continuous, and {_f(f'f({a}) = {v}')}. Around {_f(str(a))}, there's a strip in which {_f('f(x)')} stays above which number, if you take {_f(EPS + ' = ' + _frac(v, 2))}?", v, 2, [(v, 1), (0, 1), (v, 4), (3 * v, 2)], f"{_f(f'{v} - ' + _frac(v, 2))}")
+
+
+def _con_thomae(rng: Rng) -> Made:
+    (p, q), k = _share(rng), rng.int(1, 6)
+    return _part_is(f"What's the value of Thomae's function at {_f(_tall(p * k, q * k))}?", 1, q, [(1, q * k), (p, q), (0, 1), (1, p)], f"In lowest terms, it's {_f(_frac(p, q))}, and the value is one over the number below the line." if k > 1 else "It's already in lowest terms. The value is one over the number below the line.")
+
+
+def _con_thomae_count(rng: Rng) -> Made:
+    n = rng.int(2, 9)
+    count = 2 + sum(1 for q in range(2, n + 1) for p in range(1, q) if math.gcd(p, q) == 1)
+    return _rest_is(f"At how many places from 0 to 1, with both ends, is Thomae's function at least {_f(_frac(1, n))}?", count, [count - 2, count - 1, n, n * (n + 1) // 2, 2 * n], f"Count the fractions in lowest terms with a bottom up to {n}, and 0 and 1.")
+
+
+def _con_thomae_delta(rng: Rng) -> Made:
+    n = rng.int(3, 40)
+    m = n if n % 2 else n - 1
+    return _part_is(f"How far is it from {_f(_frac(1, 2))} to the closest other fraction with a bottom of at most {n}?", 1, 2 * m, [(1, 2 * m + 2), (1, m), (1, 2), (1, n * n)], f"It's {_f(_frac((m - 1) // 2, m))}: the bottom has to be odd to come closest.")
+
+
+def _con_stairs(rng: Rng) -> Made:
+    n = rng.int(2, 5)
+    digits = [2 * rng.int(0, 1) for _ in range(n)]
+    digits[-1] = 2
+    height = sum(2 ** (n - 1 - i) for i, d in enumerate(digits) if d)
+    place = "".join(map(str, digits))
+    size = sum(3 ** (n - 1 - i) * d for i, d in enumerate(digits))
+    return _part_is(f"In base three, a point of the Cantor set is {_f('0.' + place)}. How high is the devil's staircase there?", height, 2 ** n, [(size, 3 ** n), (height, 3 ** n), (2 ** n - height, 2 ** n), (2 * height, 2 ** n)],
+                    f"Turn each 2 into a 1, and read {_f('0.' + place.replace('2', '1'))} in base two.")
+
+
+def _con_set_kind(rng: Rng) -> Made:
+    kind = rng.pick(("open", "closed", "neither"))
+    word = SET_WORDS[kind]
+    why = {"open": "Around each of its points, there's room in the set.", "closed": "Around each point outside, there's room outside. But an edge point is in the set, so it isn't open.", "neither": "One edge point is in the set, and another one is missing."}[kind]
+    return {"prompt": f"Is {_f(rng.pick({'open': SETS_OPEN, 'closed': SETS_CLOSED, 'neither': SETS_NEITHER}[kind]))} open or closed?", "right": word, "wrong": [w for w in SET_WORDS.values() if w != word], "why": why}
+
+
+def _con_room(rng: Rng) -> Made:
+    a, w, q = rng.int(-9, 9), rng.int(1, 4), rng.int(3, 9)
+    p = rng.int(1, w * q - 1)
+    room = min(p, w * q - p)
+    return _part_is(f"{_f(f'x = {_frac(a * q + p, q)}')} is in the open interval {_f(f'({a}, {a + w})')}. What's the largest {_f('r')} so that {_f('(x - r, x + r)')} stays in it?", room, q, [(w * q - room, q), (w, 2), (w, 1), (1, q), (room, 2 * q)], "It's the distance to the closer end.")
+
+
+def _con_compact(rng: Rng) -> Made:
+    return {"prompt": "Which of these sets is compact?", "right": _f(rng.pick(SETS_COMPACT)), "wrong": [_f(t) for t in rng.shuffled(SETS_LOOSE)[:3]], "why": "It has to be closed and bounded. Each of the others misses an edge point or goes on forever."}
+
+
+def _con_pieces(rng: Rng) -> Made:
+    p, q, w = rng.int(1, 5), rng.int(2, 12), rng.int(1, 5)
+    least = w * q // p + 1
+    exact = w * q % p == 0
+    return _rest_is(f"How many open intervals of the length {_f(_frac(p, q))} do you need at least to cover {_f(f'[0, {w}]')}?", least, [least - 1, least + 1, 2 * least, w * q], f"Together, they have to be longer than {_f(str(w))}, because they overlap." + (f" With {_f(str(least - 1))}, the length would be exactly {_f(str(w))}, and that isn't enough." if exact else ""))
+
+
+def _con_halving(rng: Rng) -> Made:
+    a, k = rng.int(1, 6), rng.int(0, 1)
+    n = a * a + rng.int(1, 2 * a)
+    low = 4 * a
+    for step in (2, 1):
+        if (low + step) ** 2 <= 16 * n:
+            low += step
+    out = low + k
+    return _part_is(f"You look for a zero of {_f(_poly(1, 0, -n))} in {_f(f'[{a}, {a + 1}]')} and cut the interval in half twice. What's the {'right' if k else 'left'} end after that?", out, 4, [(low + 1 - k, 4), (2 * a + 1, 2), (a, 1), (a + 1, 1), (low + 2, 4)],
+                    f"Keep the half where the sign changes. After two cuts, it's {_f(f'[{_frac(low, 4)}, {_frac(low + 1, 4)}]')}.")
+
+
+def _con_cuts(rng: Rng) -> Made:
+    w, n = rng.int(1, 9), rng.pick((10, 50, 100, 200, 500, 1000, 5000, 10000))
+    k = next(k for k in range(40) if 2 ** k > w * n)
+    return _rest_is(f"An interval has the length {_f(str(w))}. How often do you have to cut it in half until it's shorter than {_f(_frac(1, n))}?", k, [k - 1, k + 1, w * n, 2 * k], f"You need {_f(f'2^k > {w * n}')}.")
+
+
+def _con_heights(rng: Rng) -> Made:
+    a, p, q = rng.int(1, 9), rng.int(-20, 20), rng.int(-20, 20)
+    if p == q:
+        q = p + 7
+    return _rest_is(f"{_f('f')} is continuous on {_f(f'[0, {a}]')} with {_f(f'f(0) = {p}')} and {_f(f'f({a}) = {q}')}. How many whole numbers does it reach for sure?", abs(p - q) + 1, [abs(p - q), abs(p - q) - 1, a + 1, abs(p + q)], f"No height is skipped, so all from {_f(str(min(p, q)))} to {_f(str(max(p, q)))} are reached.")
+
+
+def _con_zero(rng: Rng) -> Made:
+    return {"prompt": f"For which of these functions does the intermediate value theorem promise a zero in {_f('[0, 1]')}, with values below 0 at one end and above 0 at the other?", "right": _f(rng.pick(ZERO_SURE)), "wrong": [_f(t) for t in rng.shuffled(ZERO_NOT)[:3]], "why": "The others have a gap in the interval, or the values at the ends don't have different signs."}
+
+
+def _con_highest(rng: Rng) -> Made:
+    k, b = rng.int(2, 12), rng.int(1, 9)
+    top, low = (k * k, 4) if 2 * b >= k else (b * (k - b), 1)
+    return _part_is(f"What's the largest value of {_f(f'x({k} - x)')} on {_f(f'[0, {b}]')}?", top, low, [(b * (k - b), 1), (k * k, 4), (k, 2), (b, 1), (0, 1)], f"The top of the parabola is at {_f(_frac(k, 2))}. That's {'in the interval' if 2 * b >= k else 'outside, so the right end is the highest place'}.")
+
+
+def _con_spread(rng: Rng) -> Made:
+    h, b = rng.int(1, 6), rng.int(1, 12)
+    f = lambda x: x * x - 2 * h * x  # noqa: E731
+    low, high = -h * h if b >= h else f(b), max(0, f(b))
+    return _rest_is(f"The values of {_f(_poly(1, -2 * h, 0))} on {_f(f'[0, {b}]')} are the interval {_f('[m, M]')}. How long is it?", high - low, [abs(f(b)), h * h, high, high - low + 1, b], f"The lowest value is {_f(str(low))}, and the highest is {_f(str(high))}.")
+
+
+def _con_steepest(rng: Rng) -> Made:
+    b, c = rng.int(-9, 9), rng.int(1, 9)
+    right = max(abs(b), abs(2 * c + b))
+    return _rest_is(f"What's the smallest {_f('L')} with {_f(f'|f(x) - f(y)| {LE} L|x - y|')} for {_f('f(x) = ' + _poly(1, b, 0))} on {_f(f'[0, {c}]')}?", right, [c + b, 2 * c, abs(b), 2 * c + abs(b), c * c, right + 1], f"The slope goes from {_f(str(b))} to {_f(str(2 * c + b))}. Its largest size counts.")
+
+
+def _con_steepest_over(rng: Rng) -> Made:
+    a, p = rng.int(1, 9), rng.int(1, 6)
+    q = p + rng.int(1, 6)
+    return _part_is(f"What's the smallest {_f('L')} with {_f(f'|f(x) - f(y)| {LE} L|x - y|')} for {_f('f(x) = ' + _tall(a, 'x'))} on {_f(f'[{p}, {q}]')}?", a, p * p, [(a, q * q), (a, p), (a, p * q), (a, 1)], f"The size of the slope is {_f(_tall(a, 'x^2'))}, and it's largest at the left end.")
+
+
+def _con_one_delta(rng: Rng) -> Made:
+    c, e = rng.int(1, 12), rng.pick((2, 5, 10, 100))
+    return _part_is(f"On {_f(f'[0, {c}]')}, {_f(f'|x^2 - y^2| {LE} {2 * c}|x - y|')}. Which {_f(DELTA)} do you get from that for {_f(EPS + ' = ' + _frac(1, e))} at all places at once?", 1, 2 * c * e, [(1, c * e), (1, 2 * c), (2 * c, e), (1, e)], f"It's {_f(EPS)} divided by {_f(str(2 * c))}.")
+
+
+def _con_furthest(rng: Rng) -> Made:
+    a, w, v, m = rng.int(-9, 9), rng.int(1, 9), rng.int(-9, 9), rng.int(2, 9)
+    up = rng.int(0, 1) == 1
+    out = v + m * w if up else v - m * w
+    return _num_is(f"{_f('f')} is a Lipschitz function with {_f(f'L = {m}')}, and {_f(f'f({a}) = {v}')}. What's the {'largest' if up else 'smallest'} value that {_f(f'f({a + w})')} can have?", out, [2 * v - out, v + m if up else v - m, m * w, v + w], f"The places are {_f(str(w))} apart, so the values are at most {_f(str(m * w))} apart.")
+
+
+def _con_uniform(rng: Rng) -> Made:
+    return {"prompt": "Which of these functions is uniformly continuous there?", "right": _f(rng.pick(ONE_FITS_ALL)), "wrong": [_f(t) for t in rng.shuffled(ONE_IS_NOT_ENOUGH)[:3]], "why": "The others get steeper and steeper towards an end that doesn't belong to the set, so no single strip is narrow enough."}
+
+
+def _con_root_all(rng: Rng) -> Made:
+    e = rng.int(2, 30)
+    return _part_is(f"{_f(f'|{ROOT}{{x}} - {ROOT}{{y}}| {LE} {ROOT}{{|x - y|}}')}. Which {_f(DELTA)} do you get from that for {_f(EPS + ' = ' + _frac(1, e))}?", 1, e * e, [(1, e), (1, 2 * e), (2, e), (1, e * e * e)], f"From {_f(ROOT + '{' + DELTA + '} = ' + EPS)}, you get {_f(DELTA + ' = ' + EPS + '^2')}.")
+
+
+def _con_way_back(rng: Rng) -> Made:
+    a, k, b = rng.int(-5, 5), rng.int(1, 9), rng.int(-9, 9)
+    y = a ** 3 + k * a + b
+    return _num_is(f"{_f('f(x) = ' + _poly(1, 0, k, b))} is strictly rising. What's {_f(f'f^{{{MINUS_ONE}}}({y})')}?", a, [-a, a + 1, a - 1, b, k], f"{_f(f'f({a}) = {y}')}, and no other place has this value.")
+
+
+def _con_stay_line(rng: Rng) -> Made:
+    (p, q), b = _share(rng), rng.int(1, 12)
+    minus = rng.int(0, 1) == 1
+    top = "-" if minus else ""
+    low = q + p if minus else q - p
+    return _part_is(f"What's the fixed point of {_f(f'g(x) = {top}{_frac(p, q)}x + {b}')}?", b * q, low, [(b * q, 2 * q - low), (b * p, q), (b, 1), (b * low, q)], f"Solve {_f('g(x) = x')}: {_f(_frac(low, q) + f'x = {b}')}.")
+
+
+def _con_stay_square(rng: Rng) -> Made:
+    a, w = rng.int(1, 8), rng.int(1, 6)
+    b = a + w
+    small = rng.int(0, 1) == 1
+    return _rest_is(f"{_f('g(x) = ' + _tall(f'x^2 + {a * b}', a + b))} has two fixed points. What's the {'smaller' if small else 'larger'} one?", a if small else b, [b if small else a, a + b, a * b, w], f"{_f('g(x) = x')} gives {_f(_poly(1, -a - b, a * b) + ' = 0')}, with the zeros {_f(str(a))} and {_f(str(b))}.")
+
+
+def _con_stay_root(rng: Rng) -> Made:
+    n = rng.int(2, 20)
+    return _rest_is(f"What's the positive fixed point of {_f('g(x) = ' + _frac(1, 2) + OPEN + 'x + ' + _tall(n * n, 'x') + SHUT)}?", n, [n * n, 2 * n, n + 1, 1], f"{_f('g(x) = x')} gives {_f(f'x^2 = {n * n}')}.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -19106,6 +19410,48 @@ KINDS: dict[str, Kind] = {
     "sms-blanket": Kind("infinite-sums", "Digits and small sets", "intermediate", _sms_blanket),
     "sms-dust": Kind("infinite-sums", "Digits and small sets", "intermediate", _sms_dust),
     "sms-cantor": Kind("infinite-sums", "Digits and small sets", "advanced", _sms_cantor, typed=False),
+    "con-line-delta": Kind("continuity", "Epsilon and delta", "entry", _con_line_delta),
+    "con-line-reach": Kind("continuity", "Epsilon and delta", "entry", _con_line_reach),
+    "con-factor": Kind("continuity", "Epsilon and delta", "entry", _con_factor),
+    "con-square-delta": Kind("continuity", "Epsilon and delta", "intermediate", _con_square_delta),
+    "con-root-delta": Kind("continuity", "Epsilon and delta", "advanced", _con_root_delta),
+    "con-over-delta": Kind("continuity", "Epsilon and delta", "advanced", _con_over_delta),
+    "con-both-sides": Kind("continuity", "Epsilon and delta", "entry", _con_both_sides),
+    "con-hole": Kind("continuity", "Limits and gaps", "entry", _con_hole),
+    "con-one-side": Kind("continuity", "Limits and gaps", "entry", _con_one_side),
+    "con-jump-size": Kind("continuity", "Limits and gaps", "intermediate", _con_jump_size),
+    "con-glue": Kind("continuity", "Limits and gaps", "entry", _con_glue),
+    "con-glue-factor": Kind("continuity", "Limits and gaps", "intermediate", _con_glue_factor),
+    "con-kind": Kind("continuity", "Limits and gaps", "intermediate", _con_kind, typed=False),
+    "con-which-gap": Kind("continuity", "Limits and gaps", "intermediate", _con_which_gap, typed=False),
+    "con-inside": Kind("continuity", "Limits and gaps", "entry", _con_inside),
+    "con-swings": Kind("continuity", "Limits and gaps", "intermediate", _con_swings),
+    "con-recipe": Kind("continuity", "Limits and gaps", "intermediate", _con_recipe),
+    "con-sign": Kind("continuity", "Limits and gaps", "entry", _con_sign),
+    "con-thomae": Kind("continuity", "Strange functions", "entry", _con_thomae),
+    "con-thomae-count": Kind("continuity", "Strange functions", "intermediate", _con_thomae_count),
+    "con-thomae-delta": Kind("continuity", "Strange functions", "advanced", _con_thomae_delta),
+    "con-stairs": Kind("continuity", "Strange functions", "intermediate", _con_stairs),
+    "con-set-kind": Kind("continuity", "Sets and covers", "entry", _con_set_kind, typed=False),
+    "con-room": Kind("continuity", "Sets and covers", "intermediate", _con_room),
+    "con-compact": Kind("continuity", "Sets and covers", "intermediate", _con_compact, typed=False),
+    "con-pieces": Kind("continuity", "Sets and covers", "intermediate", _con_pieces),
+    "con-halving": Kind("continuity", "Nothing is skipped", "intermediate", _con_halving),
+    "con-cuts": Kind("continuity", "Nothing is skipped", "intermediate", _con_cuts),
+    "con-heights": Kind("continuity", "Nothing is skipped", "entry", _con_heights),
+    "con-zero": Kind("continuity", "Nothing is skipped", "intermediate", _con_zero, typed=False),
+    "con-highest": Kind("continuity", "Nothing is skipped", "intermediate", _con_highest),
+    "con-spread": Kind("continuity", "Nothing is skipped", "intermediate", _con_spread),
+    "con-steepest": Kind("continuity", "One delta for all", "intermediate", _con_steepest),
+    "con-steepest-over": Kind("continuity", "One delta for all", "intermediate", _con_steepest_over),
+    "con-one-delta": Kind("continuity", "One delta for all", "intermediate", _con_one_delta),
+    "con-furthest": Kind("continuity", "One delta for all", "entry", _con_furthest),
+    "con-uniform": Kind("continuity", "One delta for all", "intermediate", _con_uniform, typed=False),
+    "con-root-all": Kind("continuity", "One delta for all", "intermediate", _con_root_all),
+    "con-way-back": Kind("continuity", "Ways back and fixed points", "intermediate", _con_way_back),
+    "con-stay-line": Kind("continuity", "Ways back and fixed points", "intermediate", _con_stay_line),
+    "con-stay-square": Kind("continuity", "Ways back and fixed points", "intermediate", _con_stay_square),
+    "con-stay-root": Kind("continuity", "Ways back and fixed points", "intermediate", _con_stay_root),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

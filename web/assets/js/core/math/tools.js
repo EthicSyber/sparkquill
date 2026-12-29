@@ -36,6 +36,7 @@ import * as mc from './machines.js';
 import * as mx from './matrix.js';
 import * as me from './measures.js';
 import * as nt from './numbers.js';
+import * as gg from './gaps.js';
 import * as gu from './guesses.js';
 import * as hy from './hypotheses.js';
 import * as pt from './parts.js';
@@ -2516,6 +2517,26 @@ function codeRows(rows, clock) {
   return [all.map((r) => wholes(r).map(Number)), clockOf(clock)];
 }
 
+function openClosedTool(v) {
+  const wrong = () => new MathDomainError('This needs an inequality in one letter, such as x^2 < 2.');
+  if (v instanceof SetOf) {
+    const points = new al.Solutions('x');
+    points.exact = v.items.map((x) => expression(x));
+    return explained(gg.openClosed(points, false));
+  }
+  if (!(v instanceof Rel) && !(isTree(v) && isCompound(v))) throw wrong();
+  const found = solveTool(v).value;
+  if (!(found instanceof al.Solutions)) throw wrong();
+  return explained(gg.openClosed(found));
+}
+
+function openSpans(v) {
+  if (!isList(v) || !v.every((p) => isList(p) && p.length === 2)) {
+    throw new MathDomainError('This needs a list of intervals with two ends each.', { hint: 'An example: subcover([[-1, 1], [0, 2]], 0, 1).' });
+  }
+  return v.map((p) => p.map((x) => expression(x)));
+}
+
 const boundTool = (side) => (v) => {
   if (v instanceof Rel || (isTree(v) && isCompound(v))) {
     const found = solveTool(v).value;
@@ -3336,6 +3357,17 @@ const RUN = {
   dust: (k) => explained(tt.dust(smallInt(k))),
   offthelist: (v) => explained(tt.offTheList(isList(v) ? v.map((x) => expression(x)) : [])),
   blanket: (h, k) => explained(tt.blanket(expression(h), smallInt(k))),
+  delta: (e, a, h) => explained(gg.delta(expression(e), expression(a), expression(h))),
+  kindofgap: (e, a) => explained(gg.kindOfGap(expression(e), expression(a))),
+  glue: (f, g, a) => explained(gg.glue(expression(f), expression(g), expression(a))),
+  openclosed: openClosedTool,
+  subcover: (v, a, b) => explained(gg.subCover(openSpans(v), expression(a), expression(b))),
+  thomae: (x, h = null) => explained(gg.thomae(expression(x), h && expression(h))),
+  stairs: (x) => explained(gg.stairs(expression(x))),
+  lipschitz: (e, a, b) => explained(gg.lipschitz(expression(e), expression(a), expression(b))),
+  onedelta: (e, a, b, h) => explained(gg.oneDelta(expression(e), expression(a), expression(b), expression(h))),
+  farapart: (e, h, d) => explained(gg.farApart(expression(e), expression(h), expression(d))),
+  staysin: (g, a, b) => explained(gg.staysIn(expression(g), expression(a), expression(b))),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),

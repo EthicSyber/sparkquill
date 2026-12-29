@@ -3329,6 +3329,135 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_gaps(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about continuity, answered again by trying many places."""
+    from . import test_gap_lessons as gap
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    tex = re.findall(r"\$`(.+?)`\$", prompt)
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+    near = lambda x, most=2000: Fraction(x).limit_denominator(most)  # noqa: E731
+    read = lambda t: near(value(t), 20000)  # noqa: E731
+    given = {m[0].strip(): m[1].strip() for m in (t.split("=", 1) for t in tex if "=" in t)}
+    rule = lambda t: lambda x: float(value(t, {"x": x}))  # noqa: E731
+    eps = float(value(given[r"\varepsilon"])) if r"\varepsilon" in given and name != "sign" else None
+    ok = true = None
+
+    if name in ("line-delta", "root-delta", "over-delta"):
+        at = float(value(given["a"])) if "a" in given else 3.0
+        size = gap.largest_delta(rule(given["f(x)"]), at, eps)
+        ok = lambda t: float(value(t)) == pytest.approx(size, rel=1e-6)  # noqa: E731
+    elif name == "line-reach":
+        f, d = rule(given["f(x)"]), float(value(tex[1]))
+        true = near(max(abs(f(3 + d * k / 50) - f(3)) for k in range(-50, 51)))
+    elif name == "factor":
+        a, b = v[1], v[2] if len(v) > 2 else 0
+        true = max(abs(a + b + k / 10) for k in range(-10, 11))
+    elif name == "square-delta":
+        a = int(given["a"])
+        ok = lambda t: (d := float(value(t))) < 1 and d * (2 * a + 1) == pytest.approx(eps) and gap.largest_delta(lambda x: x * x, a, eps) >= d  # noqa: E731
+    elif name == "both-sides":
+        true = min(read(t.split("=")[1]) for t in tex[1:3])
+    elif name == "hole":
+        true = round(rule(tex[0])(float(tex[1]) + 1e-6), 3)
+    elif name in ("one-side", "jump-size"):
+        f = lambda way: round(rule(tex[0])(way * 1e-9), 3)  # noqa: E731
+        true = f(1) - f(-1) if name == "jump-size" else f(1 if "the right?" in prompt else -1)
+    elif name in ("glue", "glue-factor"):
+        left, right, a = tex[0].split("=")[1], tex[2].split("=")[1], int(tex[1].split("le")[1])
+        ok = lambda t: float(value(left, {"x": a, "c": value(t)})) == pytest.approx(float(value(right, {"x": a})))  # noqa: E731
+    elif name == "kind":
+        ok = lambda t: t == gap.kind(rule(tex[0]))  # noqa: E731
+    elif name == "which-gap":
+        word = re.search(r"has (a .+?) at 0", prompt)[1]
+        ok = lambda t: gap.kind(rule(t)) == word  # noqa: E731
+    elif name in ("inside", "swings"):
+        n = 10 ** 6
+        x = float(value(given["x_n"], {"n": n})) if name == "inside" else 1 / math.fmod(1 / float(value(given["x_n"], {"n": 10})), 2 * math.pi) if "+" in given["x_n"] else 1 / (2 * math.pi)
+        true = round(rule(given["f(x)"])(x), 3)
+    elif name == "recipe":
+        x, c = 1.0, int(re.search(r"x_n \+ (\d+)", prompt)[1])
+        for _ in range(200):
+            x = math.sqrt(x + c)
+        true = round(x, 6)
+    elif name == "sign":
+        y = read(tex[1].split("=")[1])
+        true = y - read(given[r"\varepsilon"])
+    elif name == "thomae":
+        true = Fraction(1, read(tex[0]).denominator)
+    elif name == "thomae-count":
+        n = read(tex[0]).denominator
+        true = len({Fraction(p, k) for k in range(1, n + 1) for p in range(k + 1)})
+    elif name == "thomae-delta":
+        true = min(d for k in range(1, v[-1] + 1) for p in range(k + 1) if (d := abs(Fraction(p, k) - Fraction(1, 2))))
+    elif name == "stairs":
+        true = gap.stairs(Fraction(int(tex[0][2:], 3), 3 ** (len(tex[0]) - 2)))
+    elif name == "set-kind":
+        ok = lambda t: t == {(1, 0): "open", (0, 1): "closed", (0, 0): "neither of them"}[gap.open_closed(tex[0])[:2]]  # noqa: E731
+    elif name == "compact":
+        ok = lambda t: gap.open_closed(t)[1:] == (1, 1)  # noqa: E731
+    elif name == "room":
+        x, (a, b) = read(tex[0].split("=")[1]), (int(n) for n in re.findall(r"-?\d+", tex[1]))
+        true = min(x - a, b - x)
+    elif name == "pieces":
+        size, w = read(tex[0]), int(re.findall(r"\d+", tex[1])[1])
+        true = next(n for n in range(1, 99) if n * size > w)
+    elif name == "halving":
+        a, b = (Fraction(x) for x in re.findall(r"\d+", tex[1]))
+        f = rule(tex[0])
+        for _ in range(2):
+            m = (a + b) / 2
+            a, b = (m, b) if f(float(m)) <= 0 else (a, m)
+        true = a if "left end" in prompt else b
+    elif name == "cuts":
+        w, small, true = read(tex[0]), read(tex[1]), 0
+        while w >= small:
+            w, true = w / 2, true + 1
+    elif name == "heights":
+        p, r = (int(t.split("=")[1]) for t in tex[2:4])
+        true = len(range(min(p, r), max(p, r) + 1))
+    elif name == "zero":
+        ok = lambda t: gap.has_sure_zero(rule(t))  # noqa: E731
+    elif name in ("highest", "spread"):
+        f, b = rule(tex[0]), int(re.findall(r"\d+", tex[1])[1])
+        ys = [f(b * k / 504) for k in range(505)]
+        true = near(max(ys) - (min(ys) if name == "spread" else 0), 4)
+    elif name in ("steepest", "steepest-over"):
+        f, (a, b) = rule(given["f(x)"]), (int(n) for n in re.findall(r"\d+", tex[-1]))
+        true = near(max(abs(f(x + 1e-6) - f(x)) / 1e-6 for x in (a, b - 1e-6)), 40)
+    elif name == "one-delta":
+        c = int(re.findall(r"\d+", tex[0])[1])
+        ok = lambda t: (d := float(value(t))) * 2 * c == pytest.approx(eps) and abs(c ** 2 - (c - d) ** 2) < eps  # noqa: E731
+    elif name == "furthest":
+        size = int(given["L"])
+        at, y, to = (int(x) for x in (re.search(r"f\((-?\d+)\) = (-?\d+)", prompt)[1], re.search(r"f\((-?\d+)\) = (-?\d+)", prompt)[2], re.search(r"that \$`f\((-?\d+)\)", prompt)[1]))
+        true = y + (1 if "largest" in prompt else -1) * size * abs(to - at)
+    elif name == "uniform":
+        ok = lambda t: gap.is_uniform(*t.split(r" \text{ on } "))  # noqa: E731
+    elif name == "root-all":
+        true = near(eps * eps, 1000)
+    elif name == "way-back":
+        f, y = rule(given["f(x)"]), int(re.search(r"\((-?\d+)\)`", prompt)[1])
+        true = next(k for k in range(-9, 10) if f(k) == y)
+    elif name in ("stay-line", "stay-square", "stay-root"):
+        g = rule(given["g(x)"])
+        if name == "stay-line":
+            ok = lambda t: g(float(value(t))) == pytest.approx(float(value(t)))  # noqa: E731
+        if name == "stay-square":
+            first, second = [k for k in range(1, 40) if g(k) == k]
+            true = first if "smaller" in prompt else second
+        elif name == "stay-root":
+            ok = lambda t: value(t) > 0 and g(float(value(t))) == pytest.approx(float(value(t)))  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(float(value(t)) - float(true)) < 1e-9)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_sums(kind: str, q: dict, asked: dict | None) -> None:
     """A question about infinite sums, answered again by adding up many terms."""
     from . import test_total_lessons as add
@@ -6163,6 +6292,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("sms-"):
             check_sums(kind, q, asked)
+            continue
+        if kind.startswith("con-"):
+            check_gaps(kind, q, asked)
             continue
         if kind.startswith("gal-"):
             check_degrees(kind, q, asked)

@@ -1972,7 +1972,8 @@ export function undo(f, v, x, out, depth) {
       }
       f = b;
       v = expand(power(v, num(Q1.div(q))));
-      const root = q.isInt ? `Take the ${nth} root of both sides.` : 'Undo the power.';
+      let root = q.isInt ? `Take the ${nth} root of both sides.` : 'Undo the power.';
+      if (q.isInt && q.n === -1n) root = 'Turn both sides upside down.';
       say(q.n === 1n ? `Raise both sides to the power ${by(num(Q1.div(q)))}.` : root, equation(f, v));
     } else if (f.kind === '^') {
       const [b, e] = f.args;

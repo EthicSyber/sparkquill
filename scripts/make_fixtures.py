@@ -1493,6 +1493,15 @@ reorder(3, 2) | reorder(9, 8) | reorder(0, 1) | seriesproduct(1/2^n, 1/3^n, 5) |
 cantor(1/2) | cantor(0) | cantor(1) | cantor(2/9) | cantor(3/10) | cantor(1/13) | cantor(7/27) | cantor(4/27) | cantor(5/4) | cantor(1/99991) | dust(0) | dust(5)
 dust(40) | dust(61) | offthelist([0.31, 1/3, 0.777]) | offthelist([0, 0.5, 0.05, 0.005]) | offthelist([1]) | offthelist(3) | blanket(1/10, 8) | blanket(1/100, 1) | blanket(2, 3) | blanket(1/1000, 40) | condense(sqrt(3 - n)) | seriesproduct(sqrt(n - 1), 1, 3)
 telescope(1/((n + 5)(n + 1)) - 1/((n + 1/2)(n + 3/2)))
+delta(x^2, 3, 1/10) | delta(3x - 1, 2, 1/100) | delta(1/x, 1/2, 1/10) | delta(sqrt(x), 4, 1/10) | delta(sqrt(x), 0, 1/10) | delta(sqrt(x), 1, 2) | delta((x^2 - 4)/(x - 2), 2, 1/100) | delta(abs(x)/x, 0, 1/2) | delta(sin(x), 0, 1/2) | delta(sin(x/10), 0, 1/2) | delta(sin(x), 0, 3) | delta(7, 2, 1/10)
+delta(1/x, 0, 1/10) | delta(x^3, 2, 1/10) | delta(x^3 - x, 1, 1/10) | delta(exp(x), 0, 1/10) | delta(abs(x), 0, 1/10) | delta(floor(x), 2, 1/2) | delta(x^2, 0, 0) | delta(x*y, 0, 1) | kindofgap(abs(x)/x, 0) | kindofgap((x^2 - 4)/(x - 2), 2) | kindofgap(1/x, 0) | kindofgap(1/x^2, 0)
+kindofgap(sin(1/x), 0) | kindofgap(x*sin(1/x), 0) | kindofgap(sin(x)/x, 0) | kindofgap(sqrt(x), 0) | kindofgap(sqrt(x), -1) | kindofgap(floor(x), 2) | kindofgap(x^2, 5) | kindofgap(exp(1/x), 0) | glue(x^2 + c, 3x, 2) | glue(c*x + 1, x^2, 0) | glue(c*x + 1, x^2, 3) | glue(x^2, 3x, 2)
+glue(c^2, 4x, 1) | openclosed(x^2 < 2) | openclosed(x^2 <= 2) | openclosed(0 < x and x <= 1) | openclosed(x >= 3) | openclosed(x != 2) | openclosed({1, 2, 3}) | openclosed(x^2 >= 0) | openclosed(x^2 < 0) | openclosed(x^2 <= 0) | openclosed(x + 1) | subcover([[-1, 1/2], [0, 1/3], [1/4, 2]], 0, 1)
+subcover([[0, 1/2], [1/4, 2]], 0, 1) | subcover([[-1, 1/2], [1/2, 2]], 0, 1) | subcover([[-1, 3]], 0, 1) | subcover([1, 2], 0, 1) | thomae(3/8) | thomae(6/8) | thomae(5) | thomae(sqrt(2)) | thomae(sqrt(2), 1/10) | thomae(1/2, 1/5) | thomae(pi, 1/100) | thomae(pi + e)
+thomae(2sqrt(2)/3 + 1) | thomae(1/2, 2) | stairs(1/4) | stairs(1/3) | stairs(1/2) | stairs(7/9) | stairs(3/10) | stairs(1) | stairs(0) | stairs(5/9) | stairs(1/1000) | stairs(2)
+lipschitz(x^2, 0, 3) | lipschitz(x^3 - 3x, -1, 1) | lipschitz(sin(x), 0, 1) | lipschitz(5 - 2x, 0, 1) | lipschitz(sqrt(x), 0, 1) | lipschitz(sqrt(x), 1, 4) | lipschitz(1/x, 1/2, 3) | lipschitz(x^4 - x^3 + x, -1, 2) | onedelta(x^2, 0, 3, 1/10) | onedelta(1/x, 1, 2, 1/100) | onedelta(4, 1, 2, 1/100) | farapart(x^2, 1, 1/100)
+farapart(1/x, 1, 1/100) | farapart(2x, 1, 1/100) | farapart(sqrt(x), 1/10, 1/100) | farapart(exp(x), 1, 1/10) | farapart(1/(x - 3), 1, 1/10) | farapart(sin(1/x), 1, 1/10) | farapart(sin(x^2), 1, 1/10) | staysin(cos(x), 0, 1) | staysin(x^2, 0, 1) | staysin((x + 2/x)/2, 1, 2) | staysin(x + 1, 0, 1) | staysin(1 - x, 0, 1)
+staysin(3, 0, 5) | staysin(x^3 + 1/4, 0, 1)
 """
 
 #: (typed, right, form, tolerance)

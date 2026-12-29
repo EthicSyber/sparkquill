@@ -4501,6 +4501,105 @@ export const TOOLS = [
     "most": 2
   },
   {
+    "name": "delta",
+    "call": "delta(function, place, error)",
+    "topic": "Real analysis",
+    "about": "The largest delta for an epsilon at one place.",
+    "example": "delta(x^2, 3, 1/10)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "kindofgap",
+    "call": "kindofgap(function, place)",
+    "topic": "Real analysis",
+    "about": "Whether a function has a gap at a place, and which kind.",
+    "example": "kindofgap(abs(x)/x, 0)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "glue",
+    "call": "glue(left, right, place)",
+    "topic": "Real analysis",
+    "about": "The number that makes two pieces of a function meet.",
+    "example": "glue(x^2 + c, 3x, 2)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "openclosed",
+    "call": "openclosed(set)",
+    "topic": "Real analysis",
+    "about": "Whether a set of numbers is open, closed, bounded or compact.",
+    "example": "openclosed(x^2 <= 2)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "subcover",
+    "call": "subcover(intervals, from, to)",
+    "topic": "Real analysis",
+    "about": "A few of the open intervals that already cover everything between two ends.",
+    "example": "subcover([[-1, 1/2], [0, 1/3], [1/4, 2]], 0, 1)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "thomae",
+    "call": "thomae(x, error)",
+    "topic": "Real analysis",
+    "about": "Thomae's function: 1/q at a fraction p/q, and 0 elsewhere. With an error, it finds the delta.",
+    "example": "thomae(sqrt(2), 1/10)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "stairs",
+    "call": "stairs(x)",
+    "topic": "Real analysis",
+    "about": "The height of the devil's staircase, which climbs only on the Cantor set.",
+    "example": "stairs(1/4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "lipschitz",
+    "call": "lipschitz(function, from, to)",
+    "topic": "Real analysis",
+    "about": "How many times their distance two values can be apart at most.",
+    "example": "lipschitz(x^2, 0, 3)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "onedelta",
+    "call": "onedelta(function, from, to, error)",
+    "topic": "Real analysis",
+    "about": "One delta that works at all places between two ends.",
+    "example": "onedelta(x^2, 0, 3, 1/10)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "farapart",
+    "call": "farapart(function, error, delta)",
+    "topic": "Real analysis",
+    "about": "Two places close together with values that are far apart.",
+    "example": "farapart(x^2, 1, 1/100)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "staysin",
+    "call": "staysin(function, from, to)",
+    "topic": "Real analysis",
+    "about": "Whether a function sends an interval into itself, and which points stay.",
+    "example": "staysin(cos(x), 0, 1)",
+    "least": 3,
+    "most": 3
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",
