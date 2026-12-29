@@ -246018,48 +246018,6009 @@
       "explanation": "$`11(a + b) = 11a + 11b`$, and with a minus in front, it's the same. The others break the rule."
     },
     {
-      "id": "angle-letter-t-9e39c6e4",
+      "id": "wrk-orbits-t-9e39c6e4",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 10 = 4x - 9`$",
+      "prompt": "The things 1 to 8 are moved by (3 5 6 8) and (2 7). How many orbits are there?",
       "shell": "answer>",
       "accept": [
-        "x = 19"
+        "4"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`10 = x - 9`$. Add $`9`$ to both sides: $`19 = x`$. So $`x = 19`$."
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1\\}`$, $`\\{2, 7\\}`$, $`\\{3, 5, 6, 8\\}`$, $`\\{4\\}`$"
     },
     {
-      "id": "angle-letter-t-3c714095",
+      "id": "wrk-orbits-t-3c714095",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 93) + (4x + 17) = 180`$",
+      "prompt": "The things 1 to 7 are moved by (1 3 2 7) and (2 6 7). How many orbits are there?",
       "shell": "answer>",
       "accept": [
-        "x = 14"
+        "3"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 110 = 180`$. Subtract $`110`$ from both sides: $`5x = 70`$. Then divide by $`5`$: $`x = 14`$."
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1, 2, 3, 6, 7\\}`$, $`\\{4\\}`$, $`\\{5\\}`$"
     },
     {
-      "id": "angle-letter-t-daa8ba46",
+      "id": "wrk-orbits-t-daa8ba46",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 109) + (2x + 2) = 180`$",
+      "prompt": "The things 1 to 9 are moved by (2 3 7) and (1 4). How many orbits are there?",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "6"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1, 4\\}`$, $`\\{2, 3, 7\\}`$, $`\\{5\\}`$, $`\\{6\\}`$, $`\\{8\\}`$, $`\\{9\\}`$"
     },
     {
-      "id": "angle-letter-t-78e033f7",
+      "id": "wrk-orbits-t-78e033f7",
       "type": "command",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (2x + 10) = 180`$",
+      "prompt": "The things 1 to 8 are moved by (2 7 3) and (4 5). How many orbits are there?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1\\}`$, $`\\{2, 3, 7\\}`$, $`\\{4, 5\\}`$, $`\\{6\\}`$, $`\\{8\\}`$"
+    },
+    {
+      "id": "wrk-orbits-c-9e39c6e4",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 8 are moved by (3 5 6 8) and (2 7). How many orbits are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1\\}`$, $`\\{2, 7\\}`$, $`\\{3, 5, 6, 8\\}`$, $`\\{4\\}`$"
+    },
+    {
+      "id": "wrk-orbits-c-3c714095",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 7 are moved by (1 3 2 7) and (2 6 7). How many orbits are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1, 2, 3, 6, 7\\}`$, $`\\{4\\}`$, $`\\{5\\}`$"
+    },
+    {
+      "id": "wrk-orbits-c-daa8ba46",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 9 are moved by (2 3 7) and (1 4). How many orbits are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1, 4\\}`$, $`\\{2, 3, 7\\}`$, $`\\{5\\}`$, $`\\{6\\}`$, $`\\{8\\}`$, $`\\{9\\}`$"
+    },
+    {
+      "id": "wrk-orbits-c-78e033f7",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 8 are moved by (2 7 3) and (4 5). How many orbits are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbits: $`\\{1\\}`$, $`\\{2, 3, 7\\}`$, $`\\{4, 5\\}`$, $`\\{6\\}`$, $`\\{8\\}`$"
+    },
+    {
+      "id": "wrk-reach-t-9e39c745",
+      "type": "command",
+      "prompt": "The things 1 to 6 are moved by (2 6 3 5) and (2 5 3). How many things are in the orbit of 3, itself included?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{2, 3, 5, 6\\}`$."
+    },
+    {
+      "id": "wrk-reach-t-3c7140f6",
+      "type": "command",
+      "prompt": "The things 1 to 7 are moved by (2 3 5 6) and (1 3 6). How many things are in the orbit of 1, itself included?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{1, 2, 3, 5, 6\\}`$."
+    },
+    {
+      "id": "wrk-reach-t-daa8baa7",
+      "type": "command",
+      "prompt": "The things 1 to 6 are moved by (1 6 4) and (1 4). How many things are in the orbit of 6, itself included?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{1, 4, 6\\}`$."
+    },
+    {
+      "id": "wrk-reach-t-78e03458",
+      "type": "command",
+      "prompt": "The things 1 to 6 are moved by (3 4 6) and (1 6). How many things are in the orbit of 5, itself included?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{5\\}`$."
+    },
+    {
+      "id": "wrk-reach-c-9e39c745",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 6 are moved by (2 6 3 5) and (2 5 3). How many things are in the orbit of 3, itself included?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{2, 3, 5, 6\\}`$."
+    },
+    {
+      "id": "wrk-reach-c-3c7140f6",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 7 are moved by (2 3 5 6) and (1 3 6). How many things are in the orbit of 1, itself included?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{1, 2, 3, 5, 6\\}`$."
+    },
+    {
+      "id": "wrk-reach-c-daa8baa7",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 6 are moved by (1 6 4) and (1 4). How many things are in the orbit of 6, itself included?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{1, 4, 6\\}`$."
+    },
+    {
+      "id": "wrk-reach-c-78e03458",
+      "type": "multiple-choice",
+      "prompt": "The things 1 to 6 are moved by (3 4 6) and (1 6). How many things are in the orbit of 5, itself included?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The orbit is $`\\{5\\}`$."
+    },
+    {
+      "id": "wrk-stays-t-9e39c7a6",
+      "type": "command",
+      "prompt": "A group has 20 members, and it can bring a thing to 4 places, its own included. How many members leave the thing where it is?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{20}{4} = 5`$"
+    },
+    {
+      "id": "wrk-stays-t-3c714157",
+      "type": "command",
+      "prompt": "A group has 108 members, and it can bring a thing to 9 places, its own included. How many members leave the thing where it is?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{108}{9} = 12`$"
+    },
+    {
+      "id": "wrk-stays-t-daa8bb08",
+      "type": "command",
+      "prompt": "A group has 6 members, and it can bring a thing to 3 places, its own included. How many members leave the thing where it is?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6}{3} = 2`$"
+    },
+    {
+      "id": "wrk-stays-t-78e034b9",
+      "type": "command",
+      "prompt": "A group has 156 members, and it can bring a thing to 13 places, its own included. How many members leave the thing where it is?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{156}{13} = 12`$"
+    },
+    {
+      "id": "wrk-stays-c-9e39c7a6",
+      "type": "multiple-choice",
+      "prompt": "A group has 20 members, and it can bring a thing to 4 places, its own included. How many members leave the thing where it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{20}{4} = 5`$"
+    },
+    {
+      "id": "wrk-stays-c-3c714157",
+      "type": "multiple-choice",
+      "prompt": "A group has 108 members, and it can bring a thing to 9 places, its own included. How many members leave the thing where it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{108}{9} = 12`$"
+    },
+    {
+      "id": "wrk-stays-c-daa8bb08",
+      "type": "multiple-choice",
+      "prompt": "A group has 6 members, and it can bring a thing to 3 places, its own included. How many members leave the thing where it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{6}{3} = 2`$"
+    },
+    {
+      "id": "wrk-stays-c-78e034b9",
+      "type": "multiple-choice",
+      "prompt": "A group has 156 members, and it can bring a thing to 13 places, its own included. How many members leave the thing where it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`143`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{156}{13} = 12`$"
+    },
+    {
+      "id": "wrk-size-t-9e39c807",
+      "type": "command",
+      "prompt": "A thing can go to 3 places, its own included, and 2 moves of the group leave it where it is. How many members does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 2 = 6`$"
+    },
+    {
+      "id": "wrk-size-t-3c7141b8",
+      "type": "command",
+      "prompt": "A thing can go to 16 places, its own included, and 6 moves of the group leave it where it is. How many members does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "96"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`16 \\cdot 6 = 96`$"
+    },
+    {
+      "id": "wrk-size-t-daa8bb69",
+      "type": "command",
+      "prompt": "A thing can go to 14 places, its own included, and 6 moves of the group leave it where it is. How many members does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "84"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`14 \\cdot 6 = 84`$"
+    },
+    {
+      "id": "wrk-size-t-78e0351a",
+      "type": "command",
+      "prompt": "A thing can go to 5 places, its own included, and 3 moves of the group leave it where it is. How many members does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 3 = 15`$"
+    },
+    {
+      "id": "wrk-size-c-9e39c807",
+      "type": "multiple-choice",
+      "prompt": "A thing can go to 3 places, its own included, and 2 moves of the group leave it where it is. How many members does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 2 = 6`$"
+    },
+    {
+      "id": "wrk-size-c-3c7141b8",
+      "type": "multiple-choice",
+      "prompt": "A thing can go to 16 places, its own included, and 6 moves of the group leave it where it is. How many members does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`22`$"
+        },
+        {
+          "id": "C",
+          "text": "$`90`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`16 \\cdot 6 = 96`$"
+    },
+    {
+      "id": "wrk-size-c-daa8bb69",
+      "type": "multiple-choice",
+      "prompt": "A thing can go to 14 places, its own included, and 6 moves of the group leave it where it is. How many members does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`196`$"
+        },
+        {
+          "id": "B",
+          "text": "$`84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`78`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`14 \\cdot 6 = 84`$"
+    },
+    {
+      "id": "wrk-size-c-78e0351a",
+      "type": "multiple-choice",
+      "prompt": "A thing can go to 5 places, its own included, and 3 moves of the group leave it where it is. How many members does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`125`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot 3 = 15`$"
+    },
+    {
+      "id": "wrk-fits-c-9e39c868",
+      "type": "multiple-choice",
+      "prompt": "A group has 48 members. Which of these can't be the number of things in one of its orbits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The size of an orbit divides the size of the group, and 10 doesn't divide 48."
+    },
+    {
+      "id": "wrk-fits-c-3c714219",
+      "type": "multiple-choice",
+      "prompt": "A group has 56 members. Which of these can't be the number of things in one of its orbits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The size of an orbit divides the size of the group, and 19 doesn't divide 56."
+    },
+    {
+      "id": "wrk-fits-c-daa8bbca",
+      "type": "multiple-choice",
+      "prompt": "A group has 84 members. Which of these can't be the number of things in one of its orbits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`84`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The size of an orbit divides the size of the group, and 35 doesn't divide 84."
+    },
+    {
+      "id": "wrk-fits-c-78e0357b",
+      "type": "multiple-choice",
+      "prompt": "A group has 66 members. Which of these can't be the number of things in one of its orbits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`66`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The size of an orbit divides the size of the group, and 26 doesn't divide 66."
+    },
+    {
+      "id": "wrk-keep-t-9e39c8c9",
+      "type": "command",
+      "prompt": "How many of the permutations of 7 things leave each of 1, 2 and 3 where it is?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 4 can go wherever they want: $`4! = 24`$."
+    },
+    {
+      "id": "wrk-keep-t-3c71427a",
+      "type": "command",
+      "prompt": "How many of the permutations of 4 things leave both 1 and 2 where they are?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 2 can go wherever they want: $`2! = 2`$."
+    },
+    {
+      "id": "wrk-keep-t-daa8bc2b",
+      "type": "command",
+      "prompt": "How many of the permutations of 7 things leave both 1 and 2 where they are?",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 5 can go wherever they want: $`5! = 120`$."
+    },
+    {
+      "id": "wrk-keep-t-78e035dc",
+      "type": "command",
+      "prompt": "How many of the permutations of 7 things leave each of 1, 2 and 3 where it is?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 4 can go wherever they want: $`4! = 24`$."
+    },
+    {
+      "id": "wrk-keep-c-9e39c8c9",
+      "type": "multiple-choice",
+      "prompt": "How many of the permutations of 7 things leave each of 1, 2 and 3 where it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1260`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 4 can go wherever they want: $`4! = 24`$."
+    },
+    {
+      "id": "wrk-keep-c-3c71427a",
+      "type": "multiple-choice",
+      "prompt": "How many of the permutations of 4 things leave both 1 and 2 where they are?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 2 can go wherever they want: $`2! = 2`$."
+    },
+    {
+      "id": "wrk-keep-c-daa8bc2b",
+      "type": "multiple-choice",
+      "prompt": "How many of the permutations of 7 things leave both 1 and 2 where they are?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`121`$"
+        },
+        {
+          "id": "B",
+          "text": "$`120`$"
+        },
+        {
+          "id": "C",
+          "text": "$`720`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1680`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 5 can go wherever they want: $`5! = 120`$."
+    },
+    {
+      "id": "wrk-keep-c-78e035dc",
+      "type": "multiple-choice",
+      "prompt": "How many of the permutations of 7 things leave each of 1, 2 and 3 where it is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`120`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1260`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "The other 4 can go wherever they want: $`4! = 24`$."
+    },
+    {
+      "id": "wrk-axis-t-9e39c92a",
+      "type": "command",
+      "prompt": "The tetrahedron has 12 turns. How many of them have the order 3?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`3`$ and $`8`$ turns of the orders 1, 2, 3."
+    },
+    {
+      "id": "wrk-axis-t-3c7142db",
+      "type": "command",
+      "prompt": "The dodecahedron has 60 turns. How many of them have the order 5?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`15`$, $`20`$ and $`24`$ turns of the orders 1, 2, 3, 5."
+    },
+    {
+      "id": "wrk-axis-t-daa8bc8c",
+      "type": "command",
+      "prompt": "The tetrahedron has 12 turns. How many of them have the order 3?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`3`$ and $`8`$ turns of the orders 1, 2, 3."
+    },
+    {
+      "id": "wrk-axis-t-78e0363d",
+      "type": "command",
+      "prompt": "The octahedron has 24 turns. How many of them have the order 2?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`9`$, $`8`$ and $`6`$ turns of the orders 1, 2, 3, 4."
+    },
+    {
+      "id": "wrk-axis-c-9e39c92a",
+      "type": "multiple-choice",
+      "prompt": "The tetrahedron has 12 turns. How many of them have the order 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`3`$ and $`8`$ turns of the orders 1, 2, 3."
+    },
+    {
+      "id": "wrk-axis-c-3c7142db",
+      "type": "multiple-choice",
+      "prompt": "The dodecahedron has 60 turns. How many of them have the order 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`15`$, $`20`$ and $`24`$ turns of the orders 1, 2, 3, 5."
+    },
+    {
+      "id": "wrk-axis-c-daa8bc8c",
+      "type": "multiple-choice",
+      "prompt": "The tetrahedron has 12 turns. How many of them have the order 3?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`3`$ and $`8`$ turns of the orders 1, 2, 3."
+    },
+    {
+      "id": "wrk-axis-c-78e0363d",
+      "type": "multiple-choice",
+      "prompt": "The octahedron has 24 turns. How many of them have the order 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "There are $`1`$, $`9`$, $`8`$ and $`6`$ turns of the orders 1, 2, 3, 4."
+    },
+    {
+      "id": "wrk-hold-t-9e39c98b",
+      "type": "command",
+      "prompt": "The tetrahedron has 12 turns and 4 faces. How many turns leave one face in its place? It may be turned there.",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any face can go to any other, so it's $`\\frac{12}{4} = 3`$."
+    },
+    {
+      "id": "wrk-hold-t-3c71433c",
+      "type": "command",
+      "prompt": "The dodecahedron has 60 turns and 30 edges. How many turns leave one edge in its place? It may be turned there.",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any edge can go to any other, so it's $`\\frac{60}{30} = 2`$."
+    },
+    {
+      "id": "wrk-hold-t-daa8bced",
+      "type": "command",
+      "prompt": "The icosahedron has 60 turns and 20 faces. How many turns leave one face in its place? It may be turned there.",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any face can go to any other, so it's $`\\frac{60}{20} = 3`$."
+    },
+    {
+      "id": "wrk-hold-t-78e0369e",
+      "type": "command",
+      "prompt": "The cube has 24 turns and 8 corners. How many turns leave one corner in its place? It may be turned there.",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any corner can go to any other, so it's $`\\frac{24}{8} = 3`$."
+    },
+    {
+      "id": "wrk-hold-c-9e39c98b",
+      "type": "multiple-choice",
+      "prompt": "The tetrahedron has 12 turns and 4 faces. How many turns leave one face in its place? It may be turned there.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any face can go to any other, so it's $`\\frac{12}{4} = 3`$."
+    },
+    {
+      "id": "wrk-hold-c-3c71433c",
+      "type": "multiple-choice",
+      "prompt": "The dodecahedron has 60 turns and 30 edges. How many turns leave one edge in its place? It may be turned there.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any edge can go to any other, so it's $`\\frac{60}{30} = 2`$."
+    },
+    {
+      "id": "wrk-hold-c-daa8bced",
+      "type": "multiple-choice",
+      "prompt": "The icosahedron has 60 turns and 20 faces. How many turns leave one face in its place? It may be turned there.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any face can go to any other, so it's $`\\frac{60}{20} = 3`$."
+    },
+    {
+      "id": "wrk-hold-c-78e0369e",
+      "type": "multiple-choice",
+      "prompt": "The cube has 24 turns and 8 corners. How many turns leave one corner in its place? It may be turned there.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Any corner can go to any other, so it's $`\\frac{24}{8} = 3`$."
+    },
+    {
+      "id": "wrk-wheel-t-9e39c9ec",
+      "type": "command",
+      "prompt": "6 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "shell": "answer>",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 6 times: $`6! / 6 = 120`$."
+    },
+    {
+      "id": "wrk-wheel-t-3c71439d",
+      "type": "command",
+      "prompt": "4 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 4 times: $`4! / 4 = 6`$."
+    },
+    {
+      "id": "wrk-wheel-t-daa8bd4e",
+      "type": "command",
+      "prompt": "7 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "shell": "answer>",
+      "accept": [
+        "720"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 7 times: $`7! / 7 = 720`$."
+    },
+    {
+      "id": "wrk-wheel-t-78e036ff",
+      "type": "command",
+      "prompt": "8 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "shell": "answer>",
+      "accept": [
+        "5040"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 8 times: $`8! / 8 = 5040`$."
+    },
+    {
+      "id": "wrk-wheel-c-9e39c9ec",
+      "type": "multiple-choice",
+      "prompt": "6 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`126`$"
+        },
+        {
+          "id": "B",
+          "text": "$`720`$"
+        },
+        {
+          "id": "C",
+          "text": "$`120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 6 times: $`6! / 6 = 120`$."
+    },
+    {
+      "id": "wrk-wheel-c-3c71439d",
+      "type": "multiple-choice",
+      "prompt": "4 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 4 times: $`4! / 4 = 6`$."
+    },
+    {
+      "id": "wrk-wheel-c-daa8bd4e",
+      "type": "multiple-choice",
+      "prompt": "7 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5040`$"
+        },
+        {
+          "id": "B",
+          "text": "$`720`$"
+        },
+        {
+          "id": "C",
+          "text": "$`49`$"
+        },
+        {
+          "id": "D",
+          "text": "$`360`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 7 times: $`7! / 7 = 720`$."
+    },
+    {
+      "id": "wrk-wheel-c-78e036ff",
+      "type": "multiple-choice",
+      "prompt": "8 people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5040`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40320`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2520`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5048`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "Each way shows up 8 times: $`8! / 8 = 5040`$."
+    },
+    {
+      "id": "wrk-keeps-t-9e39ca4d",
+      "type": "command",
+      "prompt": "5 things get one of 4 colors each. How many colorings does (1 3 2 4) keep?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 2 loops, with the things that stay in place: $`4^2 = 16`$."
+    },
+    {
+      "id": "wrk-keeps-t-3c7143fe",
+      "type": "command",
+      "prompt": "7 things get one of 4 colors each. How many colorings does (1 2 6 3 5) keep?",
+      "shell": "answer>",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 3 loops, with the things that stay in place: $`4^3 = 64`$."
+    },
+    {
+      "id": "wrk-keeps-t-daa8bdaf",
+      "type": "command",
+      "prompt": "8 things get one of 2 colors each. How many colorings does (1 8 7 5 4 2 3) keep?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 2 loops, with the things that stay in place: $`2^2 = 4`$."
+    },
+    {
+      "id": "wrk-keeps-t-78e03760",
+      "type": "command",
+      "prompt": "8 things get one of 2 colors each. How many colorings does (1 2 3 7 6 4) keep?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 3 loops, with the things that stay in place: $`2^3 = 8`$."
+    },
+    {
+      "id": "wrk-keeps-c-9e39ca4d",
+      "type": "multiple-choice",
+      "prompt": "5 things get one of 4 colors each. How many colorings does (1 3 2 4) keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1024`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 2 loops, with the things that stay in place: $`4^2 = 16`$."
+    },
+    {
+      "id": "wrk-keeps-c-3c7143fe",
+      "type": "multiple-choice",
+      "prompt": "7 things get one of 4 colors each. How many colorings does (1 2 6 3 5) keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`64`$"
+        },
+        {
+          "id": "B",
+          "text": "$`81`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 3 loops, with the things that stay in place: $`4^3 = 64`$."
+    },
+    {
+      "id": "wrk-keeps-c-daa8bdaf",
+      "type": "multiple-choice",
+      "prompt": "8 things get one of 2 colors each. How many colorings does (1 8 7 5 4 2 3) keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`256`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 2 loops, with the things that stay in place: $`2^2 = 4`$."
+    },
+    {
+      "id": "wrk-keeps-c-78e03760",
+      "type": "multiple-choice",
+      "prompt": "8 things get one of 2 colors each. How many colorings does (1 2 3 7 6 4) keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`256`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "There are 3 loops, with the things that stay in place: $`2^3 = 8`$."
+    },
+    {
+      "id": "wrk-average-t-9e39caae",
+      "type": "command",
+      "prompt": "A group has 6 members. They keep 64, 2, 4, 8, 4 and 2 patterns. How many patterns are really different?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{84}{6} = 14`$."
+    },
+    {
+      "id": "wrk-average-t-3c71445f",
+      "type": "command",
+      "prompt": "A group has 5 members. They keep 243, 3, 3, 3 and 3 patterns. How many patterns are really different?",
+      "shell": "answer>",
+      "accept": [
+        "51"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{255}{5} = 51`$."
+    },
+    {
+      "id": "wrk-average-t-daa8be10",
+      "type": "command",
+      "prompt": "A group has 5 members. They keep 1024, 4, 4, 4 and 4 patterns. How many patterns are really different?",
+      "shell": "answer>",
+      "accept": [
+        "208"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{1040}{5} = 208`$."
+    },
+    {
+      "id": "wrk-average-t-78e037c1",
+      "type": "command",
+      "prompt": "A group has 3 members. They keep 64, 4 and 4 patterns. How many patterns are really different?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{72}{3} = 24`$."
+    },
+    {
+      "id": "wrk-average-c-9e39caae",
+      "type": "multiple-choice",
+      "prompt": "A group has 6 members. They keep 64, 2, 4, 8, 4 and 2 patterns. How many patterns are really different?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`84`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{84}{6} = 14`$."
+    },
+    {
+      "id": "wrk-average-c-3c71445f",
+      "type": "multiple-choice",
+      "prompt": "A group has 5 members. They keep 243, 3, 3, 3 and 3 patterns. How many patterns are really different?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`48`$"
+        },
+        {
+          "id": "C",
+          "text": "$`51`$"
+        },
+        {
+          "id": "D",
+          "text": "$`255`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{255}{5} = 51`$."
+    },
+    {
+      "id": "wrk-average-c-daa8be10",
+      "type": "multiple-choice",
+      "prompt": "A group has 5 members. They keep 1024, 4, 4, 4 and 4 patterns. How many patterns are really different?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1040`$"
+        },
+        {
+          "id": "B",
+          "text": "$`208`$"
+        },
+        {
+          "id": "C",
+          "text": "$`204`$"
+        },
+        {
+          "id": "D",
+          "text": "$`207`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{1040}{5} = 208`$."
+    },
+    {
+      "id": "wrk-average-c-78e037c1",
+      "type": "multiple-choice",
+      "prompt": "A group has 3 members. They keep 64, 4 and 4 patterns. How many patterns are really different?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`72`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Take the average: $`\\frac{72}{3} = 24`$."
+    },
+    {
+      "id": "wrk-flag-t-9e39cb0f",
+      "type": "command",
+      "prompt": "A ribbon has 5 fields in a row, and each one gets one of 2 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 32, and turning it around keeps $`2^3 = 8`$. The average is 20."
+    },
+    {
+      "id": "wrk-flag-t-3c7144c0",
+      "type": "command",
+      "prompt": "A ribbon has 2 fields in a row, and each one gets one of 3 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 9, and turning it around keeps $`3^1 = 3`$. The average is 6."
+    },
+    {
+      "id": "wrk-flag-t-daa8be71",
+      "type": "command",
+      "prompt": "A ribbon has 4 fields in a row, and each one gets one of 4 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "shell": "answer>",
+      "accept": [
+        "136"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 256, and turning it around keeps $`4^2 = 16`$. The average is 136."
+    },
+    {
+      "id": "wrk-flag-t-78e03822",
+      "type": "command",
+      "prompt": "A ribbon has 2 fields in a row, and each one gets one of 3 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 9, and turning it around keeps $`3^1 = 3`$. The average is 6."
+    },
+    {
+      "id": "wrk-flag-c-9e39cb0f",
+      "type": "multiple-choice",
+      "prompt": "A ribbon has 5 fields in a row, and each one gets one of 2 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 32, and turning it around keeps $`2^3 = 8`$. The average is 20."
+    },
+    {
+      "id": "wrk-flag-c-3c7144c0",
+      "type": "multiple-choice",
+      "prompt": "A ribbon has 2 fields in a row, and each one gets one of 3 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 9, and turning it around keeps $`3^1 = 3`$. The average is 6."
+    },
+    {
+      "id": "wrk-flag-c-daa8be71",
+      "type": "multiple-choice",
+      "prompt": "A ribbon has 4 fields in a row, and each one gets one of 4 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`135`$"
+        },
+        {
+          "id": "B",
+          "text": "$`136`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`137`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 256, and turning it around keeps $`4^2 = 16`$. The average is 136."
+    },
+    {
+      "id": "wrk-flag-c-78e03822",
+      "type": "multiple-choice",
+      "prompt": "A ribbon has 2 fields in a row, and each one gets one of 3 colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving it keeps 9, and turning it around keeps $`3^1 = 3`$. The average is 6."
+    },
+    {
+      "id": "wrk-turned-t-9e39cb70",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 4 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 4 turns keep $`256 + 4 + 16 + 4 = 280`$ patterns. Divide by 4."
+    },
+    {
+      "id": "wrk-turned-t-3c714521",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 5 corners get one of 4 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "208"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 5 turns keep $`1024 + 4 + 4 + 4 + 4 = 1040`$ patterns. Divide by 5."
+    },
+    {
+      "id": "wrk-turned-t-daa8bed2",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 3 corners get one of 4 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 3 turns keep $`64 + 4 + 4 = 72`$ patterns. Divide by 3."
+    },
+    {
+      "id": "wrk-turned-t-78e03883",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 5 corners get one of 2 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 5 turns keep $`32 + 2 + 2 + 2 + 2 = 40`$ patterns. Divide by 5."
+    },
+    {
+      "id": "wrk-turned-c-9e39cb70",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 4 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`70`$"
+        },
+        {
+          "id": "D",
+          "text": "$`69`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 4 turns keep $`256 + 4 + 16 + 4 = 280`$ patterns. Divide by 4."
+    },
+    {
+      "id": "wrk-turned-c-3c714521",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 5 corners get one of 4 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`207`$"
+        },
+        {
+          "id": "B",
+          "text": "$`136`$"
+        },
+        {
+          "id": "C",
+          "text": "$`208`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1024`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 5 turns keep $`1024 + 4 + 4 + 4 + 4 = 1040`$ patterns. Divide by 5."
+    },
+    {
+      "id": "wrk-turned-c-daa8bed2",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 3 corners get one of 4 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`25`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 3 turns keep $`64 + 4 + 4 = 72`$ patterns. Divide by 3."
+    },
+    {
+      "id": "wrk-turned-c-78e03883",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 5 corners get one of 2 colors each. You may turn it, but not flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "The 5 turns keep $`32 + 2 + 2 + 2 + 2 = 40`$ patterns. Divide by 5."
+    },
+    {
+      "id": "wrk-flipped-t-9e39cbd1",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 3 corners get one of 2 colors each. You may turn it and flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 12 patterns, and the flips keep 12. Divide by 6."
+    },
+    {
+      "id": "wrk-flipped-t-3c714582",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 2 colors each. You may turn it and flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 24 patterns, and the flips keep 24. Divide by 8."
+    },
+    {
+      "id": "wrk-flipped-t-daa8bf33",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 4 colors each. You may turn it and flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 280 patterns, and the flips keep 160. Divide by 8."
+    },
+    {
+      "id": "wrk-flipped-t-78e038e4",
+      "type": "command",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 2 colors each. You may turn it and flip it. How many patterns are there?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 24 patterns, and the flips keep 24. Divide by 8."
+    },
+    {
+      "id": "wrk-flipped-c-9e39cbd1",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 3 corners get one of 2 colors each. You may turn it and flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 12 patterns, and the flips keep 12. Divide by 6."
+    },
+    {
+      "id": "wrk-flipped-c-3c714582",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 2 colors each. You may turn it and flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 24 patterns, and the flips keep 24. Divide by 8."
+    },
+    {
+      "id": "wrk-flipped-c-daa8bf33",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 4 colors each. You may turn it and flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`55`$"
+        },
+        {
+          "id": "C",
+          "text": "$`57`$"
+        },
+        {
+          "id": "D",
+          "text": "$`32`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 280 patterns, and the flips keep 160. Divide by 8."
+    },
+    {
+      "id": "wrk-flipped-c-78e038e4",
+      "type": "multiple-choice",
+      "prompt": "The corners of a regular polygon with 4 corners get one of 2 colors each. You may turn it and flip it. How many patterns are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 24 patterns, and the flips keep 24. Divide by 8."
+    },
+    {
+      "id": "wrk-domino-t-9e39cc32",
+      "type": "command",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 9. Turned around, it's the same tile. How many tiles are there?",
+      "shell": "answer>",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`10^2 = 100`$, and turning it keeps 10. The average is 55."
+    },
+    {
+      "id": "wrk-domino-t-3c7145e3",
+      "type": "command",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 9. Turned around, it's the same tile. How many tiles are there?",
+      "shell": "answer>",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`10^2 = 100`$, and turning it keeps 10. The average is 55."
+    },
+    {
+      "id": "wrk-domino-t-daa8bf94",
+      "type": "command",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 9. Turned around, it's the same tile. How many tiles are there?",
+      "shell": "answer>",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`10^2 = 100`$, and turning it keeps 10. The average is 55."
+    },
+    {
+      "id": "wrk-domino-t-78e03945",
+      "type": "command",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 11. Turned around, it's the same tile. How many tiles are there?",
+      "shell": "answer>",
+      "accept": [
+        "78"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`12^2 = 144`$, and turning it keeps 12. The average is 78."
+    },
+    {
+      "id": "wrk-domino-c-9e39cc32",
+      "type": "multiple-choice",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 9. Turned around, it's the same tile. How many tiles are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`10^2 = 100`$, and turning it keeps 10. The average is 55."
+    },
+    {
+      "id": "wrk-domino-c-3c7145e3",
+      "type": "multiple-choice",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 9. Turned around, it's the same tile. How many tiles are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`100`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`10^2 = 100`$, and turning it keeps 10. The average is 55."
+    },
+    {
+      "id": "wrk-domino-c-daa8bf94",
+      "type": "multiple-choice",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 9. Turned around, it's the same tile. How many tiles are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`50`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`10^2 = 100`$, and turning it keeps 10. The average is 55."
+    },
+    {
+      "id": "wrk-domino-c-78e03945",
+      "type": "multiple-choice",
+      "prompt": "A tile has two halves, and each one shows a number from 0 to 11. Turned around, it's the same tile. How many tiles are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`78`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`66`$"
+        },
+        {
+          "id": "D",
+          "text": "$`79`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "Leaving a tile keeps $`12^2 = 144`$, and turning it keeps 12. The average is 78."
+    },
+    {
+      "id": "wrk-paint-t-9e39cc93",
+      "type": "command",
+      "prompt": "You paint the 4 corners of a square, with turns and flips, with up to 4 colors. How many ways are really different? Use $`\\frac{k^4 + 2k^3 + 3k^2 + 2k}{8}`$.",
+      "shell": "answer>",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`256 + 128 + 48 + 8 = 440`$, and $`\\frac{440}{8} = 55`$."
+    },
+    {
+      "id": "wrk-paint-t-3c714644",
+      "type": "command",
+      "prompt": "You paint the 4 corners of a square, with turns and flips, with up to 2 colors. How many ways are really different? Use $`\\frac{k^4 + 2k^3 + 3k^2 + 2k}{8}`$.",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`16 + 16 + 12 + 4 = 48`$, and $`\\frac{48}{8} = 6`$."
+    },
+    {
+      "id": "wrk-paint-t-daa8bff5",
+      "type": "command",
+      "prompt": "You paint the 6 faces of a cube, with up to 5 colors. How many ways are really different? Use $`\\frac{k^6 + 3k^4 + 12k^3 + 8k^2}{24}`$.",
+      "shell": "answer>",
+      "accept": [
+        "800"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`15625 + 1875 + 1500 + 200 = 19200`$, and $`\\frac{19200}{24} = 800`$."
+    },
+    {
+      "id": "wrk-paint-t-78e039a6",
+      "type": "command",
+      "prompt": "You paint the 12 faces of a dodecahedron, with up to 3 colors. How many ways are really different? Use $`\\frac{k^{12} + 15k^6 + 44k^4}{60}`$.",
+      "shell": "answer>",
+      "accept": [
+        "9099"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`531441 + 10935 + 3564 = 545940`$, and $`\\frac{545940}{60} = 9099`$."
+    },
+    {
+      "id": "wrk-paint-c-9e39cc93",
+      "type": "multiple-choice",
+      "prompt": "You paint the 4 corners of a square, with turns and flips, with up to 4 colors. How many ways are really different? Use $`\\frac{k^4 + 2k^3 + 3k^2 + 2k}{8}`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`59`$"
+        },
+        {
+          "id": "D",
+          "text": "$`54`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`256 + 128 + 48 + 8 = 440`$, and $`\\frac{440}{8} = 55`$."
+    },
+    {
+      "id": "wrk-paint-c-3c714644",
+      "type": "multiple-choice",
+      "prompt": "You paint the 4 corners of a square, with turns and flips, with up to 2 colors. How many ways are really different? Use $`\\frac{k^4 + 2k^3 + 3k^2 + 2k}{8}`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`16 + 16 + 12 + 4 = 48`$, and $`\\frac{48}{8} = 6`$."
+    },
+    {
+      "id": "wrk-paint-c-daa8bff5",
+      "type": "multiple-choice",
+      "prompt": "You paint the 6 faces of a cube, with up to 5 colors. How many ways are really different? Use $`\\frac{k^6 + 3k^4 + 12k^3 + 8k^2}{24}`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15625`$"
+        },
+        {
+          "id": "B",
+          "text": "$`799`$"
+        },
+        {
+          "id": "C",
+          "text": "$`800`$"
+        },
+        {
+          "id": "D",
+          "text": "$`805`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`15625 + 1875 + 1500 + 200 = 19200`$, and $`\\frac{19200}{24} = 800`$."
+    },
+    {
+      "id": "wrk-paint-c-78e039a6",
+      "type": "multiple-choice",
+      "prompt": "You paint the 12 faces of a dodecahedron, with up to 3 colors. How many ways are really different? Use $`\\frac{k^{12} + 15k^6 + 44k^4}{60}`$.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8857`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9099`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9098`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9102`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`531441 + 10935 + 3564 = 545940`$, and $`\\frac{545940}{60} = 9099`$."
+    },
+    {
+      "id": "wrk-loops-t-9e39ccf4",
+      "type": "command",
+      "prompt": "A necklace with 12 beads is turned by 5 beads. How many loops do the beads make?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(12, 5) = 1`$, and each loop has $`\\frac{12}{1} = 12`$ beads."
+    },
+    {
+      "id": "wrk-loops-t-3c7146a5",
+      "type": "command",
+      "prompt": "A necklace with 30 beads is turned by 3 beads. How many loops do the beads make?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(30, 3) = 3`$, and each loop has $`\\frac{30}{3} = 10`$ beads."
+    },
+    {
+      "id": "wrk-loops-t-daa8c056",
+      "type": "command",
+      "prompt": "A necklace with 16 beads is turned by 5 beads. How many loops do the beads make?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(16, 5) = 1`$, and each loop has $`\\frac{16}{1} = 16`$ beads."
+    },
+    {
+      "id": "wrk-loops-t-78e03a07",
+      "type": "command",
+      "prompt": "A necklace with 19 beads is turned by 9 beads. How many loops do the beads make?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(19, 9) = 1`$, and each loop has $`\\frac{19}{1} = 19`$ beads."
+    },
+    {
+      "id": "wrk-loops-c-9e39ccf4",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 12 beads is turned by 5 beads. How many loops do the beads make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(12, 5) = 1`$, and each loop has $`\\frac{12}{1} = 12`$ beads."
+    },
+    {
+      "id": "wrk-loops-c-3c7146a5",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 30 beads is turned by 3 beads. How many loops do the beads make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(30, 3) = 3`$, and each loop has $`\\frac{30}{3} = 10`$ beads."
+    },
+    {
+      "id": "wrk-loops-c-daa8c056",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 16 beads is turned by 5 beads. How many loops do the beads make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(16, 5) = 1`$, and each loop has $`\\frac{16}{1} = 16`$ beads."
+    },
+    {
+      "id": "wrk-loops-c-78e03a07",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 19 beads is turned by 9 beads. How many loops do the beads make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\gcd(19, 9) = 1`$, and each loop has $`\\frac{19}{1} = 19`$ beads."
+    },
+    {
+      "id": "wrk-prime-t-9e39cd55",
+      "type": "command",
+      "prompt": "How many necklaces with 5 beads and up to 2 colors are there, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`2^5 = 32`$, and the other 4 turns keep 2 each. $`\\frac{40}{5} = 8`$"
+    },
+    {
+      "id": "wrk-prime-t-3c714706",
+      "type": "command",
+      "prompt": "How many necklaces with 5 beads and up to 5 colors are there, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "629"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`5^5 = 3125`$, and the other 4 turns keep 5 each. $`\\frac{3145}{5} = 629`$"
+    },
+    {
+      "id": "wrk-prime-t-daa8c0b7",
+      "type": "command",
+      "prompt": "How many necklaces with 5 beads and up to 5 colors are there, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "629"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`5^5 = 3125`$, and the other 4 turns keep 5 each. $`\\frac{3145}{5} = 629`$"
+    },
+    {
+      "id": "wrk-prime-t-78e03a68",
+      "type": "command",
+      "prompt": "How many necklaces with 3 beads and up to 3 colors are there, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`3^3 = 27`$, and the other 2 turns keep 3 each. $`\\frac{33}{3} = 11`$"
+    },
+    {
+      "id": "wrk-prime-c-9e39cd55",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 5 beads and up to 2 colors are there, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`2^5 = 32`$, and the other 4 turns keep 2 each. $`\\frac{40}{5} = 8`$"
+    },
+    {
+      "id": "wrk-prime-c-3c714706",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 5 beads and up to 5 colors are there, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`629`$"
+        },
+        {
+          "id": "C",
+          "text": "$`630`$"
+        },
+        {
+          "id": "D",
+          "text": "$`624`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`5^5 = 3125`$, and the other 4 turns keep 5 each. $`\\frac{3145}{5} = 629`$"
+    },
+    {
+      "id": "wrk-prime-c-daa8c0b7",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 5 beads and up to 5 colors are there, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`626`$"
+        },
+        {
+          "id": "B",
+          "text": "$`629`$"
+        },
+        {
+          "id": "C",
+          "text": "$`624`$"
+        },
+        {
+          "id": "D",
+          "text": "$`628`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`5^5 = 3125`$, and the other 4 turns keep 5 each. $`\\frac{3145}{5} = 629`$"
+    },
+    {
+      "id": "wrk-prime-c-78e03a68",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 3 beads and up to 3 colors are there, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The turn by 0 keeps $`3^3 = 27`$, and the other 2 turns keep 3 each. $`\\frac{33}{3} = 11`$"
+    },
+    {
+      "id": "wrk-mixed-t-9e39cdb6",
+      "type": "command",
+      "prompt": "How many necklaces with 3 beads use at least 2 of 5 colors, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "40"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 120 rows of beads with more than one color, and they come in groups of 3: $`\\frac{120}{3} = 40`$."
+    },
+    {
+      "id": "wrk-mixed-t-3c714767",
+      "type": "command",
+      "prompt": "How many necklaces with 7 beads use at least 2 of 3 colors, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "312"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 2184 rows of beads with more than one color, and they come in groups of 7: $`\\frac{2184}{7} = 312`$."
+    },
+    {
+      "id": "wrk-mixed-t-daa8c118",
+      "type": "command",
+      "prompt": "How many necklaces with 3 beads use at least 2 of 3 colors, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 24 rows of beads with more than one color, and they come in groups of 3: $`\\frac{24}{3} = 8`$."
+    },
+    {
+      "id": "wrk-mixed-t-78e03ac9",
+      "type": "command",
+      "prompt": "How many necklaces with 5 beads use at least 2 of 5 colors, if you may only turn them?",
+      "shell": "answer>",
+      "accept": [
+        "624"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 3120 rows of beads with more than one color, and they come in groups of 5: $`\\frac{3120}{5} = 624`$."
+    },
+    {
+      "id": "wrk-mixed-c-9e39cdb6",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 3 beads use at least 2 of 5 colors, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`41`$"
+        },
+        {
+          "id": "B",
+          "text": "$`120`$"
+        },
+        {
+          "id": "C",
+          "text": "$`39`$"
+        },
+        {
+          "id": "D",
+          "text": "$`40`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 120 rows of beads with more than one color, and they come in groups of 3: $`\\frac{120}{3} = 40`$."
+    },
+    {
+      "id": "wrk-mixed-c-3c714767",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 7 beads use at least 2 of 3 colors, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`315`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2184`$"
+        },
+        {
+          "id": "C",
+          "text": "$`312`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2187`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 2184 rows of beads with more than one color, and they come in groups of 7: $`\\frac{2184}{7} = 312`$."
+    },
+    {
+      "id": "wrk-mixed-c-daa8c118",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 3 beads use at least 2 of 3 colors, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 24 rows of beads with more than one color, and they come in groups of 3: $`\\frac{24}{3} = 8`$."
+    },
+    {
+      "id": "wrk-mixed-c-78e03ac9",
+      "type": "multiple-choice",
+      "prompt": "How many necklaces with 5 beads use at least 2 of 5 colors, if you may only turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`625`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3120`$"
+        },
+        {
+          "id": "C",
+          "text": "$`624`$"
+        },
+        {
+          "id": "D",
+          "text": "$`623`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There are 3120 rows of beads with more than one color, and they come in groups of 5: $`\\frac{3120}{5} = 624`$."
+    },
+    {
+      "id": "wrk-order-t-9e39ce17",
+      "type": "command",
+      "prompt": "A necklace with 84 beads has 84 turns. How many of them have the order 84?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(84) = 24`$, the number of generators of a clock with 84 numbers."
+    },
+    {
+      "id": "wrk-order-t-3c7147c8",
+      "type": "command",
+      "prompt": "A necklace with 40 beads has 40 turns. How many of them have the order 4?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(4) = 2`$, the number of generators of a clock with 4 numbers."
+    },
+    {
+      "id": "wrk-order-t-daa8c179",
+      "type": "command",
+      "prompt": "A necklace with 60 beads has 60 turns. How many of them have the order 4?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(4) = 2`$, the number of generators of a clock with 4 numbers."
+    },
+    {
+      "id": "wrk-order-t-78e03b2a",
+      "type": "command",
+      "prompt": "A necklace with 12 beads has 12 turns. How many of them have the order 4?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(4) = 2`$, the number of generators of a clock with 4 numbers."
+    },
+    {
+      "id": "wrk-order-c-9e39ce17",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 84 beads has 84 turns. How many of them have the order 84?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`83`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(84) = 24`$, the number of generators of a clock with 84 numbers."
+    },
+    {
+      "id": "wrk-order-c-3c7147c8",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 40 beads has 40 turns. How many of them have the order 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(4) = 2`$, the number of generators of a clock with 4 numbers."
+    },
+    {
+      "id": "wrk-order-c-daa8c179",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 60 beads has 60 turns. How many of them have the order 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(4) = 2`$, the number of generators of a clock with 4 numbers."
+    },
+    {
+      "id": "wrk-order-c-78e03b2a",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 12 beads has 12 turns. How many of them have the order 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(4) = 2`$, the number of generators of a clock with 4 numbers."
+    },
+    {
+      "id": "wrk-bracelet-t-9e39ce78",
+      "type": "command",
+      "prompt": "How many bracelets with 3 beads and up to 2 colors are there, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 12 patterns, and the 3 flips keep $`2^2 = 4`$ each. $`\\frac{24}{6} = 4`$"
+    },
+    {
+      "id": "wrk-bracelet-t-3c714829",
+      "type": "command",
+      "prompt": "How many bracelets with 3 beads and up to 3 colors are there, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 33 patterns, and the 3 flips keep $`3^2 = 9`$ each. $`\\frac{60}{6} = 10`$"
+    },
+    {
+      "id": "wrk-bracelet-t-daa8c1da",
+      "type": "command",
+      "prompt": "How many bracelets with 3 beads and up to 2 colors are there, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 12 patterns, and the 3 flips keep $`2^2 = 4`$ each. $`\\frac{24}{6} = 4`$"
+    },
+    {
+      "id": "wrk-bracelet-t-78e03b8b",
+      "type": "command",
+      "prompt": "How many bracelets with 7 beads and up to 2 colors are there, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 140 patterns, and the 7 flips keep $`2^4 = 16`$ each. $`\\frac{252}{14} = 18`$"
+    },
+    {
+      "id": "wrk-bracelet-c-9e39ce78",
+      "type": "multiple-choice",
+      "prompt": "How many bracelets with 3 beads and up to 2 colors are there, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 12 patterns, and the 3 flips keep $`2^2 = 4`$ each. $`\\frac{24}{6} = 4`$"
+    },
+    {
+      "id": "wrk-bracelet-c-3c714829",
+      "type": "multiple-choice",
+      "prompt": "How many bracelets with 3 beads and up to 3 colors are there, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 33 patterns, and the 3 flips keep $`3^2 = 9`$ each. $`\\frac{60}{6} = 10`$"
+    },
+    {
+      "id": "wrk-bracelet-c-daa8c1da",
+      "type": "multiple-choice",
+      "prompt": "How many bracelets with 3 beads and up to 2 colors are there, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 12 patterns, and the 3 flips keep $`2^2 = 4`$ each. $`\\frac{24}{6} = 4`$"
+    },
+    {
+      "id": "wrk-bracelet-c-78e03b8b",
+      "type": "multiple-choice",
+      "prompt": "How many bracelets with 7 beads and up to 2 colors are there, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "The turns keep 140 patterns, and the 7 flips keep $`2^4 = 16`$ each. $`\\frac{252}{14} = 18`$"
+    },
+    {
+      "id": "wrk-black-t-9e39ced9",
+      "type": "command",
+      "prompt": "A bracelet has 23 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 11 steps."
+    },
+    {
+      "id": "wrk-black-t-3c71488a",
+      "type": "command",
+      "prompt": "A bracelet has 22 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 11 steps."
+    },
+    {
+      "id": "wrk-black-t-daa8c23b",
+      "type": "command",
+      "prompt": "A bracelet has 17 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 8 steps."
+    },
+    {
+      "id": "wrk-black-t-78e03bec",
+      "type": "command",
+      "prompt": "A bracelet has 21 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 10 steps."
+    },
+    {
+      "id": "wrk-black-c-9e39ced9",
+      "type": "multiple-choice",
+      "prompt": "A bracelet has 23 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`23`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 11 steps."
+    },
+    {
+      "id": "wrk-black-c-3c71488a",
+      "type": "multiple-choice",
+      "prompt": "A bracelet has 22 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`231`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 11 steps."
+    },
+    {
+      "id": "wrk-black-c-daa8c23b",
+      "type": "multiple-choice",
+      "prompt": "A bracelet has 17 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 8 steps."
+    },
+    {
+      "id": "wrk-black-c-78e03bec",
+      "type": "multiple-choice",
+      "prompt": "A bracelet has 21 beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter way from one black bead to the other counts, and it has from 1 to 10 steps."
+    },
+    {
+      "id": "wrk-share-t-9e39cf3a",
+      "type": "command",
+      "prompt": "The loops of a move have the lengths 3, 2, 1 and 1. The things are black or white, and each loop has one color. In how many ways can exactly 2 of the 7 things be black?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 2. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-share-t-3c7148eb",
+      "type": "command",
+      "prompt": "The loops of a move have the lengths 3, 2, 2 and 1. The things are black or white, and each loop has one color. In how many ways can exactly 3 of the 8 things be black?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 3. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-share-t-daa8c29c",
+      "type": "command",
+      "prompt": "The loops of a move have the lengths 3, 3, 2 and 1. The things are black or white, and each loop has one color. In how many ways can exactly 5 of the 9 things be black?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 5. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-share-t-78e03c4d",
+      "type": "command",
+      "prompt": "The loops of a move have the lengths 3, 3, 3, 2 and 2. The things are black or white, and each loop has one color. In how many ways can exactly 11 of the 13 things be black?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 11. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-share-c-9e39cf3a",
+      "type": "multiple-choice",
+      "prompt": "The loops of a move have the lengths 3, 2, 1 and 1. The things are black or white, and each loop has one color. In how many ways can exactly 2 of the 7 things be black?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 2. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-share-c-3c7148eb",
+      "type": "multiple-choice",
+      "prompt": "The loops of a move have the lengths 3, 2, 2 and 1. The things are black or white, and each loop has one color. In how many ways can exactly 3 of the 8 things be black?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`16`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 3. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-share-c-daa8c29c",
+      "type": "multiple-choice",
+      "prompt": "The loops of a move have the lengths 3, 3, 2 and 1. The things are black or white, and each loop has one color. In how many ways can exactly 5 of the 9 things be black?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 5. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-share-c-78e03c4d",
+      "type": "multiple-choice",
+      "prompt": "The loops of a move have the lengths 3, 3, 3, 2 and 2. The things are black or white, and each loop has one color. In how many ways can exactly 11 of the 13 things be black?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`32`$"
+        },
+        {
+          "id": "D",
+          "text": "$`78`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Choose loops so that their lengths add up to 11. Loops with the same length are different loops, too."
+    },
+    {
+      "id": "wrk-index-t-9e39cf9b",
+      "type": "command",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^3 + 3x_1 x_2 + 2x_3}{6}`$. How many different patterns are there with up to 3 colors?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 3 for every $`x`$: $`\\frac{60}{6} = 10`$."
+    },
+    {
+      "id": "wrk-index-t-3c71494c",
+      "type": "command",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^3 + 3x_1 x_2 + 2x_3}{6}`$. How many different patterns are there with up to 5 colors?",
+      "shell": "answer>",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 5 for every $`x`$: $`\\frac{210}{6} = 35`$."
+    },
+    {
+      "id": "wrk-index-t-daa8c2fd",
+      "type": "command",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^4 + 8x_1 x_3 + 3x_2^2}{12}`$. How many different patterns are there with up to 3 colors?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 3 for every $`x`$: $`\\frac{180}{12} = 15`$."
+    },
+    {
+      "id": "wrk-index-t-78e03cae",
+      "type": "command",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^4 + x_2^2 + 2x_4}{4}`$. How many different patterns are there with up to 5 colors?",
+      "shell": "answer>",
+      "accept": [
+        "165"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 5 for every $`x`$: $`\\frac{660}{4} = 165`$."
+    },
+    {
+      "id": "wrk-index-c-9e39cf9b",
+      "type": "multiple-choice",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^3 + 3x_1 x_2 + 2x_3}{6}`$. How many different patterns are there with up to 3 colors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`10`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 3 for every $`x`$: $`\\frac{60}{6} = 10`$."
+    },
+    {
+      "id": "wrk-index-c-3c71494c",
+      "type": "multiple-choice",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^3 + 3x_1 x_2 + 2x_3}{6}`$. How many different patterns are there with up to 5 colors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`35`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`34`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 5 for every $`x`$: $`\\frac{210}{6} = 35`$."
+    },
+    {
+      "id": "wrk-index-c-daa8c2fd",
+      "type": "multiple-choice",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^4 + 8x_1 x_3 + 3x_2^2}{12}`$. How many different patterns are there with up to 3 colors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`180`$"
+        },
+        {
+          "id": "B",
+          "text": "$`15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`81`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 3 for every $`x`$: $`\\frac{180}{12} = 15`$."
+    },
+    {
+      "id": "wrk-index-c-78e03cae",
+      "type": "multiple-choice",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^4 + x_2^2 + 2x_4}{4}`$. How many different patterns are there with up to 5 colors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`165`$"
+        },
+        {
+          "id": "B",
+          "text": "$`164`$"
+        },
+        {
+          "id": "C",
+          "text": "$`625`$"
+        },
+        {
+          "id": "D",
+          "text": "$`170`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Put 5 for every $`x`$: $`\\frac{660}{4} = 165`$."
+    },
+    {
+      "id": "wrk-put-c-9e39cffc",
+      "type": "multiple-choice",
+      "prompt": "The two colors are called $`a`$ and $`b`$. What do you put in for $`x_2`$ in a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a^2 + b^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2a + 2b`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(a + b)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a^2 b^2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "A loop of 2 has one color. So it adds 2 things of the first color, or 2 of the second."
+    },
+    {
+      "id": "wrk-put-c-3c7149ad",
+      "type": "multiple-choice",
+      "prompt": "The two colors are called $`b`$ and $`w`$. What do you put in for $`x_8`$ in a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`b^8 + w^8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(b + w)^8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8b + 8w`$"
+        },
+        {
+          "id": "D",
+          "text": "$`b^8 w^8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "A loop of 8 has one color. So it adds 8 things of the first color, or 8 of the second."
+    },
+    {
+      "id": "wrk-put-c-daa8c35e",
+      "type": "multiple-choice",
+      "prompt": "The two colors are called $`a`$ and $`b`$. What do you put in for $`x_9`$ in a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9a + 9b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a^9 b^9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a^9 + b^9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(a + b)^9`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "A loop of 9 has one color. So it adds 9 things of the first color, or 9 of the second."
+    },
+    {
+      "id": "wrk-put-c-78e03d0f",
+      "type": "multiple-choice",
+      "prompt": "The two colors are called $`r`$ and $`g`$. What do you put in for $`x_6`$ in a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`r^6 g^6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6r + 6g`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(r + g)^6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`r^6 + g^6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "A loop of 6 has one color. So it adds 6 things of the first color, or 6 of the second."
+    },
+    {
+      "id": "wrk-term-c-9e39d05d",
+      "type": "multiple-choice",
+      "prompt": "Which product does the permutation (1 3 8 4 5 2)(6 7) of 8 things add to a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x_1^2 x_3^2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x_1 x_2 x_5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x_8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x_2 x_6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There's an $`x_1`$ for each thing that stays, an $`x_2`$ for each loop of 2, and so on."
+    },
+    {
+      "id": "wrk-term-c-3c714a0e",
+      "type": "multiple-choice",
+      "prompt": "Which product does the permutation (1 6)(3 5 4) of 6 things add to a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x_1^2 x_4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x_1 x_2 x_3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x_1^2 x_2^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x_1 x_5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There's an $`x_1`$ for each thing that stays, an $`x_2`$ for each loop of 2, and so on."
+    },
+    {
+      "id": "wrk-term-c-daa8c3bf",
+      "type": "multiple-choice",
+      "prompt": "Which product does the permutation (1 7 5 2)(3 4) of 7 things add to a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x_1 x_6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x_1^2 x_2 x_3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x_1 x_3^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x_1 x_2 x_4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There's an $`x_1`$ for each thing that stays, an $`x_2`$ for each loop of 2, and so on."
+    },
+    {
+      "id": "wrk-term-c-78e03d70",
+      "type": "multiple-choice",
+      "prompt": "Which product does the permutation (1 7 2 6)(3 5) of 7 things add to a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x_2 x_5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x_1^3 x_2^2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x_1 x_2^3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x_1 x_2 x_4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "There's an $`x_1`$ for each thing that stays, an $`x_2`$ for each loop of 2, and so on."
+    },
+    {
+      "id": "wrk-stay-t-9e39d0be",
+      "type": "command",
+      "prompt": "The clock $`Z_7`$ acts on 45 things. How many of them stay in place at least?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 7 things, and $`45 = 6 \\cdot 7 + 3`$."
+    },
+    {
+      "id": "wrk-stay-t-3c714a6f",
+      "type": "command",
+      "prompt": "The clock $`Z_{11}`$ acts on 147 things. How many of them stay in place at least?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 11 things, and $`147 = 13 \\cdot 11 + 4`$."
+    },
+    {
+      "id": "wrk-stay-t-daa8c420",
+      "type": "command",
+      "prompt": "The clock $`Z_3`$ acts on 56 things. How many of them stay in place at least?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 3 things, and $`56 = 18 \\cdot 3 + 2`$."
+    },
+    {
+      "id": "wrk-stay-t-78e03dd1",
+      "type": "command",
+      "prompt": "The clock $`Z_7`$ acts on 83 things. How many of them stay in place at least?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 7 things, and $`83 = 11 \\cdot 7 + 6`$."
+    },
+    {
+      "id": "wrk-stay-c-9e39d0be",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_7`$ acts on 45 things. How many of them stay in place at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 7 things, and $`45 = 6 \\cdot 7 + 3`$."
+    },
+    {
+      "id": "wrk-stay-c-3c714a6f",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_{11}`$ acts on 147 things. How many of them stay in place at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 11 things, and $`147 = 13 \\cdot 11 + 4`$."
+    },
+    {
+      "id": "wrk-stay-c-daa8c420",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_3`$ acts on 56 things. How many of them stay in place at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 3 things, and $`56 = 18 \\cdot 3 + 2`$."
+    },
+    {
+      "id": "wrk-stay-c-78e03dd1",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_7`$ acts on 83 things. How many of them stay in place at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Clocks that prove",
+      "difficulty": "entry",
+      "explanation": "The orbits have 1 or 7 things, and $`83 = 11 \\cdot 7 + 6`$."
+    },
+    {
+      "id": "wrk-may-c-9e39d11f",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_{11}`$ acts on 136 things. How many of them can stay in place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`38`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`36`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The number leaves the same rest as 136, divided by 11, and that's 4."
+    },
+    {
+      "id": "wrk-may-c-3c714ad0",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_{11}`$ acts on 77 things. How many of them can stay in place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The number leaves the same rest as 77, divided by 11, and that's 0."
+    },
+    {
+      "id": "wrk-may-c-daa8c481",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_5`$ acts on 120 things. How many of them can stay in place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The number leaves the same rest as 120, divided by 5, and that's 0."
+    },
+    {
+      "id": "wrk-may-c-78e03e32",
+      "type": "multiple-choice",
+      "prompt": "The clock $`Z_5`$ acts on 64 things. How many of them can stay in place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`14`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The number leaves the same rest as 64, divided by 5, and that's 4."
+    },
+    {
+      "id": "wrk-rows-t-9e39d180",
+      "type": "command",
+      "prompt": "A group has 4 members. How many rows of 3 members have the product $`e`$?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first 2 are free, and the last one is fixed: $`4^2 = 16`$."
+    },
+    {
+      "id": "wrk-rows-t-3c714b31",
+      "type": "command",
+      "prompt": "A group has 13 members. How many rows of 3 members have the product $`e`$?",
+      "shell": "answer>",
+      "accept": [
+        "169"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first 2 are free, and the last one is fixed: $`13^2 = 169`$."
+    },
+    {
+      "id": "wrk-rows-t-daa8c4e2",
+      "type": "command",
+      "prompt": "A group has 7 members. How many rows of 2 members have the product $`e`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first one is free, and the last one is fixed: $`7^1 = 7`$."
+    },
+    {
+      "id": "wrk-rows-t-78e03e93",
+      "type": "command",
+      "prompt": "A group has 4 members. How many rows of 5 members have the product $`e`$?",
+      "shell": "answer>",
+      "accept": [
+        "256"
+      ],
+      "match": "math",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first 4 are free, and the last one is fixed: $`4^4 = 256`$."
+    },
+    {
+      "id": "wrk-rows-c-9e39d180",
+      "type": "multiple-choice",
+      "prompt": "A group has 4 members. How many rows of 3 members have the product $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`64`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first 2 are free, and the last one is fixed: $`4^2 = 16`$."
+    },
+    {
+      "id": "wrk-rows-c-3c714b31",
+      "type": "multiple-choice",
+      "prompt": "A group has 13 members. How many rows of 3 members have the product $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`286`$"
+        },
+        {
+          "id": "B",
+          "text": "$`169`$"
+        },
+        {
+          "id": "C",
+          "text": "$`168`$"
+        },
+        {
+          "id": "D",
+          "text": "$`170`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first 2 are free, and the last one is fixed: $`13^2 = 169`$."
+    },
+    {
+      "id": "wrk-rows-c-daa8c4e2",
+      "type": "multiple-choice",
+      "prompt": "A group has 7 members. How many rows of 2 members have the product $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`49`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first one is free, and the last one is fixed: $`7^1 = 7`$."
+    },
+    {
+      "id": "wrk-rows-c-78e03e93",
+      "type": "multiple-choice",
+      "prompt": "A group has 4 members. How many rows of 5 members have the product $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`255`$"
+        },
+        {
+          "id": "B",
+          "text": "$`256`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1024`$"
+        },
+        {
+          "id": "D",
+          "text": "$`20`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Clocks that prove",
+      "difficulty": "intermediate",
+      "explanation": "The first 4 are free, and the last one is fixed: $`4^4 = 256`$."
+    },
+    {
+      "id": "wrk-ribbon-c-9e39d1e1",
+      "type": "multiple-choice",
+      "prompt": "This ribbon goes on forever in both directions. Which one has a mirror along the line, but no half turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\text{Z Z Z Z Z Z}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\text{M M M M M M}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\text{H H H H H H}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\text{D D D D D D}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Look at one letter: flip it from left to right, from top to bottom, and turn it upside down."
+    },
+    {
+      "id": "wrk-ribbon-c-3c714b92",
+      "type": "multiple-choice",
+      "prompt": "This ribbon goes on forever in both directions. Which one has a mirror across the line, but no half turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\text{B B B B B B}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\text{T T T T T T}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\text{J J J J J J}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\text{N N N N N N}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Look at one letter: flip it from left to right, from top to bottom, and turn it upside down."
+    },
+    {
+      "id": "wrk-ribbon-c-daa8c543",
+      "type": "multiple-choice",
+      "prompt": "This ribbon goes on forever in both directions. Which one has mirrors in both directions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\text{H H H H H H}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\text{J J J J J J}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\text{Z Z Z Z Z Z}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\text{D D D D D D}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Look at one letter: flip it from left to right, from top to bottom, and turn it upside down."
+    },
+    {
+      "id": "wrk-ribbon-c-78e03ef4",
+      "type": "multiple-choice",
+      "prompt": "This ribbon goes on forever in both directions. Which one has mirrors in both directions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\text{F F F F F F}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\text{S S S S S S}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\text{V V V V V V}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\text{O O O O O O}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Look at one letter: flip it from left to right, from top to bottom, and turn it upside down."
+    },
+    {
+      "id": "wrk-wall-c-9e39d242",
+      "type": "multiple-choice",
+      "prompt": "A pattern repeats in two directions. By which angle can't it have turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20°"
+        },
+        {
+          "id": "B",
+          "text": "120°"
+        },
+        {
+          "id": "C",
+          "text": "180°"
+        },
+        {
+          "id": "D",
+          "text": "90°"
+        }
+      ],
+      "answer": "A",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Only 180°, 120°, 90° and 60° are possible. With turns by 20°, there would be centers closer and closer together."
+    },
+    {
+      "id": "wrk-wall-c-3c714bf3",
+      "type": "multiple-choice",
+      "prompt": "A pattern repeats in two directions. By which angle can't it have turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "120°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "10°"
+        },
+        {
+          "id": "D",
+          "text": "180°"
+        }
+      ],
+      "answer": "C",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Only 180°, 120°, 90° and 60° are possible. With turns by 10°, there would be centers closer and closer together."
+    },
+    {
+      "id": "wrk-wall-c-daa8c5a4",
+      "type": "multiple-choice",
+      "prompt": "A pattern repeats in two directions. By which angle can't it have turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "20°"
+        },
+        {
+          "id": "B",
+          "text": "120°"
+        },
+        {
+          "id": "C",
+          "text": "90°"
+        },
+        {
+          "id": "D",
+          "text": "60°"
+        }
+      ],
+      "answer": "A",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Only 180°, 120°, 90° and 60° are possible. With turns by 20°, there would be centers closer and closer together."
+    },
+    {
+      "id": "wrk-wall-c-78e03f55",
+      "type": "multiple-choice",
+      "prompt": "A pattern repeats in two directions. By which angle can't it have turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60°"
+        },
+        {
+          "id": "B",
+          "text": "72°"
+        },
+        {
+          "id": "C",
+          "text": "120°"
+        },
+        {
+          "id": "D",
+          "text": "90°"
+        }
+      ],
+      "answer": "B",
+      "category": "Ribbons and wallpaper",
+      "difficulty": "entry",
+      "explanation": "Only 180°, 120°, 90° and 60° are possible. With turns by 72°, there would be centers closer and closer together."
+    },
+    {
+      "id": "wrk-need-t-9e39d2a3",
+      "type": "command",
+      "prompt": "A puzzle has 200 positions, and you have 3 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 4 moves, there are only 121 rows. With 5, there are 364."
+    },
+    {
+      "id": "wrk-need-t-3c714c54",
+      "type": "command",
+      "prompt": "A puzzle has 50 positions, and you have 2 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 4 moves, there are only 31 rows. With 5, there are 63."
+    },
+    {
+      "id": "wrk-need-t-daa8c605",
+      "type": "command",
+      "prompt": "A puzzle has 50 positions, and you have 6 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 2 moves, there are only 43 rows. With 3, there are 259."
+    },
+    {
+      "id": "wrk-need-t-78e03fb6",
+      "type": "command",
+      "prompt": "A puzzle has 200 positions, and you have 5 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 3 moves, there are only 156 rows. With 4, there are 781."
+    },
+    {
+      "id": "wrk-need-c-9e39d2a3",
+      "type": "multiple-choice",
+      "prompt": "A puzzle has 200 positions, and you have 3 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 4 moves, there are only 121 rows. With 5, there are 364."
+    },
+    {
+      "id": "wrk-need-c-3c714c54",
+      "type": "multiple-choice",
+      "prompt": "A puzzle has 50 positions, and you have 2 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 4 moves, there are only 31 rows. With 5, there are 63."
+    },
+    {
+      "id": "wrk-need-c-daa8c605",
+      "type": "multiple-choice",
+      "prompt": "A puzzle has 50 positions, and you have 6 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 2 moves, there are only 43 rows. With 3, there are 259."
+    },
+    {
+      "id": "wrk-need-c-78e03fb6",
+      "type": "multiple-choice",
+      "prompt": "A puzzle has 200 positions, and you have 5 choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`40`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "With up to 3 moves, there are only 156 rows. With 4, there are 781."
+    },
+    {
+      "id": "wrk-dial-t-9e39d304",
+      "type": "command",
+      "prompt": "A lock has a dial with 50 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The farthest number is 25 steps away, whichever way you go."
+    },
+    {
+      "id": "wrk-dial-t-3c714cb5",
+      "type": "command",
+      "prompt": "A lock has a dial with 26 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The farthest number is 13 steps away, whichever way you go."
+    },
+    {
+      "id": "wrk-dial-t-daa8c666",
+      "type": "command",
+      "prompt": "A lock has a dial with 33 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "shell": "answer>",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The two farthest numbers are 16 steps away."
+    },
+    {
+      "id": "wrk-dial-t-78e04017",
+      "type": "command",
+      "prompt": "A lock has a dial with 9 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The two farthest numbers are 4 steps away."
+    },
+    {
+      "id": "wrk-dial-c-9e39d304",
+      "type": "multiple-choice",
+      "prompt": "A lock has a dial with 50 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`25`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`50`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The farthest number is 25 steps away, whichever way you go."
+    },
+    {
+      "id": "wrk-dial-c-3c714cb5",
+      "type": "multiple-choice",
+      "prompt": "A lock has a dial with 26 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`26`$"
+        },
+        {
+          "id": "C",
+          "text": "$`13`$"
+        },
+        {
+          "id": "D",
+          "text": "$`25`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The farthest number is 13 steps away, whichever way you go."
+    },
+    {
+      "id": "wrk-dial-c-daa8c666",
+      "type": "multiple-choice",
+      "prompt": "A lock has a dial with 33 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`15`$"
+        },
+        {
+          "id": "B",
+          "text": "$`32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The two farthest numbers are 16 steps away."
+    },
+    {
+      "id": "wrk-dial-c-78e04017",
+      "type": "multiple-choice",
+      "prompt": "A lock has a dial with 9 numbers. A move turns it by one step in either direction. How many moves are always enough?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The two farthest numbers are 4 steps away."
+    },
+    {
+      "id": "wrk-home-t-9e39d365",
+      "type": "command",
+      "prompt": "Some turns of a cube bring 9 edges around in a loop, and they come back straight. 2 corners go around in a loop and come back straight. After how many rounds are all these pieces home?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 9 rounds, and the corners after 2. Take the least common multiple."
+    },
+    {
+      "id": "wrk-home-t-3c714d16",
+      "type": "command",
+      "prompt": "Some turns of a cube bring 5 edges around in a loop, and they come back straight. 2 corners go around in a loop and come back twisted. After how many rounds are all these pieces home?",
+      "shell": "answer>",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 5 rounds, and the corners after 6. Take the least common multiple."
+    },
+    {
+      "id": "wrk-home-t-daa8c6c7",
+      "type": "command",
+      "prompt": "Some turns of a cube bring 4 edges around in a loop, and they come back straight. 5 corners go around in a loop and come back straight. After how many rounds are all these pieces home?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 4 rounds, and the corners after 5. Take the least common multiple."
+    },
+    {
+      "id": "wrk-home-t-78e04078",
+      "type": "command",
+      "prompt": "Some turns of a cube bring 4 edges around in a loop, and they come back flipped. 2 corners go around in a loop and come back straight. After how many rounds are all these pieces home?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 8 rounds, and the corners after 2. Take the least common multiple."
+    },
+    {
+      "id": "wrk-home-c-9e39d365",
+      "type": "multiple-choice",
+      "prompt": "Some turns of a cube bring 9 edges around in a loop, and they come back straight. 2 corners go around in a loop and come back straight. After how many rounds are all these pieces home?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 9 rounds, and the corners after 2. Take the least common multiple."
+    },
+    {
+      "id": "wrk-home-c-3c714d16",
+      "type": "multiple-choice",
+      "prompt": "Some turns of a cube bring 5 edges around in a loop, and they come back straight. 2 corners go around in a loop and come back twisted. After how many rounds are all these pieces home?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`60`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 5 rounds, and the corners after 6. Take the least common multiple."
+    },
+    {
+      "id": "wrk-home-c-daa8c6c7",
+      "type": "multiple-choice",
+      "prompt": "Some turns of a cube bring 4 edges around in a loop, and they come back straight. 5 corners go around in a loop and come back straight. After how many rounds are all these pieces home?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`40`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 4 rounds, and the corners after 5. Take the least common multiple."
+    },
+    {
+      "id": "wrk-home-c-78e04078",
+      "type": "multiple-choice",
+      "prompt": "Some turns of a cube bring 4 edges around in a loop, and they come back flipped. 2 corners go around in a loop and come back straight. After how many rounds are all these pieces home?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The edges are home after 8 rounds, and the corners after 2. Take the least common multiple."
+    },
+    {
+      "id": "wrk-undo-c-9e39d3c6",
+      "type": "multiple-choice",
+      "prompt": "What undoes the turns L' F D' of a cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "D' F L'"
+        },
+        {
+          "id": "B",
+          "text": "L F' D"
+        },
+        {
+          "id": "C",
+          "text": "F' D L"
+        },
+        {
+          "id": "D",
+          "text": "D F' L"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "Undo the last turn first, and turn each face the other way."
+    },
+    {
+      "id": "wrk-undo-c-3c714d77",
+      "type": "multiple-choice",
+      "prompt": "What undoes the turns L' U B of a cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "B U L'"
+        },
+        {
+          "id": "B",
+          "text": "L U' B'"
+        },
+        {
+          "id": "C",
+          "text": "B' U' L"
+        },
+        {
+          "id": "D",
+          "text": "U' B' L"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "Undo the last turn first, and turn each face the other way."
+    },
+    {
+      "id": "wrk-undo-c-daa8c728",
+      "type": "multiple-choice",
+      "prompt": "What undoes the turns L' U F' of a cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "L U' F"
+        },
+        {
+          "id": "B",
+          "text": "F' U L'"
+        },
+        {
+          "id": "C",
+          "text": "U' F L"
+        },
+        {
+          "id": "D",
+          "text": "F U' L"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "Undo the last turn first, and turn each face the other way."
+    },
+    {
+      "id": "wrk-undo-c-78e040d9",
+      "type": "multiple-choice",
+      "prompt": "What undoes the turns L B D of a cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "L' B' D'"
+        },
+        {
+          "id": "B",
+          "text": "D' B' L'"
+        },
+        {
+          "id": "C",
+          "text": "B' D' L'"
+        },
+        {
+          "id": "D",
+          "text": "D B L"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "Undo the last turn first, and turn each face the other way."
+    },
+    {
+      "id": "wrk-law-c-9e39d427",
+      "type": "multiple-choice",
+      "prompt": "A cube was taken apart. Compared with the solved one, it now has the following. Which one can you solve by turning?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6 swaps of pieces, twists of 3 thirds, and 1 flipped edge"
+        },
+        {
+          "id": "B",
+          "text": "6 swaps of pieces, twists of 3 thirds, and 0 flipped edges"
+        },
+        {
+          "id": "C",
+          "text": "7 swaps of pieces, twists of 3 thirds, and 0 flipped edges"
+        },
+        {
+          "id": "D",
+          "text": "6 swaps of pieces, twists of 4 thirds, and 0 flipped edges"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The number of swaps is even, the twists are a multiple of 3, and the number of flipped edges is even."
+    },
+    {
+      "id": "wrk-law-c-3c714dd8",
+      "type": "multiple-choice",
+      "prompt": "A cube was taken apart. Compared with the solved one, it now has the following. Which one can you solve by turning?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0 swaps of pieces, twists of 6 thirds, and 2 flipped edges"
+        },
+        {
+          "id": "B",
+          "text": "1 swap of pieces, twists of 6 thirds, and 2 flipped edges"
+        },
+        {
+          "id": "C",
+          "text": "0 swaps of pieces, twists of 8 thirds, and 2 flipped edges"
+        },
+        {
+          "id": "D",
+          "text": "0 swaps of pieces, twists of 6 thirds, and 3 flipped edges"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The number of swaps is even, the twists are a multiple of 3, and the number of flipped edges is even."
+    },
+    {
+      "id": "wrk-law-c-daa8c789",
+      "type": "multiple-choice",
+      "prompt": "A cube was taken apart. Compared with the solved one, it now has the following. Which one can you solve by turning?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0 swaps of pieces, twists of 2 thirds, and 6 flipped edges"
+        },
+        {
+          "id": "B",
+          "text": "0 swaps of pieces, twists of 0 thirds, and 6 flipped edges"
+        },
+        {
+          "id": "C",
+          "text": "0 swaps of pieces, twists of 0 thirds, and 7 flipped edges"
+        },
+        {
+          "id": "D",
+          "text": "1 swap of pieces, twists of 0 thirds, and 6 flipped edges"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The number of swaps is even, the twists are a multiple of 3, and the number of flipped edges is even."
+    },
+    {
+      "id": "wrk-law-c-78e0413a",
+      "type": "multiple-choice",
+      "prompt": "A cube was taken apart. Compared with the solved one, it now has the following. Which one can you solve by turning?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5 swaps of pieces, twists of 0 thirds, and 2 flipped edges"
+        },
+        {
+          "id": "B",
+          "text": "4 swaps of pieces, twists of 2 thirds, and 2 flipped edges"
+        },
+        {
+          "id": "C",
+          "text": "4 swaps of pieces, twists of 0 thirds, and 3 flipped edges"
+        },
+        {
+          "id": "D",
+          "text": "4 swaps of pieces, twists of 0 thirds, and 2 flipped edges"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The number of swaps is even, the twists are a multiple of 3, and the number of flipped edges is even."
+    },
+    {
+      "id": "wrk-last-t-9e39d488",
+      "type": "command",
+      "prompt": "Seven corners of a cube are twisted by 0, 2, 1, 1, 1, 0 and 1 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 6, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-last-t-3c714e39",
+      "type": "command",
+      "prompt": "Seven corners of a cube are twisted by 1, 1, 1, 2, 0, 0 and 2 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 7, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-last-t-daa8c7ea",
+      "type": "command",
+      "prompt": "Seven corners of a cube are twisted by 0, 0, 2, 2, 0, 1 and 1 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 6, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-last-t-78e0419b",
+      "type": "command",
+      "prompt": "Seven corners of a cube are twisted by 2, 2, 2, 2, 1, 0 and 2 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 11, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-last-c-9e39d488",
+      "type": "multiple-choice",
+      "prompt": "Seven corners of a cube are twisted by 0, 2, 1, 1, 1, 0 and 1 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 6, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-last-c-3c714e39",
+      "type": "multiple-choice",
+      "prompt": "Seven corners of a cube are twisted by 1, 1, 1, 2, 0, 0 and 2 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 7, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-last-c-daa8c7ea",
+      "type": "multiple-choice",
+      "prompt": "Seven corners of a cube are twisted by 0, 0, 2, 2, 0, 1 and 1 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 6, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-last-c-78e0419b",
+      "type": "multiple-choice",
+      "prompt": "Seven corners of a cube are twisted by 2, 2, 2, 2, 1, 0 and 2 thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The seven add up to 11, and all eight have to make a multiple of 3."
+    },
+    {
+      "id": "wrk-chain-t-9e39d4e9",
+      "type": "command",
+      "prompt": "Look at one thing after another. The first can go to 12 places. While it stays, the next can go to 6, and so on: 4. Then everything is fixed. How many moves does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "288"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`12 \\cdot 6 \\cdot 4 = 288`$"
+    },
+    {
+      "id": "wrk-chain-t-3c714e9a",
+      "type": "command",
+      "prompt": "Look at one thing after another. The first can go to 11 places. While it stays, the next can go to 5, and so on: 2. Then everything is fixed. How many moves does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "110"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`11 \\cdot 5 \\cdot 2 = 110`$"
+    },
+    {
+      "id": "wrk-chain-t-daa8c84b",
+      "type": "command",
+      "prompt": "Look at one thing after another. The first can go to 7 places. While it stays, the next can go to 5, and so on: 4, 2. Then everything is fixed. How many moves does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "280"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`7 \\cdot 5 \\cdot 4 \\cdot 2 = 280`$"
+    },
+    {
+      "id": "wrk-chain-t-78e041fc",
+      "type": "command",
+      "prompt": "Look at one thing after another. The first can go to 9 places. While it stays, the next can go to 7, and so on: 5, 2. Then everything is fixed. How many moves does the group have?",
+      "shell": "answer>",
+      "accept": [
+        "630"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`9 \\cdot 7 \\cdot 5 \\cdot 2 = 630`$"
+    },
+    {
+      "id": "wrk-chain-c-9e39d4e9",
+      "type": "multiple-choice",
+      "prompt": "Look at one thing after another. The first can go to 12 places. While it stays, the next can go to 6, and so on: 4. Then everything is fixed. How many moves does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`72`$"
+        },
+        {
+          "id": "B",
+          "text": "$`289`$"
+        },
+        {
+          "id": "C",
+          "text": "$`288`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`12 \\cdot 6 \\cdot 4 = 288`$"
+    },
+    {
+      "id": "wrk-chain-c-3c714e9a",
+      "type": "multiple-choice",
+      "prompt": "Look at one thing after another. The first can go to 11 places. While it stays, the next can go to 5, and so on: 2. Then everything is fixed. How many moves does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`55`$"
+        },
+        {
+          "id": "B",
+          "text": "$`220`$"
+        },
+        {
+          "id": "C",
+          "text": "$`110`$"
+        },
+        {
+          "id": "D",
+          "text": "$`111`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`11 \\cdot 5 \\cdot 2 = 110`$"
+    },
+    {
+      "id": "wrk-chain-c-daa8c84b",
+      "type": "multiple-choice",
+      "prompt": "Look at one thing after another. The first can go to 7 places. While it stays, the next can go to 5, and so on: 4, 2. Then everything is fixed. How many moves does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`49`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`140`$"
+        },
+        {
+          "id": "D",
+          "text": "$`280`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`7 \\cdot 5 \\cdot 4 \\cdot 2 = 280`$"
+    },
+    {
+      "id": "wrk-chain-c-78e041fc",
+      "type": "multiple-choice",
+      "prompt": "Look at one thing after another. The first can go to 9 places. While it stays, the next can go to 7, and so on: 5, 2. Then everything is fixed. How many moves does the group have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`81`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1260`$"
+        },
+        {
+          "id": "C",
+          "text": "$`631`$"
+        },
+        {
+          "id": "D",
+          "text": "$`630`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "Multiply: $`9 \\cdot 7 \\cdot 5 \\cdot 2 = 630`$"
+    },
+    {
+      "id": "wrk-series-t-9e39d54a",
+      "type": "command",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 9, 6 and 3 cosets. How many series do you have to know, one for each coset?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`9 + 6 + 3 = 18`$, though there are 162 positions."
+    },
+    {
+      "id": "wrk-series-t-3c714efb",
+      "type": "command",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 18, 17 and 9 cosets. How many series do you have to know, one for each coset?",
+      "shell": "answer>",
+      "accept": [
+        "44"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`18 + 17 + 9 = 44`$, though there are 2754 positions."
+    },
+    {
+      "id": "wrk-series-t-daa8c8ac",
+      "type": "command",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 21, 20, 11 and 4 cosets. How many series do you have to know, one for each coset?",
+      "shell": "answer>",
+      "accept": [
+        "56"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`21 + 20 + 11 + 4 = 56`$, though there are 18480 positions."
+    },
+    {
+      "id": "wrk-series-t-78e0425d",
+      "type": "command",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 19, 10 and 8 cosets. How many series do you have to know, one for each coset?",
+      "shell": "answer>",
+      "accept": [
+        "37"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`19 + 10 + 8 = 37`$, though there are 1520 positions."
+    },
+    {
+      "id": "wrk-series-c-9e39d54a",
+      "type": "multiple-choice",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 9, 6 and 3 cosets. How many series do you have to know, one for each coset?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`162`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`9 + 6 + 3 = 18`$, though there are 162 positions."
+    },
+    {
+      "id": "wrk-series-c-3c714efb",
+      "type": "multiple-choice",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 18, 17 and 9 cosets. How many series do you have to know, one for each coset?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2754`$"
+        },
+        {
+          "id": "C",
+          "text": "$`44`$"
+        },
+        {
+          "id": "D",
+          "text": "$`35`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`18 + 17 + 9 = 44`$, though there are 2754 positions."
+    },
+    {
+      "id": "wrk-series-c-daa8c8ac",
+      "type": "multiple-choice",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 21, 20, 11 and 4 cosets. How many series do you have to know, one for each coset?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`52`$"
+        },
+        {
+          "id": "B",
+          "text": "$`56`$"
+        },
+        {
+          "id": "C",
+          "text": "$`57`$"
+        },
+        {
+          "id": "D",
+          "text": "$`55`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`21 + 20 + 11 + 4 = 56`$, though there are 18480 positions."
+    },
+    {
+      "id": "wrk-series-c-78e0425d",
+      "type": "multiple-choice",
+      "prompt": "To solve a puzzle, you go down a chain of subgroups. The steps have 19, 10 and 8 cosets. How many series do you have to know, one for each coset?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1520`$"
+        },
+        {
+          "id": "B",
+          "text": "$`29`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`37`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`19 + 10 + 8 = 37`$, though there are 1520 positions."
+    },
+    {
+      "id": "wrk-touch-t-9e39d5ab",
+      "type": "command",
+      "prompt": "$`a`$ is (1 2 3 4), and $`b`$ is (1 5). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "shell": "answer>",
+      "accept": [
+        "(1 2 5)",
+        "(2 5 1)",
+        "(5 1 2)",
+        "(1, 2, 5)",
+        "(2, 5, 1)",
+        "(5, 1, 2)"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 1, so it's a loop of 3."
+    },
+    {
+      "id": "wrk-touch-t-3c714f5c",
+      "type": "command",
+      "prompt": "$`a`$ is (2 4), and $`b`$ is (1 3 4 5). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "shell": "answer>",
+      "accept": [
+        "(2 5 4)",
+        "(5 4 2)",
+        "(4 2 5)",
+        "(2, 5, 4)",
+        "(5, 4, 2)",
+        "(4, 2, 5)"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 4, so it's a loop of 3."
+    },
+    {
+      "id": "wrk-touch-t-daa8c90d",
+      "type": "command",
+      "prompt": "$`a`$ is (2 5 4 3), and $`b`$ is (1 3). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "shell": "answer>",
+      "accept": [
+        "(1 3 2)",
+        "(3 2 1)",
+        "(2 1 3)",
+        "(1, 3, 2)",
+        "(3, 2, 1)",
+        "(2, 1, 3)"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 3, so it's a loop of 3."
+    },
+    {
+      "id": "wrk-touch-t-78e042be",
+      "type": "command",
+      "prompt": "$`a`$ is (3 4), and $`b`$ is (1 5 2 4). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "shell": "answer>",
+      "accept": [
+        "(1 4 3)",
+        "(4 3 1)",
+        "(3 1 4)",
+        "(1, 4, 3)",
+        "(4, 3, 1)",
+        "(3, 1, 4)"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 4, so it's a loop of 3."
+    },
+    {
+      "id": "wrk-touch-c-9e39d5ab",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is (1 2 3 4), and $`b`$ is (1 5). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 2 5)"
+        },
+        {
+          "id": "B",
+          "text": "(1 2 3 4 5)"
+        },
+        {
+          "id": "C",
+          "text": "(1 5 2)"
+        },
+        {
+          "id": "D",
+          "text": "(1 2 3 4)"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 1, so it's a loop of 3."
+    },
+    {
+      "id": "wrk-touch-c-3c714f5c",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is (2 4), and $`b`$ is (1 3 4 5). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 3 4 2 5)"
+        },
+        {
+          "id": "B",
+          "text": "(2 4 5)"
+        },
+        {
+          "id": "C",
+          "text": "(2 4)"
+        },
+        {
+          "id": "D",
+          "text": "(2 5 4)"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 4, so it's a loop of 3."
+    },
+    {
+      "id": "wrk-touch-c-daa8c90d",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is (2 5 4 3), and $`b`$ is (1 3). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(1 3 2)"
+        },
+        {
+          "id": "B",
+          "text": "(2 5 4 3)"
+        },
+        {
+          "id": "C",
+          "text": "(1 3 2 5 4)"
+        },
+        {
+          "id": "D",
+          "text": "(1 2 5 4 3)"
+        }
+      ],
+      "answer": "A",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 3, so it's a loop of 3."
+    },
+    {
+      "id": "wrk-touch-c-78e042be",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ is (3 4), and $`b`$ is (1 5 2 4). The right one is done first. What's $`aba^{-1}b^{-1}`$? Write a loop.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "(3 4)"
+        },
+        {
+          "id": "B",
+          "text": "(1 5 2 3 4)"
+        },
+        {
+          "id": "C",
+          "text": "(1 3 4)"
+        },
+        {
+          "id": "D",
+          "text": "(1 4 3)"
+        }
+      ],
+      "answer": "D",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "They share only 4, so it's a loop of 3."
+    },
+    {
+      "id": "angle-letter-t-9e39d60c",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 106) + (2x + 14) = 180`$",
       "shell": "answer>",
       "accept": [
         "x = 20"
@@ -246070,109 +252031,148 @@
       "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-c-9e39c6e4",
+      "id": "angle-letter-t-3c714fbd",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 7x - 30`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 11"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = 4x - 30`$. Add $`30`$ to both sides: $`44 = 4x`$. So $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-t-daa8c96e",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 19 = 7x - 21`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 10"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`19 = 4x - 21`$. Add $`21`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-t-78e0431f",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 103) + (2x + 17) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 20"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
+    },
+    {
+      "id": "angle-letter-c-9e39d60c",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 10 = 4x - 9`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 106) + (2x + 14) = 180`$",
       "choices": [
         {
           "id": "A",
+          "text": "$`x = 21`$"
+        },
+        {
+          "id": "B",
           "text": "$`x = 19`$"
         },
         {
-          "id": "B",
-          "text": "$`x = 1`$"
-        },
-        {
           "id": "C",
-          "text": "$`x = 20`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 21`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`10 = x - 9`$. Add $`9`$ to both sides: $`19 = x`$. So $`x = 19`$."
-    },
-    {
-      "id": "angle-letter-c-3c714095",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 93) + (4x + 17) = 180`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 14`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = 15`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = -4`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 36`$"
-        }
-      ],
-      "answer": "A",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Add like terms: $`5x + 110 = 180`$. Subtract $`110`$ from both sides: $`5x = 70`$. Then divide by $`5`$: $`x = 14`$."
-    },
-    {
-      "id": "angle-letter-c-daa8ba46",
-      "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 109) + (2x + 2) = 180`$",
-      "choices": [
-        {
-          "id": "A",
           "text": "$`x = 60`$"
         },
         {
-          "id": "B",
-          "text": "$`x = 23`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 25`$"
-        },
-        {
           "id": "D",
-          "text": "$`x = -7`$"
+          "text": "$`x = 20`$"
         }
       ],
-      "answer": "B",
+      "answer": "D",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Add like terms: $`3x + 111 = 180`$. Subtract $`111`$ from both sides: $`3x = 69`$. Then divide by $`3`$: $`x = 23`$."
+      "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."
     },
     {
-      "id": "angle-letter-c-78e033f7",
+      "id": "angle-letter-c-3c714fbd",
       "type": "multiple-choice",
-      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 110) + (2x + 10) = 180`$",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 14 = 7x - 30`$",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 30`$"
+          "text": "$`x = 10`$"
         },
         {
           "id": "B",
-          "text": "$`x = 19`$"
+          "text": "$`x = -4`$"
         },
         {
           "id": "C",
-          "text": "$`x = 20`$"
+          "text": "$`x = 11`$"
         },
         {
           "id": "D",
-          "text": "$`x = -10`$"
+          "text": "$`x = 12`$"
         }
       ],
       "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`14 = 4x - 30`$. Add $`30`$ to both sides: $`44 = 4x`$. So $`x = 11`$."
+    },
+    {
+      "id": "angle-letter-c-daa8c96e",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 19 = 7x - 21`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = -\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 29`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`19 = 4x - 21`$. Add $`21`$ to both sides: $`40 = 4x`$. So $`x = 10`$."
+    },
+    {
+      "id": "angle-letter-c-78e0431f",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 103) + (2x + 17) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 19`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 37`$"
+        }
+      ],
+      "answer": "B",
       "category": "Angles with a letter",
       "difficulty": "advanced",
       "explanation": "Add like terms: $`3x + 120 = 180`$. Subtract $`120`$ from both sides: $`3x = 60`$. Then divide by $`3`$: $`x = 20`$."

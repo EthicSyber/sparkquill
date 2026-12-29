@@ -3329,6 +3329,136 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_actions(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about groups at work, answered again by trying everything out, with the helpers of the lesson test."""
+    from .test_action_lessons import AXES, KINDS, commutator, cycles, made, moves, on, patterns, places, ribbon, turnable, turned
+    from .test_symmetry_lessons import loops, mixes, of, order, told
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+    said = re.findall(r"(?:\([\d ]+\))+", prompt)
+    solids = {"tetrahedron": 4, "cube": 6, "octahedron": 8, "dodecahedron": 12, "icosahedron": 20}
+    rows = lambda n, k: itertools.product(range(k), repeat=n)  # noqa: E731
+    phi = lambda d: sum(math.gcd(a, d) == 1 for a in range(1, d + 1))  # noqa: E731
+    ok = true = None
+    if name in ("orbits", "reach"):
+        found = places(made(*(of(s, v[1]) for s in said)), v[1])
+        true = len(found) if name == "orbits" else next(len(o) for o in found if v[-1] in o)
+    elif name in ("stays", "size", "average"):
+        ok = {"stays": lambda t: int(t) * v[1] == v[0], "size": lambda t: int(t) == v[0] * v[1], "average": lambda t: int(t) * v[0] == sum(v[1:])}[name]
+        assert name != "average" or len(v) == v[0] + 1
+    elif name == "fits":
+        ok = lambda t: v[0] % int(t) != 0  # noqa: E731
+    elif name == "keep":
+        k = {"1 where": 1, "both 1 ": 2, "each of": 3}[prompt.split("leave ")[1][:7]]
+        true = sum(all(p[i] == i + 1 for i in range(k)) for p in mixes(v[0])) if v[0] < 8 else math.factorial(8 - k)
+    elif name in ("axis", "hold"):
+        faces = solids[prompt.split()[1]]
+        assert len(on(faces, "faces")) == v[0]
+        if name == "axis":
+            true = sum(order(p) == v[1] for p in on(faces, "corners"))
+        else:
+            what = prompt.split(" turns and ")[1].split()[1].strip(".")
+            true = sum(p[0] == 1 for p in on(faces, what))
+            assert len(next(iter(on(faces, what)))) == v[1]
+    elif name == "wheel":
+        true = len({min(p[i:] + p[:i] for i in range(v[0])) for p in mixes(v[0])}) if v[0] < 8 else math.factorial(7)
+    elif name == "keeps":
+        p = of(said[0], v[0])
+        true = sum(all(c[i] == c[p[i] - 1] for i in range(v[0])) for c in rows(v[0], v[1])) if v[1] ** v[0] < 9000 else v[1] ** cycles(p)
+    elif name == "loops":
+        true = cycles(tuple((i + v[1]) % v[0] + 1 for i in range(v[0])))
+    elif name == "flag":
+        true = len({min(c, c[::-1]) for c in rows(v[0], v[1])})
+    elif name == "domino":
+        true = len({tuple(sorted(c)) for c in rows(2, v[1] + 1)})
+    elif name in ("turned", "flipped", "prime", "bracelet"):
+        true = _patterns(v[0], v[1], name in ("flipped", "bracelet"))
+    elif name == "mixed":
+        true = _patterns(v[0], v[2], False) - v[2]
+    elif name == "paint":
+        k = int(re.search(r"up to (\d)", prompt)[1])
+        true = value(re.search(r"Use \$`(.+?)`\$", prompt)[1], {"k": k})
+        what = re.search(r"paint the (\d+) (faces|corners) of a (\w+)", prompt)
+        if k < 4 and (k == 2 or int(what[1]) < 9):
+            n = int(what[1])
+            group = moves(n) if what[3] in ("square", "triangle") else on(solids[what[3]], what[2])
+            assert true == sum(k ** cycles(p) for p in group) / len(group) and (n > 6 or true == len(patterns(group, k)))
+    elif name == "order":
+        true = sum(v[0] // math.gcd(v[0], k) == v[2] for k in range(v[0]))
+        assert true == phi(v[2])
+    elif name == "black":
+        true = len({min((a - b) % v[0], (b - a) % v[0]) for a, b in itertools.permutations(range(v[0]), 2)})
+    elif name == "share":
+        lengths = v[:-2]
+        true = sum(sum(n * c for n, c in zip(lengths, cs)) == v[-2] for cs in rows(len(lengths), 2))
+        assert sum(lengths) == v[-1]
+    elif name == "index":
+        k = v[-1]
+        true = value(re.sub(r"x_\d", "x", re.search(r"is \$`(.+?)`\$", prompt)[1]), {"x": k})
+        assert true == int(true)
+    elif name == "put":
+        a, b = re.findall(r"\$`([a-z])`\$", prompt)
+        k = v[-1]
+        ok = lambda t: value(t, {a: 3, b: 2}) == 3 ** k + 2 ** k == value(t, {a: 2, b: 3})  # noqa: E731
+    elif name == "term":
+        lengths = sorted(map(len, loops(of(said[0], v[-1]))))
+        ok = lambda t: sorted(int(k) for k, m in re.findall(r"x_(\d)(?:\^(\d))?", t) for _ in range(int(m or 1))) == lengths  # noqa: E731
+    elif name == "stay":
+        true = next(k for k in range(v[1] + 1) if (v[1] - k) % v[0] == 0)
+    elif name == "may":
+        ok = lambda t: 0 <= int(t) <= v[1] and (v[1] - int(t)) % v[0] == 0  # noqa: E731
+    elif name == "rows":
+        true = sum(sum(r) % v[0] == 0 for r in rows(v[1], v[0])) if v[0] ** v[1] < 9000 else v[0] ** v[1] // v[0]
+    elif name == "ribbon":
+        want = {"none": 1, "a mirror ac": 3, "a mirror al": 6, "half": 4, "mirrors": 7}
+        goal = next(n for start, n in want.items() if prompt.split("Which one has ")[1].startswith(start))
+        same = {"F": "FGJLPR", "A": "AMTVWY", "E": "BCDEK", "S": "NSZ", "H": "HIOX"}
+        ok = lambda t: KINDS[ribbon(" ".join([next(s for s, all_ in same.items() if t[6] in all_)] * 6))] == goal and len(set(t[6:-1])) == 2  # noqa: E731
+    elif name == "wall":
+        ok = lambda t: not turnable(int(t[:-1]))  # noqa: E731
+    elif name == "need":
+        true = next(n for n in range(99) if sum(v[1] ** k for k in range(n + 1)) >= v[0])
+    elif name == "dial":
+        true = max(min(k, v[0] - k) for k in range(v[0]))
+    elif name == "home":
+        x, y = v[0] * (2 if "flipped" in prompt else 1), v[1] * (3 if "twisted" in prompt else 1)
+        true = next(n for n in itertools.count(1) if n % x == n % y == 0)
+    elif name == "undo":
+        first = re.search(r"turns (.+) of a cube", prompt)[1]
+        assert {w[0] for w in first.split()} <= set(AXES)
+        ok = lambda t: turned(f"{first} {t}") == turned("R R'")  # noqa: E731
+    elif name == "law":
+        ok = lambda t: [int(x) % m for x, m in zip(re.findall(r"\d+", t), (2, 3, 2))] == [0, 0, 0]  # noqa: E731
+    elif name == "last":
+        true = next(k for k in range(3) if (sum(v[:7]) + k) % 3 == 0)
+    elif name in ("chain", "series"):
+        true = math.prod(v) if name == "chain" else sum(v)
+    elif name == "touch":
+        ok = lambda t: re.fullmatch(r"\([\d ]+\)", t) is not None and of(t, 5) == commutator(said[0], said[1], 5)  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: int(t) == true)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        right = choices[q["answer"]]
+        if name == "touch":
+            assert right in asked["accept"] and {told(of(w.replace(",", " "), 5)) for w in asked["accept"]} == {told(of(right, 5))}, asked["accept"]
+        else:
+            assert judge(typed(f"$`{right}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
+@lru_cache(maxsize=None)
+def _patterns(n: int, k: int, flips: bool) -> int:
+    """The patterns of a polygon, or of a necklace: write down every row of beads, and keep the smallest one of those that are the same."""
+    rows = set()
+    for c in itertools.product(range(k), repeat=n):
+        rows.add(min(d[i:] + d[:i] for d in ((c, c[::-1]) if flips else (c,)) for i in range(n)))
+    return len(rows)
+
+
 def check_insides(kind: str, q: dict, asked: dict | None) -> None:
     """A question about what's inside a group, answered again by trying everything out, with the helpers of the lesson test."""
     from .test_inside_lessons import center, classes, clock, closed, dihedral, left, maps, quotient, seen_from, span, subgroups, swapped
@@ -5458,6 +5588,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("est-"):
             check_estimates(kind, q, asked)
+            continue
+        if kind.startswith("wrk-"):
+            check_actions(kind, q, asked)
             continue
         if kind.startswith("ins-"):
             check_insides(kind, q, asked)

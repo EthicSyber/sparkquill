@@ -1,0 +1,784 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "groups-at-work",
+  "title": "Groups at work",
+  "description": "Orbits, solids, painted cubes, necklaces, wallpaper, puzzles, and the laws of Rubik's cube. You type every answer.",
+  "tags": [
+    "abstract-algebra"
+  ],
+  "questions": [
+    {
+      "id": "gwo-count",
+      "type": "command",
+      "prompt": "How many orbits do $`(1\\;4)`$ and $`(2\\;5\\;6)`$ have on the numbers 1 to 7?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\{1, 4\\}`$, $`\\{2, 5, 6\\}`$, $`\\{3\\}`$ and $`\\{7\\}`$."
+    },
+    {
+      "id": "gwo-size",
+      "type": "command",
+      "prompt": "How large is the orbit of 2 for $`(1\\;2)(3\\;4)`$ and $`(4\\;5)`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "2 only swaps with 1. The others stay among themselves."
+    },
+    {
+      "id": "gwo-turns",
+      "type": "command",
+      "prompt": "A regular polygon with 12 corners is only turned by multiples of 90°. How many orbits do its corners have?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "Each orbit has 4 corners."
+    },
+    {
+      "id": "gwo-cayley",
+      "type": "command",
+      "prompt": "Cayley's theorem puts a group with 8 members into some $`S_n`$. Which $`n`$ does it use?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The group moves its own 8 members."
+    },
+    {
+      "id": "gwo-kernel",
+      "type": "command",
+      "prompt": "$`D_6`$ moves the three long diagonals of a hexagon. How many of its 12 moves leave all three where they are?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "$`e`$ and the half turn."
+    },
+    {
+      "id": "gwo-stays",
+      "type": "command",
+      "prompt": "A group has 72 members, and a thing has an orbit with 8 places. How many moves keep the thing?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{72}{8} = 9`$"
+    },
+    {
+      "id": "gwo-group",
+      "type": "command",
+      "prompt": "A thing can go to 14 places, and 3 moves keep it. How many members does the group have?",
+      "accept": [
+        "42"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "$`14 \\cdot 3 = 42`$"
+    },
+    {
+      "id": "gwo-points",
+      "type": "command",
+      "prompt": "How many permutations of 6 things keep the 6 where it is?",
+      "accept": [
+        "120"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{6!}{6} = 5!`$"
+    },
+    {
+      "id": "gwo-even",
+      "type": "command",
+      "prompt": "How many even permutations of 5 things keep the 5 where it is?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{60}{5} = 12`$, and that's $`A_4`$."
+    },
+    {
+      "id": "gwo-pair",
+      "type": "command",
+      "prompt": "The turns of a cube move its 6 pairs of opposite edges. How many turns keep one pair, maybe swapped?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Orbits and what stays",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{24}{6} = 4`$, because every pair can go to every other."
+    },
+    {
+      "id": "gwo-possible",
+      "type": "command",
+      "prompt": "A group has 20 members. Can it have an orbit with 6 things? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Orbits and what stays",
+      "difficulty": "intermediate",
+      "explanation": "6 doesn't divide 20."
+    },
+    {
+      "id": "gwo-word",
+      "type": "command",
+      "prompt": "What do you call the set of all places where a group can bring a thing? One word.",
+      "accept": [
+        "orbit",
+        "orbits",
+        "an orbit",
+        "the orbit"
+      ],
+      "category": "Orbits and what stays",
+      "difficulty": "entry",
+      "explanation": "The size of an orbit divides the size of the group."
+    },
+    {
+      "id": "gws-edges",
+      "type": "command",
+      "prompt": "A dodecahedron has 60 turns and 30 edges. How many turns keep a given edge?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{60}{30} = 2`$"
+    },
+    {
+      "id": "gws-order",
+      "type": "command",
+      "prompt": "How many of the 60 turns of an icosahedron have the order 5?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "6 axes through corners, and 4 turns around each of them."
+    },
+    {
+      "id": "gws-quarter",
+      "type": "command",
+      "prompt": "How many of the 24 turns of a cube have the order 4?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "3 axes, and turns by 90° and 270°."
+    },
+    {
+      "id": "gws-prism",
+      "type": "command",
+      "prompt": "A box has two square ends and four equal sides that aren't squares. How many turns bring it back into its place?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "Each of the 2 ends can be at the bottom, with 4 turns for each."
+    },
+    {
+      "id": "gws-dice",
+      "type": "command",
+      "prompt": "A die with 12 faces gets the numbers 1 to 12. The number of different dice is $`12!`$ divided by what?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "advanced",
+      "explanation": "The dodecahedron has $`12 \\cdot 5 = 60`$ turns."
+    },
+    {
+      "id": "gws-pyramid",
+      "type": "command",
+      "prompt": "A pyramid has a square bottom with side 1 and is 5 high. How many turns does it have, 0° included?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Solids",
+      "difficulty": "intermediate",
+      "explanation": "It can only turn around the axis through its top."
+    },
+    {
+      "id": "gws-same",
+      "type": "command",
+      "prompt": "Which regular solid has the same turns as the cube? One word.",
+      "accept": [
+        "octahedron",
+        "the octahedron"
+      ],
+      "category": "Solids",
+      "difficulty": "entry",
+      "explanation": "Put a dot in the middle of each face of a cube."
+    },
+    {
+      "id": "gwp-keeps",
+      "type": "command",
+      "prompt": "How many colorings with 4 colors does $`(1\\;2)(3\\;4\\;5)`$ keep on 6 things?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Three loops, because 6 stays: $`4^3 = 64`$."
+    },
+    {
+      "id": "gwp-loops",
+      "type": "command",
+      "prompt": "How many loops does a half turn of a regular polygon with 10 corners have on the corners?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "Each corner swaps with the opposite one."
+    },
+    {
+      "id": "gwp-average",
+      "type": "command",
+      "prompt": "A group with 6 moves keeps 64, 8, 8, 4, 4 and 2 patterns. How many patterns are different?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{90}{6} = 15`$"
+    },
+    {
+      "id": "gwp-triangle",
+      "type": "command",
+      "prompt": "How many ways are there to color the corners of a triangle with 4 colors, if it may be turned and flipped?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{64 + 2 \\cdot 4 + 3 \\cdot 16}{6} = 20`$"
+    },
+    {
+      "id": "gwp-square",
+      "type": "command",
+      "prompt": "How many ways are there to color the corners of a square with 4 colors, if it may be turned and flipped?",
+      "accept": [
+        "55"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{256 + 2 \\cdot 64 + 3 \\cdot 16 + 2 \\cdot 4}{8} = 55`$"
+    },
+    {
+      "id": "gwp-flag",
+      "type": "command",
+      "prompt": "A flag has 5 stripes, each one in one of 2 colors. It looks the same from behind, but turned around. How many flags are different?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2^5 + 2^3}{2} = 20`$"
+    },
+    {
+      "id": "gwp-domino",
+      "type": "command",
+      "prompt": "A domino has two halves with 0 to 6 dots each. How many different dominoes are there?",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{7^2 + 7}{2} = 28`$"
+    },
+    {
+      "id": "gwp-box",
+      "type": "command",
+      "prompt": "A square of $`2 \\cdot 2`$ fields is colored with 2 colors. It may only be turned by 180°. How many patterns are different?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{16 + 4}{2} = 10`$"
+    },
+    {
+      "id": "gwp-cube",
+      "type": "command",
+      "prompt": "How many ways are there to paint the faces of a cube with up to 5 colors? Use $`\\frac{k^6 + 3k^4 + 12k^3 + 8k^2}{24}`$.",
+      "accept": [
+        "800"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{15625 + 1875 + 1500 + 200}{24} = 800`$"
+    },
+    {
+      "id": "gwp-exact",
+      "type": "command",
+      "prompt": "How many ways are there to paint the faces of a cube with 2 red, 2 green and 2 blue faces?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "advanced",
+      "explanation": "$`e`$ keeps 90 of them, the half turns around faces 6 each, and the ones around edges 6 each: $`\\frac{90 + 18 + 36}{24} = 6`$."
+    },
+    {
+      "id": "gwp-tetra",
+      "type": "command",
+      "prompt": "The faces of a tetrahedron get 4 colors at most, and any color may be used more than once. How many ways are there? Use $`\\frac{k^4 + 11k^2}{12}`$.",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Patterns",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{256 + 176}{12} = 36`$"
+    },
+    {
+      "id": "gwp-name",
+      "type": "command",
+      "prompt": "Whose lemma says that the number of orbits is the average number of things that a move keeps? Only the last name.",
+      "accept": [
+        "Burnside",
+        "Burnside's lemma",
+        "William Burnside"
+      ],
+      "category": "Patterns",
+      "difficulty": "entry",
+      "explanation": "It carries Burnside's name, but Cauchy and Frobenius knew it earlier."
+    },
+    {
+      "id": "gwn-six",
+      "type": "command",
+      "prompt": "How many necklaces with 6 beads and 3 colors are there, if you may only turn them?",
+      "accept": [
+        "130"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{729 + 27 + 2 \\cdot 9 + 2 \\cdot 3}{6} = 130`$"
+    },
+    {
+      "id": "gwn-prime",
+      "type": "command",
+      "prompt": "How many necklaces with 7 beads and 2 colors are there, if you may only turn them?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{128 + 6 \\cdot 2}{7} = 20`$"
+    },
+    {
+      "id": "gwn-bracelet",
+      "type": "command",
+      "prompt": "How many bracelets with 5 beads and 3 colors are there, with turns and flips?",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{243 + 4 \\cdot 3 + 5 \\cdot 27}{10} = 39`$"
+    },
+    {
+      "id": "gwn-turn",
+      "type": "command",
+      "prompt": "A necklace with 15 beads is turned by 6 beads. How many loops do the beads have?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "6 and 15 share the factor 3."
+    },
+    {
+      "id": "gwn-same",
+      "type": "command",
+      "prompt": "How many turns of a necklace with 10 beads have the order 5?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "entry",
+      "explanation": "$`\\varphi(5) = 4`$"
+    },
+    {
+      "id": "gwn-black",
+      "type": "command",
+      "prompt": "A bracelet has 7 beads, and exactly 2 of them are black. How many are different?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "Only the shorter distance between the two counts: 1, 2 or 3."
+    },
+    {
+      "id": "gwn-necklace-black",
+      "type": "command",
+      "prompt": "A necklace has 6 beads, exactly 3 of them black. You may only turn it. How many are different?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{20 + 2 \\cdot 2}{6} = 4`$. With flips, there are only 3."
+    },
+    {
+      "id": "gwn-index",
+      "type": "command",
+      "prompt": "The cycle index of a group is $`\\frac{x_1^3 + 3x_1 x_2 + 2x_3}{6}`$. How many patterns are there with 5 colors?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "advanced",
+      "explanation": "Put 5 for every $`x`$: $`\\frac{125 + 75 + 10}{6} = 35`$."
+    },
+    {
+      "id": "gwn-share",
+      "type": "command",
+      "prompt": "A move has one loop of 3, one of 2 and one of 1. In how many ways can exactly 3 of the 6 things be black?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Necklaces and colors",
+      "difficulty": "intermediate",
+      "explanation": "The loop of 3 alone, or the other two together."
+    },
+    {
+      "id": "gwr-stay",
+      "type": "command",
+      "prompt": "$`Z_7`$ acts on 45 things. What's the smallest number of things that can stay?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "entry",
+      "explanation": "$`45 = 6 \\cdot 7 + 3`$"
+    },
+    {
+      "id": "gwr-rows",
+      "type": "command",
+      "prompt": "A group has 6 members. How many rows of 3 members have the product $`e`$?",
+      "accept": [
+        "36"
+      ],
+      "match": "math",
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "intermediate",
+      "explanation": "The first two are free, and the last one is fixed: $`6^2 = 36`$."
+    },
+    {
+      "id": "gwr-cube",
+      "type": "command",
+      "prompt": "How many of the 120 members $`a`$ of $`S_5`$ have $`a^5 = e`$?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "advanced",
+      "explanation": "$`e`$ and 24 loops of 5. It's a multiple of 5."
+    },
+    {
+      "id": "gwr-cauchy",
+      "type": "command",
+      "prompt": "Does every group with 44 members have a member with the order 11? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "intermediate",
+      "explanation": "11 is a prime that divides 44, and Cauchy's theorem does the rest."
+    },
+    {
+      "id": "gwr-not",
+      "type": "command",
+      "prompt": "Does every group with 44 members have a member with the order 4? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "advanced",
+      "explanation": "4 isn't a prime. In $`D_{22}`$, no member has the order 4."
+    },
+    {
+      "id": "gwr-ribbon",
+      "type": "command",
+      "prompt": "How many of these four does the ribbon M M M M M M have: a mirror across, a mirror along its line, half turns, a glide?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "intermediate",
+      "explanation": "Only the mirror across. It's the same kind as V V V V."
+    },
+    {
+      "id": "gwr-smallest",
+      "type": "command",
+      "prompt": "What's the smallest turn in degrees, above 0, that a pattern can have if it repeats in two directions?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "entry",
+      "explanation": "Hexagons do it. Anything smaller is impossible."
+    },
+    {
+      "id": "gwr-forty",
+      "type": "command",
+      "prompt": "Can a pattern that repeats in two directions have turns by 40°? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "intermediate",
+      "explanation": "40° is smaller than 60°, so the centers would come closer and closer."
+    },
+    {
+      "id": "gwr-groups",
+      "type": "command",
+      "prompt": "Take the number of kinds of ribbons and the number of groups of wallpaper. What's their sum?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "entry",
+      "explanation": "7 for ribbons and 17 for wallpaper."
+    },
+    {
+      "id": "gwr-glide",
+      "type": "command",
+      "prompt": "What do you call a slide by half a step together with a flip over the middle line? One word.",
+      "accept": [
+        "glide",
+        "a glide",
+        "glide reflection"
+      ],
+      "category": "Clocks that prove, ribbons and walls",
+      "difficulty": "entry",
+      "explanation": "Footprints in the snow have one."
+    },
+    {
+      "id": "gwc-pieces",
+      "type": "command",
+      "prompt": "How many pieces of Rubik's cube have exactly two stickers?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "The edges."
+    },
+    {
+      "id": "gwc-undo",
+      "type": "command",
+      "prompt": "What's the undoing of the turns R U' F? Write a series of turns.",
+      "accept": [
+        "F' U R'",
+        "F'UR'"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "Undo the last one first, and U' becomes U."
+    },
+    {
+      "id": "gwc-order",
+      "type": "command",
+      "prompt": "A series of turns has a loop of 7 edges that come back straight and a loop of 3 corners that come back twisted. What's its order?",
+      "accept": [
+        "63"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "The corners need 9 rounds, and 7 and 9 share no factor. R U' does that."
+    },
+    {
+      "id": "gwc-flip",
+      "type": "command",
+      "prompt": "A loop of 4 edges comes back flipped. After how many rounds are they home?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "After 4 rounds, they're in their places, but flipped."
+    },
+    {
+      "id": "gwc-touch",
+      "type": "command",
+      "prompt": "How many of the 20 pieces do the turns R L touch?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "8 corners and 8 edges."
+    },
+    {
+      "id": "gwc-twist",
+      "type": "command",
+      "prompt": "Can you reach a cube by turning where three corners are twisted by a third in the same direction, and the rest is solved? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "$`1 + 1 + 1 = 3`$ is a multiple of 3."
+    },
+    {
+      "id": "gwc-edges",
+      "type": "command",
+      "prompt": "Can you reach a cube by turning where two edges are swapped, and the rest is solved? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "A single swap is odd."
+    },
+    {
+      "id": "gwc-five",
+      "type": "command",
+      "prompt": "Can you reach a cube by turning where 5 edges go round in a loop, and the rest is solved? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "A loop of 5 takes 4 swaps, so it's even."
+    },
+    {
+      "id": "gwc-worlds",
+      "type": "command",
+      "prompt": "Out of how many cubes that are put together at random can only one be solved, on average?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 3 \\cdot 2 = 12`$"
+    },
+    {
+      "id": "gwc-commutator",
+      "type": "command",
+      "prompt": "With the right one first, what's $`aba^{-1}b^{-1}`$ for $`a = (1\\;2\\;3)`$ and $`b = (1\\;4)`$? Write a loop.",
+      "accept": [
+        "(1 2 4)",
+        "(2 4 1)",
+        "(4 1 2)",
+        "(1, 2, 4)",
+        "(2, 4, 1)",
+        "(4, 1, 2)",
+        "(124)",
+        "(241)",
+        "(412)"
+      ],
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "They share only the 1, so it's a loop of 3."
+    },
+    {
+      "id": "gwc-commute",
+      "type": "command",
+      "prompt": "How many of the turns R, L, U, D, F and B commute with R, R itself included?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "R itself and L. The other faces share pieces with it."
+    },
+    {
+      "id": "gwc-god",
+      "type": "command",
+      "prompt": "A puzzle has 1 solved position, 5 that need one move, 12 that need two, and 2 that need three. What's its God's number?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "No position needs more than 3 moves."
+    },
+    {
+      "id": "gwc-small",
+      "type": "command",
+      "prompt": "A puzzle has the moves $`(1\\;2)`$ and $`(2\\;3\\;4)`$. How many positions does it have?",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "advanced",
+      "explanation": "1 can go everywhere, and one move is odd. It makes all of $`S_4`$."
+    },
+    {
+      "id": "gwc-chain",
+      "type": "command",
+      "prompt": "A chain of subgroups has steps with 12, 9 and 6 cosets. How many series do you have to know, one for each coset?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Puzzles and the cube",
+      "difficulty": "intermediate",
+      "explanation": "$`12 + 9 + 6 = 27`$, though there are 648 positions."
+    }
+  ]
+}

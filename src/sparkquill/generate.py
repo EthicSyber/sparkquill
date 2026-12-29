@@ -95,6 +95,7 @@ TOPICS = (
     Topic("simulating-motion", "Endless simulating motion", "Steps by Euler, Heun, Runge and Kutta, springs, planets, pendulums, stiff problems, animals, epidemics, heat and chaos.", "math"),
     Topic("symmetry-and-groups", "Endless symmetry and groups", "Symmetries, permutations and their loops, even and odd, the rules of a group, clocks that add and multiply, and clocks side by side.", "math"),
     Topic("inside-a-group", "Endless inside a group", "Subgroups, cosets, sizes that fit, orders, conjugates, quotient groups, and maps that keep the rule.", "math"),
+    Topic("groups-at-work", "Endless groups at work", "Orbits, solids, colored patterns, necklaces, ribbons, wallpaper, puzzles, and the laws of the cube.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -15456,6 +15457,400 @@ def _ins_rule(rng: Rng) -> Made:
     return {"prompt": f"Which map from the whole numbers with {_f('+')} to the numbers with {_f('+')} is a homomorphism?", "right": _f(f"{'-' if rng.int(0, 1) else ''}{k}x"), "wrong": [_f(w) for w in rng.shuffled(wrong)[:3]], "why": f"{_f(f'{k}(a + b) = {k}a + {k}b')}, and with a minus in front, it's the same. The others break the rule."}
 
 
+def _reaches(gens: list[list[int]], n: int) -> list[list[int]]:
+    """Which things the moves bring to each other."""
+    seen: set[int] = set()
+    out = []
+    for i in range(1, n + 1):
+        if i in seen:
+            continue
+        here = [i]
+        for x in here:
+            here += sorted({g[x - 1] for g in gens} - set(here))
+        seen.update(here)
+        out.append(sorted(here))
+    return out
+
+
+def _wheel(n: int, k: int) -> list[int]:
+    """A regular polygon or a necklace, turned by k places."""
+    return [(i + k) % n + 1 for i in range(n)]
+
+
+def _all_loops(p: list[int]) -> int:
+    return len(p) - sum(len(c) - 1 for c in _loops_of(p))
+
+
+def _two_loops(rng: Rng) -> tuple[int, list[list[int]]]:
+    n = rng.int(6, 9)
+    things = list(range(1, n + 1))
+    k = rng.int(3, 4)
+    return n, [_loop_perm(rng.shuffled(things)[:k], n), _loop_perm(rng.shuffled(things)[:rng.int(2, k - 1)], n)]
+
+
+def _wrk_orbits(rng: Rng) -> Made:
+    n, gens = _two_loops(rng)
+    found = _reaches(gens, n)
+    right = len(found)
+    ask = f"The things 1 to {n} are moved by {_said_loops(gens[0])} and {_said_loops(gens[1])}. How many orbits are there?"
+    return _rest_is(ask, right, [right + 1, right - 1, 2, n, right + 2], f"The orbits: {', '.join(_as_set(o) for o in found)}")
+
+
+def _wrk_reach(rng: Rng) -> Made:
+    n, gens = _two_loops(rng)
+    x = rng.int(1, n)
+    orbit = next(o for o in _reaches(gens, n) if x in o)
+    right = len(orbit)
+    ask = f"The things 1 to {n} are moved by {_said_loops(gens[0])} and {_said_loops(gens[1])}. How many things are in the orbit of {x}, itself included?"
+    return _rest_is(ask, right, [right + 1, right - 1, n, n - right, 1], f"The orbit is {_as_set(orbit)}.")
+
+
+def _wrk_stays(rng: Rng) -> Made:
+    k, o = rng.int(2, 12), rng.int(2, 20)
+    ask = f"A group has {k * o} members, and it can bring a thing to {o} places, its own included. How many members leave the thing where it is?"
+    return _rest_is(ask, k, [o, k * o - o, k + 1, k - 1, 1], f"{_f(f'{_over(k * o, o)} = {k}')}")
+
+
+def _wrk_size(rng: Rng) -> Made:
+    k, o = rng.int(2, 9), rng.int(3, 20)
+    ask = f"A thing can go to {o} places, its own included, and {k} moves of the group leave it where it is. How many members does the group have?"
+    return _rest_is(ask, k * o, [k + o, k * o - k, k * o + 1, o ** k if o ** k < 9000 else o * o, k * o + o], f"{_f(f'{o} {DOT} {k} = {k * o}')}")
+
+
+def _wrk_fits(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    no = rng.pick([k for k in range(3, n // 2 + 1) if n % k])
+    return {"prompt": f"A group has {n} members. Which of these can't be the number of things in one of its orbits?", "right": _f(str(no)), "wrong": [_f(str(d)) for d in rng.shuffled(_dividing(n))[:3]], "why": f"The size of an orbit divides the size of the group, and {no} doesn't divide {n}."}
+
+
+def _wrk_keep(rng: Rng) -> Made:
+    n, k = rng.int(4, 8), rng.int(1, 3)
+    right = math.factorial(n - k)
+    who = ("1 where it is", "both 1 and 2 where they are", "each of 1, 2 and 3 where it is")[k - 1]
+    ask = f"How many of the permutations of {n} things leave {who}?"
+    return _rest_is(ask, right, [math.factorial(n) // (k + 1), math.factorial(n - k + 1), n - k, right + 1, k * right + 2], f"The other {n - k} can go wherever they want: {_f(f'{n - k}! = {right}')}.")
+
+
+#: The regular solids: faces, corners, edges, how many turns, how many faces meet at a corner, the sides of a face, and how many turns have which order.
+SOLID_FACTS = (
+    ("tetrahedron", 4, 4, 6, 12, 3, 3, ((2, 3), (3, 8))), ("cube", 6, 8, 12, 24, 3, 4, ((2, 9), (3, 8), (4, 6))), ("octahedron", 8, 6, 12, 24, 4, 3, ((2, 9), (3, 8), (4, 6))),
+    ("dodecahedron", 12, 20, 30, 60, 3, 5, ((2, 15), (3, 20), (5, 24))), ("icosahedron", 20, 12, 30, 60, 5, 3, ((2, 15), (3, 20), (5, 24))),
+)
+
+
+def _wrk_axis(rng: Rng) -> Made:
+    name, *_, size, _, _, orders = rng.pick(SOLID_FACTS)
+    n, right = rng.pick(orders)
+    parts = [_f("1"), *(_f(str(m)) for _, m in orders)]
+    ask = f"The {name} has {size} turns. How many of them have the order {n}?"
+    return _rest_is(ask, right, [*(m for _, m in orders), size // n, right + 1, right // 2, right + n], f"There are {', '.join(parts[:-1])} and {parts[-1]} turns of the orders 1, {', '.join(str(k) for k, _ in orders)}.")
+
+
+def _wrk_hold(rng: Rng) -> Made:
+    name, faces, corners, edges, size, meet, sides, _ = rng.pick(SOLID_FACTS)
+    what, many, right = rng.pick((("face", faces, sides), ("corner", corners, meet), ("edge", edges, 2)))
+    ask = f"The {name} has {size} turns and {many} {what}s. How many turns leave one {what} in its place? It may be turned there."
+    return _rest_is(ask, right, [2, 3, 4, 5, 1, many], f"Any {what} can go to any other, so it's {_f(f'{_over(size, many)} = {right}')}.")
+
+
+def _wrk_wheel(rng: Rng) -> Made:
+    n = rng.int(4, 8)
+    right = math.factorial(n - 1)
+    ask = f"{n} people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?"
+    return _rest_is(ask, right, [math.factorial(n), n * n, right // 2, right + n, math.factorial(n - 2)], f"Each way shows up {n} times: {_f(f'{n}! / {n} = {right}')}.")
+
+
+def _wrk_keeps(rng: Rng) -> Made:
+    n, k = rng.int(5, 8), rng.int(2, 4)
+    p = _a_mix(rng, n)
+    c = _all_loops(p)
+    ask = f"{n} things get one of {k} colors each. How many colorings does {_said_loops(p)} keep?"
+    return _rest_is(ask, k ** c, [k ** len(_loops_of(p)), c ** k, k * c, k ** n, k ** (c + 1), k ** (c - 1)], f"There are {c} loops, with the things that stay in place: {_f(f'{k}^{c} = {k ** c}')}.")
+
+
+def _wrk_loops(rng: Rng) -> Made:
+    n = rng.int(6, 30)
+    k = rng.int(1, n - 1)
+    g = math.gcd(n, k)
+    ask = f"A necklace with {n} beads is turned by {k} bead{'' if k == 1 else 's'}. How many loops do the beads make?"
+    return _rest_is(ask, g, [n // g, k, g + 1, n - k, 1], f"{_f(f'{GCD}({n}, {k}) = {g}')}, and each loop has {_f(f'{_over(n, g)} = {n // g}')} beads.")
+
+
+def _wrk_average(rng: Rng) -> Made:
+    n, k = rng.int(3, 6), rng.int(2, 4)
+    kept = [k ** math.gcd(n, i) for i in range(n)]
+    total = sum(kept)
+    ask = f"A group has {n} members. They keep {', '.join(map(str, kept[:-1]))} and {kept[-1]} patterns. How many patterns are really different?"
+    return _rest_is(ask, total // n, [total, kept[0] // n, total // n + 1, total // n - 1, n * k], f"Take the average: {_f(f'{_over(total, n)} = {total // n}')}.")
+
+
+def _wrk_flag(rng: Rng) -> Made:
+    n, k = rng.int(2, 6), rng.int(2, 5)
+    c = (n + 1) // 2
+    right = (k ** n + k ** c) // 2
+    ask = f"A ribbon has {n} fields in a row, and each one gets one of {k} colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?"
+    return _rest_is(ask, right, [k ** n, k ** n // 2, right + 1, right - 1, k ** c], f"Leaving it keeps {k ** n}, and turning it around keeps {_f(f'{k}^{c} = {k ** c}')}. The average is {right}.")
+
+
+def _turned_patterns(n: int, k: int) -> int:
+    return sum(k ** math.gcd(n, i) for i in range(n)) // n
+
+
+def _flipped_patterns(n: int, k: int) -> int:
+    flips = n * k ** ((n + 1) // 2) if n % 2 else n // 2 * (k ** (n // 2 + 1) + k ** (n // 2))
+    return (n * _turned_patterns(n, k) + flips) // (2 * n)
+
+
+def _wrk_turned(rng: Rng) -> Made:
+    n, k = rng.int(3, 6), rng.int(2, 5)
+    right = _turned_patterns(n, k)
+    kept = " + ".join(str(k ** math.gcd(n, i)) for i in range(n))
+    ask = f"The corners of a regular polygon with {n} corners get one of {k} colors each. You may turn it, but not flip it. How many patterns are there?"
+    return _rest_is(ask, right, [k ** n, k ** n // n, _flipped_patterns(n, k), right + 1, right - 1, n * k], f"The {n} turns keep {_f(f'{kept} = {n * right}')} patterns. Divide by {n}.")
+
+
+def _wrk_flipped(rng: Rng) -> Made:
+    n, k = rng.int(3, 6), rng.int(2, 4)
+    right = _flipped_patterns(n, k)
+    turns = n * _turned_patterns(n, k)
+    ask = f"The corners of a regular polygon with {n} corners get one of {k} colors each. You may turn it and flip it. How many patterns are there?"
+    return _rest_is(ask, right, [k ** n, k ** n // (2 * n), turns // n, right + 1, right - 1, right + 2], f"The turns keep {turns} patterns, and the flips keep {2 * n * right - turns}. Divide by {2 * n}.")
+
+
+def _wrk_domino(rng: Rng) -> Made:
+    k = rng.int(4, 20)
+    right = k * (k + 1) // 2
+    ask = f"A tile has two halves, and each one shows a number from 0 to {k - 1}. Turned around, it's the same tile. How many tiles are there?"
+    return _rest_is(ask, right, [k * k, right - k, k * k // 2, right + 1, 2 * k], f"Leaving a tile keeps {_f(f'{k}^2 = {k * k}')}, and turning it keeps {k}. The average is {right}.")
+
+
+#: What gets a color, the formula for k colors, and its numbers: how often each power of k is there, and the size of the group.
+PAINTED = (
+    ("the 6 faces of a cube", "\\frac{k^6 + 3k^4 + 12k^3 + 8k^2}{24}", ((1, 6), (3, 4), (12, 3), (8, 2)), 24), ("the 8 corners of a cube", "\\frac{k^8 + 17k^4 + 6k^2}{24}", ((1, 8), (17, 4), (6, 2)), 24),
+    ("the 4 faces of a tetrahedron", "\\frac{k^4 + 11k^2}{12}", ((1, 4), (11, 2)), 12), ("the 4 corners of a square, with turns and flips", "\\frac{k^4 + 2k^3 + 3k^2 + 2k}{8}", ((1, 4), (2, 3), (3, 2), (2, 1)), 8),
+    ("the 3 corners of a triangle, with turns and flips", "\\frac{k^3 + 3k^2 + 2k}{6}", ((1, 3), (3, 2), (2, 1)), 6), ("the 12 faces of a dodecahedron", "\\frac{k^{12} + 15k^6 + 44k^4}{60}", ((1, 12), (15, 6), (44, 4)), 60),
+)
+
+
+def _wrk_paint(rng: Rng) -> Made:
+    what, formula, parts, size = rng.pick(PAINTED)
+    k = rng.int(2, 3 if size == 60 else 5)
+    each = [m * k ** e for m, e in parts]
+    right = sum(each) // size
+    said = " + ".join(map(str, each))
+    ask = f"You paint {what}, with up to {k} colors. How many ways are really different? Use {_f(formula)}."
+    return _rest_is(ask, right, [right + 1, right - 1, k ** parts[0][1], k ** parts[0][1] // size, right + k], f"{_f(f'{said} = {sum(each)}')}, and {_f(f'{_over(sum(each), size)} = {right}')}.")
+
+
+def _wrk_prime(rng: Rng) -> Made:
+    p = rng.pick((3, 5, 7))
+    k = rng.int(2, 5 if p < 7 else 3)
+    right = (k ** p + (p - 1) * k) // p
+    ask = f"How many necklaces with {p} beads and up to {k} colors are there, if you may only turn them?"
+    return _rest_is(ask, right, [(k ** p - k) // p, k ** p, k ** p // p + 1, right + 1, right - 1, p * k], f"The turn by 0 keeps {_f(f'{k}^{p} = {k ** p}')}, and the other {p - 1} turns keep {k} each. {_f(f'{_over(k ** p + (p - 1) * k, p)} = {right}')}")
+
+
+def _wrk_mixed(rng: Rng) -> Made:
+    p = rng.pick((3, 5, 7))
+    k = rng.int(2, 6 if p < 7 else 3)
+    right = (k ** p - k) // p
+    ask = f"How many necklaces with {p} beads use at least 2 of {k} colors, if you may only turn them?"
+    return _rest_is(ask, right, [right + k, k ** p, k ** p - k, right + 1, right - 1], f"There are {k ** p - k} rows of beads with more than one color, and they come in groups of {p}: {_f(f'{_over(k ** p - k, p)} = {right}')}.")
+
+
+def _wrk_order(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    d = rng.pick(_dividing(n)[2:])
+    right = sum(math.gcd(i, d) == 1 for i in range(1, d + 1))
+    ask = f"A necklace with {n} beads has {n} turns. How many of them have the order {d}?"
+    return _rest_is(ask, right, [n // d, d, d - 1, right + 1, right + 2, 1], f"{_f(f'{PHI}({d}) = {right}')}, the number of generators of a clock with {d} numbers.")
+
+
+def _wrk_bracelet(rng: Rng) -> Made:
+    p = rng.pick((3, 5, 7))
+    k = rng.int(2, 4 if p < 7 else 3)
+    turns, flips = k ** p + (p - 1) * k, p * k ** ((p + 1) // 2)
+    right = (turns + flips) // (2 * p)
+    ask = f"How many bracelets with {p} beads and up to {k} colors are there, if you may turn and flip them?"
+    return _rest_is(ask, right, [turns // p, k ** p // (2 * p), right + 1, right - 1, right + 2], f"The turns keep {turns} patterns, and the {p} flips keep {_f(f'{k}^{(p + 1) // 2} = {k ** ((p + 1) // 2)}')} each. {_f(f'{_over(turns + flips, 2 * p)} = {right}')}")
+
+
+def _wrk_black(rng: Rng) -> Made:
+    n = rng.int(5, 30)
+    right = n // 2
+    ask = f"A bracelet has {n} beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?"
+    return _rest_is(ask, right, [n * (n - 1) // 2, n - 1, right + 1, right - 1, n], f"Only the shorter way from one black bead to the other counts, and it has from 1 to {right} steps.")
+
+
+def _wrk_share(rng: Rng) -> Made:
+    ls = sorted((rng.int(1, 3) for _ in range(rng.int(4, 5))), reverse=True)
+    n = sum(ls)
+    b = rng.int(2, n - 2)
+    ways = [1] + [0] * n
+    for x in ls:
+        ways = [w + (ways[i - x] if i >= x else 0) for i, w in enumerate(ways)]
+    ask = f"The loops of a move have the lengths {', '.join(map(str, ls[:-1]))} and {ls[-1]}. The things are black or white, and each loop has one color. In how many ways can exactly {b} of the {n} things be black?"
+    return _rest_is(ask, ways[b], [ways[b] + 1, ways[b] - 1, math.comb(n, b), ways[b] + 2, 0, 2 ** len(ls)], f"Choose loops so that their lengths add up to {b}. Loops with the same length are different loops, too.")
+
+
+#: Groups with their cycle index: the name, the formula, its parts as (how many moves, how many loops) and the size.
+INDEXES = (
+    ("\\frac{x_1^3 + 3x_1 x_2 + 2x_3}{6}", ((1, 3), (3, 2), (2, 1)), 6), ("\\frac{x_1^4 + x_2^2 + 2x_4}{4}", ((1, 4), (1, 2), (2, 1)), 4), ("\\frac{x_1^3 + 2x_3}{3}", ((1, 3), (2, 1)), 3),
+    ("\\frac{x_1^4 + 2x_1^2 x_2 + 3x_2^2 + 2x_4}{8}", ((1, 4), (2, 3), (3, 2), (2, 1)), 8), ("\\frac{x_1^4 + 8x_1 x_3 + 3x_2^2}{12}", ((1, 4), (8, 2), (3, 2)), 12), ("\\frac{x_1^5 + 4x_5}{5}", ((1, 5), (4, 1)), 5),
+)
+
+
+def _wrk_index(rng: Rng) -> Made:
+    formula, parts, size = rng.pick(INDEXES)
+    k = rng.int(2, 5)
+    total = sum(m * k ** e for m, e in parts)
+    right = total // size
+    ask = f"The cycle index of a group is {_f(formula)}. How many different patterns are there with up to {k} colors?"
+    return _rest_is(ask, right, [k ** parts[0][1], total, right + 1, right - 1, right + k], f"Put {k} for every {_f('x')}: {_f(f'{_over(total, size)} = {right}')}.")
+
+
+def _wrk_put(rng: Rng) -> Made:
+    k = rng.int(2, 9)
+    a, b = rng.pick((("b", "w"), ("r", "g"), ("a", "b"), ("p", "q")))
+    return {"prompt": f"The two colors are called {_f(a)} and {_f(b)}. What do you put in for {_f(f'x_{k}')} in a cycle index?", "right": _f(f"{a}^{k} + {b}^{k}"), "wrong": [_f(f"({a} + {b})^{k}"), _f(f"{k}{a} + {k}{b}"), _f(f"{a}^{k} {b}^{k}")], "why": f"A loop of {k} has one color. So it adds {k} things of the first color, or {k} of the second."}
+
+
+def _index_of(ls: list[int]) -> str:
+    parts = [(k, ls.count(k)) for k in sorted(set(ls))]
+    return " ".join(f"x_{k}" + (f"^{m}" if m > 1 else "") for k, m in parts)
+
+
+def _wrk_term(rng: Rng) -> Made:
+    n = rng.int(6, 8)
+    lengths = lambda p: sorted([len(c) for c in _loops_of(p)] + [1] * (n - sum(len(c) for c in _loops_of(p))))  # noqa: E731
+    p = _a_mix(rng, n)
+    right = _index_of(lengths(p))
+    wrong: list[str] = []
+    while len(wrong) < 3:
+        w = _index_of(lengths(_a_mix(rng, n)))
+        if w != right and w not in wrong:
+            wrong.append(w)
+    return {"prompt": f"Which product does the permutation {_said_loops(p)} of {n} things add to a cycle index?", "right": _f(right), "wrong": [_f(w) for w in wrong], "why": f"There's an {_f('x_1')} for each thing that stays, an {_f('x_2')} for each loop of 2, and so on."}
+
+
+def _wrk_stay(rng: Rng) -> Made:
+    p, n = rng.pick((3, 5, 7, 11, 13)), rng.int(20, 200)
+    ask = f"The clock {_on_clock(p)} acts on {n} things. How many of them stay in place at least?"
+    return _rest_is(ask, n % p, [n // p, p, p - n % p, 1, n % p + 1], f"The orbits have 1 or {p} things, and {_f(f'{n} = {n // p} {DOT} {p} + {n % p}')}.")
+
+
+def _wrk_may(rng: Rng) -> Made:
+    p, n = rng.pick((5, 7, 11)), rng.int(50, 200)
+    right = n % p + p * rng.int(1, 4)
+    wrong = [right + 1, right - 1, right + 2, right - 2]
+    return {"prompt": f"The clock {_on_clock(p)} acts on {n} things. How many of them can stay in place?", "right": _f(str(right)), "wrong": [_f(str(w)) for w in rng.shuffled(wrong)[:3]], "why": f"The number leaves the same rest as {n}, divided by {p}, and that's {n % p}."}
+
+
+def _wrk_rows(rng: Rng) -> Made:
+    p = rng.pick((2, 3, 5))
+    n = rng.int(3, 20 if p < 5 else 8)
+    right = n ** (p - 1)
+    ask = f"A group has {n} members. How many rows of {p} members have the product {_f('e')}?"
+    return _rest_is(ask, right, [n ** p, n * p, right - 1, right + 1, math.comb(n, p) if n >= p else 1], f"The first {'one is' if p == 2 else f'{p - 1} are'} free, and the last one is fixed: {_f(f'{n}^{p - 1} = {right}')}.")
+
+
+#: Letters by the symmetries of a row of them: no flip, a mirror across, a mirror along the line, half turns, or everything.
+ROWS_OF = ("FGJLPR", "AMTVWY", "BCDEK", "NSZ", "HIOX")
+ROW_ASKS = ("none of these: mirrors, half turns, glides", "a mirror across the line, but no half turns", "a mirror along the line, but no half turns", "half turns, but no mirrors", "mirrors in both directions")
+
+
+def _wrk_ribbon(rng: Rng) -> Made:
+    k = rng.int(0, 4)
+    row = lambda i: _f("\\text{" + " ".join([rng.pick(ROWS_OF[i])] * 6) + "}")  # noqa: E731
+    right = row(k)
+    return {"prompt": f"This ribbon goes on forever in both directions. Which one has {ROW_ASKS[k]}?", "right": right, "wrong": [row(i) for i in rng.shuffled([i for i in range(5) if i != k])[:3]], "why": "Look at one letter: flip it from left to right, from top to bottom, and turn it upside down."}
+
+
+def _wrk_wall(rng: Rng) -> Made:
+    no = rng.pick((72, 45, 40, 36, 30, 24, 20, 18, 15, 12, 10))
+    return {"prompt": "A pattern repeats in two directions. By which angle can't it have turns?", "right": f"{no}°", "wrong": rng.shuffled(["60°", "90°", "120°", "180°"])[:3], "why": f"Only 180°, 120°, 90° and 60° are possible. With turns by {no}°, there would be centers closer and closer together."}
+
+
+def _wrk_need(rng: Rng) -> Made:
+    c, p = rng.int(2, 6), rng.pick((50, 100, 200, 500, 1000, 5000, 10000, 100000))
+    n = total = 1
+    while total + c ** n < p:
+        total, n = total + c ** n, n + 1
+    ask = f"A puzzle has {p} positions, and you have {c} choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?"
+    return _rest_is(ask, n, [n + 1, n - 1, n + 2, p // c, c], f"With up to {n - 1} move{'' if n == 2 else 's'}, there are only {total} rows. With {n}, there are {total + c ** n}.")
+
+
+def _wrk_dial(rng: Rng) -> Made:
+    n = rng.int(7, 60)
+    right = n // 2
+    ask = f"A lock has a dial with {n} numbers. A move turns it by one step in either direction. How many moves are always enough?"
+    return _rest_is(ask, right, [n, n - 1, right + 1, right - 1, 2], f"The farthest number is {right} steps away, whichever way you go." if n % 2 == 0 else f"The two farthest numbers are {right} steps away.")
+
+
+def _wrk_home(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(2, 7)
+    flipped, twisted = rng.int(0, 1), rng.int(0, 1)
+    x, y = a * (1 + flipped), b * (1 + 2 * twisted)
+    right = math.lcm(x, y)
+    ask = f"Some turns of a cube bring {a} edges around in a loop, and they come back {'flipped' if flipped else 'straight'}. {b} corners go around in a loop and come back {'twisted' if twisted else 'straight'}. After how many rounds are all these pieces home?"
+    return _rest_is(ask, right, [math.lcm(a, b), a + b, x * y, a * b, 2 * right, right + 1], f"The edges are home after {x} rounds, and the corners after {y}. Take the least common multiple.")
+
+
+TURN_MARKS = ("", "'")
+
+
+def _wrk_undo(rng: Rng) -> Made:
+    # One face of each pair: turns of opposite faces commute, so there would be two right answers.
+    faces = [pair[rng.int(0, 1)] for pair in rng.shuffled(["RL", "UD", "FB"])]
+    marks = [rng.int(0, 1) for _ in faces]
+    said = lambda fs, ms: " ".join(f + TURN_MARKS[m] for f, m in zip(fs, ms))  # noqa: E731
+    other = [1 - m for m in marks]
+    right = said(faces[::-1], other[::-1])
+    return {"prompt": f"What undoes the turns {said(faces, marks)} of a cube?", "right": right, "wrong": [said(faces, other), said(faces[::-1], marks[::-1]), said([*faces[1:], faces[0]], [*other[1:], other[0]])], "why": "Undo the last turn first, and turn each face the other way."}
+
+
+def _wrk_law(rng: Rng) -> Made:
+    def said(s: int, t: int, e: int) -> str:
+        return f"{s} swap{'' if s == 1 else 's'} of pieces, twists of {t} third{'' if t == 1 else 's'}, and {e} flipped edge{'' if e == 1 else 's'}"
+    a, b, c = 2 * rng.int(0, 3), 3 * rng.int(0, 3), 2 * rng.int(0, 3)
+    wrong = [said(a + 1, b, c), said(a, b + rng.int(1, 2), c), said(a, b, c + 1)]
+    return {"prompt": "A cube was taken apart. Compared with the solved one, it now has the following. Which one can you solve by turning?", "right": said(a, b, c), "wrong": wrong, "why": "The number of swaps is even, the twists are a multiple of 3, and the number of flipped edges is even."}
+
+
+def _wrk_last(rng: Rng) -> Made:
+    twists = [rng.int(0, 2) for _ in range(7)]
+    total = sum(twists)
+    right = -total % 3
+    ask = f"Seven corners of a cube are twisted by {', '.join(map(str, twists[:-1]))} and {twists[-1]} thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?"
+    return _rest_is(ask, right, [(right + 1) % 3, (right + 2) % 3, 3, total], f"The seven add up to {total}, and all eight have to make a multiple of 3.")
+
+
+def _wrk_chain(rng: Rng) -> Made:
+    ns = sorted((rng.int(2, 12) for _ in range(rng.int(3, 4))), reverse=True)
+    right = math.prod(ns)
+    said = f" {DOT} ".join(map(str, ns))
+    ask = f"Look at one thing after another. The first can go to {ns[0]} places. While it stays, the next can go to {ns[1]}, and so on: {', '.join(map(str, ns[2:]))}. Then everything is fixed. How many moves does the group have?"
+    return _rest_is(ask, right, [sum(ns), right // ns[-1], right + 1, 2 * right, ns[0] ** 2], f"Multiply: {_f(f'{said} = {right}')}")
+
+
+def _wrk_series(rng: Rng) -> Made:
+    ns = sorted((rng.int(3, 24) for _ in range(rng.int(3, 4))), reverse=True)
+    right = sum(ns)
+    said = " + ".join(map(str, ns))
+    ask = f"To solve a puzzle, you go down a chain of subgroups. The steps have {', '.join(map(str, ns[:-1]))} and {ns[-1]} cosets. How many series do you have to know, one for each coset?"
+    return _rest_is(ask, right, [math.prod(ns), right - ns[-1], right + 1, right - 1, ns[0]], f"{_f(f'{said} = {right}')}, though there are {math.prod(ns)} positions.")
+
+
+def _wrk_touch(rng: Rng) -> Made:
+    x, *others = rng.shuffled([1, 2, 3, 4, 5])
+    k = rng.int(1, 3)
+    n = 5
+    a, b = _loop_perm(rng.shuffled([x, *others[:k]]), n), _loop_perm(rng.shuffled([x, *others[k:]]), n)
+    right = _after(_after(a, b), _after(_turned_back(a), _turned_back(b)))
+    ask = f"{_f('a')} is {_said_loops(a)}, and {_f('b')} is {_said_loops(b)}. The right one is done first. What's {_f('aba^{-1}b^{-1}')}? Write a loop."
+    return _loops_is(ask, right, [_turned_back(right), _after(a, b), _after(b, a), a], f"They share only {x}, so it's a loop of 3.")
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -17180,6 +17575,46 @@ KINDS: dict[str, Kind] = {
     "ins-maps": Kind("inside-a-group", "Maps between groups", "intermediate", _ins_maps),
     "ins-mirror": Kind("inside-a-group", "Maps between groups", "advanced", _ins_mirror),
     "ins-rule": Kind("inside-a-group", "Maps between groups", "entry", _ins_rule, typed=False),
+    "wrk-orbits": Kind("groups-at-work", "Orbits and what stays", "entry", _wrk_orbits),
+    "wrk-reach": Kind("groups-at-work", "Orbits and what stays", "entry", _wrk_reach),
+    "wrk-stays": Kind("groups-at-work", "Orbits and what stays", "entry", _wrk_stays),
+    "wrk-size": Kind("groups-at-work", "Orbits and what stays", "entry", _wrk_size),
+    "wrk-fits": Kind("groups-at-work", "Orbits and what stays", "intermediate", _wrk_fits, typed=False),
+    "wrk-keep": Kind("groups-at-work", "Orbits and what stays", "intermediate", _wrk_keep),
+    "wrk-axis": Kind("groups-at-work", "Solids", "intermediate", _wrk_axis),
+    "wrk-hold": Kind("groups-at-work", "Solids", "intermediate", _wrk_hold),
+    "wrk-wheel": Kind("groups-at-work", "Solids", "intermediate", _wrk_wheel),
+    "wrk-keeps": Kind("groups-at-work", "Patterns", "entry", _wrk_keeps),
+    "wrk-average": Kind("groups-at-work", "Patterns", "entry", _wrk_average),
+    "wrk-flag": Kind("groups-at-work", "Patterns", "intermediate", _wrk_flag),
+    "wrk-turned": Kind("groups-at-work", "Patterns", "intermediate", _wrk_turned),
+    "wrk-flipped": Kind("groups-at-work", "Patterns", "advanced", _wrk_flipped),
+    "wrk-domino": Kind("groups-at-work", "Patterns", "intermediate", _wrk_domino),
+    "wrk-paint": Kind("groups-at-work", "Patterns", "intermediate", _wrk_paint),
+    "wrk-loops": Kind("groups-at-work", "Necklaces and colors", "entry", _wrk_loops),
+    "wrk-prime": Kind("groups-at-work", "Necklaces and colors", "intermediate", _wrk_prime),
+    "wrk-mixed": Kind("groups-at-work", "Necklaces and colors", "intermediate", _wrk_mixed),
+    "wrk-order": Kind("groups-at-work", "Necklaces and colors", "intermediate", _wrk_order),
+    "wrk-bracelet": Kind("groups-at-work", "Necklaces and colors", "advanced", _wrk_bracelet),
+    "wrk-black": Kind("groups-at-work", "Necklaces and colors", "intermediate", _wrk_black),
+    "wrk-share": Kind("groups-at-work", "Necklaces and colors", "advanced", _wrk_share),
+    "wrk-index": Kind("groups-at-work", "Necklaces and colors", "intermediate", _wrk_index),
+    "wrk-put": Kind("groups-at-work", "Necklaces and colors", "intermediate", _wrk_put, typed=False),
+    "wrk-term": Kind("groups-at-work", "Necklaces and colors", "intermediate", _wrk_term, typed=False),
+    "wrk-stay": Kind("groups-at-work", "Clocks that prove", "entry", _wrk_stay),
+    "wrk-may": Kind("groups-at-work", "Clocks that prove", "intermediate", _wrk_may, typed=False),
+    "wrk-rows": Kind("groups-at-work", "Clocks that prove", "intermediate", _wrk_rows),
+    "wrk-ribbon": Kind("groups-at-work", "Ribbons and wallpaper", "entry", _wrk_ribbon, typed=False),
+    "wrk-wall": Kind("groups-at-work", "Ribbons and wallpaper", "entry", _wrk_wall, typed=False),
+    "wrk-need": Kind("groups-at-work", "Puzzles and the cube", "advanced", _wrk_need),
+    "wrk-dial": Kind("groups-at-work", "Puzzles and the cube", "entry", _wrk_dial),
+    "wrk-home": Kind("groups-at-work", "Puzzles and the cube", "intermediate", _wrk_home),
+    "wrk-undo": Kind("groups-at-work", "Puzzles and the cube", "entry", _wrk_undo, typed=False),
+    "wrk-law": Kind("groups-at-work", "Puzzles and the cube", "intermediate", _wrk_law, typed=False),
+    "wrk-last": Kind("groups-at-work", "Puzzles and the cube", "intermediate", _wrk_last),
+    "wrk-chain": Kind("groups-at-work", "Puzzles and the cube", "intermediate", _wrk_chain),
+    "wrk-series": Kind("groups-at-work", "Puzzles and the cube", "intermediate", _wrk_series),
+    "wrk-touch": Kind("groups-at-work", "Puzzles and the cube", "advanced", _wrk_touch),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

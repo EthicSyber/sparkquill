@@ -20244,6 +20244,509 @@ function insRule(rng) {
   };
 }
 
+/** Which things the moves bring to each other. */
+function reachesOf(gens, n) {
+  const seen = new Set();
+  const out = [];
+  for (const i of firstN(n)) {
+    if (seen.has(i)) continue;
+    const here = new Set([i]);
+    for (const x of here) for (const g of gens) here.add(g[x - 1]);
+    here.forEach((x) => seen.add(x));
+    out.push([...here].sort((a, b) => a - b));
+  }
+  return out;
+}
+
+const allLoops = (p) => p.length - total(loopsOf(p).map((c) => c.length - 1));
+
+function twoLoops(rng) {
+  const n = rng.int(6, 9);
+  const k = rng.int(3, 4);
+  const [a, b] = [rng.shuffled(firstN(n)), rng.shuffled(firstN(n))];
+  return [n, [loopPerm(a.slice(0, k), n), loopPerm(b.slice(0, rng.int(2, k - 1)), n)]];
+}
+
+const twoMoves = (n, [a, b]) => `The things 1 to ${n} are moved by ${saidLoops(a)} and ${saidLoops(b)}.`;
+
+function wrkOrbits(rng) {
+  const [n, gens] = twoLoops(rng);
+  const found = reachesOf(gens, n);
+  const right = found.length;
+  const why = `The orbits: ${found.map(asSet).join(', ')}`;
+  return restIs(`${twoMoves(n, gens)} How many orbits are there?`, right, [right + 1, right - 1, 2, n, right + 2], why);
+}
+
+function wrkReach(rng) {
+  const [n, gens] = twoLoops(rng);
+  const x = rng.int(1, n);
+  const orbit = reachesOf(gens, n).find((o) => o.includes(x));
+  const right = orbit.length;
+  const ask = `${twoMoves(n, gens)} How many things are in the orbit of ${x}, itself included?`;
+  return restIs(ask, right, [right + 1, right - 1, n, n - right, 1], `The orbit is ${asSet(orbit)}.`);
+}
+
+function wrkStays(rng) {
+  const [k, o] = [rng.int(2, 12), rng.int(2, 20)];
+  const ask = `A group has ${k * o} members, and it can bring a thing to ${o} places, its own included. How many members leave the thing where it is?`;
+  return restIs(ask, k, [o, k * o - o, k + 1, k - 1, 1], f(`${over(k * o, o)} = ${k}`));
+}
+
+function wrkSize(rng) {
+  const [k, o] = [rng.int(2, 9), rng.int(3, 20)];
+  const ask = `A thing can go to ${o} places, its own included, and ${k} moves of the group leave it where it is. How many members does the group have?`;
+  const wrong = [k + o, k * o - k, k * o + 1, o ** k < 9000 ? o ** k : o * o, k * o + o];
+  return restIs(ask, k * o, wrong, f(`${o} ${DOT} ${k} = ${k * o}`));
+}
+
+function wrkFits(rng) {
+  const n = rng.pick(RICH);
+  const no = rng.pick(range(3, quotient(n, 2)).filter((k) => n % k));
+  return {
+    prompt: `A group has ${n} members. Which of these can't be the number of things in one of its orbits?`,
+    right: f(no),
+    wrong: rng.shuffled(dividing(n)).slice(0, 3).map(f),
+    why: `The size of an orbit divides the size of the group, and ${no} doesn't divide ${n}.`,
+  };
+}
+
+function wrkKeep(rng) {
+  const [n, k] = [rng.int(4, 8), rng.int(1, 3)];
+  const right = factorial(n - k);
+  const who = ['1 where it is', 'both 1 and 2 where they are', 'each of 1, 2 and 3 where it is'][k - 1];
+  const wrong = [quotient(factorial(n), k + 1), factorial(n - k + 1), n - k, right + 1, k * right + 2];
+  const why = `The other ${n - k} can go wherever they want: ${f(`${n - k}! = ${right}`)}.`;
+  return restIs(`How many of the permutations of ${n} things leave ${who}?`, right, wrong, why);
+}
+
+/** The regular solids: faces, corners, edges, how many turns, how many faces meet at a corner, the sides of a face, and how many turns have which order. */
+const CUBE_ORDERS = [[2, 9], [3, 8], [4, 6]]; // prettier-ignore
+const LARGE_ORDERS = [[2, 15], [3, 20], [5, 24]]; // prettier-ignore
+const SOLID_FACTS = [
+  ['tetrahedron', 4, 4, 6, 12, 3, 3, [[2, 3], [3, 8]]], // prettier-ignore
+  ['cube', 6, 8, 12, 24, 3, 4, CUBE_ORDERS],
+  ['octahedron', 8, 6, 12, 24, 4, 3, CUBE_ORDERS],
+  ['dodecahedron', 12, 20, 30, 60, 3, 5, LARGE_ORDERS],
+  ['icosahedron', 20, 12, 30, 60, 5, 3, LARGE_ORDERS],
+];
+
+function wrkAxis(rng) {
+  const solid = rng.pick(SOLID_FACTS);
+  const [name, size, orders] = [solid[0], solid[4], solid[7]];
+  const [n, right] = rng.pick(orders);
+  const parts = [1, ...orders.map(([, m]) => m)].map(f);
+  const ask = `The ${name} has ${size} turns. How many of them have the order ${n}?`;
+  const wrong = [...orders.map(([, m]) => m), size / n, right + 1, quotient(right, 2), right + n];
+  const why = `There are ${parts.slice(0, -1).join(', ')} and ${parts.at(-1)} turns of the orders 1, ${orders.map(([k]) => k).join(', ')}.`;
+  return restIs(ask, right, wrong, why);
+}
+
+function wrkHold(rng) {
+  const [name, faces, corners, edges, size, meet, sides] = rng.pick(SOLID_FACTS);
+  const [what, many, right] = rng.pick([
+    ['face', faces, sides],
+    ['corner', corners, meet],
+    ['edge', edges, 2],
+  ]);
+  const ask = `The ${name} has ${size} turns and ${many} ${what}s. How many turns leave one ${what} in its place? It may be turned there.`;
+  const why = `Any ${what} can go to any other, so it's ${f(`${over(size, many)} = ${right}`)}.`;
+  return restIs(ask, right, [2, 3, 4, 5, 1, many], why);
+}
+
+function wrkWheel(rng) {
+  const n = rng.int(4, 8);
+  const right = factorial(n - 1);
+  const ask = `${n} people sit down at a round table. If turning the table changes nothing, how many ways are there to sit?`;
+  const wrong = [factorial(n), n * n, quotient(right, 2), right + n, factorial(n - 2)];
+  return restIs(ask, right, wrong, `Each way shows up ${n} times: ${f(`${n}! / ${n} = ${right}`)}.`);
+}
+
+function wrkKeeps(rng) {
+  const [n, k] = [rng.int(5, 8), rng.int(2, 4)];
+  const p = aMix(rng, n);
+  const c = allLoops(p);
+  const ask = `${n} things get one of ${k} colors each. How many colorings does ${saidLoops(p)} keep?`;
+  const wrong = [k ** loopsOf(p).length, c ** k, k * c, k ** n, k ** (c + 1), k ** (c - 1)];
+  return restIs(ask, k ** c, wrong, `There are ${c} loops, with the things that stay in place: ${f(`${k}^${c} = ${k ** c}`)}.`);
+}
+
+function wrkLoops(rng) {
+  const n = rng.int(6, 30);
+  const k = rng.int(1, n - 1);
+  const g = gcd(n, k);
+  const ask = `A necklace with ${n} beads is turned by ${k} bead${plural(k)}. How many loops do the beads make?`;
+  const why = `${f(`\\gcd(${n}, ${k}) = ${g}`)}, and each loop has ${f(`${over(n, g)} = ${n / g}`)} beads.`;
+  return restIs(ask, g, [n / g, k, g + 1, n - k, 1], why);
+}
+
+/** What the turns of a regular polygon keep, one after the other. */
+const keptByTurns = (n, k) => upTo(n, (i) => k ** gcd(n, i));
+
+function wrkAverage(rng) {
+  const [n, k] = [rng.int(3, 6), rng.int(2, 4)];
+  const kept = keptByTurns(n, k);
+  const sum = total(kept);
+  const right = sum / n;
+  const ask = `A group has ${n} members. They keep ${kept.slice(0, -1).join(', ')} and ${kept.at(-1)} patterns. How many patterns are really different?`;
+  const wrong = [sum, quotient(kept[0], n), right + 1, right - 1, n * k];
+  return restIs(ask, right, wrong, `Take the average: ${f(`${over(sum, n)} = ${right}`)}.`);
+}
+
+function wrkFlag(rng) {
+  const [n, k] = [rng.int(2, 6), rng.int(2, 5)];
+  const c = quotient(n + 1, 2);
+  const right = (k ** n + k ** c) / 2;
+  const ask = `A ribbon has ${n} fields in a row, and each one gets one of ${k} colors. If you look at it from the other end, it's still the same ribbon. How many ribbons are there?`;
+  const why = `Leaving it keeps ${k ** n}, and turning it around keeps ${f(`${k}^${c} = ${k ** c}`)}. The average is ${right}.`;
+  return restIs(ask, right, [k ** n, quotient(k ** n, 2), right + 1, right - 1, k ** c], why);
+}
+
+const turnedPatterns = (n, k) => total(keptByTurns(n, k)) / n;
+
+function flippedPatterns(n, k) {
+  const flips = n % 2 ? n * k ** ((n + 1) / 2) : (n / 2) * (k ** (n / 2 + 1) + k ** (n / 2));
+  return (n * turnedPatterns(n, k) + flips) / (2 * n);
+}
+
+const polygonAsk = (n, k, allowed) =>
+  `The corners of a regular polygon with ${n} corners get one of ${k} colors each. You may ${allowed}. How many patterns are there?`;
+
+function wrkTurned(rng) {
+  const [n, k] = [rng.int(3, 6), rng.int(2, 5)];
+  const right = turnedPatterns(n, k);
+  const why = `The ${n} turns keep ${f(`${keptByTurns(n, k).join(' + ')} = ${n * right}`)} patterns. Divide by ${n}.`;
+  const wrong = [k ** n, quotient(k ** n, n), flippedPatterns(n, k), right + 1, right - 1, n * k];
+  return restIs(polygonAsk(n, k, 'turn it, but not flip it'), right, wrong, why);
+}
+
+function wrkFlipped(rng) {
+  const [n, k] = [rng.int(3, 6), rng.int(2, 4)];
+  const right = flippedPatterns(n, k);
+  const turns = n * turnedPatterns(n, k);
+  const why = `The turns keep ${turns} patterns, and the flips keep ${2 * n * right - turns}. Divide by ${2 * n}.`;
+  const wrong = [k ** n, quotient(k ** n, 2 * n), turns / n, right + 1, right - 1, right + 2];
+  return restIs(polygonAsk(n, k, 'turn it and flip it'), right, wrong, why);
+}
+
+function wrkDomino(rng) {
+  const k = rng.int(4, 20);
+  const right = (k * (k + 1)) / 2;
+  const ask = `A tile has two halves, and each one shows a number from 0 to ${k - 1}. Turned around, it's the same tile. How many tiles are there?`;
+  const why = `Leaving a tile keeps ${f(`${k}^2 = ${k * k}`)}, and turning it keeps ${k}. The average is ${right}.`;
+  return restIs(ask, right, [k * k, right - k, quotient(k * k, 2), right + 1, 2 * k], why);
+}
+
+/** What gets a color, the formula for k colors, and its numbers: how often each power of k is there, and the size of the group. */
+const PAINTED = [
+  ['the 6 faces of a cube', '\\frac{k^6 + 3k^4 + 12k^3 + 8k^2}{24}', [[1, 6], [3, 4], [12, 3], [8, 2]], 24], // prettier-ignore
+  ['the 8 corners of a cube', '\\frac{k^8 + 17k^4 + 6k^2}{24}', [[1, 8], [17, 4], [6, 2]], 24], // prettier-ignore
+  ['the 4 faces of a tetrahedron', '\\frac{k^4 + 11k^2}{12}', [[1, 4], [11, 2]], 12], // prettier-ignore
+  ['the 4 corners of a square, with turns and flips', '\\frac{k^4 + 2k^3 + 3k^2 + 2k}{8}', [[1, 4], [2, 3], [3, 2], [2, 1]], 8], // prettier-ignore
+  ['the 3 corners of a triangle, with turns and flips', '\\frac{k^3 + 3k^2 + 2k}{6}', [[1, 3], [3, 2], [2, 1]], 6], // prettier-ignore
+  ['the 12 faces of a dodecahedron', '\\frac{k^{12} + 15k^6 + 44k^4}{60}', [[1, 12], [15, 6], [44, 4]], 60], // prettier-ignore
+];
+
+function wrkPaint(rng) {
+  const [what, formula, parts, size] = rng.pick(PAINTED);
+  const k = rng.int(2, size === 60 ? 3 : 5);
+  const each = parts.map(([m, e]) => m * k ** e);
+  const sum = total(each);
+  const right = sum / size;
+  const all = k ** parts[0][1];
+  const ask = `You paint ${what}, with up to ${k} colors. How many ways are really different? Use ${f(formula)}.`;
+  const why = `${f(`${each.join(' + ')} = ${sum}`)}, and ${f(`${over(sum, size)} = ${right}`)}.`;
+  return restIs(ask, right, [right + 1, right - 1, all, quotient(all, size), right + k], why);
+}
+
+function wrkPrime(rng) {
+  const p = rng.pick([3, 5, 7]);
+  const k = rng.int(2, p < 7 ? 5 : 3);
+  const all = k ** p;
+  const right = (all + (p - 1) * k) / p;
+  const ask = `How many necklaces with ${p} beads and up to ${k} colors are there, if you may only turn them?`;
+  const why = `The turn by 0 keeps ${f(`${k}^${p} = ${all}`)}, and the other ${p - 1} turns keep ${k} each. ${f(`${over(all + (p - 1) * k, p)} = ${right}`)}`;
+  return restIs(ask, right, [(all - k) / p, all, quotient(all, p) + 1, right + 1, right - 1, p * k], why);
+}
+
+function wrkMixed(rng) {
+  const p = rng.pick([3, 5, 7]);
+  const k = rng.int(2, p < 7 ? 6 : 3);
+  const left = k ** p - k;
+  const right = left / p;
+  const ask = `How many necklaces with ${p} beads use at least 2 of ${k} colors, if you may only turn them?`;
+  const why = `There are ${left} rows of beads with more than one color, and they come in groups of ${p}: ${f(`${over(left, p)} = ${right}`)}.`;
+  return restIs(ask, right, [right + k, k ** p, left, right + 1, right - 1], why);
+}
+
+function wrkOrder(rng) {
+  const n = rng.pick(RICH);
+  const d = rng.pick(dividing(n).slice(2));
+  const right = firstN(d).filter((i) => gcd(i, d) === 1).length;
+  const ask = `A necklace with ${n} beads has ${n} turns. How many of them have the order ${d}?`;
+  const why = `${f(`${PHI}(${d}) = ${right}`)}, the number of generators of a clock with ${d} numbers.`;
+  return restIs(ask, right, [n / d, d, d - 1, right + 1, right + 2, 1], why);
+}
+
+function wrkBracelet(rng) {
+  const p = rng.pick([3, 5, 7]);
+  const k = rng.int(2, p < 7 ? 4 : 3);
+  const half = (p + 1) / 2;
+  const [turns, flips] = [k ** p + (p - 1) * k, p * k ** half];
+  const right = (turns + flips) / (2 * p);
+  const ask = `How many bracelets with ${p} beads and up to ${k} colors are there, if you may turn and flip them?`;
+  const why = `The turns keep ${turns} patterns, and the ${p} flips keep ${f(`${k}^${half} = ${k ** half}`)} each. ${f(`${over(turns + flips, 2 * p)} = ${right}`)}`;
+  return restIs(ask, right, [turns / p, quotient(k ** p, 2 * p), right + 1, right - 1, right + 2], why);
+}
+
+function wrkBlack(rng) {
+  const n = rng.int(5, 30);
+  const right = quotient(n, 2);
+  const ask = `A bracelet has ${n} beads, and exactly 2 of them are black. How many are different, if you may turn and flip them?`;
+  const why = `Only the shorter way from one black bead to the other counts, and it has from 1 to ${right} steps.`;
+  return restIs(ask, right, [(n * (n - 1)) / 2, n - 1, right + 1, right - 1, n], why);
+}
+
+function wrkShare(rng) {
+  const many = rng.int(4, 5);
+  const ls = upTo(many, () => rng.int(1, 3)).sort((a, b) => b - a);
+  const n = total(ls);
+  const b = rng.int(2, n - 2);
+  let ways = [1, ...Array(n).fill(0)];
+  for (const x of ls) ways = ways.map((w, i) => w + (i >= x ? ways[i - x] : 0));
+  const right = ways[b];
+  const ask = `The loops of a move have the lengths ${ls.slice(0, -1).join(', ')} and ${ls.at(-1)}. The things are black or white, and each loop has one color. In how many ways can exactly ${b} of the ${n} things be black?`;
+  const why = `Choose loops so that their lengths add up to ${b}. Loops with the same length are different loops, too.`;
+  return restIs(ask, right, [right + 1, right - 1, choose(n, b), right + 2, 0, 2 ** ls.length], why);
+}
+
+/** Groups with their cycle index: the formula, its parts as (how many moves, how many loops) and the size. */
+const INDEXES = [
+  ['\\frac{x_1^3 + 3x_1 x_2 + 2x_3}{6}', [[1, 3], [3, 2], [2, 1]], 6], // prettier-ignore
+  ['\\frac{x_1^4 + x_2^2 + 2x_4}{4}', [[1, 4], [1, 2], [2, 1]], 4], // prettier-ignore
+  ['\\frac{x_1^3 + 2x_3}{3}', [[1, 3], [2, 1]], 3], // prettier-ignore
+  ['\\frac{x_1^4 + 2x_1^2 x_2 + 3x_2^2 + 2x_4}{8}', [[1, 4], [2, 3], [3, 2], [2, 1]], 8], // prettier-ignore
+  ['\\frac{x_1^4 + 8x_1 x_3 + 3x_2^2}{12}', [[1, 4], [8, 2], [3, 2]], 12], // prettier-ignore
+  ['\\frac{x_1^5 + 4x_5}{5}', [[1, 5], [4, 1]], 5], // prettier-ignore
+];
+
+function wrkIndex(rng) {
+  const [formula, parts, size] = rng.pick(INDEXES);
+  const k = rng.int(2, 5);
+  const sum = total(parts.map(([m, e]) => m * k ** e));
+  const right = sum / size;
+  const ask = `The cycle index of a group is ${f(formula)}. How many different patterns are there with up to ${k} colors?`;
+  const why = `Put ${k} for every ${f('x')}: ${f(`${over(sum, size)} = ${right}`)}.`;
+  return restIs(ask, right, [k ** parts[0][1], sum, right + 1, right - 1, right + k], why);
+}
+
+function wrkPut(rng) {
+  const k = rng.int(2, 9);
+  const [a, b] = rng.pick([
+    ['b', 'w'],
+    ['r', 'g'],
+    ['a', 'b'],
+    ['p', 'q'],
+  ]);
+  return {
+    prompt: `The two colors are called ${f(a)} and ${f(b)}. What do you put in for ${f(`x_${k}`)} in a cycle index?`,
+    right: f(`${a}^${k} + ${b}^${k}`),
+    wrong: [`(${a} + ${b})^${k}`, `${k}${a} + ${k}${b}`, `${a}^${k} ${b}^${k}`].map(f),
+    why: `A loop of ${k} has one color. So it adds ${k} things of the first color, or ${k} of the second.`,
+  };
+}
+
+/** What a permutation adds to a cycle index. */
+function termOf(p) {
+  const some = loopsOf(p).map((c) => c.length);
+  const ls = [...some, ...Array(p.length - total(some)).fill(1)];
+  return [...new Set(ls)]
+    .sort((a, b) => a - b)
+    .map((k) => {
+      const m = ls.filter((x) => x === k).length;
+      return `x_${k}${m > 1 ? `^${m}` : ''}`;
+    })
+    .join(' ');
+}
+
+function wrkTerm(rng) {
+  const n = rng.int(6, 8);
+  const p = aMix(rng, n);
+  const right = termOf(p);
+  const wrong = [];
+  while (wrong.length < 3) {
+    const w = termOf(aMix(rng, n));
+    if (w !== right && !wrong.includes(w)) wrong.push(w);
+  }
+  return {
+    prompt: `Which product does the permutation ${saidLoops(p)} of ${n} things add to a cycle index?`,
+    right: f(right),
+    wrong: wrong.map(f),
+    why: `There's an ${f('x_1')} for each thing that stays, an ${f('x_2')} for each loop of 2, and so on.`,
+  };
+}
+
+function wrkStay(rng) {
+  const [p, n] = [rng.pick([3, 5, 7, 11, 13]), rng.int(20, 200)];
+  const right = n % p;
+  const ask = `The clock ${onClock(p)} acts on ${n} things. How many of them stay in place at least?`;
+  const why = `The orbits have 1 or ${p} things, and ${f(`${n} = ${quotient(n, p)} ${DOT} ${p} + ${right}`)}.`;
+  return restIs(ask, right, [quotient(n, p), p, p - right, 1, right + 1], why);
+}
+
+function wrkMay(rng) {
+  const [p, n] = [rng.pick([5, 7, 11]), rng.int(50, 200)];
+  const right = (n % p) + p * rng.int(1, 4);
+  return {
+    prompt: `The clock ${onClock(p)} acts on ${n} things. How many of them can stay in place?`,
+    right: f(right),
+    wrong: rng
+      .shuffled([right + 1, right - 1, right + 2, right - 2])
+      .slice(0, 3)
+      .map(f),
+    why: `The number leaves the same rest as ${n}, divided by ${p}, and that's ${n % p}.`,
+  };
+}
+
+function wrkRows(rng) {
+  const p = rng.pick([2, 3, 5]);
+  const n = rng.int(3, p < 5 ? 20 : 8);
+  const right = n ** (p - 1);
+  const ask = `A group has ${n} members. How many rows of ${p} members have the product ${f('e')}?`;
+  const why = `The first ${p === 2 ? 'one is' : `${p - 1} are`} free, and the last one is fixed: ${f(`${n}^${p - 1} = ${right}`)}.`;
+  return restIs(ask, right, [n ** p, n * p, right - 1, right + 1, n >= p ? choose(n, p) : 1], why);
+}
+
+/** Letters by the symmetries of a row of them: no flip, a mirror across, a mirror along the line, half turns, or everything. */
+const ROWS_OF = ['FGJLPR', 'AMTVWY', 'BCDEK', 'NSZ', 'HIOX'];
+const ROW_ASKS = [
+  'none of these: mirrors, half turns, glides',
+  'a mirror across the line, but no half turns',
+  'a mirror along the line, but no half turns',
+  'half turns, but no mirrors',
+  'mirrors in both directions',
+];
+
+function wrkRibbon(rng) {
+  const k = rng.int(0, 4);
+  const row = (i) => f(`\\text{${Array(6).fill(rng.pick(ROWS_OF[i])).join(' ')}}`);
+  const right = row(k);
+  const others = rng.shuffled(upTo(5, (i) => i).filter((i) => i !== k));
+  return {
+    prompt: `This ribbon goes on forever in both directions. Which one has ${ROW_ASKS[k]}?`,
+    right,
+    wrong: others.slice(0, 3).map(row),
+    why: 'Look at one letter: flip it from left to right, from top to bottom, and turn it upside down.',
+  };
+}
+
+function wrkWall(rng) {
+  const no = rng.pick([72, 45, 40, 36, 30, 24, 20, 18, 15, 12, 10]);
+  return {
+    prompt: "A pattern repeats in two directions. By which angle can't it have turns?",
+    right: `${no}°`,
+    wrong: rng.shuffled(['60°', '90°', '120°', '180°']).slice(0, 3),
+    why: `Only 180°, 120°, 90° and 60° are possible. With turns by ${no}°, there would be centers closer and closer together.`,
+  };
+}
+
+function wrkNeed(rng) {
+  const [c, p] = [rng.int(2, 6), rng.pick([50, 100, 200, 500, 1000, 5000, 10000, 100000])];
+  let [n, rows] = [1, 1];
+  while (rows + c ** n < p) {
+    rows += c ** n;
+    n += 1;
+  }
+  const ask = `A puzzle has ${p} positions, and you have ${c} choices for each move. Count every row of 0, 1, 2 and more moves. How many moves does some position need at least?`;
+  const why = `With up to ${n - 1} move${plural(n - 1)}, there are only ${rows} rows. With ${n}, there are ${rows + c ** n}.`;
+  return restIs(ask, n, [n + 1, n - 1, n + 2, quotient(p, c), c], why);
+}
+
+function wrkDial(rng) {
+  const n = rng.int(7, 60);
+  const right = quotient(n, 2);
+  const ask = `A lock has a dial with ${n} numbers. A move turns it by one step in either direction. How many moves are always enough?`;
+  const why = n % 2 ? `The two farthest numbers are ${right} steps away.` : `The farthest number is ${right} steps away, whichever way you go.`;
+  return restIs(ask, right, [n, n - 1, right + 1, right - 1, 2], why);
+}
+
+function wrkHome(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(2, 7)];
+  const [flipped, twisted] = [rng.int(0, 1), rng.int(0, 1)];
+  const [x, y] = [a * (1 + flipped), b * (1 + 2 * twisted)];
+  const right = lcm(x, y);
+  const ask = `Some turns of a cube bring ${a} edges around in a loop, and they come back ${flipped ? 'flipped' : 'straight'}. ${b} corners go around in a loop and come back ${twisted ? 'twisted' : 'straight'}. After how many rounds are all these pieces home?`;
+  const why = `The edges are home after ${x} rounds, and the corners after ${y}. Take the least common multiple.`;
+  return restIs(ask, right, [lcm(a, b), a + b, x * y, a * b, 2 * right, right + 1], why);
+}
+
+function wrkUndo(rng) {
+  // One face of each pair: turns of opposite faces commute, so there would be two right answers.
+  const faces = rng.shuffled(['RL', 'UD', 'FB']).map((pair) => pair[rng.int(0, 1)]);
+  const marks = faces.map(() => rng.int(0, 1));
+  const said = (fs, ms) => fs.map((face, i) => face + (ms[i] ? "'" : '')).join(' ');
+  const other = marks.map((m) => 1 - m);
+  const back = endFirst(faces);
+  const last = (list) => [...list.slice(1), list[0]];
+  return {
+    prompt: `What undoes the turns ${said(faces, marks)} of a cube?`,
+    right: said(back, endFirst(other)),
+    wrong: [said(faces, other), said(back, endFirst(marks)), said(last(faces), last(other))],
+    why: 'Undo the last turn first, and turn each face the other way.',
+  };
+}
+
+function wrkLaw(rng) {
+  const said = (s, t, e) => `${s} swap${plural(s)} of pieces, twists of ${t} third${plural(t)}, and ${e} flipped edge${plural(e)}`;
+  const [a, b, c] = [2 * rng.int(0, 3), 3 * rng.int(0, 3), 2 * rng.int(0, 3)];
+  return {
+    prompt: 'A cube was taken apart. Compared with the solved one, it now has the following. Which one can you solve by turning?',
+    right: said(a, b, c),
+    wrong: [said(a + 1, b, c), said(a, b + rng.int(1, 2), c), said(a, b, c + 1)],
+    why: 'The number of swaps is even, the twists are a multiple of 3, and the number of flipped edges is even.',
+  };
+}
+
+function wrkLast(rng) {
+  const twists = upTo(7, () => rng.int(0, 2));
+  const sum = total(twists);
+  const right = modulo(-sum, 3);
+  const ask = `Seven corners of a cube are twisted by ${twists.slice(0, -1).join(', ')} and ${twists.at(-1)} thirds of a turn. By how many thirds, 0, 1 or 2, is the eighth one twisted?`;
+  const why = `The seven add up to ${sum}, and all eight have to make a multiple of 3.`;
+  return restIs(ask, right, [(right + 1) % 3, (right + 2) % 3, 3, sum], why);
+}
+
+/** A few whole numbers, the largest one first. */
+function largestFirst(rng, low, high) {
+  const many = rng.int(3, 4);
+  return upTo(many, () => rng.int(low, high)).sort((a, b) => b - a);
+}
+
+function wrkChain(rng) {
+  const ns = largestFirst(rng, 2, 12);
+  const right = product(ns);
+  const ask = `Look at one thing after another. The first can go to ${ns[0]} places. While it stays, the next can go to ${ns[1]}, and so on: ${ns.slice(2).join(', ')}. Then everything is fixed. How many moves does the group have?`;
+  const wrong = [total(ns), right / ns.at(-1), right + 1, 2 * right, ns[0] ** 2];
+  return restIs(ask, right, wrong, `Multiply: ${f(`${ns.join(` ${DOT} `)} = ${right}`)}`);
+}
+
+function wrkSeries(rng) {
+  const ns = largestFirst(rng, 3, 24);
+  const right = total(ns);
+  const ask = `To solve a puzzle, you go down a chain of subgroups. The steps have ${ns.slice(0, -1).join(', ')} and ${ns.at(-1)} cosets. How many series do you have to know, one for each coset?`;
+  const why = `${f(`${ns.join(' + ')} = ${right}`)}, though there are ${product(ns)} positions.`;
+  return restIs(ask, right, [product(ns), right - ns.at(-1), right + 1, right - 1, ns[0]], why);
+}
+
+function wrkTouch(rng) {
+  const [x, ...others] = rng.shuffled(firstN(5));
+  const k = rng.int(1, 3);
+  const a = loopPerm(rng.shuffled([x, ...others.slice(0, k)]), 5);
+  const b = loopPerm(rng.shuffled([x, ...others.slice(k)]), 5);
+  const right = thenOf(thenOf(a, b), thenOf(turnedBack(a), turnedBack(b)));
+  const ask = `${f('a')} is ${saidLoops(a)}, and ${f('b')} is ${saidLoops(b)}. The right one is done first. What's ${f('aba^{-1}b^{-1}')}? Write a loop.`;
+  return loopsIs(ask, right, [turnedBack(right), thenOf(a, b), thenOf(b, a), a], `They share only ${x}, so it's a loop of 3.`);
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -22052,6 +22555,46 @@ export const KINDS = Object.freeze({
   'ins-maps': kind('inside-a-group', 'Maps between groups', 'intermediate', insMaps),
   'ins-mirror': kind('inside-a-group', 'Maps between groups', 'advanced', insMirror),
   'ins-rule': kind('inside-a-group', 'Maps between groups', 'entry', insRule, false),
+  'wrk-orbits': kind('groups-at-work', 'Orbits and what stays', 'entry', wrkOrbits),
+  'wrk-reach': kind('groups-at-work', 'Orbits and what stays', 'entry', wrkReach),
+  'wrk-stays': kind('groups-at-work', 'Orbits and what stays', 'entry', wrkStays),
+  'wrk-size': kind('groups-at-work', 'Orbits and what stays', 'entry', wrkSize),
+  'wrk-fits': kind('groups-at-work', 'Orbits and what stays', 'intermediate', wrkFits, false),
+  'wrk-keep': kind('groups-at-work', 'Orbits and what stays', 'intermediate', wrkKeep),
+  'wrk-axis': kind('groups-at-work', 'Solids', 'intermediate', wrkAxis),
+  'wrk-hold': kind('groups-at-work', 'Solids', 'intermediate', wrkHold),
+  'wrk-wheel': kind('groups-at-work', 'Solids', 'intermediate', wrkWheel),
+  'wrk-keeps': kind('groups-at-work', 'Patterns', 'entry', wrkKeeps),
+  'wrk-average': kind('groups-at-work', 'Patterns', 'entry', wrkAverage),
+  'wrk-flag': kind('groups-at-work', 'Patterns', 'intermediate', wrkFlag),
+  'wrk-turned': kind('groups-at-work', 'Patterns', 'intermediate', wrkTurned),
+  'wrk-flipped': kind('groups-at-work', 'Patterns', 'advanced', wrkFlipped),
+  'wrk-domino': kind('groups-at-work', 'Patterns', 'intermediate', wrkDomino),
+  'wrk-paint': kind('groups-at-work', 'Patterns', 'intermediate', wrkPaint),
+  'wrk-loops': kind('groups-at-work', 'Necklaces and colors', 'entry', wrkLoops),
+  'wrk-prime': kind('groups-at-work', 'Necklaces and colors', 'intermediate', wrkPrime),
+  'wrk-mixed': kind('groups-at-work', 'Necklaces and colors', 'intermediate', wrkMixed),
+  'wrk-order': kind('groups-at-work', 'Necklaces and colors', 'intermediate', wrkOrder),
+  'wrk-bracelet': kind('groups-at-work', 'Necklaces and colors', 'advanced', wrkBracelet),
+  'wrk-black': kind('groups-at-work', 'Necklaces and colors', 'intermediate', wrkBlack),
+  'wrk-share': kind('groups-at-work', 'Necklaces and colors', 'advanced', wrkShare),
+  'wrk-index': kind('groups-at-work', 'Necklaces and colors', 'intermediate', wrkIndex),
+  'wrk-put': kind('groups-at-work', 'Necklaces and colors', 'intermediate', wrkPut, false),
+  'wrk-term': kind('groups-at-work', 'Necklaces and colors', 'intermediate', wrkTerm, false),
+  'wrk-stay': kind('groups-at-work', 'Clocks that prove', 'entry', wrkStay),
+  'wrk-may': kind('groups-at-work', 'Clocks that prove', 'intermediate', wrkMay, false),
+  'wrk-rows': kind('groups-at-work', 'Clocks that prove', 'intermediate', wrkRows),
+  'wrk-ribbon': kind('groups-at-work', 'Ribbons and wallpaper', 'entry', wrkRibbon, false),
+  'wrk-wall': kind('groups-at-work', 'Ribbons and wallpaper', 'entry', wrkWall, false),
+  'wrk-need': kind('groups-at-work', 'Puzzles and the cube', 'advanced', wrkNeed),
+  'wrk-dial': kind('groups-at-work', 'Puzzles and the cube', 'entry', wrkDial),
+  'wrk-home': kind('groups-at-work', 'Puzzles and the cube', 'intermediate', wrkHome),
+  'wrk-undo': kind('groups-at-work', 'Puzzles and the cube', 'entry', wrkUndo, false),
+  'wrk-law': kind('groups-at-work', 'Puzzles and the cube', 'intermediate', wrkLaw, false),
+  'wrk-last': kind('groups-at-work', 'Puzzles and the cube', 'intermediate', wrkLast),
+  'wrk-chain': kind('groups-at-work', 'Puzzles and the cube', 'intermediate', wrkChain),
+  'wrk-series': kind('groups-at-work', 'Puzzles and the cube', 'intermediate', wrkSeries),
+  'wrk-touch': kind('groups-at-work', 'Puzzles and the cube', 'advanced', wrkTouch),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

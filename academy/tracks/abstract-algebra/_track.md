@@ -4,7 +4,7 @@ summary: "Symmetry, groups, rings and fields: the rules behind numbers, puzzles 
 project: shuffles, sliding puzzles and secret codes, all explained by the same few rules
 school: Mathematics
 order: 111
-decks: [symmetry-and-groups, inside-a-group]
+decks: [symmetry-and-groups, inside-a-group, groups-at-work]
 quiz: abstract-algebra-quiz
 tags: [abstract-algebra]
 ---
@@ -29,7 +29,9 @@ The [math tools](/math) do the long parts. `symmetries` lists the moves of a pol
 
 To look inside a group, start with `members` and `subgroups`. `makes`, `cosets`, `conjugates` and `center` follow single members and small parts, `isnormal` and `quotient` calculate with whole cosets, and `keepsrule`, `kernel`, `clockmaps` and `automorphisms` are for maps.
 
-After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups) and [endless inside a group](/decks/generate:inside-a-group) have new questions on every run. In the decks [Symmetry and groups](/decks/symmetry-and-groups) and [Inside a group](/decks/inside-a-group), you type your answers.
+When groups move things, `orbits`, `groupsize` and `stabilizer` say where things go and what stays. `solid`, `patterns`, `necklaces`, `bracelets`, `paint`, `inventory` and `cycleindex` count what's really different. `farthest`, `fewestmoves` and `commutator` are for small puzzles, and `rubik` and `cubelaws` for the cube.
+
+After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups), [endless inside a group](/decks/generate:inside-a-group) and [endless groups at work](/decks/generate:groups-at-work) have new questions on every run. In the decks [Symmetry and groups](/decks/symmetry-and-groups), [Inside a group](/decks/inside-a-group) and [Groups at work](/decks/groups-at-work), you type your answers.
 
 ## The path
 
@@ -74,3 +76,24 @@ After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:
 | AB29 | The kernel says what a map forgets |
 | AB30 | Ignore what a map forgets, and what's left is what it reaches |
 | AB31 | The symmetries of a clock that adds are a clock that multiplies |
+
+### Unit 3: Groups at work
+
+| Lesson | The new idea |
+|---|---|
+| AB32 | The same group can move many different things |
+| AB33 | An orbit is everything that a thing can reach |
+| AB34 | Places times moves that stay gives the size of the group |
+| AB35 | The turns of a cube are the permutations of its four long diagonals |
+| AB36 | The number of patterns is the average of what each move keeps |
+| AB37 | The turns of a necklace make loops of the same length |
+| AB38 | Every turn of a cube says how many colors you can choose freely |
+| AB39 | One formula counts every mix of colors at once |
+| AB40 | A clock with a prime number of hours proves Cauchy's theorem |
+| AB41 | There are only seven kinds of ribbons |
+| AB42 | A pattern that repeats allows only four kinds of turns |
+| AB43 | The positions of a puzzle are the members of a group |
+| AB44 | A series of turns comes home after the least common multiple of its loops |
+| AB45 | Three laws say which cubes can be solved |
+| AB46 | Do, do, undo, undo moves only a few pieces |
+| AB47 | A chain of subgroups solves a puzzle in small steps |

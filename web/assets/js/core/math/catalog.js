@@ -3880,6 +3880,141 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "orbits",
+    "call": "orbits(moves)",
+    "topic": "Abstract algebra",
+    "about": "Where moves carry things: what can reach what.",
+    "example": "orbits({(1, 2, 3), (5, 6)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "groupsize",
+    "call": "groupsize(moves)",
+    "topic": "Abstract algebra",
+    "about": "How many different moves a few moves make together, also on Rubik's cube.",
+    "example": "groupsize({(1, 2, 3, 4, 5), (1, 2)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "stabilizer",
+    "call": "stabilizer(moves, thing)",
+    "topic": "Abstract algebra",
+    "about": "How many moves leave a thing where it is.",
+    "example": "stabilizer(D_6, 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "solid",
+    "call": "solid(faces)",
+    "topic": "Abstract algebra",
+    "about": "The turns of a regular solid with 4, 6, 8, 12 or 20 faces.",
+    "example": "solid(6)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "patterns",
+    "call": "patterns(moves, colors)",
+    "topic": "Abstract algebra",
+    "about": "How many patterns are really different, if moves don't count.",
+    "example": "patterns(D_4, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "inventory",
+    "call": "inventory(moves, [uses])",
+    "topic": "Abstract algebra",
+    "about": "How many patterns use each color a given number of times.",
+    "example": "inventory(D_6, [3, 3])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cycleindex",
+    "call": "cycleindex(moves)",
+    "topic": "Abstract algebra",
+    "about": "The loops of all moves of a group in one polynomial.",
+    "example": "cycleindex(D_4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "necklaces",
+    "call": "necklaces(beads, colors)",
+    "topic": "Abstract algebra",
+    "about": "How many necklaces are different, if you may turn them.",
+    "example": "necklaces(6, 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "bracelets",
+    "call": "bracelets(beads, colors)",
+    "topic": "Abstract algebra",
+    "about": "How many bracelets are different, if you may turn and flip them.",
+    "example": "bracelets(6, 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "paint",
+    "call": "paint(faces, colors)",
+    "topic": "Abstract algebra",
+    "about": "How many ways there are to paint the faces of a regular solid.",
+    "example": "paint(6, 3)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "commutator",
+    "call": "commutator(a, b)",
+    "topic": "Abstract algebra",
+    "about": "What's left of two permutations and their ways back.",
+    "example": "commutator((1, 2, 3), (3, 4, 5))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "farthest",
+    "call": "farthest(moves)",
+    "topic": "Abstract algebra",
+    "about": "The positions of a small puzzle by the moves they need.",
+    "example": "farthest({(1, 2), (1, 2, 3, 4)})",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "fewestmoves",
+    "call": "fewestmoves(moves, position)",
+    "topic": "Abstract algebra",
+    "about": "The shortest way to a position with some moves.",
+    "example": "fewestmoves({(1, 2), (1, 2, 3, 4)}, (1, 3))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "rubik",
+    "call": "rubik(turns)",
+    "topic": "Abstract algebra",
+    "about": "What some turns of Rubik's cube do, and how often until it's solved again.",
+    "example": "rubik(R U R' U')",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "cubelaws",
+    "call": "cubelaws(swaps, twists, flips)",
+    "topic": "Abstract algebra",
+    "about": "Whether a cube that was taken apart can be solved.",
+    "example": "cubelaws(1, 0, 0)",
+    "least": 3,
+    "most": 3
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",

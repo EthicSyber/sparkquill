@@ -357,7 +357,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Numerical methods, unit 5: simulating motion** (v2.86.0): 16 lessons, from a cup of coffee to planets, epidemics and chaos, a deck with typed answers, endless practice, and fifteen new math tools. The track is complete
 - ✅ **Abstract algebra, unit 1: symmetry and groups** (v2.87.0): 16 lessons, from a square cut out of paper to all commutative groups, a deck with typed answers, endless practice, and fifteen new math tools
 - ✅ **Abstract algebra, unit 2: inside a group** (v2.88.0): 16 lessons, from subgroups to the theorem about maps, a deck with typed answers, endless practice, and fifteen new math tools
-- ⬜ **Abstract algebra, unit 3**: groups at work
+- ✅ **Abstract algebra, unit 3: groups at work** (v2.89.0): 16 lessons, from orbits to Rubik's cube, a deck with typed answers, endless practice, and fifteen new math tools
 - ⬜ **Abstract algebra, unit 4**: rings and polynomials
 - ⬜ **Abstract algebra, unit 5**: fields, codes, and no formula for degree five
 - ⬜ **Beyond**: real analysis and topology

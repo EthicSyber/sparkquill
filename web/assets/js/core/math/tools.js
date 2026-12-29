@@ -49,6 +49,7 @@ import * as st from './stretches.js';
 import * as sf from './surfaces.js';
 import * as gi from './insides.js';
 import * as gr from './symmetry.js';
+import * as mv from './moves.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -2487,6 +2488,110 @@ const withMap = (work) => (rule, x, a, b) => {
   return explained(work(g, h, to));
 };
 
+const CUBE_TURN = /^([URFDLB])('*)$/;
+const HOW_MOVES = 'Write a group such as D_4, or moves in braces, such as {(1, 2, 3, 4), (1, 2)} or {R, U}.';
+
+/** A list such as [2, 3, 1], loops such as (1, 2)(3, 4), or products and powers of them. */
+function aPermutation(t) {
+  const [kind, name] = t;
+  if ((kind === 'num' && name === '1') || (kind === 'const' && name === 'e')) return [];
+  if (kind === 'mul') {
+    return t.slice(1).reduce((out, x) => {
+      const p = aPermutation(x);
+      const n = Math.max(out.length, p.length);
+      return gr.after(longer(out, n), longer(p, n));
+    }, []);
+  }
+  if (kind === 'pow') return gr.repeat(aPermutation(name), int(valueOf(t[2])))[0].map(Number);
+  let p;
+  if (kind === 'group' && name === '(' && t.length > 3) [p] = gr.mixup([wholes(valueOf(t)).map(Number)]);
+  else if (kind === 'group' && name === '[') p = permutation(valueOf(t));
+  else throw new MathSyntaxError("This isn't a permutation.", { hint: 'Write a list such as [2, 3, 1] or loops such as (1, 2, 3).' });
+  if (p.length > mv.MAX_POINTS) throw new MathLimitError(`At most ${mv.MAX_POINTS} things can be moved here.`);
+  return p;
+}
+
+const longer = (p, n) => Array.from({ length: Math.max(n, p.length) }, (_, i) => p[i] ?? i + 1);
+
+/** Turns of Rubik's cube, done from left to right. */
+function cubeMoves(t) {
+  const m = t[0] === 'sym' && CUBE_TURN.exec(t[1]);
+  if (m) return gr.repeat(mv.faceTurn(m[1]), m[2].length % 2 ? 3n : 1n)[0].map(Number);
+  if (t[0] === 'mul') return t.slice(1).reduce((out, x) => gr.after(cubeMoves(x), out), longer([], mv.CUBE));
+  if (t[0] === 'pow') return gr.repeat(cubeMoves(t[1]), int(valueOf(t[2])))[0].map(Number);
+  if (t[0] === 'group' && t[1] === '(' && t.length === 4) return cubeMoves(t[3]);
+  throw new MathSyntaxError("This isn't a turn of the cube.", {
+    hint: "The faces are U, D, L, R, F and B. Write R for a quarter turn, R' for the way back and R^2 for a half turn.",
+  });
+}
+
+function onCube(t) {
+  if (t[0] === 'sym') return CUBE_TURN.test(t[1]);
+  if (t[0] === 'mul' || t[0] === 'pow') return onCube(t[1]);
+  return t[0] === 'group' && t.length === 4 && onCube(t[3]);
+}
+
+/** The moves of Z_n, D_n, S_n or A_n, and their names. */
+function namedMoves(title, kind, n) {
+  const least = { Z: 1, D: 3, S: 1, A: 1 }[kind];
+  if (!least) throw new MathDomainError(`What does ${title} move?`, { hint: HOW_MOVES });
+  if (n < least || n > mv.MAX_POINTS) throw new MathLimitError(`For ${kind}_n, the number goes from ${least} to ${mv.MAX_POINTS} here.`);
+  const still = longer([], n);
+  const turn = still.map((k) => (k % n) + 1);
+  const looped = (c) => longer(gr.mixup([c])[0], n);
+  if (kind === 'Z') return [[turn], ['t']];
+  if (kind === 'D') return [[turn, [...still].reverse()], ['t', 'f']]; // prettier-ignore
+  if (kind === 'S') return n > 1 ? [[looped([1, 2]), turn], ['a', 'b']] : [[still], ['a']]; // prettier-ignore
+  const found = n > 2 ? still.slice(2).map((k) => looped([1, 2, k])) : [still];
+  return [found, found.map((_, i) => `a_${i + 1}`)];
+}
+
+/** The moves that make a group, and their names. */
+function someMoves(t) {
+  const m = t[0] === 'sym' && GROUP_NAME.exec(t[1]);
+  if (m) return namedMoves(m[0], m[1], Number(m[2]));
+  const items = t[0] === 'group' && t[1] === '{' ? t.slice(3) : [t];
+  if (!items.length || items.length > 12) throw new MathDomainError('This needs from 1 to 12 moves.', { hint: HOW_MOVES });
+  if (items.every(onCube)) {
+    const short = (x) => x[0] === 'sym' || (x[0] === 'pow' && same(x[2], ['num', '2']));
+    return [items.map(cubeMoves), items.map((x) => (short(x) ? toText(x) : `(${toText(x)})`))];
+  }
+  if (t[0] === 'sym') throw new MathSyntaxError('This needs moves.', { hint: HOW_MOVES });
+  const found = items.map(aPermutation);
+  const n = Math.max(1, ...found.map((p) => p.length));
+  return [found.map((p) => longer(p, n)), found.map((_, i) => String.fromCharCode(97 + i))];
+}
+
+/** A tool for moves, maybe with whole numbers after them. */
+const withMoves =
+  (work, named = false) =>
+  (t, ...more) => {
+    const [gens, names] = someMoves(t);
+    const [found, ...rest] = work(gens, ...(named ? [names] : []), ...more.map((x) => int(valueOf(x))));
+    const isList = Array.isArray(found) && found[0] !== 'word';
+    return explained([isList ? found.map((c) => c.map((k) => num(k))) : found, ...rest]);
+  };
+
+const inventory = (t, sizes) => explained(mv.inventory(someMoves(t)[0], wholes(valueOf(sizes)).map(Number)));
+
+function cycleIndex(t) {
+  const [text, ...rest] = mv.cycleIndex(someMoves(t)[0]);
+  return explained([parse(text), ...rest]);
+}
+
+function commutator(a, b) {
+  const [p, q] = [aPermutation(a), aPermutation(b)];
+  const n = Math.max(1, p.length, q.length);
+  return explained(mv.commutator(longer(p, n), longer(q, n)));
+}
+
+function fewestMoves(t, goal) {
+  const [gens, names] = someMoves(t);
+  const p = onCube(goal) ? cubeMoves(goal) : aPermutation(goal);
+  const n = Math.max(p.length, gens[0].length);
+  return explained(mv.fewestMoves(gens.map((g) => longer(g, n)), names, longer(p, n))); // prettier-ignore
+}
+
 function units(n) {
   const k = int(n);
   if (k < 2n || k > 60n) throw new MathLimitError('The modulus must be from 2 to 60.');
@@ -3051,6 +3156,21 @@ const RUN = {
   keepsrule: withMap(gi.keepsRule),
   kernel: withMap(gi.kernel),
   automorphisms: ofGroup(gi.automorphisms),
+  orbits: withMoves(mv.orbits),
+  groupsize: withMoves(mv.groupSize),
+  stabilizer: withMoves(mv.stabilizer),
+  solid: wholeTool(mv.solid),
+  patterns: withMoves(mv.patterns),
+  inventory,
+  cycleindex: cycleIndex,
+  necklaces: wholeTool(mv.necklaces),
+  bracelets: wholeTool(mv.bracelets),
+  paint: wholeTool(mv.paint),
+  commutator,
+  farthest: withMoves(mv.farthest, true),
+  fewestmoves: fewestMoves,
+  rubik: (t) => explained(mv.rubik(cubeMoves(t))),
+  cubelaws: wholeTool(mv.cubeLaws),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),
@@ -3119,7 +3239,19 @@ const LOGIC_TOOLS = [
   'keepsrule',
   'kernel',
   'automorphisms',
+  'orbits',
+  'groupsize',
+  'stabilizer',
+  'patterns',
+  'inventory',
+  'cycleindex',
+  'commutator',
+  'farthest',
+  'fewestmoves',
+  'rubik',
 ];
+/** The tools that know the turns of Rubik's cube, where R' is the way back from R. */
+const CUBE_TOOLS = ['orbits', 'groupsize', 'stabilizer', 'patterns', 'farthest', 'fewestmoves', 'rubik'];
 const TAKES_TREES = new Set([
   ...LOGIC_TOOLS,
   'domain',
@@ -3150,7 +3282,7 @@ function call(t) {
   if (n < tool.least || n > tool.most) {
     throw new MathSyntaxError(`${name} got ${n} value${n === 1 ? '' : 's'}.`, { hint: `Write ${tool.call}, for example ${tool.example}.` });
   }
-  if (!EQUATIONS.includes(name) && dq.hasMarks(t)) {
+  if (!EQUATIONS.includes(name) && !CUBE_TOOLS.includes(name) && dq.hasMarks(t)) {
     throw new MathSyntaxError(`${name} can't read a derivative such as y'.`, { hint: 'For the derivative of a function, write diff(x^3).' });
   }
   let out;

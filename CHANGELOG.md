@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.89.0] - 2026-12-29
+
+### Added
+
+- **Abstract algebra, unit 3: groups at work.** 16 lessons, AB32 to AB47: groups that do something, where can it go, what stays, how to hold a cube, take the average, necklaces, paint the cube, every color counted, a count that proves things, patterns on a ribbon, wallpaper, a puzzle is a group, turn a face, forty-three quintillion, there and back, and solve it step by step.
+- **Groups at work**, a deck of 64 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless groups at work**: 40 kinds of questions with new numbers on every run, on the site and with `sparkquill generate groups-at-work`.
+- **Fifteen math tools for groups that move things**: `orbits`, `groupsize` and `stabilizer` follow what moves reach, `solid` lists the turns of the regular solids, `patterns`, `inventory`, `cycleindex`, `necklaces`, `bracelets` and `paint` count what's really different, `commutator`, `farthest` and `fewestmoves` study small puzzles, and `rubik` and `cubelaws` are for Rubik's cube.
+
 ## [2.88.0] - 2026-12-29
 
 ### Added
@@ -3263,7 +3272,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.88.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.89.0...HEAD
+[2.89.0]: https://github.com/EthicSyber/sparkquill/compare/v2.88.0...v2.89.0
 [2.88.0]: https://github.com/EthicSyber/sparkquill/compare/v2.87.0...v2.88.0
 [2.87.0]: https://github.com/EthicSyber/sparkquill/compare/v2.86.0...v2.87.0
 [2.86.0]: https://github.com/EthicSyber/sparkquill/compare/v2.85.0...v2.86.0

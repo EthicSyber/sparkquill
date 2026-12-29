@@ -38,6 +38,7 @@ from . import integrals as it
 from . import limits as li
 from . import locks as lk
 from . import logic as lo
+from . import moves as mv
 from . import networks as ne
 from . import relations as links
 from . import machines as mc
@@ -3089,6 +3090,120 @@ def _with_map(work: Callable):
     return tool
 
 
+CUBE_TURN = re.compile(r"([URFDLB])('*)")
+HOW_MOVES = "Write a group such as D_4, or moves in braces, such as {(1, 2, 3, 4), (1, 2)} or {R, U}."
+
+
+def _a_permutation(t) -> list[int]:
+    """A list such as [2, 3, 1], loops such as (1, 2)(3, 4), or products and powers of them."""
+    if t in (("num", "1"), ("const", "e")):
+        return []
+    if t[0] == "mul":
+        out: list[int] = []
+        for x in t[1:]:
+            p = _a_permutation(x)
+            n = max(len(out), len(p))
+            out = gr._after(_longer(out, n), _longer(p, n))
+        return out
+    if t[0] == "pow":
+        return gr.repeat(_a_permutation(t[1]), _int(value_of(t[2])))[0]
+    if t[0] == "group" and t[1] == "(" and len(t) > 3:
+        p = gr.mixup([_ints(value_of(t))])[0]
+    elif t[0] == "group" and t[1] == "[":
+        p = _perm(value_of(t))
+    else:
+        raise MathSyntaxError("This isn't a permutation.", hint="Write a list such as [2, 3, 1] or loops such as (1, 2, 3).")
+    if len(p) > mv.MAX_POINTS:
+        raise MathLimitError(f"At most {mv.MAX_POINTS} things can be moved here.")
+    return p
+
+
+def _longer(p: list[int], n: int) -> list[int]:
+    return [*p, *range(len(p) + 1, n + 1)]
+
+
+def _cube_moves(t) -> list[int]:
+    """Turns of Rubik's cube, done from left to right."""
+    m = CUBE_TURN.fullmatch(t[1]) if t[0] == "sym" else None
+    if m:
+        return gr.repeat(mv.face_turn(m[1]), 1 if len(m[2]) % 2 == 0 else 3)[0]
+    if t[0] == "mul":
+        out = _longer([], mv.CUBE)
+        for x in t[1:]:
+            out = gr._after(_cube_moves(x), out)
+        return out
+    if t[0] == "pow":
+        return gr.repeat(_cube_moves(t[1]), _int(value_of(t[2])))[0]
+    if t[0] == "group" and t[1] == "(" and len(t) == 4:
+        return _cube_moves(t[3])
+    raise MathSyntaxError("This isn't a turn of the cube.", hint="The faces are U, D, L, R, F and B. Write R for a quarter turn, R' for the way back and R^2 for a half turn.")
+
+
+def _on_cube(t) -> bool:
+    return t[0] == "sym" and bool(CUBE_TURN.fullmatch(t[1])) or t[0] in ("mul", "pow") and _on_cube(t[1]) or t[0] == "group" and len(t) == 4 and _on_cube(t[3])
+
+
+def _some_moves(t) -> tuple[list[list[int]], list[str]]:
+    """The moves that make a group, and their names."""
+    m = GROUP_NAME.fullmatch(t[1]) if t[0] == "sym" else None
+    if m:
+        kind, n = m[1], int(m[2])
+        least = {"Z": 1, "D": 3, "S": 1, "A": 1}
+        if kind not in least:
+            raise MathDomainError(f"What does {m[0]} move?", hint=HOW_MOVES)
+        if not least[kind] <= n <= mv.MAX_POINTS:
+            raise MathLimitError(f"For {kind}_n, the number goes from {least[kind]} to {mv.MAX_POINTS} here.")
+        turn, still = [*range(2, n + 1), 1], _longer([], n)
+        if kind == "Z":
+            return [turn], ["t"]
+        if kind == "D":
+            return [turn, still[::-1]], ["t", "f"]
+        if kind == "S":
+            return ([gr._from([[1, 2]], n), turn], ["a", "b"]) if n > 1 else ([still], ["a"])
+        return ([gr._from([[1, 2, k]], n) for k in range(3, n + 1)] or [still]), [f"a_{k}" for k in range(1, max(n - 2, 1) + 1)]
+    items = list(t[3:]) if t[0] == "group" and t[1] == "{" else [t]
+    if not items or len(items) > 12:
+        raise MathDomainError("This needs from 1 to 12 moves.", hint=HOW_MOVES)
+    if all(map(_on_cube, items)):
+        return [_cube_moves(x) for x in items], [to_text(x) if x[0] == "sym" or x[0] == "pow" and x[2] == ("num", "2") else f"({to_text(x)})" for x in items]
+    if t[0] == "sym":
+        raise MathSyntaxError("This needs moves.", hint=HOW_MOVES)
+    found = [_a_permutation(x) for x in items]
+    n = max(1, *map(len, found))
+    return [_longer(p, n) for p in found], [chr(97 + i) for i in range(len(found))]
+
+
+def _with_moves(work: Callable, named: bool = False):
+    """A tool for moves, maybe with whole numbers after them."""
+    def tool(t, *more):
+        gens, names = _some_moves(t)
+        found, *rest = work(gens, *([names] if named else []), *(_int(value_of(x)) for x in more))
+        return Answer([[num(k) for k in c] for c in found] if isinstance(found, list) else found, *rest)
+    return tool
+
+
+def t_inventory(t, sizes):
+    return Answer(*mv.inventory(_some_moves(t)[0], _ints(value_of(sizes))))
+
+
+def t_cycleindex(t):
+    text, *rest = mv.cycleindex(_some_moves(t)[0])
+    return Answer(parse(text), *rest)
+
+
+def t_commutator(a, b):
+    p, q = _a_permutation(a), _a_permutation(b)
+    n = max(1, len(p), len(q))
+    return Answer(*mv.commutator(_longer(p, n), _longer(q, n)))
+
+
+def t_fewestmoves(t, goal):
+    gens, names = _some_moves(t)
+    p = _cube_moves(goal) if _on_cube(goal) else _a_permutation(goal)
+    n = max(len(p), len(gens[0]))
+    return Answer(*mv.fewestmoves([_longer(g, n) for g in gens], names, _longer(p, n)))
+
+
 def t_units(n):
     k = _int(n)
     if not 2 <= k <= 60:
@@ -3641,6 +3756,21 @@ TOOLS = (
     _t(9, "keepsrule(rule, x, group, group)", "Whether a map between groups keeps their rule, with its kernel and image.", "keepsrule(2x, x, Z_6, Z_12)", _with_map(gi.keepsrule), 4),
     _t(9, "kernel(rule, x, group, group)", "Everything that a map between groups sends to the member that does nothing.", "kernel(x^2, x, U_15, U_15)", _with_map(gi.kernel), 4),
     _t(9, "automorphisms(group)", "Every way to rename the members of a group so that its table stays right.", "automorphisms(Z_8)", _of_group(gi.automorphisms), 1),
+    _t(9, "orbits(moves)", "Where moves carry things: what can reach what.", "orbits({(1, 2, 3), (5, 6)})", _with_moves(mv.orbits), 1),
+    _t(9, "groupsize(moves)", "How many different moves a few moves make together, also on Rubik's cube.", "groupsize({(1, 2, 3, 4, 5), (1, 2)})", _with_moves(mv.groupsize), 1),
+    _t(9, "stabilizer(moves, thing)", "How many moves leave a thing where it is.", "stabilizer(D_6, 1)", _with_moves(mv.stabilizer), 2),
+    _t(9, "solid(faces)", "The turns of a regular solid with 4, 6, 8, 12 or 20 faces.", "solid(6)", _whole(mv.solid), 1),
+    _t(9, "patterns(moves, colors)", "How many patterns are really different, if moves don't count.", "patterns(D_4, 3)", _with_moves(mv.patterns), 2),
+    _t(9, "inventory(moves, [uses])", "How many patterns use each color a given number of times.", "inventory(D_6, [3, 3])", t_inventory, 2),
+    _t(9, "cycleindex(moves)", "The loops of all moves of a group in one polynomial.", "cycleindex(D_4)", t_cycleindex, 1),
+    _t(9, "necklaces(beads, colors)", "How many necklaces are different, if you may turn them.", "necklaces(6, 2)", _whole(mv.necklaces), 2),
+    _t(9, "bracelets(beads, colors)", "How many bracelets are different, if you may turn and flip them.", "bracelets(6, 2)", _whole(mv.bracelets), 2),
+    _t(9, "paint(faces, colors)", "How many ways there are to paint the faces of a regular solid.", "paint(6, 3)", _whole(mv.paint), 2),
+    _t(9, "commutator(a, b)", "What's left of two permutations and their ways back.", "commutator((1, 2, 3), (3, 4, 5))", t_commutator, 2),
+    _t(9, "farthest(moves)", "The positions of a small puzzle by the moves they need.", "farthest({(1, 2), (1, 2, 3, 4)})", _with_moves(mv.farthest, True), 1),
+    _t(9, "fewestmoves(moves, position)", "The shortest way to a position with some moves.", "fewestmoves({(1, 2), (1, 2, 3, 4)}, (1, 3))", t_fewestmoves, 2),
+    _t(9, "rubik(turns)", "What some turns of Rubik's cube do, and how often until it's solved again.", "rubik(R U R' U')", lambda t: Answer(*mv.rubik(_cube_moves(t))), 1),
+    _t(9, "cubelaws(swaps, twists, flips)", "Whether a cube that was taken apart can be solved.", "cubelaws(1, 0, 0)", _whole(mv.cubelaws), 3),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),
@@ -3773,7 +3903,11 @@ EQUATIONS = ("dsolve", "issolution", "euler", "rests", "heun", "midstep", "runge
 
 #: The tools that read a statement, with letters that are true or false or with a letter to try numbers for.
 LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists", "relate", "optable", "isgroup",
-               "members", "makes", "issubgroup", "subgroups", "cosets", "conjugates", "center", "commutes", "isnormal", "quotient", "whichgroup", "keepsrule", "kernel", "automorphisms")
+               "members", "makes", "issubgroup", "subgroups", "cosets", "conjugates", "center", "commutes", "isnormal", "quotient", "whichgroup", "keepsrule", "kernel", "automorphisms",
+               "orbits", "groupsize", "stabilizer", "patterns", "inventory", "cycleindex", "commutator", "farthest", "fewestmoves", "rubik")
+
+#: The tools that know the turns of Rubik's cube, where R' is the way back from R.
+CUBE_TOOLS = ("orbits", "groupsize", "stabilizer", "patterns", "farthest", "fewestmoves", "rubik")
 
 
 def _call(t) -> Answer:
@@ -3781,7 +3915,7 @@ def _call(t) -> Answer:
     count = len(t) - 2
     if not tool.least <= count <= tool.most:
         raise MathSyntaxError(f"{tool.name} got {count} value{'' if count == 1 else 's'}.", hint=f"Write {tool.call}, for example {tool.example}.")
-    if tool.name not in EQUATIONS and dq.has_marks(t):
+    if tool.name not in EQUATIONS and tool.name not in CUBE_TOOLS and dq.has_marks(t):
         raise MathSyntaxError(f"{tool.name} can't read a derivative such as y'.", hint="For the derivative of a function, write diff(x^3).")
     if tool.name in ("domain", "asymptotes", *LOGIC_TOOLS, *EQUATIONS, "column", "bysteps", "shorten", "compare", "tofraction", "walk", "gather", "signs", "opposite", "howfar", "percentof", "hundred", "afterpercent", "interest", "frombinary", "fewdigits"):
         out = tool.run(*t[2:])

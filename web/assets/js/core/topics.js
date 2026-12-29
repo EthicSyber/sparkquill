@@ -151,6 +151,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless inside a group',
     about: 'Subgroups, cosets, sizes that fit, orders, conjugates, quotient groups, and maps that keep the rule.',
   },
+  {
+    id: 'groups-at-work',
+    title: 'Endless groups at work',
+    about: 'Orbits, solids, colored patterns, necklaces, ribbons, wallpaper, puzzles, and the laws of the cube.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

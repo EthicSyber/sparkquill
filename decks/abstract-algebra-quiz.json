@@ -3337,6 +3337,1670 @@
       "answer": "A",
       "category": "AB31: From clock to clock",
       "explanation": "$`xa`$ doesn't even send $`e`$ to $`e`$."
+    },
+    {
+      "id": "ab32-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a group acts on a set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The set is a subgroup of the group"
+        },
+        {
+          "id": "B",
+          "text": "The set has as many things as the group has members"
+        },
+        {
+          "id": "C",
+          "text": "Each member moves the things of the set, and products fit"
+        },
+        {
+          "id": "D",
+          "text": "Each member keeps one thing of the set in place"
+        }
+      ],
+      "answer": "C",
+      "category": "AB32: Groups that do something",
+      "explanation": "$`e`$ moves nothing, and $`(ab) \\cdot x`$ is $`a \\cdot (b \\cdot x)`$."
+    },
+    {
+      "id": "ab32-q2",
+      "type": "multiple-choice",
+      "prompt": "Which move of a square does nothing to its two diagonals?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The quarter turn"
+        },
+        {
+          "id": "B",
+          "text": "The flip from side to side"
+        },
+        {
+          "id": "C",
+          "text": "The half turn"
+        },
+        {
+          "id": "D",
+          "text": "Three quarter turns"
+        }
+      ],
+      "answer": "C",
+      "category": "AB32: Groups that do something",
+      "explanation": "It turns each diagonal around, but it stays where it is."
+    },
+    {
+      "id": "ab32-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Cayley's theorem say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every group with $`n`$ members is a clock"
+        },
+        {
+          "id": "B",
+          "text": "Every group with $`n`$ members has a member with the order $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Every group with $`n`$ members is a subgroup of $`S_n`$"
+        },
+        {
+          "id": "D",
+          "text": "Every subgroup of $`S_n`$ has $`n`$ members"
+        }
+      ],
+      "answer": "C",
+      "category": "AB32: Groups that do something",
+      "explanation": "Let the group act on its own members."
+    },
+    {
+      "id": "ab32-q4",
+      "type": "multiple-choice",
+      "prompt": "$`g`$ sends $`x`$ to $`xg`$. Why isn't that an action if the order matters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It isn't a permutation"
+        },
+        {
+          "id": "B",
+          "text": "$`e`$ moves something"
+        },
+        {
+          "id": "C",
+          "text": "Two members would go to the same place"
+        },
+        {
+          "id": "D",
+          "text": "It turns the order of products around"
+        }
+      ],
+      "answer": "D",
+      "category": "AB32: Groups that do something",
+      "explanation": "First $`b`$, then $`a`$ gives $`xba`$, and not $`xab`$."
+    },
+    {
+      "id": "ab33-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the orbit of a thing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All moves that leave it in place"
+        },
+        {
+          "id": "B",
+          "text": "All places where the group can bring it"
+        },
+        {
+          "id": "C",
+          "text": "The way that one move sends it along"
+        },
+        {
+          "id": "D",
+          "text": "The number of moves until it's home"
+        }
+      ],
+      "answer": "B",
+      "category": "AB33: Where can it go?",
+      "explanation": "Follow every move, until nothing new comes up."
+    },
+    {
+      "id": "ab33-q2",
+      "type": "multiple-choice",
+      "prompt": "Two orbits share one thing. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're the same orbit"
+        },
+        {
+          "id": "B",
+          "text": "One of them is larger"
+        },
+        {
+          "id": "C",
+          "text": "That thing never moves"
+        },
+        {
+          "id": "D",
+          "text": "The group is commutative"
+        }
+      ],
+      "answer": "A",
+      "category": "AB33: Where can it go?",
+      "explanation": "Through the shared thing, you can go from one to the other."
+    },
+    {
+      "id": "ab33-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you call an action with only one orbit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Commutative"
+        },
+        {
+          "id": "B",
+          "text": "Cyclic"
+        },
+        {
+          "id": "C",
+          "text": "Normal"
+        },
+        {
+          "id": "D",
+          "text": "Transitive"
+        }
+      ],
+      "answer": "D",
+      "category": "AB33: Where can it go?",
+      "explanation": "Everything can go everywhere."
+    },
+    {
+      "id": "ab33-q4",
+      "type": "multiple-choice",
+      "prompt": "Into how many orbits do the 48 stickers of Rubik's cube that can move fall?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "A",
+      "category": "AB33: Where can it go?",
+      "explanation": "The ones at the corners, and the ones at the edges."
+    },
+    {
+      "id": "ab34-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the stabilizer of a thing $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All things that $`x`$ can reach"
+        },
+        {
+          "id": "B",
+          "text": "All things that never move"
+        },
+        {
+          "id": "C",
+          "text": "The one move that brings $`x`$ home"
+        },
+        {
+          "id": "D",
+          "text": "All moves that leave $`x`$ where it is"
+        }
+      ],
+      "answer": "D",
+      "category": "AB34: What stays?",
+      "explanation": "It's a subgroup: two moves that keep $`x`$ keep it together, too."
+    },
+    {
+      "id": "ab34-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you get the size of a group from one of its orbits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Size of the orbit plus size of a stabilizer"
+        },
+        {
+          "id": "B",
+          "text": "The factorial of the size of the orbit"
+        },
+        {
+          "id": "C",
+          "text": "Size of the orbit times the number of orbits"
+        },
+        {
+          "id": "D",
+          "text": "Size of the orbit times size of a stabilizer"
+        }
+      ],
+      "answer": "D",
+      "category": "AB34: What stays?",
+      "explanation": "Each place in the orbit has its own coset of the stabilizer."
+    },
+    {
+      "id": "ab34-q3",
+      "type": "multiple-choice",
+      "prompt": "An edge of a cube can go to 12 places. How many of the 24 turns keep it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "B",
+      "category": "AB34: What stays?",
+      "explanation": "$`12 \\cdot 2 = 24`$"
+    },
+    {
+      "id": "ab34-q4",
+      "type": "multiple-choice",
+      "prompt": "A group acts on itself with $`gxg^{-1}`$. What's the stabilizer of $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The class of $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "The powers of $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Only $`e`$"
+        },
+        {
+          "id": "D",
+          "text": "Everything that commutes with $`x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB34: What stays?",
+      "explanation": "$`gxg^{-1} = x`$ is the same as $`gx = xg`$."
+    },
+    {
+      "id": "ab35-q1",
+      "type": "multiple-choice",
+      "prompt": "How many turns bring a cube back into its own space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6"
+        },
+        {
+          "id": "B",
+          "text": "24"
+        },
+        {
+          "id": "C",
+          "text": "12"
+        },
+        {
+          "id": "D",
+          "text": "48"
+        }
+      ],
+      "answer": "B",
+      "category": "AB35: How to hold a cube",
+      "explanation": "6 faces can be on top, and each one can be turned in 4 ways."
+    },
+    {
+      "id": "ab35-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do the cube and the octahedron have the same group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have the same number of faces"
+        },
+        {
+          "id": "B",
+          "text": "Both are made of triangles"
+        },
+        {
+          "id": "C",
+          "text": "All regular solids have the same group"
+        },
+        {
+          "id": "D",
+          "text": "Dots in the middles of the cube's faces make an octahedron"
+        }
+      ],
+      "answer": "D",
+      "category": "AB35: How to hold a cube",
+      "explanation": "Whatever turns one, turns the other."
+    },
+    {
+      "id": "ab35-q3",
+      "type": "multiple-choice",
+      "prompt": "Which four things show that the turns of a cube are $`S_4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The faces around the side"
+        },
+        {
+          "id": "B",
+          "text": "The corners at the top"
+        },
+        {
+          "id": "C",
+          "text": "The long diagonals"
+        },
+        {
+          "id": "D",
+          "text": "The edges at the bottom"
+        }
+      ],
+      "answer": "C",
+      "category": "AB35: How to hold a cube",
+      "explanation": "The turns put them in every possible order."
+    },
+    {
+      "id": "ab35-q4",
+      "type": "multiple-choice",
+      "prompt": "How many dice are there with the numbers 1 to 6, if any order is allowed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6!}{24} = 30`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6! = 720`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6!}{6} = 120`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6 \\cdot 4 = 24`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB35: How to hold a cube",
+      "explanation": "Each die shows up in 24 positions."
+    },
+    {
+      "id": "ab36-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Burnside's lemma average?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many patterns each orbit has"
+        },
+        {
+          "id": "B",
+          "text": "How many moves keep a pattern"
+        },
+        {
+          "id": "C",
+          "text": "How many loops each move has"
+        },
+        {
+          "id": "D",
+          "text": "How many patterns each move keeps"
+        }
+      ],
+      "answer": "D",
+      "category": "AB36: Take the average",
+      "explanation": "The average over all moves is the number of orbits."
+    },
+    {
+      "id": "ab36-q2",
+      "type": "multiple-choice",
+      "prompt": "How many colorings with $`k`$ colors does a move with $`c`$ loops keep?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`c^k`$"
+        },
+        {
+          "id": "B",
+          "text": "$`k \\cdot c`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{k!}{c!}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`k^c`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB36: Take the average",
+      "explanation": "Each loop has a single color, and it can choose which."
+    },
+    {
+      "id": "ab36-q3",
+      "type": "multiple-choice",
+      "prompt": "Why don't you just divide the 16 colorings of a square by its 4 turns?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "16 isn't a multiple of 4"
+        },
+        {
+          "id": "B",
+          "text": "The flips are missing"
+        },
+        {
+          "id": "C",
+          "text": "A square has 8 moves"
+        },
+        {
+          "id": "D",
+          "text": "Some patterns look the same after a turn"
+        }
+      ],
+      "answer": "D",
+      "category": "AB36: Take the average",
+      "explanation": "So their orbits are smaller than 4."
+    },
+    {
+      "id": "ab36-q4",
+      "type": "multiple-choice",
+      "prompt": "A flip over a diagonal of a square has how many loops on the 4 corners?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "2"
+        },
+        {
+          "id": "C",
+          "text": "3"
+        },
+        {
+          "id": "D",
+          "text": "4"
+        }
+      ],
+      "answer": "C",
+      "category": "AB36: Take the average",
+      "explanation": "Two corners stay, and the other two swap."
+    },
+    {
+      "id": "ab37-q1",
+      "type": "multiple-choice",
+      "prompt": "A necklace with 6 beads is turned by 2. What are the loops?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 loops of 2"
+        },
+        {
+          "id": "B",
+          "text": "1 loop of 6"
+        },
+        {
+          "id": "C",
+          "text": "2 loops of 3"
+        },
+        {
+          "id": "D",
+          "text": "6 loops of 1"
+        }
+      ],
+      "answer": "C",
+      "category": "AB37: Necklaces",
+      "explanation": "2 and 6 share the factor 2."
+    },
+    {
+      "id": "ab37-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the difference between a necklace and a bracelet here?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A bracelet has fewer beads"
+        },
+        {
+          "id": "B",
+          "text": "You may flip a bracelet, too"
+        },
+        {
+          "id": "C",
+          "text": "A bracelet has only two colors"
+        },
+        {
+          "id": "D",
+          "text": "You may turn only the bracelet"
+        }
+      ],
+      "answer": "B",
+      "category": "AB37: Necklaces",
+      "explanation": "So its group is $`D_n`$ and not only the turns."
+    },
+    {
+      "id": "ab37-q3",
+      "type": "multiple-choice",
+      "prompt": "Why is $`k^p - k`$ a multiple of $`p`$ for a prime $`p`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Necklaces with more than one color look different after each turn"
+        },
+        {
+          "id": "B",
+          "text": "Every necklace has a mirror image"
+        },
+        {
+          "id": "C",
+          "text": "$`p`$ beads can't have the same color"
+        },
+        {
+          "id": "D",
+          "text": "$`k`$ is a multiple of $`p`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB37: Necklaces",
+      "explanation": "They come in groups of $`p`$. That's Fermat's little theorem."
+    },
+    {
+      "id": "ab37-q4",
+      "type": "multiple-choice",
+      "prompt": "Where does $`\\varphi(d)`$ come from in the formula for necklaces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That many beads have the same color"
+        },
+        {
+          "id": "B",
+          "text": "That many turns have the order $`d`$"
+        },
+        {
+          "id": "C",
+          "text": "That many flips have $`d`$ loops"
+        },
+        {
+          "id": "D",
+          "text": "That many colors are left"
+        }
+      ],
+      "answer": "B",
+      "category": "AB37: Necklaces",
+      "explanation": "They're the generators of a clock with $`d`$ numbers."
+    },
+    {
+      "id": "ab38-q1",
+      "type": "multiple-choice",
+      "prompt": "A cube turns by a third around a corner. How many loops do its faces have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "A",
+      "category": "AB38: Paint the cube",
+      "explanation": "Three faces around each of the two corners."
+    },
+    {
+      "id": "ab38-q2",
+      "type": "multiple-choice",
+      "prompt": "How many ways are there to paint the faces of a cube with up to 2 colors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12"
+        },
+        {
+          "id": "B",
+          "text": "23"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "64"
+        }
+      ],
+      "answer": "C",
+      "category": "AB38: Paint the cube",
+      "explanation": "$`\\frac{64 + 48 + 96 + 32}{24} = 10`$"
+    },
+    {
+      "id": "ab38-q3",
+      "type": "multiple-choice",
+      "prompt": "Painting the corners of a cube is the same as what?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Painting the edges of a cube"
+        },
+        {
+          "id": "B",
+          "text": "Painting the faces of a tetrahedron"
+        },
+        {
+          "id": "C",
+          "text": "Painting the faces of an octahedron"
+        },
+        {
+          "id": "D",
+          "text": "Painting the corners of an octahedron"
+        }
+      ],
+      "answer": "C",
+      "category": "AB38: Paint the cube",
+      "explanation": "Its 8 faces lie where the cube has its 8 corners."
+    },
+    {
+      "id": "ab38-q4",
+      "type": "multiple-choice",
+      "prompt": "When can you simply divide by the size of the group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When no move but $`e`$ keeps a pattern"
+        },
+        {
+          "id": "B",
+          "text": "When the group is commutative"
+        },
+        {
+          "id": "C",
+          "text": "When there are only two colors"
+        },
+        {
+          "id": "D",
+          "text": "When every pattern has a mirror image"
+        }
+      ],
+      "answer": "A",
+      "category": "AB38: Paint the cube",
+      "explanation": "Then all orbits have full size, for example if all colors are different."
+    },
+    {
+      "id": "ab39-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`x_2^2`$ mean for a move in a cycle index?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's done twice"
+        },
+        {
+          "id": "B",
+          "text": "It has the order 4"
+        },
+        {
+          "id": "C",
+          "text": "Two things stay"
+        },
+        {
+          "id": "D",
+          "text": "It has two loops of 2"
+        }
+      ],
+      "answer": "D",
+      "category": "AB39: Every color counted",
+      "explanation": "The small number is the length, and the exponent counts the loops."
+    },
+    {
+      "id": "ab39-q2",
+      "type": "multiple-choice",
+      "prompt": "You use two colors $`b`$ and $`w`$. What do you put in for $`x_3`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(b + w)^3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`b^3 + w^3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3b + 3w`$"
+        },
+        {
+          "id": "D",
+          "text": "$`bw`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB39: Every color counted",
+      "explanation": "A loop of 3 is all black or all white."
+    },
+    {
+      "id": "ab39-q3",
+      "type": "multiple-choice",
+      "prompt": "A move has only loops of 2. How many of its patterns have exactly 3 black things?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "One"
+        },
+        {
+          "id": "C",
+          "text": "Three"
+        },
+        {
+          "id": "D",
+          "text": "Eight"
+        }
+      ],
+      "answer": "A",
+      "category": "AB39: Every color counted",
+      "explanation": "Each loop adds 0 or 2 black things."
+    },
+    {
+      "id": "ab39-q4",
+      "type": "multiple-choice",
+      "prompt": "How many molecules do you get if you swap 2 of the 6 hydrogen atoms of benzene for chlorine?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "B",
+      "category": "AB39: Every color counted",
+      "explanation": "The two are neighbors, or one or two atoms are between them."
+    },
+    {
+      "id": "ab40-q1",
+      "type": "multiple-choice",
+      "prompt": "A clock $`Z_p`$ acts, with a prime $`p`$. How large can an orbit be?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Any number up to $`p`$"
+        },
+        {
+          "id": "B",
+          "text": "Only $`p`$"
+        },
+        {
+          "id": "C",
+          "text": "Any divisor of $`p - 1`$"
+        },
+        {
+          "id": "D",
+          "text": "1 or $`p`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB40: A count that proves things",
+      "explanation": "The size of an orbit divides the size of the group."
+    },
+    {
+      "id": "ab40-q2",
+      "type": "multiple-choice",
+      "prompt": "$`Z_5`$ acts on 23 things. How many of them can stay in place?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "B",
+      "category": "AB40: A count that proves things",
+      "explanation": "The number has to leave the rest 3, divided by 5."
+    },
+    {
+      "id": "ab40-q3",
+      "type": "multiple-choice",
+      "prompt": "In the proof of Cauchy's theorem, which rows stay when you turn them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ones that start with $`e`$"
+        },
+        {
+          "id": "B",
+          "text": "The ones with the same member everywhere"
+        },
+        {
+          "id": "C",
+          "text": "The ones with only different members"
+        },
+        {
+          "id": "D",
+          "text": "The ones that are the same backwards"
+        }
+      ],
+      "answer": "B",
+      "category": "AB40: A count that proves things",
+      "explanation": "For them, $`a^p = e`$."
+    },
+    {
+      "id": "ab40-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is there another row that stays, besides the one with only $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of such rows is a multiple of $`p`$"
+        },
+        {
+          "id": "B",
+          "text": "The group is commutative"
+        },
+        {
+          "id": "C",
+          "text": "Every member has the order $`p`$"
+        },
+        {
+          "id": "D",
+          "text": "There are more rows than members"
+        }
+      ],
+      "answer": "A",
+      "category": "AB40: A count that proves things",
+      "explanation": "It isn't 0, so it's at least $`p`$."
+    },
+    {
+      "id": "ab41-q1",
+      "type": "multiple-choice",
+      "prompt": "How many kinds of ribbons are there, sorted by their symmetries?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "16"
+        },
+        {
+          "id": "C",
+          "text": "7"
+        },
+        {
+          "id": "D",
+          "text": "17"
+        }
+      ],
+      "answer": "C",
+      "category": "AB41: Patterns on a ribbon",
+      "explanation": "Two moves in a row have to be a move, too, so not every mix is possible."
+    },
+    {
+      "id": "ab41-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a glide?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A slide by a whole step"
+        },
+        {
+          "id": "B",
+          "text": "A slide by half a step and a flip over the middle line"
+        },
+        {
+          "id": "C",
+          "text": "A half turn and a slide"
+        },
+        {
+          "id": "D",
+          "text": "Two mirrors after each other"
+        }
+      ],
+      "answer": "B",
+      "category": "AB41: Patterns on a ribbon",
+      "explanation": "Your footprints in the snow do that."
+    },
+    {
+      "id": "ab41-q3",
+      "type": "multiple-choice",
+      "prompt": "A ribbon has a mirror across and a mirror along its line. What does it have, too?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Quarter turns"
+        },
+        {
+          "id": "B",
+          "text": "Half turns"
+        },
+        {
+          "id": "C",
+          "text": "Only slides"
+        },
+        {
+          "id": "D",
+          "text": "No glide"
+        }
+      ],
+      "answer": "B",
+      "category": "AB41: Patterns on a ribbon",
+      "explanation": "The two mirrors after each other are a half turn."
+    },
+    {
+      "id": "ab41-q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these ribbons has half turns, but no mirrors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\text{A A A A A A}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\text{E E E E E E}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\text{S S S S S S}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\text{F F F F F F}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB41: Patterns on a ribbon",
+      "explanation": "Turn an S upside down, and it's still an S."
+    },
+    {
+      "id": "ab42-q1",
+      "type": "multiple-choice",
+      "prompt": "Which turn can't a pattern have if it repeats in two directions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "60°"
+        },
+        {
+          "id": "B",
+          "text": "90°"
+        },
+        {
+          "id": "C",
+          "text": "120°"
+        },
+        {
+          "id": "D",
+          "text": "72°"
+        }
+      ],
+      "answer": "D",
+      "category": "AB42: Wallpaper",
+      "explanation": "Two centers of such turns would make two others that are closer together."
+    },
+    {
+      "id": "ab42-q2",
+      "type": "multiple-choice",
+      "prompt": "How many groups of wallpaper are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "17"
+        },
+        {
+          "id": "D",
+          "text": "230"
+        }
+      ],
+      "answer": "C",
+      "category": "AB42: Wallpaper",
+      "explanation": "230 is the number for crystals in space."
+    },
+    {
+      "id": "ab42-q3",
+      "type": "multiple-choice",
+      "prompt": "What's special about a quasicrystal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's in order, but it never repeats"
+        },
+        {
+          "id": "B",
+          "text": "It has no order at all"
+        },
+        {
+          "id": "C",
+          "text": "It repeats in only one direction"
+        },
+        {
+          "id": "D",
+          "text": "It has turns by 90° and by 60°"
+        }
+      ],
+      "answer": "A",
+      "category": "AB42: Wallpaper",
+      "explanation": "So it can have turns that no crystal has."
+    },
+    {
+      "id": "ab42-q4",
+      "type": "multiple-choice",
+      "prompt": "In the proof, why do you take two centers that are as close as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Then the angle is smaller"
+        },
+        {
+          "id": "B",
+          "text": "Then a closer pair can't exist"
+        },
+        {
+          "id": "C",
+          "text": "Then there's a mirror between them"
+        },
+        {
+          "id": "D",
+          "text": "Then they're the same point"
+        }
+      ],
+      "answer": "B",
+      "category": "AB42: Wallpaper",
+      "explanation": "The turns make a closer pair, and that's the contradiction."
+    },
+    {
+      "id": "ab43-q1",
+      "type": "multiple-choice",
+      "prompt": "What does solving a puzzle mean in the language of groups?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Finding the size of the group"
+        },
+        {
+          "id": "B",
+          "text": "Finding a member with the order 2"
+        },
+        {
+          "id": "C",
+          "text": "Sorting the members by their orders"
+        },
+        {
+          "id": "D",
+          "text": "Writing a member as a product of the moves"
+        }
+      ],
+      "answer": "D",
+      "category": "AB43: A puzzle is a group",
+      "explanation": "To know that a product exists is easy. To find a short one is hard."
+    },
+    {
+      "id": "ab43-q2",
+      "type": "multiple-choice",
+      "prompt": "What's God's number of a puzzle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of its positions"
+        },
+        {
+          "id": "B",
+          "text": "The number of different moves"
+        },
+        {
+          "id": "C",
+          "text": "The number of moves that's always enough"
+        },
+        {
+          "id": "D",
+          "text": "The number of ways to solve it"
+        }
+      ],
+      "answer": "C",
+      "category": "AB43: A puzzle is a group",
+      "explanation": "And at least one position needs that many."
+    },
+    {
+      "id": "ab43-q3",
+      "type": "multiple-choice",
+      "prompt": "What's God's number of Rubik's cube, if a half turn counts as one move?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "17"
+        },
+        {
+          "id": "B",
+          "text": "26"
+        },
+        {
+          "id": "C",
+          "text": "52"
+        },
+        {
+          "id": "D",
+          "text": "20"
+        }
+      ],
+      "answer": "D",
+      "category": "AB43: A puzzle is a group",
+      "explanation": "It was proved in 2010."
+    },
+    {
+      "id": "ab43-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does counting rows of moves only give a bound?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Different rows can lead to the same position"
+        },
+        {
+          "id": "B",
+          "text": "Some rows are too long"
+        },
+        {
+          "id": "C",
+          "text": "Some positions can't be reached"
+        },
+        {
+          "id": "D",
+          "text": "A row can be read in two directions"
+        }
+      ],
+      "answer": "A",
+      "category": "AB43: A puzzle is a group",
+      "explanation": "So there are at most as many positions as rows."
+    },
+    {
+      "id": "ab44-q1",
+      "type": "multiple-choice",
+      "prompt": "In which order do you read the turns R U?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First R, then U"
+        },
+        {
+          "id": "B",
+          "text": "First U, then R"
+        },
+        {
+          "id": "C",
+          "text": "Both at the same time"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't matter"
+        }
+      ],
+      "answer": "A",
+      "category": "AB44: Turn a face",
+      "explanation": "Series of turns are read from left to right."
+    },
+    {
+      "id": "ab44-q2",
+      "type": "multiple-choice",
+      "prompt": "How many corners and edges does Rubik's cube have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "12 corners and 8 edges"
+        },
+        {
+          "id": "B",
+          "text": "8 corners and 6 edges"
+        },
+        {
+          "id": "C",
+          "text": "6 corners and 12 edges"
+        },
+        {
+          "id": "D",
+          "text": "8 corners and 12 edges"
+        }
+      ],
+      "answer": "D",
+      "category": "AB44: Turn a face",
+      "explanation": "With the 6 middles, that's 26 small cubes."
+    },
+    {
+      "id": "ab44-q3",
+      "type": "multiple-choice",
+      "prompt": "How often do you have to do R U until the cube is solved again?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "105 times"
+        },
+        {
+          "id": "B",
+          "text": "4 times"
+        },
+        {
+          "id": "C",
+          "text": "6 times"
+        },
+        {
+          "id": "D",
+          "text": "1260 times"
+        }
+      ],
+      "answer": "A",
+      "category": "AB44: Turn a face",
+      "explanation": "The least common multiple of 7, 15 and 3."
+    },
+    {
+      "id": "ab44-q4",
+      "type": "multiple-choice",
+      "prompt": "A loop of 5 corners comes back twisted. After how many rounds is it home?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "8"
+        },
+        {
+          "id": "C",
+          "text": "15"
+        },
+        {
+          "id": "D",
+          "text": "10"
+        }
+      ],
+      "answer": "C",
+      "category": "AB44: Turn a face",
+      "explanation": "Three times 5, because the twist needs three rounds to go away."
+    },
+    {
+      "id": "ab45-q1",
+      "type": "multiple-choice",
+      "prompt": "Someone flipped a single edge by hand. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes one move more"
+        },
+        {
+          "id": "B",
+          "text": "It can only be solved with half turns"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, that happens all the time"
+        },
+        {
+          "id": "D",
+          "text": "The cube can't be solved any more"
+        }
+      ],
+      "answer": "D",
+      "category": "AB45: Forty-three quintillion",
+      "explanation": "Each turn flips no edge or four edges."
+    },
+    {
+      "id": "ab45-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is one turn of a face an even permutation of the pieces?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It moves 8 pieces, and 8 is even"
+        },
+        {
+          "id": "B",
+          "text": "It has the order 4"
+        },
+        {
+          "id": "C",
+          "text": "It's two loops of 4, and each one is odd"
+        },
+        {
+          "id": "D",
+          "text": "It can be undone"
+        }
+      ],
+      "answer": "C",
+      "category": "AB45: Forty-three quintillion",
+      "explanation": "Odd and odd make even."
+    },
+    {
+      "id": "ab45-q3",
+      "type": "multiple-choice",
+      "prompt": "What part of all ways to put a cube together can be solved?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of 12"
+        },
+        {
+          "id": "B",
+          "text": "One of 2"
+        },
+        {
+          "id": "C",
+          "text": "One of 6"
+        },
+        {
+          "id": "D",
+          "text": "All of them"
+        }
+      ],
+      "answer": "A",
+      "category": "AB45: Forty-three quintillion",
+      "explanation": "The laws leave a half, a third and a half."
+    },
+    {
+      "id": "ab45-q4",
+      "type": "multiple-choice",
+      "prompt": "What do the twists of all corners add up to, in thirds of a turn?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always 0"
+        },
+        {
+          "id": "B",
+          "text": "An even number"
+        },
+        {
+          "id": "C",
+          "text": "A multiple of 3"
+        },
+        {
+          "id": "D",
+          "text": "At most 8"
+        }
+      ],
+      "answer": "C",
+      "category": "AB45: Forty-three quintillion",
+      "explanation": "So a single twisted corner is impossible."
+    },
+    {
+      "id": "ab46-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the commutator of $`a`$ and $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`aba`$"
+        },
+        {
+          "id": "B",
+          "text": "$`aba^{-1}b^{-1}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`ab(ab)^{-1}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a^{-1}b`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB46: There and back",
+      "explanation": "Do both, then undo both in the same order."
+    },
+    {
+      "id": "ab46-q2",
+      "type": "multiple-choice",
+      "prompt": "When is a commutator $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When $`a`$ and $`b`$ have the same order"
+        },
+        {
+          "id": "B",
+          "text": "When $`a`$ undoes $`b`$, and only then"
+        },
+        {
+          "id": "C",
+          "text": "Never"
+        },
+        {
+          "id": "D",
+          "text": "When $`a`$ and $`b`$ commute"
+        }
+      ],
+      "answer": "D",
+      "category": "AB46: There and back",
+      "explanation": "Then $`ab = ba`$, and everything cancels."
+    },
+    {
+      "id": "ab46-q3",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ and $`b`$ both move only one common thing. What's their commutator?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A swap"
+        },
+        {
+          "id": "B",
+          "text": "A loop of 3"
+        },
+        {
+          "id": "C",
+          "text": "A loop that moves everything"
+        },
+        {
+          "id": "D",
+          "text": "$`e`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB46: There and back",
+      "explanation": "That's how you move just three pieces of the cube."
+    },
+    {
+      "id": "ab46-q4",
+      "type": "multiple-choice",
+      "prompt": "Your series moves three corners, but the wrong ones. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some turns before it, and their undoing after it"
+        },
+        {
+          "id": "B",
+          "text": "Doing the series three times"
+        },
+        {
+          "id": "C",
+          "text": "Doing the series backwards"
+        },
+        {
+          "id": "D",
+          "text": "Turning a middle layer"
+        }
+      ],
+      "answer": "A",
+      "category": "AB46: There and back",
+      "explanation": "That's a conjugate."
+    },
+    {
+      "id": "ab47-q1",
+      "type": "multiple-choice",
+      "prompt": "What's behind solving a cube layer by layer?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A list of all positions"
+        },
+        {
+          "id": "B",
+          "text": "The center of the group"
+        },
+        {
+          "id": "C",
+          "text": "A chain of subgroups"
+        },
+        {
+          "id": "D",
+          "text": "A map onto a clock"
+        }
+      ],
+      "answer": "C",
+      "category": "AB47: Solve it step by step",
+      "explanation": "With each step, you only use series that keep what's solved."
+    },
+    {
+      "id": "ab47-q2",
+      "type": "multiple-choice",
+      "prompt": "A chain has steps with 24, 21 and 18 cosets. How many positions are there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`24 + 21 + 18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24 \\cdot 3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`24 \\cdot 21 \\cdot 18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24^3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB47: Solve it step by step",
+      "explanation": "But you only have to know as many series as the sum says."
+    },
+    {
+      "id": "ab47-q3",
+      "type": "multiple-choice",
+      "prompt": "How does a program count the positions of a puzzle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It lists all of them"
+        },
+        {
+          "id": "B",
+          "text": "It tries random moves for a while"
+        },
+        {
+          "id": "C",
+          "text": "It multiplies how many places are left for one thing after another"
+        },
+        {
+          "id": "D",
+          "text": "It adds up the orders of all moves"
+        }
+      ],
+      "answer": "C",
+      "category": "AB47: Solve it step by step",
+      "explanation": "Each thing that's fixed leaves a smaller stabilizer."
+    },
+    {
+      "id": "ab47-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the price of solving a cube with a chain of subgroups?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some positions can't be solved"
+        },
+        {
+          "id": "B",
+          "text": "The way is usually not the shortest one"
+        },
+        {
+          "id": "C",
+          "text": "You have to know all positions"
+        },
+        {
+          "id": "D",
+          "text": "It only works for small puzzles"
+        }
+      ],
+      "answer": "B",
+      "category": "AB47: Solve it step by step",
+      "explanation": "Every step makes a detour through its subgroup."
     }
   ]
 }

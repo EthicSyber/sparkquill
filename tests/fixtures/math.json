@@ -13570,6 +13570,567 @@
       }
     },
     {
+      "line": "orbits({(1, 2, 3), (5, 6)})",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(\\left\\{\\left(1, 2, 3\\right), \\left(5, 6\\right)\\right\\}\\right)",
+        "text": "[[1, 2, 3], [4], [5, 6]]",
+        "tex": "\\left[\\left[1, 2, 3\\right], \\left[4\\right], \\left[5, 6\\right]\\right]",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "There are 3 orbits. 4 never moves."
+      }
+    },
+    {
+      "line": "groupsize({(1, 2, 3, 4, 5), (1, 2)})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{\\left(1, 2, 3, 4, 5\\right), \\left(1, 2\\right)\\right\\}\\right)",
+        "text": "120",
+        "tex": "120",
+        "steps": [
+          {
+            "say": "1 can go to 5 places."
+          },
+          {
+            "say": "While 1 stays, 2 can still go to 4 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "4",
+              "3"
+            ],
+            [
+              "3",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stabilizer(D_6, 1)",
+      "result": {
+        "typed": "\\operatorname{stabilizer}\\left(D_{6}, 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The group has 12 members."
+          },
+          {
+            "say": "1 can go to 6 places: 1, 2, 3, 4, 5 and 6"
+          },
+          {
+            "say": "For each of these places, there are equally many moves. So 12/6 = 2 of them leave 1 where it is."
+          }
+        ],
+        "note": "6 * 2 = 12"
+      }
+    },
+    {
+      "line": "solid(6)",
+      "result": {
+        "typed": "\\operatorname{solid}\\left(6\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "This is the cube. Each of its 6 faces can lie at the bottom."
+          },
+          {
+            "say": "Then there are 4 ways to turn it on that face: 6 * 4"
+          }
+        ],
+        "table": {
+          "head": [
+            "Axis through",
+            "Turned by",
+            "How many"
+          ],
+          "rows": [
+            [
+              "none",
+              "0°",
+              "1"
+            ],
+            [
+              "the middles of two faces",
+              "90°, 270°",
+              "6"
+            ],
+            [
+              "the middles of two faces",
+              "180°",
+              "3"
+            ],
+            [
+              "two corners",
+              "120°, 240°",
+              "8"
+            ],
+            [
+              "the middles of two edges",
+              "180°",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "patterns(D_4, 3)",
+      "result": {
+        "typed": "\\operatorname{patterns}\\left(D_{4}, 3\\right)",
+        "text": "21",
+        "tex": "21",
+        "steps": [
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 8 moves keep: 168"
+          },
+          {
+            "say": "The number of different patterns is the average: 168/8 = 21"
+          }
+        ],
+        "note": "Without the group, there are 81 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1",
+              "1",
+              "81",
+              "81"
+            ],
+            [
+              "2 + 1 + 1",
+              "2",
+              "27",
+              "54"
+            ],
+            [
+              "2 + 2",
+              "3",
+              "9",
+              "27"
+            ],
+            [
+              "4",
+              "2",
+              "3",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inventory(D_6, [3, 3])",
+      "result": {
+        "typed": "\\operatorname{inventory}\\left(D_{6}, \\left[3, 3\\right]\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "The colors are used 3 and 3 times. Each loop gets one color, so count how the loops can be shared out."
+          },
+          {
+            "say": "All 12 moves together keep 36 patterns, and 36/12 = 3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "20"
+            ],
+            [
+              "2 + 2 + 1 + 1",
+              "3",
+              "4"
+            ],
+            [
+              "2 + 2 + 2",
+              "4",
+              "0"
+            ],
+            [
+              "3 + 3",
+              "2",
+              "2"
+            ],
+            [
+              "6",
+              "2",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cycleindex(D_4)",
+      "result": {
+        "typed": "\\operatorname{cycleindex}\\left(D_{4}\\right)",
+        "text": "(x_1^4 + 2x_1^2*x_2 + 3x_2^2 + 2x_4)/8",
+        "tex": "\\frac{x_{1}^{4} + 2x_{1}^{2}x_{2} + 3x_{2}^{2} + 2x_{4}}{8}",
+        "steps": [
+          {
+            "say": "Write x_1 for each thing that stays, x_2 for each loop of 2, and so on. Multiply them for each move, and take the average."
+          }
+        ],
+        "note": "Put in the number of colors for every x, and you get the number of patterns."
+      }
+    },
+    {
+      "line": "necklaces(6, 2)",
+      "result": {
+        "typed": "\\operatorname{necklaces}\\left(6, 2\\right)",
+        "text": "14",
+        "tex": "14",
+        "steps": [
+          {
+            "say": "There are 6 turns. A turn cuts the beads into equal loops, and each loop needs one color."
+          },
+          {
+            "say": "All turns together keep 84 patterns. Divide by 6."
+          }
+        ],
+        "note": "Flipping isn't allowed here. If it is, use bracelets.",
+        "table": {
+          "head": [
+            "Loops",
+            "Turns",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "6 loops of 1",
+              "1",
+              "64"
+            ],
+            [
+              "3 loops of 2",
+              "1",
+              "8"
+            ],
+            [
+              "2 loops of 3",
+              "2",
+              "4"
+            ],
+            [
+              "1 loop of 6",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bracelets(6, 2)",
+      "result": {
+        "typed": "\\operatorname{bracelets}\\left(6, 2\\right)",
+        "text": "13",
+        "tex": "13",
+        "steps": [
+          {
+            "say": "There are 6 turns and 6 flips. Each loop of a move needs one color."
+          },
+          {
+            "say": "All of them together keep 156 patterns. Divide by 12."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "6 loops of 1",
+              "1",
+              "64"
+            ],
+            [
+              "3 loops of 2",
+              "1",
+              "8"
+            ],
+            [
+              "2 loops of 3",
+              "2",
+              "4"
+            ],
+            [
+              "1 loop of 6",
+              "2",
+              "2"
+            ],
+            [
+              "flip, two beads stay: 4 loops",
+              "3",
+              "16"
+            ],
+            [
+              "flip, no bead stays: 3 loops",
+              "3",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "paint(6, 3)",
+      "result": {
+        "typed": "\\operatorname{paint}\\left(6, 3\\right)",
+        "text": "57",
+        "tex": "57",
+        "steps": [
+          {
+            "say": "The cube has 24 turns."
+          },
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 24 moves keep: 1368"
+          },
+          {
+            "say": "The number of different patterns is the average: 1368/24 = 57"
+          }
+        ],
+        "note": "Without the group, there are 729 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "729",
+              "729"
+            ],
+            [
+              "4 + 1 + 1",
+              "6",
+              "27",
+              "162"
+            ],
+            [
+              "2 + 2 + 1 + 1",
+              "3",
+              "81",
+              "243"
+            ],
+            [
+              "3 + 3",
+              "8",
+              "9",
+              "72"
+            ],
+            [
+              "2 + 2 + 2",
+              "6",
+              "27",
+              "162"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "commutator((1, 2, 3), (3, 4, 5))",
+      "result": {
+        "typed": "\\operatorname{commutator}\\left(\\left(1, 2, 3\\right), \\left(3, 4, 5\\right)\\right)",
+        "text": "(1 4 3)",
+        "tex": "\\text{(1 4 3)}",
+        "steps": [
+          {
+            "say": "a b a^-1 b^-1, the right one first, with a = (1 2 3) and b = (3 4 5)."
+          },
+          {
+            "say": "Both of them move 3."
+          }
+        ],
+        "note": "It moves only 3 of 5 things."
+      }
+    },
+    {
+      "line": "farthest({(1, 2), (1, 2, 3, 4)})",
+      "result": {
+        "typed": "\\operatorname{farthest}\\left(\\left\\{\\left(1, 2\\right), \\left(1, 2, 3, 4\\right)\\right\\}\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Start with the solved puzzle, and try every move and every way back. Then do the same with everything new, again and again."
+          }
+        ],
+        "note": "There are 24 positions. One of them needs 6 moves, and none needs more.",
+        "table": {
+          "head": [
+            "Moves",
+            "Positions"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "5"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "4",
+              "5"
+            ],
+            [
+              "5",
+              "3"
+            ],
+            [
+              "6",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fewestmoves({(1, 2), (1, 2, 3, 4)}, (1, 3))",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(\\left\\{\\left(1, 2\\right), \\left(1, 2, 3, 4\\right)\\right\\}, \\left(1, 3\\right)\\right)",
+        "text": "a b b a b'",
+        "tex": "\\text{a b b a b'}",
+        "steps": [
+          {
+            "say": "a = (1 2)"
+          },
+          {
+            "say": "b = (1 2 3 4)"
+          }
+        ],
+        "note": "5 moves, done from left to right. There's no shorter way. The mark ' means the way back."
+      }
+    },
+    {
+      "line": "rubik(R U R' U')",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R U R'U'\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          },
+          {
+            "say": "Everything is home after 6 times, the smallest number that 3 and 6 divide."
+          }
+        ],
+        "note": "It touches 4 corners and 3 edges, and leaves the other 13 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "2 corners",
+              "UBL UBR",
+              "twisted",
+              "6"
+            ],
+            [
+              "2 corners",
+              "UFR DFR",
+              "twisted",
+              "6"
+            ],
+            [
+              "3 edges",
+              "UB FR UR",
+              "straight",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cubelaws(1, 0, 0)",
+      "result": {
+        "typed": "\\operatorname{cubelaws}\\left(1, 0, 0\\right)",
+        "text": "impossible",
+        "tex": "\\text{impossible}",
+        "steps": [
+          {
+            "say": "1 swap of two pieces: odd. But each turn makes two loops of 4, one of corners and one of edges, and that's even."
+          },
+          {
+            "say": "The twists of the corners add up to 0 thirds of a turn: a multiple of 3, so that's fine."
+          },
+          {
+            "say": "0 flipped edges: even, so that's fine."
+          }
+        ],
+        "note": "Someone took this cube apart. Out of 12 cubes that are put together at random, 11 can't be solved."
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -118294,6 +118855,3808 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "orbits({(1, 2, 3), (5, 6)})",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(\\left\\{\\left(1, 2, 3\\right), \\left(5, 6\\right)\\right\\}\\right)",
+        "text": "[[1, 2, 3], [4], [5, 6]]",
+        "tex": "\\left[\\left[1, 2, 3\\right], \\left[4\\right], \\left[5, 6\\right]\\right]",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "There are 3 orbits. 4 never moves."
+      }
+    },
+    {
+      "line": "orbits({R, U})",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(\\left\\{R, U\\right\\}\\right)",
+        "text": "[[1, 3, 6, 8, 9, 11, 14, 16, 19, 22, 24, 30, 32, 38, 40, 43, 46, 48], [2, 4, 5, 7, 23, 31, 47], [10, 12, 13, 15, 21, 39, 45], [17], [18], [20], [25], [26], [27], [28], [29], [33], [34], [35], [36], [37], [41], [42], [44]]",
+        "tex": "\\left[\\left[1, 3, 6, 8, 9, 11, 14, 16, 19, 22, 24, 30, 32, 38, 40, 43, 46, 48\\right], \\left[2, 4, 5, 7, 23, 31, 47\\right], \\left[10, 12, 13, 15, 21, 39, 45\\right], \\left[17\\right], \\left[18\\right], \\left[20\\right], \\left[25\\right], \\left[26\\right], \\left[27\\right], \\left[28\\right], \\left[29\\right], \\left[33\\right], \\left[34\\right], \\left[35\\right], \\left[36\\right], \\left[37\\right], \\left[41\\right], \\left[42\\right], \\left[44\\right]\\right]",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "There are 19 orbits. 17, 18, 20, 25, 26, 27, 28, 29, 33, 34, 35, 36, 37, 41, 42 and 44 never move."
+      }
+    },
+    {
+      "line": "orbits(D_4)",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(D_{4}\\right)",
+        "text": "[[1, 2, 3, 4]]",
+        "tex": "\\begin{bmatrix}1 & 2 & 3 & 4\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "Everything can go everywhere."
+      }
+    },
+    {
+      "line": "orbits({[2, 1, 3], (4, 5)(6, 7)})",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(\\left\\{\\left[2, 1, 3\\right], \\left(4, 5\\right) \\left(6, 7\\right)\\right\\}\\right)",
+        "text": "[[1, 2], [3], [4, 5], [6, 7]]",
+        "tex": "\\left[\\left[1, 2\\right], \\left[3\\right], \\left[4, 5\\right], \\left[6, 7\\right]\\right]",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "There are 4 orbits. 3 never moves."
+      }
+    },
+    {
+      "line": "orbits(Z_1)",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(Z_{1}\\right)",
+        "text": "[[1]]",
+        "tex": "\\begin{bmatrix}1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "Everything can go everywhere."
+      }
+    },
+    {
+      "line": "orbits({e})",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(\\left\\{e\\right\\}\\right)",
+        "text": "[[1]]",
+        "tex": "\\begin{bmatrix}1\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "Everything can go everywhere."
+      }
+    },
+    {
+      "line": "orbits({})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs from 1 to 12 moves.",
+        "hint": "Write a group such as D_4, or moves in braces, such as {(1, 2, 3, 4), (1, 2)} or {R, U}."
+      }
+    },
+    {
+      "line": "orbits(Q_8)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "What does Q_8 move?",
+        "hint": "Write a group such as D_4, or moves in braces, such as {(1, 2, 3, 4), (1, 2)} or {R, U}."
+      }
+    },
+    {
+      "line": "orbits(x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs moves.",
+        "hint": "Write a group such as D_4, or moves in braces, such as {(1, 2, 3, 4), (1, 2)} or {R, U}."
+      }
+    },
+    {
+      "line": "orbits({x})",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This isn't a permutation.",
+        "hint": "Write a list such as [2, 3, 1] or loops such as (1, 2, 3)."
+      }
+    },
+    {
+      "line": "orbits({R, (1, 2)})",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This isn't a permutation.",
+        "hint": "Write a list such as [2, 3, 1] or loops such as (1, 2, 3)."
+      }
+    },
+    {
+      "line": "orbits({(1, 50)})",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "At most 48 things can be moved here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "orbits({[1, 3]})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A permutation lists every number from 1 up once, such as [2, 3, 1].",
+        "hint": ""
+      }
+    },
+    {
+      "line": "orbits({(1, 2)(2, 3)})",
+      "result": {
+        "typed": "\\operatorname{orbits}\\left(\\left\\{\\left(1, 2\\right) \\left(2, 3\\right)\\right\\}\\right)",
+        "text": "[[1, 2, 3]]",
+        "tex": "\\begin{bmatrix}1 & 2 & 3\\end{bmatrix}",
+        "steps": [
+          {
+            "say": "Start with 1 and follow every move, until nothing new comes up. Then go on with the first number that's left."
+          }
+        ],
+        "note": "Everything can go everywhere."
+      }
+    },
+    {
+      "line": "groupsize({(1, 2, 3, 4, 5), (1, 2)})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{\\left(1, 2, 3, 4, 5\\right), \\left(1, 2\\right)\\right\\}\\right)",
+        "text": "120",
+        "tex": "120",
+        "steps": [
+          {
+            "say": "1 can go to 5 places."
+          },
+          {
+            "say": "While 1 stays, 2 can still go to 4 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "4",
+              "3"
+            ],
+            [
+              "3",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize({R, U, F, D, L, B})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{R, U, F, D, L, B\\right\\}\\right)",
+        "text": "43252003274489856000",
+        "tex": "43252003274489856000",
+        "steps": [
+          {
+            "say": "6 can go to 24 places."
+          },
+          {
+            "say": "While 6 stays, 1 can still go to 21 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "6",
+              "24"
+            ],
+            [
+              "1",
+              "21"
+            ],
+            [
+              "2",
+              "24"
+            ],
+            [
+              "3",
+              "18"
+            ],
+            [
+              "8",
+              "15"
+            ],
+            [
+              "5",
+              "22"
+            ],
+            [
+              "4",
+              "20"
+            ],
+            [
+              "9",
+              "12"
+            ],
+            [
+              "7",
+              "18"
+            ],
+            [
+              "10",
+              "16"
+            ],
+            [
+              "11",
+              "9"
+            ],
+            [
+              "12",
+              "14"
+            ],
+            [
+              "13",
+              "12"
+            ],
+            [
+              "18",
+              "10"
+            ],
+            [
+              "20",
+              "8"
+            ],
+            [
+              "26",
+              "6"
+            ],
+            [
+              "17",
+              "6"
+            ],
+            [
+              "28",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize({R, U})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{R, U\\right\\}\\right)",
+        "text": "73483200",
+        "tex": "73483200",
+        "steps": [
+          {
+            "say": "6 can go to 18 places."
+          },
+          {
+            "say": "While 6 stays, 1 can still go to 15 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "6",
+              "18"
+            ],
+            [
+              "1",
+              "15"
+            ],
+            [
+              "2",
+              "7"
+            ],
+            [
+              "3",
+              "12"
+            ],
+            [
+              "8",
+              "3"
+            ],
+            [
+              "5",
+              "6"
+            ],
+            [
+              "4",
+              "5"
+            ],
+            [
+              "9",
+              "3"
+            ],
+            [
+              "7",
+              "4"
+            ],
+            [
+              "10",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize({R^2, U^2})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{R^{2}, U^{2}\\right\\}\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "6 can go to 3 places."
+          },
+          {
+            "say": "While 6 stays, 1 can still go to 2 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "6",
+              "3"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "4",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize({R^2, L^2, U^2, D^2, F^2, B^2})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{R^{2}, L^{2}, U^{2}, D^{2}, F^{2}, B^{2}\\right\\}\\right)",
+        "text": "663552",
+        "tex": "663552",
+        "steps": [
+          {
+            "say": "6 can go to 4 places."
+          },
+          {
+            "say": "While 6 stays, 1 can still go to 4 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "6",
+              "4"
+            ],
+            [
+              "1",
+              "4"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "9",
+              "3"
+            ],
+            [
+              "12",
+              "4"
+            ],
+            [
+              "18",
+              "3"
+            ],
+            [
+              "3",
+              "2"
+            ],
+            [
+              "5",
+              "3"
+            ],
+            [
+              "10",
+              "4"
+            ],
+            [
+              "13",
+              "2"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "7",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize(S_48)",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(S_{48}\\right)",
+        "text": "12413915592536072670862289047373375038521486354677760000000000",
+        "tex": "12413915592536072670862289047373375038521486354677760000000000",
+        "steps": [
+          {
+            "say": "1 can go to 48 places."
+          },
+          {
+            "say": "While 1 stays, 2 can still go to 47 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "48"
+            ],
+            [
+              "2",
+              "47"
+            ],
+            [
+              "3",
+              "46"
+            ],
+            [
+              "47",
+              "45"
+            ],
+            [
+              "46",
+              "44"
+            ],
+            [
+              "45",
+              "43"
+            ],
+            [
+              "44",
+              "42"
+            ],
+            [
+              "43",
+              "41"
+            ],
+            [
+              "42",
+              "40"
+            ],
+            [
+              "41",
+              "39"
+            ],
+            [
+              "40",
+              "38"
+            ],
+            [
+              "39",
+              "37"
+            ],
+            [
+              "38",
+              "36"
+            ],
+            [
+              "37",
+              "35"
+            ],
+            [
+              "36",
+              "34"
+            ],
+            [
+              "35",
+              "33"
+            ],
+            [
+              "34",
+              "32"
+            ],
+            [
+              "33",
+              "31"
+            ],
+            [
+              "32",
+              "30"
+            ],
+            [
+              "31",
+              "29"
+            ],
+            [
+              "30",
+              "28"
+            ],
+            [
+              "29",
+              "27"
+            ],
+            [
+              "28",
+              "26"
+            ],
+            [
+              "27",
+              "25"
+            ],
+            [
+              "26",
+              "24"
+            ],
+            [
+              "25",
+              "23"
+            ],
+            [
+              "24",
+              "22"
+            ],
+            [
+              "23",
+              "21"
+            ],
+            [
+              "22",
+              "20"
+            ],
+            [
+              "21",
+              "19"
+            ],
+            [
+              "20",
+              "18"
+            ],
+            [
+              "19",
+              "17"
+            ],
+            [
+              "18",
+              "16"
+            ],
+            [
+              "17",
+              "15"
+            ],
+            [
+              "16",
+              "14"
+            ],
+            [
+              "15",
+              "13"
+            ],
+            [
+              "14",
+              "12"
+            ],
+            [
+              "13",
+              "11"
+            ],
+            [
+              "12",
+              "10"
+            ],
+            [
+              "11",
+              "9"
+            ],
+            [
+              "10",
+              "8"
+            ],
+            [
+              "9",
+              "7"
+            ],
+            [
+              "8",
+              "6"
+            ],
+            [
+              "7",
+              "5"
+            ],
+            [
+              "6",
+              "4"
+            ],
+            [
+              "5",
+              "3"
+            ],
+            [
+              "4",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize(A_7)",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(A_{7}\\right)",
+        "text": "2520",
+        "tex": "2520",
+        "steps": [
+          {
+            "say": "1 can go to 7 places."
+          },
+          {
+            "say": "While 1 stays, 2 can still go to 6 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "7"
+            ],
+            [
+              "2",
+              "6"
+            ],
+            [
+              "3",
+              "5"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "5",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize(A_2)",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(A_{2}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Nothing moves."
+          }
+        ]
+      }
+    },
+    {
+      "line": "groupsize(D_12)",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(D_{12}\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "1 can go to 12 places."
+          },
+          {
+            "say": "While 1 stays, 2 can still go to 2 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize(D_2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "For D_n, the number goes from 3 to 48 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "groupsize(S_49)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "For S_n, the number goes from 1 to 48 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "groupsize({(1, 2, 3, 4, 5, 6, 7), (2, 3, 5)(4, 7, 6)})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{\\left(1, 2, 3, 4, 5, 6, 7\\right), \\left(2, 3, 5\\right) \\left(4, 7, 6\\right)\\right\\}\\right)",
+        "text": "21",
+        "tex": "21",
+        "steps": [
+          {
+            "say": "1 can go to 7 places."
+          },
+          {
+            "say": "While 1 stays, 2 can still go to 3 places, and so on, until everything is fixed."
+          },
+          {
+            "say": "Multiply all these numbers."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "7"
+            ],
+            [
+              "2",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize({e})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{e\\right\\}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Nothing moves."
+          }
+        ]
+      }
+    },
+    {
+      "line": "groupsize(R U R' U')",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(R U R'U'\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "1 can go to 6 places."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "groupsize({(1, 2, 3)(4, 5, 6), (1, 4)(2, 5)(3, 6)})",
+      "result": {
+        "typed": "\\operatorname{groupsize}\\left(\\left\\{\\left(1, 2, 3\\right) \\left(4, 5, 6\\right), \\left(1, 4\\right) \\left(2, 5\\right) \\left(3, 6\\right)\\right\\}\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "1 can go to 6 places."
+          }
+        ],
+        "table": {
+          "head": [
+            "Thing",
+            "Places left for it"
+          ],
+          "rows": [
+            [
+              "1",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stabilizer(D_6, 1)",
+      "result": {
+        "typed": "\\operatorname{stabilizer}\\left(D_{6}, 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The group has 12 members."
+          },
+          {
+            "say": "1 can go to 6 places: 1, 2, 3, 4, 5 and 6"
+          },
+          {
+            "say": "For each of these places, there are equally many moves. So 12/6 = 2 of them leave 1 where it is."
+          }
+        ],
+        "note": "6 * 2 = 12"
+      }
+    },
+    {
+      "line": "stabilizer({R, U}, 3)",
+      "result": {
+        "typed": "\\operatorname{stabilizer}\\left(\\left\\{R, U\\right\\}, 3\\right)",
+        "text": "4082400",
+        "tex": "4082400",
+        "steps": [
+          {
+            "say": "The group has 73483200 members."
+          },
+          {
+            "say": "3 can go to 18 places: 1, 3, 6, 8, 9, 11, 14, 16, 19, 22, 24, 30, 32, 38, 40, 43, 46 and 48"
+          },
+          {
+            "say": "For each of these places, there are equally many moves. So 73483200/18 = 4082400 of them leave 3 where it is."
+          }
+        ],
+        "note": "18 * 4082400 = 73483200"
+      }
+    },
+    {
+      "line": "stabilizer(S_5, 6)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The things have the numbers from 1 to 5.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "stabilizer(A_5, 2)",
+      "result": {
+        "typed": "\\operatorname{stabilizer}\\left(A_{5}, 2\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "The group has 60 members."
+          },
+          {
+            "say": "2 can go to 5 places: 1, 2, 3, 4 and 5"
+          },
+          {
+            "say": "For each of these places, there are equally many moves. So 60/5 = 12 of them leave 2 where it is."
+          }
+        ],
+        "note": "5 * 12 = 60"
+      }
+    },
+    {
+      "line": "stabilizer({(1, 2, 3)}, 3)",
+      "result": {
+        "typed": "\\operatorname{stabilizer}\\left(\\left\\{\\left(1, 2, 3\\right)\\right\\}, 3\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The group has 3 members."
+          },
+          {
+            "say": "3 can go to 3 places: 1, 2 and 3"
+          },
+          {
+            "say": "For each of these places, there are equally many moves. So 3/3 = 1 of them leave 3 where it is."
+          }
+        ],
+        "note": "3 * 1 = 3"
+      }
+    },
+    {
+      "line": "solid(4)",
+      "result": {
+        "typed": "\\operatorname{solid}\\left(4\\right)",
+        "text": "12",
+        "tex": "12",
+        "steps": [
+          {
+            "say": "This is the tetrahedron. Each of its 4 faces can lie at the bottom."
+          },
+          {
+            "say": "Then there are 3 ways to turn it on that face: 4 * 3"
+          }
+        ],
+        "table": {
+          "head": [
+            "Axis through",
+            "Turned by",
+            "How many"
+          ],
+          "rows": [
+            [
+              "none",
+              "0°",
+              "1"
+            ],
+            [
+              "a corner and a face",
+              "120°, 240°",
+              "8"
+            ],
+            [
+              "the middles of two edges",
+              "180°",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solid(6)",
+      "result": {
+        "typed": "\\operatorname{solid}\\left(6\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "This is the cube. Each of its 6 faces can lie at the bottom."
+          },
+          {
+            "say": "Then there are 4 ways to turn it on that face: 6 * 4"
+          }
+        ],
+        "table": {
+          "head": [
+            "Axis through",
+            "Turned by",
+            "How many"
+          ],
+          "rows": [
+            [
+              "none",
+              "0°",
+              "1"
+            ],
+            [
+              "the middles of two faces",
+              "90°, 270°",
+              "6"
+            ],
+            [
+              "the middles of two faces",
+              "180°",
+              "3"
+            ],
+            [
+              "two corners",
+              "120°, 240°",
+              "8"
+            ],
+            [
+              "the middles of two edges",
+              "180°",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solid(8)",
+      "result": {
+        "typed": "\\operatorname{solid}\\left(8\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "This is the octahedron. Each of its 8 faces can lie at the bottom."
+          },
+          {
+            "say": "Then there are 3 ways to turn it on that face: 8 * 3"
+          }
+        ],
+        "table": {
+          "head": [
+            "Axis through",
+            "Turned by",
+            "How many"
+          ],
+          "rows": [
+            [
+              "none",
+              "0°",
+              "1"
+            ],
+            [
+              "two corners",
+              "90°, 270°",
+              "6"
+            ],
+            [
+              "two corners",
+              "180°",
+              "3"
+            ],
+            [
+              "the middles of two faces",
+              "120°, 240°",
+              "8"
+            ],
+            [
+              "the middles of two edges",
+              "180°",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solid(12)",
+      "result": {
+        "typed": "\\operatorname{solid}\\left(12\\right)",
+        "text": "60",
+        "tex": "60",
+        "steps": [
+          {
+            "say": "This is the dodecahedron. Each of its 12 faces can lie at the bottom."
+          },
+          {
+            "say": "Then there are 5 ways to turn it on that face: 12 * 5"
+          }
+        ],
+        "table": {
+          "head": [
+            "Axis through",
+            "Turned by",
+            "How many"
+          ],
+          "rows": [
+            [
+              "none",
+              "0°",
+              "1"
+            ],
+            [
+              "the middles of two faces",
+              "72°, 144°, 216°, 288°",
+              "24"
+            ],
+            [
+              "two corners",
+              "120°, 240°",
+              "20"
+            ],
+            [
+              "the middles of two edges",
+              "180°",
+              "15"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solid(20)",
+      "result": {
+        "typed": "\\operatorname{solid}\\left(20\\right)",
+        "text": "60",
+        "tex": "60",
+        "steps": [
+          {
+            "say": "This is the icosahedron. Each of its 20 faces can lie at the bottom."
+          },
+          {
+            "say": "Then there are 3 ways to turn it on that face: 20 * 3"
+          }
+        ],
+        "table": {
+          "head": [
+            "Axis through",
+            "Turned by",
+            "How many"
+          ],
+          "rows": [
+            [
+              "none",
+              "0°",
+              "1"
+            ],
+            [
+              "two corners",
+              "72°, 144°, 216°, 288°",
+              "24"
+            ],
+            [
+              "the middles of two faces",
+              "120°, 240°",
+              "20"
+            ],
+            [
+              "the middles of two edges",
+              "180°",
+              "15"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "solid(7)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There are only five regular solids. They have 4, 6, 8, 12 or 20 faces.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "patterns(D_4, 3)",
+      "result": {
+        "typed": "\\operatorname{patterns}\\left(D_{4}, 3\\right)",
+        "text": "21",
+        "tex": "21",
+        "steps": [
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 8 moves keep: 168"
+          },
+          {
+            "say": "The number of different patterns is the average: 168/8 = 21"
+          }
+        ],
+        "note": "Without the group, there are 81 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1",
+              "1",
+              "81",
+              "81"
+            ],
+            [
+              "2 + 1 + 1",
+              "2",
+              "27",
+              "54"
+            ],
+            [
+              "2 + 2",
+              "3",
+              "9",
+              "27"
+            ],
+            [
+              "4",
+              "2",
+              "3",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "patterns(S_6, 4)",
+      "result": {
+        "typed": "\\operatorname{patterns}\\left(S_{6}, 4\\right)",
+        "text": "84",
+        "tex": "84",
+        "steps": [
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 720 moves keep: 60480"
+          },
+          {
+            "say": "The number of different patterns is the average: 60480/720 = 84"
+          }
+        ],
+        "note": "Without the group, there are 4096 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "4096",
+              "4096"
+            ],
+            [
+              "2 + 1 + 1 + 1 + 1",
+              "15",
+              "1024",
+              "15360"
+            ],
+            [
+              "2 + 2 + 1 + 1",
+              "45",
+              "256",
+              "11520"
+            ],
+            [
+              "3 + 1 + 1 + 1",
+              "40",
+              "256",
+              "10240"
+            ],
+            [
+              "2 + 2 + 2",
+              "15",
+              "64",
+              "960"
+            ],
+            [
+              "3 + 2 + 1",
+              "120",
+              "64",
+              "7680"
+            ],
+            [
+              "4 + 1 + 1",
+              "90",
+              "64",
+              "5760"
+            ],
+            [
+              "3 + 3",
+              "40",
+              "16",
+              "640"
+            ],
+            [
+              "4 + 2",
+              "90",
+              "16",
+              "1440"
+            ],
+            [
+              "5 + 1",
+              "144",
+              "16",
+              "2304"
+            ],
+            [
+              "6",
+              "120",
+              "4",
+              "480"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "patterns(Z_12, 2)",
+      "result": {
+        "typed": "\\operatorname{patterns}\\left(Z_{12}, 2\\right)",
+        "text": "352",
+        "tex": "352",
+        "steps": [
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 12 moves keep: 4224"
+          },
+          {
+            "say": "The number of different patterns is the average: 4224/12 = 352"
+          }
+        ],
+        "note": "Without the group, there are 4096 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "4096",
+              "4096"
+            ],
+            [
+              "2 + 2 + 2 + 2 + 2 + 2",
+              "1",
+              "64",
+              "64"
+            ],
+            [
+              "3 + 3 + 3 + 3",
+              "2",
+              "16",
+              "32"
+            ],
+            [
+              "4 + 4 + 4",
+              "2",
+              "8",
+              "16"
+            ],
+            [
+              "6 + 6",
+              "2",
+              "4",
+              "8"
+            ],
+            [
+              "12",
+              "4",
+              "2",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "patterns({(1, 2)}, 1000)",
+      "result": {
+        "typed": "\\operatorname{patterns}\\left(\\left\\{\\left(1, 2\\right)\\right\\}, 1000\\right)",
+        "text": "500500",
+        "tex": "500500",
+        "steps": [
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 2 moves keep: 1001000"
+          },
+          {
+            "say": "The number of different patterns is the average: 1001000/2 = 500500"
+          }
+        ],
+        "note": "Without the group, there are 1000000 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1",
+              "1",
+              "1000000",
+              "1000000"
+            ],
+            [
+              "2",
+              "1",
+              "1000",
+              "1000"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "patterns({(1, 2)}, 0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From 1 to 1000 colors.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "patterns({R, U}, 2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "These moves make more than 6000 moves, too many to go through one by one.",
+        "hint": "With groupsize, you find out how many."
+      }
+    },
+    {
+      "line": "patterns(D_40, 3)",
+      "result": {
+        "typed": "\\operatorname{patterns}\\left(D_{40}, 3\\right)",
+        "text": "151970821768582638",
+        "tex": "151970821768582638",
+        "steps": [
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 80 moves keep: 12157665741486611040"
+          },
+          {
+            "say": "The number of different patterns is the average: 12157665741486611040/80 = 151970821768582638"
+          }
+        ],
+        "note": "Without the group, there are 3^40 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "12157665459056928801",
+              "12157665459056928801"
+            ],
+            [
+              "2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 1 + 1",
+              "20",
+              "10460353203",
+              "209207064060"
+            ],
+            [
+              "2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2",
+              "21",
+              "3486784401",
+              "73222472421"
+            ],
+            [
+              "4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4",
+              "2",
+              "59049",
+              "118098"
+            ],
+            [
+              "5 + 5 + 5 + 5 + 5 + 5 + 5 + 5",
+              "4",
+              "6561",
+              "26244"
+            ],
+            [
+              "8 + 8 + 8 + 8 + 8",
+              "4",
+              "243",
+              "972"
+            ],
+            [
+              "10 + 10 + 10 + 10",
+              "4",
+              "81",
+              "324"
+            ],
+            [
+              "20 + 20",
+              "8",
+              "9",
+              "72"
+            ],
+            [
+              "40",
+              "16",
+              "3",
+              "48"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "patterns(A_7, 2)",
+      "result": {
+        "typed": "\\operatorname{patterns}\\left(A_{7}, 2\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 2520 moves keep: 20160"
+          },
+          {
+            "say": "The number of different patterns is the average: 20160/2520 = 8"
+          }
+        ],
+        "note": "Without the group, there are 128 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "128",
+              "128"
+            ],
+            [
+              "2 + 2 + 1 + 1 + 1",
+              "105",
+              "32",
+              "3360"
+            ],
+            [
+              "3 + 1 + 1 + 1 + 1",
+              "70",
+              "32",
+              "2240"
+            ],
+            [
+              "3 + 2 + 2",
+              "210",
+              "8",
+              "1680"
+            ],
+            [
+              "3 + 3 + 1",
+              "280",
+              "8",
+              "2240"
+            ],
+            [
+              "4 + 2 + 1",
+              "630",
+              "8",
+              "5040"
+            ],
+            [
+              "5 + 1 + 1",
+              "504",
+              "8",
+              "4032"
+            ],
+            [
+              "7",
+              "720",
+              "2",
+              "1440"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inventory(D_6, [3, 3])",
+      "result": {
+        "typed": "\\operatorname{inventory}\\left(D_{6}, \\left[3, 3\\right]\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "The colors are used 3 and 3 times. Each loop gets one color, so count how the loops can be shared out."
+          },
+          {
+            "say": "All 12 moves together keep 36 patterns, and 36/12 = 3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "20"
+            ],
+            [
+              "2 + 2 + 1 + 1",
+              "3",
+              "4"
+            ],
+            [
+              "2 + 2 + 2",
+              "4",
+              "0"
+            ],
+            [
+              "3 + 3",
+              "2",
+              "2"
+            ],
+            [
+              "6",
+              "2",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inventory(D_6, [2, 2, 2])",
+      "result": {
+        "typed": "\\operatorname{inventory}\\left(D_{6}, \\left[2, 2, 2\\right]\\right)",
+        "text": "11",
+        "tex": "11",
+        "steps": [
+          {
+            "say": "The colors are used 2, 2 and 2 times. Each loop gets one color, so count how the loops can be shared out."
+          },
+          {
+            "say": "All 12 moves together keep 132 patterns, and 132/12 = 11."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "90"
+            ],
+            [
+              "2 + 2 + 1 + 1",
+              "3",
+              "6"
+            ],
+            [
+              "2 + 2 + 2",
+              "4",
+              "6"
+            ],
+            [
+              "3 + 3",
+              "2",
+              "0"
+            ],
+            [
+              "6",
+              "2",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inventory(Z_4, [4])",
+      "result": {
+        "typed": "\\operatorname{inventory}\\left(Z_{4}, \\left[4\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The colors are used 4 times. Each loop gets one color, so count how the loops can be shared out."
+          },
+          {
+            "say": "All 4 moves together keep 4 patterns, and 4/4 = 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1",
+              "1",
+              "1"
+            ],
+            [
+              "2 + 2",
+              "1",
+              "1"
+            ],
+            [
+              "4",
+              "2",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inventory(Z_4, [3, 2])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The numbers of the colors have to add up to 4, because that many things are painted.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "inventory(Z_4, [5, -1])",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The numbers of the colors have to add up to 4, because that many things are painted.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "inventory(S_5, [1, 1, 1, 1, 1])",
+      "result": {
+        "typed": "\\operatorname{inventory}\\left(S_{5}, \\left[1, 1, 1, 1, 1\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The colors are used 1, 1, 1, 1 and 1 times. Each loop gets one color, so count how the loops can be shared out."
+          },
+          {
+            "say": "All 120 moves together keep 120 patterns, and 120/120 = 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1",
+              "1",
+              "120"
+            ],
+            [
+              "2 + 1 + 1 + 1",
+              "10",
+              "0"
+            ],
+            [
+              "2 + 2 + 1",
+              "15",
+              "0"
+            ],
+            [
+              "3 + 1 + 1",
+              "20",
+              "0"
+            ],
+            [
+              "3 + 2",
+              "20",
+              "0"
+            ],
+            [
+              "4 + 1",
+              "30",
+              "0"
+            ],
+            [
+              "5",
+              "24",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "inventory(Z_5, [0, 5])",
+      "result": {
+        "typed": "\\operatorname{inventory}\\left(Z_{5}, \\left[0, 5\\right]\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The colors are used 0 and 5 times. Each loop gets one color, so count how the loops can be shared out."
+          },
+          {
+            "say": "All 5 moves together keep 5 patterns, and 5/5 = 1."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1",
+              "1",
+              "1"
+            ],
+            [
+              "5",
+              "4",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cycleindex(D_4)",
+      "result": {
+        "typed": "\\operatorname{cycleindex}\\left(D_{4}\\right)",
+        "text": "(x_1^4 + 2x_1^2*x_2 + 3x_2^2 + 2x_4)/8",
+        "tex": "\\frac{x_{1}^{4} + 2x_{1}^{2}x_{2} + 3x_{2}^{2} + 2x_{4}}{8}",
+        "steps": [
+          {
+            "say": "Write x_1 for each thing that stays, x_2 for each loop of 2, and so on. Multiply them for each move, and take the average."
+          }
+        ],
+        "note": "Put in the number of colors for every x, and you get the number of patterns."
+      }
+    },
+    {
+      "line": "cycleindex(S_4)",
+      "result": {
+        "typed": "\\operatorname{cycleindex}\\left(S_{4}\\right)",
+        "text": "(x_1^4 + 6x_1^2*x_2 + 3x_2^2 + 8x_1*x_3 + 6x_4)/24",
+        "tex": "\\frac{x_{1}^{4} + 6x_{1}^{2}x_{2} + 3x_{2}^{2} + 8x_{1}x_{3} + 6x_{4}}{24}",
+        "steps": [
+          {
+            "say": "Write x_1 for each thing that stays, x_2 for each loop of 2, and so on. Multiply them for each move, and take the average."
+          }
+        ],
+        "note": "Put in the number of colors for every x, and you get the number of patterns."
+      }
+    },
+    {
+      "line": "cycleindex(Z_6)",
+      "result": {
+        "typed": "\\operatorname{cycleindex}\\left(Z_{6}\\right)",
+        "text": "(x_1^6 + x_2^3 + 2x_3^2 + 2x_6)/6",
+        "tex": "\\frac{x_{1}^{6} + x_{2}^{3} + 2x_{3}^{2} + 2x_{6}}{6}",
+        "steps": [
+          {
+            "say": "Write x_1 for each thing that stays, x_2 for each loop of 2, and so on. Multiply them for each move, and take the average."
+          }
+        ],
+        "note": "Put in the number of colors for every x, and you get the number of patterns."
+      }
+    },
+    {
+      "line": "cycleindex({e})",
+      "result": {
+        "typed": "\\operatorname{cycleindex}\\left(\\left\\{e\\right\\}\\right)",
+        "text": "x_1",
+        "tex": "x_{1}",
+        "steps": [
+          {
+            "say": "Write x_1 for each thing that stays, x_2 for each loop of 2, and so on. Multiply them for each move, and take the average."
+          }
+        ],
+        "note": "Put in the number of colors for every x, and you get the number of patterns."
+      }
+    },
+    {
+      "line": "cycleindex(A_5)",
+      "result": {
+        "typed": "\\operatorname{cycleindex}\\left(A_{5}\\right)",
+        "text": "(x_1^5 + 15x_1*x_2^2 + 20x_1^2*x_3 + 24x_5)/60",
+        "tex": "\\frac{x_{1}^{5} + 15x_{1}x_{2}^{2} + 20x_{1}^{2}x_{3} + 24x_{5}}{60}",
+        "steps": [
+          {
+            "say": "Write x_1 for each thing that stays, x_2 for each loop of 2, and so on. Multiply them for each move, and take the average."
+          }
+        ],
+        "note": "Put in the number of colors for every x, and you get the number of patterns."
+      }
+    },
+    {
+      "line": "necklaces(6, 2)",
+      "result": {
+        "typed": "\\operatorname{necklaces}\\left(6, 2\\right)",
+        "text": "14",
+        "tex": "14",
+        "steps": [
+          {
+            "say": "There are 6 turns. A turn cuts the beads into equal loops, and each loop needs one color."
+          },
+          {
+            "say": "All turns together keep 84 patterns. Divide by 6."
+          }
+        ],
+        "note": "Flipping isn't allowed here. If it is, use bracelets.",
+        "table": {
+          "head": [
+            "Loops",
+            "Turns",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "6 loops of 1",
+              "1",
+              "64"
+            ],
+            [
+              "3 loops of 2",
+              "1",
+              "8"
+            ],
+            [
+              "2 loops of 3",
+              "2",
+              "4"
+            ],
+            [
+              "1 loop of 6",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "necklaces(7, 3)",
+      "result": {
+        "typed": "\\operatorname{necklaces}\\left(7, 3\\right)",
+        "text": "315",
+        "tex": "315",
+        "steps": [
+          {
+            "say": "There are 7 turns. A turn cuts the beads into equal loops, and each loop needs one color."
+          },
+          {
+            "say": "All turns together keep 2205 patterns. Divide by 7."
+          }
+        ],
+        "note": "Flipping isn't allowed here. If it is, use bracelets.",
+        "table": {
+          "head": [
+            "Loops",
+            "Turns",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "7 loops of 1",
+              "1",
+              "2187"
+            ],
+            [
+              "1 loop of 7",
+              "6",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "necklaces(1, 5)",
+      "result": {
+        "typed": "\\operatorname{necklaces}\\left(1, 5\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "There are 1 turn. A turn cuts the beads into equal loops, and each loop needs one color."
+          },
+          {
+            "say": "All turns together keep 5 patterns. Divide by 1."
+          }
+        ],
+        "note": "Flipping isn't allowed here. If it is, use bracelets.",
+        "table": {
+          "head": [
+            "Loops",
+            "Turns",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 loop of 1",
+              "1",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "necklaces(200, 2)",
+      "result": {
+        "typed": "\\operatorname{necklaces}\\left(200, 2\\right)",
+        "text": "8034690221294951377709810461712151265612156127202437685648",
+        "tex": "8034690221294951377709810461712151265612156127202437685648",
+        "steps": [
+          {
+            "say": "There are 200 turns. A turn cuts the beads into equal loops, and each loop needs one color."
+          },
+          {
+            "say": "All turns together keep a number with 61 digits patterns. Divide by 200."
+          }
+        ],
+        "note": "Flipping isn't allowed here. If it is, use bracelets.",
+        "table": {
+          "head": [
+            "Loops",
+            "Turns",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "200 loops of 1",
+              "1",
+              "2^200"
+            ],
+            [
+              "100 loops of 2",
+              "1",
+              "2^100"
+            ],
+            [
+              "50 loops of 4",
+              "2",
+              "2^50"
+            ],
+            [
+              "40 loops of 5",
+              "4",
+              "1099511627776"
+            ],
+            [
+              "25 loops of 8",
+              "4",
+              "33554432"
+            ],
+            [
+              "20 loops of 10",
+              "4",
+              "1048576"
+            ],
+            [
+              "10 loops of 20",
+              "8",
+              "1024"
+            ],
+            [
+              "8 loops of 25",
+              "20",
+              "256"
+            ],
+            [
+              "5 loops of 40",
+              "16",
+              "32"
+            ],
+            [
+              "4 loops of 50",
+              "20",
+              "16"
+            ],
+            [
+              "2 loops of 100",
+              "40",
+              "4"
+            ],
+            [
+              "1 loop of 200",
+              "80",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "necklaces(201, 2)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From 1 to 200 beads.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "necklaces(12, 1000)",
+      "result": {
+        "typed": "\\operatorname{necklaces}\\left(12, 1000\\right)",
+        "text": "83333333333333333416666833500167000",
+        "tex": "83333333333333333416666833500167000",
+        "steps": [
+          {
+            "say": "There are 12 turns. A turn cuts the beads into equal loops, and each loop needs one color."
+          },
+          {
+            "say": "All turns together keep 1000000000000000001000002002002004000 patterns. Divide by 12."
+          }
+        ],
+        "note": "Flipping isn't allowed here. If it is, use bracelets.",
+        "table": {
+          "head": [
+            "Loops",
+            "Turns",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "12 loops of 1",
+              "1",
+              "1000^12"
+            ],
+            [
+              "6 loops of 2",
+              "1",
+              "1000^6"
+            ],
+            [
+              "4 loops of 3",
+              "2",
+              "1000000000000"
+            ],
+            [
+              "3 loops of 4",
+              "2",
+              "1000000000"
+            ],
+            [
+              "2 loops of 6",
+              "2",
+              "1000000"
+            ],
+            [
+              "1 loop of 12",
+              "4",
+              "1000"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bracelets(6, 2)",
+      "result": {
+        "typed": "\\operatorname{bracelets}\\left(6, 2\\right)",
+        "text": "13",
+        "tex": "13",
+        "steps": [
+          {
+            "say": "There are 6 turns and 6 flips. Each loop of a move needs one color."
+          },
+          {
+            "say": "All of them together keep 156 patterns. Divide by 12."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "6 loops of 1",
+              "1",
+              "64"
+            ],
+            [
+              "3 loops of 2",
+              "1",
+              "8"
+            ],
+            [
+              "2 loops of 3",
+              "2",
+              "4"
+            ],
+            [
+              "1 loop of 6",
+              "2",
+              "2"
+            ],
+            [
+              "flip, two beads stay: 4 loops",
+              "3",
+              "16"
+            ],
+            [
+              "flip, no bead stays: 3 loops",
+              "3",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bracelets(7, 3)",
+      "result": {
+        "typed": "\\operatorname{bracelets}\\left(7, 3\\right)",
+        "text": "198",
+        "tex": "198",
+        "steps": [
+          {
+            "say": "There are 7 turns and 7 flips. Each loop of a move needs one color."
+          },
+          {
+            "say": "All of them together keep 2772 patterns. Divide by 14."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "7 loops of 1",
+              "1",
+              "2187"
+            ],
+            [
+              "1 loop of 7",
+              "6",
+              "3"
+            ],
+            [
+              "flip, one bead stays: 4 loops",
+              "7",
+              "81"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bracelets(1, 5)",
+      "result": {
+        "typed": "\\operatorname{bracelets}\\left(1, 5\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "There are 1 turn and 1 flip. Each loop of a move needs one color."
+          },
+          {
+            "say": "All of them together keep 10 patterns. Divide by 2."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "1 loop of 1",
+              "1",
+              "5"
+            ],
+            [
+              "flip, one bead stays: 1 loop",
+              "1",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bracelets(2, 5)",
+      "result": {
+        "typed": "\\operatorname{bracelets}\\left(2, 5\\right)",
+        "text": "15",
+        "tex": "15",
+        "steps": [
+          {
+            "say": "There are 2 turns and 2 flips. Each loop of a move needs one color."
+          },
+          {
+            "say": "All of them together keep 60 patterns. Divide by 4."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "2 loops of 1",
+              "1",
+              "25"
+            ],
+            [
+              "1 loop of 2",
+              "1",
+              "5"
+            ],
+            [
+              "flip, two beads stay: 2 loops",
+              "1",
+              "25"
+            ],
+            [
+              "flip, no bead stays: 1 loop",
+              "1",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bracelets(100, 3)",
+      "result": {
+        "typed": "\\operatorname{bracelets}\\left(100, 3\\right)",
+        "text": "2576887603660056655183027136305736683904874693",
+        "tex": "2576887603660056655183027136305736683904874693",
+        "steps": [
+          {
+            "say": "There are 100 turns and 100 flips. Each loop of a move needs one color."
+          },
+          {
+            "say": "All of them together keep a number with 48 digits patterns. Divide by 200."
+          }
+        ],
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps"
+          ],
+          "rows": [
+            [
+              "100 loops of 1",
+              "1",
+              "3^100"
+            ],
+            [
+              "50 loops of 2",
+              "1",
+              "3^50"
+            ],
+            [
+              "25 loops of 4",
+              "2",
+              "847288609443"
+            ],
+            [
+              "20 loops of 5",
+              "4",
+              "3486784401"
+            ],
+            [
+              "10 loops of 10",
+              "4",
+              "59049"
+            ],
+            [
+              "5 loops of 20",
+              "8",
+              "243"
+            ],
+            [
+              "4 loops of 25",
+              "20",
+              "81"
+            ],
+            [
+              "2 loops of 50",
+              "20",
+              "9"
+            ],
+            [
+              "1 loop of 100",
+              "40",
+              "3"
+            ],
+            [
+              "flip, two beads stay: 51 loops",
+              "50",
+              "3^51"
+            ],
+            [
+              "flip, no bead stays: 50 loops",
+              "50",
+              "3^50"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "paint(6, 3)",
+      "result": {
+        "typed": "\\operatorname{paint}\\left(6, 3\\right)",
+        "text": "57",
+        "tex": "57",
+        "steps": [
+          {
+            "say": "The cube has 24 turns."
+          },
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 24 moves keep: 1368"
+          },
+          {
+            "say": "The number of different patterns is the average: 1368/24 = 57"
+          }
+        ],
+        "note": "Without the group, there are 729 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "729",
+              "729"
+            ],
+            [
+              "4 + 1 + 1",
+              "6",
+              "27",
+              "162"
+            ],
+            [
+              "2 + 2 + 1 + 1",
+              "3",
+              "81",
+              "243"
+            ],
+            [
+              "3 + 3",
+              "8",
+              "9",
+              "72"
+            ],
+            [
+              "2 + 2 + 2",
+              "6",
+              "27",
+              "162"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "paint(4, 2)",
+      "result": {
+        "typed": "\\operatorname{paint}\\left(4, 2\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "The tetrahedron has 12 turns."
+          },
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 12 moves keep: 60"
+          },
+          {
+            "say": "The number of different patterns is the average: 60/12 = 5"
+          }
+        ],
+        "note": "Without the group, there are 16 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1",
+              "1",
+              "16",
+              "16"
+            ],
+            [
+              "3 + 1",
+              "8",
+              "4",
+              "32"
+            ],
+            [
+              "2 + 2",
+              "3",
+              "4",
+              "12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "paint(8, 2)",
+      "result": {
+        "typed": "\\operatorname{paint}\\left(8, 2\\right)",
+        "text": "23",
+        "tex": "23",
+        "steps": [
+          {
+            "say": "The octahedron has 24 turns."
+          },
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 24 moves keep: 552"
+          },
+          {
+            "say": "The number of different patterns is the average: 552/24 = 23"
+          }
+        ],
+        "note": "Without the group, there are 256 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "256",
+              "256"
+            ],
+            [
+              "4 + 4",
+              "6",
+              "4",
+              "24"
+            ],
+            [
+              "2 + 2 + 2 + 2",
+              "3",
+              "16",
+              "48"
+            ],
+            [
+              "3 + 3 + 1 + 1",
+              "8",
+              "16",
+              "128"
+            ],
+            [
+              "2 + 2 + 2 + 2",
+              "6",
+              "16",
+              "96"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "paint(12, 2)",
+      "result": {
+        "typed": "\\operatorname{paint}\\left(12, 2\\right)",
+        "text": "96",
+        "tex": "96",
+        "steps": [
+          {
+            "say": "The dodecahedron has 60 turns."
+          },
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 60 moves keep: 5760"
+          },
+          {
+            "say": "The number of different patterns is the average: 5760/60 = 96"
+          }
+        ],
+        "note": "Without the group, there are 4096 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "4096",
+              "4096"
+            ],
+            [
+              "5 + 5 + 1 + 1",
+              "24",
+              "16",
+              "384"
+            ],
+            [
+              "3 + 3 + 3 + 3",
+              "20",
+              "16",
+              "320"
+            ],
+            [
+              "2 + 2 + 2 + 2 + 2 + 2",
+              "15",
+              "64",
+              "960"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "paint(20, 2)",
+      "result": {
+        "typed": "\\operatorname{paint}\\left(20, 2\\right)",
+        "text": "17824",
+        "tex": "17824",
+        "steps": [
+          {
+            "say": "The icosahedron has 60 turns."
+          },
+          {
+            "say": "A move keeps a pattern if each of its loops has only one color. So count the loops."
+          },
+          {
+            "say": "Add up what all 60 moves keep: 1069440"
+          },
+          {
+            "say": "The number of different patterns is the average: 1069440/60 = 17824"
+          }
+        ],
+        "note": "Without the group, there are 1048576 patterns.",
+        "table": {
+          "head": [
+            "Loops",
+            "Moves",
+            "Each keeps",
+            "Together"
+          ],
+          "rows": [
+            [
+              "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1",
+              "1",
+              "1048576",
+              "1048576"
+            ],
+            [
+              "5 + 5 + 5 + 5",
+              "24",
+              "16",
+              "384"
+            ],
+            [
+              "3 + 3 + 3 + 3 + 3 + 3 + 1 + 1",
+              "20",
+              "256",
+              "5120"
+            ],
+            [
+              "2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2",
+              "15",
+              "1024",
+              "15360"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "paint(5, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There are only five regular solids. They have 4, 6, 8, 12 or 20 faces.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "commutator((1, 2, 3), (3, 4, 5))",
+      "result": {
+        "typed": "\\operatorname{commutator}\\left(\\left(1, 2, 3\\right), \\left(3, 4, 5\\right)\\right)",
+        "text": "(1 4 3)",
+        "tex": "\\text{(1 4 3)}",
+        "steps": [
+          {
+            "say": "a b a^-1 b^-1, the right one first, with a = (1 2 3) and b = (3 4 5)."
+          },
+          {
+            "say": "Both of them move 3."
+          }
+        ],
+        "note": "It moves only 3 of 5 things."
+      }
+    },
+    {
+      "line": "commutator((1, 2), (3, 4))",
+      "result": {
+        "typed": "\\operatorname{commutator}\\left(\\left(1, 2\\right), \\left(3, 4\\right)\\right)",
+        "text": "nothing moves",
+        "tex": "\\text{nothing moves}",
+        "steps": [
+          {
+            "say": "a b a^-1 b^-1, the right one first, with a = (1 2) and b = (3 4)."
+          },
+          {
+            "say": "They move different things, so they don't get into each other's way."
+          }
+        ],
+        "note": "a and b commute."
+      }
+    },
+    {
+      "line": "commutator((1, 2, 3), (1, 2))",
+      "result": {
+        "typed": "\\operatorname{commutator}\\left(\\left(1, 2, 3\\right), \\left(1, 2\\right)\\right)",
+        "text": "(1 3 2)",
+        "tex": "\\text{(1 3 2)}",
+        "steps": [
+          {
+            "say": "a b a^-1 b^-1, the right one first, with a = (1 2 3) and b = (1 2)."
+          },
+          {
+            "say": "Both of them move 1 and 2."
+          }
+        ],
+        "note": "It moves everything."
+      }
+    },
+    {
+      "line": "commutator([2, 1, 3], (2, 3)(4, 5))",
+      "result": {
+        "typed": "\\operatorname{commutator}\\left(\\left[2, 1, 3\\right], \\left(2, 3\\right) \\left(4, 5\\right)\\right)",
+        "text": "(1 3 2)",
+        "tex": "\\text{(1 3 2)}",
+        "steps": [
+          {
+            "say": "a b a^-1 b^-1, the right one first, with a = (1 2) and b = (2 3)(4 5)."
+          },
+          {
+            "say": "Both of them move 2."
+          }
+        ],
+        "note": "It moves only 3 of 5 things."
+      }
+    },
+    {
+      "line": "commutator((1, 2)^2, (1, 2, 3))",
+      "result": {
+        "typed": "\\operatorname{commutator}\\left(\\left(1, 2\\right)^{2}, \\left(1, 2, 3\\right)\\right)",
+        "text": "nothing moves",
+        "tex": "\\text{nothing moves}",
+        "steps": [
+          {
+            "say": "a b a^-1 b^-1, the right one first, with a = nothing moves and b = (1 2 3)."
+          },
+          {
+            "say": "They move different things, so they don't get into each other's way."
+          }
+        ],
+        "note": "a and b commute."
+      }
+    },
+    {
+      "line": "commutator(R, U)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This isn't a permutation.",
+        "hint": "Write a list such as [2, 3, 1] or loops such as (1, 2, 3)."
+      }
+    },
+    {
+      "line": "farthest({(1, 2), (1, 2, 3, 4)})",
+      "result": {
+        "typed": "\\operatorname{farthest}\\left(\\left\\{\\left(1, 2\\right), \\left(1, 2, 3, 4\\right)\\right\\}\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Start with the solved puzzle, and try every move and every way back. Then do the same with everything new, again and again."
+          }
+        ],
+        "note": "There are 24 positions. One of them needs 6 moves, and none needs more.",
+        "table": {
+          "head": [
+            "Moves",
+            "Positions"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "5"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "4",
+              "5"
+            ],
+            [
+              "5",
+              "3"
+            ],
+            [
+              "6",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farthest(D_6)",
+      "result": {
+        "typed": "\\operatorname{farthest}\\left(D_{6}\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Start with the solved puzzle, and try every move and every way back. Then do the same with everything new, again and again."
+          }
+        ],
+        "note": "There are 12 positions. One of them needs 4 moves, and none needs more.",
+        "table": {
+          "head": [
+            "Moves",
+            "Positions"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "4",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farthest({R^2, U^2})",
+      "result": {
+        "typed": "\\operatorname{farthest}\\left(\\left\\{R^{2}, U^{2}\\right\\}\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Start with the solved puzzle, and try every move and every way back. Then do the same with everything new, again and again."
+          }
+        ],
+        "note": "There are 12 positions. One of them needs 6 moves, and none needs more.",
+        "table": {
+          "head": [
+            "Moves",
+            "Positions"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "2"
+            ],
+            [
+              "4",
+              "2"
+            ],
+            [
+              "5",
+              "2"
+            ],
+            [
+              "6",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "farthest({R, U})",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This puzzle has more than 20000 positions, too many to go through one by one.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "farthest(A_5)",
+      "result": {
+        "typed": "\\operatorname{farthest}\\left(A_{5}\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Start with the solved puzzle, and try every move and every way back. Then do the same with everything new, again and again."
+          }
+        ],
+        "note": "There are 60 positions. 8 of them need 4 moves, and none needs more.",
+        "table": {
+          "head": [
+            "Moves",
+            "Positions"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "6"
+            ],
+            [
+              "2",
+              "18"
+            ],
+            [
+              "3",
+              "27"
+            ],
+            [
+              "4",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "fewestmoves({(1, 2), (1, 2, 3, 4)}, (1, 3))",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(\\left\\{\\left(1, 2\\right), \\left(1, 2, 3, 4\\right)\\right\\}, \\left(1, 3\\right)\\right)",
+        "text": "a b b a b'",
+        "tex": "\\text{a b b a b'}",
+        "steps": [
+          {
+            "say": "a = (1 2)"
+          },
+          {
+            "say": "b = (1 2 3 4)"
+          }
+        ],
+        "note": "5 moves, done from left to right. There's no shorter way. The mark ' means the way back."
+      }
+    },
+    {
+      "line": "fewestmoves({(1, 2, 3), (3, 4, 5)}, (1, 2))",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(\\left\\{\\left(1, 2, 3\\right), \\left(3, 4, 5\\right)\\right\\}, \\left(1, 2\\right)\\right)",
+        "text": "impossible",
+        "tex": "\\text{impossible}",
+        "steps": [
+          {
+            "say": "The moves make 60 positions, and this one isn't among them."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fewestmoves({(1, 2, 3), (3, 4, 5)}, (1, 2)(3, 4))",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(\\left\\{\\left(1, 2, 3\\right), \\left(3, 4, 5\\right)\\right\\}, \\left(1, 2\\right) \\left(3, 4\\right)\\right)",
+        "text": "a b' a' b a",
+        "tex": "\\text{a b' a' b a}",
+        "steps": [
+          {
+            "say": "a = (1 2 3)"
+          },
+          {
+            "say": "b = (3 4 5)"
+          }
+        ],
+        "note": "5 moves, done from left to right. There's no shorter way. The mark ' means the way back."
+      }
+    },
+    {
+      "line": "fewestmoves(D_4, e)",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(D_{4}, e\\right)",
+        "text": "no move",
+        "tex": "\\text{no move}",
+        "steps": [
+          {
+            "say": "t = (1 2 3 4)"
+          },
+          {
+            "say": "f = (1 4)(2 3)"
+          }
+        ],
+        "note": "0 moves, done from left to right. There's no shorter way. The mark ' means the way back."
+      }
+    },
+    {
+      "line": "fewestmoves({R^2, U^2}, (R^2 U^2)^3)",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(\\left\\{R^{2}, U^{2}\\right\\}, \\left(R^{2}U^{2}\\right)^{3}\\right)",
+        "text": "R^2 U^2 R^2 U^2 R^2 U^2",
+        "tex": "\\text{R^2 U^2 R^2 U^2 R^2 U^2}",
+        "steps": [
+          {
+            "say": "R^2 = (6 32)(7 31)(8 30)(9 16)(10 15)(11 14)(12 13)(22 48)(23 47)(24 46)"
+          },
+          {
+            "say": "U^2 = (1 8)(2 7)(3 6)(4 5)(14 40)(15 39)(16 38)(19 48)(21 45)(24 43)"
+          }
+        ],
+        "note": "6 moves, done from left to right. There's no shorter way. The mark ' means the way back."
+      }
+    },
+    {
+      "line": "fewestmoves(D_5, [1, 5, 4, 3, 2])",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(D_{5}, \\left[1, 5, 4, 3, 2\\right]\\right)",
+        "text": "t' f",
+        "tex": "\\text{t' f}",
+        "steps": [
+          {
+            "say": "t = (1 2 3 4 5)"
+          },
+          {
+            "say": "f = (1 5)(2 4)"
+          }
+        ],
+        "note": "2 moves, done from left to right. There's no shorter way. The mark ' means the way back."
+      }
+    },
+    {
+      "line": "fewestmoves(S_4, (4, 5))",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(S_{4}, \\left(4, 5\\right)\\right)",
+        "text": "impossible",
+        "tex": "\\text{impossible}",
+        "steps": [
+          {
+            "say": "The moves make 24 positions, and this one isn't among them."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fewestmoves(A_5, (1, 2, 3, 4, 5))",
+      "result": {
+        "typed": "\\operatorname{fewestmoves}\\left(A_{5}, \\left(1, 2, 3, 4, 5\\right)\\right)",
+        "text": "a_1 a_2' a_3",
+        "tex": "\\text{a_1 a_2' a_3}",
+        "steps": [
+          {
+            "say": "a_1 = (1 2 3)"
+          },
+          {
+            "say": "a_2 = (1 2 4)"
+          },
+          {
+            "say": "a_3 = (1 2 5)"
+          }
+        ],
+        "note": "3 moves, done from left to right. There's no shorter way. The mark ' means the way back."
+      }
+    },
+    {
+      "line": "rubik(R U R' U')",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R U R'U'\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          },
+          {
+            "say": "Everything is home after 6 times, the smallest number that 3 and 6 divide."
+          }
+        ],
+        "note": "It touches 4 corners and 3 edges, and leaves the other 13 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "2 corners",
+              "UBL UBR",
+              "twisted",
+              "6"
+            ],
+            [
+              "2 corners",
+              "UFR DFR",
+              "twisted",
+              "6"
+            ],
+            [
+              "3 edges",
+              "UB FR UR",
+              "straight",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik(R U)",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R U\\right)",
+        "text": "105",
+        "tex": "105",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          },
+          {
+            "say": "Everything is home after 105 times, the smallest number that 3, 7 and 15 divide."
+          }
+        ],
+        "note": "It touches 6 corners and 7 edges, and leaves the other 7 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "5 corners",
+              "UBL UBR DBR DFR UFL",
+              "twisted",
+              "15"
+            ],
+            [
+              "1 corner",
+              "UFR",
+              "twisted",
+              "3"
+            ],
+            [
+              "7 edges",
+              "UL UB UR BR DR FR UF",
+              "straight",
+              "7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik(R)",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          }
+        ],
+        "note": "It touches 4 corners and 4 edges, and leaves the other 12 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "4 corners",
+              "UBR DBR DFR UFR",
+              "straight",
+              "4"
+            ],
+            [
+              "4 edges",
+              "UR BR DR FR",
+              "straight",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik(R R')",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R R'\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          }
+        ],
+        "note": "Nothing moves. The cube is solved again."
+      }
+    },
+    {
+      "line": "rubik(R U R' U R U^2 R')",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R U R'U R U^{2}R'\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          },
+          {
+            "say": "Everything is home after 6 times, the smallest number that 3 and 6 divide."
+          }
+        ],
+        "note": "It touches 4 corners and 3 edges, and leaves the other 13 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "2 corners",
+              "UBL UFR",
+              "twisted",
+              "6"
+            ],
+            [
+              "2 corners",
+              "UFL UBR",
+              "twisted",
+              "6"
+            ],
+            [
+              "3 edges",
+              "UL UR UB",
+              "straight",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik((R U R' U')^6)",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(\\left(R U R'U'\\right)^{6}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          }
+        ],
+        "note": "Nothing moves. The cube is solved again."
+      }
+    },
+    {
+      "line": "rubik(F B^2 L D' R^-1)",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(F B^{2}L D'R^{-1}\\right)",
+        "text": "720",
+        "tex": "720",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          },
+          {
+            "say": "Everything is home after 720 times, the smallest number that 8, 9, 15 and 16 divide."
+          }
+        ],
+        "note": "It touches 8 corners and 12 edges. That's every piece.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "5 corners",
+              "UBL DBR UFL DFR UBR",
+              "twisted",
+              "15"
+            ],
+            [
+              "3 corners",
+              "UFR DFL DBL",
+              "twisted",
+              "9"
+            ],
+            [
+              "8 edges",
+              "UL FL UF DR DF DB UB BR",
+              "flipped",
+              "16"
+            ],
+            [
+              "4 edges",
+              "UR FR DL BL",
+              "flipped",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik(R U R' U' R' F R^2 U' R' U' R U R' F')",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R U R'U'R'F R^{2}U'R'U'R U R'F'\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          }
+        ],
+        "note": "It touches 2 corners and 2 edges, and leaves the other 16 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "2 corners",
+              "UBR UFR",
+              "straight",
+              "2"
+            ],
+            [
+              "2 edges",
+              "UL UR",
+              "straight",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik(R^2 L^2 U^2 D^2 F^2 B^2)",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R^{2}L^{2}U^{2}D^{2}F^{2}B^{2}\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          }
+        ],
+        "note": "It touches 12 edges, and leaves the other 8 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "2 edges",
+              "UL DR",
+              "straight",
+              "2"
+            ],
+            [
+              "2 edges",
+              "UB DF",
+              "straight",
+              "2"
+            ],
+            [
+              "2 edges",
+              "UF DB",
+              "straight",
+              "2"
+            ],
+            [
+              "2 edges",
+              "UR DL",
+              "straight",
+              "2"
+            ],
+            [
+              "2 edges",
+              "BR FL",
+              "straight",
+              "2"
+            ],
+            [
+              "2 edges",
+              "FR BL",
+              "straight",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik(x)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This isn't a turn of the cube.",
+        "hint": "The faces are U, D, L, R, F and B. Write R for a quarter turn, R' for the way back and R^2 for a half turn."
+      }
+    },
+    {
+      "line": "rubik(R'' U)",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R''U\\right)",
+        "text": "105",
+        "tex": "105",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          },
+          {
+            "say": "Everything is home after 105 times, the smallest number that 3, 7 and 15 divide."
+          }
+        ],
+        "note": "It touches 6 corners and 7 edges, and leaves the other 7 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "5 corners",
+              "UBL UBR DBR DFR UFL",
+              "twisted",
+              "15"
+            ],
+            [
+              "1 corner",
+              "UFR",
+              "twisted",
+              "3"
+            ],
+            [
+              "7 edges",
+              "UL UB UR BR DR FR UF",
+              "straight",
+              "7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "rubik(2)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This isn't a turn of the cube.",
+        "hint": "The faces are U, D, L, R, F and B. Write R for a quarter turn, R' for the way back and R^2 for a half turn."
+      }
+    },
+    {
+      "line": "rubik(R' D' R D)",
+      "result": {
+        "typed": "\\operatorname{rubik}\\left(R'D'R D\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The moves are done from left to right."
+          },
+          {
+            "say": "Follow each piece. After a loop, it's back in its place, but maybe twisted or flipped. Then it takes 3 or 2 rounds until it's right."
+          },
+          {
+            "say": "Everything is home after 6 times, the smallest number that 3 and 6 divide."
+          }
+        ],
+        "note": "It touches 4 corners and 3 edges, and leaves the other 13 pieces alone.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Loop",
+            "After one round",
+            "Home after"
+          ],
+          "rows": [
+            [
+              "2 corners",
+              "UFR DFR",
+              "twisted",
+              "6"
+            ],
+            [
+              "2 corners",
+              "DBR DBL",
+              "twisted",
+              "6"
+            ],
+            [
+              "3 edges",
+              "DR DB FR",
+              "straight",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cubelaws(1, 0, 0)",
+      "result": {
+        "typed": "\\operatorname{cubelaws}\\left(1, 0, 0\\right)",
+        "text": "impossible",
+        "tex": "\\text{impossible}",
+        "steps": [
+          {
+            "say": "1 swap of two pieces: odd. But each turn makes two loops of 4, one of corners and one of edges, and that's even."
+          },
+          {
+            "say": "The twists of the corners add up to 0 thirds of a turn: a multiple of 3, so that's fine."
+          },
+          {
+            "say": "0 flipped edges: even, so that's fine."
+          }
+        ],
+        "note": "Someone took this cube apart. Out of 12 cubes that are put together at random, 11 can't be solved."
+      }
+    },
+    {
+      "line": "cubelaws(2, 3, 2)",
+      "result": {
+        "typed": "\\operatorname{cubelaws}\\left(2, 3, 2\\right)",
+        "text": "possible",
+        "tex": "\\text{possible}",
+        "steps": [
+          {
+            "say": "2 swaps of two pieces: even, so that's fine."
+          },
+          {
+            "say": "The twists of the corners add up to 3 thirds of a turn: a multiple of 3, so that's fine."
+          },
+          {
+            "say": "2 flipped edges: even, so that's fine."
+          }
+        ]
+      }
+    },
+    {
+      "line": "cubelaws(0, 1, 0)",
+      "result": {
+        "typed": "\\operatorname{cubelaws}\\left(0, 1, 0\\right)",
+        "text": "impossible",
+        "tex": "\\text{impossible}",
+        "steps": [
+          {
+            "say": "0 swaps of two pieces: even, so that's fine."
+          },
+          {
+            "say": "The twists of the corners add up to 1 third of a turn: no multiple of 3. But each turn of a face adds a multiple of 3."
+          },
+          {
+            "say": "0 flipped edges: even, so that's fine."
+          }
+        ],
+        "note": "Someone took this cube apart. Out of 12 cubes that are put together at random, 11 can't be solved."
+      }
+    },
+    {
+      "line": "cubelaws(0, -3, 0)",
+      "result": {
+        "typed": "\\operatorname{cubelaws}\\left(0, -3, 0\\right)",
+        "text": "possible",
+        "tex": "\\text{possible}",
+        "steps": [
+          {
+            "say": "0 swaps of two pieces: even, so that's fine."
+          },
+          {
+            "say": "The twists of the corners add up to -3 thirds of a turn: a multiple of 3, so that's fine."
+          },
+          {
+            "say": "0 flipped edges: even, so that's fine."
+          }
+        ]
+      }
+    },
+    {
+      "line": "cubelaws(0, 2, 1)",
+      "result": {
+        "typed": "\\operatorname{cubelaws}\\left(0, 2, 1\\right)",
+        "text": "impossible",
+        "tex": "\\text{impossible}",
+        "steps": [
+          {
+            "say": "0 swaps of two pieces: even, so that's fine."
+          },
+          {
+            "say": "The twists of the corners add up to 2 thirds of a turn: no multiple of 3. But each turn of a face adds a multiple of 3."
+          },
+          {
+            "say": "1 flipped edge: odd. But each turn flips 0 or 4 edges."
+          }
+        ],
+        "note": "Someone took this cube apart. Out of 12 cubes that are put together at random, 11 can't be solved."
+      }
+    },
+    {
+      "line": "cubelaws(-1, 0, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The number of swaps and of flipped edges can't be below zero.",
+        "hint": ""
       }
     }
   ],

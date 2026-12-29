@@ -44,7 +44,7 @@ export function loopsOf(p) {
   return out;
 }
 
-const asLoops = (p) => loopsOf(p).map(loop).join('') || 'nothing moves';
+export const asLoops = (p) => loopsOf(p).map(loop).join('') || 'nothing moves';
 /** First q, then p. */
 export const after = (p, q) => q.map((k) => p[k - 1]);
 
