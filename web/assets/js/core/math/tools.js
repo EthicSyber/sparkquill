@@ -19,6 +19,7 @@ import * as cd from './codes.js';
 import * as co from './columns.js';
 import * as cn from './connections.js';
 import * as ct from './counting.js';
+import * as nn from './nearness.js';
 import * as ne from './networks.js';
 import * as da from './data.js';
 import * as de from './derivatives.js';
@@ -2514,6 +2515,22 @@ function codeRows(rows, clock) {
   return [all.map((r) => wholes(r).map(Number)), clockOf(clock)];
 }
 
+const boundTool = (side) => (v) => {
+  if (v instanceof Rel || (isTree(v) && isCompound(v))) {
+    const found = solveTool(v).value;
+    if (!(found instanceof al.Solutions)) throw new MathDomainError('This needs an inequality in one letter, such as x^2 < 2.');
+    return explained(nn.boundOfSolutions(found, side));
+  }
+  if (v instanceof SetOf)
+    return explained(
+      nn.boundOfSet(
+        v.items.map((x) => expression(x)),
+        side,
+      ),
+    );
+  return explained(nn.bound(expression(v), side));
+};
+
 function onePoly(t) {
   const e = expression(valueOf(t));
   const names = letters(e);
@@ -3297,6 +3314,15 @@ const RUN = {
   splittypes: ringTool(ro.splitTypes, onePoly),
   galois: ringTool(ro.galois, onePoly),
   solvable: ofGroup(ro.solvable),
+  supremum: boundTool(1),
+  infimum: boundTool(-1),
+  rising: (e) => explained(nn.rising(expression(e))),
+  fromwhere: (e, h) => explained(nn.fromWhere(expression(e), expression(h))),
+  cauchyfrom: (e, h) => explained(nn.cauchyFrom(expression(e), expression(h))),
+  clusters: (e) => explained(nn.clusters(expression(e))),
+  fractionin: (a, b) => explained(nn.fractionIn(expression(a), expression(b))),
+  babylon: (a, b, k) => explained(nn.babylon(expression(a), expression(b), smallInt(k))),
+  ebounds: (n) => explained(nn.eBounds(smallInt(n))),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),

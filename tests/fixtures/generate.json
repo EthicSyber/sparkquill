@@ -265094,96 +265094,6201 @@
       "explanation": "It has loops of three out of five things, and their commutators are all of these loops again. The others go down to $`e`$ in commutative steps."
     },
     {
-      "id": "angle-letter-t-9e39f6a2",
+      "id": "lms-sup-t-9e39f6a2",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 7x - 55`$",
+      "prompt": "What's the supremum of all numbers $`11 - \\frac{8}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "11"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = 3x - 55`$. Add $`55`$ to both sides: $`69 = 3x`$. So $`x = 23`$."
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`11 - 8 = 3`$ and come as close to $`11`$ as you like."
     },
     {
-      "id": "angle-letter-t-3c717053",
+      "id": "lms-sup-t-3c717053",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 5x - 66`$",
+      "prompt": "What's the infimum of all numbers $`11 - \\frac{2}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "9"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = 3x - 66`$. Add $`66`$ to both sides: $`69 = 3x`$. So $`x = 23`$."
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`11 - 2 = 9`$ and come as close to $`11`$ as you like."
     },
     {
-      "id": "angle-letter-t-daa8ea04",
+      "id": "lms-sup-t-daa8ea04",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 15 = 8x - 77`$",
+      "prompt": "What's the supremum of all numbers $`11 - \\frac{8}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
       "shell": "answer>",
       "accept": [
-        "x = 23"
+        "11"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`15 = 4x - 77`$. Add $`77`$ to both sides: $`92 = 4x`$. So $`x = 23`$."
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`11 - 8 = 3`$ and come as close to $`11`$ as you like."
     },
     {
-      "id": "angle-letter-t-78e063b5",
+      "id": "lms-sup-t-78e063b5",
       "type": "command",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 4x - 4`$",
+      "prompt": "What's the supremum of all numbers $`3 - \\frac{3}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
       "shell": "answer>",
       "accept": [
-        "x = 12"
+        "3"
       ],
       "match": "math",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 2x - 4`$. Add $`4`$ to both sides: $`24 = 2x`$. So $`x = 12`$."
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`3 - 3 = 0`$ and come as close to $`3`$ as you like."
     },
     {
-      "id": "angle-letter-c-9e39f6a2",
+      "id": "lms-sup-c-9e39f6a2",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 14 = 7x - 55`$",
+      "prompt": "What's the supremum of all numbers $`11 - \\frac{8}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 24`$"
+          "text": "$`12`$"
         },
         {
           "id": "B",
-          "text": "$`x = 22`$"
+          "text": "$`0`$"
         },
         {
           "id": "C",
-          "text": "$`x = 37`$"
+          "text": "$`11`$"
         },
         {
           "id": "D",
-          "text": "$`x = 23`$"
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`11 - 8 = 3`$ and come as close to $`11`$ as you like."
+    },
+    {
+      "id": "lms-sup-c-3c717053",
+      "type": "multiple-choice",
+      "prompt": "What's the infimum of all numbers $`11 - \\frac{2}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`11 - 2 = 9`$ and come as close to $`11`$ as you like."
+    },
+    {
+      "id": "lms-sup-c-daa8ea04",
+      "type": "multiple-choice",
+      "prompt": "What's the supremum of all numbers $`11 - \\frac{8}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
         }
       ],
       "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`14 = 3x - 55`$. Add $`55`$ to both sides: $`69 = 3x`$. So $`x = 23`$."
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`11 - 8 = 3`$ and come as close to $`11`$ as you like."
     },
     {
-      "id": "angle-letter-c-3c717053",
+      "id": "lms-sup-c-78e063b5",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 3 = 5x - 66`$",
+      "prompt": "What's the supremum of all numbers $`3 - \\frac{3}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
       "choices": [
         {
           "id": "A",
-          "text": "$`x = 22`$"
+          "text": "$`3`$"
         },
         {
           "id": "B",
-          "text": "$`x = 25`$"
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "You take away less and less, so the numbers rise from $`3 - 3 = 0`$ and come as close to $`3`$ as you like."
+    },
+    {
+      "id": "lms-inf-sum-t-9e39f703",
+      "type": "command",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{6}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 2`$: $`2 + 3 = 5`$."
+    },
+    {
+      "id": "lms-inf-sum-t-3c7170b4",
+      "type": "command",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{6}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 2`$: $`2 + 3 = 5`$."
+    },
+    {
+      "id": "lms-inf-sum-t-daa8ea65",
+      "type": "command",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{20}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 4`$: $`4 + 5 = 9`$."
+    },
+    {
+      "id": "lms-inf-sum-t-78e06416",
+      "type": "command",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{30}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 5`$: $`5 + 6 = 11`$."
+    },
+    {
+      "id": "lms-inf-sum-c-9e39f703",
+      "type": "multiple-choice",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{6}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 2`$: $`2 + 3 = 5`$."
+    },
+    {
+      "id": "lms-inf-sum-c-3c7170b4",
+      "type": "multiple-choice",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{6}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 2`$: $`2 + 3 = 5`$."
+    },
+    {
+      "id": "lms-inf-sum-c-daa8ea65",
+      "type": "multiple-choice",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{20}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 4`$: $`4 + 5 = 9`$."
+    },
+    {
+      "id": "lms-inf-sum-c-78e06416",
+      "type": "multiple-choice",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{30}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`31`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The numbers fall at first and rise later. The smallest one is at $`n = 5`$: $`5 + 6 = 11`$."
+    },
+    {
+      "id": "lms-square-t-9e39f764",
+      "type": "command",
+      "prompt": "What's the infimum of all $`x`$ with $`(x + 6)^2 < 36`$?",
+      "shell": "answer>",
+      "accept": [
+        "-12"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`-6`$ than 6: $`-12 < x < 0`$."
+    },
+    {
+      "id": "lms-square-t-3c717115",
+      "type": "command",
+      "prompt": "What's the supremum of all $`x`$ with $`(x + 6)^2 < 4`$?",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`-6`$ than 2: $`-8 < x < -4`$."
+    },
+    {
+      "id": "lms-square-t-daa8eac6",
+      "type": "command",
+      "prompt": "What's the infimum of all $`x`$ with $`(x + 2)^2 < 25`$?",
+      "shell": "answer>",
+      "accept": [
+        "-7"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`-2`$ than 5: $`-7 < x < 3`$."
+    },
+    {
+      "id": "lms-square-t-78e06477",
+      "type": "command",
+      "prompt": "What's the supremum of all $`x`$ with $`(x)^2 < 64`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`0`$ than 8: $`-8 < x < 8`$."
+    },
+    {
+      "id": "lms-square-c-9e39f764",
+      "type": "multiple-choice",
+      "prompt": "What's the infimum of all $`x`$ with $`(x + 6)^2 < 36`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`30`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`-6`$ than 6: $`-12 < x < 0`$."
+    },
+    {
+      "id": "lms-square-c-3c717115",
+      "type": "multiple-choice",
+      "prompt": "What's the supremum of all $`x`$ with $`(x + 6)^2 < 4`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`-6`$ than 2: $`-8 < x < -4`$."
+    },
+    {
+      "id": "lms-square-c-daa8eac6",
+      "type": "multiple-choice",
+      "prompt": "What's the infimum of all $`x`$ with $`(x + 2)^2 < 25`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`23`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`-2`$ than 5: $`-7 < x < 3`$."
+    },
+    {
+      "id": "lms-square-c-78e06477",
+      "type": "multiple-choice",
+      "prompt": "What's the supremum of all $`x`$ with $`(x)^2 < 64`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`64`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to $`0`$ than 8: $`-8 < x < 8`$."
+    },
+    {
+      "id": "lms-max-c-9e39f7c5",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets of numbers, each with $`n = 1, 2, 3, \\dots`$, has a maximum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9n}{n + 1}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{2}{n^2}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "These numbers fall, so the first one is the largest. The others rise all the time, so none of them is the last."
+    },
+    {
+      "id": "lms-max-c-3c717176",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets of numbers, each with $`n = 1, 2, 3, \\dots`$, has a maximum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{10}{n + 6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{n}{n + 6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4 - \\frac{6}{n}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "These numbers fall, so the first one is the largest. The others rise all the time, so none of them is the last."
+    },
+    {
+      "id": "lms-max-c-daa8eb27",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets of numbers, each with $`n = 1, 2, 3, \\dots`$, has a maximum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8 + \\frac{1}{n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{n}{n + 1}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8 - \\frac{1}{n}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "These numbers fall, so the first one is the largest. The others rise all the time, so none of them is the last."
+    },
+    {
+      "id": "lms-max-c-78e064d8",
+      "type": "multiple-choice",
+      "prompt": "Which of these sets of numbers, each with $`n = 1, 2, 3, \\dots`$, has a maximum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{n}{n + 5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 - \\frac{5}{n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{n + 5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Edges of sets",
+      "difficulty": "entry",
+      "explanation": "These numbers fall, so the first one is the largest. The others rise all the time, so none of them is the last."
+    },
+    {
+      "id": "lms-mirror-t-9e39f826",
+      "type": "command",
+      "prompt": "A set $`A`$ has the supremum $`2`$ and the infimum $`0`$. What's the supremum of all numbers $`-3a + 9`$ with $`a`$ in $`A`$?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-3`$ turns the set around, so the lower edge becomes the upper one: $`-3 \\cdot 0 + 9 = 9`$."
+    },
+    {
+      "id": "lms-mirror-t-3c7171d7",
+      "type": "command",
+      "prompt": "A set $`A`$ has the supremum $`3`$ and the infimum $`-9`$. What's the supremum of all numbers $`-4a - 8`$ with $`a`$ in $`A`$?",
+      "shell": "answer>",
+      "accept": [
+        "28"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-4`$ turns the set around, so the lower edge becomes the upper one: $`-4 \\cdot (-9) - 8 = 28`$."
+    },
+    {
+      "id": "lms-mirror-t-daa8eb88",
+      "type": "command",
+      "prompt": "A set $`A`$ has the supremum $`7`$ and the infimum $`-9`$. What's the supremum of all numbers $`-3a - 6`$ with $`a`$ in $`A`$?",
+      "shell": "answer>",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-3`$ turns the set around, so the lower edge becomes the upper one: $`-3 \\cdot (-9) - 6 = 21`$."
+    },
+    {
+      "id": "lms-mirror-t-78e06539",
+      "type": "command",
+      "prompt": "A set $`A`$ has the supremum $`9`$ and the infimum $`-8`$. What's the supremum of all numbers $`-3a - 7`$ with $`a`$ in $`A`$?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-3`$ turns the set around, so the lower edge becomes the upper one: $`-3 \\cdot (-8) - 7 = 17`$."
+    },
+    {
+      "id": "lms-mirror-c-9e39f826",
+      "type": "multiple-choice",
+      "prompt": "A set $`A`$ has the supremum $`2`$ and the infimum $`0`$. What's the supremum of all numbers $`-3a + 9`$ with $`a`$ in $`A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-3`$ turns the set around, so the lower edge becomes the upper one: $`-3 \\cdot 0 + 9 = 9`$."
+    },
+    {
+      "id": "lms-mirror-c-3c7171d7",
+      "type": "multiple-choice",
+      "prompt": "A set $`A`$ has the supremum $`3`$ and the infimum $`-9`$. What's the supremum of all numbers $`-4a - 8`$ with $`a`$ in $`A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`36`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`28`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-4`$ turns the set around, so the lower edge becomes the upper one: $`-4 \\cdot (-9) - 8 = 28`$."
+    },
+    {
+      "id": "lms-mirror-c-daa8eb88",
+      "type": "multiple-choice",
+      "prompt": "A set $`A`$ has the supremum $`7`$ and the infimum $`-9`$. What's the supremum of all numbers $`-3a - 6`$ with $`a`$ in $`A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-27`$"
+        },
+        {
+          "id": "B",
+          "text": "$`27`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-3`$ turns the set around, so the lower edge becomes the upper one: $`-3 \\cdot (-9) - 6 = 21`$."
+    },
+    {
+      "id": "lms-mirror-c-78e06539",
+      "type": "multiple-choice",
+      "prompt": "A set $`A`$ has the supremum $`9`$ and the infimum $`-8`$. What's the supremum of all numbers $`-3a - 7`$ with $`a`$ in $`A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-34`$"
+        },
+        {
+          "id": "D",
+          "text": "$`17`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Edges of sets",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-3`$ turns the set around, so the lower edge becomes the upper one: $`-3 \\cdot (-8) - 7 = 17`$."
+    },
+    {
+      "id": "lms-dense-t-9e39f887",
+      "type": "command",
+      "prompt": "Find a fraction between $`a = 0.55`$ and $`b = 0.68`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "shell": "answer>",
+      "accept": [
+        "5/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.13`$, so $`n = 8`$. And $`na = 4.4`$, so $`m = 5`$."
+    },
+    {
+      "id": "lms-dense-t-3c717238",
+      "type": "command",
+      "prompt": "Find a fraction between $`a = 0.17`$ and $`b = 0.27`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "shell": "answer>",
+      "accept": [
+        "2/11"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.1`$, so $`n = 11`$. And $`na = 1.87`$, so $`m = 2`$."
+    },
+    {
+      "id": "lms-dense-t-daa8ebe9",
+      "type": "command",
+      "prompt": "Find a fraction between $`a = 0.35`$ and $`b = 0.46`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "shell": "answer>",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.11`$, so $`n = 10`$. And $`na = 3.5`$, so $`m = 4`$."
+    },
+    {
+      "id": "lms-dense-t-78e0659a",
+      "type": "command",
+      "prompt": "Find a fraction between $`a = 0.01`$ and $`b = 0.13`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "shell": "answer>",
+      "accept": [
+        "1/9"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.12`$, so $`n = 9`$. And $`na = 0.09`$, so $`m = 1`$."
+    },
+    {
+      "id": "lms-dense-c-9e39f887",
+      "type": "multiple-choice",
+      "prompt": "Find a fraction between $`a = 0.55`$ and $`b = 0.68`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.13`$, so $`n = 8`$. And $`na = 4.4`$, so $`m = 5`$."
+    },
+    {
+      "id": "lms-dense-c-3c717238",
+      "type": "multiple-choice",
+      "prompt": "Find a fraction between $`a = 0.17`$ and $`b = 0.27`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{11}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.1`$, so $`n = 11`$. And $`na = 1.87`$, so $`m = 2`$."
+    },
+    {
+      "id": "lms-dense-c-daa8ebe9",
+      "type": "multiple-choice",
+      "prompt": "Find a fraction between $`a = 0.35`$ and $`b = 0.46`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4}{11}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{10}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.11`$, so $`n = 10`$. And $`na = 3.5`$, so $`m = 4`$."
+    },
+    {
+      "id": "lms-dense-c-78e0659a",
+      "type": "multiple-choice",
+      "prompt": "Find a fraction between $`a = 0.01`$ and $`b = 0.13`$: take the smallest $`n`$ with $`\\frac{1}{n} < b - a`$, and the first whole number $`m`$ above $`na`$. What's $`\\frac{m}{n}`$ as short as possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{9}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "$`b - a = 0.12`$, so $`n = 9`$. And $`na = 0.09`$, so $`m = 1`$."
+    },
+    {
+      "id": "lms-archimedes-t-9e39f8e8",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{7}{n} < 0.29`$?",
+      "shell": "answer>",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{7}{0.29} = \\frac{700}{29}`$"
+    },
+    {
+      "id": "lms-archimedes-t-3c717299",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{2}{n} < 0.01`$?",
+      "shell": "answer>",
+      "accept": [
+        "201"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{2}{0.01} = 200`$"
+    },
+    {
+      "id": "lms-archimedes-t-daa8ec4a",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{7}{n} < 0.03`$?",
+      "shell": "answer>",
+      "accept": [
+        "234"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{7}{0.03} = \\frac{700}{3}`$"
+    },
+    {
+      "id": "lms-archimedes-t-78e065fb",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{8}{n} < 0.2`$?",
+      "shell": "answer>",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{8}{0.2} = 40`$"
+    },
+    {
+      "id": "lms-archimedes-c-9e39f8e8",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{7}{n} < 0.29`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`250`$"
+        },
+        {
+          "id": "B",
+          "text": "$`700`$"
+        },
+        {
+          "id": "C",
+          "text": "$`25`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{7}{0.29} = \\frac{700}{29}`$"
+    },
+    {
+      "id": "lms-archimedes-c-3c717299",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{2}{n} < 0.01`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2010`$"
+        },
+        {
+          "id": "B",
+          "text": "$`200`$"
+        },
+        {
+          "id": "C",
+          "text": "$`201`$"
+        },
+        {
+          "id": "D",
+          "text": "$`202`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{2}{0.01} = 200`$"
+    },
+    {
+      "id": "lms-archimedes-c-daa8ec4a",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{7}{n} < 0.03`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`234`$"
+        },
+        {
+          "id": "B",
+          "text": "$`700`$"
+        },
+        {
+          "id": "C",
+          "text": "$`235`$"
+        },
+        {
+          "id": "D",
+          "text": "$`233`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{7}{0.03} = \\frac{700}{3}`$"
+    },
+    {
+      "id": "lms-archimedes-c-78e065fb",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{8}{n} < 0.2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`800`$"
+        },
+        {
+          "id": "B",
+          "text": "$`42`$"
+        },
+        {
+          "id": "C",
+          "text": "$`41`$"
+        },
+        {
+          "id": "D",
+          "text": "$`410`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`n > \\frac{8}{0.2} = 40`$"
+    },
+    {
+      "id": "lms-bernoulli-t-9e39f949",
+      "type": "command",
+      "prompt": "What does Bernoulli's inequality give for $`1.02^{400}`$? It's at least...",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.02`$: $`1 + 400 \\cdot 0.02 = 9`$. In truth, it's more."
+    },
+    {
+      "id": "lms-bernoulli-t-3c7172fa",
+      "type": "command",
+      "prompt": "What does Bernoulli's inequality give for $`1.09^{230}`$? It's at least...",
+      "shell": "answer>",
+      "accept": [
+        "21.7"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.09`$: $`1 + 230 \\cdot 0.09 = 21.7`$. In truth, it's more."
+    },
+    {
+      "id": "lms-bernoulli-t-daa8ecab",
+      "type": "command",
+      "prompt": "What does Bernoulli's inequality give for $`1.06^{30}`$? It's at least...",
+      "shell": "answer>",
+      "accept": [
+        "2.8"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.06`$: $`1 + 30 \\cdot 0.06 = 2.8`$. In truth, it's more."
+    },
+    {
+      "id": "lms-bernoulli-t-78e0665c",
+      "type": "command",
+      "prompt": "What does Bernoulli's inequality give for $`1.05^{150}`$? It's at least...",
+      "shell": "answer>",
+      "accept": [
+        "8.5"
+      ],
+      "match": "math",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.05`$: $`1 + 150 \\cdot 0.05 = 8.5`$. In truth, it's more."
+    },
+    {
+      "id": "lms-bernoulli-c-9e39f949",
+      "type": "multiple-choice",
+      "prompt": "What does Bernoulli's inequality give for $`1.02^{400}`$? It's at least...",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`10`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.02`$: $`1 + 400 \\cdot 0.02 = 9`$. In truth, it's more."
+    },
+    {
+      "id": "lms-bernoulli-c-3c7172fa",
+      "type": "multiple-choice",
+      "prompt": "What does Bernoulli's inequality give for $`1.09^{230}`$? It's at least...",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`20.7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`43.4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22.7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21.7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.09`$: $`1 + 230 \\cdot 0.09 = 21.7`$. In truth, it's more."
+    },
+    {
+      "id": "lms-bernoulli-c-daa8ecab",
+      "type": "multiple-choice",
+      "prompt": "What does Bernoulli's inequality give for $`1.06^{30}`$? It's at least...",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2.8`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5.6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`31.8`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.06`$: $`1 + 30 \\cdot 0.06 = 2.8`$. In truth, it's more."
+    },
+    {
+      "id": "lms-bernoulli-c-78e0665c",
+      "type": "multiple-choice",
+      "prompt": "What does Bernoulli's inequality give for $`1.05^{150}`$? It's at least...",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`8.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`157.5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7.5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9.5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Between the fractions",
+      "difficulty": "entry",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ with $`h = 0.05`$: $`1 + 150 \\cdot 0.05 = 8.5`$. In truth, it's more."
+    },
+    {
+      "id": "lms-hole-t-9e39f9aa",
+      "type": "command",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "4/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 1`$, the top is $`4`$, and the bottom is $`3`$."
+    },
+    {
+      "id": "lms-hole-t-3c71735b",
+      "type": "command",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = \\frac{2}{9}`$?",
+      "shell": "answer>",
+      "accept": [
+        "11/10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = \\frac{2}{9}`$, the top is $`\\frac{22}{9}`$, and the bottom is $`\\frac{20}{9}`$."
+    },
+    {
+      "id": "lms-hole-t-daa8ed0c",
+      "type": "command",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = \\frac{7}{6}`$?",
+      "shell": "answer>",
+      "accept": [
+        "26/19"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = \\frac{7}{6}`$, the top is $`\\frac{13}{3}`$, and the bottom is $`\\frac{19}{6}`$."
+    },
+    {
+      "id": "lms-hole-t-78e066bd",
+      "type": "command",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = \\frac{3}{8}`$?",
+      "shell": "answer>",
+      "accept": [
+        "22/19"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = \\frac{3}{8}`$, the top is $`\\frac{11}{4}`$, and the bottom is $`\\frac{19}{8}`$."
+    },
+    {
+      "id": "lms-hole-c-9e39f9aa",
+      "type": "multiple-choice",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = 1`$, the top is $`4`$, and the bottom is $`3`$."
+    },
+    {
+      "id": "lms-hole-c-3c71735b",
+      "type": "multiple-choice",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = \\frac{2}{9}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{10}{11}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{10}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{13}{20}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{20}{11}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = \\frac{2}{9}`$, the top is $`\\frac{22}{9}`$, and the bottom is $`\\frac{20}{9}`$."
+    },
+    {
+      "id": "lms-hole-c-daa8ed0c",
+      "type": "multiple-choice",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = \\frac{7}{6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{20}{19}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{19}{13}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{26}{19}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{13}{19}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = \\frac{7}{6}`$, the top is $`\\frac{13}{3}`$, and the bottom is $`\\frac{19}{6}`$."
+    },
+    {
+      "id": "lms-hole-c-78e066bd",
+      "type": "multiple-choice",
+      "prompt": "The recipe $`y = \\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = \\frac{3}{8}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{22}{19}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{19}{11}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{19}{22}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{11}{19}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Between the fractions",
+      "difficulty": "intermediate",
+      "explanation": "With $`x = \\frac{3}{8}`$, the top is $`\\frac{11}{4}`$, and the bottom is $`\\frac{19}{8}`$."
+    },
+    {
+      "id": "lms-around-t-9e39fa0b",
+      "type": "command",
+      "prompt": "How many whole numbers $`x`$ have $`|x - 8| < 1`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`8`$ to $`8`$. The ends $`7`$ and $`9`$ are exactly 1 away, so they don't count."
+    },
+    {
+      "id": "lms-around-t-3c7173bc",
+      "type": "command",
+      "prompt": "How many whole numbers $`x`$ have $`|x - 20| < 6`$?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`15`$ to $`25`$. The ends $`14`$ and $`26`$ are exactly 6 away, so they don't count."
+    },
+    {
+      "id": "lms-around-t-daa8ed6d",
+      "type": "command",
+      "prompt": "How many whole numbers $`x`$ have $`|x - 7| < 7`$?",
+      "shell": "answer>",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`1`$ to $`13`$. The ends $`0`$ and $`14`$ are exactly 7 away, so they don't count."
+    },
+    {
+      "id": "lms-around-t-78e0671e",
+      "type": "command",
+      "prompt": "How many whole numbers $`x`$ have $`|x + 7| < 2`$?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`-8`$ to $`-6`$. The ends $`-9`$ and $`-5`$ are exactly 2 away, so they don't count."
+    },
+    {
+      "id": "lms-around-c-9e39fa0b",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers $`x`$ have $`|x - 8| < 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`8`$ to $`8`$. The ends $`7`$ and $`9`$ are exactly 1 away, so they don't count."
+    },
+    {
+      "id": "lms-around-c-3c7173bc",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers $`x`$ have $`|x - 20| < 6`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`15`$ to $`25`$. The ends $`14`$ and $`26`$ are exactly 6 away, so they don't count."
+    },
+    {
+      "id": "lms-around-c-daa8ed6d",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers $`x`$ have $`|x - 7| < 7`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`1`$ to $`13`$. The ends $`0`$ and $`14`$ are exactly 7 away, so they don't count."
+    },
+    {
+      "id": "lms-around-c-78e0671e",
+      "type": "multiple-choice",
+      "prompt": "How many whole numbers $`x`$ have $`|x + 7| < 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "From $`-8`$ to $`-6`$. The ends $`-9`$ and $`-5`$ are exactly 2 away, so they don't count."
+    },
+    {
+      "id": "lms-detour-t-9e39fa6c",
+      "type": "command",
+      "prompt": "$`|x - 10| < 0.2`$ and $`|y - 10| < 0.29`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "shell": "answer>",
+      "accept": [
+        "0.49"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`10`$: $`0.2 + 0.29 = 0.49`$."
+    },
+    {
+      "id": "lms-detour-t-3c71741d",
+      "type": "command",
+      "prompt": "$`|x - 8| < 0.12`$ and $`|y - 8| < 0.09`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "shell": "answer>",
+      "accept": [
+        "0.21"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`8`$: $`0.12 + 0.09 = 0.21`$."
+    },
+    {
+      "id": "lms-detour-t-daa8edce",
+      "type": "command",
+      "prompt": "$`|x - 26| < 0.15`$ and $`|y - 26| < 0.16`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "shell": "answer>",
+      "accept": [
+        "0.31"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`26`$: $`0.15 + 0.16 = 0.31`$."
+    },
+    {
+      "id": "lms-detour-t-78e0677f",
+      "type": "command",
+      "prompt": "$`|x - 26| < 0.39`$ and $`|y - 26| < 0.34`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "shell": "answer>",
+      "accept": [
+        "0.73"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`26`$: $`0.39 + 0.34 = 0.73`$."
+    },
+    {
+      "id": "lms-detour-c-9e39fa6c",
+      "type": "multiple-choice",
+      "prompt": "$`|x - 10| < 0.2`$ and $`|y - 10| < 0.29`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.09`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.29`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.49`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`10`$: $`0.2 + 0.29 = 0.49`$."
+    },
+    {
+      "id": "lms-detour-c-3c71741d",
+      "type": "multiple-choice",
+      "prompt": "$`|x - 8| < 0.12`$ and $`|y - 8| < 0.09`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.42`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.21`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.22`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`8`$: $`0.12 + 0.09 = 0.21`$."
+    },
+    {
+      "id": "lms-detour-c-daa8edce",
+      "type": "multiple-choice",
+      "prompt": "$`|x - 26| < 0.15`$ and $`|y - 26| < 0.16`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.01`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.32`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.31`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.62`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`26`$: $`0.15 + 0.16 = 0.31`$."
+    },
+    {
+      "id": "lms-detour-c-78e0677f",
+      "type": "multiple-choice",
+      "prompt": "$`|x - 26| < 0.39`$ and $`|y - 26| < 0.34`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1.46`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.73`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.05`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.39`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "The detour through $`26`$: $`0.39 + 0.34 = 0.73`$."
+    },
+    {
+      "id": "lms-apart-t-9e39facd",
+      "type": "command",
+      "prompt": "$`|a| = 18`$ and $`|b| = 8`$. What's the smallest value that $`|a - b|`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If both have the same sign, it's $`18 - 8 = 10`$."
+    },
+    {
+      "id": "lms-apart-t-3c71747e",
+      "type": "command",
+      "prompt": "$`|a| = 17`$ and $`|b| = 7`$. What's the largest value that $`|a - b|`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "24"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If the signs differ, it's $`17 + 7 = 24`$."
+    },
+    {
+      "id": "lms-apart-t-daa8ee2f",
+      "type": "command",
+      "prompt": "$`|a| = 20`$ and $`|b| = 12`$. What's the smallest value that $`|a - b|`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If both have the same sign, it's $`20 - 12 = 8`$."
+    },
+    {
+      "id": "lms-apart-t-78e067e0",
+      "type": "command",
+      "prompt": "$`|a| = 7`$ and $`|b| = 2`$. What's the largest value that $`|a - b|`$ can have?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If the signs differ, it's $`7 + 2 = 9`$."
+    },
+    {
+      "id": "lms-apart-c-9e39facd",
+      "type": "multiple-choice",
+      "prompt": "$`|a| = 18`$ and $`|b| = 8`$. What's the smallest value that $`|a - b|`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`10`$"
+        },
+        {
+          "id": "D",
+          "text": "$`26`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If both have the same sign, it's $`18 - 8 = 10`$."
+    },
+    {
+      "id": "lms-apart-c-3c71747e",
+      "type": "multiple-choice",
+      "prompt": "$`|a| = 17`$ and $`|b| = 7`$. What's the largest value that $`|a - b|`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`17`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`24`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If the signs differ, it's $`17 + 7 = 24`$."
+    },
+    {
+      "id": "lms-apart-c-daa8ee2f",
+      "type": "multiple-choice",
+      "prompt": "$`|a| = 20`$ and $`|b| = 12`$. What's the smallest value that $`|a - b|`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`32`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If both have the same sign, it's $`20 - 12 = 8`$."
+    },
+    {
+      "id": "lms-apart-c-78e067e0",
+      "type": "multiple-choice",
+      "prompt": "$`|a| = 7`$ and $`|b| = 2`$. What's the largest value that $`|a - b|`$ can have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`7`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distances",
+      "difficulty": "entry",
+      "explanation": "If the signs differ, it's $`7 + 2 = 9`$."
+    },
+    {
+      "id": "lms-product-t-9e39fb2e",
+      "type": "command",
+      "prompt": "$`|a| \\le 2`$ and $`|B| \\le 2`$. $`a`$ differs from $`A`$ by at most $`0.01`$, and $`b`$ differs from $`B`$ by at most $`0.09`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "shell": "answer>",
+      "accept": [
+        "0.2"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`2 \\cdot 0.09 + 2 \\cdot 0.01 = 0.2`$"
+    },
+    {
+      "id": "lms-product-t-3c7174df",
+      "type": "command",
+      "prompt": "$`|a| \\le 11`$ and $`|B| \\le 2`$. $`a`$ differs from $`A`$ by at most $`0.06`$, and $`b`$ differs from $`B`$ by at most $`0.04`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "shell": "answer>",
+      "accept": [
+        "0.56"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`11 \\cdot 0.04 + 2 \\cdot 0.06 = 0.56`$"
+    },
+    {
+      "id": "lms-product-t-daa8ee90",
+      "type": "command",
+      "prompt": "$`|a| \\le 6`$ and $`|B| \\le 8`$. $`a`$ differs from $`A`$ by at most $`0.07`$, and $`b`$ differs from $`B`$ by at most $`0.03`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "shell": "answer>",
+      "accept": [
+        "0.74"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`6 \\cdot 0.03 + 8 \\cdot 0.07 = 0.74`$"
+    },
+    {
+      "id": "lms-product-t-78e06841",
+      "type": "command",
+      "prompt": "$`|a| \\le 11`$ and $`|B| \\le 10`$. $`a`$ differs from $`A`$ by at most $`0.01`$, and $`b`$ differs from $`B`$ by at most $`0.09`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "shell": "answer>",
+      "accept": [
+        "1.09"
+      ],
+      "match": "math",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`11 \\cdot 0.09 + 10 \\cdot 0.01 = 1.09`$"
+    },
+    {
+      "id": "lms-product-c-9e39fb2e",
+      "type": "multiple-choice",
+      "prompt": "$`|a| \\le 2`$ and $`|B| \\le 2`$. $`a`$ differs from $`A`$ by at most $`0.01`$, and $`b`$ differs from $`B`$ by at most $`0.09`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.29`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.4`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`2 \\cdot 0.09 + 2 \\cdot 0.01 = 0.2`$"
+    },
+    {
+      "id": "lms-product-c-3c7174df",
+      "type": "multiple-choice",
+      "prompt": "$`|a| \\le 11`$ and $`|B| \\le 2`$. $`a`$ differs from $`A`$ by at most $`0.06`$, and $`b`$ differs from $`B`$ by at most $`0.04`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.74`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.56`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2.2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`11 \\cdot 0.04 + 2 \\cdot 0.06 = 0.56`$"
+    },
+    {
+      "id": "lms-product-c-daa8ee90",
+      "type": "multiple-choice",
+      "prompt": "$`|a| \\le 6`$ and $`|B| \\le 8`$. $`a`$ differs from $`A`$ by at most $`0.07`$, and $`b`$ differs from $`B`$ by at most $`0.03`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0.74`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4.8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0.66`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`6 \\cdot 0.03 + 8 \\cdot 0.07 = 0.74`$"
+    },
+    {
+      "id": "lms-product-c-78e06841",
+      "type": "multiple-choice",
+      "prompt": "$`|a| \\le 11`$ and $`|B| \\le 10`$. $`a`$ differs from $`A`$ by at most $`0.01`$, and $`b`$ differs from $`B`$ by at most $`0.09`$. What does $`|a| \\cdot |b - B| + |B| \\cdot |a - A|`$ give as a bound for $`|ab - AB|`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1.01`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1.09`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0.1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Distances",
+      "difficulty": "advanced",
+      "explanation": "$`11 \\cdot 0.09 + 10 \\cdot 0.01 = 1.09`$"
+    },
+    {
+      "id": "lms-limit-t-9e39fb8f",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{9n + 3}{9n + 4}`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`1`$ is left."
+    },
+    {
+      "id": "lms-limit-t-3c717540",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{3n + 5}{2n + 6}`$?",
+      "shell": "answer>",
+      "accept": [
+        "3/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`\\frac{3}{2}`$ is left."
+    },
+    {
+      "id": "lms-limit-t-daa8eef1",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{9n - 9}{7n + 2}`$?",
+      "shell": "answer>",
+      "accept": [
+        "9/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`\\frac{9}{7}`$ is left."
+    },
+    {
+      "id": "lms-limit-t-78e068a2",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{4n - 1}{2n + 8}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`2`$ is left."
+    },
+    {
+      "id": "lms-limit-c-9e39fb8f",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{9n + 3}{9n + 4}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{12}{13}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`1`$ is left."
+    },
+    {
+      "id": "lms-limit-c-3c717540",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{3n + 5}{2n + 6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{6}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`\\frac{3}{2}`$ is left."
+    },
+    {
+      "id": "lms-limit-c-daa8eef1",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{9n - 9}{7n + 2}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{9}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\frac{9}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`\\frac{9}{7}`$ is left."
+    },
+    {
+      "id": "lms-limit-c-78e068a2",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{4n - 1}{2n + 8}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{1}{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{10}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$. $`\\frac{1}{n}`$ goes to 0, and $`2`$ is left."
+    },
+    {
+      "id": "lms-distance-t-9e39fbf0",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{9n + 51}{n + 5}`$ goes to $`9`$. What's the distance $`|a_n - 9|`$ as one fraction?",
+      "shell": "answer>",
+      "accept": [
+        "6/(n + 5)"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`9n + 51 - 9(n + 5) = 6`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-distance-t-3c7175a1",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{5n + 41}{n + 7}`$ goes to $`5`$. What's the distance $`|a_n - 5|`$ as one fraction?",
+      "shell": "answer>",
+      "accept": [
+        "6/(n + 7)"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`5n + 41 - 5(n + 7) = 6`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-distance-t-daa8ef52",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{n - 1}{n + 4}`$ goes to $`1`$. What's the distance $`|a_n - 1|`$ as one fraction?",
+      "shell": "answer>",
+      "accept": [
+        "5/(n + 4)"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n - 1 - 1(n + 4) = -5`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-distance-t-78e06903",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{8n + 26}{n + 4}`$ goes to $`8`$. What's the distance $`|a_n - 8|`$ as one fraction?",
+      "shell": "answer>",
+      "accept": [
+        "6/(n + 4)"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`8n + 26 - 8(n + 4) = -6`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-distance-c-9e39fbf0",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{9n + 51}{n + 5}`$ goes to $`9`$. What's the distance $`|a_n - 9|`$ as one fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{n + 5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{6}{n + 5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6n}{n + 5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{n}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`9n + 51 - 9(n + 5) = 6`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-distance-c-3c7175a1",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{5n + 41}{n + 7}`$ goes to $`5`$. What's the distance $`|a_n - 5|`$ as one fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{42}{n + 7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{n + 7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6n}{n + 7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`5n + 41 - 5(n + 7) = 6`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-distance-c-daa8ef52",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{n - 1}{n + 4}`$ goes to $`1`$. What's the distance $`|a_n - 1|`$ as one fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{6}{n + 4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{n + 4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2}{n + 4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5n}{n + 4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n - 1 - 1(n + 4) = -5`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-distance-c-78e06903",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{8n + 26}{n + 4}`$ goes to $`8`$. What's the distance $`|a_n - 8|`$ as one fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{27}{n + 4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{6}{n + 4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6n}{n + 4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6}{n}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`8n + 26 - 8(n + 4) = -6`$, and the distance has no sign."
+    },
+    {
+      "id": "lms-place-t-9e39fc51",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{n + 7}{n + 9}`$ and $`L = 1`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{10}`$?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{2}{n + 9}`$. It's below $`\\frac{1}{10}`$ if $`n + 9 > 20`$."
+    },
+    {
+      "id": "lms-place-t-3c717602",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{8n + 41}{n + 4}`$ and $`L = 8`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{20}`$?",
+      "shell": "answer>",
+      "accept": [
+        "177"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{9}{n + 4}`$. It's below $`\\frac{1}{20}`$ if $`n + 4 > 180`$."
+    },
+    {
+      "id": "lms-place-t-daa8efb3",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{3n + 15}{n + 3}`$ and $`L = 3`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{100}`$?",
+      "shell": "answer>",
+      "accept": [
+        "598"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{6}{n + 3}`$. It's below $`\\frac{1}{100}`$ if $`n + 3 > 600`$."
+    },
+    {
+      "id": "lms-place-t-78e06964",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{5n + 26}{n + 7}`$ and $`L = 5`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{5}`$?",
+      "shell": "answer>",
+      "accept": [
+        "39"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{9}{n + 7}`$. It's below $`\\frac{1}{5}`$ if $`n + 7 > 45`$."
+    },
+    {
+      "id": "lms-place-c-9e39fc51",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{n + 7}{n + 9}`$ and $`L = 1`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{10}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`13`$"
+        },
+        {
+          "id": "B",
+          "text": "$`12`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`21`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{2}{n + 9}`$. It's below $`\\frac{1}{10}`$ if $`n + 9 > 20`$."
+    },
+    {
+      "id": "lms-place-c-3c717602",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{8n + 41}{n + 4}`$ and $`L = 8`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{20}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`177`$"
+        },
+        {
+          "id": "B",
+          "text": "$`180`$"
+        },
+        {
+          "id": "C",
+          "text": "$`176`$"
+        },
+        {
+          "id": "D",
+          "text": "$`181`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{9}{n + 4}`$. It's below $`\\frac{1}{20}`$ if $`n + 4 > 180`$."
+    },
+    {
+      "id": "lms-place-c-daa8efb3",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{3n + 15}{n + 3}`$ and $`L = 3`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{100}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`600`$"
+        },
+        {
+          "id": "B",
+          "text": "$`601`$"
+        },
+        {
+          "id": "C",
+          "text": "$`599`$"
+        },
+        {
+          "id": "D",
+          "text": "$`598`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{6}{n + 3}`$. It's below $`\\frac{1}{100}`$ if $`n + 3 > 600`$."
+    },
+    {
+      "id": "lms-place-c-78e06964",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{5n + 26}{n + 7}`$ and $`L = 5`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{5}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`39`$"
+        },
+        {
+          "id": "C",
+          "text": "$`46`$"
+        },
+        {
+          "id": "D",
+          "text": "$`38`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{9}{n + 7}`$. It's below $`\\frac{1}{5}`$ if $`n + 7 > 45`$."
+    },
+    {
+      "id": "lms-wobble-t-9e39fcb2",
+      "type": "command",
+      "prompt": "$`a_n = 8 + \\frac{7 \\cdot (-1)^n}{n}`$ goes to $`8`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{29}`$?",
+      "shell": "answer>",
+      "accept": [
+        "204"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{7}{n}`$, whatever the sign does. So $`n > 7 \\cdot 29 = 203`$."
+    },
+    {
+      "id": "lms-wobble-t-3c717663",
+      "type": "command",
+      "prompt": "$`a_n = 1 + \\frac{3 \\cdot (-1)^n}{n}`$ goes to $`1`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{3}`$?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{3}{n}`$, whatever the sign does. So $`n > 3 \\cdot 3 = 9`$."
+    },
+    {
+      "id": "lms-wobble-t-daa8f014",
+      "type": "command",
+      "prompt": "$`a_n = 1 + \\frac{6 \\cdot (-1)^n}{n}`$ goes to $`1`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{21}`$?",
+      "shell": "answer>",
+      "accept": [
+        "127"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{6}{n}`$, whatever the sign does. So $`n > 6 \\cdot 21 = 126`$."
+    },
+    {
+      "id": "lms-wobble-t-78e069c5",
+      "type": "command",
+      "prompt": "$`a_n = 4 + \\frac{(-1)^n}{n}`$ goes to $`4`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{21}`$?",
+      "shell": "answer>",
+      "accept": [
+        "22"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{1}{n}`$, whatever the sign does. So $`n > 1 \\cdot 21 = 21`$."
+    },
+    {
+      "id": "lms-wobble-c-9e39fcb2",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 8 + \\frac{7 \\cdot (-1)^n}{n}`$ goes to $`8`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{29}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`212`$"
+        },
+        {
+          "id": "B",
+          "text": "$`203`$"
+        },
+        {
+          "id": "C",
+          "text": "$`408`$"
+        },
+        {
+          "id": "D",
+          "text": "$`204`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{7}{n}`$, whatever the sign does. So $`n > 7 \\cdot 29 = 203`$."
+    },
+    {
+      "id": "lms-wobble-c-3c717663",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 1 + \\frac{3 \\cdot (-1)^n}{n}`$ goes to $`1`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{3}{n}`$, whatever the sign does. So $`n > 3 \\cdot 3 = 9`$."
+    },
+    {
+      "id": "lms-wobble-c-daa8f014",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 1 + \\frac{6 \\cdot (-1)^n}{n}`$ goes to $`1`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{21}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`254`$"
+        },
+        {
+          "id": "B",
+          "text": "$`128`$"
+        },
+        {
+          "id": "C",
+          "text": "$`22`$"
+        },
+        {
+          "id": "D",
+          "text": "$`127`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{6}{n}`$, whatever the sign does. So $`n > 6 \\cdot 21 = 126`$."
+    },
+    {
+      "id": "lms-wobble-c-78e069c5",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 4 + \\frac{(-1)^n}{n}`$ goes to $`4`$. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{21}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`44`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`22`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{1}{n}`$, whatever the sign does. So $`n > 1 \\cdot 21 = 21`$."
+    },
+    {
+      "id": "lms-power-t-9e39fd13",
+      "type": "command",
+      "prompt": "$`\\frac{1}{6^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{500}`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`6^{3} = 216`$ isn't above 500, but $`6^{4} = 1296`$ is."
+    },
+    {
+      "id": "lms-power-t-3c7176c4",
+      "type": "command",
+      "prompt": "$`\\frac{1}{8^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{1000000}`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`8^{6} = 262144`$ isn't above 1000000, but $`8^{7} = 2097152`$ is."
+    },
+    {
+      "id": "lms-power-t-daa8f075",
+      "type": "command",
+      "prompt": "$`\\frac{1}{8^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{1000000}`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`8^{6} = 262144`$ isn't above 1000000, but $`8^{7} = 2097152`$ is."
+    },
+    {
+      "id": "lms-power-t-78e06a26",
+      "type": "command",
+      "prompt": "$`\\frac{1}{5^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{500}`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`5^{3} = 125`$ isn't above 500, but $`5^{4} = 625`$ is."
+    },
+    {
+      "id": "lms-power-c-9e39fd13",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{1}{6^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{500}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`4`$"
+        },
+        {
+          "id": "D",
+          "text": "$`83`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`6^{3} = 216`$ isn't above 500, but $`6^{4} = 1296`$ is."
+    },
+    {
+      "id": "lms-power-c-3c7176c4",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{1}{8^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{1000000}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`125000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`8^{6} = 262144`$ isn't above 1000000, but $`8^{7} = 2097152`$ is."
+    },
+    {
+      "id": "lms-power-c-daa8f075",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{1}{8^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{1000000}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`125000`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`8^{6} = 262144`$ isn't above 1000000, but $`8^{7} = 2097152`$ is."
+    },
+    {
+      "id": "lms-power-c-78e06a26",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{1}{5^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{500}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`100`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`5^{3} = 125`$ isn't above 500, but $`5^{4} = 625`$ is."
+    },
+    {
+      "id": "lms-square-place-t-9e39fd74",
+      "type": "command",
+      "prompt": "$`\\frac{1}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{676}`$?",
+      "shell": "answer>",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 676`$, and $`26^2 = 676`$ isn't enough."
+    },
+    {
+      "id": "lms-square-place-t-3c717725",
+      "type": "command",
+      "prompt": "$`\\frac{2}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{25}`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 50`$, and $`7^2 = 49`$ isn't enough."
+    },
+    {
+      "id": "lms-square-place-t-daa8f0d6",
+      "type": "command",
+      "prompt": "$`\\frac{6}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{484}`$?",
+      "shell": "answer>",
+      "accept": [
+        "54"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 2904`$, and $`53^2 = 2809`$ isn't enough."
+    },
+    {
+      "id": "lms-square-place-t-78e06a87",
+      "type": "command",
+      "prompt": "$`\\frac{7}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{1296}`$?",
+      "shell": "answer>",
+      "accept": [
+        "96"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 9072`$, and $`95^2 = 9025`$ isn't enough."
+    },
+    {
+      "id": "lms-square-place-c-9e39fd74",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{1}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{676}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`28`$"
+        },
+        {
+          "id": "B",
+          "text": "$`676`$"
+        },
+        {
+          "id": "C",
+          "text": "$`26`$"
+        },
+        {
+          "id": "D",
+          "text": "$`27`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 676`$, and $`26^2 = 676`$ isn't enough."
+    },
+    {
+      "id": "lms-square-place-c-3c717725",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{2}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{25}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "C",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 50`$, and $`7^2 = 49`$ isn't enough."
+    },
+    {
+      "id": "lms-square-place-c-daa8f0d6",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{6}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{484}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`54`$"
+        },
+        {
+          "id": "B",
+          "text": "$`23`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2904`$"
+        },
+        {
+          "id": "D",
+          "text": "$`53`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 2904`$, and $`53^2 = 2809`$ isn't enough."
+    },
+    {
+      "id": "lms-square-place-c-78e06a87",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{7}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{1296}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`96`$"
+        },
+        {
+          "id": "B",
+          "text": "$`36`$"
+        },
+        {
+          "id": "C",
+          "text": "$`37`$"
+        },
+        {
+          "id": "D",
+          "text": "$`95`$"
+        }
+      ],
+      "answer": "A",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`n^2 > 9072`$, and $`95^2 = 9025`$ isn't enough."
+    },
+    {
+      "id": "lms-generous-t-9e39fdd5",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{8n + 11}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`11`$ is at most $`11n`$, so the top is at most $`19n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-generous-t-3c717786",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{9n + 6}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`6`$ is at most $`6n`$, so the top is at most $`15n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-generous-t-daa8f137",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{12n + 6}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`6`$ is at most $`6n`$, so the top is at most $`18n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-generous-t-78e06ae8",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{8n + 3}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "shell": "answer>",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`3`$ is at most $`3n`$, so the top is at most $`11n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-generous-c-9e39fdd5",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{8n + 11}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`11`$"
+        },
+        {
+          "id": "B",
+          "text": "$`19`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`88`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`11`$ is at most $`11n`$, so the top is at most $`19n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-generous-c-3c717786",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{9n + 6}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`16`$"
+        },
+        {
+          "id": "C",
+          "text": "$`54`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`6`$ is at most $`6n`$, so the top is at most $`15n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-generous-c-daa8f137",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{12n + 6}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`18`$"
+        },
+        {
+          "id": "C",
+          "text": "$`19`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "B",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`6`$ is at most $`6n`$, so the top is at most $`18n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-generous-c-78e06ae8",
+      "type": "multiple-choice",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{8n + 3}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`24`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`11`$"
+        }
+      ],
+      "answer": "D",
+      "category": "The definition",
+      "difficulty": "intermediate",
+      "explanation": "$`3`$ is at most $`3n`$, so the top is at most $`11n`$. And $`n = 1`$ needs that much."
+    },
+    {
+      "id": "lms-square-limit-t-9e39fe36",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{2n^2 - 9n}{6n^2 + 6}`$?",
+      "shell": "answer>",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. $`\\frac{1}{3}`$ is left."
+    },
+    {
+      "id": "lms-square-limit-t-3c7177e7",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{3n^2 + 7n}{3n^2 + 9}`$?",
+      "shell": "answer>",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. $`1`$ is left."
+    },
+    {
+      "id": "lms-square-limit-t-daa8f198",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{3n + 4}{5n^2 + 3}`$?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. The top goes to 0, and the bottom doesn't."
+    },
+    {
+      "id": "lms-square-limit-t-78e06b49",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{5n^2 + 7n}{8n^2 + 3}`$?",
+      "shell": "answer>",
+      "accept": [
+        "5/8"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. $`\\frac{5}{8}`$ is left."
+    },
+    {
+      "id": "lms-square-limit-c-9e39fe36",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{2n^2 - 9n}{6n^2 + 6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\frac{3}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{7}{12}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. $`\\frac{1}{3}`$ is left."
+    },
+    {
+      "id": "lms-square-limit-c-3c7177e7",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{3n^2 + 7n}{3n^2 + 9}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{9}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{6}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. $`1`$ is left."
+    },
+    {
+      "id": "lms-square-limit-c-daa8f198",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{3n + 4}{5n^2 + 3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. The top goes to 0, and the bottom doesn't."
+    },
+    {
+      "id": "lms-square-limit-c-78e06b49",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{5n^2 + 7n}{8n^2 + 3}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n^2`$. $`\\frac{5}{8}`$ is left."
+    },
+    {
+      "id": "lms-sum-t-9e39fe97",
+      "type": "command",
+      "prompt": "$`a_n \\to 2`$ and $`b_n \\to -1`$. What's the limit of $`3a_n - b_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 2 - 1 \\cdot (-1) = 7`$"
+    },
+    {
+      "id": "lms-sum-t-3c717848",
+      "type": "command",
+      "prompt": "$`a_n \\to -9`$ and $`b_n \\to -7`$. What's the limit of $`6a_n - 3b_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "-33"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot (-9) - 3 \\cdot (-7) = -33`$"
+    },
+    {
+      "id": "lms-sum-t-daa8f1f9",
+      "type": "command",
+      "prompt": "$`a_n \\to -8`$ and $`b_n \\to 4`$. What's the limit of $`3a_n - 3b_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "-36"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot (-8) - 3 \\cdot 4 = -36`$"
+    },
+    {
+      "id": "lms-sum-t-78e06baa",
+      "type": "command",
+      "prompt": "$`a_n \\to -3`$ and $`b_n \\to -1`$. What's the limit of $`5a_n - 2b_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "-13"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot (-3) - 2 \\cdot (-1) = -13`$"
+    },
+    {
+      "id": "lms-sum-c-9e39fe97",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to 2`$ and $`b_n \\to -1`$. What's the limit of $`3a_n - b_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot 2 - 1 \\cdot (-1) = 7`$"
+    },
+    {
+      "id": "lms-sum-c-3c717848",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to -9`$ and $`b_n \\to -7`$. What's the limit of $`6a_n - 3b_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-16`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-33`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-15`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-75`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`6 \\cdot (-9) - 3 \\cdot (-7) = -33`$"
+    },
+    {
+      "id": "lms-sum-c-daa8f1f9",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to -8`$ and $`b_n \\to 4`$. What's the limit of $`3a_n - 3b_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`36`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-36`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`3 \\cdot (-8) - 3 \\cdot 4 = -36`$"
+    },
+    {
+      "id": "lms-sum-c-78e06baa",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to -3`$ and $`b_n \\to -1`$. What's the limit of $`5a_n - 2b_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-13`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "$`5 \\cdot (-3) - 2 \\cdot (-1) = -13`$"
+    },
+    {
+      "id": "lms-quotient-t-9e39fef8",
+      "type": "command",
+      "prompt": "$`a_n \\to 8`$ and $`b_n \\to 7`$. What's the limit of $`\\frac{a_n^2 + 8}{b_n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "72/7"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{8^2 + 8}{7} = \\frac{72}{7}`$."
+    },
+    {
+      "id": "lms-quotient-t-3c7178a9",
+      "type": "command",
+      "prompt": "$`a_n \\to 6`$ and $`b_n \\to 2`$. What's the limit of $`\\frac{a_n^2 + 4}{b_n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{6^2 + 4}{2} = 20`$."
+    },
+    {
+      "id": "lms-quotient-t-daa8f25a",
+      "type": "command",
+      "prompt": "$`a_n \\to -1`$ and $`b_n \\to 4`$. What's the limit of $`\\frac{a_n^2 + 9}{b_n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{(-1)^2 + 9}{4} = \\frac{5}{2}`$."
+    },
+    {
+      "id": "lms-quotient-t-78e06c0b",
+      "type": "command",
+      "prompt": "$`a_n \\to -9`$ and $`b_n \\to 5`$. What's the limit of $`\\frac{a_n^2 + 2}{b_n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "83/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{(-9)^2 + 2}{5} = \\frac{83}{5}`$."
+    },
+    {
+      "id": "lms-quotient-c-9e39fef8",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to 8`$ and $`b_n \\to 7`$. What's the limit of $`\\frac{a_n^2 + 8}{b_n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{72}{71}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{24}{7}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{72}{7}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{16}{7}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{8^2 + 8}{7} = \\frac{72}{7}`$."
+    },
+    {
+      "id": "lms-quotient-c-3c7178a9",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to 6`$ and $`b_n \\to 2`$. What's the limit of $`\\frac{a_n^2 + 4}{b_n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`18`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{20}{19}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`20`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{6^2 + 4}{2} = 20`$."
+    },
+    {
+      "id": "lms-quotient-c-daa8f25a",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to -1`$ and $`b_n \\to 4`$. What's the limit of $`\\frac{a_n^2 + 9}{b_n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{(-1)^2 + 9}{4} = \\frac{5}{2}`$."
+    },
+    {
+      "id": "lms-quotient-c-78e06c0b",
+      "type": "multiple-choice",
+      "prompt": "$`a_n \\to -9`$ and $`b_n \\to 5`$. What's the limit of $`\\frac{a_n^2 + 2}{b_n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{83}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{81}{5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{16}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{83}{86}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "The bottom doesn't go to 0, so $`\\frac{(-9)^2 + 2}{5} = \\frac{83}{5}`$."
+    },
+    {
+      "id": "lms-later-t-9e39ff59",
+      "type": "command",
+      "prompt": "From $`n = 351`$ on, $`a_n`$ is closer to $`A`$ than $`0.09`$. From $`n = 315`$ on, $`b_n`$ is closer to $`B`$ than $`0.09`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.18`$ for sure?",
+      "shell": "answer>",
+      "accept": [
+        "351"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`351`$."
+    },
+    {
+      "id": "lms-later-t-3c71790a",
+      "type": "command",
+      "prompt": "From $`n = 322`$ on, $`a_n`$ is closer to $`A`$ than $`0.04`$. From $`n = 172`$ on, $`b_n`$ is closer to $`B`$ than $`0.04`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.08`$ for sure?",
+      "shell": "answer>",
+      "accept": [
+        "322"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`322`$."
+    },
+    {
+      "id": "lms-later-t-daa8f2bb",
+      "type": "command",
+      "prompt": "From $`n = 337`$ on, $`a_n`$ is closer to $`A`$ than $`0.02`$. From $`n = 90`$ on, $`b_n`$ is closer to $`B`$ than $`0.02`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.04`$ for sure?",
+      "shell": "answer>",
+      "accept": [
+        "337"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`337`$."
+    },
+    {
+      "id": "lms-later-t-78e06c6c",
+      "type": "command",
+      "prompt": "From $`n = 193`$ on, $`a_n`$ is closer to $`A`$ than $`0.05`$. From $`n = 23`$ on, $`b_n`$ is closer to $`B`$ than $`0.05`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.1`$ for sure?",
+      "shell": "answer>",
+      "accept": [
+        "193"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`193`$."
+    },
+    {
+      "id": "lms-later-c-9e39ff59",
+      "type": "multiple-choice",
+      "prompt": "From $`n = 351`$ on, $`a_n`$ is closer to $`A`$ than $`0.09`$. From $`n = 315`$ on, $`b_n`$ is closer to $`B`$ than $`0.09`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.18`$ for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`666`$"
+        },
+        {
+          "id": "B",
+          "text": "$`702`$"
+        },
+        {
+          "id": "C",
+          "text": "$`351`$"
+        },
+        {
+          "id": "D",
+          "text": "$`352`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`351`$."
+    },
+    {
+      "id": "lms-later-c-3c71790a",
+      "type": "multiple-choice",
+      "prompt": "From $`n = 322`$ on, $`a_n`$ is closer to $`A`$ than $`0.04`$. From $`n = 172`$ on, $`b_n`$ is closer to $`B`$ than $`0.04`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.08`$ for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`644`$"
+        },
+        {
+          "id": "B",
+          "text": "$`172`$"
+        },
+        {
+          "id": "C",
+          "text": "$`322`$"
+        },
+        {
+          "id": "D",
+          "text": "$`323`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`322`$."
+    },
+    {
+      "id": "lms-later-c-daa8f2bb",
+      "type": "multiple-choice",
+      "prompt": "From $`n = 337`$ on, $`a_n`$ is closer to $`A`$ than $`0.02`$. From $`n = 90`$ on, $`b_n`$ is closer to $`B`$ than $`0.02`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.04`$ for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`674`$"
+        },
+        {
+          "id": "B",
+          "text": "$`337`$"
+        },
+        {
+          "id": "C",
+          "text": "$`338`$"
+        },
+        {
+          "id": "D",
+          "text": "$`427`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`337`$."
+    },
+    {
+      "id": "lms-later-c-78e06c6c",
+      "type": "multiple-choice",
+      "prompt": "From $`n = 193`$ on, $`a_n`$ is closer to $`A`$ than $`0.05`$. From $`n = 23`$ on, $`b_n`$ is closer to $`B`$ than $`0.05`$. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than $`0.1`$ for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`193`$"
+        },
+        {
+          "id": "B",
+          "text": "$`194`$"
+        },
+        {
+          "id": "C",
+          "text": "$`386`$"
+        },
+        {
+          "id": "D",
+          "text": "$`23`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close, so take the larger place: $`193`$."
+    },
+    {
+      "id": "lms-squeeze-t-9e39ffba",
+      "type": "command",
+      "prompt": "For all $`n`$, $`2 - \\frac{1}{n} \\le c_n \\le 2 + \\frac{7}{n}`$. What's the limit of $`c_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`2`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-squeeze-t-3c71796b",
+      "type": "command",
+      "prompt": "For all $`n`$, $`-4 - \\frac{4}{n} \\le c_n \\le -4 + \\frac{4}{n}`$. What's the limit of $`c_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "-4"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`-4`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-squeeze-t-daa8f31c",
+      "type": "command",
+      "prompt": "For all $`n`$, $`-2 - \\frac{7}{n} \\le c_n \\le -2 + \\frac{4}{n}`$. What's the limit of $`c_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "-2"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`-2`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-squeeze-t-78e06ccd",
+      "type": "command",
+      "prompt": "For all $`n`$, $`4 - \\frac{7}{n} \\le c_n \\le 4 + \\frac{7}{n}`$. What's the limit of $`c_n`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`4`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-squeeze-c-9e39ffba",
+      "type": "multiple-choice",
+      "prompt": "For all $`n`$, $`2 - \\frac{1}{n} \\le c_n \\le 2 + \\frac{7}{n}`$. What's the limit of $`c_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`2`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-squeeze-c-3c71796b",
+      "type": "multiple-choice",
+      "prompt": "For all $`n`$, $`-4 - \\frac{4}{n} \\le c_n \\le -4 + \\frac{4}{n}`$. What's the limit of $`c_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`-4`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-squeeze-c-daa8f31c",
+      "type": "multiple-choice",
+      "prompt": "For all $`n`$, $`-2 - \\frac{7}{n} \\le c_n \\le -2 + \\frac{4}{n}`$. What's the limit of $`c_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`-2`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-squeeze-c-78e06ccd",
+      "type": "multiple-choice",
+      "prompt": "For all $`n`$, $`4 - \\frac{7}{n} \\le c_n \\le 4 + \\frac{7}{n}`$. What's the limit of $`c_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Calculating with limits",
+      "difficulty": "entry",
+      "explanation": "Both walls go to $`4`$, so $`c_n`$ has to go there, too."
+    },
+    {
+      "id": "lms-wild-t-9e3a001b",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{2n + 2\\sin(8n)}{n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`2`$ and a part between $`-\\frac{2}{n}`$ and $`\\frac{2}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-wild-t-3c7179cc",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{4n + 8\\sin(8n)}{n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`4`$ and a part between $`-\\frac{8}{n}`$ and $`\\frac{8}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-wild-t-daa8f37d",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{9n + \\cos(7n)}{n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`9`$ and a part between $`-\\frac{1}{n}`$ and $`\\frac{1}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-wild-t-78e06d2e",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{6n + 3\\cos(6n)}{n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`6`$ and a part between $`-\\frac{3}{n}`$ and $`\\frac{3}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-wild-c-9e3a001b",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{2n + 2\\sin(8n)}{n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`2`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`2`$ and a part between $`-\\frac{2}{n}`$ and $`\\frac{2}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-wild-c-3c7179cc",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{4n + 8\\sin(8n)}{n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`4`$ and a part between $`-\\frac{8}{n}`$ and $`\\frac{8}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-wild-c-daa8f37d",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{9n + \\cos(7n)}{n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`9`$ and a part between $`-\\frac{1}{n}`$ and $`\\frac{1}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-wild-c-78e06d2e",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{6n + 3\\cos(6n)}{n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`0`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Calculating with limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`6`$ and a part between $`-\\frac{3}{n}`$ and $`\\frac{3}{n}`$. That part goes to 0."
+    },
+    {
+      "id": "lms-exp-t-9e3a007c",
+      "type": "command",
+      "prompt": "What's the limit of $`(1 + \\frac{1}{n})^{8n + 9}`$?",
+      "shell": "answer>",
+      "accept": [
+        "e^(8)"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 + \\frac{1}{n})^n`$ goes to $`e`$, and you have 8 such factors. The 9 extra ones go to 1."
+    },
+    {
+      "id": "lms-exp-t-3c717a2d",
+      "type": "command",
+      "prompt": "What's the limit of $`(1 - \\frac{1}{n})^{5n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "e^(-5)"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 - \\frac{1}{n})^n`$ goes to $`\\frac{1}{e}`$, and you have 5 such factors."
+    },
+    {
+      "id": "lms-exp-t-daa8f3de",
+      "type": "command",
+      "prompt": "What's the limit of $`(1 - \\frac{1}{n})^{4n}`$?",
+      "shell": "answer>",
+      "accept": [
+        "e^(-4)"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 - \\frac{1}{n})^n`$ goes to $`\\frac{1}{e}`$, and you have 4 such factors."
+    },
+    {
+      "id": "lms-exp-t-78e06d8f",
+      "type": "command",
+      "prompt": "What's the limit of $`(1 + \\frac{1}{n})^{2n + 6}`$?",
+      "shell": "answer>",
+      "accept": [
+        "e^(2)"
+      ],
+      "match": "math",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 + \\frac{1}{n})^n`$ goes to $`e`$, and you have 2 such factors. The 6 extra ones go to 1."
+    },
+    {
+      "id": "lms-exp-c-9e3a007c",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of $`(1 + \\frac{1}{n})^{8n + 9}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{17}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{8}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{-8}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 + \\frac{1}{n})^n`$ goes to $`e`$, and you have 8 such factors. The 9 extra ones go to 1."
+    },
+    {
+      "id": "lms-exp-c-3c717a2d",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of $`(1 - \\frac{1}{n})^{5n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`e^{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{-5}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{-4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 - \\frac{1}{n})^n`$ goes to $`\\frac{1}{e}`$, and you have 5 such factors."
+    },
+    {
+      "id": "lms-exp-c-daa8f3de",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of $`(1 - \\frac{1}{n})^{4n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4e`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{-4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 - \\frac{1}{n})^n`$ goes to $`\\frac{1}{e}`$, and you have 4 such factors."
+    },
+    {
+      "id": "lms-exp-c-78e06d8f",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of $`(1 + \\frac{1}{n})^{2n + 6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`e^{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`e^{8}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Calculating with limits",
+      "difficulty": "advanced",
+      "explanation": "$`(1 + \\frac{1}{n})^n`$ goes to $`e`$, and you have 2 such factors. The 6 extra ones go to 1."
+    },
+    {
+      "id": "lms-straight-t-9e3a00dd",
+      "type": "command",
+      "prompt": "$`x_1 = 11`$ and $`x_{n + 1} = \\frac{x_n}{5} + 7`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "35/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{5} + 7`$, so $`\\frac{4}{5}L = 7`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-straight-t-3c717a8e",
+      "type": "command",
+      "prompt": "$`x_1 = 2`$ and $`x_{n + 1} = \\frac{x_n}{5} + 8`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{5} + 8`$, so $`\\frac{4}{5}L = 8`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-straight-t-daa8f43f",
+      "type": "command",
+      "prompt": "$`x_1 = 11`$ and $`x_{n + 1} = \\frac{x_n}{2} + 7`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{2} + 7`$, so $`\\frac{1}{2}L = 7`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-straight-t-78e06df0",
+      "type": "command",
+      "prompt": "$`x_1 = 17`$ and $`x_{n + 1} = \\frac{x_n}{2} + 6`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{2} + 6`$, so $`\\frac{1}{2}L = 6`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-straight-c-9e3a00dd",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 11`$ and $`x_{n + 1} = \\frac{x_n}{5} + 7`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`35`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{35}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{35}{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{5} + 7`$, so $`\\frac{4}{5}L = 7`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-straight-c-3c717a8e",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 2`$ and $`x_{n + 1} = \\frac{x_n}{5} + 8`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`40`$"
+        },
+        {
+          "id": "B",
+          "text": "$`10`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{20}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{32}{5}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{5} + 8`$, so $`\\frac{4}{5}L = 8`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-straight-c-daa8f43f",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 11`$ and $`x_{n + 1} = \\frac{x_n}{2} + 7`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{14}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`7`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{2} + 7`$, so $`\\frac{1}{2}L = 7`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-straight-c-78e06df0",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 17`$ and $`x_{n + 1} = \\frac{x_n}{2} + 6`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`4`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6`$"
+        },
+        {
+          "id": "C",
+          "text": "$`12`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{2} + 6`$, so $`\\frac{1}{2}L = 6`$. The start doesn't matter."
+    },
+    {
+      "id": "lms-rooted-t-9e3a013e",
+      "type": "command",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{2x_n + 3}`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 2L + 3`$ has the solutions $`3`$ and $`-1`$, and all terms are positive."
+    },
+    {
+      "id": "lms-rooted-t-3c717aef",
+      "type": "command",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{2x_n + 3}`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 2L + 3`$ has the solutions $`3`$ and $`-1`$, and all terms are positive."
+    },
+    {
+      "id": "lms-rooted-t-daa8f4a0",
+      "type": "command",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{5x_n + 6}`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 5L + 6`$ has the solutions $`6`$ and $`-1`$, and all terms are positive."
+    },
+    {
+      "id": "lms-rooted-t-78e06e51",
+      "type": "command",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{6x_n + 72}`$. The sequence converges. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 6L + 72`$ has the solutions $`12`$ and $`-6`$, and all terms are positive."
+    },
+    {
+      "id": "lms-rooted-c-9e3a013e",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{2x_n + 3}`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`4`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 2L + 3`$ has the solutions $`3`$ and $`-1`$, and all terms are positive."
+    },
+    {
+      "id": "lms-rooted-c-3c717aef",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{2x_n + 3}`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 2L + 3`$ has the solutions $`3`$ and $`-1`$, and all terms are positive."
+    },
+    {
+      "id": "lms-rooted-c-daa8f4a0",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{5x_n + 6}`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 5L + 6`$ has the solutions $`6`$ and $`-1`$, and all terms are positive."
+    },
+    {
+      "id": "lms-rooted-c-78e06e51",
+      "type": "multiple-choice",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{6x_n + 72}`$. The sequence converges. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`72`$"
+        },
+        {
+          "id": "C",
+          "text": "$`18`$"
+        },
+        {
+          "id": "D",
+          "text": "$`13`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = 6L + 72`$ has the solutions $`12`$ and $`-6`$, and all terms are positive."
+    },
+    {
+      "id": "lms-babylon-t-9e3a019f",
+      "type": "command",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{6}`$ from $`x = 6`$. What do you get?",
+      "shell": "answer>",
+      "accept": [
+        "7/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`6`$ and $`1`$: $`\\frac{1}{2} \\cdot 7`$."
+    },
+    {
+      "id": "lms-babylon-t-3c717b50",
+      "type": "command",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{20}`$ from $`x = 4`$. What do you get?",
+      "shell": "answer>",
+      "accept": [
+        "9/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`4`$ and $`5`$: $`\\frac{1}{2} \\cdot 9`$."
+    },
+    {
+      "id": "lms-babylon-t-daa8f501",
+      "type": "command",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{7}`$ from $`x = 2`$. What do you get?",
+      "shell": "answer>",
+      "accept": [
+        "11/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`2`$ and $`\\frac{7}{2}`$: $`\\frac{1}{2} \\cdot \\frac{11}{2}`$."
+    },
+    {
+      "id": "lms-babylon-t-78e06eb2",
+      "type": "command",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{50}`$ from $`x = 1`$. What do you get?",
+      "shell": "answer>",
+      "accept": [
+        "51/2"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`1`$ and $`50`$: $`\\frac{1}{2} \\cdot 51`$."
+    },
+    {
+      "id": "lms-babylon-c-9e3a019f",
+      "type": "multiple-choice",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{6}`$ from $`x = 6`$. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`21`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{2}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`6`$ and $`1`$: $`\\frac{1}{2} \\cdot 7`$."
+    },
+    {
+      "id": "lms-babylon-c-3c717b50",
+      "type": "multiple-choice",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{20}`$ from $`x = 4`$. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`9`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`12`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`4`$ and $`5`$: $`\\frac{1}{2} \\cdot 9`$."
+    },
+    {
+      "id": "lms-babylon-c-daa8f501",
+      "type": "multiple-choice",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{7}`$ from $`x = 2`$. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{7}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{11}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{11}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`2`$ and $`\\frac{7}{2}`$: $`\\frac{1}{2} \\cdot \\frac{11}{2}`$."
+    },
+    {
+      "id": "lms-babylon-c-78e06eb2",
+      "type": "multiple-choice",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{50}`$ from $`x = 1`$. What do you get?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{53}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{51}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`51`$"
+        },
+        {
+          "id": "D",
+          "text": "$`50`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "The middle of $`1`$ and $`50`$: $`\\frac{1}{2} \\cdot 51`$."
+    },
+    {
+      "id": "lms-halves-t-9e3a0200",
+      "type": "command",
+      "prompt": "An interval has the length 5. How often do you have to halve it until it's shorter than $`\\frac{1}{50}`$?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5}{128}`$ isn't below $`\\frac{1}{50}`$, but $`\\frac{5}{256}`$ is. The bottom is $`2^{8}`$."
+    },
+    {
+      "id": "lms-halves-t-3c717bb1",
+      "type": "command",
+      "prompt": "An interval has the length 4. How often do you have to halve it until it's shorter than $`\\frac{1}{1000}`$?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4}{2048}`$ isn't below $`\\frac{1}{1000}`$, but $`\\frac{4}{4096}`$ is. The bottom is $`2^{12}`$."
+    },
+    {
+      "id": "lms-halves-t-daa8f562",
+      "type": "command",
+      "prompt": "An interval has the length 9. How often do you have to halve it until it's shorter than $`\\frac{1}{10000}`$?",
+      "shell": "answer>",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{9}{65536}`$ isn't below $`\\frac{1}{10000}`$, but $`\\frac{9}{131072}`$ is. The bottom is $`2^{17}`$."
+    },
+    {
+      "id": "lms-halves-t-78e06f13",
+      "type": "command",
+      "prompt": "An interval has the length 3. How often do you have to halve it until it's shorter than $`\\frac{1}{1000}`$?",
+      "shell": "answer>",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3}{2048}`$ isn't below $`\\frac{1}{1000}`$, but $`\\frac{3}{4096}`$ is. The bottom is $`2^{12}`$."
+    },
+    {
+      "id": "lms-halves-c-9e3a0200",
+      "type": "multiple-choice",
+      "prompt": "An interval has the length 5. How often do you have to halve it until it's shorter than $`\\frac{1}{50}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`7`$"
+        },
+        {
+          "id": "B",
+          "text": "$`8`$"
+        },
+        {
+          "id": "C",
+          "text": "$`250`$"
+        },
+        {
+          "id": "D",
+          "text": "$`9`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5}{128}`$ isn't below $`\\frac{1}{50}`$, but $`\\frac{5}{256}`$ is. The bottom is $`2^{8}`$."
+    },
+    {
+      "id": "lms-halves-c-3c717bb1",
+      "type": "multiple-choice",
+      "prompt": "An interval has the length 4. How often do you have to halve it until it's shorter than $`\\frac{1}{1000}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4000`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`15`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4}{2048}`$ isn't below $`\\frac{1}{1000}`$, but $`\\frac{4}{4096}`$ is. The bottom is $`2^{12}`$."
+    },
+    {
+      "id": "lms-halves-c-daa8f562",
+      "type": "multiple-choice",
+      "prompt": "An interval has the length 9. How often do you have to halve it until it's shorter than $`\\frac{1}{10000}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`90000`$"
+        },
+        {
+          "id": "B",
+          "text": "$`20`$"
+        },
+        {
+          "id": "C",
+          "text": "$`17`$"
+        },
+        {
+          "id": "D",
+          "text": "$`18`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{9}{65536}`$ isn't below $`\\frac{1}{10000}`$, but $`\\frac{9}{131072}`$ is. The bottom is $`2^{17}`$."
+    },
+    {
+      "id": "lms-halves-c-78e06f13",
+      "type": "multiple-choice",
+      "prompt": "An interval has the length 3. How often do you have to halve it until it's shorter than $`\\frac{1}{1000}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`12`$"
+        },
+        {
+          "id": "B",
+          "text": "$`13`$"
+        },
+        {
+          "id": "C",
+          "text": "$`11`$"
+        },
+        {
+          "id": "D",
+          "text": "$`3000`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{3}{2048}`$ isn't below $`\\frac{1}{1000}`$, but $`\\frac{3}{4096}`$ is. The bottom is $`2^{12}`$."
+    },
+    {
+      "id": "lms-growing-c-9e3a0261",
+      "type": "multiple-choice",
+      "prompt": "Which of these sequences converges, because it's rising and has a ceiling?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{n^2 + 6}{n + 5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6^n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6 - \\frac{1}{5^n}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6n - 5`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "It rises, and it's always below $`6`$. The others pass every number, or jump back and forth."
+    },
+    {
+      "id": "lms-growing-c-3c717c12",
+      "type": "multiple-choice",
+      "prompt": "Which of these sequences converges, because it's rising and has a ceiling?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt{2n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 - \\frac{2}{n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2n - 2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2^n`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "It rises, and it's always below $`2`$. The others pass every number, or jump back and forth."
+    },
+    {
+      "id": "lms-growing-c-daa8f5c3",
+      "type": "multiple-choice",
+      "prompt": "Which of these sequences converges, because it's rising and has a ceiling?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4n}{n + 5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4^n`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{n^2 + 4}{n + 5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1)^n \\cdot 5`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "It rises, and it's always below $`4`$. The others pass every number, or jump back and forth."
+    },
+    {
+      "id": "lms-growing-c-78e06f74",
+      "type": "multiple-choice",
+      "prompt": "Which of these sequences converges, because it's rising and has a ceiling?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1)^n \\cdot 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`3n - 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3^n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{3n}{n + 5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "It rises, and it's always below $`3`$. The others pass every number, or jump back and forth."
+    },
+    {
+      "id": "lms-e-term-t-9e3a02c2",
+      "type": "command",
+      "prompt": "What's $`(1 + \\frac{1}{4})^{5}`$ as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "3125/1024"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{5}{4})^{5}`$, and that's above $`e`$."
+    },
+    {
+      "id": "lms-e-term-t-3c717c73",
+      "type": "command",
+      "prompt": "What's $`(1 + \\frac{1}{4})^{4}`$ as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "625/256"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{5}{4})^{4}`$, and that's below $`e`$."
+    },
+    {
+      "id": "lms-e-term-t-daa8f624",
+      "type": "command",
+      "prompt": "What's $`(1 + \\frac{1}{5})^{5}`$ as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "7776/3125"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{6}{5})^{5}`$, and that's below $`e`$."
+    },
+    {
+      "id": "lms-e-term-t-78e06fd5",
+      "type": "command",
+      "prompt": "What's $`(1 + \\frac{1}{4})^{4}`$ as a fraction?",
+      "shell": "answer>",
+      "accept": [
+        "625/256"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{5}{4})^{4}`$, and that's below $`e`$."
+    },
+    {
+      "id": "lms-e-term-c-9e3a02c2",
+      "type": "multiple-choice",
+      "prompt": "What's $`(1 + \\frac{1}{4})^{5}`$ as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3125}{1024}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{2101}{1024}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1025}{1024}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{5}{4})^{5}`$, and that's above $`e`$."
+    },
+    {
+      "id": "lms-e-term-c-3c717c73",
+      "type": "multiple-choice",
+      "prompt": "What's $`(1 + \\frac{1}{4})^{4}`$ as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{257}{256}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{625}{256}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{5}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{256}{625}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{5}{4})^{4}`$, and that's below $`e`$."
+    },
+    {
+      "id": "lms-e-term-c-daa8f624",
+      "type": "multiple-choice",
+      "prompt": "What's $`(1 + \\frac{1}{5})^{5}`$ as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7776}{3125}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3125}{7776}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{6}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4651}{3125}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{6}{5})^{5}`$, and that's below $`e`$."
+    },
+    {
+      "id": "lms-e-term-c-78e06fd5",
+      "type": "multiple-choice",
+      "prompt": "What's $`(1 + \\frac{1}{4})^{4}`$ as a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{256}{625}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{257}{256}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{625}{256}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{4}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`(\\frac{5}{4})^{4}`$, and that's below $`e`$."
+    },
+    {
+      "id": "lms-highest-t-9e3a0323",
+      "type": "command",
+      "prompt": "$`a_n = -9 + (-1)^n \\cdot \\frac{9n}{n + 1}`$. What's the limit inferior?",
+      "shell": "answer>",
+      "accept": [
+        "-18"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`0`$, and the odd ones to $`-18`$."
+    },
+    {
+      "id": "lms-highest-t-3c717cd4",
+      "type": "command",
+      "prompt": "$`a_n = 8 + (-1)^n \\cdot \\frac{9n}{n + 1}`$. What's the limit inferior?",
+      "shell": "answer>",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`17`$, and the odd ones to $`-1`$."
+    },
+    {
+      "id": "lms-highest-t-daa8f685",
+      "type": "command",
+      "prompt": "$`a_n = 1 + (-1)^n \\cdot \\frac{n}{n + 1}`$. What's the limit inferior?",
+      "shell": "answer>",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`2`$, and the odd ones to $`0`$."
+    },
+    {
+      "id": "lms-highest-t-78e07036",
+      "type": "command",
+      "prompt": "$`a_n = 3 + (-1)^n \\cdot \\frac{2n}{n + 1}`$. What's the limit superior?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`5`$, and the odd ones to $`1`$."
+    },
+    {
+      "id": "lms-highest-c-9e3a0323",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = -9 + (-1)^n \\cdot \\frac{9n}{n + 1}`$. What's the limit inferior?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-18`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`0`$, and the odd ones to $`-18`$."
+    },
+    {
+      "id": "lms-highest-c-3c717cd4",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 8 + (-1)^n \\cdot \\frac{9n}{n + 1}`$. What's the limit inferior?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`9`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`8`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-1`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`17`$, and the odd ones to $`-1`$."
+    },
+    {
+      "id": "lms-highest-c-daa8f685",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 1 + (-1)^n \\cdot \\frac{n}{n + 1}`$. What's the limit inferior?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`2`$, and the odd ones to $`0`$."
+    },
+    {
+      "id": "lms-highest-c-78e07036",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = 3 + (-1)^n \\cdot \\frac{2n}{n + 1}`$. What's the limit superior?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`0`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "The even places go to $`5`$, and the odd ones to $`1`$."
+    },
+    {
+      "id": "lms-clusters-t-9e3a0384",
+      "type": "command",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{n\\pi}{7}\\right)`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 14 terms. That's a point going around a circle in 14 steps, and 8 of them have different cosines."
+    },
+    {
+      "id": "lms-clusters-t-3c717d35",
+      "type": "command",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{2n\\pi}{7}\\right)`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 7 terms. That's a point going around a circle in 7 steps, and 4 of them have different cosines."
+    },
+    {
+      "id": "lms-clusters-t-daa8f6e6",
+      "type": "command",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{n\\pi}{3}\\right)`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 6 terms. That's a point going around a circle in 6 steps, and 4 of them have different cosines."
+    },
+    {
+      "id": "lms-clusters-t-78e07097",
+      "type": "command",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{n\\pi}{4}\\right)`$ have?",
+      "shell": "answer>",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 8 terms. That's a point going around a circle in 8 steps, and 5 of them have different cosines."
+    },
+    {
+      "id": "lms-clusters-c-9e3a0384",
+      "type": "multiple-choice",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{n\\pi}{7}\\right)`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`14`$"
+        },
+        {
+          "id": "B",
+          "text": "$`7`$"
+        },
+        {
+          "id": "C",
+          "text": "$`9`$"
+        },
+        {
+          "id": "D",
+          "text": "$`8`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 14 terms. That's a point going around a circle in 14 steps, and 8 of them have different cosines."
+    },
+    {
+      "id": "lms-clusters-c-3c717d35",
+      "type": "multiple-choice",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{2n\\pi}{7}\\right)`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 7 terms. That's a point going around a circle in 7 steps, and 4 of them have different cosines."
+    },
+    {
+      "id": "lms-clusters-c-daa8f6e6",
+      "type": "multiple-choice",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{n\\pi}{3}\\right)`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`6`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 6 terms. That's a point going around a circle in 6 steps, and 4 of them have different cosines."
+    },
+    {
+      "id": "lms-clusters-c-78e07097",
+      "type": "multiple-choice",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{n\\pi}{4}\\right)`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The values come back after 8 terms. That's a point going around a circle in 8 steps, and 5 of them have different cosines."
+    },
+    {
+      "id": "lms-steps-t-9e3a03e5",
+      "type": "command",
+      "prompt": "A sequence starts at $`-9`$, and its steps are $`9, -\\frac{9}{3}, \\frac{9}{9}, -\\frac{9}{27}, \\dots`$ What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "-9/4"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`9 \\cdot \\frac{3}{4} = \\frac{27}{4}`$."
+    },
+    {
+      "id": "lms-steps-t-3c717d96",
+      "type": "command",
+      "prompt": "A sequence starts at $`4`$, and its steps are $`7, \\frac{7}{6}, \\frac{7}{36}, \\frac{7}{216}, \\dots`$ What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "62/5"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`7 \\cdot \\frac{6}{5} = \\frac{42}{5}`$."
+    },
+    {
+      "id": "lms-steps-t-daa8f747",
+      "type": "command",
+      "prompt": "A sequence starts at $`-6`$, and its steps are $`2, -\\frac{2}{2}, \\frac{2}{4}, -\\frac{2}{8}, \\dots`$ What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "-14/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`2 \\cdot \\frac{2}{3} = \\frac{4}{3}`$."
+    },
+    {
+      "id": "lms-steps-t-78e070f8",
+      "type": "command",
+      "prompt": "A sequence starts at $`-1`$, and its steps are $`7, -\\frac{7}{5}, \\frac{7}{25}, -\\frac{7}{125}, \\dots`$ What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "29/6"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`7 \\cdot \\frac{5}{6} = \\frac{35}{6}`$."
+    },
+    {
+      "id": "lms-steps-c-9e3a03e5",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts at $`-9`$, and its steps are $`9, -\\frac{9}{3}, \\frac{9}{9}, -\\frac{9}{27}, \\dots`$ What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{27}{4}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{9}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`0`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`9 \\cdot \\frac{3}{4} = \\frac{27}{4}`$."
+    },
+    {
+      "id": "lms-steps-c-3c717d96",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts at $`4`$, and its steps are $`7, \\frac{7}{6}, \\frac{7}{36}, \\frac{7}{216}, \\dots`$ What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{42}{5}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`11`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{62}{5}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{27}{5}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`7 \\cdot \\frac{6}{5} = \\frac{42}{5}`$."
+    },
+    {
+      "id": "lms-steps-c-daa8f747",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts at $`-6`$, and its steps are $`2, -\\frac{2}{2}, \\frac{2}{4}, -\\frac{2}{8}, \\dots`$ What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-\\frac{14}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-4`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-\\frac{16}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`2 \\cdot \\frac{2}{3} = \\frac{4}{3}`$."
+    },
+    {
+      "id": "lms-steps-c-78e070f8",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts at $`-1`$, and its steps are $`7, -\\frac{7}{5}, \\frac{7}{25}, -\\frac{7}{125}, \\dots`$ What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{29}{6}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{35}{6}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{31}{4}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are a geometric series: $`7 \\cdot \\frac{5}{6} = \\frac{35}{6}`$."
+    },
+    {
+      "id": "lms-crowd-t-9e3a0446",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{1}{n}`$. From $`n = 96`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "shell": "answer>",
+      "accept": [
+        "1/96"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{1}{96}`$."
+    },
+    {
+      "id": "lms-crowd-t-3c717df7",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{8}{n}`$. From $`n = 63`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "shell": "answer>",
+      "accept": [
+        "8/63"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{8}{63}`$."
+    },
+    {
+      "id": "lms-crowd-t-daa8f7a8",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{4}{n}`$. From $`n = 103`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "shell": "answer>",
+      "accept": [
+        "4/103"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{4}{103}`$."
+    },
+    {
+      "id": "lms-crowd-t-78e07159",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{9}{n}`$. From $`n = 128`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "shell": "answer>",
+      "accept": [
+        "9/128"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{9}{128}`$."
+    },
+    {
+      "id": "lms-crowd-c-9e3a0446",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{1}{n}`$. From $`n = 96`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{192}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{48}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{96}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{1}{96}`$."
+    },
+    {
+      "id": "lms-crowd-c-3c717df7",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{8}{n}`$. From $`n = 63`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{1}{8}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{8}{63}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{4}{63}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{8}{63}`$."
+    },
+    {
+      "id": "lms-crowd-c-daa8f7a8",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{4}{n}`$. From $`n = 103`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{4}{103}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{26}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{8}{103}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{2}{103}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{4}{103}`$."
+    },
+    {
+      "id": "lms-crowd-c-78e07159",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = \\frac{9}{n}`$. From $`n = 128`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{9}{256}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{64}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{43}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{9}{128}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "All of them are above 0 and at most $`\\frac{9}{128}`$."
+    },
+    {
+      "id": "lms-middles-t-9e3a04a7",
+      "type": "command",
+      "prompt": "A sequence starts with $`2`$ and $`3`$, and each later term is the middle of the last two. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "8/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`1`$, $`-\\frac{1}{2}`$, $`\\frac{1}{4}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`2`$ to $`3`$."
+    },
+    {
+      "id": "lms-middles-t-3c717e58",
+      "type": "command",
+      "prompt": "A sequence starts with $`0`$ and $`1`$, and each later term is the middle of the last two. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "2/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`1`$, $`-\\frac{1}{2}`$, $`\\frac{1}{4}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`0`$ to $`1`$."
+    },
+    {
+      "id": "lms-middles-t-daa8f809",
+      "type": "command",
+      "prompt": "A sequence starts with $`1`$ and $`8`$, and each later term is the middle of the last two. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "17/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`7`$, $`-\\frac{7}{2}`$, $`\\frac{7}{4}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`1`$ to $`8`$."
+    },
+    {
+      "id": "lms-middles-t-78e071ba",
+      "type": "command",
+      "prompt": "A sequence starts with $`9`$ and $`19`$, and each later term is the middle of the last two. What's the limit?",
+      "shell": "answer>",
+      "accept": [
+        "47/3"
+      ],
+      "match": "math",
+      "form": "simplest",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`10`$, $`-5`$, $`\\frac{5}{2}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`9`$ to $`19`$."
+    },
+    {
+      "id": "lms-middles-c-9e3a04a7",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts with $`2`$ and $`3`$, and each later term is the middle of the last two. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{7}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{11}{4}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{8}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{2}`$"
+        }
+      ],
+      "answer": "C",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`1`$, $`-\\frac{1}{2}`$, $`\\frac{1}{4}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`2`$ to $`3`$."
+    },
+    {
+      "id": "lms-middles-c-3c717e58",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts with $`0`$ and $`1`$, and each later term is the middle of the last two. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{1}{2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{3}{4}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`1`$, $`-\\frac{1}{2}`$, $`\\frac{1}{4}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`0`$ to $`1`$."
+    },
+    {
+      "id": "lms-middles-c-daa8f809",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts with $`1`$ and $`8`$, and each later term is the middle of the last two. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{17}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{10}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{25}{4}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`7`$, $`-\\frac{7}{2}`$, $`\\frac{7}{4}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`1`$ to $`8`$."
+    },
+    {
+      "id": "lms-middles-c-78e071ba",
+      "type": "multiple-choice",
+      "prompt": "A sequence starts with $`9`$ and $`19`$, and each later term is the middle of the last two. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{47}{3}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`14`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{33}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`19`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`10`$, $`-5`$, $`\\frac{5}{2}`$ and so on, so the limit is $`\\frac{2}{3}`$ of the way from $`9`$ to $`19`$."
+    },
+    {
+      "id": "lms-no-limit-c-9e3a0508",
+      "type": "multiple-choice",
+      "prompt": "Which of these is **not** a Cauchy sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt[n]{9n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{9}{5^n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{9n + 1}{5n + 3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-1)^n + \\frac{9}{n}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "Cauchy sequences are the ones that converge. This one jumps between two numbers or passes every number."
+    },
+    {
+      "id": "lms-no-limit-c-3c717eb9",
+      "type": "multiple-choice",
+      "prompt": "Which of these is **not** a Cauchy sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{n^2 - 6}{n + 6}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{6}{6^n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`6 + \\frac{(-1)^n}{n}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{6n + 1}{6n + 3}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "Cauchy sequences are the ones that converge. This one jumps between two numbers or passes every number."
+    },
+    {
+      "id": "lms-no-limit-c-daa8f86a",
+      "type": "multiple-choice",
+      "prompt": "Which of these is **not** a Cauchy sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(-1)^n + \\frac{7}{n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt[n]{7n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{7n + 1}{8n + 3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{7}{8^n}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "Cauchy sequences are the ones that converge. This one jumps between two numbers or passes every number."
+    },
+    {
+      "id": "lms-no-limit-c-78e0721b",
+      "type": "multiple-choice",
+      "prompt": "Which of these is **not** a Cauchy sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{(-1)^n \\cdot 3n}{n + 2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{3}{2^n}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`3 + \\frac{(-1)^n}{n}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt[n]{3n}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "Picking and crowding",
+      "difficulty": "intermediate",
+      "explanation": "Cauchy sequences are the ones that converge. This one jumps between two numbers or passes every number."
+    },
+    {
+      "id": "angle-letter-t-9e3a0569",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 10 = 3x - 13`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`10 = x - 13`$. Add $`13`$ to both sides: $`23 = x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-t-3c717f1a",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 15) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 22"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-t-daa8f8cb",
+      "type": "command",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 100) + (3x + 20) = 180`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 15"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-t-78e0727c",
+      "type": "command",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 18 = 5x - 28`$",
+      "shell": "answer>",
+      "accept": [
+        "x = 23"
+      ],
+      "match": "math",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`18 = 2x - 28`$. Add $`28`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
+    },
+    {
+      "id": "angle-letter-c-9e3a0569",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 10 = 3x - 13`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 33`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 22`$"
         },
         {
           "id": "C",
@@ -265191,18 +271296,72 @@
         },
         {
           "id": "D",
-          "text": "$`x = 24`$"
+          "text": "$`x = 25`$"
         }
       ],
       "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`3 = 3x - 66`$. Add $`66`$ to both sides: $`69 = 3x`$. So $`x = 23`$."
+      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`10 = x - 13`$. Add $`13`$ to both sides: $`23 = x`$. So $`x = 23`$."
     },
     {
-      "id": "angle-letter-c-daa8ea04",
+      "id": "angle-letter-c-3c717f1a",
       "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`4x + 15 = 8x - 77`$",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 77) + (3x + 15) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 45`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 37`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 24`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 22`$"
+        }
+      ],
+      "answer": "D",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 92 = 180`$. Subtract $`92`$ from both sides: $`4x = 88`$. Then divide by $`4`$: $`x = 22`$."
+    },
+    {
+      "id": "angle-letter-c-daa8f8cb",
+      "type": "multiple-choice",
+      "prompt": "Two angles make a straight line. Their sizes in degrees are in this equation. Solve for x.\n\n$`(x + 100) + (3x + 20) = 180`$",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x = 17`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x = 15`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x = 16`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x = 14`$"
+        }
+      ],
+      "answer": "B",
+      "category": "Angles with a letter",
+      "difficulty": "advanced",
+      "explanation": "Add like terms: $`4x + 120 = 180`$. Subtract $`120`$ from both sides: $`4x = 60`$. Then divide by $`4`$: $`x = 15`$."
+    },
+    {
+      "id": "angle-letter-c-78e0727c",
+      "type": "multiple-choice",
+      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`3x + 18 = 5x - 28`$",
       "choices": [
         {
           "id": "A",
@@ -265210,48 +271369,21 @@
         },
         {
           "id": "B",
+          "text": "$`x = 41`$"
+        },
+        {
+          "id": "C",
           "text": "$`x = 23`$"
         },
         {
-          "id": "C",
-          "text": "$`x = 38`$"
-        },
-        {
           "id": "D",
-          "text": "$`x = 22`$"
+          "text": "$`x = -5`$"
         }
       ],
-      "answer": "B",
+      "answer": "C",
       "category": "Angles with a letter",
       "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`4x`$ from both sides: $`15 = 4x - 77`$. Add $`77`$ to both sides: $`92 = 4x`$. So $`x = 23`$."
-    },
-    {
-      "id": "angle-letter-c-78e063b5",
-      "type": "multiple-choice",
-      "prompt": "Two lines cross, and these are the sizes of two opposite angles, in degrees. Solve for x.\n\n$`2x + 20 = 4x - 4`$",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$`x = 14`$"
-        },
-        {
-          "id": "B",
-          "text": "$`x = \\frac{82}{3}`$"
-        },
-        {
-          "id": "C",
-          "text": "$`x = 32`$"
-        },
-        {
-          "id": "D",
-          "text": "$`x = 12`$"
-        }
-      ],
-      "answer": "D",
-      "category": "Angles with a letter",
-      "difficulty": "advanced",
-      "explanation": "Opposite angles are equal. Subtract $`2x`$ from both sides: $`20 = 2x - 4`$. Add $`4`$ to both sides: $`24 = 2x`$. So $`x = 12`$."
+      "explanation": "Opposite angles are equal. Subtract $`3x`$ from both sides: $`18 = 2x - 28`$. Add $`28`$ to both sides: $`46 = 2x`$. So $`x = 23`$."
     }
   ],
   "runs": [

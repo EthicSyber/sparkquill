@@ -1,0 +1,769 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "limits-of-sequences",
+  "title": "Limits of sequences",
+  "description": "Real analysis, unit 1: numbers without holes, upper and lower edges, the exact meaning of a limit, rules with proofs, recursive sequences, the number e, and Cauchy sequences. You type every answer.",
+  "tags": [
+    "real-analysis"
+  ],
+  "questions": [
+    {
+      "id": "rle-sup",
+      "type": "command",
+      "prompt": "What's the supremum of all numbers $`7 - \\frac{3}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Edges and holes",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{3}{n}`$ gets as small as you like."
+    },
+    {
+      "id": "rle-inf",
+      "type": "command",
+      "prompt": "What's the infimum of all numbers $`7 - \\frac{3}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Edges and holes",
+      "difficulty": "entry",
+      "explanation": "The numbers rise, so the first one is the smallest."
+    },
+    {
+      "id": "rle-inf-sum",
+      "type": "command",
+      "prompt": "What's the infimum of all numbers $`n + \\frac{9}{n}`$ with $`n = 1, 2, 3, \\dots`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Edges and holes",
+      "difficulty": "intermediate",
+      "explanation": "$`n = 3`$ gives $`3 + 3`$."
+    },
+    {
+      "id": "rle-edge",
+      "type": "command",
+      "prompt": "What's the supremum of all $`x`$ with $`(x - 1)^2 < 16`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Edges and holes",
+      "difficulty": "entry",
+      "explanation": "$`x`$ is closer to 1 than 4."
+    },
+    {
+      "id": "rle-max",
+      "type": "command",
+      "prompt": "Does the set of all $`x`$ with $`x < 3`$ have a maximum? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Edges and holes",
+      "difficulty": "entry",
+      "explanation": "The supremum is 3, and it isn't a member."
+    },
+    {
+      "id": "rle-word",
+      "type": "command",
+      "prompt": "What do you call the smallest upper bound of a set? One word.",
+      "accept": [
+        "supremum",
+        "the supremum",
+        "sup",
+        "least upper bound"
+      ],
+      "category": "Edges and holes",
+      "difficulty": "entry",
+      "explanation": "And the largest lower bound is the infimum."
+    },
+    {
+      "id": "rle-mirror",
+      "type": "command",
+      "prompt": "$`\\sup A = 4`$ and $`\\inf A = -7`$. What's the supremum of all numbers $`-3a`$ with $`a`$ in $`A`$?",
+      "accept": [
+        "21"
+      ],
+      "match": "math",
+      "category": "Edges and holes",
+      "difficulty": "intermediate",
+      "explanation": "The factor $`-3`$ turns the set around."
+    },
+    {
+      "id": "rle-fractions",
+      "type": "command",
+      "prompt": "What's the supremum of all fractions $`x`$ with $`x^2 < 11`$, in the real numbers?",
+      "accept": [
+        "sqrt(11)"
+      ],
+      "match": "math",
+      "category": "Edges and holes",
+      "difficulty": "intermediate",
+      "explanation": "The fractions come as close to $`\\sqrt{11}`$ as you like."
+    },
+    {
+      "id": "rle-complete",
+      "type": "command",
+      "prompt": "What's the name of the property that every set with an upper bound has a supremum, if it isn't empty? One word.",
+      "accept": [
+        "completeness",
+        "complete",
+        "the completeness",
+        "completeness axiom",
+        "axiom of completeness"
+      ],
+      "category": "Edges and holes",
+      "difficulty": "entry",
+      "explanation": "The fractions don't have it."
+    },
+    {
+      "id": "rle-recipe",
+      "type": "command",
+      "prompt": "The recipe $`\\frac{2x + 2}{x + 2}`$ brings a fraction closer to $`\\sqrt{2}`$. What does it make of $`x = \\frac{3}{2}`$?",
+      "accept": [
+        "10/7"
+      ],
+      "match": "math",
+      "category": "Edges and holes",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{5}{3.5} = \\frac{10}{7}`$"
+    },
+    {
+      "id": "rls-archimedes",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`n`$ with $`\\frac{1}{n} < 0.004`$?",
+      "accept": [
+        "251"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{250}`$ is exactly 0.004."
+    },
+    {
+      "id": "rls-over",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`n`$ with $`n > \\sqrt{200}`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "$`14^2 = 196`$"
+    },
+    {
+      "id": "rls-bernoulli",
+      "type": "command",
+      "prompt": "What does Bernoulli's inequality give for $`1.02^{100}`$? It's at least...",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "$`1 + 100 \\cdot 0.02`$"
+    },
+    {
+      "id": "rls-dense",
+      "type": "command",
+      "prompt": "Find a fraction between $`0.4`$ and $`0.65`$: take the smallest $`n`$ with $`\\frac{1}{n} < 0.25`$, and the first whole number $`m`$ above $`0.4n`$. What's $`\\frac{m}{n}`$?",
+      "accept": [
+        "3/5"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "intermediate",
+      "explanation": "$`n = 5`$, because $`\\frac{1}{4}`$ is equal, not smaller. And $`0.4 \\cdot 5 = 2`$, so $`m = 3`$."
+    },
+    {
+      "id": "rls-irrational",
+      "type": "command",
+      "prompt": "Is $`5 - \\sqrt{3}`$ a fraction? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "Otherwise $`\\sqrt{3}`$ would be one."
+    },
+    {
+      "id": "rls-word",
+      "type": "command",
+      "prompt": "There's a fraction between any two real numbers. So the fractions are called... One word.",
+      "accept": [
+        "dense",
+        "dense in r",
+        "dense in the real numbers"
+      ],
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "They're everywhere, but they aren't all."
+    },
+    {
+      "id": "rls-around",
+      "type": "command",
+      "prompt": "How many whole numbers $`x`$ have $`|x - 6| < 4`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "From 3 to 9."
+    },
+    {
+      "id": "rls-detour",
+      "type": "command",
+      "prompt": "$`|x - 5| < 0.07`$ and $`|y - 5| < 0.04`$. What's the smallest number that $`|x - y|`$ is below for sure?",
+      "accept": [
+        "0.11"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "The detour through 5."
+    },
+    {
+      "id": "rls-apart",
+      "type": "command",
+      "prompt": "$`|a| = 20`$ and $`|b| = 13`$. What's the smallest value that $`|a - b|`$ can have?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "If both have the same sign."
+    },
+    {
+      "id": "rls-length",
+      "type": "command",
+      "prompt": "How long is the $`0.3`$-neighborhood of 8?",
+      "accept": [
+        "0.6"
+      ],
+      "match": "math",
+      "category": "Large, small and dense",
+      "difficulty": "entry",
+      "explanation": "From 7.7 to 8.3."
+    },
+    {
+      "id": "rlp-place",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{1}{n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = 0.02`$?",
+      "accept": [
+        "51"
+      ],
+      "match": "math",
+      "category": "The place for epsilon",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{50}`$ is equal, not smaller."
+    },
+    {
+      "id": "rlp-fraction",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{5n + 2}{n + 1}`$ goes to 5. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{20}`$?",
+      "accept": [
+        "60"
+      ],
+      "match": "math",
+      "category": "The place for epsilon",
+      "difficulty": "intermediate",
+      "explanation": "The distance is $`\\frac{3}{n + 1}`$, so $`n + 1 > 60`$."
+    },
+    {
+      "id": "rlp-distance",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{6n - 1}{2n + 3}`$ goes to 3. What's the distance $`|a_n - 3|`$ as one fraction?",
+      "accept": [
+        "10/(2n+3)"
+      ],
+      "match": "math",
+      "category": "The place for epsilon",
+      "difficulty": "intermediate",
+      "explanation": "$`6n - 1 - 3(2n + 3) = -10`$"
+    },
+    {
+      "id": "rlp-square",
+      "type": "command",
+      "prompt": "$`\\frac{1}{n^2}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{500}`$?",
+      "accept": [
+        "23"
+      ],
+      "match": "math",
+      "category": "The place for epsilon",
+      "difficulty": "intermediate",
+      "explanation": "$`22^2 = 484`$ and $`23^2 = 529`$."
+    },
+    {
+      "id": "rlp-power",
+      "type": "command",
+      "prompt": "$`\\frac{1}{3^n}`$ goes to 0. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{1000}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "The place for epsilon",
+      "difficulty": "intermediate",
+      "explanation": "$`3^6 = 729`$ and $`3^7 = 2187`$."
+    },
+    {
+      "id": "rlp-wobble",
+      "type": "command",
+      "prompt": "$`2 + \\frac{(-1)^n}{n}`$ goes to 2. What's the smallest place $`N`$ for $`\\varepsilon = \\frac{1}{40}`$?",
+      "accept": [
+        "41"
+      ],
+      "match": "math",
+      "category": "The place for epsilon",
+      "difficulty": "entry",
+      "explanation": "The distance is $`\\frac{1}{n}`$."
+    },
+    {
+      "id": "rlp-generous",
+      "type": "command",
+      "prompt": "What's the smallest whole number $`C`$ with $`\\frac{3n + 8}{n^2} \\le \\frac{C}{n}`$ for all $`n = 1, 2, 3, \\dots`$?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "The place for epsilon",
+      "difficulty": "intermediate",
+      "explanation": "$`3n + 8 \\le 3n + 8n`$"
+    },
+    {
+      "id": "rlp-larger",
+      "type": "command",
+      "prompt": "$`N = 60`$ works for some $`\\varepsilon`$. Does $`N = 500`$ work for the same $`\\varepsilon`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "The place for epsilon",
+      "difficulty": "entry",
+      "explanation": "If all terms from 60 on are close, all terms from 500 on are."
+    },
+    {
+      "id": "rlp-some",
+      "type": "command",
+      "prompt": "Infinitely many terms of a sequence are closer to 4 than any $`\\varepsilon`$ you choose. Is 4 its limit for sure? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "The place for epsilon",
+      "difficulty": "entry",
+      "explanation": "The other terms can be somewhere else, as in $`4, 1, 4, 1, \\dots`$"
+    },
+    {
+      "id": "rlp-letter",
+      "type": "command",
+      "prompt": "Which Greek letter stands for the small distance in the definition of a limit? One word.",
+      "accept": [
+        "epsilon",
+        "ε",
+        "\\varepsilon"
+      ],
+      "category": "The place for epsilon",
+      "difficulty": "entry",
+      "explanation": "The other player chooses it, and you answer with a place."
+    },
+    {
+      "id": "rlr-sum",
+      "type": "command",
+      "prompt": "$`a_n \\to 3`$ and $`b_n \\to -4`$. What's the limit of $`2a_n - 5b_n`$?",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "entry",
+      "explanation": "$`6 + 20`$"
+    },
+    {
+      "id": "rlr-quotient",
+      "type": "command",
+      "prompt": "$`a_n \\to 3`$ and $`b_n \\to -4`$. What's the limit of $`\\frac{a_n + 7}{b_n}`$?",
+      "accept": [
+        "-5/2"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "entry",
+      "explanation": "The bottom doesn't go to 0."
+    },
+    {
+      "id": "rlr-far",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{7n - 3}{4n + 9}`$?",
+      "accept": [
+        "7/4"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "entry",
+      "explanation": "Divide above and below by $`n`$."
+    },
+    {
+      "id": "rlr-low",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{9n + 1}{n^2 + n}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "entry",
+      "explanation": "The bottom wins."
+    },
+    {
+      "id": "rlr-later",
+      "type": "command",
+      "prompt": "$`a_n`$ is closer to $`A`$ than 0.03 from $`n = 25`$ on, and $`b_n`$ is closer to $`B`$ than 0.03 from $`n = 70`$ on. From which place on is $`a_n + b_n`$ closer to $`A + B`$ than 0.06 for sure?",
+      "accept": [
+        "70"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "entry",
+      "explanation": "Both have to be close."
+    },
+    {
+      "id": "rlr-squeeze",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{6n + \\cos(n)}{2n}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{\\cos(n)}{2n}`$ is squeezed to 0."
+    },
+    {
+      "id": "rlr-root",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\sqrt[n]{n^2}`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "intermediate",
+      "explanation": "It's $`\\sqrt[n]{n} \\cdot \\sqrt[n]{n}`$."
+    },
+    {
+      "id": "rlr-difference",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\left(\\sqrt{n^2 + 4n} - n\\right)`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "advanced",
+      "explanation": "Multiply by the conjugate: $`\\frac{4n}{\\sqrt{n^2 + 4n} + n}`$."
+    },
+    {
+      "id": "rlr-beats",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\frac{n^5}{2^n}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "intermediate",
+      "explanation": "Powers with a base above 1 beat every $`n^k`$."
+    },
+    {
+      "id": "rlr-parts",
+      "type": "command",
+      "prompt": "$`a_n + b_n`$ converges. Must $`a_n`$ converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Rules for limits",
+      "difficulty": "intermediate",
+      "explanation": "$`n`$ and $`-n`$ have the sum 0."
+    },
+    {
+      "id": "rlr-equal",
+      "type": "command",
+      "prompt": "$`a_n < 8`$ for all $`n`$, and $`a_n \\to L`$. What's the largest number that $`L`$ can be?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Rules for limits",
+      "difficulty": "entry",
+      "explanation": "As in $`8 - \\frac{1}{n}`$."
+    },
+    {
+      "id": "rlm-ceiling",
+      "type": "command",
+      "prompt": "A sequence rises, and the supremum of its terms is 20. What's its limit?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "A rising sequence goes to its supremum."
+    },
+    {
+      "id": "rlm-falling",
+      "type": "command",
+      "prompt": "A sequence falls, and all its terms are above $`-3`$. Must it converge? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "Falling with a floor is enough."
+    },
+    {
+      "id": "rlm-word",
+      "type": "command",
+      "prompt": "What do you call a sequence that only rises, or only falls? One word.",
+      "accept": [
+        "monotone",
+        "monotonic"
+      ],
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "If it's also bounded, it converges."
+    },
+    {
+      "id": "rlm-straight",
+      "type": "command",
+      "prompt": "$`x_1 = 2`$ and $`x_{n + 1} = \\frac{x_n}{4} + 6`$. The sequence converges. What's the limit?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L = \\frac{L}{4} + 6`$"
+    },
+    {
+      "id": "rlm-root",
+      "type": "command",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{x_n + 20}`$. The sequence converges. What's the limit?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`L^2 = L + 20`$ has the solutions 5 and $`-4`$."
+    },
+    {
+      "id": "rlm-babylon",
+      "type": "command",
+      "prompt": "Do one step of the Babylonian way to $`\\sqrt{5}`$ from $`x = 2`$. What do you get?",
+      "accept": [
+        "9/4"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2}(2 + \\frac{5}{2})`$"
+    },
+    {
+      "id": "rlm-babylon-two",
+      "type": "command",
+      "prompt": "Do two steps of the Babylonian way to $`\\sqrt{3}`$ from $`x = 2`$. What do you get as a fraction?",
+      "accept": [
+        "97/56"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "advanced",
+      "explanation": "First $`\\frac{7}{4}`$, then $`\\frac{1}{2}(\\frac{7}{4} + \\frac{12}{7})`$."
+    },
+    {
+      "id": "rlm-doubles",
+      "type": "command",
+      "prompt": "$`x_1 = 3`$ and $`x_{n + 1} = 2x_n - 1`$. Does the sequence converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "3, 5, 9, 17 and so on. The equation gives $`L = 1`$, but the sequence never gets there."
+    },
+    {
+      "id": "rlm-halves",
+      "type": "command",
+      "prompt": "An interval has the length 1. How often do you have to halve it until it's shorter than $`\\frac{1}{100}`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`2^7 = 128`$"
+    },
+    {
+      "id": "rlm-e",
+      "type": "command",
+      "prompt": "What's $`(1 + \\frac{1}{4})^4`$ as a fraction?",
+      "accept": [
+        "625/256"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{5^4}{4^4}`$, about 2.44."
+    },
+    {
+      "id": "rlm-e-power",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^{3n}`$?",
+      "accept": [
+        "e^3"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "intermediate",
+      "explanation": "Three factors that go to $`e`$."
+    },
+    {
+      "id": "rlm-e-minus",
+      "type": "command",
+      "prompt": "What's $`\\lim_{n \\to \\infty} \\left(1 - \\frac{1}{n}\\right)^{2n}`$?",
+      "accept": [
+        "e^(-2)"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "advanced",
+      "explanation": "$`(1 - \\frac{1}{n})^n`$ goes to $`\\frac{1}{e}`$."
+    },
+    {
+      "id": "rlm-golden",
+      "type": "command",
+      "prompt": "$`x_1 = 1`$ and $`x_{n + 1} = \\sqrt{1 + x_n}`$. The sequence converges. What's the limit?",
+      "accept": [
+        "(1+sqrt(5))/2"
+      ],
+      "match": "math",
+      "category": "Rising and recursive",
+      "difficulty": "advanced",
+      "explanation": "$`L^2 = 1 + L`$, and the terms are positive."
+    },
+    {
+      "id": "rlc-superior",
+      "type": "command",
+      "prompt": "What's the limit superior of $`3 + (-1)^n \\cdot \\frac{2n}{n + 1}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Picking and Cauchy",
+      "difficulty": "entry",
+      "explanation": "The even places go to $`3 + 2`$."
+    },
+    {
+      "id": "rlc-inferior",
+      "type": "command",
+      "prompt": "What's the limit inferior of $`(-1)^n + \\frac{1}{n}`$?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Picking and Cauchy",
+      "difficulty": "entry",
+      "explanation": "The odd places go to $`-1`$."
+    },
+    {
+      "id": "rlc-count",
+      "type": "command",
+      "prompt": "How many cluster points does $`\\cos\\left(\\frac{n\\pi}{3}\\right)`$ have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Picking and Cauchy",
+      "difficulty": "intermediate",
+      "explanation": "1, $`\\frac{1}{2}`$, $`-\\frac{1}{2}`$ and $`-1`$."
+    },
+    {
+      "id": "rlc-bounded",
+      "type": "command",
+      "prompt": "Does every bounded sequence have a convergent subsequence? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Picking and Cauchy",
+      "difficulty": "entry",
+      "explanation": "That's the theorem of Bolzano and Weierstrass."
+    },
+    {
+      "id": "rlc-word",
+      "type": "command",
+      "prompt": "All terms far out are as close to each other as you like. Whose name does such a sequence have? One word.",
+      "accept": [
+        "cauchy",
+        "cauchy sequence",
+        "a cauchy sequence",
+        "augustin cauchy",
+        "cauchy's"
+      ],
+      "category": "Picking and Cauchy",
+      "difficulty": "entry",
+      "explanation": "In the real numbers, it always converges."
+    },
+    {
+      "id": "rlc-neighbors",
+      "type": "command",
+      "prompt": "The steps from $`a_n`$ to $`a_{n + 1}`$ go to 0. Must $`a_n`$ be a Cauchy sequence? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Picking and Cauchy",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{n}`$ has such steps, and it passes every number."
+    },
+    {
+      "id": "rlc-steps",
+      "type": "command",
+      "prompt": "A sequence starts at 2. Its steps are $`3, 1, \\frac{1}{3}, \\frac{1}{9}`$ and so on. What's the limit?",
+      "accept": [
+        "13/2"
+      ],
+      "match": "math",
+      "category": "Picking and Cauchy",
+      "difficulty": "intermediate",
+      "explanation": "$`3 \\cdot \\frac{3}{2} = \\frac{9}{2}`$"
+    },
+    {
+      "id": "rlc-middles",
+      "type": "command",
+      "prompt": "A sequence starts with 1 and 4, and each later term is the middle of the last two. What's the limit?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Picking and Cauchy",
+      "difficulty": "advanced",
+      "explanation": "The steps are $`3, -\\frac{3}{2}, \\frac{3}{4}`$ and so on: $`1 + \\frac{3}{1 + \\frac{1}{2}}`$."
+    },
+    {
+      "id": "rlc-crowd",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{1}{n}`$. From $`n = 25`$ on, how far apart can two terms be? Give the smallest number that no distance passes.",
+      "accept": [
+        "1/25"
+      ],
+      "match": "math",
+      "category": "Picking and Cauchy",
+      "difficulty": "entry",
+      "explanation": "All of them are between 0 and $`\\frac{1}{25}`$."
+    }
+  ]
+}

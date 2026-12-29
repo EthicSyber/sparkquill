@@ -4312,6 +4312,87 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "supremum",
+    "call": "supremum(sequence or set)",
+    "topic": "Real analysis",
+    "about": "The smallest number that nothing in it is above.",
+    "example": "supremum(n/(n + 1))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "infimum",
+    "call": "infimum(sequence or set)",
+    "topic": "Real analysis",
+    "about": "The largest number that nothing in it is below.",
+    "example": "infimum(x^2 < 2)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "rising",
+    "call": "rising(sequence)",
+    "topic": "Real analysis",
+    "about": "Whether a sequence only goes one way, and from where on.",
+    "example": "rising(n^2/2^n)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "fromwhere",
+    "call": "fromwhere(sequence, error)",
+    "topic": "Real analysis",
+    "about": "The place from which on a sequence stays that close to its limit.",
+    "example": "fromwhere((2n + 1)/(n + 3), 1/100)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cauchyfrom",
+    "call": "cauchyfrom(sequence, error)",
+    "topic": "Real analysis",
+    "about": "The place from which on any two terms are that close to each other.",
+    "example": "cauchyfrom((-1)^n/n, 1/10)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "clusters",
+    "call": "clusters(sequence)",
+    "topic": "Real analysis",
+    "about": "The numbers that a sequence comes back to again and again.",
+    "example": "clusters((-1)^n*n/(n + 1))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "fractionin",
+    "call": "fractionin(a, b)",
+    "topic": "Real analysis",
+    "about": "A fraction between two numbers, however close they are.",
+    "example": "fractionin(sqrt(2), 3/2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "babylon",
+    "call": "babylon(number, start, times)",
+    "topic": "Real analysis",
+    "about": "A square root by taking the middle again and again, with exact fractions.",
+    "example": "babylon(2, 1, 4)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "ebounds",
+    "call": "ebounds(n)",
+    "topic": "Real analysis",
+    "about": "Two numbers with e between them.",
+    "example": "ebounds(100)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",

@@ -15063,6 +15063,214 @@
       }
     },
     {
+      "line": "supremum(n/(n + 1))",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(\\frac{n}{n + 1}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The first terms: 1/2, 2/3, 3/4, 4/5, 5/6, 6/7"
+          },
+          {
+            "say": "It rises and comes as close to 1 as you like."
+          }
+        ],
+        "note": "No term is 1, so there's no maximum."
+      }
+    },
+    {
+      "line": "infimum(x^2 < 2)",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(x^{2} < 2\\right)",
+        "text": "-sqrt(2)",
+        "tex": "-\\sqrt{2}",
+        "decimal": "-1.414213562",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "-sqrt(2) < x < sqrt(2)",
+            "tex": "-\\sqrt{2} < x < \\sqrt{2}"
+          }
+        ],
+        "note": "It isn't a member of the set, so there's no minimum."
+      }
+    },
+    {
+      "line": "rising(n^2/2^n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(\\frac{n^{2}}{2^{n}}\\right)",
+        "text": "falling from n = 3 on",
+        "tex": "\\text{falling from n = 3 on}",
+        "steps": [
+          {
+            "say": "The first terms: 1/2, 1, 9/8, 1, 25/32, 9/16"
+          },
+          {
+            "say": "The next term minus this one, which is below 0 from n = 3 on:",
+            "text": "(1/2)^n*(-n^2/2 + n + 1/2)",
+            "tex": "\\left(\\frac{1}{2}\\right)^{n} \\left(-\\frac{n^{2}}{2} + n + \\frac{1}{2}\\right)"
+          }
+        ],
+        "note": "It's bounded, too, so it has a limit: 0."
+      }
+    },
+    {
+      "line": "fromwhere((2n + 1)/(n + 3), 1/100)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{2n + 1}{n + 3}, \\frac{1}{100}\\right)",
+        "text": "498",
+        "tex": "498",
+        "steps": [
+          {
+            "say": "The limit is 2."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "5/(n + 3)",
+            "tex": "\\frac{5}{n + 3}"
+          },
+          {
+            "say": "At n = 497, the distance is 1/100. That isn't below 1/100."
+          },
+          {
+            "say": "At n = 498, it's 5/501, and from there on, it stays below 1/100."
+          }
+        ]
+      }
+    },
+    {
+      "line": "cauchyfrom((-1)^n/n, 1/10)",
+      "result": {
+        "typed": "\\operatorname{cauchyfrom}\\left(\\frac{\\left(-1\\right)^{n}}{n}, \\frac{1}{10}\\right)",
+        "text": "20",
+        "tex": "20",
+        "steps": [
+          {
+            "say": "From n = 19 on, the terms still fill everything from -1/19 to 1/20. That's too much."
+          },
+          {
+            "say": "From n = 20 on, all terms are between -1/21 and 1/20. So two of them are never 1/10 or more apart."
+          }
+        ],
+        "note": "You don't need to know the limit for this."
+      }
+    },
+    {
+      "line": "clusters((-1)^n*n/(n + 1))",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(\\frac{\\left(-1\\right)^{n}n}{n + 1}\\right)",
+        "text": "{-1, 1}",
+        "tex": "\\left\\{-1, 1\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: -1/2, 2/3, -3/4, 4/5, -5/6, 6/7"
+          },
+          {
+            "say": "At the odd places, it falls and comes as close to -1 as you like."
+          },
+          {
+            "say": "At the even places, it rises and comes as close to 1 as you like."
+          }
+        ],
+        "note": "The largest one, 1, is the limit superior, and the smallest one, -1, is the limit inferior."
+      }
+    },
+    {
+      "line": "fractionin(sqrt(2), 3/2)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(\\sqrt{2}, \\frac{3}{2}\\right)",
+        "text": "10/7",
+        "tex": "\\frac{10}{7}",
+        "decimal": "1.428571429",
+        "steps": [
+          {
+            "say": "The gap is about 0.0857864, and 1/12 is smaller."
+          },
+          {
+            "say": "So steps of 1/12 can't jump over the gap. The first one behind sqrt(2) is this one:",
+            "text": "17/12",
+            "tex": "\\frac{17}{12}"
+          }
+        ],
+        "note": "10/7 is between them, too, and no fraction there has a smaller number below the line."
+      }
+    },
+    {
+      "line": "babylon(2, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{babylon}\\left(2, 1, 4\\right)",
+        "text": "665857/470832",
+        "tex": "\\frac{665857}{470832}",
+        "decimal": "1.414213562",
+        "steps": [
+          {
+            "say": "Take the middle of x and 2/x again and again."
+          }
+        ],
+        "note": "From step 1 on, every value is above the root, and each one is smaller than the one before.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "as a decimal",
+            "x^2 - 2"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "-1"
+            ],
+            [
+              "1",
+              "3/2",
+              "1.5",
+              "0.25"
+            ],
+            [
+              "2",
+              "17/12",
+              "1.416666667",
+              "0.006944"
+            ],
+            [
+              "3",
+              "577/408",
+              "1.414215686",
+              "0.000006007"
+            ],
+            [
+              "4",
+              "665857/470832",
+              "1.414213562",
+              "4.511e-12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "ebounds(100)",
+      "result": {
+        "typed": "\\operatorname{ebounds}\\left(100\\right)",
+        "text": "2.70481382 < e < 2.73186197",
+        "tex": "2.70481382 < e < 2.73186197",
+        "steps": [
+          {
+            "say": "(1 + 1/100)^100 rises with n, and it's below e: 2.70481382, rounded down."
+          },
+          {
+            "say": "(1 + 1/100)^101 falls with n, and it's above e: 2.73186197, rounded up."
+          },
+          {
+            "say": "The gap is the first number divided by 100, so it goes to 0."
+          }
+        ]
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -129812,6 +130020,1373 @@
             ]
           ]
         }
+      }
+    },
+    {
+      "line": "supremum(n/(n + 1))",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(\\frac{n}{n + 1}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The first terms: 1/2, 2/3, 3/4, 4/5, 5/6, 6/7"
+          },
+          {
+            "say": "It rises and comes as close to 1 as you like."
+          }
+        ],
+        "note": "No term is 1, so there's no maximum."
+      }
+    },
+    {
+      "line": "infimum(n/(n + 1))",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(\\frac{n}{n + 1}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The first terms: 1/2, 2/3, 3/4, 4/5, 5/6, 6/7"
+          },
+          {
+            "say": "It rises and comes as close to 1 as you like."
+          }
+        ],
+        "note": "It's the term with n = 1, so it's the minimum, too."
+      }
+    },
+    {
+      "line": "supremum(1/n)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(\\frac{1}{n}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The first terms: 1, 1/2, 1/3, 1/4, 1/5, 1/6"
+          },
+          {
+            "say": "It falls and comes as close to 0 as you like."
+          }
+        ],
+        "note": "It's the term with n = 1, so it's the maximum, too."
+      }
+    },
+    {
+      "line": "infimum(1/n)",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(\\frac{1}{n}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The first terms: 1, 1/2, 1/3, 1/4, 1/5, 1/6"
+          },
+          {
+            "say": "It falls and comes as close to 0 as you like."
+          }
+        ],
+        "note": "No term is 0, so there's no minimum."
+      }
+    },
+    {
+      "line": "supremum((-1)^n/n)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(\\frac{\\left(-1\\right)^{n}}{n}\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The first terms: -1, 1/2, -1/3, 1/4, -1/5, 1/6"
+          },
+          {
+            "say": "At the odd places, it rises and comes as close to 0 as you like."
+          },
+          {
+            "say": "At the even places, it falls and comes as close to 0 as you like."
+          }
+        ],
+        "note": "It's the term with n = 2, so it's the maximum, too."
+      }
+    },
+    {
+      "line": "infimum((-1)^n*(1 + 1/n))",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(\\left(-1\\right)^{n} \\left(1 + \\frac{1}{n}\\right)\\right)",
+        "text": "-2",
+        "tex": "-2",
+        "steps": [
+          {
+            "say": "The first terms: -2, 3/2, -4/3, 5/4, -6/5, 7/6"
+          },
+          {
+            "say": "At the odd places, it rises and comes as close to -1 as you like."
+          },
+          {
+            "say": "At the even places, it falls and comes as close to 1 as you like."
+          }
+        ],
+        "note": "It's the term with n = 1, so it's the minimum, too."
+      }
+    },
+    {
+      "line": "supremum(n^2)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(n^{2}\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "The first terms: 1, 4, 9, 16, 25, 36"
+          },
+          {
+            "say": "It rises and passes every number."
+          }
+        ],
+        "note": "No number is above all terms, so it isn't bounded above."
+      }
+    },
+    {
+      "line": "infimum(-n)",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(-n\\right)",
+        "text": "-inf",
+        "tex": "-\\infty",
+        "steps": [
+          {
+            "say": "The first terms: -1, -2, -3, -4, -5, -6"
+          },
+          {
+            "say": "It falls and passes every number."
+          }
+        ],
+        "note": "No number is below all terms, so it isn't bounded below."
+      }
+    },
+    {
+      "line": "infimum(n^2 - 7n)",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(n^{2} - 7n\\right)",
+        "text": "-12",
+        "tex": "-12",
+        "steps": [
+          {
+            "say": "The first terms: -6, -10, -12, -12, -10, -6"
+          },
+          {
+            "say": "It rises from n = 4 on and passes every number."
+          }
+        ],
+        "note": "It's the term with n = 3, so it's the minimum, too."
+      }
+    },
+    {
+      "line": "supremum(n^2/2^n)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(\\frac{n^{2}}{2^{n}}\\right)",
+        "text": "9/8",
+        "tex": "\\frac{9}{8}",
+        "decimal": "1.125",
+        "steps": [
+          {
+            "say": "The first terms: 1/2, 1, 9/8, 1, 25/32, 9/16"
+          },
+          {
+            "say": "It falls from n = 3 on and comes as close to 0 as you like."
+          }
+        ],
+        "note": "It's the term with n = 3, so it's the maximum, too."
+      }
+    },
+    {
+      "line": "supremum(x^2 < 2)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(x^{2} < 2\\right)",
+        "text": "sqrt(2)",
+        "tex": "\\sqrt{2}",
+        "decimal": "1.414213562",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "-sqrt(2) < x < sqrt(2)",
+            "tex": "-\\sqrt{2} < x < \\sqrt{2}"
+          }
+        ],
+        "note": "It isn't a member of the set, so there's no maximum."
+      }
+    },
+    {
+      "line": "infimum(x^2 <= 2)",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(x^{2} \\le 2\\right)",
+        "text": "-sqrt(2)",
+        "tex": "-\\sqrt{2}",
+        "decimal": "-1.414213562",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "-sqrt(2) <= x <= sqrt(2)",
+            "tex": "-\\sqrt{2} \\le x \\le \\sqrt{2}"
+          }
+        ],
+        "note": "It's a member of the set, so it's the minimum, too."
+      }
+    },
+    {
+      "line": "supremum(1 < x < 3)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(1 < x < 3\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "1 < x < 3",
+            "tex": "1 < x < 3"
+          }
+        ],
+        "note": "It isn't a member of the set, so there's no maximum."
+      }
+    },
+    {
+      "line": "supremum(x^2 > 2)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(x^{2} > 2\\right)",
+        "text": "inf",
+        "tex": "\\infty",
+        "steps": [
+          {
+            "say": "Solve it first:",
+            "text": "x < -sqrt(2) or x > sqrt(2)",
+            "tex": "x < -\\sqrt{2} \\text{ or } x > \\sqrt{2}"
+          }
+        ],
+        "note": "No number is above all members, so the set isn't bounded above."
+      }
+    },
+    {
+      "line": "infimum(x^2 = 2)",
+      "result": {
+        "typed": "\\operatorname{infimum}\\left(x^{2} = 2\\right)",
+        "text": "-sqrt(2)",
+        "tex": "-\\sqrt{2}",
+        "decimal": "-1.414213562",
+        "note": "It's a member of the set, so it's the minimum, too."
+      }
+    },
+    {
+      "line": "supremum({1, 1/2, sqrt(3)})",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(\\left\\{1, \\frac{1}{2}, \\sqrt{3}\\right\\}\\right)",
+        "text": "sqrt(3)",
+        "tex": "\\sqrt{3}",
+        "decimal": "1.732050808",
+        "note": "It's a member of the set, so it's the maximum, too."
+      }
+    },
+    {
+      "line": "supremum({})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a set of numbers with at least one member.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "supremum(x^2 < -1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The set is empty.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "supremum(5)",
+      "result": {
+        "typed": "\\operatorname{supremum}\\left(5\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "The first terms: 5, 5, 5, 5, 5, 5"
+          },
+          {
+            "say": "It is always 5."
+          }
+        ],
+        "note": "It's the term with n = 1, so it's the maximum, too."
+      }
+    },
+    {
+      "line": "supremum(1/(n - 3))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There is no value at n = 3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "supremum(n*x)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a formula with one counting letter.",
+        "hint": "Some examples: n/(n + 1), (-1)^n/n, n/2^n."
+      }
+    },
+    {
+      "line": "supremum(sqrt(n))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This works for fractions of polynomials, a polynomial times q^n, and signs such as (-1)^n.",
+        "hint": "Some examples: n/(n + 1), (-1)^n/n, n/2^n."
+      }
+    },
+    {
+      "line": "rising(n^2/2^n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(\\frac{n^{2}}{2^{n}}\\right)",
+        "text": "falling from n = 3 on",
+        "tex": "\\text{falling from n = 3 on}",
+        "steps": [
+          {
+            "say": "The first terms: 1/2, 1, 9/8, 1, 25/32, 9/16"
+          },
+          {
+            "say": "The next term minus this one, which is below 0 from n = 3 on:",
+            "text": "(1/2)^n*(-n^2/2 + n + 1/2)",
+            "tex": "\\left(\\frac{1}{2}\\right)^{n} \\left(-\\frac{n^{2}}{2} + n + \\frac{1}{2}\\right)"
+          }
+        ],
+        "note": "It's bounded, too, so it has a limit: 0."
+      }
+    },
+    {
+      "line": "rising((2n + 1)/(n + 3))",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(\\frac{2n + 1}{n + 3}\\right)",
+        "text": "rising",
+        "tex": "\\text{rising}",
+        "steps": [
+          {
+            "say": "The first terms: 3/4, 1, 7/6, 9/7, 11/8, 13/9"
+          },
+          {
+            "say": "The next term minus this one, which is above 0 from n = 1 on:",
+            "text": "5/(n^2 + 7n + 12)",
+            "tex": "\\frac{5}{n^{2} + 7n + 12}"
+          }
+        ],
+        "note": "It's bounded, too, so it has a limit: 2."
+      }
+    },
+    {
+      "line": "rising(1/n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(\\frac{1}{n}\\right)",
+        "text": "falling",
+        "tex": "\\text{falling}",
+        "steps": [
+          {
+            "say": "The first terms: 1, 1/2, 1/3, 1/4, 1/5, 1/6"
+          },
+          {
+            "say": "The next term minus this one, which is below 0 from n = 1 on:",
+            "text": "-1/(n^2 + n)",
+            "tex": "-\\frac{1}{n^{2} + n}"
+          }
+        ],
+        "note": "It's bounded, too, so it has a limit: 0."
+      }
+    },
+    {
+      "line": "rising((-1)^n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(\\left(-1\\right)^{n}\\right)",
+        "text": "neither",
+        "tex": "\\text{neither}",
+        "steps": [
+          {
+            "say": "The first terms: -1, 1, -1, 1, -1, 1"
+          },
+          {
+            "say": "At the odd places, it is always -1."
+          },
+          {
+            "say": "At the even places, it is always 1."
+          }
+        ],
+        "note": "It goes up and down again and again."
+      }
+    },
+    {
+      "line": "rising(3n + (-1)^n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(3n + \\left(-1\\right)^{n}\\right)",
+        "text": "rising",
+        "tex": "\\text{rising}",
+        "steps": [
+          {
+            "say": "The first terms: 2, 7, 8, 13, 14, 19"
+          }
+        ],
+        "note": "It isn't bounded, so it has no limit."
+      }
+    },
+    {
+      "line": "rising(4)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(4\\right)",
+        "text": "constant",
+        "tex": "\\text{constant}",
+        "steps": [
+          {
+            "say": "The first terms: 4, 4, 4, 4, 4, 4"
+          }
+        ]
+      }
+    },
+    {
+      "line": "rising(n^2 - 7n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(n^{2} - 7n\\right)",
+        "text": "rising from n = 4 on",
+        "tex": "\\text{rising from n = 4 on}",
+        "steps": [
+          {
+            "say": "The first terms: -6, -10, -12, -12, -10, -6"
+          },
+          {
+            "say": "The next term minus this one, which is above 0 from n = 4 on:",
+            "text": "2n - 6",
+            "tex": "2n - 6"
+          }
+        ],
+        "note": "It isn't bounded, so it has no limit."
+      }
+    },
+    {
+      "line": "rising(n + (-1)^n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(n + \\left(-1\\right)^{n}\\right)",
+        "text": "neither",
+        "tex": "\\text{neither}",
+        "steps": [
+          {
+            "say": "The first terms: 0, 3, 2, 5, 4, 7"
+          },
+          {
+            "say": "At the odd places, it rises and passes every number."
+          },
+          {
+            "say": "At the even places, it rises and passes every number."
+          }
+        ],
+        "note": "It goes up and down again and again."
+      }
+    },
+    {
+      "line": "rising(100n/(n^2 + 400))",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(\\frac{100n}{n^{2} + 400}\\right)",
+        "text": "falling from n = 20 on",
+        "tex": "\\text{falling from n = 20 on}",
+        "steps": [
+          {
+            "say": "The first terms: 100/401, 50/101, 300/409, 25/26, 20/17, 150/109"
+          },
+          {
+            "say": "The next term minus this one, which is below 0 from n = 20 on:",
+            "text": "(-100n^2 - 100n + 40000)/(n^4 + 2n^3 + 801n^2 + 800n + 160400)",
+            "tex": "\\frac{-100n^{2} - 100n + 40000}{n^{4} + 2n^{3} + 801n^{2} + 800n + 160400}"
+          }
+        ],
+        "note": "It's bounded, too, so it has a limit: 0."
+      }
+    },
+    {
+      "line": "rising(5 - (1/2)^n)",
+      "result": {
+        "typed": "\\operatorname{rising}\\left(5 - \\left(\\frac{1}{2}\\right)^{n}\\right)",
+        "text": "rising",
+        "tex": "\\text{rising}",
+        "steps": [
+          {
+            "say": "The first terms: 9/2, 19/4, 39/8, 79/16, 159/32, 319/64"
+          },
+          {
+            "say": "The next term minus this one, which is above 0 from n = 1 on:",
+            "text": "(1/2)^n/2",
+            "tex": "\\frac{\\left(\\frac{1}{2}\\right)^{n}}{2}"
+          }
+        ],
+        "note": "It's bounded, too, so it has a limit: 5."
+      }
+    },
+    {
+      "line": "fromwhere((2n + 1)/(n + 3), 1/100)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{2n + 1}{n + 3}, \\frac{1}{100}\\right)",
+        "text": "498",
+        "tex": "498",
+        "steps": [
+          {
+            "say": "The limit is 2."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "5/(n + 3)",
+            "tex": "\\frac{5}{n + 3}"
+          },
+          {
+            "say": "At n = 497, the distance is 1/100. That isn't below 1/100."
+          },
+          {
+            "say": "At n = 498, it's 5/501, and from there on, it stays below 1/100."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere(1/n, 1/1000)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{1}{n}, \\frac{1}{1000}\\right)",
+        "text": "1001",
+        "tex": "1001",
+        "steps": [
+          {
+            "say": "The limit is 0."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "1/n",
+            "tex": "\\frac{1}{n}"
+          },
+          {
+            "say": "At n = 1000, the distance is 1/1000. That isn't below 1/1000."
+          },
+          {
+            "say": "At n = 1001, it's 1/1001, and from there on, it stays below 1/1000."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere((-1)^n/n, 0.01)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{\\left(-1\\right)^{n}}{n}, 0.01\\right)",
+        "text": "101",
+        "tex": "101",
+        "steps": [
+          {
+            "say": "The limit is 0."
+          },
+          {
+            "say": "At n = 100, the distance is 1/100. That isn't below 1/100."
+          },
+          {
+            "say": "At n = 101, it's 1/101, and from there on, it stays below 1/100."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere(n/2^n, 1/1000)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{n}{2^{n}}, \\frac{1}{1000}\\right)",
+        "text": "14",
+        "tex": "14",
+        "steps": [
+          {
+            "say": "The limit is 0."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "n*(1/2)^n",
+            "tex": "n \\left(\\frac{1}{2}\\right)^{n}"
+          },
+          {
+            "say": "At n = 13, the distance is 13/8192. That isn't below 1/1000."
+          },
+          {
+            "say": "At n = 14, it's 7/8192, and from there on, it stays below 1/1000."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere((n^2 + 1)/(2n^2 - n), 1/50)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{n^{2} + 1}{2n^{2} - n}, \\frac{1}{50}\\right)",
+        "text": "15",
+        "tex": "15",
+        "steps": [
+          {
+            "say": "The limit is 1/2."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "(n/4 + 1/2)/(n^2 - n/2)",
+            "tex": "\\frac{\\frac{n}{4} + \\frac{1}{2}}{n^{2} - \\frac{n}{2}}"
+          },
+          {
+            "say": "At n = 14, the distance is 4/189. That isn't below 1/50."
+          },
+          {
+            "say": "At n = 15, it's 17/870, and from there on, it stays below 1/50."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere(1/2^n, 10^(-6))",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{1}{2^{n}}, 10^{-6}\\right)",
+        "text": "20",
+        "tex": "20",
+        "steps": [
+          {
+            "say": "The limit is 0."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "(1/2)^n",
+            "tex": "\\left(\\frac{1}{2}\\right)^{n}"
+          },
+          {
+            "say": "At n = 19, the distance is 1/524288. That isn't below 1/1000000."
+          },
+          {
+            "say": "At n = 20, it's 1/1048576, and from there on, it stays below 1/1000000."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere((-1)^n, 1/2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no limit: it comes back to -1 and to 1 again and again.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fromwhere(n, 1/2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no limit: the sequence isn't bounded.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fromwhere(3, 1/2)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(3, \\frac{1}{2}\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The limit is 3."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "At n = 1, it's 0, and from there on, it stays below 1/2."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere(1/n, 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The error has to be a fraction above 0, such as 1/100.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fromwhere(1/n^2, 1/10^12)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{1}{n^{2}}, \\frac{1}{10^{12}}\\right)",
+        "text": "1000001",
+        "tex": "1000001",
+        "steps": [
+          {
+            "say": "The limit is 0."
+          },
+          {
+            "say": "The distance to it, without its sign:",
+            "text": "1/n^2",
+            "tex": "\\frac{1}{n^{2}}"
+          },
+          {
+            "say": "At n = 1000000, the distance is about 1e-12. That isn't below 1/1000000000000."
+          },
+          {
+            "say": "At n = 1000001, it's about 9.99998e-13, and from there on, it stays below 1/1000000000000."
+          }
+        ]
+      }
+    },
+    {
+      "line": "fromwhere((1 + 2*(-1)^n)/n, 1/10)",
+      "result": {
+        "typed": "\\operatorname{fromwhere}\\left(\\frac{1 + 2 \\left(-1\\right)^{n}}{n}, \\frac{1}{10}\\right)",
+        "text": "31",
+        "tex": "31",
+        "steps": [
+          {
+            "say": "The limit is 0."
+          },
+          {
+            "say": "At n = 30, the distance is 1/10. That isn't below 1/10."
+          },
+          {
+            "say": "At n = 31, it's 1/31, and from there on, it stays below 1/10."
+          }
+        ]
+      }
+    },
+    {
+      "line": "cauchyfrom((-1)^n/n, 1/10)",
+      "result": {
+        "typed": "\\operatorname{cauchyfrom}\\left(\\frac{\\left(-1\\right)^{n}}{n}, \\frac{1}{10}\\right)",
+        "text": "20",
+        "tex": "20",
+        "steps": [
+          {
+            "say": "From n = 19 on, the terms still fill everything from -1/19 to 1/20. That's too much."
+          },
+          {
+            "say": "From n = 20 on, all terms are between -1/21 and 1/20. So two of them are never 1/10 or more apart."
+          }
+        ],
+        "note": "You don't need to know the limit for this."
+      }
+    },
+    {
+      "line": "cauchyfrom(1/n, 1/10)",
+      "result": {
+        "typed": "\\operatorname{cauchyfrom}\\left(\\frac{1}{n}, \\frac{1}{10}\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "From n = 9 on, the terms still fill everything from 0 to 1/9. That's too much."
+          },
+          {
+            "say": "From n = 10 on, all terms are between 0 and 1/10. So two of them are never 1/10 or more apart."
+          }
+        ],
+        "note": "You don't need to know the limit for this."
+      }
+    },
+    {
+      "line": "cauchyfrom(n/(n + 1), 1/100)",
+      "result": {
+        "typed": "\\operatorname{cauchyfrom}\\left(\\frac{n}{n + 1}, \\frac{1}{100}\\right)",
+        "text": "99",
+        "tex": "99",
+        "steps": [
+          {
+            "say": "From n = 98 on, the terms still fill everything from 98/99 to 1. That's too much."
+          },
+          {
+            "say": "From n = 99 on, all terms are between 99/100 and 1. So two of them are never 1/100 or more apart."
+          }
+        ],
+        "note": "You don't need to know the limit for this."
+      }
+    },
+    {
+      "line": "cauchyfrom((-1)^n, 1/10)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "There's no limit: it comes back to -1 and to 1 again and again.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "cauchyfrom(1/2^n, 1/1000)",
+      "result": {
+        "typed": "\\operatorname{cauchyfrom}\\left(\\frac{1}{2^{n}}, \\frac{1}{1000}\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "From n = 9 on, the terms still fill everything from 0 to 1/512. That's too much."
+          },
+          {
+            "say": "From n = 10 on, all terms are between 0 and 1/1024. So two of them are never 1/1000 or more apart."
+          }
+        ],
+        "note": "You don't need to know the limit for this."
+      }
+    },
+    {
+      "line": "clusters((-1)^n*n/(n + 1))",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(\\frac{\\left(-1\\right)^{n}n}{n + 1}\\right)",
+        "text": "{-1, 1}",
+        "tex": "\\left\\{-1, 1\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: -1/2, 2/3, -3/4, 4/5, -5/6, 6/7"
+          },
+          {
+            "say": "At the odd places, it falls and comes as close to -1 as you like."
+          },
+          {
+            "say": "At the even places, it rises and comes as close to 1 as you like."
+          }
+        ],
+        "note": "The largest one, 1, is the limit superior, and the smallest one, -1, is the limit inferior."
+      }
+    },
+    {
+      "line": "clusters(cos(n*pi/3))",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(\\cos\\left(\\frac{n \\pi}{3}\\right)\\right)",
+        "text": "{-1, -1/2, 1/2, 1}",
+        "tex": "\\left\\{-1, -\\frac{1}{2}, \\frac{1}{2}, 1\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: 1/2, -1/2, -1, -1/2, 1/2, 1"
+          },
+          {
+            "say": "At the places 1, 7, 13 and so on, it is always 1/2."
+          },
+          {
+            "say": "At the places 2, 8, 14 and so on, it is always -1/2."
+          },
+          {
+            "say": "At the places 3, 9, 15 and so on, it is always -1."
+          },
+          {
+            "say": "At the places 4, 10, 16 and so on, it is always -1/2."
+          },
+          {
+            "say": "At the places 5, 11, 17 and so on, it is always 1/2."
+          },
+          {
+            "say": "At the places 6, 12, 18 and so on, it is always 1."
+          }
+        ],
+        "note": "The largest one, 1, is the limit superior, and the smallest one, -1, is the limit inferior."
+      }
+    },
+    {
+      "line": "clusters(1/n)",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(\\frac{1}{n}\\right)",
+        "text": "{0}",
+        "tex": "\\left\\{0\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: 1, 1/2, 1/3, 1/4, 1/5, 1/6"
+          },
+          {
+            "say": "It falls and comes as close to 0 as you like."
+          }
+        ],
+        "note": "It's only one, so it's the limit."
+      }
+    },
+    {
+      "line": "clusters(n*(1 + (-1)^n))",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(n \\left(1 + \\left(-1\\right)^{n}\\right)\\right)",
+        "text": "{0, inf}",
+        "tex": "\\left\\{0, \\infty\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: 0, 4, 0, 8, 0, 12"
+          },
+          {
+            "say": "At the odd places, it is always 0."
+          },
+          {
+            "say": "At the even places, it rises and passes every number."
+          }
+        ],
+        "note": "The largest one, inf, is the limit superior, and the smallest one, 0, is the limit inferior."
+      }
+    },
+    {
+      "line": "clusters(sin(n*pi/2) + 1/n)",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(\\sin\\left(\\frac{n \\pi}{2}\\right) + \\frac{1}{n}\\right)",
+        "text": "{-1, 0, 1}",
+        "tex": "\\left\\{-1, 0, 1\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: 2, 1/2, -2/3, 1/4, 6/5, 1/6"
+          },
+          {
+            "say": "At the places 1, 5, 9 and so on, it falls and comes as close to 1 as you like."
+          },
+          {
+            "say": "At the places 2, 6, 10 and so on, it falls and comes as close to 0 as you like."
+          },
+          {
+            "say": "At the places 3, 7, 11 and so on, it falls and comes as close to -1 as you like."
+          },
+          {
+            "say": "At the places 4, 8, 12 and so on, it falls and comes as close to 0 as you like."
+          }
+        ],
+        "note": "The largest one, 1, is the limit superior, and the smallest one, -1, is the limit inferior."
+      }
+    },
+    {
+      "line": "clusters(cos(n*pi/4))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This works for fractions of polynomials, a polynomial times q^n, and signs such as (-1)^n.",
+        "hint": "Some examples: n/(n + 1), (-1)^n/n, n/2^n."
+      }
+    },
+    {
+      "line": "clusters(cos(n))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This works for fractions of polynomials, a polynomial times q^n, and signs such as (-1)^n.",
+        "hint": "Some examples: n/(n + 1), (-1)^n/n, n/2^n."
+      }
+    },
+    {
+      "line": "clusters(2^n)",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(2^{n}\\right)",
+        "text": "{inf}",
+        "tex": "\\left\\{\\infty\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: 2, 4, 8, 16, 32, 64"
+          },
+          {
+            "say": "It rises and passes every number."
+          }
+        ],
+        "note": "It's only one, and it isn't a number, so there's no limit."
+      }
+    },
+    {
+      "line": "clusters((-1/2)^n)",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(\\left(-\\frac{1}{2}\\right)^{n}\\right)",
+        "text": "{0}",
+        "tex": "\\left\\{0\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: -1/2, 1/4, -1/8, 1/16, -1/32, 1/64"
+          },
+          {
+            "say": "At the odd places, it rises and comes as close to 0 as you like."
+          },
+          {
+            "say": "At the even places, it falls and comes as close to 0 as you like."
+          }
+        ],
+        "note": "It's only one, so it's the limit."
+      }
+    },
+    {
+      "line": "clusters((-2)^n)",
+      "result": {
+        "typed": "\\operatorname{clusters}\\left(\\left(-2\\right)^{n}\\right)",
+        "text": "{-inf, inf}",
+        "tex": "\\left\\{-\\infty, \\infty\\right\\}",
+        "steps": [
+          {
+            "say": "The first terms: -2, 4, -8, 16, -32, 64"
+          },
+          {
+            "say": "At the odd places, it falls and passes every number."
+          },
+          {
+            "say": "At the even places, it rises and passes every number."
+          }
+        ],
+        "note": "The largest one, inf, is the limit superior, and the smallest one, -inf, is the limit inferior."
+      }
+    },
+    {
+      "line": "fractionin(sqrt(2), 3/2)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(\\sqrt{2}, \\frac{3}{2}\\right)",
+        "text": "10/7",
+        "tex": "\\frac{10}{7}",
+        "decimal": "1.428571429",
+        "steps": [
+          {
+            "say": "The gap is about 0.0857864, and 1/12 is smaller."
+          },
+          {
+            "say": "So steps of 1/12 can't jump over the gap. The first one behind sqrt(2) is this one:",
+            "text": "17/12",
+            "tex": "\\frac{17}{12}"
+          }
+        ],
+        "note": "10/7 is between them, too, and no fraction there has a smaller number below the line."
+      }
+    },
+    {
+      "line": "fractionin(3.14, pi)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(3.14, \\pi\\right)",
+        "text": "179/57",
+        "tex": "\\frac{179}{57}",
+        "decimal": "3.140350877",
+        "steps": [
+          {
+            "say": "The gap is about 0.00159265, and 1/628 is smaller."
+          },
+          {
+            "say": "So steps of 1/628 can't jump over the gap. The first one behind 157/50 is this one:",
+            "text": "1972/628",
+            "tex": "\\frac{1972}{628}"
+          }
+        ],
+        "note": "179/57 is between them, too, and no fraction there has a smaller number below the line."
+      }
+    },
+    {
+      "line": "fractionin(1/3, 1/2)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(\\frac{1}{3}, \\frac{1}{2}\\right)",
+        "text": "2/5",
+        "tex": "\\frac{2}{5}",
+        "decimal": "0.4",
+        "steps": [
+          {
+            "say": "The gap is 1/6, and 1/7 is smaller."
+          },
+          {
+            "say": "So steps of 1/7 can't jump over the gap. The first one behind 1/3 is this one:",
+            "text": "3/7",
+            "tex": "\\frac{3}{7}"
+          }
+        ],
+        "note": "2/5 is between them, too, and no fraction there has a smaller number below the line."
+      }
+    },
+    {
+      "line": "fractionin(-1/3, 1/2)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(-\\frac{1}{3}, \\frac{1}{2}\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The gap is 5/6, and 1/2 is smaller."
+          },
+          {
+            "say": "So steps of 1/2 can't jump over the gap. The first one behind -1/3 is this one:",
+            "text": "0/2",
+            "tex": "\\frac{0}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "fractionin(-1/2, -1/3)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(-\\frac{1}{2}, -\\frac{1}{3}\\right)",
+        "text": "-2/5",
+        "tex": "-\\frac{2}{5}",
+        "decimal": "-0.4",
+        "steps": [
+          {
+            "say": "The gap is 1/6, and 1/7 is smaller."
+          },
+          {
+            "say": "So steps of 1/7 can't jump over the gap. The first one behind -1/2 is this one:",
+            "text": "(-3)/7",
+            "tex": "\\frac{-3}{7}"
+          }
+        ],
+        "note": "-2/5 is between them, too, and no fraction there has a smaller number below the line."
+      }
+    },
+    {
+      "line": "fractionin(1/2, 1/2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The two numbers are the same, so nothing is between them.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "fractionin(355/113, pi)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(\\frac{355}{113}, \\pi\\right)",
+        "text": "104348/33215",
+        "tex": "\\frac{104348}{33215}",
+        "decimal": "3.141592654",
+        "steps": [
+          {
+            "say": "The gap is about 2.66764e-7, and 1/3748630 is smaller."
+          },
+          {
+            "say": "So steps of 1/3748630 can't jump over the gap. The first one behind pi is this one:",
+            "text": "11776669/3748630",
+            "tex": "\\frac{11776669}{3748630}"
+          }
+        ],
+        "note": "104348/33215 is between them, too, and no fraction there has a smaller number below the line."
+      }
+    },
+    {
+      "line": "fractionin(sqrt(2), 1.4142)",
+      "result": {
+        "typed": "\\operatorname{fractionin}\\left(\\sqrt{2}, 1.4142\\right)",
+        "text": "239/169",
+        "tex": "\\frac{239}{169}",
+        "decimal": "1.414201183",
+        "steps": [
+          {
+            "say": "The gap is about 0.0000135624, and 1/73734 is smaller."
+          },
+          {
+            "say": "So steps of 1/73734 can't jump over the gap. The first one behind 7071/5000 is this one:",
+            "text": "104275/73734",
+            "tex": "\\frac{104275}{73734}"
+          }
+        ],
+        "note": "239/169 is between them, too, and no fraction there has a smaller number below the line."
+      }
+    },
+    {
+      "line": "babylon(2, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{babylon}\\left(2, 1, 4\\right)",
+        "text": "665857/470832",
+        "tex": "\\frac{665857}{470832}",
+        "decimal": "1.414213562",
+        "steps": [
+          {
+            "say": "Take the middle of x and 2/x again and again."
+          }
+        ],
+        "note": "From step 1 on, every value is above the root, and each one is smaller than the one before.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "as a decimal",
+            "x^2 - 2"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "1",
+              "-1"
+            ],
+            [
+              "1",
+              "3/2",
+              "1.5",
+              "0.25"
+            ],
+            [
+              "2",
+              "17/12",
+              "1.416666667",
+              "0.006944"
+            ],
+            [
+              "3",
+              "577/408",
+              "1.414215686",
+              "0.000006007"
+            ],
+            [
+              "4",
+              "665857/470832",
+              "1.414213562",
+              "4.511e-12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "babylon(9, 3, 2)",
+      "result": {
+        "typed": "\\operatorname{babylon}\\left(9, 3, 2\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Take the middle of x and 9/x again and again."
+          }
+        ],
+        "note": "It's the exact root.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "as a decimal",
+            "x^2 - 9"
+          ],
+          "rows": [
+            [
+              "0",
+              "3",
+              "3",
+              "0"
+            ],
+            [
+              "1",
+              "3",
+              "3",
+              "0"
+            ],
+            [
+              "2",
+              "3",
+              "3",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "babylon(10, 3, 3)",
+      "result": {
+        "typed": "\\operatorname{babylon}\\left(10, 3, 3\\right)",
+        "text": "1039681/328776",
+        "tex": "\\frac{1039681}{328776}",
+        "decimal": "3.16227766",
+        "steps": [
+          {
+            "say": "Take the middle of x and 10/x again and again."
+          }
+        ],
+        "note": "From step 1 on, every value is above the root, and each one is smaller than the one before.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "as a decimal",
+            "x^2 - 10"
+          ],
+          "rows": [
+            [
+              "0",
+              "3",
+              "3",
+              "-1"
+            ],
+            [
+              "1",
+              "19/6",
+              "3.166666667",
+              "0.02778"
+            ],
+            [
+              "2",
+              "721/228",
+              "3.162280702",
+              "0.00001924"
+            ],
+            [
+              "3",
+              "1039681/328776",
+              "3.16227766",
+              "9.251e-12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "babylon(2, 1, 9)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From 1 to 7 steps, because the fractions double their length each time.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "babylon(-2, 1, 3)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs two fractions above 0.",
+        "hint": "An example: babylon(2, 1, 4)."
+      }
+    },
+    {
+      "line": "ebounds(1)",
+      "result": {
+        "typed": "\\operatorname{ebounds}\\left(1\\right)",
+        "text": "2.00000000 < e < 4.00000000",
+        "tex": "2.00000000 < e < 4.00000000",
+        "steps": [
+          {
+            "say": "(1 + 1/1)^1 rises with n, and it's below e: 2.00000000, rounded down."
+          },
+          {
+            "say": "(1 + 1/1)^2 falls with n, and it's above e: 4.00000000, rounded up."
+          },
+          {
+            "say": "The gap is the first number divided by 1, so it goes to 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ebounds(100)",
+      "result": {
+        "typed": "\\operatorname{ebounds}\\left(100\\right)",
+        "text": "2.70481382 < e < 2.73186197",
+        "tex": "2.70481382 < e < 2.73186197",
+        "steps": [
+          {
+            "say": "(1 + 1/100)^100 rises with n, and it's below e: 2.70481382, rounded down."
+          },
+          {
+            "say": "(1 + 1/100)^101 falls with n, and it's above e: 2.73186197, rounded up."
+          },
+          {
+            "say": "The gap is the first number divided by 100, so it goes to 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ebounds(1000)",
+      "result": {
+        "typed": "\\operatorname{ebounds}\\left(1000\\right)",
+        "text": "2.71692393 < e < 2.71964086",
+        "tex": "2.71692393 < e < 2.71964086",
+        "steps": [
+          {
+            "say": "(1 + 1/1000)^1000 rises with n, and it's below e: 2.71692393, rounded down."
+          },
+          {
+            "say": "(1 + 1/1000)^1001 falls with n, and it's above e: 2.71964086, rounded up."
+          },
+          {
+            "say": "The gap is the first number divided by 1000, so it goes to 0."
+          }
+        ]
+      }
+    },
+    {
+      "line": "ebounds(5000)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From 1 to 2000.",
+        "hint": "Try smaller numbers."
       }
     }
   ],

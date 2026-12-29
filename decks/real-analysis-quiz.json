@@ -1,0 +1,1678 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "real-analysis-quiz",
+  "title": "Real analysis: lesson quiz",
+  "description": "One short quiz per written lesson of the Real analysis track in the Academy, built from each lesson's self-check. Pick a lesson under Category to quiz just that one; every answer explains why.",
+  "tags": [
+    "academy",
+    "lesson-quiz",
+    "real-analysis"
+  ],
+  "questions": [
+    {
+      "id": "ra00-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can $`x^2 - 2`$ jump over 0 if you only know fractions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No fraction squares to 2"
+        },
+        {
+          "id": "B",
+          "text": "The graph has a corner at that place"
+        },
+        {
+          "id": "C",
+          "text": "2 isn't a whole number"
+        },
+        {
+          "id": "D",
+          "text": "Fractions can't be squared"
+        }
+      ],
+      "answer": "A",
+      "category": "RA0: A gap between the fractions",
+      "explanation": "The graph passes from below to above, through a hole in the number line."
+    },
+    {
+      "id": "ra00-q2",
+      "type": "multiple-choice",
+      "prompt": "Is there a largest fraction with $`x^2 < 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, 1.4142"
+        },
+        {
+          "id": "B",
+          "text": "Yes, but nobody has found it"
+        },
+        {
+          "id": "C",
+          "text": "Yes, $`\\sqrt{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "No, there's always a larger one"
+        }
+      ],
+      "answer": "D",
+      "category": "RA0: A gap between the fractions",
+      "explanation": "The recipe $`\\frac{2x + 2}{x + 2}`$ makes a larger one from each of them."
+    },
+    {
+      "id": "ra00-q3",
+      "type": "multiple-choice",
+      "prompt": "What's real analysis about?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How to solve equations faster than before"
+        },
+        {
+          "id": "B",
+          "text": "Data from the real world"
+        },
+        {
+          "id": "C",
+          "text": "Numbers with $`i`$"
+        },
+        {
+          "id": "D",
+          "text": "Why the rules of calculus are true"
+        }
+      ],
+      "answer": "D",
+      "category": "RA0: A gap between the fractions",
+      "explanation": "It starts with the numbers, and proves everything step by step."
+    },
+    {
+      "id": "ra00-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you need to prove that a statement is true for all numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A reason that works for every number"
+        },
+        {
+          "id": "B",
+          "text": "Many examples"
+        },
+        {
+          "id": "C",
+          "text": "A graph with very high precision"
+        },
+        {
+          "id": "D",
+          "text": "A calculator with more digits"
+        }
+      ],
+      "answer": "A",
+      "category": "RA0: A gap between the fractions",
+      "explanation": "Examples can only show that a statement is wrong."
+    },
+    {
+      "id": "ra01-q1",
+      "type": "multiple-choice",
+      "prompt": "What's an upper bound of a set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number that no member is above"
+        },
+        {
+          "id": "B",
+          "text": "The largest member, if it has one"
+        },
+        {
+          "id": "C",
+          "text": "The number of members"
+        },
+        {
+          "id": "D",
+          "text": "A number that's in the set"
+        }
+      ],
+      "answer": "A",
+      "category": "RA1: Nothing above",
+      "explanation": "There are many upper bounds. The supremum is the smallest one."
+    },
+    {
+      "id": "ra01-q2",
+      "type": "multiple-choice",
+      "prompt": "Which set has a supremum, but no maximum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All $`x`$ with $`0 \\le x \\le 5`$"
+        },
+        {
+          "id": "B",
+          "text": "All $`x`$ with $`0 \\le x < 5`$"
+        },
+        {
+          "id": "C",
+          "text": "The numbers 1, 2 and 5"
+        },
+        {
+          "id": "D",
+          "text": "All whole numbers below 5"
+        }
+      ],
+      "answer": "B",
+      "category": "RA1: Nothing above",
+      "explanation": "The supremum is 5, and 5 isn't a member."
+    },
+    {
+      "id": "ra01-q3",
+      "type": "multiple-choice",
+      "prompt": "$`s = \\sup A`$. What's true for each $`\\varepsilon > 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some member is above $`s + \\varepsilon`$"
+        },
+        {
+          "id": "B",
+          "text": "Some member is above $`s - \\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "All members are above $`s - \\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "$`s - \\varepsilon`$ is a member"
+        }
+      ],
+      "answer": "B",
+      "category": "RA1: Nothing above",
+      "explanation": "Otherwise $`s - \\varepsilon`$ would be a smaller upper bound."
+    },
+    {
+      "id": "ra01-q4",
+      "type": "multiple-choice",
+      "prompt": "The maximum of $`A`$ is 7. What's the supremum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's none"
+        },
+        {
+          "id": "B",
+          "text": "A bit more than 7"
+        },
+        {
+          "id": "C",
+          "text": "Any number above 7"
+        },
+        {
+          "id": "D",
+          "text": "7"
+        }
+      ],
+      "answer": "D",
+      "category": "RA1: Nothing above",
+      "explanation": "If there's a maximum, it's the supremum."
+    },
+    {
+      "id": "ra02-q1",
+      "type": "multiple-choice",
+      "prompt": "What does completeness say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A set that isn't empty and has an upper bound has a supremum"
+        },
+        {
+          "id": "B",
+          "text": "Every set with finitely many members has a maximum"
+        },
+        {
+          "id": "C",
+          "text": "Every number can be written as a fraction or as a root"
+        },
+        {
+          "id": "D",
+          "text": "Between two numbers, there's always another one"
+        }
+      ],
+      "answer": "A",
+      "category": "RA2: No holes left",
+      "explanation": "It's the one rule that the fractions don't have."
+    },
+    {
+      "id": "ra02-q2",
+      "type": "multiple-choice",
+      "prompt": "For which numbers is completeness wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The real numbers"
+        },
+        {
+          "id": "B",
+          "text": "The fractions"
+        },
+        {
+          "id": "C",
+          "text": "The real numbers from 0 to 1"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "B",
+      "category": "RA2: No holes left",
+      "explanation": "The fractions with $`x^2 < 2`$ have no supremum among the fractions."
+    },
+    {
+      "id": "ra02-q3",
+      "type": "multiple-choice",
+      "prompt": "How does the proof show that $`s^2 = 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both $`s^2 < 2`$ and $`s^2 > 2`$ are impossible"
+        },
+        {
+          "id": "B",
+          "text": "It calculates $`s`$ with all its digits, one after the other"
+        },
+        {
+          "id": "C",
+          "text": "It writes $`s`$ as a fraction"
+        },
+        {
+          "id": "D",
+          "text": "It tries many numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "RA2: No holes left",
+      "explanation": "Too small is wrong, too large is wrong, so it's exactly right."
+    },
+    {
+      "id": "ra02-q4",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\inf A`$ if you know the supremum of the mirrored set $`-A`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sup(-A)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`1 - \\sup(-A)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sup(A)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`-\\sup(-A)`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA2: No holes left",
+      "explanation": "Mirror, take the upper edge, and mirror back."
+    },
+    {
+      "id": "ra03-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the property of Archimedes say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a largest whole number"
+        },
+        {
+          "id": "B",
+          "text": "For each real number, there's a larger whole number"
+        },
+        {
+          "id": "C",
+          "text": "Every real number is a whole number times another one"
+        },
+        {
+          "id": "D",
+          "text": "Between two numbers, there's a whole number"
+        }
+      ],
+      "answer": "B",
+      "category": "RA3: No number is too large",
+      "explanation": "So the whole numbers have no upper bound."
+    },
+    {
+      "id": "ra03-q2",
+      "type": "multiple-choice",
+      "prompt": "$`a \\ge 0`$, and $`a < \\varepsilon`$ for every $`\\varepsilon > 0`$. What's $`a`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The smallest number above 0"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "$`\\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "Any small number"
+        }
+      ],
+      "answer": "B",
+      "category": "RA3: No number is too large",
+      "explanation": "If it were above 0, you could choose $`\\varepsilon = a`$."
+    },
+    {
+      "id": "ra03-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Bernoulli's inequality say for $`h > 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(1 + h)^n \\le 1 + nh`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(1 + h)^n \\ge 1 + nh`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(1 + h)^n = 1 + h^n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(1 + n)^h \\ge 1 + nh`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA3: No number is too large",
+      "explanation": "The other parts of the power are at least 0."
+    },
+    {
+      "id": "ra03-q4",
+      "type": "multiple-choice",
+      "prompt": "Which property of the real numbers does the proof of Archimedes use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Completeness"
+        },
+        {
+          "id": "B",
+          "text": "That there are negative numbers"
+        },
+        {
+          "id": "C",
+          "text": "That you can take roots"
+        },
+        {
+          "id": "D",
+          "text": "That $`\\pi`$ isn't a fraction"
+        }
+      ],
+      "answer": "A",
+      "category": "RA3: No number is too large",
+      "explanation": "If the whole numbers were bounded, they'd have a supremum $`s`$, and some $`n`$ would be above $`s - 1`$."
+    },
+    {
+      "id": "ra04-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that the fractions are dense?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's one between any two real numbers"
+        },
+        {
+          "id": "B",
+          "text": "Every number is a fraction"
+        },
+        {
+          "id": "C",
+          "text": "There are more fractions than all other numbers together"
+        },
+        {
+          "id": "D",
+          "text": "Neighboring fractions are very close"
+        }
+      ],
+      "answer": "A",
+      "category": "RA4: Fractions everywhere",
+      "explanation": "No fraction has a neighbor. There are infinitely many in every gap."
+    },
+    {
+      "id": "ra04-q2",
+      "type": "multiple-choice",
+      "prompt": "You walk with steps of the length $`\\frac{1}{n}`$. When do you surely step into the gap from $`a`$ to $`b`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`\\frac{1}{n} < a`$"
+        },
+        {
+          "id": "B",
+          "text": "If $`n < b - a`$"
+        },
+        {
+          "id": "C",
+          "text": "If $`\\frac{1}{n} < b - a`$"
+        },
+        {
+          "id": "D",
+          "text": "If $`n`$ is even"
+        }
+      ],
+      "answer": "C",
+      "category": "RA4: Fractions everywhere",
+      "explanation": "A step that's shorter than the gap can't jump over it."
+    },
+    {
+      "id": "ra04-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`r + \\frac{\\sqrt{2}}{n}`$ if $`r`$ is a fraction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A fraction"
+        },
+        {
+          "id": "B",
+          "text": "A whole number"
+        },
+        {
+          "id": "C",
+          "text": "Irrational"
+        },
+        {
+          "id": "D",
+          "text": "It depends on $`n`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA4: Fractions everywhere",
+      "explanation": "If it were a fraction, you could work out $`\\sqrt{2}`$ as a fraction."
+    },
+    {
+      "id": "ra04-q4",
+      "type": "multiple-choice",
+      "prompt": "How many fractions are there between 0.1 and 0.1001?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "One"
+        },
+        {
+          "id": "C",
+          "text": "Infinitely many"
+        },
+        {
+          "id": "D",
+          "text": "1000"
+        }
+      ],
+      "answer": "C",
+      "category": "RA4: Fractions everywhere",
+      "explanation": "Between the first one and 0.1, there's another one, and so on."
+    },
+    {
+      "id": "ra05-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`|x - a| < \\varepsilon`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x`$ is smaller than $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x`$ is below $`\\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x`$ is closer to $`a`$ than $`\\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a`$ is between 0 and $`\\varepsilon`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA5: The detour",
+      "explanation": "So $`x`$ is between $`a - \\varepsilon`$ and $`a + \\varepsilon`$."
+    },
+    {
+      "id": "ra05-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the triangle inequality?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`|a + b| \\le |a| + |b|`$"
+        },
+        {
+          "id": "B",
+          "text": "$`|a + b| = |a| + |b|`$"
+        },
+        {
+          "id": "C",
+          "text": "$`|a + b| \\ge |a| + |b|`$"
+        },
+        {
+          "id": "D",
+          "text": "$`|ab| \\le |a| + |b|`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA5: The detour",
+      "explanation": "If the signs differ, something cancels on the left."
+    },
+    {
+      "id": "ra05-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you compare $`x`$ and $`y`$ if you only know how far both are from $`z`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`|x - y| = |x - z| - |z - y|`$"
+        },
+        {
+          "id": "B",
+          "text": "$`|x - y| \\ge |x - z| + |z - y|`$"
+        },
+        {
+          "id": "C",
+          "text": "$`|x - y| \\le |z|`$"
+        },
+        {
+          "id": "D",
+          "text": "$`|x - y| \\le |x - z| + |z - y|`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA5: The detour",
+      "explanation": "The straight way is never longer than the detour."
+    },
+    {
+      "id": "ra05-q4",
+      "type": "multiple-choice",
+      "prompt": "Which trick helps with $`ab - a'b'`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add and take away $`ab'`$"
+        },
+        {
+          "id": "B",
+          "text": "Divide by $`ab`$"
+        },
+        {
+          "id": "C",
+          "text": "Square both sides"
+        },
+        {
+          "id": "D",
+          "text": "Multiply by $`a'`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA5: The detour",
+      "explanation": "$`a(b - b') + b'(a - a')`$ has the two small distances in it."
+    },
+    {
+      "id": "ra06-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`a_n \\to L`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For each $`\\varepsilon > 0`$, infinitely many terms are closer to $`L`$ than $`\\varepsilon`$ is"
+        },
+        {
+          "id": "B",
+          "text": "From some place on, all terms are $`L`$"
+        },
+        {
+          "id": "C",
+          "text": "For each $`\\varepsilon > 0`$, all terms from some place on are closer to $`L`$ than $`\\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "The terms get closer to $`L`$ with every step"
+        }
+      ],
+      "answer": "C",
+      "category": "RA6: Close, and staying close",
+      "explanation": "It has to come close, and stay close. It doesn't have to be closer with every step."
+    },
+    {
+      "id": "ra06-q2",
+      "type": "multiple-choice",
+      "prompt": "In the game about a limit, what's the order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "First $`\\varepsilon`$, then $`N`$"
+        },
+        {
+          "id": "B",
+          "text": "First $`N`$, then $`\\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "Both at the same time"
+        },
+        {
+          "id": "D",
+          "text": "The order doesn't matter"
+        }
+      ],
+      "answer": "A",
+      "category": "RA6: Close, and staying close",
+      "explanation": "Your $`N`$ is an answer, so it may depend on $`\\varepsilon`$."
+    },
+    {
+      "id": "ra06-q3",
+      "type": "multiple-choice",
+      "prompt": "How many terms may be outside of a band around the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "None"
+        },
+        {
+          "id": "B",
+          "text": "Infinitely many"
+        },
+        {
+          "id": "C",
+          "text": "At most $`\\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "Finitely many"
+        }
+      ],
+      "answer": "D",
+      "category": "RA6: Close, and staying close",
+      "explanation": "From $`N`$ on, all of them are inside."
+    },
+    {
+      "id": "ra06-q4",
+      "type": "multiple-choice",
+      "prompt": "You change the first million terms of a sequence. What happens to its limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It becomes larger"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "It's gone"
+        },
+        {
+          "id": "D",
+          "text": "It moves a little"
+        }
+      ],
+      "answer": "B",
+      "category": "RA6: Close, and staying close",
+      "explanation": "Only the terms far out count."
+    },
+    {
+      "id": "ra07-q1",
+      "type": "multiple-choice",
+      "prompt": "You need $`\\frac{5}{n + 3} < \\varepsilon`$. What may you use instead?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{5}{n + 4} < \\varepsilon`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{5}{n} < \\varepsilon`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{n + 3} < \\varepsilon`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{5}{n^2} < \\varepsilon`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA7: Find the place",
+      "explanation": "$`\\frac{5}{n}`$ is larger, so if it's small enough, the other one is, too."
+    },
+    {
+      "id": "ra07-q2",
+      "type": "multiple-choice",
+      "prompt": "Does the proof of a limit need the smallest possible $`N`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, otherwise it's wrong"
+        },
+        {
+          "id": "B",
+          "text": "No, any $`N`$ that works is fine"
+        },
+        {
+          "id": "C",
+          "text": "Only if the limit is 0"
+        },
+        {
+          "id": "D",
+          "text": "Yes, unless $`\\varepsilon`$ is larger than 1"
+        }
+      ],
+      "answer": "B",
+      "category": "RA7: Find the place",
+      "explanation": "So be generous, and keep the calculation simple."
+    },
+    {
+      "id": "ra07-q3",
+      "type": "multiple-choice",
+      "prompt": "You replace the distance by something simpler. What must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's at most as large as the distance"
+        },
+        {
+          "id": "B",
+          "text": "It's at least as large as the distance"
+        },
+        {
+          "id": "C",
+          "text": "It's exactly the distance"
+        },
+        {
+          "id": "D",
+          "text": "It's below 1"
+        }
+      ],
+      "answer": "B",
+      "category": "RA7: Find the place",
+      "explanation": "If the larger one is below $`\\varepsilon`$, so is the distance."
+    },
+    {
+      "id": "ra07-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does $`q^n`$ go to 0 for $`0 < q < 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`q`$ is a fraction"
+        },
+        {
+          "id": "B",
+          "text": "$`q^n`$ is negative at some point"
+        },
+        {
+          "id": "C",
+          "text": "A calculator shows 0 for a large $`n`$, and that's a proof"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{q^n}`$ passes every number, by Bernoulli"
+        }
+      ],
+      "answer": "D",
+      "category": "RA7: Find the place",
+      "explanation": "$`(1 + h)^n \\ge 1 + nh`$ gets as large as you like."
+    },
+    {
+      "id": "ra08-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can't a sequence have two limits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Far out, a term would have to be in two bands that don't touch"
+        },
+        {
+          "id": "B",
+          "text": "A sequence has only one last term"
+        },
+        {
+          "id": "C",
+          "text": "The average of the two would then be the limit, and that's only one"
+        },
+        {
+          "id": "D",
+          "text": "It has only finitely many terms"
+        }
+      ],
+      "answer": "A",
+      "category": "RA8: Only one limit",
+      "explanation": "Take $`\\varepsilon`$ as half of the distance between the two."
+    },
+    {
+      "id": "ra08-q2",
+      "type": "multiple-choice",
+      "prompt": "Which sentence is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A convergent sequence is bounded"
+        },
+        {
+          "id": "B",
+          "text": "A bounded sequence is convergent"
+        },
+        {
+          "id": "C",
+          "text": "A bounded sequence is monotone"
+        },
+        {
+          "id": "D",
+          "text": "A convergent sequence is monotone"
+        }
+      ],
+      "answer": "A",
+      "category": "RA8: Only one limit",
+      "explanation": "A tail is close to the limit, and finitely many others don't matter."
+    },
+    {
+      "id": "ra08-q3",
+      "type": "multiple-choice",
+      "prompt": "$`a_n < 5`$ for all $`n`$, and $`a_n \\to L`$. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`L < 5`$"
+        },
+        {
+          "id": "B",
+          "text": "$`L \\le 5`$"
+        },
+        {
+          "id": "C",
+          "text": "$`L = 5`$"
+        },
+        {
+          "id": "D",
+          "text": "$`L > 5`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA8: Only one limit",
+      "explanation": "$`5 - \\frac{1}{n}`$ shows that the limit can be 5."
+    },
+    {
+      "id": "ra08-q4",
+      "type": "multiple-choice",
+      "prompt": "Which pattern does the proof use that a convergent sequence is bounded?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A contradiction with the root of 2"
+        },
+        {
+          "id": "B",
+          "text": "Dominoes"
+        },
+        {
+          "id": "C",
+          "text": "A tail under control, and finitely many others"
+        },
+        {
+          "id": "D",
+          "text": "Adding and taking away the same"
+        }
+      ],
+      "answer": "C",
+      "category": "RA8: Only one limit",
+      "explanation": "Finitely many numbers always have a largest one."
+    },
+    {
+      "id": "ra09-q1",
+      "type": "multiple-choice",
+      "prompt": "Why may you use $`\\frac{\\varepsilon}{2}`$ in the proof for a sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\varepsilon`$ is always even"
+        },
+        {
+          "id": "B",
+          "text": "The two sequences are equally fast"
+        },
+        {
+          "id": "C",
+          "text": "The definition works for every positive number"
+        },
+        {
+          "id": "D",
+          "text": "The first of the two sequences is always closer"
+        }
+      ],
+      "answer": "C",
+      "category": "RA9: Plus, times and over",
+      "explanation": "And $`\\frac{\\varepsilon}{2}`$ is a positive number, too."
+    },
+    {
+      "id": "ra09-q2",
+      "type": "multiple-choice",
+      "prompt": "Two sequences are close from the places 30 and 80 on. From where on are both close?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "30"
+        },
+        {
+          "id": "B",
+          "text": "55"
+        },
+        {
+          "id": "C",
+          "text": "80"
+        },
+        {
+          "id": "D",
+          "text": "110"
+        }
+      ],
+      "answer": "C",
+      "category": "RA9: Plus, times and over",
+      "explanation": "Take the larger place."
+    },
+    {
+      "id": "ra09-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the proof for products need first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both limits are positive"
+        },
+        {
+          "id": "B",
+          "text": "One of the limits is 0"
+        },
+        {
+          "id": "C",
+          "text": "Both of the sequences are monotone"
+        },
+        {
+          "id": "D",
+          "text": "A convergent sequence is bounded"
+        }
+      ],
+      "answer": "D",
+      "category": "RA9: Plus, times and over",
+      "explanation": "$`|a_n|`$ stands in front of $`|b_n - B|`$, so it mustn't grow."
+    },
+    {
+      "id": "ra09-q4",
+      "type": "multiple-choice",
+      "prompt": "When is the limit of $`\\frac{a_n}{b_n}`$ equal to $`\\frac{A}{B}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`B \\ne 0`$"
+        },
+        {
+          "id": "B",
+          "text": "Always"
+        },
+        {
+          "id": "C",
+          "text": "If $`A \\ne 0`$"
+        },
+        {
+          "id": "D",
+          "text": "If $`A = B`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA9: Plus, times and over",
+      "explanation": "Then $`b_n`$ stays away from 0 from some place on."
+    },
+    {
+      "id": "ra10-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you need for a squeeze?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two walls with any limits"
+        },
+        {
+          "id": "B",
+          "text": "Two walls with the same limit"
+        },
+        {
+          "id": "C",
+          "text": "One wall that goes to 0"
+        },
+        {
+          "id": "D",
+          "text": "A sequence that's monotone"
+        }
+      ],
+      "answer": "B",
+      "category": "RA10: Caught in between",
+      "explanation": "Then everything between them has the same limit."
+    },
+    {
+      "id": "ra10-q2",
+      "type": "multiple-choice",
+      "prompt": "$`b_n`$ is bounded, and $`a_n \\to 0`$. What's the limit of $`a_nb_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit of $`b_n`$"
+        },
+        {
+          "id": "B",
+          "text": "0"
+        },
+        {
+          "id": "C",
+          "text": "It may not exist"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "B",
+      "category": "RA10: Caught in between",
+      "explanation": "$`|a_nb_n| \\le K|a_n|`$, and that goes to 0."
+    },
+    {
+      "id": "ra10-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of $`\\sqrt[n]{n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "$`e`$"
+        },
+        {
+          "id": "C",
+          "text": "It grows without end"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "category": "RA10: Caught in between",
+      "explanation": "$`\\sqrt[n]{n} = 1 + h_n`$ with $`h_n \\le \\sqrt{\\frac{2}{n - 1}}`$."
+    },
+    {
+      "id": "ra10-q4",
+      "type": "multiple-choice",
+      "prompt": "Which one wins in $`\\frac{n}{1.001^n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The power, so it goes to 0"
+        },
+        {
+          "id": "B",
+          "text": "$`n`$, so it grows without end"
+        },
+        {
+          "id": "C",
+          "text": "Neither, so it goes to 1"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the start"
+        }
+      ],
+      "answer": "A",
+      "category": "RA10: Caught in between",
+      "explanation": "It first grows for a long time, but any power with a base above 1 beats $`n`$."
+    },
+    {
+      "id": "ra11-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of a rising sequence with an upper bound?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The supremum of its terms"
+        },
+        {
+          "id": "B",
+          "text": "Its smallest upper bound plus 1"
+        },
+        {
+          "id": "C",
+          "text": "Its first term"
+        },
+        {
+          "id": "D",
+          "text": "Any upper bound"
+        }
+      ],
+      "answer": "A",
+      "category": "RA11: Up, but never over",
+      "explanation": "Some term is above $`s - \\varepsilon`$, and the later ones are even larger."
+    },
+    {
+      "id": "ra11-q2",
+      "type": "multiple-choice",
+      "prompt": "What's so useful about the theorem on monotone sequences?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You don't have to know the limit first"
+        },
+        {
+          "id": "B",
+          "text": "It works for every sequence"
+        },
+        {
+          "id": "C",
+          "text": "It gives all digits of the limit"
+        },
+        {
+          "id": "D",
+          "text": "It doesn't need completeness"
+        }
+      ],
+      "answer": "A",
+      "category": "RA11: Up, but never over",
+      "explanation": "Completeness finds the limit for you."
+    },
+    {
+      "id": "ra11-q3",
+      "type": "multiple-choice",
+      "prompt": "Nested intervals get as short as you like. How many numbers are in all of them?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly one"
+        },
+        {
+          "id": "B",
+          "text": "None"
+        },
+        {
+          "id": "C",
+          "text": "Two"
+        },
+        {
+          "id": "D",
+          "text": "Infinitely many"
+        }
+      ],
+      "answer": "A",
+      "category": "RA11: Up, but never over",
+      "explanation": "Two numbers would have a fixed distance, and a short interval has no room for that."
+    },
+    {
+      "id": "ra11-q4",
+      "type": "multiple-choice",
+      "prompt": "A sequence falls from the 100th term on, and is always above 0. Does it converge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, because it isn't monotone at the start"
+        },
+        {
+          "id": "B",
+          "text": "Only if it goes to 0"
+        },
+        {
+          "id": "C",
+          "text": "Only if the first 99 terms are small"
+        },
+        {
+          "id": "D",
+          "text": "Yes"
+        }
+      ],
+      "answer": "D",
+      "category": "RA11: Up, but never over",
+      "explanation": "The first terms never matter for a limit."
+    },
+    {
+      "id": "ra12-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the equation $`L = \\sqrt{L + 6}`$ tell you about $`x_{n + 1} = \\sqrt{x_n + 6}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What the limit is, if there is one"
+        },
+        {
+          "id": "B",
+          "text": "That there's a limit"
+        },
+        {
+          "id": "C",
+          "text": "How fast the terms go there"
+        },
+        {
+          "id": "D",
+          "text": "Where the sequence starts"
+        }
+      ],
+      "answer": "A",
+      "category": "RA12: Where a recipe leads",
+      "explanation": "First show that the sequence converges."
+    },
+    {
+      "id": "ra12-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you often show that a recursive sequence converges?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You calculate 100 terms"
+        },
+        {
+          "id": "B",
+          "text": "You solve the equation for $`L`$, and check"
+        },
+        {
+          "id": "C",
+          "text": "It's bounded and monotone, by induction"
+        },
+        {
+          "id": "D",
+          "text": "You draw a graph"
+        }
+      ],
+      "answer": "C",
+      "category": "RA12: Where a recipe leads",
+      "explanation": "Each step carries the property to the next term."
+    },
+    {
+      "id": "ra12-q3",
+      "type": "multiple-choice",
+      "prompt": "In the Babylonian way to $`\\sqrt{2}`$, why do you take the middle of $`x`$ and $`\\frac{2}{x}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them is too large, and the other one too small"
+        },
+        {
+          "id": "B",
+          "text": "Both are equal"
+        },
+        {
+          "id": "C",
+          "text": "Both are too large, and the middle is smaller"
+        },
+        {
+          "id": "D",
+          "text": "It makes the numbers rounder"
+        }
+      ],
+      "answer": "A",
+      "category": "RA12: Where a recipe leads",
+      "explanation": "Their product is 2, so $`\\sqrt{2}`$ is between them."
+    },
+    {
+      "id": "ra12-q4",
+      "type": "multiple-choice",
+      "prompt": "$`x_{n + 1} = 3x_n + 2`$, and $`x_1 = 1`$. The equation gives $`L = -1`$. What's the limit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "-1"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "There's none"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "C",
+      "category": "RA12: Where a recipe leads",
+      "explanation": "The terms are 1, 5, 17 and so on. The equation can't see that."
+    },
+    {
+      "id": "ra13-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The limit of $`(1 + \\frac{1}{n})^n`$"
+        },
+        {
+          "id": "B",
+          "text": "The limit of $`1 + \\frac{1}{n}`$"
+        },
+        {
+          "id": "C",
+          "text": "The largest term of $`(1 + n)^n`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{7}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA13: A number called e",
+      "explanation": "It's about 2.718."
+    },
+    {
+      "id": "ra13-q2",
+      "type": "multiple-choice",
+      "prompt": "How is $`e`$ trapped?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Between 1 and 2"
+        },
+        {
+          "id": "B",
+          "text": "Between a rising and a falling sequence"
+        },
+        {
+          "id": "C",
+          "text": "Between two equal sequences"
+        },
+        {
+          "id": "D",
+          "text": "Between $`\\sqrt{2}`$ and $`\\sqrt{3}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA13: A number called e",
+      "explanation": "$`(1 + \\frac{1}{n})^n < e < (1 + \\frac{1}{n})^{n + 1}`$"
+    },
+    {
+      "id": "ra13-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the limit of $`(1 - \\frac{1}{n})^n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`-e`$"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{e}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA13: A number called e",
+      "explanation": "Turn the fraction around, and you get 1 over a sequence that goes to $`e`$."
+    },
+    {
+      "id": "ra13-q4",
+      "type": "multiple-choice",
+      "prompt": "Why isn't the limit of $`(1 + \\frac{1}{n})^n`$ just $`1^n = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1^n`$ isn't 1"
+        },
+        {
+          "id": "B",
+          "text": "Both places of $`n`$ change at the same time"
+        },
+        {
+          "id": "C",
+          "text": "$`n`$ is never large enough for that"
+        },
+        {
+          "id": "D",
+          "text": "The calculator rounds"
+        }
+      ],
+      "answer": "B",
+      "category": "RA13: A number called e",
+      "explanation": "You can't let one $`n`$ go to infinity and keep the other one waiting."
+    },
+    {
+      "id": "ra14-q1",
+      "type": "multiple-choice",
+      "prompt": "What does Bolzano-Weierstrass say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every bounded sequence converges"
+        },
+        {
+          "id": "B",
+          "text": "Every bounded sequence has a largest member"
+        },
+        {
+          "id": "C",
+          "text": "Every bounded sequence has a convergent subsequence"
+        },
+        {
+          "id": "D",
+          "text": "Every subsequence converges"
+        }
+      ],
+      "answer": "C",
+      "category": "RA14: Pick and choose",
+      "explanation": "Halve an interval again and again, and keep a half with infinitely many terms."
+    },
+    {
+      "id": "ra14-q2",
+      "type": "multiple-choice",
+      "prompt": "Two subsequences have the limits 2 and 5. What about the whole sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its limit is 3.5"
+        },
+        {
+          "id": "B",
+          "text": "It has no limit"
+        },
+        {
+          "id": "C",
+          "text": "Its limit is 5"
+        },
+        {
+          "id": "D",
+          "text": "Its limit is 2 or 5"
+        }
+      ],
+      "answer": "B",
+      "category": "RA14: Pick and choose",
+      "explanation": "If it had a limit, all subsequences would have the same one."
+    },
+    {
+      "id": "ra14-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the limit superior of a bounded sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its largest term"
+        },
+        {
+          "id": "B",
+          "text": "The largest number that a subsequence goes to"
+        },
+        {
+          "id": "C",
+          "text": "The limit of the terms that are largest so far"
+        },
+        {
+          "id": "D",
+          "text": "The number of its limits"
+        }
+      ],
+      "answer": "B",
+      "category": "RA14: Pick and choose",
+      "explanation": "A few large terms at the start don't change it."
+    },
+    {
+      "id": "ra14-q4",
+      "type": "multiple-choice",
+      "prompt": "When does a bounded sequence converge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If its limit superior and limit inferior are equal"
+        },
+        {
+          "id": "B",
+          "text": "If its supremum and its infimum are both terms"
+        },
+        {
+          "id": "C",
+          "text": "If it has two cluster points"
+        },
+        {
+          "id": "D",
+          "text": "If its infimum is 0"
+        }
+      ],
+      "answer": "A",
+      "category": "RA14: Pick and choose",
+      "explanation": "Then there's only one cluster point."
+    },
+    {
+      "id": "ra15-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a Cauchy sequence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One whose terms are all as close to each other as you like, from some place on"
+        },
+        {
+          "id": "B",
+          "text": "One whose neighbors get as close to each other as you like, from some place on"
+        },
+        {
+          "id": "C",
+          "text": "One that's rising and bounded"
+        },
+        {
+          "id": "D",
+          "text": "One with only finitely many terms"
+        }
+      ],
+      "answer": "A",
+      "category": "RA15: Close to each other",
+      "explanation": "All pairs far out count, not just neighbors."
+    },
+    {
+      "id": "ra15-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\sqrt{n}`$ fail Cauchy's test, although its steps go to 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its steps are negative from some place on"
+        },
+        {
+          "id": "B",
+          "text": "Terms with a long way between them are far apart"
+        },
+        {
+          "id": "C",
+          "text": "It's bounded"
+        },
+        {
+          "id": "D",
+          "text": "Its steps are all the same"
+        }
+      ],
+      "answer": "B",
+      "category": "RA15: Close to each other",
+      "explanation": "The steps get small, but they still add up to more than every number."
+    },
+    {
+      "id": "ra15-q3",
+      "type": "multiple-choice",
+      "prompt": "What's good about Cauchy's test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You don't need to know the limit"
+        },
+        {
+          "id": "B",
+          "text": "You only need the first two terms"
+        },
+        {
+          "id": "C",
+          "text": "It's only about fractions"
+        },
+        {
+          "id": "D",
+          "text": "It gives the limit"
+        }
+      ],
+      "answer": "A",
+      "category": "RA15: Close to each other",
+      "explanation": "You only compare the terms with each other."
+    },
+    {
+      "id": "ra15-q4",
+      "type": "multiple-choice",
+      "prompt": "A Cauchy sequence of fractions doesn't have to have a fraction as its limit. What does that show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cauchy's test is wrong"
+        },
+        {
+          "id": "B",
+          "text": "The sequence isn't bounded"
+        },
+        {
+          "id": "C",
+          "text": "Fractions can't be compared"
+        },
+        {
+          "id": "D",
+          "text": "The fractions have holes"
+        }
+      ],
+      "answer": "D",
+      "category": "RA15: Close to each other",
+      "explanation": "In the real numbers, every Cauchy sequence has a limit."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+---
+title: "Real analysis"
+summary: "Why calculus works: numbers without holes, limits, continuity and proofs, from the ground up."
+project: every rule of calculus, proven from one single property of the numbers
+school: Mathematics
+order: 112
+decks: [limits-of-sequences]
+quiz: real-analysis-quiz
+tags: [real-analysis]
+---
+## How this track works
+
+In calculus, you learned how to use limits, derivatives and integrals. This track shows why they work. It starts with a single property of the numbers: there are no holes between them. From that, everything else follows, one proof after the other.
+
+Why bother, if the rules work anyway? Because sometimes they don't. There are sums that change their value when you change the order. There are functions without gaps that have no slope anywhere, and limits that you may not swap. People ran into all of this 200 years ago, and that's why they began to ask what a limit really is. Once you know the proofs, you know when you can trust a rule, and when you can't.
+
+Every lesson has one new idea, practice with full answers, and only uses what came before it. The proofs are short, and each one gets its own **Why?**
+
+## What you need
+
+- **[Calculus](/tracks/calculus)**: limits, derivatives, integrals and series, at least once. You don't have to remember every rule.
+- **[Discrete math](/tracks/discrete-math)** helps a lot: the unit about proofs, with contradiction and induction. The lessons point to the right place when they need something from there.
+
+## How to use it
+
+Read a proof with a pencil. Cover the next line, and guess what comes. Try the statement with a few numbers first, and ask what would go wrong if you left out one of its conditions. It's normal to need three readings.
+
+The [math tools](/math) help you to try things out. `supremum` and `infimum` find the edges of a set, and `rising` checks whether a sequence goes one way. `fromwhere` finds the place for an epsilon, and `cauchyfrom` does it without the limit. `clusters` finds the numbers that a sequence keeps coming back to, `fractionin` finds a fraction in a gap, `babylon` takes roots step by step, and `ebounds` traps the number e.
+
+After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences) has new questions on every run. In the deck [Limits of sequences](/decks/limits-of-sequences), you type your answers.
+
+## The path
+
+### Unit 1: Numbers and limits
+
+| Lesson | The new idea |
+|---|---|
+| RA0 | There are holes between the fractions, and calculus falls into them |
+| RA1 | The supremum is the smallest upper bound, whether it's reached or not |
+| RA2 | In the real numbers, every edge is a number |
+| RA3 | The whole numbers pass every real number |
+| RA4 | Steps that are shorter than a gap can't jump over it |
+| RA5 | The straight way is never longer than a detour |
+| RA6 | A limit means: close, and staying close, for every epsilon |
+| RA7 | You may be generous when you look for the place |
+| RA8 | There's only one limit, and a sequence with a limit is bounded |
+| RA9 | Split epsilon in two, and the rules for limits follow |
+| RA10 | Between two walls that meet, there's no way out |
+| RA11 | Rising with a ceiling is enough for a limit |
+| RA12 | A recipe has its limit where nothing changes any more |
+| RA13 | The number e sits between a rising and a falling sequence |
+| RA14 | Every bounded sequence has a part that settles down |
+| RA15 | Terms that crowd together have a limit |

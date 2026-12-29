@@ -1,0 +1,197 @@
+{
+  "schema": "sparkquill.achievements/1",
+  "id": "real-analysis",
+  "title": "Real analysis",
+  "mark": "ε",
+  "group": "academy",
+  "order": 112,
+  "achievements": [
+    {
+      "id": "lost-between-fractions",
+      "name": "Lost between fractions",
+      "tier": "foothold",
+      "about": "You found a number that no fraction can be.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra00-a-gap-between-the-fractions"
+        ]
+      }
+    },
+    {
+      "id": "the-lowest-ceiling",
+      "name": "The lowest ceiling",
+      "tier": "foothold",
+      "about": "You told a supremum from a maximum.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra01-nothing-above"
+        ]
+      }
+    },
+    {
+      "id": "no-holes-left",
+      "name": "No holes left",
+      "tier": "escalation",
+      "about": "You filled the holes between the fractions with one single rule.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra02-no-holes-left"
+        ]
+      }
+    },
+    {
+      "id": "short-ruler-long-way",
+      "name": "Short ruler, long way",
+      "tier": "foothold",
+      "about": "You proved that no number is above all whole numbers.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra03-no-number-is-too-large"
+        ]
+      }
+    },
+    {
+      "id": "a-foot-in-the-gap",
+      "name": "A foot in the gap",
+      "tier": "foothold",
+      "about": "You found a fraction between any two numbers.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra04-fractions-everywhere"
+        ]
+      }
+    },
+    {
+      "id": "never-a-shortcut",
+      "name": "Never a shortcut",
+      "tier": "foothold",
+      "about": "You used the triangle inequality for a detour.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra05-the-detour"
+        ]
+      }
+    },
+    {
+      "id": "name-your-epsilon",
+      "name": "Name your epsilon",
+      "tier": "escalation",
+      "about": "You read the definition of a limit as a game, and won.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra06-close-and-staying-close"
+        ]
+      }
+    },
+    {
+      "id": "generous-to-a-fault",
+      "name": "Generous, on purpose",
+      "tier": "foothold",
+      "about": "You made a distance larger to make a proof shorter.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra07-find-the-place"
+        ]
+      }
+    },
+    {
+      "id": "there-can-be-only-one",
+      "name": "Only one place to go",
+      "tier": "foothold",
+      "about": "You proved that no sequence has two limits.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra08-only-one-limit"
+        ]
+      }
+    },
+    {
+      "id": "half-an-epsilon-each",
+      "name": "Half an epsilon each",
+      "tier": "escalation",
+      "about": "You proved the rules for limits by splitting a tiny number in two.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra09-plus-times-and-over"
+        ]
+      }
+    },
+    {
+      "id": "nowhere-else-to-go",
+      "name": "Nowhere else to go",
+      "tier": "foothold",
+      "about": "You caught a limit between two walls.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra10-caught-in-between"
+        ]
+      }
+    },
+    {
+      "id": "up-against-the-ceiling",
+      "name": "Up against the ceiling",
+      "tier": "escalation",
+      "about": "You proved that a limit exists without knowing it.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra11-up-but-never-over"
+        ]
+      }
+    },
+    {
+      "id": "babylon-was-right",
+      "name": "Babylon was right",
+      "tier": "foothold",
+      "about": "You showed why a recipe that's almost 4000 years old works.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra12-where-a-recipe-leads"
+        ]
+      }
+    },
+    {
+      "id": "compound-interest",
+      "name": "Every second of the year",
+      "tier": "escalation",
+      "about": "You trapped the number e from both sides.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra13-a-number-called-e"
+        ]
+      }
+    },
+    {
+      "id": "something-settles",
+      "name": "Something always settles",
+      "tier": "escalation",
+      "about": "You picked calm terms out of a wild sequence.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra14-pick-and-choose"
+        ]
+      }
+    },
+    {
+      "id": "crowd-control",
+      "name": "Crowd control",
+      "tier": "escalation",
+      "about": "You recognized a limit by how its terms crowd together.",
+      "needs": {
+        "lessons": [
+          "real-analysis/ra15-close-to-each-other"
+        ]
+      }
+    },
+    {
+      "id": "close-and-stayed-close",
+      "name": "Close, and stayed close",
+      "tier": "escalation",
+      "about": "You typed your way through the limits of sequences, and got at least 80% right.",
+      "needs": {
+        "quizzes": {
+          "limits-of-sequences": 80
+        }
+      }
+    }
+  ]
+}

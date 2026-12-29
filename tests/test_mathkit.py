@@ -3329,6 +3329,123 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_limits(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about edges and limits of sequences, answered again by looking at very many terms."""
+    from . import test_nearness_lessons as near
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    tex = re.findall(r"\$`(.+?)`\$", prompt)
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+    decimals = [Fraction(x) for x in re.findall(r"\d+\.\d+|\d+", " ".join(tex))]
+    ok = true = None
+    clean = lambda t: t.replace(r"\sqrt[n]", r"\sqrt")  # noqa: E731
+
+    def term(t: str):
+        """The rule of a sequence. Far out, floats are good enough."""
+        root = r"\sqrt[n]" in t
+        return lambda n: value(clean(t), {"n": n}) if not root else float(re.search(r"\{(\d+)n\}", t)[1]) ** (1 / n) * n ** (1 / n)
+
+    exact = lambda t, x="n": lambda n: Fraction(value(t, {x: n})).limit_denominator(10 ** 7)  # noqa: E731
+    read = lambda t: Fraction(value(t)).limit_denominator(10 ** 6)  # noqa: E731
+    many = [*range(1, 40), 10 ** 5, 10 ** 5 + 1]
+    if name in ("sup", "inf-sum"):
+        low, high = min(map(exact(tex[0]), many)), max(map(exact(tex[0]), many))
+        true = low if "infimum" in prompt else Fraction(round(high))
+    elif name == "square":
+        x = [k for k in range(-60, 60) if exact(tex[1].split("<")[0], "x")(k) < v[-1]]
+        true = max(x) + 1 if "supremum" in prompt else min(x) - 1
+    elif name == "max":
+        ok = lambda t: exact(t)(1) == max(map(exact(t), many))  # noqa: E731
+    elif name == "mirror":
+        true = max(exact(tex[3], "a")(int(t)) for t in tex[1:3])
+    elif name == "dense":
+        true = near.between(*decimals[:2])
+    elif name == "archimedes":
+        true = near.first(lambda n: decimals[0] / n < decimals[1])
+    elif name == "bernoulli":
+        true = 1 + (decimals[0] - 1) * decimals[1]
+        assert float(decimals[0]) ** float(decimals[1]) >= true
+    elif name == "hole":
+        true = near.better(read(tex[-1].split("=")[1]))
+    elif name == "around":
+        true = sum(abs(exact(tex[1].split("|")[1], "x")(x)) < v[-1] for x in range(-99, 99))
+    elif name == "detour":
+        true = decimals[1] + decimals[3]
+    elif name == "apart":
+        true = (min if "smallest" in prompt else max)(abs(v[0] - s * v[1]) for s in (1, -1))
+    elif name == "product":
+        a, b, p, r = decimals
+        true = a * r + b * p
+    elif name in ("limit", "square-limit", "wild", "squeeze"):
+        rule = term(tex[1].split(r"\le")[0] if name == "squeeze" else tex[0].split(r"\infty}")[1])
+        true = Fraction(rule(10 ** 7)).limit_denominator(20)
+    elif name == "distance":
+        ok = lambda t: all(exact(t)(n) == abs(exact(tex[0].split("=")[1])(n) - int(tex[1])) for n in (1, 2, 5, 30))  # noqa: E731
+    elif name in ("place", "wobble", "power", "square-place"):
+        rule, end = exact(tex[0].split("=")[-1]), 0 if name in ("power", "square-place") else int(tex[1].split("=")[-1])
+        limit = read(tex[-1].split("=")[1])
+        n = int(choices[q["answer"]])
+        # The distances shrink all the time, so two terms are enough.
+        assert all(abs(rule(k + 1) - end) < abs(rule(k) - end) for k in range(1, 4))
+        assert abs(rule(n) - end) < limit and (n == 1 or abs(rule(n - 1) - end) >= limit)
+        true = n
+    elif name == "generous":
+        left = exact(tex[1].split(r"\le")[0])
+        true = near.first(lambda c: all(left(n) <= Fraction(c, n) for n in range(1, 60)))
+    elif name in ("sum", "quotient"):
+        a, b = (int(t.split()[-1]) for t in tex[:2])
+        true = read(tex[2].replace("a_n", f"({a})").replace("b_n", f"({b})"))
+    elif name == "later":
+        n = [int(x) for x in re.findall(r"n = (\d+)", prompt)]
+        true = min(k for k in range(1, 500) if all(k >= x for x in n))
+    elif name == "exp":
+        base, power = re.fullmatch(r"\((1 [+-]) \\frac\{1\}\{n\}\)\^\{(.+)\}", tex[0]).groups()
+        n = 10 ** 6
+        want = (1 + (1 if "+" in base else -1) / n) ** value(power, {"n": n})
+        ok = lambda t: value(t) == pytest.approx(want, rel=1e-3)  # noqa: E731
+    elif name in ("straight", "rooted"):
+        x = float(tex[0].split("=")[1])
+        for _ in range(200):
+            x = float(value(tex[1].split("=")[1].replace("x_n", "x"), {"x": x}))
+        true = Fraction(x).limit_denominator(200)
+    elif name == "babylon":
+        true = near.newton(Fraction(v[-1]), v[0])
+    elif name == "halves":
+        true = near.first(lambda k: Fraction(v[0], 2 ** k) < Fraction(1, v[-1]), 0)
+    elif name == "growing":
+        ok = lambda t: abs(term(t)(200) - term(t)(201)) < 0.2 and abs(term(t)(200) - term(t)(300)) < 0.2 and term(t)(5) < term(t)(6)  # noqa: E731
+    elif name == "e-term":
+        true = (1 + Fraction(1, v[-2])) ** v[-1]
+        assert tex[0] == rf"(1 + \frac{{1}}{{{v[-2]}}})^{{{v[-1]}}}"
+    elif name in ("highest", "clusters"):
+        k = [int(x) for x in re.findall(r"\{(\d+)\}", tex[0])][-1:] or [2]
+        far = 10 ** 6
+        found = sorted({round(float(value(tex[0].split("=")[-1], {"n": far + n if name == "highest" else n})), 4) + 0.0 for n in range(2 * k[0] + 2)})
+        true = len(found) if name == "clusters" else round(found[-1 if "superior" in prompt else 0])
+    elif name == "steps":
+        some = [read(t) for t in tex[1].split(", ")[:-1]]
+        assert all(b / a == some[1] / some[0] for a, b in itertools.pairwise(some))
+        true = Fraction(near.steps(int(tex[0]), float(some[0]), float(some[1] / some[0]))).limit_denominator(50)
+    elif name == "crowd":
+        n = v[-1]
+        true = max(Fraction(v[0], k) for k in range(n, n + 50))
+    elif name == "middles":
+        a, b = Fraction(v[0]), Fraction(v[1])
+        for _ in range(80):
+            a, b = b, (a + b) / 2
+        true = b.limit_denominator(50)
+    elif name == "no-limit":
+        ok = lambda t: max(abs(term(t)(200) - term(t)(k)) for k in (201, 300)) > 0.2  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: read(t) == true)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_degrees(kind: str, q: dict, asked: dict | None) -> None:
     """A question about fields, codes and equations, answered again by trying everything out, with the helpers of the lesson test."""
     from . import test_degree_lessons as deg
@@ -5891,6 +6008,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("est-"):
             check_estimates(kind, q, asked)
+            continue
+        if kind.startswith("lms-"):
+            check_limits(kind, q, asked)
             continue
         if kind.startswith("gal-"):
             check_degrees(kind, q, asked)

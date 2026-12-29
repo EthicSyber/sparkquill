@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.92.0] - 2026-12-29
+
+### Added
+
+- **Real analysis, unit 1: numbers and limits**, the start of a new track about why calculus works. 16 lessons, RA0 to RA15: a gap between the fractions, nothing above, no holes left, no number is too large, fractions everywhere, the detour, close and staying close, find the place, only one limit, plus, times and over, caught in between, up but never over, where a recipe leads, a number called e, pick and choose, and close to each other. Every theorem comes with its proof.
+- **Limits of sequences**, a deck of 63 questions with typed answers, a lesson quiz with 64 questions, and 17 achievements.
+- **Endless limits of sequences**: 39 kinds of questions with new numbers on every run, on the site and with `sparkquill generate limits-of-sequences`.
+- **Nine math tools for numbers and sequences**: `supremum` and `infimum` find the edges of a set and say whether they belong to it, `rising` says which way a sequence goes and from where on, `fromwhere` finds the place for an epsilon, `cauchyfrom` does it without the limit, `clusters` lists the numbers that a sequence keeps coming back to, `fractionin` finds the simplest fraction between two numbers, `babylon` takes a root step by step with exact fractions, and `ebounds` traps the number e.
+
 ## [2.91.3] - 2026-12-29
 
 ### Fixed
@@ -3323,7 +3332,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.3...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.92.0...HEAD
+[2.92.0]: https://github.com/EthicSyber/sparkquill/compare/v2.91.3...v2.92.0
 [2.91.3]: https://github.com/EthicSyber/sparkquill/compare/v2.91.2...v2.91.3
 [2.91.2]: https://github.com/EthicSyber/sparkquill/compare/v2.91.1...v2.91.2
 [2.91.1]: https://github.com/EthicSyber/sparkquill/compare/v2.91.0...v2.91.1

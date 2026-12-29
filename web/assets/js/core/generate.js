@@ -21835,6 +21835,427 @@ function galStuck(rng) {
   };
 }
 
+const FROM_ONE = 'n = 1, 2, 3, \\dots';
+const TENDS = '\\to';
+const ROOT_TWO = '\\sqrt{2}';
+const BERNOULLI = '(1 + h)^n \\ge 1 + nh';
+/** Something over n. */
+const onN = (top) => tall(top, 'n');
+/** `(an + b)/(cn + d)` in TeX. */
+const overN = (a, b, c, d) => tall(poly([a, b], 'n'), poly([c, d], 'n'));
+const farN = (tex) => `\\lim_{n \\to \\infty} ${tex}`;
+
+function lmsSup(rng) {
+  const [a, b, up] = [rng.int(2, 12), rng.int(1, 9), rng.int(0, 1) === 1];
+  const ask = `What's the ${up ? 'supremum' : 'infimum'} of all numbers ${f(`${a} - ${onN(b)}`)} with ${f(FROM_ONE)}?`;
+  const why = `You take away less and less, so the numbers rise from ${f(`${a} - ${b} = ${a - b}`)} and come as close to ${f(String(a))} as you like.`;
+  return numIs(ask, up ? a : a - b, [up ? a - b : a, a - b - 1, a + 1, 0], why);
+}
+
+function lmsInfSum(rng) {
+  const c = rng.pick([2, 3, 5, 6, 7, 8, 10, 12, 14, 15, 18, 20, 24, 30, 40]);
+  const size = (k) => (k * k + c) * (840 / k);
+  const best = range(1, 8).reduce((low, k) => (size(k) < size(low) ? k : low));
+  const top = best * best + c;
+  const near = [
+    [c + 1, 1],
+    [2 * c, best],
+    [top + best, best],
+    [c, best],
+  ];
+  const why = `The numbers fall at first and rise later. The smallest one is at ${f(`n = ${best}`)}: ${f(`${best} + ${frac(c, best)} = ${frac(top, best)}`)}.`;
+  return partIs(`What's the infimum of all numbers ${f(`n + ${onN(c)}`)} with ${f(FROM_ONE)}?`, top, best, near, why);
+}
+
+function lmsSquare(rng) {
+  const [a, k, up] = [rng.int(-6, 6), rng.int(2, 9), rng.int(0, 1) === 1];
+  const ask = `What's the ${up ? 'supremum' : 'infimum'} of all ${f('x')} with ${f(`(${poly([1, -a])})^2 < ${k * k}`)}?`;
+  const why = `${f('x')} is closer to ${f(String(a))} than ${k}: ${f(`${a - k} < x < ${a + k}`)}.`;
+  return numIs(ask, up ? a + k : a - k, [up ? a - k : a + k, a, a + k * k, k], why);
+}
+
+function lmsMax(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(1, 9)];
+  const falling = [`${a} + ${onN(b)}`, onN(a), tall(a + b, `n + ${b}`)];
+  const rising = [`${a} - ${onN(b)}`, tall('n', `n + ${b}`), `-${tall(b, 'n^2')}`, tall(`${a}n`, 'n + 1'), `${a}n`];
+  return {
+    prompt: `Which of these sets of numbers, each with ${f(FROM_ONE)}, has a maximum?`,
+    right: f(rng.pick(falling)),
+    wrong: rising.map(f),
+    why: 'These numbers fall, so the first one is the largest. The others rise all the time, so none of them is the last.',
+  };
+}
+
+function lmsMirror(rng) {
+  const [s, t] = [rng.int(1, 9), rng.int(-9, 0)];
+  const [a, b] = [-rng.int(2, 5), nonzero(rng, -9, 9)];
+  const right = a * t + b;
+  const ask = `A set ${f('A')} has the supremum ${f(String(s))} and the infimum ${f(String(t))}. What's the supremum of all numbers ${f(poly([a, b], 'a'))} with ${f('a')} in ${f('A')}?`;
+  const why = `The factor ${f(String(a))} turns the set around, so the lower edge becomes the upper one: ${f(`${a} ${DOT} ${inBrackets(t)}${plusEnd(b)} = ${right}`)}.`;
+  return numIs(ask, right, [a * s + b, a * t, -a * s + b, s + b], why);
+}
+
+function lmsDense(rng) {
+  const [low, gap] = [rng.int(1, 60), rng.int(3, 30)];
+  const n = quotient(100, gap) + 1;
+  const m = quotient(low * n, 100) + 1;
+  const ends = `${f(`a = ${hundredths(low)}`)} and ${f(`b = ${hundredths(low + gap)}`)}`;
+  const ask = `Find a fraction between ${ends}: take the smallest ${f('n')} with ${f(`${onN(1)} < b - a`)}, and the first whole number ${f('m')} above ${f('na')}. What's ${f(onN('m'))} as short as possible?`;
+  const near = [
+    [m + 1, n],
+    [m, n + 1],
+    [m - 1, n],
+    [1, n],
+  ];
+  return partIs(ask, m, n, near, `${f(`b - a = ${hundredths(gap)}`)}, so ${f(`n = ${n}`)}. And ${f(`na = ${hundredths(low * n)}`)}, so ${f(`m = ${m}`)}.`);
+}
+
+function lmsArchimedes(rng) {
+  const [c, e] = [rng.int(1, 9), rng.int(1, 30)];
+  const n = quotient(100 * c, e) + 1;
+  const ask = `What's the smallest whole number ${f('n')} with ${f(`${onN(c)} < ${hundredths(e)}`)}?`;
+  return restIs(ask, n, [n - 1, n + 1, n * 10, 100 * c], f(`n > ${tall(c, hundredths(e))} = ${frac(100 * c, e)}`));
+}
+
+function lmsBernoulli(rng) {
+  const [h, n] = [rng.int(1, 9), rng.int(3, 40) * 10];
+  const right = 100 + n * h;
+  const near = [n * h, n * (100 + h), right + 100, right * 2].map((w) => [w, 2]);
+  const why = `${f(BERNOULLI)} with ${f(`h = ${hundredths(h)}`)}: ${f(`1 + ${n} ${DOT} ${hundredths(h)} = ${hundredths(right)}`)}. In truth, it's more.`;
+  return decimalIs(`What does Bernoulli's inequality give for ${f(`${hundredths(100 + h)}^{${n}}`)}? It's at least...`, right, 2, near, why);
+}
+
+function lmsHole(rng) {
+  const [a, b] = [rng.int(1, 12), rng.int(1, 9)];
+  const [top, low, x] = [2 * a + 2 * b, a + 2 * b, frac(a, b)];
+  const near = [
+    [low, a + b],
+    [2 * a + b, low],
+    [low, top],
+    [a + b, low],
+  ];
+  const ask = `The recipe ${f(`y = ${tall('2x + 2', 'x + 2')}`)} brings a fraction closer to ${f(ROOT_TWO)}. What does it make of ${f(`x = ${x}`)}?`;
+  return partIs(ask, top, low, near, `With ${f(`x = ${x}`)}, the top is ${f(frac(top, b))}, and the bottom is ${f(frac(low, b))}.`);
+}
+
+function lmsAround(rng) {
+  const [a, e] = [rng.int(-9, 20), rng.int(1, 12)];
+  const why = `From ${f(String(a - e + 1))} to ${f(String(a + e - 1))}. The ends ${f(String(a - e))} and ${f(String(a + e))} are exactly ${e} away, so they don't count.`;
+  return restIs(`How many whole numbers ${f('x')} have ${f(`|${poly([1, -a])}| < ${e}`)}?`, 2 * e - 1, [2 * e + 1, 2 * e, e, e - 1], why);
+}
+
+function lmsDetour(rng) {
+  const [z, a, b] = [rng.int(2, 30), rng.int(1, 40), rng.int(1, 40)];
+  const given = `${f(`|x - ${z}| < ${hundredths(a)}`)} and ${f(`|y - ${z}| < ${hundredths(b)}`)}`;
+  const near = [Math.max(a, b), abs(a - b), 2 * (a + b), a + b + 1].map((w) => [w, 2]);
+  const why = `The detour through ${f(String(z))}: ${f(`${hundredths(a)} + ${hundredths(b)} = ${hundredths(a + b)}`)}.`;
+  return decimalIs(`${given}. What's the smallest number that ${f('|x - y|')} is below for sure?`, a + b, 2, near, why);
+}
+
+function lmsApart(rng) {
+  const [b, d] = [rng.int(2, 15), rng.int(1, 15)];
+  const a = b + d;
+  const small = rng.int(0, 1) === 1;
+  const ask = `${f(`|a| = ${a}`)} and ${f(`|b| = ${b}`)}. What's the ${small ? 'smallest' : 'largest'} value that ${f('|a - b|')} can have?`;
+  const why = `If ${small ? 'both have the same sign' : 'the signs differ'}, it's ${f(small ? `${a} - ${b} = ${d}` : `${a} + ${b} = ${a + b}`)}.`;
+  return restIs(ask, small ? d : a + b, [small ? a + b : d, a, b, 0], why);
+}
+
+function lmsProduct(rng) {
+  const [a, b] = [rng.int(2, 12), rng.int(2, 12)];
+  const [p, q] = [rng.int(1, 9), rng.int(1, 9)];
+  const right = a * q + b * p;
+  const known = `${f(`|a| ${LE} ${a}`)} and ${f(`|B| ${LE} ${b}`)}. ${f('a')} differs from ${f('A')} by at most ${f(hundredths(p))}, and ${f('b')} differs from ${f('B')} by at most ${f(hundredths(q))}.`;
+  const ask = `${known} What does ${f(`|a| ${DOT} |b - B| + |B| ${DOT} |a - A|`)} give as a bound for ${f('|ab - AB|')}?`;
+  const near = [a * p + b * q, p + q, a * b * (p + q), right + p * q].map((w) => [w, 2]);
+  return decimalIs(ask, right, 2, near, f(`${a} ${DOT} ${hundredths(q)} + ${b} ${DOT} ${hundredths(p)} = ${hundredths(right)}`));
+}
+
+function lmsLimit(rng) {
+  const [a, b, c, d] = [rng.int(1, 9), nonzero(rng, -9, 9), rng.int(2, 9), rng.int(1, 9)];
+  const near = [
+    [a + b, c + d],
+    [b, d],
+    [c, a],
+    [0, 1],
+  ];
+  const why = `Divide above and below by ${f('n')}. ${f(onN(1))} goes to 0, and ${f(frac(a, c))} is left.`;
+  return partIs(`What's ${f(farN(overN(a, b, c, d)))}?`, a, c, near, why);
+}
+
+function lmsSquareLimit(rng) {
+  const [a, b, c, d] = [rng.int(1, 9), nonzero(rng, -9, 9), rng.int(2, 9), rng.int(1, 9)];
+  const low = rng.int(0, 2) === 0;
+  const near = [
+    [a, c],
+    [b, d],
+    [a + b, c + d],
+    [0, 1],
+    [1, 1],
+  ];
+  const ask = `What's ${f(farN(tall(poly(low ? [a, b] : [a, b, 0], 'n'), poly([c, 0, d], 'n'))))}?`;
+  const why = `Divide above and below by ${f('n^2')}. ${low ? "The top goes to 0, and the bottom doesn't." : `${f(frac(a, c))} is left.`}`;
+  return partIs(ask, low ? 0 : a, low ? 1 : c, near, why);
+}
+
+function lmsDistance(rng) {
+  const [a, k, d] = [rng.int(1, 9), nonzero(rng, -9, 9), rng.int(1, 9)];
+  const b = a * d + k;
+  const [size, low] = [abs(k), `n + ${d}`];
+  const ask = `${f(`a_n = ${overN(a, b, 1, d)}`)} goes to ${f(String(a))}. What's the distance ${f(`|a_n - ${a}|`)} as one fraction?`;
+  const near = [tall(size + 1, low), onN(size), tall(`${size}n`, low), tall(abs(b) + 1, low)];
+  const why = `${f(`${poly([a, b], 'n')} - ${a}(${low}) = ${k}`)}, and the distance has no sign.`;
+  return formulaIs(ask, tall(size, low), near, why, `${size}/(n + ${d})`);
+}
+
+const smallestPlace = (sequence, e) => `${sequence}. What's the smallest place ${f('N')} for ${f(`${EPSILON} = ${tall(1, e)}`)}?`;
+
+function lmsPlace(rng) {
+  const [a, k, d, e] = [rng.int(1, 9), nonzero(rng, -9, 9), rng.int(1, 9), rng.pick([5, 10, 20, 50, 100])];
+  const size = abs(k) * e;
+  const n = Math.max(1, size - d + 1);
+  const why = `The distance is ${f(tall(abs(k), `n + ${d}`))}. It's below ${f(tall(1, e))} if ${f(`n + ${d} > ${size}`)}.`;
+  return restIs(smallestPlace(`${f(`a_n = ${overN(a, a * d + k, 1, d)}`)} and ${f(`L = ${a}`)}`, e), n, [n - 1, n + d, size, n + 1], why);
+}
+
+function lmsWobble(rng) {
+  const [a, k, e] = [rng.int(1, 9), rng.int(1, 9), rng.int(2, 60)];
+  const n = k * e + 1;
+  const top = k > 1 ? `${k} ${DOT} (-1)^n` : '(-1)^n';
+  const why = `The distance is ${f(onN(k))}, whatever the sign does. So ${f(`n > ${k} ${DOT} ${e} = ${k * e}`)}.`;
+  return restIs(smallestPlace(`${f(`a_n = ${a} + ${onN(top)}`)} goes to ${f(String(a))}`, e), n, [n - 1, e + 1, n * 2, n + a], why);
+}
+
+function lmsPower(rng) {
+  const [q, e] = [rng.int(2, 9), rng.pick([50, 100, 500, 1000, 5000, 10000, 1000000])];
+  let n = 1;
+  while (q ** n <= e) n += 1;
+  const why = `${f(`${q}^{${n - 1}} = ${q ** (n - 1)}`)} isn't above ${e}, but ${f(`${q}^{${n}} = ${q ** n}`)} is.`;
+  return restIs(smallestPlace(`${f(tall(1, `${q}^n`))} goes to 0`, e), n, [n - 1, n + 1, n + 2, quotient(e, q)], why);
+}
+
+function lmsSquarePlace(rng) {
+  const [k, r] = [rng.int(1, 9), rng.int(3, 40)];
+  const e = k * r * r;
+  const root = Math.floor(Math.sqrt(e));
+  const why = `${f(`n^2 > ${e}`)}, and ${f(`${root}^2 = ${root ** 2}`)} isn't enough.`;
+  return restIs(smallestPlace(`${f(tall(k, 'n^2'))} goes to 0`, r * r), root + 1, [r, r + 1, e, root], why);
+}
+
+function lmsGenerous(rng) {
+  const [a, b] = [rng.int(1, 12), rng.int(1, 12)];
+  const ask = `What's the smallest whole number ${f('C')} with ${f(`${tall(poly([a, b], 'n'), 'n^2')} ${LE} ${onN('C')}`)} for all ${f(FROM_ONE)}?`;
+  const why = `${f(String(b))} is at most ${f(`${b === 1 ? '' : b}n`)}, so the top is at most ${f(`${a + b}n`)}. And ${f('n = 1')} needs that much.`;
+  return restIs(ask, a + b, [a, b, a * b, a + b + 1], why);
+}
+
+function lmsSum(rng) {
+  const [a, b, p, q] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(2, 6), nonzero(rng, -6, 6)];
+  const sign = q < 0 ? '-' : '+';
+  const right = p * a + q * b;
+  const mix = `${p}a_n ${sign} ${abs(q) === 1 ? '' : abs(q)}b_n`;
+  const ask = `${f(`a_n ${TENDS} ${a}`)} and ${f(`b_n ${TENDS} ${b}`)}. What's the limit of ${f(mix)}?`;
+  return numIs(
+    ask,
+    right,
+    [p * a - q * b, a + b, p * b + q * a, p + q],
+    f(`${p} ${DOT} ${inBrackets(a)} ${sign} ${abs(q)} ${DOT} ${inBrackets(b)} = ${right}`),
+  );
+}
+
+function lmsQuotient(rng) {
+  const [a, b, c] = [nonzero(rng, -9, 9), rng.int(2, 9), rng.int(1, 9)];
+  const top = a * a + c;
+  const near = [
+    [2 * a + c, b],
+    [top, a * a + b],
+    [a + c, b],
+    [a * a, b],
+  ];
+  const ask = `${f(`a_n ${TENDS} ${a}`)} and ${f(`b_n ${TENDS} ${b}`)}. What's the limit of ${f(tall(`a_n^2 + ${c}`, 'b_n'))}?`;
+  return partIs(ask, top, b, near, `The bottom doesn't go to 0, so ${f(`${tall(`${inBrackets(a)}^2 + ${c}`, b)} = ${frac(top, b)}`)}.`);
+}
+
+function lmsLater(rng) {
+  const [p, q, e] = [rng.int(10, 400), rng.int(10, 400), rng.int(1, 9)];
+  const [size, right] = [f(hundredths(e)), Math.max(p, q)];
+  const known = `From ${f(`n = ${p}`)} on, ${f('a_n')} is closer to ${f('A')} than ${size}. From ${f(`n = ${q}`)} on, ${f('b_n')} is closer to ${f('B')} than ${size}.`;
+  const ask = `${known} From which place on is ${f('a_n + b_n')} closer to ${f('A + B')} than ${f(hundredths(2 * e))} for sure?`;
+  return restIs(ask, right, [Math.min(p, q), p + q, right + 1, 2 * right], `Both have to be close, so take the larger place: ${f(String(right))}.`);
+}
+
+function lmsSqueeze(rng) {
+  const [m, a, b] = [nonzero(rng, -9, 9), rng.int(1, 9), rng.int(1, 9)];
+  const ask = `For all ${f('n')}, ${f(`${m} - ${onN(a)} ${LE} c_n ${LE} ${m} + ${onN(b)}`)}. What's the limit of ${f('c_n')}?`;
+  return numIs(ask, m, [m - a, m + b, 0, m + b - a], `Both walls go to ${f(String(m))}, so ${f('c_n')} has to go there, too.`);
+}
+
+function lmsWild(rng) {
+  const [a, b, k] = [rng.int(2, 9), nonzero(rng, -9, 9), rng.int(1, 9)];
+  const name = rng.pick(['\\sin', '\\cos']);
+  const top = `${a}n ${b < 0 ? '-' : '+'} ${abs(b) === 1 ? '' : abs(b)}${name}(${k === 1 ? '' : k}n)`;
+  const why = `It's ${f(String(a))} and a part between ${f(`-${onN(abs(b))}`)} and ${f(onN(abs(b)))}. That part goes to 0.`;
+  return numIs(`What's ${f(farN(onN(top)))}?`, a, [a + b, 0, a - b, b], why);
+}
+
+function lmsExp(rng) {
+  const [k, m, minus] = [rng.int(2, 9), rng.int(0, 9), rng.int(0, 1) === 1];
+  const e = minus ? -k : k;
+  const inside = `(1 ${minus ? '-' : '+'} ${onN(1)})`;
+  const near = [`e^{${-e}}`, '1', `${k}e`, `e^{${e + m}}`, `e^{${e !== -1 ? e + 1 : e - 1}}`];
+  const extra = m > 1 ? ` The ${m} extra ones go to 1.` : '';
+  const why = `${f(`${inside}^n`)} goes to ${f(minus ? tall(1, 'e') : 'e')}, and you have ${k} such factors.${extra}`;
+  return formulaIs(`What's the limit of ${f(`${inside}^{${k}n${plusEnd(m)}}`)}?`, `e^{${e}}`, near, why, `e^(${e})`);
+}
+
+function lmsStraight(rng) {
+  const [k, c, x] = [rng.int(2, 6), rng.int(1, 12), rng.int(0, 20)];
+  const near = [
+    [c, k],
+    [c * k, 1],
+    [c * (k - 1), k],
+    [c * k, k + 1],
+    [c, 1],
+  ];
+  const ask = `${f(`x_1 = ${x}`)} and ${f(`x_{n + 1} = ${tall('x_n', k)} + ${c}`)}. The sequence converges. What's the limit?`;
+  return partIs(ask, c * k, k - 1, near, `${f(`L = ${tall('L', k)} + ${c}`)}, so ${f(`${tall(k - 1, k)}L = ${c}`)}. The start doesn't matter.`);
+}
+
+function lmsRooted(rng) {
+  const [m, wide] = [rng.int(2, 12), rng.int(1, 6)];
+  const k = Math.min(wide, m - 1);
+  const c = m * (m - k);
+  const front = k === 1 ? '' : k;
+  const ask = `${f('x_1 = 1')} and ${f(`x_{n + 1} = \\sqrt{${front}x_n + ${c}}`)}. The sequence converges. What's the limit?`;
+  const why = `${f(`L^2 = ${front}L + ${c}`)} has the solutions ${f(String(m))} and ${f(String(k - m))}, and all terms are positive.`;
+  return restIs(ask, m, [m - k, c, m + 1, m + k], why);
+}
+
+function lmsBabylon(rng) {
+  const [a, x] = [rng.pick([2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 30, 50]), rng.int(1, 6)];
+  const top = x * x + a;
+  const near = [
+    [top, x],
+    [x + a, 2],
+    [a, x],
+    [top, 2],
+  ];
+  const why = `The middle of ${f(String(x))} and ${f(frac(a, x))}: ${f(`${tall(1, 2)} ${DOT} ${frac(top, x)}`)}.`;
+  return partIs(`Do one step of the Babylonian way to ${f(`\\sqrt{${a}}`)} from ${f(`x = ${x}`)}. What do you get?`, top, 2 * x, near, why);
+}
+
+function lmsHalves(rng) {
+  const [w, e] = [rng.int(1, 12), rng.pick([10, 50, 100, 500, 1000, 10000])];
+  let n = 0;
+  while (2 ** n <= w * e) n += 1;
+  const why = `${f(tall(w, 2 ** (n - 1)))} isn't below ${f(tall(1, e))}, but ${f(tall(w, 2 ** n))} is. The bottom is ${f(`2^{${n}}`)}.`;
+  const ask = `An interval has the length ${w}. How often do you have to halve it until it's shorter than ${f(tall(1, e))}?`;
+  return restIs(ask, n, [n - 1, n + 1, w * e, n + 3], why);
+}
+
+function lmsGrowing(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(2, 9)];
+  const good = [`${a} - ${onN(b)}`, tall(`${a}n`, `n + ${b}`), `${a} - ${tall(1, `${b}^n`)}`];
+  const bad = [`${a}n - ${b}`, `\\sqrt{${a}n}`, `${a}^n`, `(-1)^n ${DOT} ${b}`, tall(`n^2 + ${a}`, `n + ${b}`)];
+  return {
+    prompt: "Which of these sequences converges, because it's rising and has a ceiling?",
+    right: f(rng.pick(good)),
+    wrong: bad.map(f),
+    why: `It rises, and it's always below ${f(String(a))}. The others pass every number, or jump back and forth.`,
+  };
+}
+
+function lmsETerm(rng) {
+  const [n, more] = [rng.int(2, 5), rng.int(0, 1)];
+  const [top, low] = [(n + 1) ** (n + more), n ** (n + more)];
+  const near = [
+    [n + 1, n],
+    [low + 1, low],
+    [low, top],
+    [top - low, low],
+  ];
+  const why = `${f(`(${tall(n + 1, n)})^{${n + more}}`)}, and that's ${more ? 'above' : 'below'} ${f('e')}.`;
+  return partIs(`What's ${f(`(1 + ${tall(1, n)})^{${n + more}}`)} as a fraction?`, top, low, near, why);
+}
+
+function lmsHighest(rng) {
+  const [a, b, up] = [nonzero(rng, -9, 9), rng.int(1, 9), rng.int(0, 1) === 1];
+  const ask = `${f(`a_n = ${a} + (-1)^n ${DOT} ${overN(b, 0, 1, 1)}`)}. What's the limit ${up ? 'superior' : 'inferior'}?`;
+  const why = `The even places go to ${f(String(a + b))}, and the odd ones to ${f(String(a - b))}.`;
+  return numIs(ask, up ? a + b : a - b, [up ? a - b : a + b, a, b, 0], why);
+}
+
+function lmsClusters(rng) {
+  const k = rng.int(2, 16);
+  const [top, low] = [2 / gcd(2, k), k / gcd(2, k)];
+  const inside = `${top === 1 ? '' : top}n\\pi`;
+  const right = quotient(k, 2) + 1;
+  const wave = `\\cos\\left(${low > 1 ? tall(inside, low) : inside}\\right)`;
+  const why = `The values come back after ${k} terms. That's a point going around a circle in ${k} steps, and ${right} of them have different cosines.`;
+  return restIs(`How many cluster points does ${f(wave)} have?`, right, [k, 2, right + 1, right - 1], why);
+}
+
+function lmsSteps(rng) {
+  const [s, d, k] = [rng.int(-9, 9), rng.int(1, 9), rng.int(2, 6)];
+  const back = rng.int(0, 1) === 1;
+  const sign = back ? '-' : '';
+  const steps = `${d}, ${sign}${tall(d, k)}, ${tall(d, k * k)}, ${sign}${tall(d, k ** 3)}, \\dots`;
+  const low = back ? k + 1 : k - 1;
+  const other = 2 * k - low;
+  const near = [
+    [d * k, low],
+    [s + d, 1],
+    [s * other + d * k, other],
+    [s * low + d, low],
+  ];
+  const why = `The steps are a geometric series: ${f(`${d} ${DOT} ${tall(k, low)} = ${frac(d * k, low)}`)}.`;
+  return partIs(`A sequence starts at ${f(String(s))}, and its steps are ${f(steps)} What's the limit?`, s * low + d * k, low, near, why);
+}
+
+function lmsCrowd(rng) {
+  const [n, c] = [rng.int(5, 200), rng.int(1, 9)];
+  const near = [
+    [2 * c, n],
+    [c, n + 1],
+    [c, 2 * n],
+    [1, 1],
+  ];
+  const ask = `${f(`a_n = ${onN(c)}`)}. From ${f(`n = ${n}`)} on, how far apart can two terms be? Give the smallest number that no distance passes.`;
+  return partIs(ask, c, n, near, `All of them are above 0 and at most ${f(frac(c, n))}.`);
+}
+
+function lmsMiddles(rng) {
+  const [a, more] = [rng.int(-9, 9), rng.int(1, 12)];
+  const b = a + more;
+  const near = [
+    [a + b, 2],
+    [2 * a + b, 3],
+    [a + 3 * b, 4],
+    [b, 1],
+  ];
+  const steps = `${f(String(b - a))}, ${f(frac(a - b, 2))}, ${f(frac(b - a, 4))} and so on`;
+  const why = `The steps are ${steps}, so the limit is ${f(tall(2, 3))} of the way from ${f(String(a))} to ${f(String(b))}.`;
+  return partIs(
+    `A sequence starts with ${f(String(a))} and ${f(String(b))}, and each later term is the middle of the last two. What's the limit?`,
+    a + 2 * b,
+    3,
+    near,
+    why,
+  );
+}
+
+function lmsNoLimit(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(2, 9)];
+  const bad = [`(-1)^n + ${onN(a)}`, tall(`(-1)^n ${DOT} ${a}n`, `n + ${b}`), `\\sqrt{n + ${a}}`, tall(`n^2 - ${a}`, `n + ${b}`)];
+  const good = [`${a} + ${onN('(-1)^n')}`, overN(a, 1, b, 3), tall(a, `${b}^n`), `\\sqrt[n]{${a}n}`];
+  return {
+    prompt: 'Which of these is **not** a Cauchy sequence?',
+    right: f(rng.pick(bad)),
+    wrong: good.map(f),
+    why: 'Cauchy sequences are the ones that converge. This one jumps between two numbers or passes every number.',
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -23769,6 +24190,45 @@ export const KINDS = Object.freeze({
   'gal-still': kind('fields-and-codes', 'Equations and their groups', 'entry', galStill),
   'gal-ones': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galOnes),
   'gal-stuck': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galStuck, false),
+  'lms-sup': kind('limits-of-sequences', 'Edges of sets', 'entry', lmsSup),
+  'lms-inf-sum': kind('limits-of-sequences', 'Edges of sets', 'intermediate', lmsInfSum),
+  'lms-square': kind('limits-of-sequences', 'Edges of sets', 'entry', lmsSquare),
+  'lms-max': kind('limits-of-sequences', 'Edges of sets', 'entry', lmsMax, false),
+  'lms-mirror': kind('limits-of-sequences', 'Edges of sets', 'intermediate', lmsMirror),
+  'lms-dense': kind('limits-of-sequences', 'Between the fractions', 'intermediate', lmsDense),
+  'lms-archimedes': kind('limits-of-sequences', 'Between the fractions', 'entry', lmsArchimedes),
+  'lms-bernoulli': kind('limits-of-sequences', 'Between the fractions', 'entry', lmsBernoulli),
+  'lms-hole': kind('limits-of-sequences', 'Between the fractions', 'intermediate', lmsHole),
+  'lms-around': kind('limits-of-sequences', 'Distances', 'entry', lmsAround),
+  'lms-detour': kind('limits-of-sequences', 'Distances', 'entry', lmsDetour),
+  'lms-apart': kind('limits-of-sequences', 'Distances', 'entry', lmsApart),
+  'lms-product': kind('limits-of-sequences', 'Distances', 'advanced', lmsProduct),
+  'lms-limit': kind('limits-of-sequences', 'The definition', 'entry', lmsLimit),
+  'lms-distance': kind('limits-of-sequences', 'The definition', 'intermediate', lmsDistance),
+  'lms-place': kind('limits-of-sequences', 'The definition', 'intermediate', lmsPlace),
+  'lms-wobble': kind('limits-of-sequences', 'The definition', 'entry', lmsWobble),
+  'lms-power': kind('limits-of-sequences', 'The definition', 'intermediate', lmsPower),
+  'lms-square-place': kind('limits-of-sequences', 'The definition', 'intermediate', lmsSquarePlace),
+  'lms-generous': kind('limits-of-sequences', 'The definition', 'intermediate', lmsGenerous),
+  'lms-square-limit': kind('limits-of-sequences', 'Calculating with limits', 'entry', lmsSquareLimit),
+  'lms-sum': kind('limits-of-sequences', 'Calculating with limits', 'entry', lmsSum),
+  'lms-quotient': kind('limits-of-sequences', 'Calculating with limits', 'intermediate', lmsQuotient),
+  'lms-later': kind('limits-of-sequences', 'Calculating with limits', 'entry', lmsLater),
+  'lms-squeeze': kind('limits-of-sequences', 'Calculating with limits', 'entry', lmsSqueeze),
+  'lms-wild': kind('limits-of-sequences', 'Calculating with limits', 'intermediate', lmsWild),
+  'lms-exp': kind('limits-of-sequences', 'Calculating with limits', 'advanced', lmsExp),
+  'lms-straight': kind('limits-of-sequences', 'Rising and recursive', 'intermediate', lmsStraight),
+  'lms-rooted': kind('limits-of-sequences', 'Rising and recursive', 'intermediate', lmsRooted),
+  'lms-babylon': kind('limits-of-sequences', 'Rising and recursive', 'intermediate', lmsBabylon),
+  'lms-halves': kind('limits-of-sequences', 'Rising and recursive', 'intermediate', lmsHalves),
+  'lms-growing': kind('limits-of-sequences', 'Rising and recursive', 'entry', lmsGrowing, false),
+  'lms-e-term': kind('limits-of-sequences', 'Rising and recursive', 'entry', lmsETerm),
+  'lms-highest': kind('limits-of-sequences', 'Picking and crowding', 'intermediate', lmsHighest),
+  'lms-clusters': kind('limits-of-sequences', 'Picking and crowding', 'advanced', lmsClusters),
+  'lms-steps': kind('limits-of-sequences', 'Picking and crowding', 'advanced', lmsSteps),
+  'lms-crowd': kind('limits-of-sequences', 'Picking and crowding', 'intermediate', lmsCrowd),
+  'lms-middles': kind('limits-of-sequences', 'Picking and crowding', 'advanced', lmsMiddles),
+  'lms-no-limit': kind('limits-of-sequences', 'Picking and crowding', 'intermediate', lmsNoLimit, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

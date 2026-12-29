@@ -61,6 +61,7 @@ export const TAGS = Object.freeze({
   'multivariable-calculus': { group: 'area', label: 'Calculus with several variables', family: 'math' },
   'numerical-methods': { group: 'area', label: 'Numerical methods', family: 'math' },
   'abstract-algebra': { group: 'area', label: 'Abstract algebra', family: 'math' },
+  'real-analysis': { group: 'area', label: 'Real analysis', family: 'math' },
   statistics: { group: 'area', label: 'Statistics', family: 'math' },
   'linear-algebra': { group: 'area', label: 'Linear algebra', family: 'math' },
   'discrete-math': { group: 'area', label: 'Discrete math', family: 'math' },

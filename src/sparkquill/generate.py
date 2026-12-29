@@ -98,6 +98,7 @@ TOPICS = (
     Topic("groups-at-work", "Endless groups at work", "Orbits, solids, colored patterns, necklaces, ribbons, wallpaper, puzzles, and the laws of the cube.", "math"),
     Topic("rings-and-polynomials", "Endless rings and polynomials", "Zero divisors, whole numbers with i, polynomials over a clock, irreducible ones, ideals and quotients.", "math"),
     Topic("fields-and-codes", "Endless fields and codes", "Finite fields, codes that repair errors, numbers made of roots, ruler and compass, and the groups of equations.", "math"),
+    Topic("limits-of-sequences", "Endless limits of sequences", "Upper and lower edges, fractions between numbers, distances, finding the place for epsilon, limit rules, recursive sequences and cluster points.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -16578,6 +16579,298 @@ def _gal_stuck(rng: Rng) -> Made:
     return {"prompt": "Which of these groups is **not** solvable?", "right": _f(right), "wrong": [_f(w) for w in wrong], "why": "It has loops of three out of five things, and their commutators are all of these loops again. The others go down to " + _f("e") + " in commutative steps."}
 
 
+FROM_ONE = "n = 1, 2, 3, \\dots"
+TENDS, ROOT_TWO, BERNOULLI = "\\to", "\\sqrt{2}", "(1 + h)^n \\ge 1 + nh"
+
+
+def _on(top: int | str) -> str:
+    """Something over n."""
+    return _tall(top, "n")
+
+
+def _over_n(a: int, b: int, c: int, d: int) -> str:
+    """``(an + b)/(cn + d)`` in TeX."""
+    return _tall(_poly(a, b, letter="n"), _poly(c, d, letter="n"))
+
+
+def _lms_sup(rng: Rng) -> Made:
+    a, b = rng.int(2, 12), rng.int(1, 9)
+    up = rng.int(0, 1) == 1
+    return _num_is(f"What's the {'supremum' if up else 'infimum'} of all numbers {_f(f'{a} - {_on(b)}')} with {_f(FROM_ONE)}?", a if up else a - b, [a - b if up else a, a - b - 1, a + 1, 0],
+                   f"You take away less and less, so the numbers rise from {_f(f'{a} - {b} = {a - b}')} and come as close to {_f(str(a))} as you like.")
+
+
+def _lms_inf_sum(rng: Rng) -> Made:
+    c = rng.pick((2, 3, 5, 6, 7, 8, 10, 12, 14, 15, 18, 20, 24, 30, 40))
+    best = min(range(1, 9), key=lambda k: (k * k + c) * (840 // k))
+    return _part_is(f"What's the infimum of all numbers {_f(f'n + {_on(c)}')} with {_f(FROM_ONE)}?", best * best + c, best, [(c + 1, 1), (2 * c, best), (best * best + c + best, best), (c, best)],
+                    f"The numbers fall at first and rise later. The smallest one is at {_f(f'n = {best}')}: {_f(f'{best} + {_frac(c, best)} = {_frac(best * best + c, best)}')}.")
+
+
+def _lms_square(rng: Rng) -> Made:
+    a, k = rng.int(-6, 6), rng.int(2, 9)
+    up = rng.int(0, 1) == 1
+    word = "supremum" if up else "infimum"
+    ends = f"{a - k} < x < {a + k}"
+    return _num_is(f"What's the {word} of all {_f('x')} with {_f(f'({_poly(1, -a)})^2 < {k * k}')}?", a + k if up else a - k, [a - k if up else a + k, a, a + k * k, k], f"{_f('x')} is closer to {_f(str(a))} than {k}: {_f(ends)}.")
+
+
+def _lms_max(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(1, 9)
+    falling = [f"{a} + {_on(b)}", _on(a), _tall(a + b, f"n + {b}")]
+    rising = [f"{a} - {_on(b)}", _tall("n", f"n + {b}"), f"-{_tall(b, 'n^2')}", _tall(f"{a}n", "n + 1"), f"{a}n"]
+    return {"prompt": f"Which of these sets of numbers, each with {_f(FROM_ONE)}, has a maximum?", "right": _f(rng.pick(falling)), "wrong": [_f(w) for w in rising],
+            "why": "These numbers fall, so the first one is the largest. The others rise all the time, so none of them is the last."}
+
+
+def _lms_mirror(rng: Rng) -> Made:
+    s, t = rng.int(1, 9), rng.int(-9, 0)
+    a, b = -rng.int(2, 5), _nonzero(rng, -9, 9)
+    return _num_is(f"A set {_f('A')} has the supremum {_f(str(s))} and the infimum {_f(str(t))}. What's the supremum of all numbers {_f(_poly(a, b, letter='a'))} with {_f('a')} in {_f('A')}?", a * t + b, [a * s + b, a * t, -a * s + b, s + b],
+                   f"The factor {_f(str(a))} turns the set around, so the lower edge becomes the upper one: {_f(f'{a} {DOT} {_signed(t)}{_plus_end(b)} = {a * t + b}')}.")
+
+
+def _lms_dense(rng: Rng) -> Made:
+    low, gap = rng.int(1, 60), rng.int(3, 30)
+    n = 100 // gap + 1
+    m = low * n // 100 + 1
+    ends = f"{_f('a = ' + _hundredths(low))} and {_f('b = ' + _hundredths(low + gap))}"
+    return _part_is(f"Find a fraction between {ends}: take the smallest {_f('n')} with {_f(_on(1) + ' < b - a')}, and the first whole number {_f('m')} above {_f('na')}. What's {_f(_tall('m', 'n'))} as short as possible?", m, n, [(m + 1, n), (m, n + 1), (m - 1, n), (1, n)],
+                    f"{_f(f'b - a = {_hundredths(gap)}')}, so {_f(f'n = {n}')}. And {_f(f'na = {_hundredths(low * n)}')}, so {_f(f'm = {m}')}.")
+
+
+def _lms_archimedes(rng: Rng) -> Made:
+    c, e = rng.int(1, 9), rng.int(1, 30)
+    n = 100 * c // e + 1
+    return _rest_is(f"What's the smallest whole number {_f('n')} with {_f(f'{_on(c)} < {_hundredths(e)}')}?", n, [n - 1, n + 1, n * 10, 100 * c], f"{_f(f'n > {_tall(c, _hundredths(e))} = {_frac(100 * c, e)}')}")
+
+
+def _lms_bernoulli(rng: Rng) -> Made:
+    h, n = rng.int(1, 9), rng.int(3, 40) * 10
+    right = 100 + n * h
+    return _decimal_is(f"What does Bernoulli's inequality give for {_f(f'{_hundredths(100 + h)}^{{{n}}}')}? It's at least...", right, 2, [(n * h, 2), (n * (100 + h), 2), (right + 100, 2), (right * 2, 2)],
+                       f"{_f(BERNOULLI)} with {_f(f'h = {_hundredths(h)}')}: {_f(f'1 + {n} {DOT} {_hundredths(h)} = {_hundredths(right)}')}. In truth, it's more.")
+
+
+def _lms_hole(rng: Rng) -> Made:
+    a, b = rng.int(1, 12), rng.int(1, 9)
+    x = _frac(a, b)
+    return _part_is(f"The recipe {_f('y = ' + _tall('2x + 2', 'x + 2'))} brings a fraction closer to {_f(ROOT_TWO)}. What does it make of {_f(f'x = {x}')}?", 2 * a + 2 * b, a + 2 * b, [(a + 2 * b, a + b), (2 * a + b, a + 2 * b), (a + 2 * b, 2 * a + 2 * b), (a + b, a + 2 * b)],
+                    f"With {_f(f'x = {_frac(a, b)}')}, the top is {_f(_frac(2 * a + 2 * b, b))}, and the bottom is {_f(_frac(a + 2 * b, b))}.")
+
+
+def _lms_around(rng: Rng) -> Made:
+    a, e = rng.int(-9, 20), rng.int(1, 12)
+    return _rest_is(f"How many whole numbers {_f('x')} have {_f(f'|{_poly(1, -a)}| < {e}')}?", 2 * e - 1, [2 * e + 1, 2 * e, e, e - 1], f"From {_f(str(a - e + 1))} to {_f(str(a + e - 1))}. The ends {_f(str(a - e))} and {_f(str(a + e))} are exactly {e} away, so they don't count.")
+
+
+def _lms_detour(rng: Rng) -> Made:
+    z, a, b = rng.int(2, 30), rng.int(1, 40), rng.int(1, 40)
+    first, second = _f(f"|x - {z}| < {_hundredths(a)}"), _f(f"|y - {z}| < {_hundredths(b)}")
+    return _decimal_is(f"{first} and {second}. What's the smallest number that {_f('|x - y|')} is below for sure?", a + b, 2, [(max(a, b), 2), (abs(a - b), 2), (2 * (a + b), 2), (a + b + 1, 2)], f"The detour through {_f(str(z))}: {_f(f'{_hundredths(a)} + {_hundredths(b)} = {_hundredths(a + b)}')}.")
+
+
+def _lms_apart(rng: Rng) -> Made:
+    b, d = rng.int(2, 15), rng.int(1, 15)
+    a = b + d
+    small = rng.int(0, 1) == 1
+    return _rest_is(f"{_f(f'|a| = {a}')} and {_f(f'|b| = {b}')}. What's the {'smallest' if small else 'largest'} value that {_f('|a - b|')} can have?", d if small else a + b, [a + b if small else d, a, b, 0],
+                    f"If {'both have the same sign' if small else 'the signs differ'}, it's {_f(f'{a} - {b} = {d}' if small else f'{a} + {b} = {a + b}')}.")
+
+
+def _lms_product(rng: Rng) -> Made:
+    a, b = rng.int(2, 12), rng.int(2, 12)
+    p, q = rng.int(1, 9), rng.int(1, 9)
+    right = a * q + b * p
+    return _decimal_is(f"{_f(f'|a| {LE} {a}')} and {_f(f'|B| {LE} {b}')}. {_f('a')} differs from {_f('A')} by at most {_f(_hundredths(p))}, and {_f('b')} differs from {_f('B')} by at most {_f(_hundredths(q))}. What does {_f('|a| ' + DOT + ' |b - B| + |B| ' + DOT + ' |a - A|')} give as a bound for {_f('|ab - AB|')}?",
+                       right, 2, [(a * p + b * q, 2), (p + q, 2), (a * b * (p + q), 2), (right + p * q, 2)], f"{_f(f'{a} {DOT} {_hundredths(q)} + {b} {DOT} {_hundredths(p)} = {_hundredths(right)}')}")
+
+
+def _lms_limit(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 9), _nonzero(rng, -9, 9), rng.int(2, 9), rng.int(1, 9)
+    return _part_is(f"What's {_f(_lim(INFTY, _over_n(a, b, c, d), 'n'))}?", a, c, [(a + b, c + d), (b, d), (c, a), (0, 1)], f"Divide above and below by {_f('n')}. {_f(_on(1))} goes to 0, and {_f(_frac(a, c))} is left.")
+
+
+def _lms_square_limit(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 9), _nonzero(rng, -9, 9), rng.int(2, 9), rng.int(1, 9)
+    low = rng.int(0, 2) == 0
+    top = _poly(a, b, letter="n") if low else _poly(a, b, 0, letter="n")
+    ask = f"What's {_f(_lim(INFTY, _tall(top, _poly(c, 0, d, letter='n')), 'n'))}?"
+    return _part_is(ask, 0 if low else a, 1 if low else c, [(a, c), (b, d), (a + b, c + d), (0, 1), (1, 1)], f"Divide above and below by {_f('n^2')}. " + ("The top goes to 0, and the bottom doesn't." if low else f"{_f(_frac(a, c))} is left."))
+
+
+def _lms_distance(rng: Rng) -> Made:
+    a, k, d = rng.int(1, 9), _nonzero(rng, -9, 9), rng.int(1, 9)
+    b = a * d + k
+    size, low, top = abs(k), f"n + {d}", _poly(a, b, letter="n")
+    return _formula_is(f"{_f('a_n = ' + _over_n(a, b, 1, d))} goes to {_f(str(a))}. What's the distance {_f(f'|a_n - {a}|')} as one fraction?", _tall(size, low), [_tall(size + 1, low), _on(size), _tall(f"{size}n", low), _tall(abs(b) + 1, low)],
+                       f"{_f(f'{top} - {a}({low}) = {k}')}, and the distance has no sign.", f"{size}/(n + {d})")
+
+
+def _lms_place(rng: Rng) -> Made:
+    a, k, d, e = rng.int(1, 9), _nonzero(rng, -9, 9), rng.int(1, 9), rng.pick((5, 10, 20, 50, 100))
+    n, low = max(1, abs(k) * e - d + 1), f"n + {d}"
+    return _rest_is(f"{_f('a_n = ' + _over_n(a, a * d + k, 1, d))} and {_f(f'L = {a}')}. What's the smallest place {_f('N')} for {_f(f'{EPSILON} = {_tall(1, e)}')}?", n, [n - 1, n + d, abs(k) * e, n + 1],
+                    f"The distance is {_f(_tall(abs(k), low))}. It's below {_f(_tall(1, e))} if {_f(f'n + {d} > {abs(k) * e}')}.")
+
+
+def _lms_wobble(rng: Rng) -> Made:
+    a, k, e = rng.int(1, 9), rng.int(1, 9), rng.int(2, 60)
+    n, top = k * e + 1, f"{k} {DOT} (-1)^n" if k > 1 else "(-1)^n"
+    return _rest_is(f"{_f(f'a_n = {a} + {_on(top)}')} goes to {_f(str(a))}. What's the smallest place {_f('N')} for {_f(f'{EPSILON} = {_tall(1, e)}')}?", n, [n - 1, e + 1, n * 2, n + a], f"The distance is {_f(_on(k))}, whatever the sign does. So {_f(f'n > {k} {DOT} {e} = {k * e}')}.")
+
+
+def _lms_power(rng: Rng) -> Made:
+    q, e = rng.int(2, 9), rng.pick((50, 100, 500, 1000, 5000, 10000, 1000000))
+    n = 1
+    while q ** n <= e:
+        n += 1
+    return _rest_is(f"{_f(_tall(1, f'{q}^n'))} goes to 0. What's the smallest place {_f('N')} for {_f(f'{EPSILON} = {_tall(1, e)}')}?", n, [n - 1, n + 1, n + 2, e // q], f"{_f(f'{q}^{{{n - 1}}} = {q ** (n - 1)}')} isn't above {e}, but {_f(f'{q}^{{{n}}} = {q ** n}')} is.")
+
+
+def _lms_square_place(rng: Rng) -> Made:
+    k, r = rng.int(1, 9), rng.int(3, 40)
+    e = k * r * r
+    return _rest_is(f"{_f(_tall(k, 'n^2') if k > 1 else _tall(1, 'n^2'))} goes to 0. What's the smallest place {_f('N')} for {_f(f'{EPSILON} = {_tall(1, r * r)}')}?", math.isqrt(e) + 1, [r, r + 1, e, math.isqrt(e)],
+                    f"{_f(f'n^2 > {e}')}, and {_f(f'{math.isqrt(e)}^2 = {math.isqrt(e) ** 2}')} isn't enough.")
+
+
+def _lms_generous(rng: Rng) -> Made:
+    a, b = rng.int(1, 12), rng.int(1, 12)
+    bound = f"{_tall(_poly(a, b, letter='n'), 'n^2')} {LE} {_on('C')}"
+    return _rest_is(f"What's the smallest whole number {_f('C')} with {_f(bound)} for all {_f(FROM_ONE)}?", a + b, [a, b, a * b, a + b + 1],
+                    f"{_f(str(b))} is at most {_f(f'{_in_front(b)}n')}, so the top is at most {_f(f'{a + b}n')}. And {_f('n = 1')} needs that much.")
+
+
+def _lms_sum(rng: Rng) -> Made:
+    a, b, p, q = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(2, 6), _nonzero(rng, -6, 6)
+    mix, sign = f"{p}a_n{_tail(q, 'b_n')}", "-" if q < 0 else "+"
+    return _num_is(f"{_f(f'a_n {TENDS} {a}')} and {_f(f'b_n {TENDS} {b}')}. What's the limit of {_f(mix)}?", p * a + q * b, [p * a - q * b, a + b, p * b + q * a, p + q],
+                   f"{_f(f'{p} {DOT} {_signed(a)} {sign} {abs(q)} {DOT} {_signed(b)} = {p * a + q * b}')}")
+
+
+def _lms_quotient(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -9, 9), rng.int(2, 9), rng.int(1, 9)
+    top = f"a_n^2 + {c}"
+    return _part_is(f"{_f(f'a_n {TENDS} {a}')} and {_f(f'b_n {TENDS} {b}')}. What's the limit of {_f(_tall(top, 'b_n'))}?", a * a + c, b, [(2 * a + c, b), (a * a + c, a * a + b), (a + c, b), (a * a, b)],
+                    f"The bottom doesn't go to 0, so {_f(_tall(f'{_signed(a)}^2 + {c}', b) + f' = {_frac(a * a + c, b)}')}.")
+
+
+def _lms_later(rng: Rng) -> Made:
+    p, q = rng.int(10, 400), rng.int(10, 400)
+    e = rng.int(1, 9)
+    size = _f(_hundredths(e))
+    return _rest_is(f"From {_f(f'n = {p}')} on, {_f('a_n')} is closer to {_f('A')} than {size}. From {_f(f'n = {q}')} on, {_f('b_n')} is closer to {_f('B')} than {size}. From which place on is {_f('a_n + b_n')} closer to {_f('A + B')} than {_f(_hundredths(2 * e))} for sure?", max(p, q), [min(p, q), p + q, max(p, q) + 1, 2 * max(p, q)],
+                    f"Both have to be close, so take the larger place: {_f(str(max(p, q)))}.")
+
+
+def _lms_squeeze(rng: Rng) -> Made:
+    m, a, b = _nonzero(rng, -9, 9), rng.int(1, 9), rng.int(1, 9)
+    return _num_is(f"For all {_f('n')}, {_f(f'{m} - {_on(a)} {LE} c_n {LE} {m} + {_on(b)}')}. What's the limit of {_f('c_n')}?", m, [m - a, m + b, 0, m + b - a], f"Both walls go to {_f(str(m))}, so {_f('c_n')} has to go there, too.")
+
+
+def _lms_wild(rng: Rng) -> Made:
+    a, b, k = rng.int(2, 9), _nonzero(rng, -9, 9), rng.int(1, 9)
+    name = rng.pick(("\\sin", "\\cos"))
+    top = f"{_poly(a, 0, letter='n')} {'-' if b < 0 else '+'} {_in_front(abs(b))}{name}({_in_front(k)}n)"
+    return _num_is(f"What's {_f(_lim(INFTY, _on(top), 'n'))}?", a, [a + b, 0, a - b, b], f"It's {_f(str(a))} and a part between {_f(f'-{_on(abs(b))}')} and {_f(_on(abs(b)))}. That part goes to 0.")
+
+
+def _lms_exp(rng: Rng) -> Made:
+    k, m = rng.int(2, 9), rng.int(0, 9)
+    minus = rng.int(0, 1) == 1
+    e = -k if minus else k
+    inside = f"(1 {'-' if minus else '+'} {_on(1)})"
+    return _formula_is(f"What's the limit of {_f(f'{inside}^{{{k}n{_plus_end(m)}}}')}?", f"e^{{{e}}}", [f"e^{{{-e}}}", "1", f"{k}e", f"e^{{{e + m}}}", f"e^{{{e + 1 if e != -1 else e - 1}}}"],
+                       f"{_f(inside + '^n')} goes to {_f(_tall(1, 'e') if minus else 'e')}, and you have {k} such factors." + (f" The {m} extra ones go to 1." if m > 1 else ""), f"e^({e})")
+
+
+def _lms_straight(rng: Rng) -> Made:
+    k, c, x = rng.int(2, 6), rng.int(1, 12), rng.int(0, 20)
+    recipe, fixed = f"x_{{n + 1}} = {_tall('x_n', k)} + {c}", _tall("L", k)
+    return _part_is(f"{_f(f'x_1 = {x}')} and {_f(recipe)}. The sequence converges. What's the limit?", c * k, k - 1, [(c, k), (c * k, 1), (c * (k - 1), k), (c * k, k + 1), (c, 1)],
+                    f"{_f(f'L = {fixed} + {c}')}, so {_f(f'{_tall(k - 1, k)}L = {c}')}. The start doesn't matter.")
+
+
+def _lms_rooted(rng: Rng) -> Made:
+    m, k = rng.int(2, 12), rng.int(1, 6)
+    k = min(k, m - 1)
+    c = m * (m - k)
+    return _rest_is(f"{_f('x_1 = 1')} and {_f(f'x_{{n + 1}} = {ROOT}{{{_in_front(k)}x_n + {c}}}')}. The sequence converges. What's the limit?", m, [m - k, c, m + 1, m + k], f"{_f(f'L^2 = {_in_front(k)}L + {c}')} has the solutions {_f(str(m))} and {_f(str(k - m))}, and all terms are positive.")
+
+
+def _lms_babylon(rng: Rng) -> Made:
+    a, x = rng.pick((2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 30, 50)), rng.int(1, 6)
+    return _part_is(f"Do one step of the Babylonian way to {_f(f'{ROOT}{{{a}}}')} from {_f(f'x = {x}')}. What do you get?", x * x + a, 2 * x, [(x * x + a, x), (x + a, 2), (a, x), (x * x + a, 2)],
+                    f"The middle of {_f(str(x))} and {_f(_frac(a, x))}: {_f(f'{_tall(1, 2)} {DOT} {_frac(x * x + a, x)}')}.")
+
+
+def _lms_halves(rng: Rng) -> Made:
+    w, e = rng.int(1, 12), rng.pick((10, 50, 100, 500, 1000, 10000))
+    n = 0
+    while 2 ** n <= w * e:
+        n += 1
+    return _rest_is(f"An interval has the length {w}. How often do you have to halve it until it's shorter than {_f(_tall(1, e))}?", n, [n - 1, n + 1, w * e, n + 3], f"{_f(f'{_tall(w, 2 ** (n - 1))}')} isn't below {_f(_tall(1, e))}, but {_f(_tall(w, 2 ** n))} is. The bottom is {_f(f'2^{{{n}}}')}.")
+
+
+def _lms_growing(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(2, 9)
+    good = [f"{a} - {_on(b)}", _tall(f"{a}n", f"n + {b}"), f"{a} - {_tall(1, f'{b}^n')}"]
+    bad = [f"{a}n - {b}", f"{ROOT}{{{a}n}}", f"{a}^n", f"(-1)^n {DOT} {b}", _tall(f"n^2 + {a}", f"n + {b}")]
+    return {"prompt": "Which of these sequences converges, because it's rising and has a ceiling?", "right": _f(rng.pick(good)), "wrong": [_f(w) for w in bad], "why": f"It rises, and it's always below {_f(str(a))}. The others pass every number, or jump back and forth."}
+
+
+def _lms_e_term(rng: Rng) -> Made:
+    n, more = rng.int(2, 5), rng.int(0, 1)
+    top, low = (n + 1) ** (n + more), n ** (n + more)
+    return _part_is(f"What's {_f(f'(1 + {_tall(1, n)})^{{{n + more}}}')} as a fraction?", top, low, [(n + 1, n), (low + 1, low), (n ** (n + more), (n + 1) ** (n + more)), (top - low, low)], f"{_f(f'({_tall(n + 1, n)})^{{{n + more}}}')}, and that's {'above' if more else 'below'} {_f('e')}.")
+
+
+def _lms_highest(rng: Rng) -> Made:
+    a, b, up = _nonzero(rng, -9, 9), rng.int(1, 9), rng.int(0, 1) == 1
+    part = f"(-1)^n {DOT} {_over_n(b, 0, 1, 1)}"
+    return _num_is(f"{_f(f'a_n = {a} + {part}')}. What's the limit {'superior' if up else 'inferior'}?", a + b if up else a - b, [a - b if up else a + b, a, b, 0], f"The even places go to {_f(str(a + b))}, and the odd ones to {_f(str(a - b))}.")
+
+
+def _lms_clusters(rng: Rng) -> Made:
+    k = rng.int(2, 16)
+    top = 2 // math.gcd(2, k)
+    low = k // math.gcd(2, k)
+    inside = f"{_in_front(top)}n{PI}"
+    said = _tall(inside, low) if low > 1 else inside
+    right = k // 2 + 1
+    wave = f"\\cos\\left({said}\\right)"
+    return _rest_is(f"How many cluster points does {_f(wave)} have?", right, [k, 2, right + 1, right - 1], f"The values come back after {k} terms. That's a point going around a circle in {k} steps, and {right} of them have different cosines.")
+
+
+def _lms_steps(rng: Rng) -> Made:
+    s, d, k = rng.int(-9, 9), rng.int(1, 9), rng.int(2, 6)
+    back = rng.int(0, 1) == 1
+    steps = f"{d}, {'-' if back else ''}{_tall(d, k)}, {_tall(d, k * k)}, {'-' if back else ''}{_tall(d, k ** 3)}, {chr(92)}dots"
+    low = k + 1 if back else k - 1
+    return _part_is(f"A sequence starts at {_f(str(s))}, and its steps are {_f(steps)} What's the limit?", s * low + d * k, low, [(d * k, low), (s + d, 1), (s * (2 * k - low) + d * k, 2 * k - low), (s * low + d, low)],
+                    f"The steps are a geometric series: {_f(f'{d} {DOT} {_tall(k, low)} = {_frac(d * k, low)}')}.")
+
+
+def _lms_crowd(rng: Rng) -> Made:
+    n, c = rng.int(5, 200), rng.int(1, 9)
+    return _part_is(f"{_f(f'a_n = {_on(c)}')}. From {_f(f'n = {n}')} on, how far apart can two terms be? Give the smallest number that no distance passes.", c, n, [(2 * c, n), (c, n + 1), (c, 2 * n), (1, 1)], f"All of them are above 0 and at most {_f(_frac(c, n))}.")
+
+
+def _lms_middles(rng: Rng) -> Made:
+    a, b = rng.int(-9, 9), rng.int(1, 12)
+    b = a + b
+    return _part_is(f"A sequence starts with {_f(str(a))} and {_f(str(b))}, and each later term is the middle of the last two. What's the limit?", a + 2 * b, 3, [(a + b, 2), (2 * a + b, 3), (a + 3 * b, 4), (b, 1)],
+                    f"The steps are {_f(str(b - a))}, {_f(_frac(a - b, 2))}, {_f(_frac(b - a, 4))} and so on, so the limit is {_f(f'{_tall(2, 3)}')} of the way from {_f(str(a))} to {_f(str(b))}.")
+
+
+def _lms_no_limit(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(2, 9)
+    bad = [f"(-1)^n + {_on(a)}", _tall(f"(-1)^n {DOT} {a}n", f"n + {b}"), f"{ROOT}{{n + {a}}}", _tall(f"n^2 - {a}", f"n + {b}")]
+    good = [f"{a} + {_tall('(-1)^n', 'n')}", _over_n(a, 1, b, 3), _tall(a, f"{b}^n"), f"{ROOT}[n]{{{a}n}}"]
+    return {"prompt": "Which of these is **not** a Cauchy sequence?", "right": _f(rng.pick(bad)), "wrong": [_f(w) for w in good], "why": "Cauchy sequences are the ones that converge. This one jumps between two numbers or passes every number."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -18428,6 +18721,45 @@ KINDS: dict[str, Kind] = {
     "gal-still": Kind("fields-and-codes", "Equations and their groups", "entry", _gal_still),
     "gal-ones": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_ones),
     "gal-stuck": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_stuck, typed=False),
+    "lms-sup": Kind("limits-of-sequences", "Edges of sets", "entry", _lms_sup),
+    "lms-inf-sum": Kind("limits-of-sequences", "Edges of sets", "intermediate", _lms_inf_sum),
+    "lms-square": Kind("limits-of-sequences", "Edges of sets", "entry", _lms_square),
+    "lms-max": Kind("limits-of-sequences", "Edges of sets", "entry", _lms_max, typed=False),
+    "lms-mirror": Kind("limits-of-sequences", "Edges of sets", "intermediate", _lms_mirror),
+    "lms-dense": Kind("limits-of-sequences", "Between the fractions", "intermediate", _lms_dense),
+    "lms-archimedes": Kind("limits-of-sequences", "Between the fractions", "entry", _lms_archimedes),
+    "lms-bernoulli": Kind("limits-of-sequences", "Between the fractions", "entry", _lms_bernoulli),
+    "lms-hole": Kind("limits-of-sequences", "Between the fractions", "intermediate", _lms_hole),
+    "lms-around": Kind("limits-of-sequences", "Distances", "entry", _lms_around),
+    "lms-detour": Kind("limits-of-sequences", "Distances", "entry", _lms_detour),
+    "lms-apart": Kind("limits-of-sequences", "Distances", "entry", _lms_apart),
+    "lms-product": Kind("limits-of-sequences", "Distances", "advanced", _lms_product),
+    "lms-limit": Kind("limits-of-sequences", "The definition", "entry", _lms_limit),
+    "lms-distance": Kind("limits-of-sequences", "The definition", "intermediate", _lms_distance),
+    "lms-place": Kind("limits-of-sequences", "The definition", "intermediate", _lms_place),
+    "lms-wobble": Kind("limits-of-sequences", "The definition", "entry", _lms_wobble),
+    "lms-power": Kind("limits-of-sequences", "The definition", "intermediate", _lms_power),
+    "lms-square-place": Kind("limits-of-sequences", "The definition", "intermediate", _lms_square_place),
+    "lms-generous": Kind("limits-of-sequences", "The definition", "intermediate", _lms_generous),
+    "lms-square-limit": Kind("limits-of-sequences", "Calculating with limits", "entry", _lms_square_limit),
+    "lms-sum": Kind("limits-of-sequences", "Calculating with limits", "entry", _lms_sum),
+    "lms-quotient": Kind("limits-of-sequences", "Calculating with limits", "intermediate", _lms_quotient),
+    "lms-later": Kind("limits-of-sequences", "Calculating with limits", "entry", _lms_later),
+    "lms-squeeze": Kind("limits-of-sequences", "Calculating with limits", "entry", _lms_squeeze),
+    "lms-wild": Kind("limits-of-sequences", "Calculating with limits", "intermediate", _lms_wild),
+    "lms-exp": Kind("limits-of-sequences", "Calculating with limits", "advanced", _lms_exp),
+    "lms-straight": Kind("limits-of-sequences", "Rising and recursive", "intermediate", _lms_straight),
+    "lms-rooted": Kind("limits-of-sequences", "Rising and recursive", "intermediate", _lms_rooted),
+    "lms-babylon": Kind("limits-of-sequences", "Rising and recursive", "intermediate", _lms_babylon),
+    "lms-halves": Kind("limits-of-sequences", "Rising and recursive", "intermediate", _lms_halves),
+    "lms-growing": Kind("limits-of-sequences", "Rising and recursive", "entry", _lms_growing, typed=False),
+    "lms-e-term": Kind("limits-of-sequences", "Rising and recursive", "entry", _lms_e_term),
+    "lms-highest": Kind("limits-of-sequences", "Picking and crowding", "intermediate", _lms_highest),
+    "lms-clusters": Kind("limits-of-sequences", "Picking and crowding", "advanced", _lms_clusters),
+    "lms-steps": Kind("limits-of-sequences", "Picking and crowding", "advanced", _lms_steps),
+    "lms-crowd": Kind("limits-of-sequences", "Picking and crowding", "intermediate", _lms_crowd),
+    "lms-middles": Kind("limits-of-sequences", "Picking and crowding", "advanced", _lms_middles),
+    "lms-no-limit": Kind("limits-of-sequences", "Picking and crowding", "intermediate", _lms_no_limit, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

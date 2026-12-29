@@ -1477,6 +1477,13 @@ cardano(x^3 + 3x^2 + 9x + 5) | cardano(x^3 - 3x + 2) | cardano(2x^3 + 3x - 5) | 
 galois(x^4 - 2) | galois(x^3 - 2) | galois(x^3 - 3x + 1) | galois(x^2 - 2) | galois((x - 1)(x - 2)) | galois(x^4 + 1) | galois(x^4 + x^3 + x^2 + x + 1) | galois(x^4 - x - 1) | galois(x^4 + 8x + 12) | galois(2x^4 - 3x + 5) | galois(x^5 - x - 1) | galois(x^5 - 4x + 2)
 galois(x^5 - 2) | galois(3x^5 + 2) | galois(x^5 + 20x + 16) | galois(x^5 - 5x + 12) | galois((x^2 - 2)(x^3 - 2)) | galois((x^2 + 3)(x^3 - 2)) | galois((x^3 - 3x + 1)(x^2 + 1)) | galois((x^2 - 2)(x^2 - 3)) | galois((x^2 - 2)(x^2 - 8)) | galois((x^2 - 2)^2) | galois(x^6 + 1) | galois(x^5 + x + 1)
 galois(x(x^4 - 2)) | galois(5) | solvable(S_4) | solvable(S_5) | solvable(A_5) | solvable(D_6) | solvable(Z_12) | solvable(Z_1) | solvable(Q_8) | solvable(S_3*Z_2) | solvable(A_4)
+supremum(n/(n + 1)) | infimum(n/(n + 1)) | supremum(1/n) | infimum(1/n) | supremum((-1)^n/n) | infimum((-1)^n*(1 + 1/n)) | supremum(n^2) | infimum(-n) | infimum(n^2 - 7n) | supremum(n^2/2^n) | supremum(x^2 < 2) | infimum(x^2 <= 2)
+supremum(1 < x < 3) | supremum(x^2 > 2) | infimum(x^2 = 2) | supremum({1, 1/2, sqrt(3)}) | supremum({}) | supremum(x^2 < -1) | supremum(5) | supremum(1/(n - 3)) | supremum(n*x) | supremum(sqrt(n)) | rising(n^2/2^n) | rising((2n + 1)/(n + 3))
+rising(1/n) | rising((-1)^n) | rising(3n + (-1)^n) | rising(4) | rising(n^2 - 7n) | rising(n + (-1)^n) | rising(100n/(n^2 + 400)) | rising(5 - (1/2)^n) | fromwhere((2n + 1)/(n + 3), 1/100) | fromwhere(1/n, 1/1000) | fromwhere((-1)^n/n, 0.01) | fromwhere(n/2^n, 1/1000)
+fromwhere((n^2 + 1)/(2n^2 - n), 1/50) | fromwhere(1/2^n, 10^(-6)) | fromwhere((-1)^n, 1/2) | fromwhere(n, 1/2) | fromwhere(3, 1/2) | fromwhere(1/n, 0) | fromwhere(1/n^2, 1/10^12) | fromwhere((1 + 2*(-1)^n)/n, 1/10) | cauchyfrom((-1)^n/n, 1/10) | cauchyfrom(1/n, 1/10) | cauchyfrom(n/(n + 1), 1/100) | cauchyfrom((-1)^n, 1/10)
+cauchyfrom(1/2^n, 1/1000) | clusters((-1)^n*n/(n + 1)) | clusters(cos(n*pi/3)) | clusters(1/n) | clusters(n*(1 + (-1)^n)) | clusters(sin(n*pi/2) + 1/n) | clusters(cos(n*pi/4)) | clusters(cos(n)) | clusters(2^n) | clusters((-1/2)^n) | clusters((-2)^n) | fractionin(sqrt(2), 3/2)
+fractionin(3.14, pi) | fractionin(1/3, 1/2) | fractionin(-1/3, 1/2) | fractionin(-1/2, -1/3) | fractionin(1/2, 1/2) | fractionin(355/113, pi) | fractionin(sqrt(2), 1.4142) | babylon(2, 1, 4) | babylon(9, 3, 2) | babylon(10, 3, 3) | babylon(2, 1, 9) | babylon(-2, 1, 3)
+ebounds(1) | ebounds(100) | ebounds(1000) | ebounds(5000)
 """
 
 #: (typed, right, form, tolerance)

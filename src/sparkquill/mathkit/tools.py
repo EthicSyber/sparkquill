@@ -40,6 +40,7 @@ from . import limits as li
 from . import locks as lk
 from . import logic as lo
 from . import moves as mv
+from . import nearness as nn
 from . import networks as ne
 from . import relations as links
 from . import machines as mc
@@ -3207,6 +3208,19 @@ def t_fewestmoves(t, goal):
     return Answer(*mv.fewestmoves([_longer(g, n) for g in gens], names, _longer(p, n)))
 
 
+def _bound(side: int):
+    def tool(v):
+        if isinstance(v, Rel) or isinstance(v, tuple) and _is_compound(v):
+            found = t_solve(v).value
+            if not isinstance(found, al.Solutions):
+                raise MathDomainError("This needs an inequality in one letter, such as x^2 < 2.")
+            return Answer(*nn.bound_of_solutions(found, side))
+        if isinstance(v, SetOf):
+            return Answer(*nn.bound_of_set([_expr(x) for x in v.items], side))
+        return Answer(*nn.bound(_expr(v), side))
+    return tool
+
+
 def _ring_tool(work: Callable, read: Callable):
     """A tool for rings. Its value comes as a text that is read as math, a list of texts, or a set."""
     def tool(*given):
@@ -3440,7 +3454,7 @@ def _row_by_row(work: Callable) -> Callable:
 
 TOPICS = ("Numbers", "Algebra", "Geometry", "Trigonometry and complex numbers", "Calculus", "Linear algebra", "Statistics and probability",
           "Number theory", "Logic and sets", "Abstract algebra", "Counting", "Networks", "Encryption", "Arithmetic", "Several variables",
-          "Numerical methods")
+          "Numerical methods", "Real analysis")
 
 
 def _t(topic: int, call: str, about: str, example: str, run: Callable, least: int, most: int | None = None) -> Tool:
@@ -3927,6 +3941,15 @@ TOOLS = (
     _t(9, "splittypes(polynomial)", "How a polynomial splits on many clocks, and what that says about its group.", "splittypes(x^5 - x - 1)", _ring_tool(ro.split_types, _one_poly), 1),
     _t(9, "galois(polynomial)", "The group of a polynomial up to degree 5: which moves of the zeros keep all rules.", "galois(x^4 - 2)", _ring_tool(ro.galois, _one_poly), 1),
     _t(9, "solvable(group)", "Whether a group comes down to 1 in steps that commute.", "solvable(S_4)", _ring_tool(ro.solvable, lambda t: (_group(t),)), 1),
+    _t(16, "supremum(sequence or set)", "The smallest number that nothing in it is above.", "supremum(n/(n + 1))", _bound(1), 1),
+    _t(16, "infimum(sequence or set)", "The largest number that nothing in it is below.", "infimum(x^2 < 2)", _bound(-1), 1),
+    _t(16, "rising(sequence)", "Whether a sequence only goes one way, and from where on.", "rising(n^2/2^n)", lambda e: Answer(*nn.rising(_expr(e))), 1),
+    _t(16, "fromwhere(sequence, error)", "The place from which on a sequence stays that close to its limit.", "fromwhere((2n + 1)/(n + 3), 1/100)", lambda e, h: Answer(*nn.from_where(_expr(e), _expr(h))), 2),
+    _t(16, "cauchyfrom(sequence, error)", "The place from which on any two terms are that close to each other.", "cauchyfrom((-1)^n/n, 1/10)", lambda e, h: Answer(*nn.cauchy_from(_expr(e), _expr(h))), 2),
+    _t(16, "clusters(sequence)", "The numbers that a sequence comes back to again and again.", "clusters((-1)^n*n/(n + 1))", lambda e: Answer(*nn.clusters(_expr(e))), 1),
+    _t(16, "fractionin(a, b)", "A fraction between two numbers, however close they are.", "fractionin(sqrt(2), 3/2)", lambda a, b: Answer(*nn.fraction_in(_expr(a), _expr(b))), 2),
+    _t(16, "babylon(number, start, times)", "A square root by taking the middle again and again, with exact fractions.", "babylon(2, 1, 4)", lambda a, b, k: Answer(*nn.babylon(_expr(a), _expr(b), _int(k))), 3),
+    _t(16, "ebounds(n)", "Two numbers with e between them.", "ebounds(100)", lambda n: Answer(*nn.e_bounds(_int(n))), 1),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),

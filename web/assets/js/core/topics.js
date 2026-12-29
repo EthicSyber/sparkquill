@@ -166,6 +166,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless fields and codes',
     about: 'Finite fields, codes that repair errors, numbers made of roots, ruler and compass, and the groups of equations.',
   },
+  {
+    id: 'limits-of-sequences',
+    title: 'Endless limits of sequences',
+    about: 'Upper and lower edges, fractions between numbers, distances, finding the place for epsilon, limit rules, recursive sequences and cluster points.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },
