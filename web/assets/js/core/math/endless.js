@@ -551,7 +551,7 @@ const totalOf = (qs) => qs.reduce((sum, q) => sum.add(q), Q0);
 const upTo = (n) => Array.from({ length: Math.max(0, n) }, (_, i) => i);
 
 /** A polynomial, and `c/(k + h)^j` as [h, j, c]. Null when the bottom has other factors. */
-function apart(above, low) {
+export function apart(above, low) {
   const [whole, top] = polyDiv(above, low);
   const [, factors] = factorPoly(low);
   if (factors.some(([f]) => f.length !== 2)) return null;

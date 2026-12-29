@@ -1,0 +1,755 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "infinite-sums",
+  "title": "Infinite sums",
+  "description": "Real analysis, unit 2: partial sums, telescopes, which series converge, ratios and roots, changing signs, sums in another order, products, digits that repeat and the Cantor set. You type every answer.",
+  "tags": [
+    "real-analysis"
+  ],
+  "questions": [
+    {
+      "id": "ris-partial",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{1}{4^n}`$, and the series starts at $`n = 1`$. What's the partial sum $`s_2`$?",
+      "accept": [
+        "5/16"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{4} + \\frac{1}{16}`$"
+    },
+    {
+      "id": "ris-from",
+      "type": "command",
+      "prompt": "The partial sums of a series are $`s_N = \\frac{6N + 1}{2N + 5}`$. What's the sum of the series?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "The sum is the limit of $`s_N`$."
+    },
+    {
+      "id": "ris-back",
+      "type": "command",
+      "prompt": "The partial sums of a series are $`s_N = \\frac{N}{N + 2}`$. What's the term $`a_4`$?",
+      "accept": [
+        "1/15"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`s_4 - s_3 = \\frac{4}{6} - \\frac{3}{5}`$"
+    },
+    {
+      "id": "ris-geo",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n=0}^{\\infty} \\left(\\frac{3}{5}\\right)^n`$?",
+      "accept": [
+        "5/2"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{1 - \\frac{3}{5}}`$"
+    },
+    {
+      "id": "ris-geo-minus",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n=0}^{\\infty} \\left(-\\frac{1}{4}\\right)^n`$?",
+      "accept": [
+        "4/5"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{1 + \\frac{1}{4}}`$"
+    },
+    {
+      "id": "ris-geo-later",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n=2}^{\\infty} \\frac{1}{3^n}`$? It starts at $`n = 2`$.",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "category": "Partial sums",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{9} : \\frac{2}{3}`$"
+    },
+    {
+      "id": "ris-first",
+      "type": "command",
+      "prompt": "A series diverges. You throw away its first 1000 terms. Can the rest converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "Finitely many terms never decide whether a series converges."
+    },
+    {
+      "id": "ris-word",
+      "type": "command",
+      "prompt": "What do you call the sum of the first $`N`$ terms of a series? Two words.",
+      "accept": [
+        "partial sum",
+        "a partial sum",
+        "partial sums",
+        "the partial sum"
+      ],
+      "category": "Partial sums",
+      "difficulty": "entry",
+      "explanation": "The sum of the series is the limit of these."
+    },
+    {
+      "id": "rit-start",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n=5}^{\\infty} \\frac{1}{n(n + 1)}`$? It starts at $`n = 5`$.",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "What cancels",
+      "difficulty": "entry",
+      "explanation": "Only the first number of the telescope stays."
+    },
+    {
+      "id": "rit-gap",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n=1}^{\\infty} \\frac{4}{n(n + 2)}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "What cancels",
+      "difficulty": "intermediate",
+      "explanation": "$`2\\left(1 + \\frac{1}{2}\\right)`$"
+    },
+    {
+      "id": "rit-limit",
+      "type": "command",
+      "prompt": "$`a_n = b_n - b_{n + 1}`$ with $`b_1 = 10`$ and $`b_n \\to -2`$. What's $`\\sum_{n=1}^{\\infty} a_n`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "What cancels",
+      "difficulty": "entry",
+      "explanation": "$`10 - (-2)`$"
+    },
+    {
+      "id": "rit-partial",
+      "type": "command",
+      "prompt": "What do the first 9 terms of $`\\sum \\frac{1}{n(n + 1)}`$ add up to?",
+      "accept": [
+        "9/10"
+      ],
+      "match": "math",
+      "category": "What cancels",
+      "difficulty": "entry",
+      "explanation": "$`1 - \\frac{1}{10}`$"
+    },
+    {
+      "id": "rit-odd",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n=1}^{\\infty} \\frac{6}{(2n - 1)(2n + 1)}`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "What cancels",
+      "difficulty": "advanced",
+      "explanation": "The term is $`\\frac{3}{2n - 1} - \\frac{3}{2n + 1}`$."
+    },
+    {
+      "id": "rit-roots",
+      "type": "command",
+      "prompt": "Does $`\\sum \\left(\\sqrt{n + 1} - \\sqrt{n}\\right)`$ converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "What cancels",
+      "difficulty": "intermediate",
+      "explanation": "The partial sum is $`\\sqrt{N + 1} - 1`$."
+    },
+    {
+      "id": "ric-harmonic",
+      "type": "command",
+      "prompt": "Does $`\\sum \\frac{1}{n}`$ converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "entry",
+      "explanation": "Every block of double length adds at least $`\\frac{1}{2}`$."
+    },
+    {
+      "id": "ric-terms",
+      "type": "command",
+      "prompt": "Does $`\\sum \\frac{n}{2n + 7}`$ converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "entry",
+      "explanation": "The terms go to $`\\frac{1}{2}`$, not to 0."
+    },
+    {
+      "id": "ric-power",
+      "type": "command",
+      "prompt": "Does $`\\sum \\frac{1}{n^{1.2}}`$ converge? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "entry",
+      "explanation": "The power is above 1."
+    },
+    {
+      "id": "ric-root",
+      "type": "command",
+      "prompt": "Does $`\\sum \\frac{1}{\\sqrt[3]{n}}`$ converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "entry",
+      "explanation": "The power is $`\\frac{1}{3}`$, and that's below 1."
+    },
+    {
+      "id": "ric-like",
+      "type": "command",
+      "prompt": "Does $`\\sum \\frac{n^2 + 5}{n^4 + n}`$ converge? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "intermediate",
+      "explanation": "It behaves like $`\\frac{1}{n^2}`$."
+    },
+    {
+      "id": "ric-log",
+      "type": "command",
+      "prompt": "Does $`\\sum_{n=2}^{\\infty} \\frac{1}{n \\ln(n)}`$ converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "advanced",
+      "explanation": "Condensed, it's the harmonic series again."
+    },
+    {
+      "id": "ric-log-two",
+      "type": "command",
+      "prompt": "Does $`\\sum_{n=2}^{\\infty} \\frac{1}{n \\ln(n)^2}`$ converge? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "advanced",
+      "explanation": "Condensed, it's like $`\\frac{1}{k^2}`$."
+    },
+    {
+      "id": "ric-border",
+      "type": "command",
+      "prompt": "$`\\sum \\frac{1}{n^{4p}}`$ converges for all $`p`$ above a certain number. Which one?",
+      "accept": [
+        "1/4"
+      ],
+      "match": "math",
+      "category": "Which ones converge",
+      "difficulty": "intermediate",
+      "explanation": "$`4p > 1`$"
+    },
+    {
+      "id": "ric-blocks",
+      "type": "command",
+      "prompt": "The harmonic series starts with 1, and each block of double length adds at least $`\\frac{1}{2}`$. After how many blocks is the sum at least 11 for sure?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Which ones converge",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + \\frac{20}{2} = 11`$"
+    },
+    {
+      "id": "ric-condense",
+      "type": "command",
+      "prompt": "You condense $`\\sum \\frac{1}{n^4}`$ to $`\\sum 2^k a_{2^k}`$. It's a geometric series. What's its factor?",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "category": "Which ones converge",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2^k}{2^{4k}} = \\frac{1}{8^k}`$"
+    },
+    {
+      "id": "ric-name",
+      "type": "command",
+      "prompt": "What's the name of the series $`1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\dots`$? One word.",
+      "accept": [
+        "harmonic",
+        "harmonic series",
+        "the harmonic series"
+      ],
+      "category": "Which ones converge",
+      "difficulty": "entry",
+      "explanation": "It diverges, but very slowly."
+    },
+    {
+      "id": "rir-ratio",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{n^4}{6^n}`$. What does $`\\frac{a_{n + 1}}{a_n}`$ go to?",
+      "accept": [
+        "1/6"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "entry",
+      "explanation": "The powers of $`n`$ go to 1."
+    },
+    {
+      "id": "rir-factorial",
+      "type": "command",
+      "prompt": "$`a_n = \\frac{10^n}{n!}`$. What's $`\\frac{a_{25}}{a_{24}}`$?",
+      "accept": [
+        "2/5"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "intermediate",
+      "explanation": "The quotient is $`\\frac{10}{n + 1}`$."
+    },
+    {
+      "id": "rir-root",
+      "type": "command",
+      "prompt": "What does the $`n`$-th root of $`\\left(\\frac{2n + 3}{7n - 1}\\right)^n`$ go to?",
+      "accept": [
+        "2/7"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "intermediate",
+      "explanation": "The root takes the power away."
+    },
+    {
+      "id": "rir-largest",
+      "type": "command",
+      "prompt": "$`a_n = 0.3^n`$ at the odd places, and $`a_n = 0.8^n`$ at the even ones. Which number decides the root test?",
+      "accept": [
+        "0.8"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "intermediate",
+      "explanation": "The largest limit of the roots counts. It's below 1, so the series converges."
+    },
+    {
+      "id": "rir-jumpy",
+      "type": "command",
+      "prompt": "The quotients of a series jump between 2 and $`\\frac{1}{18}`$ all the time. What do the $`n`$-th roots go to?",
+      "accept": [
+        "1/3"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "advanced",
+      "explanation": "Two steps multiply by $`\\frac{1}{9}`$."
+    },
+    {
+      "id": "rir-ceiling",
+      "type": "command",
+      "prompt": "$`a_3 = 6`$, and from there on, each positive term is at most a quarter of the one before. What's the most that $`a_3 + a_4 + a_5 + \\dots`$ can be?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "intermediate",
+      "explanation": "$`6 : \\left(1 - \\frac{1}{4}\\right)`$"
+    },
+    {
+      "id": "rir-radius",
+      "type": "command",
+      "prompt": "$`\\sum n^2 (5x)^n`$ converges for each $`x > 0`$ below a certain number. Which one?",
+      "accept": [
+        "1/5"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "intermediate",
+      "explanation": "The quotients go to $`5x`$."
+    },
+    {
+      "id": "rir-one",
+      "type": "command",
+      "prompt": "The quotients of a series go to 1. Do you know now whether it converges? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Ratios and roots",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{n}`$ and $`\\frac{1}{n^2}`$ both do that."
+    },
+    {
+      "id": "rir-all",
+      "type": "command",
+      "prompt": "What does $`\\frac{a_{n + 1}}{a_n}`$ go to for $`a_n = \\frac{7^n}{n!}`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Ratios and roots",
+      "difficulty": "intermediate",
+      "explanation": "So the series converges, whatever number stands in place of 7."
+    },
+    {
+      "id": "ria-error",
+      "type": "command",
+      "prompt": "You add the first 7 terms of $`1 - \\frac{1}{2} + \\frac{1}{3} - \\dots`$. How large can the error be at most?",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "category": "Changing signs",
+      "difficulty": "entry",
+      "explanation": "It's at most the first term that you leave out."
+    },
+    {
+      "id": "ria-odd",
+      "type": "command",
+      "prompt": "You add the first 12 terms of $`1 - \\frac{1}{3} + \\frac{1}{5} - \\dots`$. How large can the error be at most?",
+      "accept": [
+        "1/25"
+      ],
+      "match": "math",
+      "category": "Changing signs",
+      "difficulty": "intermediate",
+      "explanation": "Term 13 is $`\\frac{1}{2 \\cdot 13 - 1}`$."
+    },
+    {
+      "id": "ria-count",
+      "type": "command",
+      "prompt": "How many terms of $`\\sum \\frac{(-1)^n}{n^2}`$ do you need, so that the first term that you leave out has at most the size $`\\frac{1}{400}`$?",
+      "accept": [
+        "19"
+      ],
+      "match": "math",
+      "category": "Changing signs",
+      "difficulty": "intermediate",
+      "explanation": "$`(N + 1)^2 \\ge 400`$"
+    },
+    {
+      "id": "ria-only-signs",
+      "type": "command",
+      "prompt": "A series converges, but without its signs, it doesn't. How does it converge? One word.",
+      "accept": [
+        "conditionally",
+        "conditional"
+      ],
+      "category": "Changing signs",
+      "difficulty": "entry",
+      "explanation": "It needs its signs."
+    },
+    {
+      "id": "ria-free",
+      "type": "command",
+      "prompt": "A series converges, and without its signs, it still does. How does it converge? One word.",
+      "accept": [
+        "absolutely",
+        "absolute"
+      ],
+      "category": "Changing signs",
+      "difficulty": "entry",
+      "explanation": "Its terms are small enough by themselves."
+    },
+    {
+      "id": "ria-root",
+      "type": "command",
+      "prompt": "Does $`\\sum \\frac{(-1)^n}{\\sqrt{n}}`$ converge absolutely? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Changing signs",
+      "difficulty": "entry",
+      "explanation": "It converges, but only because of its signs."
+    },
+    {
+      "id": "ria-vain",
+      "type": "command",
+      "prompt": "Does $`\\sum (-1)^n \\frac{n}{n + 3}`$ converge? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Changing signs",
+      "difficulty": "entry",
+      "explanation": "The sizes go to 1. No sign can help with that."
+    },
+    {
+      "id": "ria-wild",
+      "type": "command",
+      "prompt": "Does $`\\sum \\frac{\\cos(n)}{n^3}`$ converge absolutely? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Changing signs",
+      "difficulty": "intermediate",
+      "explanation": "The sizes are at most $`\\frac{1}{n^3}`$."
+    },
+    {
+      "id": "ria-piles",
+      "type": "command",
+      "prompt": "$`\\sum a_n = 3`$ and $`\\sum |a_n| = 13`$. What do the positive terms add up to?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Changing signs",
+      "difficulty": "intermediate",
+      "explanation": "$`P - M = 3`$ and $`P + M = 13`$."
+    },
+    {
+      "id": "ria-side",
+      "type": "command",
+      "prompt": "You stop a series with changing signs and falling terms right after a positive term. Is your partial sum too large or too small? Answer large or small.",
+      "accept": [
+        "large",
+        "too large"
+      ],
+      "category": "Changing signs",
+      "difficulty": "entry",
+      "explanation": "The next step goes down again, and the sum is in between."
+    },
+    {
+      "id": "rio-absolute",
+      "type": "command",
+      "prompt": "A series converges absolutely. Can another order of its terms change the sum? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Order and products",
+      "difficulty": "entry",
+      "explanation": "That's what absolute convergence is good for."
+    },
+    {
+      "id": "rio-riemann",
+      "type": "command",
+      "prompt": "Who proved that a conditional series can be put into an order with any sum you like? Last name.",
+      "accept": [
+        "riemann",
+        "bernhard riemann"
+      ],
+      "category": "Order and products",
+      "difficulty": "entry",
+      "explanation": "The same person as in the Riemann sums."
+    },
+    {
+      "id": "rio-greedy",
+      "type": "command",
+      "prompt": "You sort the terms of $`1 - \\frac{1}{2} + \\frac{1}{3} - \\dots`$ to reach 1.4: positive ones as long as you aren't above it, negative ones otherwise. What's the fourth term?",
+      "accept": [
+        "-1/2"
+      ],
+      "match": "math",
+      "category": "Order and products",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + \\frac{1}{3} + \\frac{1}{5}`$ is above 1.4 for the first time."
+    },
+    {
+      "id": "rio-blocks",
+      "type": "command",
+      "prompt": "You take 4 positive and 1 negative term of $`1 - \\frac{1}{2} + \\frac{1}{3} - \\dots`$ in turn. What's the sum?",
+      "accept": [
+        "ln(4)"
+      ],
+      "match": "math",
+      "category": "Order and products",
+      "difficulty": "advanced",
+      "explanation": "$`\\ln(2) + \\frac{1}{2}\\ln(4)`$"
+    },
+    {
+      "id": "rio-cauchy",
+      "type": "command",
+      "prompt": "$`a = (1, 3, 2)`$ and $`b = (4, 0, 5)`$. What's $`c_2`$ in the Cauchy product?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Order and products",
+      "difficulty": "intermediate",
+      "explanation": "$`1 \\cdot 5 + 3 \\cdot 0 + 2 \\cdot 4`$"
+    },
+    {
+      "id": "rio-square",
+      "type": "command",
+      "prompt": "What's $`\\sum_{n=0}^{\\infty} (n + 1) \\cdot \\left(\\frac{2}{3}\\right)^n`$?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Order and products",
+      "difficulty": "advanced",
+      "explanation": "It's the square of the geometric series, $`3^2`$."
+    },
+    {
+      "id": "rio-product",
+      "type": "command",
+      "prompt": "What's the sum of the Cauchy product of $`\\sum_{n=0}^{\\infty} \\frac{1}{4^n}`$ and $`\\sum_{n=0}^{\\infty} \\frac{1}{7^n}`$?",
+      "accept": [
+        "14/9"
+      ],
+      "match": "math",
+      "category": "Order and products",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{4}{3} \\cdot \\frac{7}{6}`$"
+    },
+    {
+      "id": "rio-table",
+      "type": "command",
+      "prompt": "A table has $`\\frac{1}{3^i \\cdot 5^j}`$ in row $`i`$ and column $`j`$, with $`i, j \\ge 1`$. What do all of them add up to?",
+      "accept": [
+        "1/8"
+      ],
+      "match": "math",
+      "category": "Order and products",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot \\frac{1}{4}`$"
+    },
+    {
+      "id": "rio-swap",
+      "type": "command",
+      "prompt": "A table has no negative entries. Can its sum by rows be different from its sum by columns? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Order and products",
+      "difficulty": "entry",
+      "explanation": "Without minus signs, the order never matters."
+    },
+    {
+      "id": "rid-nines",
+      "type": "command",
+      "prompt": "Which number is $`0.3999\\dots`$? Answer with one digit behind the point.",
+      "accept": [
+        "0.4"
+      ],
+      "match": "math",
+      "category": "Digits and small sets",
+      "difficulty": "entry",
+      "explanation": "The nines add up to exactly 0.1."
+    },
+    {
+      "id": "rid-repeat",
+      "type": "command",
+      "prompt": "Which fraction is $`0.363636\\dots`$, in lowest terms?",
+      "accept": [
+        "4/11"
+      ],
+      "match": "math",
+      "category": "Digits and small sets",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{36}{99}`$"
+    },
+    {
+      "id": "rid-mixed",
+      "type": "command",
+      "prompt": "Which fraction is $`0.41666\\dots`$, in lowest terms?",
+      "accept": [
+        "5/12"
+      ],
+      "match": "math",
+      "category": "Digits and small sets",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{41}{100} + \\frac{6}{900}`$"
+    },
+    {
+      "id": "rid-base",
+      "type": "command",
+      "prompt": "In base five, which fraction is $`0.222\\dots`$? Answer in base ten.",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Digits and small sets",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{2}{5 - 1}`$"
+    },
+    {
+      "id": "rid-blanket",
+      "type": "command",
+      "prompt": "Fraction number $`k`$ of a list gets an interval of the length $`\\frac{1}{100 \\cdot 2^k}`$. How long are all of them together?",
+      "accept": [
+        "0.01"
+      ],
+      "match": "math",
+      "category": "Digits and small sets",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{1}{2} + \\frac{1}{4} + \\dots = 1`$"
+    },
+    {
+      "id": "rid-countable",
+      "type": "command",
+      "prompt": "What do you call a set whose members fit on a list, one after the other? One word.",
+      "accept": [
+        "countable",
+        "countably infinite",
+        "enumerable"
+      ],
+      "category": "Digits and small sets",
+      "difficulty": "entry",
+      "explanation": "The fractions are like that. The real numbers aren't."
+    },
+    {
+      "id": "rid-irrational",
+      "type": "command",
+      "prompt": "Is the set of irrational numbers countable? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Digits and small sets",
+      "difficulty": "entry",
+      "explanation": "Otherwise all real numbers would fit on a list, too."
+    },
+    {
+      "id": "rid-diagonal",
+      "type": "command",
+      "prompt": "A list starts with $`0.1735`$, $`0.4522`$ and $`0.2959`$. The new digit is 5, or 4 if the digit on the diagonal is 5. What are the first three digits of the new number? Answer like 0.123.",
+      "accept": [
+        "0.544"
+      ],
+      "match": "math",
+      "category": "Digits and small sets",
+      "difficulty": "intermediate",
+      "explanation": "The diagonal has the digits 1, 5 and 5."
+    },
+    {
+      "id": "rid-dust",
+      "type": "command",
+      "prompt": "How long is what's left of $`[0, 1]`$ after 3 steps of taking out the middle thirds?",
+      "accept": [
+        "8/27"
+      ],
+      "match": "math",
+      "category": "Digits and small sets",
+      "difficulty": "entry",
+      "explanation": "$`\\left(\\frac{2}{3}\\right)^3`$"
+    },
+    {
+      "id": "rid-cantor",
+      "type": "command",
+      "prompt": "Is $`\\frac{1}{4}`$ in the Cantor set? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Digits and small sets",
+      "difficulty": "intermediate",
+      "explanation": "In base three, it's $`0.0202\\dots`$, without any 1."
+    }
+  ]
+}

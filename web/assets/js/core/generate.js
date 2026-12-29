@@ -22256,6 +22256,574 @@ function lmsNoLimit(rng) {
   };
 }
 
+const SIGMA = '\\sum';
+const NEXT_RATIO = '\\left|\\frac{a_{n + 1}}{a_n}\\right|';
+const HARMONIC_SWING = '1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots';
+const HALF_WORDS = { 2: 'half', 3: 'a third of', 4: 'a quarter of', 5: 'a fifth of' };
+const [ONE_N, ONE_ROOT, FLAT_N] = ['\\frac{1}{n}', '\\frac{1}{\\sqrt{n}}', '\\frac{n}{n^2 + 1}'];
+const SUMS_FINE = ['\\frac{1}{n^2}', '\\frac{5}{n^3}', '\\frac{1}{n \\sqrt{n}}', '\\frac{n}{n^3 + 1}', '\\frac{1}{2^n}', '\\frac{n}{3^n}', '\\frac{4^n}{n!}'];
+const SUMS_BAD = [ONE_N, ONE_ROOT, '\\frac{1}{n + 9}', FLAT_N, '\\frac{n}{n + 1}', '\\frac{3^n}{n^5}', '\\frac{1}{50n}', '\\frac{2n + 1}{5n^2}'];
+const SIGNS_ONLY = [ONE_N, ONE_ROOT, '\\frac{1}{n + 4}', FLAT_N, '\\frac{1}{2n + 1}'];
+const SIGNS_FREE = ['\\frac{1}{n^2}', '\\frac{1}{3^n}', '\\frac{n}{2^n}', '\\frac{1}{n!}', '\\frac{1}{n^2 + 4}'];
+const SIGNS_VAIN = ['\\frac{n}{n + 1}', '\\frac{2n}{3n + 1}', '\\sqrt{n}', '\\frac{n^2}{n^2 + 1}'];
+// prettier-ignore
+const IN_DUST = [[1, 4], [3, 4], [1, 3], [2, 3], [2, 9], [7, 9], [1, 9], [8, 9], [3, 10], [1, 10], [9, 10], [1, 13]];
+// prettier-ignore
+const OUT_OF_DUST = [[1, 2], [2, 5], [3, 7], [4, 7], [1, 8], [1, 6], [1, 5], [4, 5], [7, 8], [3, 5], [5, 6]];
+// prettier-ignore
+const REORDERS = [[2, 1], [1, 2], [3, 1], [1, 3], [3, 2], [2, 3], [4, 1], [1, 4], [4, 3], [3, 4], [5, 1], [5, 2], [5, 3], [5, 4]];
+
+const sums = (term, start = 1) => `${SIGMA}_{n=${start}}^{\\infty} ${term}`;
+const inBig = (tex) => `\\left(${tex}\\right)`;
+const oneN = (a) => poly([a, 0], 'N');
+
+/** A fraction between 0 and 1, in lowest terms. */
+function shareOf(rng) {
+  const q = rng.int(2, 9);
+  const p = rng.int(1, q - 1);
+  return [p / gcd(p, q), q / gcd(p, q)];
+}
+
+function smsPartial(rng) {
+  const [q, c, n] = [rng.int(2, 5), rng.int(1, 6), rng.int(2, 3)];
+  const low = q ** n;
+  const top = c * sum(range(1, n).map((k) => q ** (n - k)));
+  const near = [
+    [c, low],
+    [top + c * low, low],
+    [c, q - 1],
+    [n * c, low],
+  ];
+  const parts = range(1, n).map((k) => tall(c, q ** k));
+  const ask = `${f(`a_n = ${tall(c, `${q}^n`)}`)}. What's the partial sum ${f(`s_${n}`)}? The first term is ${f('a_1')}.`;
+  return partIs(ask, top, low, near, f(`${parts.join(' + ')} = ${frac(top, low)}`));
+}
+
+function smsFromPartials(rng) {
+  const [a, b, c] = [rng.int(1, 9), rng.int(-9, 9), rng.int(1, 9)];
+  const ask = `The partial sums of a series are ${f(`s_N = ${tall(poly([a, b], 'N'), `N + ${c}`)}`)}. What's the sum of the series?`;
+  return numIs(ask, a, [0, a + b, a + 1, c], `The sum is the limit of ${f('s_N')}. Far out, only ${f(oneN(a))} and ${f('N')} count.`);
+}
+
+function smsBack(rng) {
+  const [a, k] = [rng.int(1, 9), rng.int(2, 9)];
+  const near = [
+    [a * k, k + 1],
+    [a, k + 1],
+    [a, k],
+    [a, 1],
+  ];
+  const why = f(`a_${k} = s_${k} - s_${k - 1} = ${tall(a * k, k + 1)} - ${tall(a * (k - 1), k)}`);
+  return partIs(`The partial sums of a series are ${f(`s_N = ${tall(oneN(a), 'N + 1')}`)}. What's the term ${f(`a_${k}`)}?`, a, k * (k + 1), near, why);
+}
+
+function smsGeo(rng) {
+  const [p, q] = shareOf(rng);
+  const minus = rng.int(0, 1) === 1;
+  const low = minus ? q + p : q - p;
+  const near = [
+    [q, 2 * q - low],
+    [p, low],
+    [q + low, low],
+    [q, p],
+  ];
+  const ask = `What's ${f(sums(`${inBig(`${minus ? '-' : ''}${frac(p, q)}`)}^n`, 0))}? It starts at ${f('n = 0')}.`;
+  return partIs(ask, q, low, near, `It's a geometric series: ${f(`${tall(1, `1 ${minus ? '+' : '-'} ${frac(p, q)}`)} = ${frac(q, low)}`)}.`);
+}
+
+function smsGeoLater(rng) {
+  const [[p, q], k] = [shareOf(rng), rng.int(1, 2)];
+  const near = [
+    [q, q - p],
+    [p ** k, q ** k],
+    [p ** (k + 1), q ** k * (q - p)],
+    [p, q],
+  ];
+  const ask = `What's ${f(sums(`${inBig(frac(p, q))}^n`, k))}? It starts at ${f(`n = ${k}`)}.`;
+  const why = `The first term divided by ${f(`1 - ${frac(p, q)}`)}: ${f(`${frac(p ** k, q ** k)} : ${frac(q - p, q)}`)}.`;
+  return partIs(ask, p ** k, q ** (k - 1) * (q - p), near, why);
+}
+
+function smsTele(rng) {
+  const [c, m] = [rng.int(1, 9), rng.int(1, 9)];
+  const near = [
+    [c, m + 1],
+    [c, m * (m + 1)],
+    [c, 1],
+    [c + 1, m],
+  ];
+  const why = `The term is ${f(`${onN(c)} - ${tall(c, 'n + 1')}`)}. Everything cancels but the first number, ${f(frac(c, m))}.`;
+  return partIs(`What's ${f(sums(tall(c, 'n(n + 1)'), m))}? It starts at ${f(`n = ${m}`)}.`, c, m, near, why);
+}
+
+function smsTeleGap(rng) {
+  const [c, g] = [rng.int(1, 6), rng.int(2, 4)];
+  const low = factorial(g);
+  const top = sum(range(1, g).map((k) => low / k));
+  const left = ['1', ...range(2, g).map((k) => tall(1, k))].join(' + ');
+  const near = [
+    [c * top, low],
+    [c, g],
+    [c, 1],
+    [c * top, g * low * 2],
+  ];
+  const term = f(`${frac(c, g)}${inBig(`${onN(1)} - ${tall(1, `n + ${g}`)}`)}`);
+  const why = `The term is ${term}. So the first ${g} numbers stay: ${f(`${frac(c, g)}${inBig(left)}`)}.`;
+  return partIs(`What's ${f(sums(tall(c, `n(n + ${g})`)))}?`, c * top, g * low, near, why);
+}
+
+function smsTeleLimit(rng) {
+  const [first, last, k] = [rng.int(-9, 20), rng.int(-9, 9), rng.int(1, 3)];
+  const given = `with ${f(`b_1 = ${first}`)} and ${f(`b_n ${TENDS} ${last}`)}. What's ${f(sums('a_n'))}?`;
+  const why = (parts, a, b) => `The partial sums are ${f(parts)}, so the sum is ${f(`${a} - ${inBrackets(b)}`)}.`;
+  if (k === 1) {
+    return numIs(`${f('a_n = b_n - b_{n + 1}')} ${given}`, first - last, [first, last - first, first + last, last], why('b_1 - b_{N + 1}', first, last));
+  }
+  return numIs(`${f('a_n = b_{n + 1} - b_n')} ${given}`, last - first, [first, first - last, first + last, last], why('b_{N + 1} - b_1', last, first));
+}
+
+function smsTelePartial(rng) {
+  const [n, c] = [rng.int(4, 60), rng.int(1, 5)];
+  const near = [
+    [c * (n - 1), n],
+    [c, n + 1],
+    [c * (n + 1), n],
+    [c, 1],
+  ];
+  const ask = `What do the first ${n} terms of ${f(sums(tall(c, 'n(n + 1)')))} add up to?`;
+  return partIs(ask, c * n, n + 1, near, `Everything in the middle cancels: ${f(`${c} - ${tall(c, n + 1)}`)}.`);
+}
+
+function smsFine(rng) {
+  const right = f(rng.pick(SUMS_FINE));
+  return {
+    prompt: `Which of these series, each from ${f('n = 1')} on, converges?`,
+    right,
+    wrong: rng.shuffled(SUMS_BAD).slice(0, 3).map(f),
+    why: "The others behave like the harmonic series or are above it, or their terms don't go to 0.",
+  };
+}
+
+function smsBad(rng) {
+  const right = f(rng.pick(SUMS_BAD));
+  return {
+    prompt: `Which of these series, each from ${f('n = 1')} on, diverges?`,
+    right,
+    wrong: rng.shuffled(SUMS_FINE).slice(0, 3).map(f),
+    why: 'The others stay below a series that converges, such as a geometric one or one with a power above 1.',
+  };
+}
+
+function smsBorder(rng) {
+  const [a, k] = [rng.int(1, 5), rng.int(0, 4)];
+  const top = ['1', 'n'][k] ?? `n^${k}`;
+  const near = [
+    [1, a],
+    [k, a],
+    [1, 1],
+    [k + 2, a],
+  ];
+  const ask = `The series ${f(sums(tall(top, a === 1 ? 'n^p' : `n^{${a}p}`)))} converges for all ${f('p')} above a certain number. Which one?`;
+  return partIs(ask, k + 1, a, near, `It's like ${f(tall(1, 'n^s'))} with ${f(`s = ${poly([a, -k], 'p')}`)}, and it needs ${f('s > 1')}.`);
+}
+
+function smsTerms(rng) {
+  const [a, b, c, d] = [rng.int(1, 9), rng.int(1, 9), rng.int(2, 9), rng.int(1, 9)];
+  const near = [
+    [a + b, c + d],
+    [b, d],
+    [c, a],
+    [0, 1],
+  ];
+  const ask = `${f(sums(overN(a, b, c, d)))} diverges, because its terms don't go to 0. What number do they go to?`;
+  return partIs(ask, a, c, near, `Divide above and below by ${f('n')}. Only ${f(String(a))} and ${f(String(c))} stay.`);
+}
+
+function smsBlocks(rng) {
+  const s = rng.int(2, 30);
+  const [half, quarter, eighth] = [2, 4, 8].map((n) => f(tall(1, n)));
+  const ask = `In the harmonic series, the blocks up to ${half}, ${quarter}, ${eighth} and so on each add at least ${half} to the first term, 1. After how many blocks is the sum at least ${s} for sure?`;
+  return restIs(ask, 2 * (s - 1), [2 * s, s - 1, s, 2 ** Math.min(s, 9)], `${f(`1 + ${tall('k', 2)} = ${s}`)} gives ${f(`k = ${2 * (s - 1)}`)}.`);
+}
+
+function smsCondense(rng) {
+  const [p, c] = [rng.int(2, 6), rng.int(1, 9)];
+  const low = 2 ** (p - 1);
+  const near = [
+    [1, 2 ** p],
+    [1, 2],
+    [c, 2 ** p],
+    [2, 1],
+    [1, p],
+  ];
+  const ask = `${f(`a_n = ${tall(c, `n^${p}`)}`)}. The condensed series ${f(`${SIGMA} 2^k a_{2^k}`)} is geometric. What's its factor ${f('q')}?`;
+  const made = f(`2^k ${DOT} ${tall(c, `2^{${p}k}`)} = ${tall(c, p > 2 ? `2^{${p - 1}k}` : '2^k')}`);
+  return partIs(ask, 1, low, near, `${made}, so each term is ${f(frac(1, low))} times the one before.`);
+}
+
+function smsRatio(rng) {
+  let [p, q] = shareOf(rng);
+  if (rng.int(0, 1) === 1) [p, q] = [q, p];
+  const [k, minus] = [rng.int(1, 9), rng.int(0, 1) === 1];
+  const top = `${minus ? '(-1)^n ' : ''}${k === 1 ? 'n' : `n^${k}`}${p > 1 ? ` ${DOT} ${p}^n` : ''}`;
+  const near = [
+    [q, p],
+    [p * k, q],
+    [1, 1],
+    [p + 1, q],
+  ];
+  const sign = minus ? ', and the sign has no part in it' : '';
+  const why = `The powers of ${f('n')} go to 1 in the quotient${sign}. What stays is ${f(frac(p, q))}, so the series ${p < q ? 'converges' : 'diverges'}.`;
+  return partIs(`${f(`a_n = ${q > 1 ? tall(top, `${q}^n`) : top}`)}. What does ${f(NEXT_RATIO)} go to?`, p, q, near, why);
+}
+
+function smsFactorial(rng) {
+  const [c, n] = [rng.int(2, 30), rng.int(2, 40)];
+  const near = [
+    [c, n],
+    [n + 1, c],
+    [c, 1],
+    [1, n + 1],
+  ];
+  const ask = `${f(`a_n = ${tall(`${c}^n`, 'n!')}`)}. What's ${f(tall(`a_{${n + 1}}`, `a_{${n}}`))}?`;
+  return partIs(ask, c, n + 1, near, `The quotient is ${f(tall(c, 'n + 1'))}. It goes to 0, so the series converges.`);
+}
+
+function smsRoot(rng) {
+  let [a, b, c, d] = [rng.int(1, 9), rng.int(1, 9), rng.int(1, 9), rng.int(1, 9)];
+  if (c === a) c += 1;
+  const inner = overN(a, b, c, d);
+  const near = [
+    [a + b, c + d],
+    [c, a],
+    [1, 1],
+    [b, d],
+  ];
+  const why = `The root is ${f(inner)}, and it goes to ${f(frac(a, c))}. So the series ${a < c ? 'converges' : 'diverges'}.`;
+  return partIs(`${f(`a_n = ${inBig(inner)}^n`)}. What does the ${f('n')}-th root of ${f('a_n')} go to?`, a, c, near, why);
+}
+
+function smsLargest(rng) {
+  const [p, q] = shareOf(rng);
+  let [r, s] = shareOf(rng);
+  if (p * s === r * q) [r, s] = [1, q + 1];
+  const isFirst = p * s > r * q;
+  const [top, low] = isFirst ? [p, q] : [r, s];
+  const near = [isFirst ? [r, s] : [p, q], [p * r, q * s], [p * s + r * q, 2 * q * s], [1, 1]];
+  const power = (a, b) => f(`a_n = ${inBig(frac(a, b))}^n`);
+  const ask = `${power(p, q)} at the odd places, and ${power(r, s)} at the even ones. Which number decides the root test?`;
+  return partIs(ask, top, low, near, 'The roots come back to both numbers again and again. The largest one counts.');
+}
+
+function smsJumpy(rng) {
+  // the quotients a*c/(b*d) and a*d/(b*c) multiply to (a/b)^2
+  let [a, b, c, d] = [rng.int(1, 5), rng.int(2, 6), rng.int(1, 4), rng.int(1, 4)];
+  if (d === c) d += 1;
+  const near = [
+    [a * c, b * d],
+    [a * d, b * c],
+    [a * a, b * b],
+    [1, 1],
+  ];
+  const [one, two] = near.map((pair) => f(frac(...pair)));
+  const ask = `The quotients ${f(tall('a_{n + 1}', 'a_n'))} jump between ${one} and ${two} all the time. What do the ${f('n')}-th roots of ${f('a_n')} go to?`;
+  return partIs(ask, a, b, near, `Two steps multiply by ${f(frac(a * a, b * b))}. So one step is like ${f(frac(a, b))}.`);
+}
+
+function smsCeiling(rng) {
+  const [c, k] = [rng.int(1, 12), rng.int(2, 5)];
+  const near = [
+    [c, k - 1],
+    [c * k, 1],
+    [c * (k + 1), k],
+    [c * k, k + 1],
+  ];
+  const ask = `${f(`a_7 = ${c}`)}, and from there on, each term is above 0 and at most ${HALF_WORDS[k]} the one before. What's the most that ${f('a_7 + a_8 + a_9 + \\dots')} can be?`;
+  return partIs(ask, c * k, k - 1, near, `The ceiling is a geometric series: ${f(`${c} : ${inBig(`1 - ${tall(1, k)}`)}`)}.`);
+}
+
+function smsRadius(rng) {
+  let [p, q] = shareOf(rng);
+  if (rng.int(0, 1) === 1) [p, q] = [q, p];
+  const k = rng.int(1, 5);
+  const base = q > 1 ? `${inBig(`${frac(p, q)}x`)}^n` : `(${p}x)^n`;
+  const near = [
+    [p, q],
+    [1, 1],
+    [q * k, p],
+    [q + 1, p],
+  ];
+  const ask = `The series ${f(sums(`${k > 1 ? `n^${k}` : 'n'} ${DOT} ${base}`))} converges for each ${f('x > 0')} below a certain number. Which one?`;
+  return partIs(ask, q, p, near, `The quotients go to ${f(`${frac(p, q)}x`)}, and that has to be below 1.`);
+}
+
+function smsAltError(rng) {
+  const [n, p] = [rng.int(3, 12), rng.int(1, 3)];
+  const [two, three, four] = [2, 3, 4].map((k) => tall(1, k ** p));
+  const near = [
+    [1, n ** p],
+    [1, (n + 2) ** p],
+    [1, n],
+    [1, 2 * n],
+  ];
+  const ask = `You add the first ${n} terms of ${f(`1 - ${two} + ${three} - ${four} + \\dots`)}. What's the best simple bound for the size of the error?`;
+  return partIs(ask, 1, (n + 1) ** p, near, `It's at most the first term that you leave out, and that's term ${n + 1}.`);
+}
+
+function smsAltOdd(rng) {
+  const [n, c] = [rng.int(4, 60), rng.pick([1, 4])];
+  const near = [
+    [c, 2 * n - 1],
+    [c, n + 1],
+    [c, 2 * n],
+    [c, n],
+  ];
+  const ask = `You add the first ${n} terms of ${f(`${c} - ${tall(c, 3)} + ${tall(c, 5)} - ${tall(c, 7)} + \\dots`)}. How large can the error be at most, without its sign?`;
+  const why = `Term number ${f('n')} has ${f('2n - 1')} below the line. The first one that you leave out is number ${n + 1}.`;
+  return partIs(ask, c, 2 * n + 1, near, why);
+}
+
+function smsAltTerms(rng) {
+  const [k, p] = [rng.pick([10, 20, 25, 50, 100, 200, 250, 500, 1000]), rng.int(1, 3)];
+  const n = range(1, 1000).find((m) => (m + 1) ** p >= k);
+  const term = f(sums(tall('(-1)^n', p === 1 ? 'n' : `n^${p}`)));
+  const ask = `How many terms of ${term} do you need, so that the first term that you leave out has at most the size ${f(tall(1, k))}?`;
+  return restIs(ask, n, [n + 1, n - 1, k, 2 * n], `${f(`${p > 1 ? `(N + 1)^${p}` : 'N + 1'} \\ge ${k}`)} is true from ${f(`N = ${n}`)} on.`);
+}
+
+const ofSigns = (rng, from, others) => {
+  const right = f(rng.pick(from));
+  return { right, wrong: [...rng.shuffled(others).slice(0, 2), rng.pick(SIGNS_VAIN)].map(f) };
+};
+
+const smsSignsOnly = (rng) => ({
+  prompt: `All terms get the sign ${f('(-1)^n')}. Which series converges only because of its signs?`,
+  ...ofSigns(rng, SIGNS_ONLY, SIGNS_FREE),
+  why: 'Its terms fall to 0, but without the signs it behaves like the harmonic series or is above it.',
+});
+
+const smsSignsFree = (rng) => ({
+  prompt: `All terms get the sign ${f('(-1)^n')}. Which series converges absolutely?`,
+  ...ofSigns(rng, SIGNS_FREE, SIGNS_ONLY),
+  why: "It converges without the signs, too. The others don't.",
+});
+
+function smsPiles(rng) {
+  const [p, m] = [rng.int(1, 20), rng.int(1, 20)];
+  const sizes = `${SIGMA} |a_n|`;
+  if (rng.int(0, 1) === 1) {
+    const ask = `The positive terms of a series add up to ${p}, and the negative ones to ${f(String(-m))}. What's ${f(sizes)}?`;
+    return numIs(ask, p + m, [p - m, p, m, m - p], `Without the signs, both piles count as positive: ${f(`${p} + ${m}`)}.`);
+  }
+  const ask = `${f(`${SIGMA} a_n = ${p - m}`)} and ${f(`${sizes} = ${p + m}`)}. What do the positive terms add up to?`;
+  const names = `With ${f('P')} for the positive ones and ${f('M')} for the sizes of the others`;
+  const why = `${names}, ${f(`P - M = ${p - m}`)} and ${f(`P + M = ${p + m}`)}. Add both: ${f(`2P = ${2 * p}`)}.`;
+  return numIs(ask, p, [m, p + m, p - m, 2 * p], why);
+}
+
+function smsGreedy(rng) {
+  const a = rng.int(2, 20);
+  const [b, off] = [rng.int(1, Math.min(12, 2 * a)), nonzero(rng, -9, 9)];
+  const total = sum(range(1, a).map((k) => 1 / (2 * k - 1))) - sum(range(1, b).map((k) => 1 / (2 * k)));
+  const now = Math.floor(100 * total + 0.5);
+  const down = off > 0;
+  const [top, low] = down ? [-1, 2 * b + 2] : [1, 2 * a + 1];
+  const near = [down ? [-1, 2 * b] : [1, 2 * a - 1], down ? [1, 2 * a + 1] : [-1, 2 * b + 2], [-top, low], [top, low + 2]];
+  const kind = down ? 'negative' : 'positive';
+  const row = f(down ? [2, 4, 6].map((k) => `-${tall(1, k)}`).join(', ') : `1, ${tall(1, 3)}, ${tall(1, 5)}`);
+  const ask = `You sort the terms of ${f(HARMONIC_SWING)} so that the sum goes to ${decimal(now - off, 2)}. You have used ${a} positive and ${b} negative terms, and the sum is about ${decimal(now, 2)}. What's the next term?`;
+  const why = `The sum is ${down ? 'above' : 'below'} the goal, so take the next ${kind} term. The ${kind} ones are ${row} and so on.`;
+  return partIs(ask, top, low, near, why);
+}
+
+function smsReorder(rng) {
+  const [r, s] = rng.pick(REORDERS);
+  const near = [
+    [2 * r * r, s * s],
+    [r, s],
+    [2, 1],
+    [2 * s, r],
+  ];
+  const known = f(`\\ln(2) + ${tall(1, 2)}\\ln${inBig(tall(r * r, s * s))}`);
+  const ask = `In ${f(HARMONIC_SWING)}, you take ${r * r} positive and ${s * s} negative term${s > 1 ? 's' : ''} in turn. The sum is ${known}, and that's ${f('\\ln(z)')} for which number ${f('z')}?`;
+  const why = `Half of ${f('\\ln(z^2)')} is ${f('\\ln(z)')}. So it's ${f(`\\ln(2) + \\ln${inBig(tall(r, s))}`)}, and the numbers get multiplied.`;
+  return partIs(ask, 2 * r, s, near, why);
+}
+
+function smsCauchy(rng) {
+  const [a, b] = [0, 1].map(() => [0, 1, 2].map(() => rng.int(-5, 6)));
+  const parts = [0, 1, 2].map((i) => a[i] * b[2 - i]);
+  const row = (x, vs) => f(vs.map((v, i) => `${x}_${i} = ${v}`).join(', '));
+  const ask = `${row('a', a)} and ${row('b', b)}. What's ${f('c_2')} in the Cauchy product?`;
+  const near = [a[2] * b[2], sum(a) * sum(b), a[1] * b[1], parts[0] + parts[2]].map((n) => n + 0);
+  return numIs(ask, sum(parts), near, f(`a_0b_2 + a_1b_1 + a_2b_0 = ${parts.map((n) => inBrackets(n + 0)).join(' + ')}`));
+}
+
+function smsProduct(rng) {
+  const [p, q] = [rng.int(2, 9), rng.int(2, 9)];
+  const near = [
+    [p * q, p * q - 1],
+    [1, (p - 1) * (q - 1)],
+    [p + q, p + q - 1],
+    [p, p - 1],
+  ];
+  const [one, two] = [p, q].map((n) => f(sums(tall(1, `${n}^n`), 0)));
+  const why = `Both converge absolutely, so it's the product of the sums: ${f(`${frac(p, p - 1)} ${DOT} ${frac(q, q - 1)}`)}.`;
+  return partIs(`What's the sum of the Cauchy product of ${one} and ${two}?`, p * q, (p - 1) * (q - 1), near, why);
+}
+
+function smsSquareGeo(rng) {
+  const [p, q] = shareOf(rng);
+  const near = [
+    [q, q - p],
+    [p * q, (q - p) ** 2],
+    [2 * q, q - p],
+    [q * q, q * q - p * p],
+  ];
+  const why = `It's the geometric series times itself: ${f(`${inBig(frac(q, q - p))}^2`)}.`;
+  return partIs(`What's ${f(sums(`(n + 1)${inBig(frac(p, q))}^n`, 0))}?`, q * q, (q - p) ** 2, near, why);
+}
+
+function smsRepeat(rng) {
+  let n = rng.int(1, 97);
+  if (n % 11 === 0) n += 1;
+  const near = [
+    [n, 100],
+    [n, 90],
+    [n, 999],
+    [n + 1, 99],
+  ];
+  const short = gcd(n, 99) > 1 ? ', shortened' : '';
+  const why = `It's a geometric series with the first term ${f(tall(n, 100))} and the factor ${f(tall(1, 100))}. So it's ${f(tall(n, 99))}${short}.`;
+  return partIs(`Which fraction is ${f(`0.${String(n).padStart(2, '0').repeat(3)}\\dots`)}?`, n, 99, near, why);
+}
+
+function smsMixed(rng) {
+  const a = rng.int(0, 9);
+  let b = rng.int(1, 8);
+  if (b >= a && a > 0 && b < 8) b += 1;
+  const near = [
+    [10 * a + b, 99],
+    [10 * a + b, 90],
+    [10 * a + b, 100],
+    [a + b, 9],
+  ];
+  const why = `It's ${f(tall(a, 10))} plus ${f(tall(b, 90))}, and the second part is a geometric series.`;
+  return partIs(`Which fraction is ${f(`0.${a}${String(b).repeat(4)}\\dots`)}?`, 9 * a + b, 90, near, why);
+}
+
+function smsName(rng) {
+  let n = rng.int(1, 99);
+  if (n % 10 === 0) n -= 1;
+  const near = [
+    [n - 1, 2],
+    [10 * n - 1, 3],
+    [n + 1, 2],
+    [10 * n + 1, 3],
+  ];
+  const why = `The nines are worth exactly ${f('0.01')}, so it's ${f(`${decimal(n - 1, 2)} + 0.01`)}.`;
+  return decimalIs(`What's a shorter name for ${f(`0.${String(n - 1).padStart(2, '0')}999\\dots`)}?`, n, 2, near, why);
+}
+
+function smsBase(rng) {
+  const b = rng.int(3, 9);
+  const d = rng.int(1, b - 1);
+  const near = [
+    [d, b],
+    [d, 9],
+    [d * (b * b + b + 1), 1000],
+    [d, b + 1],
+  ];
+  const parts = [1, 2, 3].map((k) => tall(d, b ** k)).join(' + ');
+  const ask = `In base ${b}, which fraction is ${f(`0.${String(d).repeat(3)}\\dots`)}? Answer in base ten.`;
+  return partIs(ask, d, b - 1, near, `It's ${f(`${parts} + \\dots = ${tall(d, b - 1)}`)}.`);
+}
+
+function smsBaseThree(rng) {
+  const [a, b, c] = [rng.int(0, 2), rng.int(0, 2), rng.int(1, 2)];
+  const n = 9 * a + 3 * b + c;
+  const near = [
+    [100 * a + 10 * b + c, 1000],
+    [n, 81],
+    [n, 9],
+    [a + b + c, 27],
+  ];
+  const parts = [a, b, c].map((d, i) => (d ? tall(d, 3 ** (i + 1)) : '')).filter(Boolean);
+  const ask = `In base three, a number is ${f(`0.${a}${b}${c}`)}. Which fraction is it? Answer in base ten.`;
+  return partIs(ask, n, 27, near, f(`${parts.join(' + ')} = ${frac(n, 27)}`));
+}
+
+function smsTable(rng) {
+  const [p, q] = [rng.int(2, 9), rng.int(2, 9)];
+  const near = [
+    [p * q, (p - 1) * (q - 1)],
+    [1, p * q],
+    [1, p * q - 1],
+    [1, p + q - 2],
+  ];
+  const ask = `A table has the number ${f(tall(1, `${p}^i ${DOT} ${q}^j`))} in row ${f('i')} and column ${f('j')}, with ${f('i, j \\ge 1')}. What do all of them add up to?`;
+  const why = `Each row is a geometric series, and so are the sums of the rows: ${f(`${frac(1, p - 1)} ${DOT} ${frac(1, q - 1)}`)}.`;
+  return partIs(ask, 1, (p - 1) * (q - 1), near, why);
+}
+
+function smsBlanket(rng) {
+  const [m, k] = [rng.pick([1, 2, 5, 10, 20, 50, 100]), rng.int(2, 6)];
+  const low = m * 2 ** k;
+  if (rng.int(0, 1) === 1) {
+    const near = [
+      [1, m],
+      [1, low],
+      [k, low],
+      [2 ** k, m * (2 ** k + 1)],
+    ];
+    const size = f(tall(1, m > 1 ? `${m} ${DOT} 2^k` : '2^k'));
+    const ask = `Fraction number ${f('k')} of a list gets an interval of the length ${size}. How long are the first ${k} together?`;
+    return partIs(ask, 2 ** k - 1, low, near, `The first ${k} fill all but the last piece: ${f(`${frac(1, m)} - ${frac(1, low)}`)}.`);
+  }
+  const near = [
+    [1, m * k],
+    [1, low / 2],
+    [1, 2 * m],
+    [1, low * 2],
+  ];
+  const ask = `You cover a list of fractions with intervals that have the length ${f(frac(1, m))} together. The first one gets half of that, and each next one half of the one before. How long is number ${k}?`;
+  return partIs(ask, 1, low, near, f(m > 1 ? `${frac(1, m)} : 2^${k}` : tall(1, `2^${k}`)));
+}
+
+function smsDust(rng) {
+  const n = rng.int(2, 6);
+  const [two, three] = [2 ** n, 3 ** n];
+  if (rng.int(0, 1) === 1) {
+    const near = [
+      [1, three],
+      [three - two, three],
+      [2, 3 * n],
+      [two / 2, three],
+    ];
+    const ask = `How much of ${f('[0, 1]')} is left after ${n} steps of taking out the middle thirds?`;
+    return partIs(ask, two, three, near, `${f(`2^${n}`)} pieces of the length ${f(tall(1, `3^${n}`))}.`);
+  }
+  const near = [
+    [1, three],
+    [two, three],
+    [1, 3],
+    [two / 2, three / 3],
+  ];
+  const ask = `You take out the middle thirds of ${f('[0, 1]')} again and again. How much goes away in step ${n}, all together?`;
+  return partIs(ask, two / 2, three, near, `There are ${f(`2^{${n - 1}}`)} pieces at that time, and each one loses ${f(tall(1, `3^${n}`))}.`);
+}
+
+function smsCantor(rng) {
+  const right = f(frac(...rng.pick(IN_DUST)));
+  const others = rng.shuffled(OUT_OF_DUST).slice(0, 3);
+  return {
+    prompt: 'Which of these numbers is in the Cantor set?',
+    right,
+    wrong: others.map((t) => f(frac(...t))),
+    why: 'You can write it in base three with the digits 0 and 2 only. The others fall into a middle third at one of the first steps.',
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -24229,6 +24797,48 @@ export const KINDS = Object.freeze({
   'lms-crowd': kind('limits-of-sequences', 'Picking and crowding', 'intermediate', lmsCrowd),
   'lms-middles': kind('limits-of-sequences', 'Picking and crowding', 'advanced', lmsMiddles),
   'lms-no-limit': kind('limits-of-sequences', 'Picking and crowding', 'intermediate', lmsNoLimit, false),
+  'sms-partial': kind('infinite-sums', 'Partial sums', 'entry', smsPartial),
+  'sms-from-partials': kind('infinite-sums', 'Partial sums', 'entry', smsFromPartials),
+  'sms-back': kind('infinite-sums', 'Partial sums', 'intermediate', smsBack),
+  'sms-geo': kind('infinite-sums', 'Partial sums', 'entry', smsGeo),
+  'sms-geo-later': kind('infinite-sums', 'Partial sums', 'intermediate', smsGeoLater),
+  'sms-tele': kind('infinite-sums', 'What cancels', 'entry', smsTele),
+  'sms-tele-gap': kind('infinite-sums', 'What cancels', 'advanced', smsTeleGap),
+  'sms-tele-limit': kind('infinite-sums', 'What cancels', 'entry', smsTeleLimit),
+  'sms-tele-partial': kind('infinite-sums', 'What cancels', 'intermediate', smsTelePartial),
+  'sms-fine': kind('infinite-sums', 'Which ones converge', 'intermediate', smsFine, false),
+  'sms-bad': kind('infinite-sums', 'Which ones converge', 'intermediate', smsBad, false),
+  'sms-border': kind('infinite-sums', 'Which ones converge', 'intermediate', smsBorder),
+  'sms-terms': kind('infinite-sums', 'Which ones converge', 'entry', smsTerms),
+  'sms-blocks': kind('infinite-sums', 'Which ones converge', 'intermediate', smsBlocks),
+  'sms-condense': kind('infinite-sums', 'Which ones converge', 'advanced', smsCondense),
+  'sms-ratio': kind('infinite-sums', 'Ratios and roots', 'intermediate', smsRatio),
+  'sms-factorial': kind('infinite-sums', 'Ratios and roots', 'intermediate', smsFactorial),
+  'sms-root': kind('infinite-sums', 'Ratios and roots', 'intermediate', smsRoot),
+  'sms-largest': kind('infinite-sums', 'Ratios and roots', 'intermediate', smsLargest),
+  'sms-jumpy': kind('infinite-sums', 'Ratios and roots', 'advanced', smsJumpy),
+  'sms-ceiling': kind('infinite-sums', 'Ratios and roots', 'intermediate', smsCeiling),
+  'sms-radius': kind('infinite-sums', 'Ratios and roots', 'intermediate', smsRadius),
+  'sms-alt-error': kind('infinite-sums', 'Changing signs', 'entry', smsAltError),
+  'sms-alt-odd': kind('infinite-sums', 'Changing signs', 'intermediate', smsAltOdd),
+  'sms-alt-terms': kind('infinite-sums', 'Changing signs', 'intermediate', smsAltTerms),
+  'sms-signs-only': kind('infinite-sums', 'Changing signs', 'intermediate', smsSignsOnly, false),
+  'sms-signs-free': kind('infinite-sums', 'Changing signs', 'intermediate', smsSignsFree, false),
+  'sms-piles': kind('infinite-sums', 'Changing signs', 'intermediate', smsPiles),
+  'sms-greedy': kind('infinite-sums', 'Order and products', 'intermediate', smsGreedy),
+  'sms-reorder': kind('infinite-sums', 'Order and products', 'advanced', smsReorder),
+  'sms-cauchy': kind('infinite-sums', 'Order and products', 'intermediate', smsCauchy),
+  'sms-product': kind('infinite-sums', 'Order and products', 'intermediate', smsProduct),
+  'sms-square-geo': kind('infinite-sums', 'Order and products', 'advanced', smsSquareGeo),
+  'sms-table': kind('infinite-sums', 'Order and products', 'intermediate', smsTable),
+  'sms-repeat': kind('infinite-sums', 'Digits and small sets', 'entry', smsRepeat),
+  'sms-mixed': kind('infinite-sums', 'Digits and small sets', 'intermediate', smsMixed),
+  'sms-name': kind('infinite-sums', 'Digits and small sets', 'entry', smsName),
+  'sms-base': kind('infinite-sums', 'Digits and small sets', 'intermediate', smsBase),
+  'sms-base-three': kind('infinite-sums', 'Digits and small sets', 'intermediate', smsBaseThree),
+  'sms-blanket': kind('infinite-sums', 'Digits and small sets', 'intermediate', smsBlanket),
+  'sms-dust': kind('infinite-sums', 'Digits and small sets', 'intermediate', smsDust),
+  'sms-cantor': kind('infinite-sums', 'Digits and small sets', 'advanced', smsCantor, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

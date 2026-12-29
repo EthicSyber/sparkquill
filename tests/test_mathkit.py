@@ -3329,6 +3329,155 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_sums(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about infinite sums, answered again by adding up many terms."""
+    from . import test_total_lessons as add
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    tex = re.findall(r"\$`(.+?)`\$", prompt)
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+    read = lambda t: Fraction(value(t)).limit_denominator(10 ** 6)  # noqa: E731
+    near = lambda x, most=400: Fraction(x).limit_denominator(most)  # noqa: E731
+    rule = lambda t: lambda n: value(t, {"n": Fraction(n)})  # noqa: E731
+    ok = true = None
+
+    def series(t: str) -> tuple:
+        start, body = re.fullmatch(r"\\sum_\{n=(\d)\}\^\{\\infty\} (.+)", t).groups()
+        return int(start), body
+
+    def geometric(t: str, most: int = 90) -> float:
+        start, body = series(t)
+        return sum(float(value(body, {"n": n})) for n in range(start, start + most))
+
+    if name == "partial":
+        true = near(sum(rule(tex[0].split("=")[1])(n) for n in range(1, v[-2] + 1)))
+    elif name == "from-partials":
+        true = round(float(value(tex[0].split("=")[1], {"N": 10 ** 7})))
+    elif name == "back":
+        s, k = tex[0].split("=")[1], int(tex[1].split("_")[1])
+        true = near(value(s, {"N": k}) - value(s, {"N": k - 1}))
+    elif name in ("geo", "geo-later"):
+        true = near(geometric(tex[0], 330), 100)
+    elif name == "square-geo":
+        true = near(geometric(tex[0], 500), 100)
+    elif name in ("tele", "tele-gap"):
+        start, body = series(tex[0])
+        c, g = (int(x) for x in re.fullmatch(r"\\frac\{(\d+)\}\{n\(n \+ (\d)\)\}", body).groups())
+        true = near(add.slow(lambda n: c / (n * (n + g)), start, 2000) + c / (2000 + (g + 1) / 2), 100)
+    elif name == "tele-limit":
+        first, last = (int(t.replace(r"\to", "=").split("=")[1]) for t in tex[1:3])
+        b = lambda n: last + Fraction(first - last, n)  # noqa: E731
+        up = tex[0] == "a_n = b_{n + 1} - b_n"
+        true = round(sum(b(n + 1) - b(n) if up else b(n) - b(n + 1) for n in range(1, 400)))
+    elif name == "tele-partial":
+        true = near(sum(rule(series(tex[0])[1])(n) for n in range(1, v[0] + 1)))
+    elif name in ("fine", "bad"):
+        ok = lambda t: add.settles(lambda n: add.term(t, n)) == (name == "fine")  # noqa: E731
+    elif name == "border":
+        top, low = re.fullmatch(r"\\frac\{(1|n|n\^\d)\}\{n\^\{?(\d?)p\}?\}", series(tex[0])[1]).groups()
+        up = {"1": 0, "n": 1}.get(top) if top in ("1", "n") else int(top[2:])
+        # just above it, 2^k a(2^k) shrinks, and just below it, it grows
+        ok = lambda t: all((1 + up - int(low or 1) * (float(value(t)) + d) < 0) == (d > 0) for d in (1e-6, -1e-6))  # noqa: E731
+    elif name == "terms":
+        true = near(float(value(series(tex[0])[1], {"n": 10 ** 7})), 9)
+    elif name == "blocks":
+        true = next(k for k in range(99) if 1 + Fraction(k, 2) >= v[-1])
+        assert all(sum(Fraction(1, n) for n in range(2 ** k // 2 + 1, 2 ** k + 1)) >= Fraction(1, 2) for k in range(1, 9))
+    elif name == "condense":
+        a = rule(tex[0].split("=")[1])
+        true, = {near(2 * a(2 ** (k + 1)) / a(2 ** k)) for k in range(1, 6)}
+    elif name == "ratio":
+        a = tex[0].split("= ")[1].replace("(-1)^n ", "")
+        true = near(math.exp(add.log_term(a, 10 ** 6 + 1) - add.log_term(a, 10 ** 6)), 9)
+    elif name == "factorial":
+        n = int(re.search(r"\{(\d+)\}\}$", tex[1])[1])
+        c = int(re.search(r"\{(\d+)\^n\}", tex[0])[1])
+        true = Fraction(c ** (n + 1), math.factorial(n + 1)) / Fraction(c ** n, math.factorial(n))
+    elif name == "root":
+        true = near(float(value(re.search(r"\\left\((.+)\\right\)", tex[0])[1], {"n": 10 ** 7})), 10)
+    elif name == "largest":
+        rows = [rule(t.split("=")[1]) for t in tex[:2]]
+        true = near(max(float(rows[n % 2](n)) ** (1 / n) for n in range(30, 34)), 20)
+    elif name == "jumpy":
+        a, b = (read(t) for t in tex[1:3])
+        true = near((float(a) ** 100 * float(b) ** 100) ** (1 / 200), 20)
+    elif name == "ceiling":
+        share = {"half": 2, "a third": 3, "a quarter": 4, "a fifth": 5}[re.search(r"at most (half|a \w+)", prompt)[1]]
+        true = near(sum(int(tex[0].split("=")[1]) / share ** k for k in range(80)), 9)
+    elif name == "radius":
+        body = series(tex[0])[1]
+        size = lambda x: add.ratio(lambda n: float(value(body, {"n": n, "x": x})))  # noqa: E731
+        ok = lambda t: size(float(value(t)) * 0.94) < 1 < size(float(value(t)) * 1.06)  # noqa: E731
+    elif name in ("alt-error", "alt-odd"):
+        row = [abs(read(t)) for t in re.split(" [+-] ", tex[0])[:4]]
+        n = int(re.search(r"first (\d+) terms", prompt)[1])
+        if name == "alt-odd":
+            a = lambda k: row[0] / (2 * k - 1)  # noqa: E731
+        else:
+            p = round(math.log2(row[1].denominator))
+            a = lambda k: Fraction(1, k ** p)  # noqa: E731
+        assert [a(k) for k in range(1, 5)] == row
+        true = a(n + 1)
+        rest = abs(sum((-1) ** k * float(a(k)) for k in range(n + 1, 4000)))
+        assert true / 3 < rest < true
+    elif name == "alt-terms":
+        a, most = series(tex[0])[1], read(tex[1])
+        true = next(n for n in range(0, 2000) if abs(value(a, {"n": n + 1})) <= float(most) + 1e-12)
+    elif name in ("signs-only", "signs-free"):
+        def ok(t):
+            falls = add.term(t, 10 ** 8) < 1e-3 and all(add.term(t, n + 1) < add.term(t, n) for n in range(5, 40))
+            return falls and add.settles(lambda n: add.term(t, n)) == (name == "signs-free")
+    elif name == "piles":
+        a, b = (int(x) for x in (v[-2:] if "What's" in prompt else [t.split("=")[1] for t in tex[:2]]))
+        true = a - b if "What's" in prompt else next(p for p in range(99) if 2 * p == a + b)
+    elif name == "greedy":
+        goal, now = (Fraction(x) for x in re.findall(r"\d+\.\d+|(?<=about )\d+|(?<=goes to )\d+", prompt))
+        up, down = (int(x) for x in re.search(r"used (\d+) positive and (\d+) negative", prompt).groups())
+        have = sum(Fraction(1, 2 * k - 1) for k in range(1, up + 1)) - sum(Fraction(1, 2 * k) for k in range(1, down + 1))
+        assert abs(have - now) <= Fraction(1, 200) + Fraction(1, 10 ** 9)
+        true = Fraction(1, 2 * up + 1) if now <= goal else Fraction(-1, 2 * down + 2)
+    elif name == "reorder":
+        p, m = (int(x) for x in re.search(r"take (\d+) positive and (\d+) negative", prompt).groups())
+        true = near(math.exp(add.shuffled(p, m)), 15)
+    elif name == "cauchy":
+        a, b = ([int(x) for x in re.findall(r"= (-?\d+)", t)] for t in tex[:2])
+        true = add.product(a, b)[2]
+    elif name == "product":
+        a, b = ([float(value(series(t)[1], {"n": n})) for n in range(80)] for t in tex[:2])
+        true = near(sum(add.product(a, b)), 64)
+    elif name == "table":
+        p, m = (int(x) for x in re.findall(r"(\d)\^[ij]", tex[0]))
+        true = near(sum(1 / (p ** i * m ** j) for i in range(1, 60) for j in range(1, 60)), 64)
+    elif name in ("repeat", "mixed", "name"):
+        digits = re.fullmatch(r"0\.(\d+)\\dots", tex[0])[1]
+        block = digits[:2] if name == "repeat" else digits[-1]
+        true = near(Fraction(digits + block * 40) / 10 ** len(digits + block * 40), 100)
+    elif name in ("base", "base-three"):
+        digits, base = re.match(r"0\.(\d+)", tex[0])[1], 3 if name == "base-three" else int(re.search(r"base (\d)", prompt)[1])
+        true = sum(Fraction(int(d), base ** k) for k, d in enumerate(digits if name == "base-three" else digits[0] * 80, 1))
+        true = near(true, 27)
+    elif name == "blanket":
+        k = v[-1]
+        if "together. The" in prompt:
+            true = read(tex[0]) / 2 ** k
+        else:
+            true = near(sum(value(tex[1], {"k": i}) for i in range(1, k + 1)), 10 ** 4)
+    elif name == "dust":
+        n = int(re.search(r"after (\d) steps|in step (\d)", prompt)[0].split()[1 if "after" in prompt else 2])
+        left = lambda n: sum(b - a for a, b in add.pieces(n))  # noqa: E731
+        true = left(n) if "is left" in prompt else left(n - 1) - left(n)
+    elif name == "cantor":
+        ok = lambda t: any(a <= read(t) <= b for a, b in add.pieces(9))  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: read(t) == true)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_limits(kind: str, q: dict, asked: dict | None) -> None:
     """A question about edges and limits of sequences, answered again by looking at very many terms."""
     from . import test_nearness_lessons as near
@@ -6011,6 +6160,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("lms-"):
             check_limits(kind, q, asked)
+            continue
+        if kind.startswith("sms-"):
+            check_sums(kind, q, asked)
             continue
         if kind.startswith("gal-"):
             check_degrees(kind, q, asked)

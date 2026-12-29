@@ -57,6 +57,7 @@ import * as ro from './roots.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
+import * as tt from './totals.js';
 import * as tri from './triangle.js';
 import * as vec from './vectors.js';
 import * as ra from './ratios.js';
@@ -3323,6 +3324,18 @@ const RUN = {
   fractionin: (a, b) => explained(nn.fractionIn(expression(a), expression(b))),
   babylon: (a, b, k) => explained(nn.babylon(expression(a), expression(b), smallInt(k))),
   ebounds: (n) => explained(nn.eBounds(smallInt(n))),
+  telescope: (e, k = ONE) => explained(tt.telescope(expression(e), smallInt(k))),
+  condense: (e) => explained(tt.condense(expression(e))),
+  restafter: (e, k) => explained(tt.restAfter(expression(e), smallInt(k))),
+  enoughterms: (e, h) => explained(tt.enoughTerms(expression(e), expression(h))),
+  rootratio: (e) => explained(tt.rootRatio(expression(e))),
+  greedy: (g, k) => explained(tt.greedy(expression(g), smallInt(k))),
+  reorder: (p, q) => explained(tt.reorder(smallInt(p), smallInt(q))),
+  seriesproduct: (a, b, k) => explained(tt.seriesProduct(expression(a), expression(b), smallInt(k))),
+  cantor: (x) => explained(tt.cantor(expression(x))),
+  dust: (k) => explained(tt.dust(smallInt(k))),
+  offthelist: (v) => explained(tt.offTheList(isList(v) ? v.map((x) => expression(x)) : [])),
+  blanket: (h, k) => explained(tt.blanket(expression(h), smallInt(k))),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),

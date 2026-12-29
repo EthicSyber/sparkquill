@@ -137,7 +137,7 @@ def test_the_real_academy_loads_cleanly():
     abstract = next(t for t in academy.tracks if t.id == "abstract-algebra")
     assert abstract.school == "Mathematics" and abstract.written == len(abstract.lessons) >= 80 and abstract.decks == ["symmetry-and-groups", "inside-a-group", "groups-at-work", "rings-and-polynomials", "fields-and-codes"]
     real = next(t for t in academy.tracks if t.id == "real-analysis")
-    assert real.school == "Mathematics" and real.written == len(real.lessons) >= 16 and real.decks == ["limits-of-sequences"]
+    assert real.school == "Mathematics" and real.written == len(real.lessons) >= 32 and real.decks == ["limits-of-sequences", "infinite-sums"]
     numerical = next(t for t in academy.tracks if t.id == "numerical-methods")
     assert numerical.school == "Mathematics" and numerical.written == len(numerical.lessons) >= 80 and numerical.decks == ["rounding-and-errors", "solving-step-by-step", "curves-through-points", "slopes-and-areas-from-numbers", "simulating-motion"]
     discrete = next(t for t in academy.tracks if t.id == "discrete-math")

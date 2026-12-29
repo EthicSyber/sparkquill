@@ -22,10 +22,10 @@ const [NONE, ONE] = [[ZERO], [UNIT]];
 const KIND = 'This works for fractions of polynomials, a polynomial times q^n, and signs such as (-1)^n.';
 const HINT = 'Some examples: n/(n + 1), (-1)^n/n, n/2^n.';
 
-const say = (q) => toText(treeOf(q instanceof Q ? num(q) : q));
+export const say = (q) => toText(treeOf(q instanceof Q ? num(q) : q));
 const oddOne = () => new MathDomainError(KIND, { hint: HINT });
 const isNone = (p) => p.length === 1 && p[0].n === 0n;
-const signOf = (q) => (q.n > 0n ? 1 : q.n < 0n ? -1 : 0);
+export const signOf = (q) => (q.n > 0n ? 1 : q.n < 0n ? -1 : 0);
 
 // --- a part of a sequence -----------------------------------------------------
 
@@ -49,7 +49,7 @@ const pick = (f, q) => f.find((t) => t.q.eq(q));
 const isOne = (q) => q.eq(UNIT);
 const largestFirst = (f) => [...f].sort((a, b) => b.q.cmp(a.q));
 
-function sum(a, b, size = 1) {
+export function sum(a, b, size = 1) {
   let out = [...a];
   for (const { q, top, low } of b) {
     const { top: t, low: u } = pick(out, q) ?? { top: NONE, low: ONE };
@@ -87,7 +87,7 @@ const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const isWhole = (q) => q.d === 1n;
 
 /** After how many places the signs and the waves in it are back. */
-function period(e, x) {
+export function period(e, x) {
   if (!letters(e).includes(x)) return 1;
   if (e.kind === '^' && isNum(e.args[0]) && e.args[0].q.n < 0n) {
     const ab = linear(e.args[1], x);
@@ -113,7 +113,7 @@ function period(e, x) {
 const constant = (q) => (q.n === 0n ? [] : [{ q: UNIT, top: [q], low: ONE }]);
 
 /** An expression as a list of parts, for the places that behave as `at` does. */
-function read(e, x, at) {
+export function read(e, x, at) {
   if (!letters(e).includes(x) || isWave(e)) {
     const v = subs(e, { [x]: num(at) });
     if (!isNum(v)) throw oddOne();
@@ -152,7 +152,7 @@ function readPower(base, k, x, at) {
 }
 
 /** What it is `k` places further. */
-function shift(f, k) {
+export function shift(f, k) {
   const moved = (p) => p.reduceRight((out, c) => plus(polyMul(out, [new Q(k), UNIT]), [c]), NONE);
   return f.map(({ q, top, low }) => {
     const size = q.pow(k);
@@ -188,7 +188,7 @@ function calmOf(p) {
 }
 
 /** The sign of a part far out, and a place from which on it is right. */
-function far(f) {
+export function far(f) {
   if (!f.length) return [1, 0];
   if (f.length === 1) {
     const [{ top, low }] = f;
@@ -244,7 +244,7 @@ const isSame = (f, g) =>
   });
 
 /** A sequence as parts: part `i` is for the places i + 1, i + 1 + m and so on. */
-class Parts {
+export class Parts {
   constructor(e) {
     const names = letters(e);
     if (names.length > 1) throw new MathDomainError('This needs a formula with one counting letter.', { hint: HINT });
@@ -310,7 +310,7 @@ class Parts {
   }
 }
 
-const line = (words, tree = null) => [words, tree];
+export const line = (words, tree = null) => [words, tree];
 
 // --- tools --------------------------------------------------------------------
 
@@ -396,13 +396,13 @@ function oneGoal(s) {
   return goals[0];
 }
 
-function errorOf(eps) {
+export function errorOf(eps) {
   if (!isNum(eps) || eps.q.n <= 0n) throw new MathDomainError('The error has to be a fraction above 0, such as 1/100.');
   return eps.q;
 }
 
 /** The first number from `low` on that is good, if everything after a good one is good. */
-function search(isGood, low) {
+export function search(isGood, low) {
   if (isGood(low)) return low;
   let step = 1;
   while (!isGood(low + step)) {
@@ -419,7 +419,7 @@ function search(isGood, low) {
 }
 
 /** A fraction, or about a decimal if the fraction is long. */
-const sizeOf = (q) => (q.d < 1_000_000_000n && q.abs().n < 1_000_000_000n ? say(q) : `about ${decimal(q.toNumber(), 6)}`);
+export const sizeOf = (q) => (q.d < 1_000_000_000n && q.abs().n < 1_000_000_000n ? say(q) : `about ${decimal(q.toNumber(), 6)}`);
 
 /** The first place from which on a sequence stays closer to its limit than an error. */
 export function fromWhere(e, error) {

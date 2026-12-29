@@ -99,6 +99,7 @@ TOPICS = (
     Topic("rings-and-polynomials", "Endless rings and polynomials", "Zero divisors, whole numbers with i, polynomials over a clock, irreducible ones, ideals and quotients.", "math"),
     Topic("fields-and-codes", "Endless fields and codes", "Finite fields, codes that repair errors, numbers made of roots, ruler and compass, and the groups of equations.", "math"),
     Topic("limits-of-sequences", "Endless limits of sequences", "Upper and lower edges, fractions between numbers, distances, finding the place for epsilon, limit rules, recursive sequences and cluster points.", "math"),
+    Topic("infinite-sums", "Endless infinite sums", "Partial sums, telescopes, which series converge, ratios and roots, changing signs, another order, products, digits that repeat and the Cantor set.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -16871,6 +16872,309 @@ def _lms_no_limit(rng: Rng) -> Made:
     return {"prompt": "Which of these is **not** a Cauchy sequence?", "right": _f(rng.pick(bad)), "wrong": [_f(w) for w in good], "why": "Cauchy sequences are the ones that converge. This one jumps between two numbers or passes every number."}
 
 
+MORE, SIGMA, AT_LEAST, OPEN, SHUT = "\\dots", "\\sum", "\\ge", "\\left(", "\\right)"
+BIG_N, POWER_P = "N", "p"
+NEXT_RATIO = "\\left|\\frac{a_{n + 1}}{a_n}\\right|"
+HARMONIC_SWING = "1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots"
+HALF_WORDS = {2: "half", 3: "a third of", 4: "a quarter of", 5: "a fifth of"}
+SUMS_FINE = ("\\frac{1}{n^2}", "\\frac{5}{n^3}", "\\frac{1}{n \\sqrt{n}}", "\\frac{n}{n^3 + 1}", "\\frac{1}{2^n}", "\\frac{n}{3^n}", "\\frac{4^n}{n!}")
+SUMS_BAD = ("\\frac{1}{n}", "\\frac{1}{\\sqrt{n}}", "\\frac{1}{n + 9}", "\\frac{n}{n^2 + 1}", "\\frac{n}{n + 1}", "\\frac{3^n}{n^5}", "\\frac{1}{50n}", "\\frac{2n + 1}{5n^2}")
+SIGNS_ONLY = ("\\frac{1}{n}", "\\frac{1}{\\sqrt{n}}", "\\frac{1}{n + 4}", "\\frac{n}{n^2 + 1}", "\\frac{1}{2n + 1}")
+SIGNS_FREE = ("\\frac{1}{n^2}", "\\frac{1}{3^n}", "\\frac{n}{2^n}", "\\frac{1}{n!}", "\\frac{1}{n^2 + 4}")
+SIGNS_VAIN = ("\\frac{n}{n + 1}", "\\frac{2n}{3n + 1}", "\\sqrt{n}", "\\frac{n^2}{n^2 + 1}")
+IN_DUST = ((1, 4), (3, 4), (1, 3), (2, 3), (2, 9), (7, 9), (1, 9), (8, 9), (3, 10), (1, 10), (9, 10), (1, 13))
+OUT_OF_DUST = ((1, 2), (2, 5), (3, 7), (4, 7), (1, 8), (1, 6), (1, 5), (4, 5), (7, 8), (3, 5), (5, 6))
+
+
+def _sums(term: str, start: int = 1) -> str:
+    return f"\\sum_{{n={start}}}^{{\\infty}} {term}"
+
+
+def _share(rng: Rng) -> tuple[int, int]:
+    """A fraction between 0 and 1, in lowest terms."""
+    q = rng.int(2, 9)
+    p = rng.int(1, q - 1)
+    d = math.gcd(p, q)
+    return p // d, q // d
+
+
+def _sms_partial(rng: Rng) -> Made:
+    q, c, n = rng.int(2, 5), rng.int(1, 6), rng.int(2, 3)
+    parts = [_tall(c, q ** k) for k in range(1, n + 1)]
+    top = c * sum(q ** (n - k) for k in range(1, n + 1))
+    return _part_is(f"{_f('a_n = ' + _tall(c, f'{q}^n'))}. What's the partial sum {_f(f's_{n}')}? The first term is {_f('a_1')}.", top, q ** n, [(c, q ** n), (top + c * q ** n, q ** n), (c, q - 1), (n * c, q ** n)], f"{_f(' + '.join(parts) + ' = ' + _frac(top, q ** n))}")
+
+
+def _sms_from_partials(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 9), rng.int(-9, 9), rng.int(1, 9)
+    return _num_is(f"The partial sums of a series are {_f('s_N = ' + _tall(_poly(a, b, letter='N'), f'N + {c}'))}. What's the sum of the series?", a, [0, a + b, a + 1, c], f"The sum is the limit of {_f('s_N')}. Far out, only {_f(f'{_poly(a, 0, letter=BIG_N)}')} and {_f('N')} count.")
+
+
+def _sms_back(rng: Rng) -> Made:
+    a, k = rng.int(1, 9), rng.int(2, 9)
+    return _part_is(f"The partial sums of a series are {_f('s_N = ' + _tall(_poly(a, 0, letter='N'), 'N + 1'))}. What's the term {_f(f'a_{k}')}?", a, k * (k + 1), [(a * k, k + 1), (a, k + 1), (a, k), (a, 1)],
+                    f"{_f(f'a_{k} = s_{k} - s_{k - 1} = {_tall(a * k, k + 1)} - {_tall(a * (k - 1), k)}')}")
+
+
+def _sms_geo(rng: Rng) -> Made:
+    p, q = _share(rng)
+    minus = rng.int(0, 1) == 1
+    low = q + p if minus else q - p
+    r = f"{'-' if minus else ''}{_frac(p, q)}"
+    one_and = f"1 {'+' if minus else '-'} {_frac(p, q)}"
+    return _part_is(f"What's {_f(_sums(f'{OPEN}{r}{SHUT}^n', 0))}? It starts at {_f('n = 0')}.", q, low, [(q, 2 * q - low), (p, low), (q + low, low), (q, p)], f"It's a geometric series: {_f(_tall(1, one_and) + ' = ' + _frac(q, low))}.")
+
+
+def _sms_geo_later(rng: Rng) -> Made:
+    (p, q), k = _share(rng), rng.int(1, 2)
+    return _part_is(f"What's {_f(_sums(f'{OPEN}{_frac(p, q)}{SHUT}^n', k))}? It starts at {_f(f'n = {k}')}.", p ** k, q ** (k - 1) * (q - p), [(q, q - p), (p ** k, q ** k), (p ** (k + 1), q ** k * (q - p)), (p, q)],
+                    f"The first term divided by {_f(f'1 - {_frac(p, q)}')}: {_f(f'{_frac(p ** k, q ** k)} : {_frac(q - p, q)}')}.")
+
+
+def _sms_tele(rng: Rng) -> Made:
+    c, m = rng.int(1, 9), rng.int(1, 9)
+    return _part_is(f"What's {_f(_sums(_tall(c, 'n(n + 1)'), m))}? It starts at {_f(f'n = {m}')}.", c, m, [(c, m + 1), (c, m * (m + 1)), (c, 1), (c + 1, m)], f"The term is {_f(_tall(c, 'n') + ' - ' + _tall(c, 'n + 1'))}. Everything cancels but the first number, {_f(_frac(c, m))}.")
+
+
+def _sms_tele_gap(rng: Rng) -> Made:
+    c, g = rng.int(1, 6), rng.int(2, 4)
+    low = math.factorial(g)
+    top = sum(low // k for k in range(1, g + 1))
+    later = _tall(1, f'n + {g}')
+    left = " + ".join(["1", *(_tall(1, k) for k in range(2, g + 1))])
+    return _part_is(f"What's {_f(_sums(_tall(c, f'n(n + {g})')))}?", c * top, g * low, [(c * top, low), (c, g), (c, 1), (c * top, g * low * 2)],
+                    f"The term is {_f(f'{_frac(c, g)}{OPEN}{_on(1)} - {later}{SHUT}')}. So the first {g} numbers stay: {_f(f'{_frac(c, g)}{OPEN}{left}{SHUT}')}.")
+
+
+def _sms_tele_limit(rng: Rng) -> Made:
+    first, last, k = rng.int(-9, 20), rng.int(-9, 9), rng.int(1, 3)
+    if k == 1:
+        return _num_is(f"{_f('a_n = b_n - b_{n + 1}')} with {_f(f'b_1 = {first}')} and {_f(f'b_n {TENDS} {last}')}. What's {_f(_sums('a_n'))}?", first - last, [first, last - first, first + last, last], f"The partial sums are {_f('b_1 - b_{N + 1}')}, so the sum is {_f(f'{first} - {_signed(last)}')}.")
+    return _num_is(f"{_f('a_n = b_{n + 1} - b_n')} with {_f(f'b_1 = {first}')} and {_f(f'b_n {TENDS} {last}')}. What's {_f(_sums('a_n'))}?", last - first, [first, first - last, first + last, last], f"The partial sums are {_f('b_{N + 1} - b_1')}, so the sum is {_f(f'{last} - {_signed(first)}')}.")
+
+
+def _sms_tele_partial(rng: Rng) -> Made:
+    n, c = rng.int(4, 60), rng.int(1, 5)
+    return _part_is(f"What do the first {n} terms of {_f(_sums(_tall(c, 'n(n + 1)')))} add up to?", c * n, n + 1, [(c * (n - 1), n), (c, n + 1), (c * (n + 1), n), (c, 1)], f"Everything in the middle cancels: {_f(f'{c} - {_tall(c, n + 1)}')}.")
+
+
+def _sms_fine(rng: Rng) -> Made:
+    return {"prompt": f"Which of these series, each from {_f('n = 1')} on, converges?", "right": _f(rng.pick(SUMS_FINE)), "wrong": [_f(t) for t in rng.shuffled(SUMS_BAD)[:3]],
+            "why": "The others behave like the harmonic series or are above it, or their terms don't go to 0."}
+
+
+def _sms_bad(rng: Rng) -> Made:
+    return {"prompt": f"Which of these series, each from {_f('n = 1')} on, diverges?", "right": _f(rng.pick(SUMS_BAD)), "wrong": [_f(t) for t in rng.shuffled(SUMS_FINE)[:3]],
+            "why": "The others stay below a series that converges, such as a geometric one or one with a power above 1."}
+
+
+def _sms_border(rng: Rng) -> Made:
+    a, k = rng.int(1, 5), rng.int(0, 4)
+    top = "1" if not k else "n" if k == 1 else f"n^{k}"
+    low = "n^p" if a == 1 else f"n^{{{a}p}}"
+    return _part_is(f"The series {_f(_sums(_tall(top, low)))} converges for all {_f('p')} above a certain number. Which one?", k + 1, a, [(1, a), (k, a), (1, 1), (k + 2, a)], f"It's like {_f(_tall(1, 'n^s'))} with {_f(f's = {_poly(a, -k, letter=POWER_P)}')}, and it needs {_f('s > 1')}.")
+
+
+def _sms_terms(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 9), rng.int(1, 9), rng.int(2, 9), rng.int(1, 9)
+    return _part_is(f"{_f(_sums(_over_n(a, b, c, d)))} diverges, because its terms don't go to 0. What number do they go to?", a, c, [(a + b, c + d), (b, d), (c, a), (0, 1)], f"Divide above and below by {_f('n')}. Only {_f(str(a))} and {_f(str(c))} stay.")
+
+
+def _sms_blocks(rng: Rng) -> Made:
+    s = rng.int(2, 30)
+    over = _tall('k', 2)
+    return _rest_is(f"In the harmonic series, the blocks up to {_f(_tall(1, 2))}, {_f(_tall(1, 4))}, {_f(_tall(1, 8))} and so on each add at least {_f(_tall(1, 2))} to the first term, 1. After how many blocks is the sum at least {s} for sure?", 2 * (s - 1), [2 * s, s - 1, s, 2 ** min(s, 9)], f"{_f(f'1 + {over} = {s}')} gives {_f(f'k = {2 * (s - 1)}')}.")
+
+
+def _sms_condense(rng: Rng) -> Made:
+    p, c = rng.int(2, 6), rng.int(1, 9)
+    before, after = f'2^{{{p}k}}', f'2^{{{p - 1}k}}' if p > 2 else '2^k'
+    new = f'2^k {DOT} {_tall(c, before)} = {_tall(c, after)}'
+    return _part_is(f"{_f('a_n = ' + _tall(c, f'n^{p}'))}. The condensed series {_f(SIGMA + ' 2^k a_{2^k}')} is geometric. What's its factor {_f('q')}?", 1, 2 ** (p - 1), [(1, 2 ** p), (1, 2), (c, 2 ** p), (2, 1), (1, p)], f"{_f(new)}, so each term is {_f(_frac(1, 2 ** (p - 1)))} times the one before.")
+
+
+def _sms_ratio(rng: Rng) -> Made:
+    p, q = _share(rng)
+    if rng.int(0, 1) == 1:
+        p, q = q, p
+    k, minus = rng.int(1, 9), rng.int(0, 1) == 1
+    power = "n" if k == 1 else f"n^{k}"
+    top = f"{'(-1)^n ' if minus else ''}{power}{f' {DOT} {p}^n' if p > 1 else ''}"
+    return _part_is(f"{_f('a_n = ' + (_tall(top, f'{q}^n') if q > 1 else top))}. What does {_f(NEXT_RATIO)} go to?", p, q, [(q, p), (p * k, q), (1, 1), (p + 1, q)], f"The powers of {_f('n')} go to 1 in the quotient{', and the sign has no part in it' if minus else ''}. What stays is {_f(_frac(p, q))}, so the series {'converges' if p < q else 'diverges'}.")
+
+
+def _sms_factorial(rng: Rng) -> Made:
+    c, n = rng.int(2, 30), rng.int(2, 40)
+    return _part_is(f"{_f('a_n = ' + _tall(f'{c}^n', 'n!'))}. What's {_f(_tall(f'a_{{{n + 1}}}', f'a_{{{n}}}'))}?", c, n + 1, [(c, n), (n + 1, c), (c, 1), (1, n + 1)], f"The quotient is {_f(_tall(c, 'n + 1'))}. It goes to 0, so the series converges.")
+
+
+def _sms_root(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 9), rng.int(1, 9), rng.int(1, 9), rng.int(1, 9)
+    c += c == a
+    return _part_is(f"{_f(f'a_n = {OPEN}{_over_n(a, b, c, d)}{SHUT}^n')}. What does the {_f('n')}-th root of {_f('a_n')} go to?", a, c, [(a + b, c + d), (c, a), (1, 1), (b, d)], f"The root is {_f(_over_n(a, b, c, d))}, and it goes to {_f(_frac(a, c))}. So the series {'converges' if a < c else 'diverges'}.")
+
+
+def _sms_largest(rng: Rng) -> Made:
+    (p, q), (r, s) = _share(rng), _share(rng)
+    if p * s == r * q:
+        r, s = 1, q + 1
+    big, small = ((p, q), (r, s)) if p * s > r * q else ((r, s), (p, q))
+    power = lambda a, b: f"{OPEN}{_frac(a, b)}{SHUT}^n"  # noqa: E731
+    return _part_is(f"{_f(f'a_n = {power(p, q)}')} at the odd places, and {_f(f'a_n = {power(r, s)}')} at the even ones. Which number decides the root test?", *big, [small, (p * r, q * s), (p * s + r * q, 2 * q * s), (1, 1)], "The roots come back to both numbers again and again. The largest one counts.")
+
+
+def _sms_jumpy(rng: Rng) -> Made:
+    a, b, c, d = rng.int(1, 5), rng.int(2, 6), rng.int(1, 4), rng.int(1, 4)
+    # the quotients a*c/(b*d) and a*d/(b*c) multiply to (a/b)^2
+    d += d == c
+    return _part_is(f"The quotients {_f(_tall('a_{n + 1}', 'a_n'))} jump between {_f(_frac(a * c, b * d))} and {_f(_frac(a * d, b * c))} all the time. What do the {_f('n')}-th roots of {_f('a_n')} go to?", a, b, [(a * c, b * d), (a * d, b * c), (a * a, b * b), (1, 1)],
+                    f"Two steps multiply by {_f(_frac(a * a, b * b))}. So one step is like {_f(_frac(a, b))}.")
+
+
+def _sms_ceiling(rng: Rng) -> Made:
+    c, k = rng.int(1, 12), rng.int(2, 5)
+    return _part_is(f"{_f(f'a_7 = {c}')}, and from there on, each term is above 0 and at most {HALF_WORDS[k]} the one before. What's the most that {_f('a_7 + a_8 + a_9 + ' + MORE)} can be?", c * k, k - 1, [(c, k - 1), (c * k, 1), (c * (k + 1), k), (c * k, k + 1)], f"The ceiling is a geometric series: {_f(f'{c} : {OPEN}1 - {_tall(1, k)}{SHUT}')}.")
+
+
+def _sms_radius(rng: Rng) -> Made:
+    p, q = _share(rng)
+    if rng.int(0, 1) == 1:
+        p, q = q, p
+    k = rng.int(1, 5)
+    base = f"{OPEN}{_frac(p, q)}x{SHUT}^n" if q > 1 else f"({p}x)^n"
+    return _part_is(f"The series {_f(_sums(f'n^{k} {DOT} {base}' if k > 1 else f'n {DOT} {base}'))} converges for each {_f('x > 0')} below a certain number. Which one?", q, p, [(p, q), (1, 1), (q * k, p), (q + 1, p)], f"The quotients go to {_f(f'{_frac(p, q)}x')}, and that has to be below 1.")
+
+
+def _sms_alt_error(rng: Rng) -> Made:
+    n, p = rng.int(3, 12), rng.int(1, 3)
+    at = lambda k: str(k ** p)  # noqa: E731
+    row = f"1 - {_tall(1, at(2))} + {_tall(1, at(3))} - {_tall(1, at(4))} + {MORE}"
+    return _part_is(f"You add the first {n} terms of {_f(row)}. What's the best simple bound for the size of the error?", 1, (n + 1) ** p, [(1, n ** p), (1, (n + 2) ** p), (1, n), (1, 2 * n)], f"It's at most the first term that you leave out, and that's term {n + 1}.")
+
+
+def _sms_alt_odd(rng: Rng) -> Made:
+    n, c = rng.int(4, 60), rng.pick((1, 4))
+    row = f"1 - {_tall(1, 3)} + {_tall(1, 5)} - {_tall(1, 7)} + {MORE}" if c == 1 else f"4 - {_tall(4, 3)} + {_tall(4, 5)} - {_tall(4, 7)} + {MORE}"
+    return _part_is(f"You add the first {n} terms of {_f(row)}. How large can the error be at most, without its sign?", c, 2 * n + 1, [(c, 2 * n - 1), (c, n + 1), (c, 2 * n), (c, n)], f"Term number {_f('n')} has {_f('2n - 1')} below the line. The first one that you leave out is number {n + 1}.")
+
+
+def _sms_alt_terms(rng: Rng) -> Made:
+    k = rng.pick((10, 20, 25, 50, 100, 200, 250, 500, 1000))
+    p = rng.int(1, 3)
+    n = next(m for m in range(1, 1001) if (m + 1) ** p >= k)
+    power = "n" if p == 1 else f"n^{p}"
+    return _rest_is(f"How many terms of {_f(_sums(_tall('(-1)^n', power)))} do you need, so that the first term that you leave out has at most the size {_f(_tall(1, k))}?", n, [n + 1, n - 1, k, 2 * n], f"{_f(f'(N + 1)^{p} {AT_LEAST} {k}' if p > 1 else f'N + 1 {AT_LEAST} {k}')} is true from {_f(f'N = {n}')} on.")
+
+
+def _sms_signs_only(rng: Rng) -> Made:
+    return {"prompt": f"All terms get the sign {_f('(-1)^n')}. Which series converges only because of its signs?", "right": _f(rng.pick(SIGNS_ONLY)), "wrong": [_f(t) for t in (*rng.shuffled(SIGNS_FREE)[:2], rng.pick(SIGNS_VAIN))],
+            "why": "Its terms fall to 0, but without the signs it behaves like the harmonic series or is above it."}
+
+
+def _sms_signs_free(rng: Rng) -> Made:
+    return {"prompt": f"All terms get the sign {_f('(-1)^n')}. Which series converges absolutely?", "right": _f(rng.pick(SIGNS_FREE)), "wrong": [_f(t) for t in (*rng.shuffled(SIGNS_ONLY)[:2], rng.pick(SIGNS_VAIN))],
+            "why": "It converges without the signs, too. The others don't."}
+
+
+def _sms_piles(rng: Rng) -> Made:
+    p, m = rng.int(1, 20), rng.int(1, 20)
+    if rng.int(0, 1) == 1:
+        return _num_is(f"The positive terms of a series add up to {p}, and the negative ones to {_f(str(-m))}. What's {_f(SIGMA + ' |a_n|')}?", p + m, [p - m, p, m, m - p], f"Without the signs, both piles count as positive: {_f(f'{p} + {m}')}.")
+    return _num_is(f"{_f(f'{SIGMA} a_n = {p - m}')} and {_f(f'{SIGMA} |a_n| = {p + m}')}. What do the positive terms add up to?", p, [m, p + m, p - m, 2 * p], f"With {_f('P')} for the positive ones and {_f('M')} for the sizes of the others, {_f(f'P - M = {p - m}')} and {_f(f'P + M = {p + m}')}. Add both: {_f(f'2P = {2 * p}')}.")
+
+
+def _sms_greedy(rng: Rng) -> Made:
+    a = rng.int(2, 20)
+    b, off = rng.int(1, min(12, 2 * a)), _nonzero(rng, -9, 9)
+    total = sum(1 / (2 * k - 1) for k in range(1, a + 1)) - sum(1 / (2 * k) for k in range(1, b + 1))
+    now = math.floor(100 * total + 0.5)
+    down = off > 0
+    right = (-1, 2 * b + 2) if down else (1, 2 * a + 1)
+    return _part_is(f"You sort the terms of {_f(HARMONIC_SWING)} so that the sum goes to {_decimal(now - off, 2)}. You have used {a} positive and {b} negative terms, and the sum is about {_decimal(now, 2)}. What's the next term?", *right, [(-1, 2 * b) if down else (1, 2 * a - 1), (1, 2 * a + 1) if down else (-1, 2 * b + 2), (-right[0], right[1]), (right[0], right[1] + 2)],
+                    f"The sum is {'above' if down else 'below'} the goal, so take the next {'negative' if down else 'positive'} term. The {'negative' if down else 'positive'} ones are {_f(('-' + _tall(1, 2) + ', -' + _tall(1, 4) + ', -' + _tall(1, 6)) if down else ('1, ' + _tall(1, 3) + ', ' + _tall(1, 5)))} and so on.")
+
+
+def _sms_reorder(rng: Rng) -> Made:
+    r, s = rng.pick(((2, 1), (1, 2), (3, 1), (1, 3), (3, 2), (2, 3), (4, 1), (1, 4), (4, 3), (3, 4), (5, 1), (5, 2), (5, 3), (5, 4)))
+    ln = "\\ln"
+    return _part_is(f"In {_f(HARMONIC_SWING)}, you take {r * r} positive and {s * s} negative term{'s' if s > 1 else ''} in turn. The sum is {_f(f'{ln}(2) + {_tall(1, 2)}{ln}{OPEN}{_tall(r * r, s * s)}{SHUT}')}, and that's {_f(ln + '(z)')} for which number {_f('z')}?", 2 * r, s, [(2 * r * r, s * s), (r, s), (2, 1), (2 * s, r)],
+                    f"Half of {_f(f'{ln}(z^2)')} is {_f(ln + '(z)')}. So it's {_f(f'{ln}(2) + {ln}{OPEN}{_tall(r, s)}{SHUT}')}, and the numbers get multiplied.")
+
+
+def _sms_cauchy(rng: Rng) -> Made:
+    a, b = [rng.int(-5, 6) for _ in range(3)], [rng.int(-5, 6) for _ in range(3)]
+    c = a[0] * b[2] + a[1] * b[1] + a[2] * b[0]
+    row = lambda x, vs: _f(f"{x}_0 = {vs[0]}, {x}_1 = {vs[1]}, {x}_2 = {vs[2]}")  # noqa: E731
+    return _num_is(f"{row('a', a)} and {row('b', b)}. What's {_f('c_2')} in the Cauchy product?", c, [a[2] * b[2], sum(a) * sum(b), a[1] * b[1], a[0] * b[2] + a[2] * b[0]], f"{_f(f'a_0b_2 + a_1b_1 + a_2b_0 = {_signed(a[0] * b[2])} + {_signed(a[1] * b[1])} + {_signed(a[2] * b[0])}')}")
+
+
+def _sms_product(rng: Rng) -> Made:
+    p, q = rng.int(2, 9), rng.int(2, 9)
+    return _part_is(f"What's the sum of the Cauchy product of {_f(_sums(_tall(1, f'{p}^n'), 0))} and {_f(_sums(_tall(1, f'{q}^n'), 0))}?", p * q, (p - 1) * (q - 1), [(p * q, p * q - 1), (1, (p - 1) * (q - 1)), (p + q, p + q - 1), (p, p - 1)], f"Both converge absolutely, so it's the product of the sums: {_f(f'{_frac(p, p - 1)} {DOT} {_frac(q, q - 1)}')}.")
+
+
+def _sms_square_geo(rng: Rng) -> Made:
+    p, q = _share(rng)
+    return _part_is(f"What's {_f(_sums(f'(n + 1){OPEN}{_frac(p, q)}{SHUT}^n', 0))}?", q * q, (q - p) ** 2, [(q, q - p), (p * q, (q - p) ** 2), (2 * q, q - p), (q * q, q * q - p * p)], f"It's the geometric series times itself: {_f(f'{OPEN}{_frac(q, q - p)}{SHUT}^2')}.")
+
+
+def _sms_repeat(rng: Rng) -> Made:
+    n = rng.int(1, 97)
+    n += n % 11 == 0
+    two = f"{n:02}"
+    return _part_is(f"Which fraction is {_f(f'0.{two * 3}{MORE}')}?", n, 99, [(n, 100), (n, 90), (n, 999), (n + 1, 99)], f"It's a geometric series with the first term {_f(_tall(n, 100))} and the factor {_f(_tall(1, 100))}. So it's {_f(_tall(n, 99))}{', shortened' if math.gcd(n, 99) > 1 else ''}.")
+
+
+def _sms_mixed(rng: Rng) -> Made:
+    a, b = rng.int(0, 9), rng.int(1, 8)
+    b += b >= a and a > 0 and b < 8
+    return _part_is(f"Which fraction is {_f(f'0.{a}{str(b) * 4}{MORE}')}?", 9 * a + b, 90, [(10 * a + b, 99), (10 * a + b, 90), (10 * a + b, 100), (a + b, 9)], f"It's {_f(_tall(a, 10))} plus {_f(_tall(b, 90))}, and the second part is a geometric series.")
+
+
+def _sms_name(rng: Rng) -> Made:
+    n = rng.int(1, 99)
+    n -= n % 10 == 0
+    low = f"{n - 1:02}"
+    return _decimal_is(f"What's a shorter name for {_f(f'0.{low}999{MORE}')}?", n, 2, [(n - 1, 2), (10 * n - 1, 3), (n + 1, 2), (10 * n + 1, 3)], f"The nines are worth exactly {_f('0.01')}, so it's {_f(f'{_decimal(n - 1, 2)} + 0.01')}.")
+
+
+def _sms_base(rng: Rng) -> Made:
+    b = rng.int(3, 9)
+    d = rng.int(1, b - 1)
+    return _part_is(f"In base {b}, which fraction is {_f(f'0.{str(d) * 3}{MORE}')}? Answer in base ten.", d, b - 1, [(d, b), (d, 9), (d * (b * b + b + 1), 1000), (d, b + 1)], f"It's {_f(f'{_tall(d, b)} + {_tall(d, b * b)} + {_tall(d, b ** 3)} + {MORE} = {_tall(d, b - 1)}')}.")
+
+
+def _sms_base_three(rng: Rng) -> Made:
+    a, b, c = rng.int(0, 2), rng.int(0, 2), rng.int(1, 2)
+    n = 9 * a + 3 * b + c
+    parts = [_tall(d, 3 ** k) for k, d in enumerate((a, b, c), 1) if d]
+    return _part_is(f"In base three, a number is {_f(f'0.{a}{b}{c}')}. Which fraction is it? Answer in base ten.", n, 27, [(100 * a + 10 * b + c, 1000), (n, 81), (n, 9), (a + b + c, 27)], f"{_f(' + '.join(parts) + ' = ' + _frac(n, 27))}")
+
+
+def _sms_table(rng: Rng) -> Made:
+    p, q = rng.int(2, 9), rng.int(2, 9)
+    return _part_is(f"A table has the number {_f(_tall(1, f'{p}^i {DOT} {q}^j'))} in row {_f('i')} and column {_f('j')}, with {_f(f'i, j {AT_LEAST} 1')}. What do all of them add up to?", 1, (p - 1) * (q - 1), [(p * q, (p - 1) * (q - 1)), (1, p * q), (1, p * q - 1), (1, p + q - 2)], f"Each row is a geometric series, and so are the sums of the rows: {_f(f'{_frac(1, p - 1)} {DOT} {_frac(1, q - 1)}')}.")
+
+
+def _sms_blanket(rng: Rng) -> Made:
+    m, k = rng.pick((1, 2, 5, 10, 20, 50, 100)), rng.int(2, 6)
+    if rng.int(0, 1) == 1:
+        return _part_is(f"Fraction number {_f('k')} of a list gets an interval of the length {_f(_tall(1, f'{m} {DOT} 2^k' if m > 1 else '2^k'))}. How long are the first {k} together?", 2 ** k - 1, m * 2 ** k, [(1, m), (1, m * 2 ** k), (k, m * 2 ** k), (2 ** k, m * (2 ** k + 1))], f"The first {k} fill all but the last piece: {_f(f'{_frac(1, m)} - {_frac(1, m * 2 ** k)}')}.")
+    return _part_is(f"You cover a list of fractions with intervals that have the length {_f(_frac(1, m))} together. The first one gets half of that, and each next one half of the one before. How long is number {k}?", 1, m * 2 ** k, [(1, m * k), (1, m * 2 ** (k - 1)), (1, 2 * m), (1, m * 2 ** (k + 1))], f"{_f(f'{_frac(1, m)} : 2^{k}' if m > 1 else _tall(1, f'2^{k}'))}")
+
+
+def _sms_dust(rng: Rng) -> Made:
+    n = rng.int(2, 6)
+    if rng.int(0, 1) == 1:
+        return _part_is(f"How much of {_f('[0, 1]')} is left after {n} steps of taking out the middle thirds?", 2 ** n, 3 ** n, [(1, 3 ** n), (3 ** n - 2 ** n, 3 ** n), (2, 3 * n), (2 ** (n - 1), 3 ** n)], f"{_f(f'2^{n}')} pieces of the length {_f(_tall(1, f'3^{n}'))}.")
+    return _part_is(f"You take out the middle thirds of {_f('[0, 1]')} again and again. How much goes away in step {n}, all together?", 2 ** (n - 1), 3 ** n, [(1, 3 ** n), (2 ** n, 3 ** n), (1, 3), (2 ** (n - 1), 3 ** (n - 1))], f"There are {_f(f'2^{{{n - 1}}}')} pieces at that time, and each one loses {_f(_tall(1, f'3^{n}'))}.")
+
+
+def _sms_cantor(rng: Rng) -> Made:
+    return {"prompt": "Which of these numbers is in the Cantor set?", "right": _f(_frac(*rng.pick(IN_DUST))), "wrong": [_f(_frac(*t)) for t in rng.shuffled(OUT_OF_DUST)[:3]],
+            "why": "You can write it in base three with the digits 0 and 2 only. The others fall into a middle third at one of the first steps."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -18760,6 +19064,48 @@ KINDS: dict[str, Kind] = {
     "lms-crowd": Kind("limits-of-sequences", "Picking and crowding", "intermediate", _lms_crowd),
     "lms-middles": Kind("limits-of-sequences", "Picking and crowding", "advanced", _lms_middles),
     "lms-no-limit": Kind("limits-of-sequences", "Picking and crowding", "intermediate", _lms_no_limit, typed=False),
+    "sms-partial": Kind("infinite-sums", "Partial sums", "entry", _sms_partial),
+    "sms-from-partials": Kind("infinite-sums", "Partial sums", "entry", _sms_from_partials),
+    "sms-back": Kind("infinite-sums", "Partial sums", "intermediate", _sms_back),
+    "sms-geo": Kind("infinite-sums", "Partial sums", "entry", _sms_geo),
+    "sms-geo-later": Kind("infinite-sums", "Partial sums", "intermediate", _sms_geo_later),
+    "sms-tele": Kind("infinite-sums", "What cancels", "entry", _sms_tele),
+    "sms-tele-gap": Kind("infinite-sums", "What cancels", "advanced", _sms_tele_gap),
+    "sms-tele-limit": Kind("infinite-sums", "What cancels", "entry", _sms_tele_limit),
+    "sms-tele-partial": Kind("infinite-sums", "What cancels", "intermediate", _sms_tele_partial),
+    "sms-fine": Kind("infinite-sums", "Which ones converge", "intermediate", _sms_fine, typed=False),
+    "sms-bad": Kind("infinite-sums", "Which ones converge", "intermediate", _sms_bad, typed=False),
+    "sms-border": Kind("infinite-sums", "Which ones converge", "intermediate", _sms_border),
+    "sms-terms": Kind("infinite-sums", "Which ones converge", "entry", _sms_terms),
+    "sms-blocks": Kind("infinite-sums", "Which ones converge", "intermediate", _sms_blocks),
+    "sms-condense": Kind("infinite-sums", "Which ones converge", "advanced", _sms_condense),
+    "sms-ratio": Kind("infinite-sums", "Ratios and roots", "intermediate", _sms_ratio),
+    "sms-factorial": Kind("infinite-sums", "Ratios and roots", "intermediate", _sms_factorial),
+    "sms-root": Kind("infinite-sums", "Ratios and roots", "intermediate", _sms_root),
+    "sms-largest": Kind("infinite-sums", "Ratios and roots", "intermediate", _sms_largest),
+    "sms-jumpy": Kind("infinite-sums", "Ratios and roots", "advanced", _sms_jumpy),
+    "sms-ceiling": Kind("infinite-sums", "Ratios and roots", "intermediate", _sms_ceiling),
+    "sms-radius": Kind("infinite-sums", "Ratios and roots", "intermediate", _sms_radius),
+    "sms-alt-error": Kind("infinite-sums", "Changing signs", "entry", _sms_alt_error),
+    "sms-alt-odd": Kind("infinite-sums", "Changing signs", "intermediate", _sms_alt_odd),
+    "sms-alt-terms": Kind("infinite-sums", "Changing signs", "intermediate", _sms_alt_terms),
+    "sms-signs-only": Kind("infinite-sums", "Changing signs", "intermediate", _sms_signs_only, typed=False),
+    "sms-signs-free": Kind("infinite-sums", "Changing signs", "intermediate", _sms_signs_free, typed=False),
+    "sms-piles": Kind("infinite-sums", "Changing signs", "intermediate", _sms_piles),
+    "sms-greedy": Kind("infinite-sums", "Order and products", "intermediate", _sms_greedy),
+    "sms-reorder": Kind("infinite-sums", "Order and products", "advanced", _sms_reorder),
+    "sms-cauchy": Kind("infinite-sums", "Order and products", "intermediate", _sms_cauchy),
+    "sms-product": Kind("infinite-sums", "Order and products", "intermediate", _sms_product),
+    "sms-square-geo": Kind("infinite-sums", "Order and products", "advanced", _sms_square_geo),
+    "sms-table": Kind("infinite-sums", "Order and products", "intermediate", _sms_table),
+    "sms-repeat": Kind("infinite-sums", "Digits and small sets", "entry", _sms_repeat),
+    "sms-mixed": Kind("infinite-sums", "Digits and small sets", "intermediate", _sms_mixed),
+    "sms-name": Kind("infinite-sums", "Digits and small sets", "entry", _sms_name),
+    "sms-base": Kind("infinite-sums", "Digits and small sets", "intermediate", _sms_base),
+    "sms-base-three": Kind("infinite-sums", "Digits and small sets", "intermediate", _sms_base_three),
+    "sms-blanket": Kind("infinite-sums", "Digits and small sets", "intermediate", _sms_blanket),
+    "sms-dust": Kind("infinite-sums", "Digits and small sets", "intermediate", _sms_dust),
+    "sms-cantor": Kind("infinite-sums", "Digits and small sets", "advanced", _sms_cantor, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

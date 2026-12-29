@@ -1484,6 +1484,15 @@ fromwhere((n^2 + 1)/(2n^2 - n), 1/50) | fromwhere(1/2^n, 10^(-6)) | fromwhere((-
 cauchyfrom(1/2^n, 1/1000) | clusters((-1)^n*n/(n + 1)) | clusters(cos(n*pi/3)) | clusters(1/n) | clusters(n*(1 + (-1)^n)) | clusters(sin(n*pi/2) + 1/n) | clusters(cos(n*pi/4)) | clusters(cos(n)) | clusters(2^n) | clusters((-1/2)^n) | clusters((-2)^n) | fractionin(sqrt(2), 3/2)
 fractionin(3.14, pi) | fractionin(1/3, 1/2) | fractionin(-1/3, 1/2) | fractionin(-1/2, -1/3) | fractionin(1/2, 1/2) | fractionin(355/113, pi) | fractionin(sqrt(2), 1.4142) | babylon(2, 1, 4) | babylon(9, 3, 2) | babylon(10, 3, 3) | babylon(2, 1, 9) | babylon(-2, 1, 3)
 ebounds(1) | ebounds(100) | ebounds(1000) | ebounds(5000)
+telescope(1/(n(n + 1))) | telescope(1/(n(n + 2))) | telescope(2/(n(n + 1)(n + 2))) | telescope((2n + 1)/(n^2*(n + 1)^2)) | telescope(1/(4n^2 - 1)) | telescope(1/(n^2 - 1), 2) | telescope(1/(n^2 - 1)) | telescope(1/n^2) | telescope(1/n) | telescope(n/(n + 1)) | telescope(1/(n^2 + 1)) | telescope(1/2^n)
+telescope(1/(k(k + 3)), 2) | condense(1/n^2) | condense(1/n) | condense(1/sqrt(n)) | condense(1/(n*ln(n))) | condense(1/(n*ln(n)^2)) | condense(1/n^(3/2)) | condense(n) | condense(1/(n^2 + 1)) | condense((-1)^n/n) | restafter(1/n^2, 100) | restafter(1/n^3, 10)
+restafter(1/3^n, 4) | restafter((-1)^n/n, 10) | restafter((-1)^(n + 1)/n^2, 5) | restafter((-1/2)^n, 5) | restafter(1/n, 10) | restafter(1/(n + 2)^4, 1000) | restafter(5/2^n, 1) | restafter(1/(n^2 + 1), 10) | restafter((-1)^n*n/(n^2 + 9), 8) | restafter((-1)^n, 8) | restafter(-1/n^2, 7) | enoughterms((-1)^n/n, 1/100)
+enoughterms(1/n^2, 1/1000) | enoughterms(1/2^n, 1/10^6) | enoughterms(1/n^4, 1/10^6) | enoughterms((-1)^n/n^2, 1/10^4) | enoughterms((-1/3)^n, 1/500) | enoughterms(1/n^2, 0) | rootratio((3 + (-1)^n)/4^n) | rootratio(1/2^n) | rootratio(n^5/3^n) | rootratio(1/n^2) | rootratio((1 + (-1)^n)/2^(n + 1) + (1 - (-1)^n)/(2*3^n)) | rootratio((1 + (-1)^n)/2^n)
+rootratio(3^n/n^3) | rootratio((2 + (-1)^n)*(1/2)^n) | greedy(2, 20) | greedy(0, 12) | greedy(pi/3, 100) | greedy(-1, 40) | greedy(4, 10) | greedy(1/2, 1) | reorder(2, 1) | reorder(1, 1) | reorder(1, 2) | reorder(1, 4)
+reorder(3, 2) | reorder(9, 8) | reorder(0, 1) | seriesproduct(1/2^n, 1/3^n, 5) | seriesproduct(1, 1, 4) | seriesproduct((-1)^n/sqrt(n + 1), (-1)^n/sqrt(n + 1), 6) | seriesproduct(1/n!, 1/n!, 6) | seriesproduct(2^n, k, 6) | seriesproduct(1/n, 1/n, 3) | seriesproduct((-1)^n/(n + 1), (-1)^n/(n + 1), 25) | cantor(1/4) | cantor(1/3)
+cantor(1/2) | cantor(0) | cantor(1) | cantor(2/9) | cantor(3/10) | cantor(1/13) | cantor(7/27) | cantor(4/27) | cantor(5/4) | cantor(1/99991) | dust(0) | dust(5)
+dust(40) | dust(61) | offthelist([0.31, 1/3, 0.777]) | offthelist([0, 0.5, 0.05, 0.005]) | offthelist([1]) | offthelist(3) | blanket(1/10, 8) | blanket(1/100, 1) | blanket(2, 3) | blanket(1/1000, 40) | condense(sqrt(3 - n)) | seriesproduct(sqrt(n - 1), 1, 3)
+telescope(1/((n + 5)(n + 1)) - 1/((n + 1/2)(n + 3/2)))
 """
 
 #: (typed, right, form, tolerance)

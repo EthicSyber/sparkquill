@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.93.0] - 2026-12-29
+
+### Added
+
+- **Real analysis, unit 2: infinite sums.** 16 lessons, RA16 to RA31: add forever, almost all cancels, small isn't enough, compare with a friend, only the doubles count, each one a share, the largest limit, back and forth, without the signs, any number you like, multiply two sums, digits without end, add in any direction, a blanket for all fractions, not on any list, and dust. Every theorem comes with its proof.
+- **Infinite sums**, a deck of 63 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless infinite sums**: 42 kinds of questions with new numbers on every run, on the site and with `sparkquill generate infinite-sums`.
+- **12 math tools for sums and small sets**: `telescope` finds what cancels, `condense` keeps only the terms at 1, 2, 4, 8 and so on, `restafter` and `enoughterms` say how much a sum can still change, `rootratio` finds the limits for both tests, `greedy` and `reorder` put the same terms into another order, `seriesproduct` multiplies two series, `cantor` and `dust` take out the middle thirds, `offthelist` finds a number that isn't on your list, and `blanket` covers the fractions with short intervals.
+
 ## [2.92.0] - 2026-12-29
 
 ### Added
@@ -3332,7 +3341,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.92.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.93.0...HEAD
+[2.93.0]: https://github.com/EthicSyber/sparkquill/compare/v2.92.0...v2.93.0
 [2.92.0]: https://github.com/EthicSyber/sparkquill/compare/v2.91.3...v2.92.0
 [2.91.3]: https://github.com/EthicSyber/sparkquill/compare/v2.91.2...v2.91.3
 [2.91.2]: https://github.com/EthicSyber/sparkquill/compare/v2.91.1...v2.91.2

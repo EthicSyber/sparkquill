@@ -63,6 +63,7 @@ from . import stretches as st
 from . import surfaces as sf
 from . import symmetry as gr
 from . import systems as sy
+from . import totals as tt
 from . import triangle as tri
 from . import trig as tr
 from . import vectors as vec
@@ -3950,6 +3951,18 @@ TOOLS = (
     _t(16, "fractionin(a, b)", "A fraction between two numbers, however close they are.", "fractionin(sqrt(2), 3/2)", lambda a, b: Answer(*nn.fraction_in(_expr(a), _expr(b))), 2),
     _t(16, "babylon(number, start, times)", "A square root by taking the middle again and again, with exact fractions.", "babylon(2, 1, 4)", lambda a, b, k: Answer(*nn.babylon(_expr(a), _expr(b), _int(k))), 3),
     _t(16, "ebounds(n)", "Two numbers with e between them.", "ebounds(100)", lambda n: Answer(*nn.e_bounds(_int(n))), 1),
+    _t(16, "telescope(term, start)", "A sum in which almost everything cancels. It starts at 1 if you don't say where.", "telescope(1/(n(n + 1)))", lambda e, k=ONE: Answer(*tt.telescope(_expr(e), _int(k))), 1, 2),
+    _t(16, "condense(term)", "Only the terms at 1, 2, 4, 8 and so on, each as often as its block is long.", "condense(1/n^2)", lambda e: Answer(*tt.condense(_expr(e))), 1),
+    _t(16, "restafter(term, n)", "What all terms after the first n can still add.", "restafter(1/n^2, 100)", lambda e, k: Answer(*tt.rest_after(_expr(e), _int(k))), 2),
+    _t(16, "enoughterms(term, error)", "How many terms are enough for that error.", "enoughterms((-1)^n/n, 1/100)", lambda e, h: Answer(*tt.enough_terms(_expr(e), _expr(h))), 2),
+    _t(16, "rootratio(term)", "The limits that the root test and the ratio test need.", "rootratio((3 + (-1)^n)/4^n)", lambda e: Answer(*tt.root_ratio(_expr(e))), 1),
+    _t(16, "greedy(goal, steps)", "The terms of 1 - 1/2 + 1/3 - ... in an order that goes to your number.", "greedy(2, 20)", lambda g, k: Answer(*tt.greedy(_expr(g), _int(k))), 2),
+    _t(16, "reorder(p, q)", "The sum 1 - 1/2 + 1/3 - ... with p positive terms, then q negative ones, and so on.", "reorder(2, 1)", lambda p, q: Answer(*tt.reorder(_int(p), _int(q))), 2),
+    _t(16, "seriesproduct(a, b, count)", "The first terms of the product of two series that start at n = 0.", "seriesproduct(1/2^n, 1/3^n, 5)", lambda a, b, k: Answer(*tt.series_product(_expr(a), _expr(b), _int(k))), 3),
+    _t(16, "cantor(x)", "Whether a fraction stays when the middle thirds are taken out again and again.", "cantor(1/4)", lambda x: Answer(*tt.cantor(_expr(x))), 1),
+    _t(16, "dust(steps)", "What is left after some steps of taking out the middle thirds.", "dust(5)", lambda k: Answer(*tt.dust(_int(k))), 1),
+    _t(16, "offthelist(numbers)", "A number that isn't on your list.", "offthelist([0.31, 1/3, 0.777])", lambda v: Answer(*tt.off_the_list([_expr(x) for x in v] if isinstance(v, list) else [])), 1),
+    _t(16, "blanket(length, count)", "Short intervals that cover the fractions between 0 and 1.", "blanket(1/10, 8)", lambda h, k: Answer(*tt.blanket(_expr(h), _int(k))), 2),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),

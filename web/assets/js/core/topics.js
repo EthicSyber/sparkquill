@@ -171,6 +171,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless limits of sequences',
     about: 'Upper and lower edges, fractions between numbers, distances, finding the place for epsilon, limit rules, recursive sequences and cluster points.',
   },
+  {
+    id: 'infinite-sums',
+    title: 'Endless infinite sums',
+    about: 'Partial sums, telescopes, which series converge, ratios and roots, changing signs, another order, products, digits that repeat and the Cantor set.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

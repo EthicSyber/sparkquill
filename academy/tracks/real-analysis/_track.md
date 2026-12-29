@@ -4,7 +4,7 @@ summary: "Why calculus works: numbers without holes, limits, continuity and proo
 project: every rule of calculus, proven from one single property of the numbers
 school: Mathematics
 order: 112
-decks: [limits-of-sequences]
+decks: [limits-of-sequences, infinite-sums]
 quiz: real-analysis-quiz
 tags: [real-analysis]
 ---
@@ -27,7 +27,9 @@ Read a proof with a pencil. Cover the next line, and guess what comes. Try the s
 
 The [math tools](/math) help you to try things out. `supremum` and `infimum` find the edges of a set, and `rising` checks whether a sequence goes one way. `fromwhere` finds the place for an epsilon, and `cauchyfrom` does it without the limit. `clusters` finds the numbers that a sequence keeps coming back to, `fractionin` finds a fraction in a gap, `babylon` takes roots step by step, and `ebounds` traps the number e.
 
-After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences) has new questions on every run. In the deck [Limits of sequences](/decks/limits-of-sequences), you type your answers.
+For sums, `telescope` finds what cancels, `condense` looks only at the doubles, and `rootratio` prepares the two tests. `restafter` and `enoughterms` tell you what's still missing. `greedy` and `reorder` change the order of a sum, and `seriesproduct` multiplies two of them. `blanket`, `offthelist`, `cantor` and `dust` play with small sets.
+
+After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:limits-of-sequences) and [infinite sums](/decks/generate:infinite-sums) have new questions on every run. In the decks [Limits of sequences](/decks/limits-of-sequences) and [Infinite sums](/decks/infinite-sums), you type your answers.
 
 ## The path
 
@@ -51,3 +53,24 @@ After each lesson, take its quiz. [Endless limits of sequences](/decks/generate:
 | RA13 | The number e sits between a rising and a falling sequence |
 | RA14 | Every bounded sequence has a part that settles down |
 | RA15 | Terms that crowd together have a limit |
+
+### Unit 2: Infinite sums
+
+| Lesson | The new idea |
+|---|---|
+| RA16 | An endless sum is the limit of its partial sums |
+| RA17 | If the terms are differences, nearly everything cancels |
+| RA18 | Terms that go to 0 aren't enough |
+| RA19 | Below a sum that converges, you're safe |
+| RA20 | For falling terms, only the places 1, 2, 4, 8 count |
+| RA21 | A fixed share each time means a geometric ceiling |
+| RA22 | The largest limit of the roots decides |
+| RA23 | Swings that get shorter trap the sum |
+| RA24 | Some sums only live from their signs |
+| RA25 | Another order can give any number |
+| RA26 | Multiply sums along the diagonals of a table |
+| RA27 | A decimal is a series, so 0.999... is 1 |
+| RA28 | Rows first or columns first can matter |
+| RA29 | All fractions together have the length 0 |
+| RA30 | Every list of real numbers misses one |
+| RA31 | A set can have no length and still be uncountable |

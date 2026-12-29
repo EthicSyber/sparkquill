@@ -1673,6 +1673,1670 @@
       "answer": "D",
       "category": "RA15: Close to each other",
       "explanation": "In the real numbers, every Cauchy sequence has a limit."
+    },
+    {
+      "id": "ra16-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\sum a_n = s`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The terms $`a_n`$ go to $`s`$"
+        },
+        {
+          "id": "B",
+          "text": "You add all terms, one after the other, until you're done"
+        },
+        {
+          "id": "C",
+          "text": "The partial sums stay below $`s`$, but come close"
+        },
+        {
+          "id": "D",
+          "text": "The partial sums go to $`s`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA16: Add forever",
+      "explanation": "Nobody can add forever. The sum is a limit."
+    },
+    {
+      "id": "ra16-q2",
+      "type": "multiple-choice",
+      "prompt": "You change the first 50 terms of a series that converges. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can diverge now, because the start decides everything"
+        },
+        {
+          "id": "B",
+          "text": "Nothing, not even to the sum"
+        },
+        {
+          "id": "C",
+          "text": "It still converges, but the sum can change"
+        },
+        {
+          "id": "D",
+          "text": "It converges to the same sum, but more slowly"
+        }
+      ],
+      "answer": "C",
+      "category": "RA16: Add forever",
+      "explanation": "From some place on, all partial sums move by the same number."
+    },
+    {
+      "id": "ra16-q3",
+      "type": "multiple-choice",
+      "prompt": "What does Cauchy's test for series look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first terms"
+        },
+        {
+          "id": "B",
+          "text": "The quotient of two neighboring terms far out"
+        },
+        {
+          "id": "C",
+          "text": "The largest term"
+        },
+        {
+          "id": "D",
+          "text": "The sums of blocks of terms far out"
+        }
+      ],
+      "answer": "D",
+      "category": "RA16: Add forever",
+      "explanation": "If every such block is tiny, the partial sums crowd together."
+    },
+    {
+      "id": "ra16-q4",
+      "type": "multiple-choice",
+      "prompt": "The partial sums of a series are 1, 0, 1, 0 and so on. What's true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges to $`\\frac{1}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "It converges to 0 and to 1"
+        },
+        {
+          "id": "C",
+          "text": "It converges, because the sums are bounded"
+        },
+        {
+          "id": "D",
+          "text": "It diverges"
+        }
+      ],
+      "answer": "D",
+      "category": "RA16: Add forever",
+      "explanation": "The partial sums have no limit."
+    },
+    {
+      "id": "ra17-q1",
+      "type": "multiple-choice",
+      "prompt": "$`a_n = b_n - b_{n + 1}`$. What's the partial sum $`s_N`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`b_1 - b_{N + 1}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`b_1 - b_N`$"
+        },
+        {
+          "id": "C",
+          "text": "$`b_N - b_1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`b_1 + b_{N + 1}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA17: Almost all cancels",
+      "explanation": "Everything in the middle cancels."
+    },
+    {
+      "id": "ra17-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does $`\\sum \\frac{1}{n^2}`$ converge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $`n = 2`$ on, its terms are below $`\\frac{1}{(n - 1)n}`$, a telescope"
+        },
+        {
+          "id": "B",
+          "text": "Its terms go to 0, and that's enough for squares and higher powers"
+        },
+        {
+          "id": "C",
+          "text": "It's a telescope itself"
+        },
+        {
+          "id": "D",
+          "text": "It's a geometric series"
+        }
+      ],
+      "answer": "A",
+      "category": "RA17: Almost all cancels",
+      "explanation": "The partial sums rise and stay below 2."
+    },
+    {
+      "id": "ra17-q3",
+      "type": "multiple-choice",
+      "prompt": "How many numbers stay at the start of the telescope for $`\\frac{1}{n(n + 4)}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "5"
+        }
+      ],
+      "answer": "A",
+      "category": "RA17: Almost all cancels",
+      "explanation": "Each number cancels with one that comes four places later."
+    },
+    {
+      "id": "ra17-q4",
+      "type": "multiple-choice",
+      "prompt": "$`b_n = \\sqrt{n}`$. What does $`\\sum (b_{n + 1} - b_n)`$ do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges, because its terms go to 0"
+        },
+        {
+          "id": "B",
+          "text": "It diverges"
+        },
+        {
+          "id": "C",
+          "text": "It converges to $`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "It converges to 1"
+        }
+      ],
+      "answer": "B",
+      "category": "RA17: Almost all cancels",
+      "explanation": "The partial sum is $`\\sqrt{N + 1} - 1`$."
+    },
+    {
+      "id": "ra18-q1",
+      "type": "multiple-choice",
+      "prompt": "You've only shown that the terms of a series go to 0. What do you know about its sum?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "B",
+          "text": "It converges"
+        },
+        {
+          "id": "C",
+          "text": "It diverges"
+        },
+        {
+          "id": "D",
+          "text": "It converges absolutely"
+        }
+      ],
+      "answer": "A",
+      "category": "RA18: Small isn't enough",
+      "explanation": "Both is possible: $`\\frac{1}{n}`$ and $`\\frac{1}{n^2}`$."
+    },
+    {
+      "id": "ra18-q2",
+      "type": "multiple-choice",
+      "prompt": "The terms of a series go to 3. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its sum is 3"
+        },
+        {
+          "id": "B",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "C",
+          "text": "It converges, but slowly"
+        },
+        {
+          "id": "D",
+          "text": "It diverges"
+        }
+      ],
+      "answer": "D",
+      "category": "RA18: Small isn't enough",
+      "explanation": "In a series that converges, the terms go to 0."
+    },
+    {
+      "id": "ra18-q3",
+      "type": "multiple-choice",
+      "prompt": "How does Oresme's proof show that the harmonic series diverges?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its terms are larger than those of a geometric series"
+        },
+        {
+          "id": "B",
+          "text": "It takes the terms apart into differences"
+        },
+        {
+          "id": "C",
+          "text": "Blocks that double their length each add at least $`\\frac{1}{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "It shows that the terms don't go to 0"
+        }
+      ],
+      "answer": "C",
+      "category": "RA18: Small isn't enough",
+      "explanation": "Endlessly many halves pass every number."
+    },
+    {
+      "id": "ra18-q4",
+      "type": "multiple-choice",
+      "prompt": "A computer adds the harmonic series for a year and gets about 40. What does that tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sum is about 40, and the rest hardly matters"
+        },
+        {
+          "id": "B",
+          "text": "Not much"
+        },
+        {
+          "id": "C",
+          "text": "The series converges"
+        },
+        {
+          "id": "D",
+          "text": "The next terms are negative"
+        }
+      ],
+      "answer": "B",
+      "category": "RA18: Small isn't enough",
+      "explanation": "It passes every number, but it takes its time."
+    },
+    {
+      "id": "ra19-q1",
+      "type": "multiple-choice",
+      "prompt": "$`0 \\le a_n \\le b_n`$, and $`\\sum b_n`$ diverges. What do you know about $`\\sum a_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It diverges"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "It converges"
+        },
+        {
+          "id": "D",
+          "text": "It converges, but not absolutely"
+        }
+      ],
+      "answer": "B",
+      "category": "RA19: Compare with a friend",
+      "explanation": "Below a series that diverges, everything is possible."
+    },
+    {
+      "id": "ra19-q2",
+      "type": "multiple-choice",
+      "prompt": "Which series is the best friend for $`\\sum \\frac{4n - 1}{n^3 + 2n}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sum \\frac{1}{n}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sum \\frac{1}{n^2}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sum \\frac{1}{n^3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sum \\frac{1}{4^n}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA19: Compare with a friend",
+      "explanation": "Far out, the term is like $`\\frac{4n}{n^3}`$."
+    },
+    {
+      "id": "ra19-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\frac{a_n}{b_n} \\to 5`$, and all terms are positive. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both series converge"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sum a_n = 5 \\cdot \\sum b_n`$"
+        },
+        {
+          "id": "C",
+          "text": "Both series converge, or both diverge"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sum a_n`$ diverges, because 5 isn't 0"
+        }
+      ],
+      "answer": "C",
+      "category": "RA19: Compare with a friend",
+      "explanation": "Far out, $`a_n`$ is between $`2b_n`$ and $`10b_n`$."
+    },
+    {
+      "id": "ra19-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do series without negative terms only need a ceiling?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Their terms go to 0"
+        },
+        {
+          "id": "B",
+          "text": "Their partial sums only rise"
+        },
+        {
+          "id": "C",
+          "text": "They're all geometric"
+        },
+        {
+          "id": "D",
+          "text": "They never pass 1"
+        }
+      ],
+      "answer": "B",
+      "category": "RA19: Compare with a friend",
+      "explanation": "Rising with a ceiling is enough for a limit."
+    },
+    {
+      "id": "ra20-q1",
+      "type": "multiple-choice",
+      "prompt": "Which series does condensation look at?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sum a_{2k}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sum 2 a_k`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sum \\frac{a_k}{2^k}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sum 2^k a_{2^k}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA20: Only the doubles count",
+      "explanation": "Each block from $`2^k`$ on has $`2^k`$ terms."
+    },
+    {
+      "id": "ra20-q2",
+      "type": "multiple-choice",
+      "prompt": "What do the terms need for condensation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They have to be fractions of whole numbers"
+        },
+        {
+          "id": "B",
+          "text": "They need changing signs"
+        },
+        {
+          "id": "C",
+          "text": "Their quotients need a limit"
+        },
+        {
+          "id": "D",
+          "text": "They never rise, and none is negative"
+        }
+      ],
+      "answer": "D",
+      "category": "RA20: Only the doubles count",
+      "explanation": "Otherwise the places 1, 2, 4, 8 don't tell you about the others."
+    },
+    {
+      "id": "ra20-q3",
+      "type": "multiple-choice",
+      "prompt": "For which $`p`$ does $`\\sum \\frac{1}{n^p}`$ converge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For $`p > 0`$"
+        },
+        {
+          "id": "B",
+          "text": "For $`p \\ge 1`$"
+        },
+        {
+          "id": "C",
+          "text": "For $`p > 1`$"
+        },
+        {
+          "id": "D",
+          "text": "For $`p \\ge 2`$ only"
+        }
+      ],
+      "answer": "C",
+      "category": "RA20: Only the doubles count",
+      "explanation": "The condensed series is geometric, with the factor $`2^{1 - p}`$."
+    },
+    {
+      "id": "ra20-q4",
+      "type": "multiple-choice",
+      "prompt": "What does condensation make of $`\\sum \\frac{1}{n \\ln(n)}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sum \\frac{1}{k^2}`$, and that converges"
+        },
+        {
+          "id": "B",
+          "text": "A geometric series with a factor below 1"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sum k`$, so it diverges"
+        },
+        {
+          "id": "D",
+          "text": "The harmonic series with a factor"
+        }
+      ],
+      "answer": "D",
+      "category": "RA20: Only the doubles count",
+      "explanation": "$`\\frac{2^k}{2^k \\cdot k \\ln(2)} = \\frac{1}{k \\ln(2)}`$"
+    },
+    {
+      "id": "ra21-q1",
+      "type": "multiple-choice",
+      "prompt": "The quotients $`\\left|\\frac{a_{n + 1}}{a_n}\\right|`$ go to 0.7. Why does the series converge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its sum is $`\\frac{1}{1 - 0.7}`$"
+        },
+        {
+          "id": "B",
+          "text": "From some place on, it's below a geometric series with a factor such as 0.8"
+        },
+        {
+          "id": "C",
+          "text": "Each quotient is below 0.7"
+        },
+        {
+          "id": "D",
+          "text": "The terms change their signs"
+        }
+      ],
+      "answer": "B",
+      "category": "RA21: Each one a share",
+      "explanation": "There's room between 0.7 and 1 for such a factor."
+    },
+    {
+      "id": "ra21-q2",
+      "type": "multiple-choice",
+      "prompt": "All quotients are below 1, but they go to 1. What does the ratio test say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The series converges"
+        },
+        {
+          "id": "B",
+          "text": "The series diverges"
+        },
+        {
+          "id": "C",
+          "text": "The series converges conditionally"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "D",
+      "category": "RA21: Each one a share",
+      "explanation": "No single factor below 1 fits all of them."
+    },
+    {
+      "id": "ra21-q3",
+      "type": "multiple-choice",
+      "prompt": "What can the ratio test **not** see?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Powers of $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "Factorials"
+        },
+        {
+          "id": "C",
+          "text": "Powers such as $`3^n`$"
+        },
+        {
+          "id": "D",
+          "text": "The number $`x`$ in $`x^n`$"
+        }
+      ],
+      "answer": "A",
+      "category": "RA21: Each one a share",
+      "explanation": "All powers of $`n`$ have quotients that go to 1."
+    },
+    {
+      "id": "ra21-q4",
+      "type": "multiple-choice",
+      "prompt": "For which $`x`$ does $`\\sum \\frac{x^n}{n!}`$ converge?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For $`-1 < x < 1`$"
+        },
+        {
+          "id": "B",
+          "text": "For $`x < 1`$"
+        },
+        {
+          "id": "C",
+          "text": "For $`x > 0`$ only"
+        },
+        {
+          "id": "D",
+          "text": "For every $`x`$"
+        }
+      ],
+      "answer": "D",
+      "category": "RA21: Each one a share",
+      "explanation": "The quotients go to 0, whatever $`x`$ is."
+    },
+    {
+      "id": "ra22-q1",
+      "type": "multiple-choice",
+      "prompt": "The roots $`\\sqrt[n]{|a_n|}`$ come back to 0.5 and to 1.2 again and again. What follows?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The series converges"
+        },
+        {
+          "id": "B",
+          "text": "The root test doesn't know"
+        },
+        {
+          "id": "C",
+          "text": "The series diverges"
+        },
+        {
+          "id": "D",
+          "text": "The average, 0.85, decides, so it converges"
+        }
+      ],
+      "answer": "C",
+      "category": "RA22: The largest limit",
+      "explanation": "The largest limit point counts, and it's above 1."
+    },
+    {
+      "id": "ra22-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\sqrt[n]{n}`$ go to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "$`e`$"
+        },
+        {
+          "id": "C",
+          "text": "It passes every number"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "D",
+      "category": "RA22: The largest limit",
+      "explanation": "That's why powers of $`n`$ don't matter for the root test."
+    },
+    {
+      "id": "ra22-q3",
+      "type": "multiple-choice",
+      "prompt": "The ratio test tells you that a series converges. What does the root test say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing, because the tests don't work together"
+        },
+        {
+          "id": "B",
+          "text": "It can say that the series diverges"
+        },
+        {
+          "id": "C",
+          "text": "That depends on the signs"
+        },
+        {
+          "id": "D",
+          "text": "The same"
+        }
+      ],
+      "answer": "D",
+      "category": "RA22: The largest limit",
+      "explanation": "If the quotients go to $`L`$, the roots do so, too."
+    },
+    {
+      "id": "ra22-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do people often try the ratio test first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It works for more series"
+        },
+        {
+          "id": "B",
+          "text": "The root test only works for positive terms"
+        },
+        {
+          "id": "C",
+          "text": "It gives you the sum"
+        },
+        {
+          "id": "D",
+          "text": "Quotients are often easier to work out"
+        }
+      ],
+      "answer": "D",
+      "category": "RA22: The largest limit",
+      "explanation": "The root test is stronger, but roots of factorials are hard."
+    },
+    {
+      "id": "ra23-q1",
+      "type": "multiple-choice",
+      "prompt": "Which three conditions does an alternating series need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The signs change, and the quotients go to 0"
+        },
+        {
+          "id": "B",
+          "text": "The sizes fall, and the first term is positive"
+        },
+        {
+          "id": "C",
+          "text": "The signs change, the sizes fall, and they go to 0"
+        },
+        {
+          "id": "D",
+          "text": "The signs change, and the sizes are below 1"
+        }
+      ],
+      "answer": "C",
+      "category": "RA23: Back and forth",
+      "explanation": "If the sizes don't fall, it can go wrong."
+    },
+    {
+      "id": "ra23-q2",
+      "type": "multiple-choice",
+      "prompt": "You stop an alternating series after $`N`$ terms. How large can the error be at most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As large as the first term that you leave out"
+        },
+        {
+          "id": "B",
+          "text": "As large as the last term that you took"
+        },
+        {
+          "id": "C",
+          "text": "Half of the sum"
+        },
+        {
+          "id": "D",
+          "text": "Nobody can know that"
+        }
+      ],
+      "answer": "A",
+      "category": "RA23: Back and forth",
+      "explanation": "The sum is between two neighboring partial sums."
+    },
+    {
+      "id": "ra23-q3",
+      "type": "multiple-choice",
+      "prompt": "Which idea is behind the proof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Neighboring partial sums are the ends of nested intervals"
+        },
+        {
+          "id": "B",
+          "text": "The series is below a geometric one"
+        },
+        {
+          "id": "C",
+          "text": "All terms cancel in pairs"
+        },
+        {
+          "id": "D",
+          "text": "The sizes are a telescope"
+        }
+      ],
+      "answer": "A",
+      "category": "RA23: Back and forth",
+      "explanation": "Exactly one number is in all of the intervals."
+    },
+    {
+      "id": "ra23-q4",
+      "type": "multiple-choice",
+      "prompt": "The sizes go to 0, but they don't fall. The signs change. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The series converges"
+        },
+        {
+          "id": "B",
+          "text": "The series diverges"
+        },
+        {
+          "id": "C",
+          "text": "Nothing yet"
+        },
+        {
+          "id": "D",
+          "text": "The series converges absolutely"
+        }
+      ],
+      "answer": "C",
+      "category": "RA23: Back and forth",
+      "explanation": "The steps back can be too short again and again."
+    },
+    {
+      "id": "ra24-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a series converges, but only **conditionally**?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It converges for some $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "It converges, but nobody knows its sum"
+        },
+        {
+          "id": "C",
+          "text": "It converges, but not without its signs"
+        },
+        {
+          "id": "D",
+          "text": "It converges without its signs, but not with them"
+        }
+      ],
+      "answer": "C",
+      "category": "RA24: Without the signs",
+      "explanation": "The alternating harmonic series is an example."
+    },
+    {
+      "id": "ra24-q2",
+      "type": "multiple-choice",
+      "prompt": "$`\\sum |a_n|`$ converges. What about $`\\sum a_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It can diverge if the signs jump around too wildly"
+        },
+        {
+          "id": "B",
+          "text": "It converges only if the signs change every time"
+        },
+        {
+          "id": "C",
+          "text": "It converges, too"
+        },
+        {
+          "id": "D",
+          "text": "It has the same sum"
+        }
+      ],
+      "answer": "C",
+      "category": "RA24: Without the signs",
+      "explanation": "By the triangle inequality, blocks with signs are never larger."
+    },
+    {
+      "id": "ra24-q3",
+      "type": "multiple-choice",
+      "prompt": "A series converges conditionally. What do its positive terms add up to?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of the sum"
+        },
+        {
+          "id": "B",
+          "text": "The sum, plus the negative ones"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "They pass every number"
+        }
+      ],
+      "answer": "D",
+      "category": "RA24: Without the signs",
+      "explanation": "Both piles do that. Only the order makes a number out of it."
+    },
+    {
+      "id": "ra24-q4",
+      "type": "multiple-choice",
+      "prompt": "Which kind of convergence do the ratio test and the root test find?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only absolute convergence"
+        },
+        {
+          "id": "B",
+          "text": "Only conditional convergence"
+        },
+        {
+          "id": "C",
+          "text": "Both kinds"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the first term"
+        }
+      ],
+      "answer": "A",
+      "category": "RA24: Without the signs",
+      "explanation": "They look at sizes, so they never see the signs."
+    },
+    {
+      "id": "ra25-q1",
+      "type": "multiple-choice",
+      "prompt": "What did Riemann show about conditional series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every order has the same sum"
+        },
+        {
+          "id": "B",
+          "text": "Every new order diverges"
+        },
+        {
+          "id": "C",
+          "text": "Exactly two sums are possible"
+        },
+        {
+          "id": "D",
+          "text": "For any number, some order of the terms has it as its sum"
+        }
+      ],
+      "answer": "D",
+      "category": "RA25: Any number you like",
+      "explanation": "Take positive terms until you're above it, then negative ones, and so on."
+    },
+    {
+      "id": "ra25-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the recipe get closer and closer to the goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The terms that cross the goal go to 0"
+        },
+        {
+          "id": "B",
+          "text": "The sum of all terms is the goal"
+        },
+        {
+          "id": "C",
+          "text": "It takes fewer terms each time"
+        },
+        {
+          "id": "D",
+          "text": "The positive pile runs out"
+        }
+      ],
+      "answer": "A",
+      "category": "RA25: Any number you like",
+      "explanation": "After a crossing, you're away by at most the term that crossed."
+    },
+    {
+      "id": "ra25-q3",
+      "type": "multiple-choice",
+      "prompt": "In which series is every order safe?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In one with changing signs"
+        },
+        {
+          "id": "B",
+          "text": "In one with terms that go to 0"
+        },
+        {
+          "id": "C",
+          "text": "In one that converges absolutely"
+        },
+        {
+          "id": "D",
+          "text": "In one that diverges"
+        }
+      ],
+      "answer": "C",
+      "category": "RA25: Any number you like",
+      "explanation": "What's left after the first $`N`$ terms is tiny, in every order."
+    },
+    {
+      "id": "ra25-q4",
+      "type": "multiple-choice",
+      "prompt": "Two orders of the same terms have the sums $`\\ln(2)`$ and $`\\frac{\\ln(2)}{2}`$. Is that a contradiction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, so one of the sums is wrong"
+        },
+        {
+          "id": "B",
+          "text": "Yes, so the terms don't go to 0"
+        },
+        {
+          "id": "C",
+          "text": "No, because $`\\ln(2)`$ is an irrational number anyway"
+        },
+        {
+          "id": "D",
+          "text": "No, they're two different series"
+        }
+      ],
+      "answer": "D",
+      "category": "RA25: Any number you like",
+      "explanation": "A series is its terms in their order."
+    },
+    {
+      "id": "ra26-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`c_3`$ in the Cauchy product?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a_3b_3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`a_0b_3 + a_1b_2 + a_2b_1 + a_3b_0`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(a_0 + a_1 + a_2 + a_3) \\cdot b_3`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a_1b_3 + a_2b_2 + a_3b_1`$"
+        }
+      ],
+      "answer": "B",
+      "category": "RA26: Multiply two sums",
+      "explanation": "All products whose places add up to 3."
+    },
+    {
+      "id": "ra26-q2",
+      "type": "multiple-choice",
+      "prompt": "When is the sum of the Cauchy product surely the product of the sums?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If both have changing signs"
+        },
+        {
+          "id": "B",
+          "text": "Always, if both converge"
+        },
+        {
+          "id": "C",
+          "text": "If both converge, and at least one of them absolutely"
+        },
+        {
+          "id": "D",
+          "text": "Only if both are geometric"
+        }
+      ],
+      "answer": "C",
+      "category": "RA26: Multiply two sums",
+      "explanation": "With two conditional series, it can even diverge."
+    },
+    {
+      "id": "ra26-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you get from the Cauchy product of the series for $`E(x)`$ and $`E(y)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The series for $`E(x + y)`$"
+        },
+        {
+          "id": "B",
+          "text": "The series for $`E(xy)`$"
+        },
+        {
+          "id": "C",
+          "text": "The series for $`E(x) + E(y)`$"
+        },
+        {
+          "id": "D",
+          "text": "A series that diverges"
+        }
+      ],
+      "answer": "A",
+      "category": "RA26: Multiply two sums",
+      "explanation": "The binomial theorem adds up each diagonal."
+    },
+    {
+      "id": "ra26-q4",
+      "type": "multiple-choice",
+      "prompt": "What's the Cauchy product of $`1 + q + q^2 + \\dots`$ with itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`1 + q^2 + q^4 + \\dots`$"
+        },
+        {
+          "id": "B",
+          "text": "$`2 + 2q + 2q^2 + \\dots`$"
+        },
+        {
+          "id": "C",
+          "text": "$`1 + 2q + 3q^2 + 4q^3 + \\dots`$"
+        },
+        {
+          "id": "D",
+          "text": "$`1 + q + 2q^2 + 3q^3 + \\dots`$"
+        }
+      ],
+      "answer": "C",
+      "category": "RA26: Multiply two sums",
+      "explanation": "Each $`c_n`$ has $`n + 1`$ products, and all of them are $`q^n`$."
+    },
+    {
+      "id": "ra27-q1",
+      "type": "multiple-choice",
+      "prompt": "Which number does the endless decimal $`0.999\\dots`$ stand for, seen as a series?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a bit less than 1"
+        },
+        {
+          "id": "B",
+          "text": "It gets closer to 1, but never arrives"
+        },
+        {
+          "id": "C",
+          "text": "It isn't a real number"
+        },
+        {
+          "id": "D",
+          "text": "It's exactly 1"
+        }
+      ],
+      "answer": "D",
+      "category": "RA27: Digits without end",
+      "explanation": "The partial sums get close. The number is their limit."
+    },
+    {
+      "id": "ra27-q2",
+      "type": "multiple-choice",
+      "prompt": "Which numbers have two names as decimals?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All fractions"
+        },
+        {
+          "id": "B",
+          "text": "All irrational numbers"
+        },
+        {
+          "id": "C",
+          "text": "Only the whole numbers"
+        },
+        {
+          "id": "D",
+          "text": "Those with a name that ends in zeros"
+        }
+      ],
+      "answer": "D",
+      "category": "RA27: Digits without end",
+      "explanation": "Such as $`0.5 = 0.4999\\dots`$"
+    },
+    {
+      "id": "ra27-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do the digits of $`\\frac{p}{q}`$ repeat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The digits of $`p`$ repeat"
+        },
+        {
+          "id": "B",
+          "text": "$`q`$ always divides 10 at some point"
+        },
+        {
+          "id": "C",
+          "text": "Long division only has finitely many remainders"
+        },
+        {
+          "id": "D",
+          "text": "Every endless row of digits repeats"
+        }
+      ],
+      "answer": "C",
+      "category": "RA27: Digits without end",
+      "explanation": "Once a remainder comes back, everything after it comes back, too."
+    },
+    {
+      "id": "ra27-q4",
+      "type": "multiple-choice",
+      "prompt": "Someone writes down an endless row of digits without any pattern. Is $`0.d_1d_2d_3\\dots`$ a real number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, there has to be a rule"
+        },
+        {
+          "id": "B",
+          "text": "Only if the digits repeat"
+        },
+        {
+          "id": "C",
+          "text": "Yes, always"
+        },
+        {
+          "id": "D",
+          "text": "Only if the digits go to 0"
+        }
+      ],
+      "answer": "C",
+      "category": "RA27: Digits without end",
+      "explanation": "The series converges, because it's below a geometric one."
+    },
+    {
+      "id": "ra28-q1",
+      "type": "multiple-choice",
+      "prompt": "A table has the sum 0 by rows and the sum 1 by columns. What's going on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Someone made a mistake"
+        },
+        {
+          "id": "B",
+          "text": "One of the two sums isn't allowed"
+        },
+        {
+          "id": "C",
+          "text": "The table is finite"
+        },
+        {
+          "id": "D",
+          "text": "Its sizes add up to infinity, so both can be true"
+        }
+      ],
+      "answer": "D",
+      "category": "RA28: Add in any direction",
+      "explanation": "Each way is a limit of limits, and they don't have to agree."
+    },
+    {
+      "id": "ra28-q2",
+      "type": "multiple-choice",
+      "prompt": "When may you swap rows and columns without a worry?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the entries go to 0"
+        },
+        {
+          "id": "B",
+          "text": "If every row has a finite sum"
+        },
+        {
+          "id": "C",
+          "text": "If no entry is negative"
+        },
+        {
+          "id": "D",
+          "text": "If the table has as many rows as columns"
+        }
+      ],
+      "answer": "C",
+      "category": "RA28: Add in any direction",
+      "explanation": "It's also fine if the sizes have a finite sum."
+    },
+    {
+      "id": "ra28-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you get from tables without minus signs to those that converge absolutely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add 1 to each entry"
+        },
+        {
+          "id": "B",
+          "text": "Take the table apart into its positive and its negative part"
+        },
+        {
+          "id": "C",
+          "text": "Leave out all negative entries"
+        },
+        {
+          "id": "D",
+          "text": "Sort the entries by size"
+        }
+      ],
+      "answer": "B",
+      "category": "RA28: Add in any direction",
+      "explanation": "Both parts have finite sums, so you may swap in each one, and subtract."
+    },
+    {
+      "id": "ra28-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is it clever to swap in the table of all $`\\frac{1}{n^k}`$ with $`n, k \\ge 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The table gets finite, so nothing can go wrong"
+        },
+        {
+          "id": "B",
+          "text": "All entries are then the same"
+        },
+        {
+          "id": "C",
+          "text": "In the other direction, the sums are geometric series"
+        },
+        {
+          "id": "D",
+          "text": "The signs cancel"
+        }
+      ],
+      "answer": "C",
+      "category": "RA28: Add in any direction",
+      "explanation": "What's left is a telescope with the sum 1."
+    },
+    {
+      "id": "ra29-q1",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that the fractions have length zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are only finitely many in every bounded interval"
+        },
+        {
+          "id": "B",
+          "text": "They're all close to 0"
+        },
+        {
+          "id": "C",
+          "text": "Intervals of any tiny total length can cover them"
+        },
+        {
+          "id": "D",
+          "text": "No fraction is between two others"
+        }
+      ],
+      "answer": "C",
+      "category": "RA29: A blanket for all fractions",
+      "explanation": "Give number $`k`$ an interval of the length $`\\frac{\\varepsilon}{2^k}`$."
+    },
+    {
+      "id": "ra29-q2",
+      "type": "multiple-choice",
+      "prompt": "Which sets have length zero for sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All countable ones"
+        },
+        {
+          "id": "B",
+          "text": "All bounded ones"
+        },
+        {
+          "id": "C",
+          "text": "All that contain no fraction"
+        },
+        {
+          "id": "D",
+          "text": "All that are in every gap"
+        }
+      ],
+      "answer": "A",
+      "category": "RA29: A blanket for all fractions",
+      "explanation": "You can put them on a list, and cover them one by one."
+    },
+    {
+      "id": "ra29-q3",
+      "type": "multiple-choice",
+      "prompt": "Which part of $`[0, 1]`$ stays bare under a blanket of the length 0.01?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nothing at all, because the fractions are in every gap"
+        },
+        {
+          "id": "B",
+          "text": "A single long interval"
+        },
+        {
+          "id": "C",
+          "text": "A part of the length 0.99 or more, without any fraction"
+        },
+        {
+          "id": "D",
+          "text": "Only finitely many points"
+        }
+      ],
+      "answer": "C",
+      "category": "RA29: A blanket for all fractions",
+      "explanation": "It's made of irrational numbers only."
+    },
+    {
+      "id": "ra29-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is the list of all fractions so important for the blanket?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that each fraction gets a number $`k`$, and the lengths form a series"
+        },
+        {
+          "id": "B",
+          "text": "So that the intervals don't overlap"
+        },
+        {
+          "id": "C",
+          "text": "So that the fractions are sorted by their size, from 0 to 1"
+        },
+        {
+          "id": "D",
+          "text": "So that the last fraction gets the longest interval"
+        }
+      ],
+      "answer": "A",
+      "category": "RA29: A blanket for all fractions",
+      "explanation": "The series $`\\frac{1}{2} + \\frac{1}{4} + \\dots`$ keeps the total small."
+    },
+    {
+      "id": "ra30-q1",
+      "type": "multiple-choice",
+      "prompt": "Where does the proof with nested intervals use completeness?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A number has to be in all of the intervals"
+        },
+        {
+          "id": "B",
+          "text": "The intervals are cut into three parts"
+        },
+        {
+          "id": "C",
+          "text": "The list has a first number"
+        },
+        {
+          "id": "D",
+          "text": "The lengths go to 0"
+        }
+      ],
+      "answer": "A",
+      "category": "RA30: Not on any list",
+      "explanation": "Among the fractions, the intervals could shrink to a hole."
+    },
+    {
+      "id": "ra30-q2",
+      "type": "multiple-choice",
+      "prompt": "Why does the diagonal only use the digits 4 and 5?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "So that it's larger than all others"
+        },
+        {
+          "id": "B",
+          "text": "Because other digits can't be on the list"
+        },
+        {
+          "id": "C",
+          "text": "So that the new number has just one name"
+        },
+        {
+          "id": "D",
+          "text": "So that it's a fraction"
+        }
+      ],
+      "answer": "C",
+      "category": "RA30: Not on any list",
+      "explanation": "Numbers that end in zeros or nines have two names."
+    },
+    {
+      "id": "ra30-q3",
+      "type": "multiple-choice",
+      "prompt": "You add the missing number to the list. Is the list complete now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, the same proof finds another missing number"
+        },
+        {
+          "id": "B",
+          "text": "Yes"
+        },
+        {
+          "id": "C",
+          "text": "Only if the number is irrational"
+        },
+        {
+          "id": "D",
+          "text": "Yes, if you put it at the very start of the list"
+        }
+      ],
+      "answer": "A",
+      "category": "RA30: Not on any list",
+      "explanation": "The proof works for every list."
+    },
+    {
+      "id": "ra30-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the list of all algebraic numbers show?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "That $`\\pi`$ is algebraic"
+        },
+        {
+          "id": "B",
+          "text": "That all real numbers are countable"
+        },
+        {
+          "id": "C",
+          "text": "That most real numbers aren't zeros of such polynomials"
+        },
+        {
+          "id": "D",
+          "text": "That there are only finitely many polynomials with whole numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "RA30: Not on any list",
+      "explanation": "The algebraic numbers are countable, and the real ones aren't."
+    },
+    {
+      "id": "ra31-q1",
+      "type": "multiple-choice",
+      "prompt": "What's true about the Cantor set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has length zero, so it's countable"
+        },
+        {
+          "id": "B",
+          "text": "It's empty"
+        },
+        {
+          "id": "C",
+          "text": "It has the length $`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "It has length zero, and it's uncountable"
+        }
+      ],
+      "answer": "D",
+      "category": "RA31: Dust",
+      "explanation": "It's nothing if you measure it, and everything if you count it."
+    },
+    {
+      "id": "ra31-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you see in base three whether a number stays?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You can write it with the digits 0 and 2 only"
+        },
+        {
+          "id": "B",
+          "text": "Its digits repeat"
+        },
+        {
+          "id": "C",
+          "text": "Its first digit is 0"
+        },
+        {
+          "id": "D",
+          "text": "It has finitely many digits"
+        }
+      ],
+      "answer": "A",
+      "category": "RA31: Dust",
+      "explanation": "The digit 1 means a middle third."
+    },
+    {
+      "id": "ra31-q3",
+      "type": "multiple-choice",
+      "prompt": "Which numbers are in the Cantor set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ends of the pieces, and many more"
+        },
+        {
+          "id": "B",
+          "text": "Only the ends of the pieces"
+        },
+        {
+          "id": "C",
+          "text": "All fractions with a power of 3 below the line"
+        },
+        {
+          "id": "D",
+          "text": "All irrational numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "RA31: Dust",
+      "explanation": "There are only countably many ends. The number $`\\frac{1}{4}`$ is one of the others."
+    },
+    {
+      "id": "ra31-q4",
+      "type": "multiple-choice",
+      "prompt": "How long is everything that's taken out, all together?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{2}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "It can't be measured"
+        }
+      ],
+      "answer": "A",
+      "category": "RA31: Dust",
+      "explanation": "$`\\frac{1}{3} + \\frac{2}{9} + \\frac{4}{27} + \\dots = 1`$"
     }
   ]
 }

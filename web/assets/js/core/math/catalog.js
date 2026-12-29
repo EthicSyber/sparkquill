@@ -4393,6 +4393,114 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "telescope",
+    "call": "telescope(term, start)",
+    "topic": "Real analysis",
+    "about": "A sum in which almost everything cancels. It starts at 1 if you don't say where.",
+    "example": "telescope(1/(n(n + 1)))",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "condense",
+    "call": "condense(term)",
+    "topic": "Real analysis",
+    "about": "Only the terms at 1, 2, 4, 8 and so on, each as often as its block is long.",
+    "example": "condense(1/n^2)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "restafter",
+    "call": "restafter(term, n)",
+    "topic": "Real analysis",
+    "about": "What all terms after the first n can still add.",
+    "example": "restafter(1/n^2, 100)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "enoughterms",
+    "call": "enoughterms(term, error)",
+    "topic": "Real analysis",
+    "about": "How many terms are enough for that error.",
+    "example": "enoughterms((-1)^n/n, 1/100)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "rootratio",
+    "call": "rootratio(term)",
+    "topic": "Real analysis",
+    "about": "The limits that the root test and the ratio test need.",
+    "example": "rootratio((3 + (-1)^n)/4^n)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "greedy",
+    "call": "greedy(goal, steps)",
+    "topic": "Real analysis",
+    "about": "The terms of 1 - 1/2 + 1/3 - ... in an order that goes to your number.",
+    "example": "greedy(2, 20)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "reorder",
+    "call": "reorder(p, q)",
+    "topic": "Real analysis",
+    "about": "The sum 1 - 1/2 + 1/3 - ... with p positive terms, then q negative ones, and so on.",
+    "example": "reorder(2, 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "seriesproduct",
+    "call": "seriesproduct(a, b, count)",
+    "topic": "Real analysis",
+    "about": "The first terms of the product of two series that start at n = 0.",
+    "example": "seriesproduct(1/2^n, 1/3^n, 5)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "cantor",
+    "call": "cantor(x)",
+    "topic": "Real analysis",
+    "about": "Whether a fraction stays when the middle thirds are taken out again and again.",
+    "example": "cantor(1/4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "dust",
+    "call": "dust(steps)",
+    "topic": "Real analysis",
+    "about": "What is left after some steps of taking out the middle thirds.",
+    "example": "dust(5)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "offthelist",
+    "call": "offthelist(numbers)",
+    "topic": "Real analysis",
+    "about": "A number that isn't on your list.",
+    "example": "offthelist([0.31, 1/3, 0.777])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "blanket",
+    "call": "blanket(length, count)",
+    "topic": "Real analysis",
+    "about": "Short intervals that cover the fractions between 0 and 1.",
+    "example": "blanket(1/10, 8)",
+    "least": 2,
+    "most": 2
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",
