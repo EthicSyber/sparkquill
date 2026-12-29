@@ -1,0 +1,797 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "fields-and-codes",
+  "title": "Fields and codes",
+  "description": "Finite fields, codes that repair errors, numbers made of roots, and the symmetry of equations. You type every answer.",
+  "tags": [
+    "abstract-algebra"
+  ],
+  "questions": [
+    {
+      "id": "fco-char",
+      "type": "command",
+      "prompt": "What's the characteristic of the field with 125 members?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "entry",
+      "explanation": "$`125 = 5^3`$"
+    },
+    {
+      "id": "fco-exists",
+      "type": "command",
+      "prompt": "Is there a field with 100 members? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Finite fields",
+      "difficulty": "entry",
+      "explanation": "$`100 = 2^2 \\cdot 5^2`$ isn't a power of one prime number."
+    },
+    {
+      "id": "fco-exists-81",
+      "type": "command",
+      "prompt": "Over $`Z_3`$, which degree does an irreducible polynomial need to build a field with 243 members?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "entry",
+      "explanation": "$`3^5 = 243`$"
+    },
+    {
+      "id": "fco-largest",
+      "type": "command",
+      "prompt": "What's the largest number below 50 that is the size of a finite field?",
+      "accept": [
+        "49"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "intermediate",
+      "explanation": "$`49 = 7^2`$"
+    },
+    {
+      "id": "fco-order",
+      "type": "command",
+      "prompt": "In a field with 27 members, what's the largest order that a unit has?",
+      "accept": [
+        "26"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "entry",
+      "explanation": "The 26 units are a clock."
+    },
+    {
+      "id": "fco-primitive",
+      "type": "command",
+      "prompt": "How many primitive members does the field with 25 members have?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(24) = 8`$"
+    },
+    {
+      "id": "fco-order-five",
+      "type": "command",
+      "prompt": "How many members of the field with 11 members have the order 5?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(5) = 4`$, and 5 divides 10."
+    },
+    {
+      "id": "fco-exponent",
+      "type": "command",
+      "prompt": "$`x`$ is primitive in the field with 8 members. Which exponent from 0 to 6 does the inverse of $`x^3`$ have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "intermediate",
+      "explanation": "$`x^3 \\cdot x^4 = x^7 = 1`$"
+    },
+    {
+      "id": "fco-power",
+      "type": "command",
+      "prompt": "What's $`x^6`$ in the field $`Z_2[x]/(x^3 + x^2 + 1)`$, as a rest with a degree below 3?",
+      "accept": [
+        "x^2 + x"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "intermediate",
+      "explanation": "$`x^3 = x^2 + 1`$, $`x^4 = x^2 + x + 1`$, $`x^5 = x + 1`$, and times $`x`$."
+    },
+    {
+      "id": "fco-power-nine",
+      "type": "command",
+      "prompt": "What's $`(x + 1)^8`$ in the field $`Z_3[x]/(x^2 + 1)`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "advanced",
+      "explanation": "The field has 9 members, and $`a^{9 - 1} = 1`$."
+    },
+    {
+      "id": "fco-dream",
+      "type": "command",
+      "prompt": "In a field with the characteristic 3, what's $`(a + b)^3`$ without brackets?",
+      "accept": [
+        "a^3 + b^3"
+      ],
+      "match": "math",
+      "category": "Finite fields",
+      "difficulty": "entry",
+      "explanation": "All parts in between are multiples of 3."
+    },
+    {
+      "id": "fin-count",
+      "type": "command",
+      "prompt": "How many fields are inside the field with 256 members, with itself?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Fields inside fields",
+      "difficulty": "entry",
+      "explanation": "$`256 = 2^8`$, and 8 has the divisors 1, 2, 4 and 8."
+    },
+    {
+      "id": "fin-nine",
+      "type": "command",
+      "prompt": "Is there a field with 9 members inside the field with 27 members? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Fields inside fields",
+      "difficulty": "entry",
+      "explanation": "$`9 = 3^2`$, $`27 = 3^3`$, and 2 doesn't divide 3."
+    },
+    {
+      "id": "fin-largest",
+      "type": "command",
+      "prompt": "What's the size of the largest field inside the one with 729 members, except itself?",
+      "accept": [
+        "27"
+      ],
+      "match": "math",
+      "category": "Fields inside fields",
+      "difficulty": "intermediate",
+      "explanation": "$`729 = 3^6`$, and the largest smaller divisor of 6 is 3."
+    },
+    {
+      "id": "fin-frobenius",
+      "type": "command",
+      "prompt": "What do you call the map that sends each member of a field with characteristic $`p`$ to its $`p`$-th power? One word.",
+      "accept": [
+        "frobenius",
+        "the frobenius map",
+        "frobenius map",
+        "the frobenius"
+      ],
+      "category": "Fields inside fields",
+      "difficulty": "entry",
+      "explanation": "It keeps plus and times."
+    },
+    {
+      "id": "fin-times",
+      "type": "command",
+      "prompt": "How often do you have to do the Frobenius map in the field with 32 members until everything is back?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Fields inside fields",
+      "difficulty": "intermediate",
+      "explanation": "$`32 = 2^5`$"
+    },
+    {
+      "id": "fin-count-four",
+      "type": "command",
+      "prompt": "How many monic irreducible polynomials of degree 4 are there over $`Z_3`$?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Fields inside fields",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{81 - 9}{4} = 18`$"
+    },
+    {
+      "id": "fin-factors",
+      "type": "command",
+      "prompt": "Into how many irreducible factors does $`x^{32} - x`$ split over $`Z_2`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Fields inside fields",
+      "difficulty": "advanced",
+      "explanation": "Two of degree 1, and $`\\frac{32 - 2}{5} = 6`$ of degree 5."
+    },
+    {
+      "id": "fin-minpoly",
+      "type": "command",
+      "prompt": "What's the degree of the smallest polynomial over $`Z_2`$ that has $`x^5`$ as a zero in the field $`Z_2[x]/(x^4 + x + 1)`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Fields inside fields",
+      "difficulty": "advanced",
+      "explanation": "$`x^5`$ goes to $`x^{10}`$, and then to $`x^{20} = x^5`$. So there are only two twins."
+    },
+    {
+      "id": "fha-distance",
+      "type": "command",
+      "prompt": "What's the Hamming distance of $`1011001`$ and $`1101011`$?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "entry",
+      "explanation": "They differ at the places 2, 3 and 6."
+    },
+    {
+      "id": "fha-repairs",
+      "type": "command",
+      "prompt": "A code has the smallest distance 8. How many flipped bits can it repair?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{7}{2}`$, rounded down."
+    },
+    {
+      "id": "fha-notices",
+      "type": "command",
+      "prompt": "A code has the smallest distance 6. How many flipped bits can it surely notice, if it doesn't repair?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "entry",
+      "explanation": "6 flips can lead to another word."
+    },
+    {
+      "id": "fha-repeat",
+      "type": "command",
+      "prompt": "You send each bit 7 times. How many flips can you repair for each bit?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "entry",
+      "explanation": "The distance is 7."
+    },
+    {
+      "id": "fha-words",
+      "type": "command",
+      "prompt": "How many words does a linear code with 5 free bits have?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "entry",
+      "explanation": "$`2^5 = 32`$"
+    },
+    {
+      "id": "fha-linear",
+      "type": "command",
+      "prompt": "A linear code is made by $`100110`$, $`010101`$ and $`001011`$. What's its smallest distance?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "intermediate",
+      "explanation": "None of the 7 words except 0 has fewer than three ones."
+    },
+    {
+      "id": "fha-room",
+      "type": "command",
+      "prompt": "A code of length 15 repairs one flip. How many words can it have at most?",
+      "accept": [
+        "2048"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "advanced",
+      "explanation": "Each ball has $`1 + 15 = 16`$ words: $`2^{15} : 16 = 2^{11}`$."
+    },
+    {
+      "id": "fha-place",
+      "type": "command",
+      "prompt": "In a Hamming code with 7 bits, the checks 1 and 2 fail, and check 4 is fine. Which place is wrong?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "entry",
+      "explanation": "$`1 + 2 = 3`$"
+    },
+    {
+      "id": "fha-word",
+      "type": "command",
+      "prompt": "The word $`1011101`$ of a Hamming code arrives with one wrong bit. Which place is wrong?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "intermediate",
+      "explanation": "The checks 1 and 2 are fine, and only check 4 fails."
+    },
+    {
+      "id": "fha-encode",
+      "type": "command",
+      "prompt": "The data bits 1, 1, 0, 0 go to the places 3, 5, 6 and 7. Which 7 bits do you send?",
+      "accept": [
+        "0111100",
+        "0 1 1 1 1 0 0"
+      ],
+      "category": "Distance and Hamming codes",
+      "difficulty": "intermediate",
+      "explanation": "Check 1 is even already. The checks 2 and 4 need a 1."
+    },
+    {
+      "id": "fha-checks",
+      "type": "command",
+      "prompt": "A Hamming code has 31 places. How many of them are check bits?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Distance and Hamming codes",
+      "difficulty": "intermediate",
+      "explanation": "$`2^5 - 1 = 31`$"
+    },
+    {
+      "id": "fcy-free",
+      "type": "command",
+      "prompt": "A cyclic code of length 15 has a generator of degree 4. How many free bits does it have?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "entry",
+      "explanation": "$`15 - 4 = 11`$"
+    },
+    {
+      "id": "fcy-turn",
+      "type": "command",
+      "prompt": "Turn the word $`1100101`$ by one place to the right.",
+      "accept": [
+        "1110010",
+        "1 1 1 0 0 1 0"
+      ],
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "entry",
+      "explanation": "The last bit comes to the front."
+    },
+    {
+      "id": "fcy-poly",
+      "type": "command",
+      "prompt": "Which polynomial belongs to the word $`01101`$, with the constant first?",
+      "accept": [
+        "x + x^2 + x^4"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "entry",
+      "explanation": "There are ones at the places of $`x`$, $`x^2`$ and $`x^4`$."
+    },
+    {
+      "id": "fcy-count",
+      "type": "command",
+      "prompt": "$`x^{15} + 1`$ has 5 different irreducible factors over $`Z_2`$. How many cyclic codes of length 15 are there?",
+      "accept": [
+        "32"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "intermediate",
+      "explanation": "Each factor is in the generator or not: $`2^5`$."
+    },
+    {
+      "id": "fcy-in",
+      "type": "command",
+      "prompt": "Is the word $`1110100`$ a multiple of $`x^3 + x + 1`$ over $`Z_2`$? The constant comes first. Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + x + x^2 + x^4`$: with $`x^4 = x^2 + x`$, the rest is 1."
+    },
+    {
+      "id": "fcy-burst",
+      "type": "command",
+      "prompt": "A CRC has a polynomial of degree 16 with a 1 at the end. Up to which length does it notice every burst of flips?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "intermediate",
+      "explanation": "The burst is a power of $`x`$ times a polynomial with a degree below 16."
+    },
+    {
+      "id": "fcy-value",
+      "type": "command",
+      "prompt": "The message 4, 1 becomes the polynomial $`4 + x`$ on $`Z_{11}`$. What's its value at 9?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "entry",
+      "explanation": "$`13 - 11 = 2`$"
+    },
+    {
+      "id": "fcy-lost",
+      "type": "command",
+      "prompt": "A Reed-Solomon code makes 20 numbers out of 12. How many numbers may get lost?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "entry",
+      "explanation": "Any 12 values are enough."
+    },
+    {
+      "id": "fcy-wrong",
+      "type": "command",
+      "prompt": "A Reed-Solomon code makes 20 numbers out of 12. How many wrong numbers can it repair, if you don't know where they are?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "intermediate",
+      "explanation": "Half as many as lost ones."
+    },
+    {
+      "id": "fcy-dist",
+      "type": "command",
+      "prompt": "What's the smallest distance of a Reed-Solomon code with length 10 and 3 free numbers?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "intermediate",
+      "explanation": "$`n - k + 1 = 8`$"
+    },
+    {
+      "id": "fcy-repair",
+      "type": "command",
+      "prompt": "A line on $`Z_7`$ was sent as its values at 0, 1, 2, 3 and 4. The word $`2, 5, 4, 4, 0`$ arrives, and one number is wrong. What should it be?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Cyclic codes and Reed-Solomon",
+      "difficulty": "advanced",
+      "explanation": "$`2 + 3x`$ has the values 2, 5, 1, 4 and 0."
+    },
+    {
+      "id": "fro-degree",
+      "type": "command",
+      "prompt": "What's the degree of $`\\mathbb{Q}(\\sqrt[5]{3})`$ over $`\\mathbb{Q}`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Numbers made of roots",
+      "difficulty": "entry",
+      "explanation": "$`x^5 - 3`$ is irreducible, by Eisenstein with 3."
+    },
+    {
+      "id": "fro-minimal",
+      "type": "command",
+      "prompt": "What's the minimal polynomial of $`3 - \\sqrt{2}`$?",
+      "accept": [
+        "x^2 - 6x + 7"
+      ],
+      "match": "math",
+      "category": "Numbers made of roots",
+      "difficulty": "intermediate",
+      "explanation": "The zeros $`3 \\pm \\sqrt{2}`$ have the sum 6 and the product 7."
+    },
+    {
+      "id": "fro-minimal-sum",
+      "type": "command",
+      "prompt": "What's the minimal polynomial of $`\\sqrt{2} + \\sqrt{5}`$?",
+      "accept": [
+        "x^4 - 14x^2 + 9"
+      ],
+      "match": "math",
+      "category": "Numbers made of roots",
+      "difficulty": "advanced",
+      "explanation": "$`z^2 = 7 + 2\\sqrt{10}`$, so $`(z^2 - 7)^2 = 40`$."
+    },
+    {
+      "id": "fro-inverse",
+      "type": "command",
+      "prompt": "Write $`\\frac{1}{3 + \\sqrt{8}}`$ without a fraction.",
+      "accept": [
+        "3 - 2*sqrt(2)"
+      ],
+      "match": "math",
+      "category": "Numbers made of roots",
+      "difficulty": "intermediate",
+      "explanation": "Multiply top and bottom by $`3 - \\sqrt{8}`$: $`9 - 8 = 1`$."
+    },
+    {
+      "id": "fro-tower",
+      "type": "command",
+      "prompt": "$`[L : K] = 3`$ and $`[M : L] = 4`$. What's $`[M : K]`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Numbers made of roots",
+      "difficulty": "entry",
+      "explanation": "Tower rule: $`4 \\cdot 3 = 12`$."
+    },
+    {
+      "id": "fro-both",
+      "type": "command",
+      "prompt": "What's the degree of $`\\mathbb{Q}(\\sqrt{3}, \\sqrt[3]{5})`$ over $`\\mathbb{Q}`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Numbers made of roots",
+      "difficulty": "intermediate",
+      "explanation": "2 and 3 both divide it, so it's 6."
+    },
+    {
+      "id": "fro-inside",
+      "type": "command",
+      "prompt": "Can a number of degree 4 be in a field of degree 10 over $`\\mathbb{Q}`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Numbers made of roots",
+      "difficulty": "intermediate",
+      "explanation": "4 doesn't divide 10."
+    },
+    {
+      "id": "fro-trans",
+      "type": "command",
+      "prompt": "What do you call numbers such as $`\\pi`$ that aren't a zero of any polynomial with fractions? One word.",
+      "accept": [
+        "transcendental",
+        "transcendental numbers",
+        "transcendental number"
+      ],
+      "category": "Numbers made of roots",
+      "difficulty": "entry",
+      "explanation": "Almost all real numbers are like that."
+    },
+    {
+      "id": "fro-eleven",
+      "type": "command",
+      "prompt": "Can you draw a regular polygon with 11 corners with ruler and compass? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Numbers made of roots",
+      "difficulty": "entry",
+      "explanation": "$`\\varphi(11) = 10`$ isn't a power of 2."
+    },
+    {
+      "id": "fro-twenty",
+      "type": "command",
+      "prompt": "Can you draw a regular polygon with 20 corners with ruler and compass? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Numbers made of roots",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(20) = 8`$"
+    },
+    {
+      "id": "fro-next",
+      "type": "command",
+      "prompt": "What's the next number of corners after 60 for which a regular polygon can be drawn with ruler and compass?",
+      "accept": [
+        "64"
+      ],
+      "match": "math",
+      "category": "Numbers made of roots",
+      "difficulty": "advanced",
+      "explanation": "$`\\varphi(64) = 32`$. 61, 62 and 63 don't give a power of 2."
+    },
+    {
+      "id": "fro-forty",
+      "type": "command",
+      "prompt": "Can you draw an angle of 40 degrees with ruler and compass? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Numbers made of roots",
+      "difficulty": "intermediate",
+      "explanation": "It's the angle in the middle of a polygon with 9 corners, and $`\\varphi(9) = 6`$."
+    },
+    {
+      "id": "fga-size",
+      "type": "command",
+      "prompt": "How many members does the Galois group of $`x^2 - 7`$ have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Galois groups",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{7}`$ stays, or it becomes $`-\\sqrt{7}`$."
+    },
+    {
+      "id": "fga-cube",
+      "type": "command",
+      "prompt": "How many members does the Galois group of $`x^3 - 7`$ have?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Galois groups",
+      "difficulty": "intermediate",
+      "explanation": "It's $`S_3`$: only one of the zeros is real."
+    },
+    {
+      "id": "fga-disc",
+      "type": "command",
+      "prompt": "What's the discriminant of $`x^3 - 7x + 7`$?",
+      "accept": [
+        "49"
+      ],
+      "match": "math",
+      "category": "Galois groups",
+      "difficulty": "intermediate",
+      "explanation": "$`-4p^3 - 27q^2 = 1372 - 1323 = 49`$. It's a square, so the group is $`Z_3`$."
+    },
+    {
+      "id": "fga-roots-eleven",
+      "type": "command",
+      "prompt": "How many members does the Galois group of $`x^{10} + x^9 + \\dots + x + 1`$ have?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Galois groups",
+      "difficulty": "intermediate",
+      "explanation": "The zeros are the 11th roots of one except 1, and the group is $`U_{11}`$."
+    },
+    {
+      "id": "fga-between",
+      "type": "command",
+      "prompt": "The Galois group of a splitting field is $`Z_{10}`$. How many fields are there from $`\\mathbb{Q}`$ to it, with both?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Galois groups",
+      "difficulty": "intermediate",
+      "explanation": "One for each divisor of 10."
+    },
+    {
+      "id": "fga-degree",
+      "type": "command",
+      "prompt": "A Galois group has 20 members. A subgroup has 5. What's the degree of its field over $`\\mathbb{Q}`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Galois groups",
+      "difficulty": "entry",
+      "explanation": "It's the number of cosets."
+    },
+    {
+      "id": "ffo-shift",
+      "type": "command",
+      "prompt": "Which number do you add to $`t`$ for $`x`$, so that the square goes away in $`x^3 - 12x^2 + 5`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Formulas with roots",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{12}{3} = 4`$, so $`x = t + 4`$."
+    },
+    {
+      "id": "ffo-solve",
+      "type": "command",
+      "prompt": "What's the only real zero of $`t^3 + 6t - 7`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Formulas with roots",
+      "difficulty": "intermediate",
+      "explanation": "$`1 + 6 - 7 = 0`$. The formula gives it as a sum of two ugly cube roots."
+    },
+    {
+      "id": "ffo-under",
+      "type": "command",
+      "prompt": "What's $`\\frac{q^2}{4} + \\frac{p^3}{27}`$ for $`t^3 + 3t + 4`$?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Formulas with roots",
+      "difficulty": "intermediate",
+      "explanation": "$`4 + 1 = 5`$"
+    },
+    {
+      "id": "ffo-s4",
+      "type": "command",
+      "prompt": "Is the group $`S_4`$ solvable? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Formulas with roots",
+      "difficulty": "entry",
+      "explanation": "That's why there's a formula for degree 4."
+    },
+    {
+      "id": "ffo-order-120",
+      "type": "command",
+      "prompt": "Is the group $`Z_{60} \\times D_7`$ solvable? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Formulas with roots",
+      "difficulty": "advanced",
+      "explanation": "Go down over the turns of $`D_7`$. Every quotient is commutative."
+    },
+    {
+      "id": "ffo-ten",
+      "type": "command",
+      "prompt": "Can the zeros of $`x^{10} - 4x^2 + 2`$ be written with roots? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Formulas with roots",
+      "difficulty": "advanced",
+      "explanation": "With $`y = x^2`$, it's $`y^5 - 4y + 2`$, and its group is $`S_5`$."
+    },
+    {
+      "id": "ffo-real",
+      "type": "command",
+      "prompt": "How many real zeros does $`x^5 - 10x + 2`$ have?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Formulas with roots",
+      "difficulty": "intermediate",
+      "explanation": "The values at $`-2`$, 0, 1 and 2 are $`-10`$, 2, $`-7`$ and 14."
+    }
+  ]
+}

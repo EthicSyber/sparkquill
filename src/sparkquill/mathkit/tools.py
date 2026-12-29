@@ -19,6 +19,7 @@ from . import bases as bs
 from . import bends as be
 from . import calculus as ca
 from . import chance as pr
+from . import codes as cd
 from . import conics
 from . import estimates as es
 from . import columns as co
@@ -49,6 +50,7 @@ from . import parts as pt, ratios as ra, signs as sg, tenths as te
 from . import peaks as pk
 from . import perpendicular as pp
 from . import rings as ri
+from . import roots as ro
 from . import rounding as rd
 from . import samples as sa
 from . import series as se
@@ -3280,6 +3282,51 @@ def t_irreducible(t, clock=None):
     return Answer(("word", "not irreducible"), [("It's a product of smaller ones.", tree_of(made))])
 
 
+def _word_on_clock(n: int = 1, more: bool = False):
+    """The arguments of a tool for codes: a list, some whole numbers, and the clock at the end if there is one."""
+    def read(xs, *ts):
+        ns = [_int(value_of(t)) for t in ts[:n - 1]]
+        return (_ints(value_of(xs)), *ns, _clock_size(ts[-1])) if more else (_ints(value_of(xs)), *ns)
+    return read
+
+
+def _code_rows(rows, clock):
+    m = value_of(rows)
+    rows = [_ints(r) for r in m] if isinstance(m, list) and isinstance(m[0], list) else [_ints(m)]
+    return rows, _clock_size(clock)
+
+
+def _cyclic(g, length, clock):
+    (p,), n, x = _polys_on_clock(g, clock)[:1], *_polys_on_clock(g, clock)[1:]
+    return p, _int(value_of(length)), n, x
+
+
+def _rest_power(g, k, f, clock):
+    a, b, n, x = _polys_on_clock(g, f, clock)
+    return a, _int(value_of(k)), b, n, x
+
+
+def _one_poly(t) -> tuple[list[Q]]:
+    e = _expr(value_of(t))
+    names = letters(e)
+    p = al.poly_of(e, names[0]) if len(names) == 1 else None
+    if p is None:
+        raise MathDomainError("This needs a polynomial in one letter with plain numbers.")
+    return (p,)
+
+
+def t_minimal(t):
+    e = _expr(value_of(t))
+    if letters(e):
+        raise MathDomainError("This needs a number, without letters.")
+    return Answer(*ro.smallest(expand(e)))
+
+
+def t_cardano(t):
+    found, *rest = ro.cardano(*_one_poly(t))
+    return Answer(found if isinstance(found, tuple) else value_of(parse(found)), *rest)
+
+
 def t_units(n):
     k = _int(n)
     if not 2 <= k <= 60:
@@ -3863,6 +3910,23 @@ TOOLS = (
     _t(9, "irreducibles(clock, degree)", "How many polynomials of a degree can't be factored over a clock.", "irreducibles(Z_2, 4)", _ring_tool(ri.irreducibles, lambda t, d: (_clock_size(t), _int(value_of(d)))), 2),
     _t(9, "restring(polynomial, clock)", "Calculate with the rests after dividing by a polynomial. Is it a field?", "restring(x^2 + x + 1, Z_2)", _ring_tool(ri.rest_ring, _polys_on_clock), 2),
     _t(9, "restinverse(a, polynomial, clock)", "The partner of a rest that makes 1 with it.", "restinverse(x + 1, x^2 + 2, Z_5)", _ring_tool(ri.rest_inverse, _polys_on_clock), 3),
+    _t(9, "finitefield(size)", "Whether there's a field with so many members, and how to build it.", "finitefield(16)", _ring_tool(cd.finite_field, lambda t: (_int(value_of(t)),)), 1),
+    _t(9, "powertable(a, polynomial, clock)", "The powers of a rest until one of them is 1.", "powertable(x, x^3 + x + 1, Z_2)", _ring_tool(cd.power_table, _polys_on_clock), 3),
+    _t(9, "restpower(a, exponent, polynomial, clock)", "A high power of a rest, by squaring.", "restpower(x, 100, x^3 + x + 1, Z_2)", _ring_tool(cd.rest_power, _rest_power), 4),
+    _t(9, "minpoly(a, polynomial, clock)", "The smallest polynomial over a clock that has this member of a field as a zero.", "minpoly(x + 1, x^4 + x + 1, Z_2)", _ring_tool(cd.smallest_polynomial, _polys_on_clock), 3),
+    _t(9, "hamming(a, b)", "At how many places two words differ.", "hamming([1, 0, 1, 1], [1, 1, 1, 0])", _ring_tool(cd.hamming, lambda a, b: (_ints(value_of(a)), _ints(value_of(b)))), 2),
+    _t(9, "code(rows, clock)", "A code from a few of its words: length, free numbers and smallest distance.", "code([[1, 0, 0, 1, 1], [0, 1, 1, 0, 1]], Z_2)", _ring_tool(cd.code, _code_rows), 2),
+    _t(9, "cycliccode(polynomial, length, clock)", "The code of all multiples of a polynomial.", "cycliccode(x^3 + x + 1, 7, Z_2)", _ring_tool(cd.cyclic_code, _cyclic), 3),
+    _t(9, "checkbits(bits)", "Add checks to some bits, so that one mistake can be repaired.", "checkbits([1, 0, 1, 1])", _ring_tool(cd.check_bits, _word_on_clock()), 1),
+    _t(9, "repairbits(bits)", "Find and repair one flipped bit.", "repairbits([0, 1, 1, 0, 1, 1, 1])", _ring_tool(cd.repair_bits, _word_on_clock()), 1),
+    _t(9, "reedsolomon(message, length, clock)", "Send the values of a polynomial instead of a message.", "reedsolomon([3, 2], 6, Z_7)", _ring_tool(cd.reed_solomon, _word_on_clock(2, True)), 3),
+    _t(9, "rsrepair(values, many, clock)", "Find a message with so many numbers again, though some values are wrong.", "rsrepair([3, 5, 0, 2, 6, 6], 2, Z_7)", _ring_tool(cd.rs_repair, _word_on_clock(2, True)), 3),
+    _t(9, "minimal(number)", "The polynomial of the smallest degree that has a number made of roots as a zero.", "minimal(sqrt(2) + sqrt(3))", t_minimal, 1),
+    _t(9, "rulerandcompass(corners)", "Whether ruler and compass are enough for a regular polygon.", "rulerandcompass(17)", _ring_tool(ro.polygon, lambda t: (_int(value_of(t)),)), 1),
+    _t(9, "cardano(polynomial)", "A zero of a polynomial of degree 3, by the old formula.", "cardano(x^3 + 6x - 20)", t_cardano, 1),
+    _t(9, "splittypes(polynomial)", "How a polynomial splits on many clocks, and what that says about its group.", "splittypes(x^5 - x - 1)", _ring_tool(ro.split_types, _one_poly), 1),
+    _t(9, "galois(polynomial)", "The group of a polynomial up to degree 5: which moves of the zeros keep all rules.", "galois(x^4 - 2)", _ring_tool(ro.galois, _one_poly), 1),
+    _t(9, "solvable(group)", "Whether a group comes down to 1 in steps that commute.", "solvable(S_4)", _ring_tool(ro.solvable, lambda t: (_group(t),)), 1),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),
@@ -3998,7 +4062,8 @@ LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "
                "members", "makes", "issubgroup", "subgroups", "cosets", "conjugates", "center", "commutes", "isnormal", "quotient", "whichgroup", "keepsrule", "kernel", "automorphisms",
                "orbits", "groupsize", "stabilizer", "patterns", "inventory", "cycleindex", "commutator", "farthest", "fewestmoves", "rubik",
                "ring", "zerodivisors", "idempotents", "gaussdivide", "gaussgcd", "gaussfactor", "twosquares", "polymod", "zerosmod", "dividemod", "gcdmod", "factormod",
-               "irreducible", "irreducibles", "restring", "restinverse")
+               "irreducible", "irreducibles", "restring", "restinverse", "finitefield", "powertable", "restpower", "minpoly", "hamming", "code", "cycliccode", "checkbits", "repairbits", "reedsolomon", "rsrepair",
+               "minimal", "rulerandcompass", "cardano", "splittypes", "galois", "solvable")
 
 #: The tools that know the turns of Rubik's cube, where R' is the way back from R.
 CUBE_TOOLS = ("orbits", "groupsize", "stabilizer", "patterns", "farthest", "fewestmoves", "rubik")

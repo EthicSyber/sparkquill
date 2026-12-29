@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.91.0] - 2026-12-29
+
+### Added
+
+- **Abstract algebra, unit 5: fields and codes.** 16 lessons, AB64 to AB79: how many members, powers make everything, one field of each size, a field in a field, how far apart, seven bits for four, codes that turn, scratched discs, add a root, stack them up, ruler and compass, swap the zeros, two family trees, a formula for degree three, step by step down, and no formula for degree five. The track is complete: 80 lessons, from a square cut out of paper to the theorem of Abel and Ruffini.
+- **Fields and codes**, a deck of 66 questions with typed answers, 64 more questions in the lesson quiz, and 18 achievements, one of them for the whole track.
+- **Endless fields and codes**: 44 kinds of questions with new numbers on every run, on the site and with `sparkquill generate fields-and-codes`.
+- **Seventeen math tools for fields, codes and equations**: `finitefield`, `powertable`, `restpower` and `minpoly` calculate in finite fields, `hamming`, `code`, `cycliccode`, `checkbits`, `repairbits`, `reedsolomon` and `rsrepair` are for codes, `minimal` finds the smallest polynomial of a number made of roots, `rulerandcompass` says which regular polygons can be drawn, and `cardano`, `splittypes`, `galois` and `solvable` take an equation apart.
+
 ## [2.90.0] - 2026-12-29
 
 ### Added
@@ -3281,7 +3290,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.90.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.0...HEAD
+[2.91.0]: https://github.com/EthicSyber/sparkquill/compare/v2.90.0...v2.91.0
 [2.90.0]: https://github.com/EthicSyber/sparkquill/compare/v2.89.0...v2.90.0
 [2.89.0]: https://github.com/EthicSyber/sparkquill/compare/v2.88.0...v2.89.0
 [2.88.0]: https://github.com/EthicSyber/sparkquill/compare/v2.87.0...v2.88.0

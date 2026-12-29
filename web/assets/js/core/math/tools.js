@@ -15,6 +15,7 @@ import * as es from './estimates.js';
 import * as ca from './calculus.js';
 import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
+import * as cd from './codes.js';
 import * as co from './columns.js';
 import * as cn from './connections.js';
 import * as ct from './counting.js';
@@ -51,6 +52,7 @@ import * as gi from './insides.js';
 import * as gr from './symmetry.js';
 import * as mv from './moves.js';
 import * as ri from './rings.js';
+import * as ro from './roots.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
 import * as tr from './trig.js';
@@ -2503,6 +2505,34 @@ function polysOnClock(...ts) {
   return [...ps.map((p) => ri.onClock(p, n)), n, x];
 }
 
+const smallInts = (t) => wholes(valueOf(t)).map(Number);
+const wordOnClock = (xs, k, clock) => [smallInts(xs), smallInt(valueOf(k)), clockOf(clock)];
+
+function codeRows(rows, clock) {
+  const m = valueOf(rows);
+  const all = Array.isArray(m) && Array.isArray(m[0]) ? m : [m];
+  return [all.map((r) => wholes(r).map(Number)), clockOf(clock)];
+}
+
+function onePoly(t) {
+  const e = expression(valueOf(t));
+  const names = letters(e);
+  const p = names.length === 1 ? al.polyOf(e, names[0]) : null;
+  if (p) return [p];
+  throw new MathDomainError('This needs a polynomial in one letter with plain numbers.');
+}
+
+function minimal(t) {
+  const e = expression(valueOf(t));
+  if (letters(e).length) throw new MathDomainError('This needs a number, without letters.');
+  return explained(ro.smallest(expand(e)));
+}
+
+function cardanoTool(t) {
+  const [found, ...rest] = ro.cardano(...onePoly(t));
+  return explained([typeof found === 'string' ? valueOf(parse(found)) : found, ...rest]);
+}
+
 function irreducible(t, clock) {
   if (clock) return explained(ri.irreducibleOnClock(...polysOnClock(t, clock)));
   const [[p], x] = polysIn([t]);
@@ -3244,6 +3274,29 @@ const RUN = {
   irreducibles: ringTool(ri.irreducibles, (t, d) => [clockOf(t), smallInt(valueOf(d))]),
   restring: ringTool(ri.restRing, polysOnClock),
   restinverse: ringTool(ri.restInverse, polysOnClock),
+  finitefield: ringTool(cd.finiteField, (t) => [smallInt(valueOf(t))]),
+  powertable: ringTool(cd.powerTable, polysOnClock),
+  restpower: ringTool(cd.restPower, (g, k, p, clock) => {
+    const [a, b, n, x] = polysOnClock(g, p, clock);
+    return [a, smallInt(valueOf(k)), b, n, x];
+  }),
+  minpoly: ringTool(cd.smallestPolynomial, polysOnClock),
+  hamming: ringTool(cd.hamming, (a, b) => [smallInts(a), smallInts(b)]),
+  code: ringTool(cd.code, codeRows),
+  cycliccode: ringTool(cd.cyclicCode, (g, length, clock) => {
+    const [p, n, x] = polysOnClock(g, clock);
+    return [p, smallInt(valueOf(length)), n, x];
+  }),
+  checkbits: ringTool(cd.checkBits, (xs) => [smallInts(xs)]),
+  repairbits: ringTool(cd.repairBits, (xs) => [smallInts(xs)]),
+  reedsolomon: ringTool(cd.reedSolomon, wordOnClock),
+  rsrepair: ringTool(cd.rsRepair, wordOnClock),
+  minimal,
+  rulerandcompass: ringTool(ro.polygon, (t) => [smallInt(valueOf(t))]),
+  cardano: cardanoTool,
+  splittypes: ringTool(ro.splitTypes, onePoly),
+  galois: ringTool(ro.galois, onePoly),
+  solvable: ofGroup(ro.solvable),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),
@@ -3338,6 +3391,23 @@ const LOGIC_TOOLS = [
   'irreducibles',
   'restring',
   'restinverse',
+  'finitefield',
+  'powertable',
+  'restpower',
+  'minpoly',
+  'hamming',
+  'code',
+  'cycliccode',
+  'checkbits',
+  'repairbits',
+  'reedsolomon',
+  'rsrepair',
+  'minimal',
+  'rulerandcompass',
+  'cardano',
+  'splittypes',
+  'galois',
+  'solvable',
 ];
 /** The tools that know the turns of Rubik's cube, where R' is the way back from R. */
 const CUBE_TOOLS = ['orbits', 'groupsize', 'stabilizer', 'patterns', 'farthest', 'fewestmoves', 'rubik'];

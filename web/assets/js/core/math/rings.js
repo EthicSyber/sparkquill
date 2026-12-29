@@ -20,11 +20,11 @@ const MAX_SHOWN = 40;
 // --- small helpers ------------------------------------------------------------
 
 const some = (xs) => xs.slice(0, MAX_SHOWN).join(', ') + (xs.length > MAX_SHOWN ? ', ...' : '');
-const mod = (a, n) => ((a % n) + n) % n;
+export const mod = (a, n) => ((a % n) + n) % n;
 const total = (ns) => ns.reduce((a, b) => a + b, 0);
 
 /** The prime factors of a number, each with its power. */
-function factorize(n) {
+export function factorize(n) {
   const out = [];
   for (let p = 2; p * p <= n; p += 1) {
     let k = 0;
@@ -37,7 +37,7 @@ function factorize(n) {
 
 const isPrime = (n) => n > 1 && factorize(n)[0][0] === n;
 
-function inverse(a, n) {
+export function inverse(a, n) {
   let [r, next, x, y] = [n, mod(a, n), 0, 1];
   while (next) {
     const q = Math.floor(r / next);
@@ -264,7 +264,7 @@ export const onClock = (p, n) => {
 const isZero = (p) => p.length === 1 && !p[0];
 const isOne = (p) => p.length === 1 && p[0] === 1;
 
-function trim(p) {
+export function trim(p) {
   let n = p.length;
   while (n > 1 && !p[n - 1]) n -= 1;
   return p.slice(0, n);
@@ -273,7 +273,7 @@ function trim(p) {
 /** x^k, with a number in front. */
 const powerOf = (k, c = 1) => [...Array(k).fill(0), c];
 
-function text(p, x) {
+export function text(p, x) {
   const out = [];
   for (let k = p.length - 1; k >= 0; k -= 1) {
     const power = k ? x + raised(k) : '';
@@ -282,16 +282,16 @@ function text(p, x) {
   return out.join(' + ') || '0';
 }
 
-function mul(a, b, n) {
+export function mul(a, b, n) {
   const out = Array(a.length + b.length - 1).fill(0);
   a.forEach((x, i) => x && b.forEach((y, j) => (out[i + j] = (out[i + j] + x * y) % n)));
   return trim(out);
 }
 
 /** a + c * b */
-const add = (a, b, n, c = 1) => trim(upTo(Math.max(a.length, b.length), (i) => mod((a[i] ?? 0) + c * (b[i] ?? 0), n)));
+export const add = (a, b, n, c = 1) => trim(upTo(Math.max(a.length, b.length), (i) => mod((a[i] ?? 0) + c * (b[i] ?? 0), n)));
 
-function divide(a, b, n) {
+export function divide(a, b, n) {
   const turn = inverse(b.at(-1), n);
   let rest = a;
   const out = Array(Math.max(1, a.length - b.length + 1)).fill(0);
@@ -313,16 +313,16 @@ function common(a, b, n) {
   return isZero(a) ? a : monic(a, n);
 }
 
-function fits(...ps) {
+export function fits(...ps) {
   if (ps.some((p) => p.length > MAX_POWER + 1)) throw new MathLimitError(`The powers can go up to ${MAX_POWER} here.`);
 }
 
-function primeClock(n, why) {
+export function primeClock(n, why) {
   if (n < 2 || n > MAX_PRIME) throw new MathLimitError(`The clock can have from 2 to ${MAX_PRIME} numbers here.`);
   if (!isPrime(n)) throw new MathDomainError(`${why}, so the clock needs a prime number of hours, and ${n} isn't one.`);
 }
 
-const TO_DIVIDE = 'To divide, every number except 0 needs a partner';
+export const TO_DIVIDE = 'To divide, every number except 0 needs a partner';
 const TO_FACTOR = 'Factors are only clear if every number except 0 has a partner';
 
 export function polyOnClock(p, n, x) {
@@ -417,7 +417,7 @@ function bySize([p], [q]) {
 }
 
 /** The monic irreducible factors over a clock with a prime number of hours, the small ones first. */
-function factorsOf(p, n) {
+export function factorsOf(p, n) {
   p = monic(p, n);
   const out = [];
   if (p.length > 1) {
@@ -557,7 +557,7 @@ export function irreducibleOnClock(p, n, x) {
 }
 
 /** Every polynomial with a degree below d, in order. */
-const allBelow = (n, d) => upTo(n ** d, (k) => upTo(d, (i) => Math.floor(k / n ** i) % n));
+export const allBelow = (n, d) => upTo(n ** d, (k) => upTo(d, (i) => Math.floor(k / n ** i) % n));
 
 function signOf(n) {
   const fs = factorize(n);

@@ -6665,6 +6665,1670 @@
       "answer": "C",
       "category": "AB63: When the rests are a field",
       "explanation": "Such an ideal is called maximal."
+    },
+    {
+      "id": "ab64-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the characteristic of a finite field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How many members it has"
+        },
+        {
+          "id": "B",
+          "text": "The largest number in it"
+        },
+        {
+          "id": "C",
+          "text": "How many generators it has"
+        },
+        {
+          "id": "D",
+          "text": "How many ones you add until you get 0"
+        }
+      ],
+      "answer": "D",
+      "category": "AB64: How many members?",
+      "explanation": "In a field with 8 members, $`1 + 1 = 0`$, so it's 2."
+    },
+    {
+      "id": "ab64-q2",
+      "type": "multiple-choice",
+      "prompt": "Why can't the characteristic be 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "6 is an even number"
+        },
+        {
+          "id": "B",
+          "text": "Then 2 ones times 3 ones would be 0"
+        },
+        {
+          "id": "C",
+          "text": "No field has 6 zeros"
+        },
+        {
+          "id": "D",
+          "text": "6 has too many divisors"
+        }
+      ],
+      "answer": "B",
+      "category": "AB64: How many members?",
+      "explanation": "A field has no zero divisors, so the characteristic is a prime number."
+    },
+    {
+      "id": "ab64-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does a finite field have $`p^n`$ members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's a product of $`n`$ clocks"
+        },
+        {
+          "id": "B",
+          "text": "Every field is a clock"
+        },
+        {
+          "id": "C",
+          "text": "It's a vector space over $`Z_p`$"
+        },
+        {
+          "id": "D",
+          "text": "Its members are all prime numbers"
+        }
+      ],
+      "answer": "C",
+      "category": "AB64: How many members?",
+      "explanation": "With a basis of $`n`$ members, there are $`p`$ choices for each of the $`n`$ numbers."
+    },
+    {
+      "id": "ab64-q4",
+      "type": "multiple-choice",
+      "prompt": "Which field has the characteristic 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\mathbb{R}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_7`$"
+        },
+        {
+          "id": "C",
+          "text": "The field with 9 members"
+        },
+        {
+          "id": "D",
+          "text": "The fractions of polynomials over $`Z_3`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB64: How many members?",
+      "explanation": "However many ones you add, you never get 0 there."
+    },
+    {
+      "id": "ab65-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a primitive member of a finite field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The smallest member above 1"
+        },
+        {
+          "id": "B",
+          "text": "One that isn't a power of anything"
+        },
+        {
+          "id": "C",
+          "text": "One that is its own inverse"
+        },
+        {
+          "id": "D",
+          "text": "One whose powers are all members except 0"
+        }
+      ],
+      "answer": "D",
+      "category": "AB65: Powers make everything",
+      "explanation": "The units are a clock, and a primitive member is a generator of it."
+    },
+    {
+      "id": "ab65-q2",
+      "type": "multiple-choice",
+      "prompt": "How does a list of powers help with multiplying?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You only add the rests"
+        },
+        {
+          "id": "B",
+          "text": "All products become 1"
+        },
+        {
+          "id": "C",
+          "text": "You only add the exponents"
+        },
+        {
+          "id": "D",
+          "text": "You multiply the exponents"
+        }
+      ],
+      "answer": "C",
+      "category": "AB65: Powers make everything",
+      "explanation": "$`x^4 \\cdot x^6 = x^{10}`$, and with $`x^7 = 1`$ that's $`x^3`$."
+    },
+    {
+      "id": "ab65-q3",
+      "type": "multiple-choice",
+      "prompt": "In a field with $`q`$ members, what's $`a^q`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "$`a`$"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "$`qa`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB65: Powers make everything",
+      "explanation": "$`a^{q - 1} = 1`$ for $`a \\ne 0`$, and 0 also stays 0."
+    },
+    {
+      "id": "ab65-q4",
+      "type": "multiple-choice",
+      "prompt": "Which number can **not** be the order of a member of a field with 16 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "15"
+        }
+      ],
+      "answer": "B",
+      "category": "AB65: Powers make everything",
+      "explanation": "The order divides $`16 - 1 = 15`$."
+    },
+    {
+      "id": "ab66-q1",
+      "type": "multiple-choice",
+      "prompt": "Which polynomial has all members of a field with $`q`$ members as its zeros?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`x^q - 1`$"
+        },
+        {
+          "id": "B",
+          "text": "$`x^q - x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`x^{q - 1} + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`x^2 - q`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB66: One field of each size",
+      "explanation": "Because $`a^q = a`$ for every member."
+    },
+    {
+      "id": "ab66-q2",
+      "type": "multiple-choice",
+      "prompt": "Over $`Z_2`$, which irreducible polynomials are factors of $`x^{16} - x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those with the degree 1, 2 or 4"
+        },
+        {
+          "id": "B",
+          "text": "Only those with the degree 4"
+        },
+        {
+          "id": "C",
+          "text": "Those with a degree up to 4"
+        },
+        {
+          "id": "D",
+          "text": "Those with the degree 1, 2, 4 or 8"
+        }
+      ],
+      "answer": "A",
+      "category": "AB66: One field of each size",
+      "explanation": "$`16 = 2^4`$, and the degrees are the divisors of 4."
+    },
+    {
+      "id": "ab66-q3",
+      "type": "multiple-choice",
+      "prompt": "You build a field with $`x^3 + x + 1`$ and one with $`x^3 + x^2 + 1`$ over $`Z_2`$. How do they differ?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them has more members"
+        },
+        {
+          "id": "B",
+          "text": "Only in the names of the members"
+        },
+        {
+          "id": "C",
+          "text": "One of them isn't a field"
+        },
+        {
+          "id": "D",
+          "text": "They have different characteristics"
+        }
+      ],
+      "answer": "B",
+      "category": "AB66: One field of each size",
+      "explanation": "Two finite fields of the same size are always the same."
+    },
+    {
+      "id": "ab66-q4",
+      "type": "multiple-choice",
+      "prompt": "Is there an irreducible polynomial of degree 100 over $`Z_2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, only up to the degree 32"
+        },
+        {
+          "id": "B",
+          "text": "Yes, there's one of every degree"
+        },
+        {
+          "id": "C",
+          "text": "No, 100 isn't a prime number"
+        },
+        {
+          "id": "D",
+          "text": "Nobody knows that yet"
+        }
+      ],
+      "answer": "B",
+      "category": "AB66: One field of each size",
+      "explanation": "The count is about $`\\frac{2^{100}}{100}`$, and never 0."
+    },
+    {
+      "id": "ab67-q1",
+      "type": "multiple-choice",
+      "prompt": "When is a field with $`p^m`$ members inside the one with $`p^n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If $`m < n`$"
+        },
+        {
+          "id": "B",
+          "text": "If $`m`$ divides $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "If $`p`$ divides $`m`$"
+        },
+        {
+          "id": "D",
+          "text": "If $`m + n`$ is even"
+        }
+      ],
+      "answer": "B",
+      "category": "AB67: A field in a field",
+      "explanation": "The large field is a vector space over the small one, so $`p^n`$ is a power of $`p^m`$."
+    },
+    {
+      "id": "ab67-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the Frobenius map do with a member $`a`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sends it to $`pa`$"
+        },
+        {
+          "id": "B",
+          "text": "It sends it to $`a^p`$"
+        },
+        {
+          "id": "C",
+          "text": "It sends it to $`a + 1`$"
+        },
+        {
+          "id": "D",
+          "text": "It sends it to $`\\frac{1}{a}`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB67: A field in a field",
+      "explanation": "It keeps plus, by the freshman's dream, and it keeps times."
+    },
+    {
+      "id": "ab67-q3",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ has numbers from $`Z_p`$, and $`a`$ is a zero of $`f`$ in a larger field. What else is a zero?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`pa`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-a`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a + p`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a^p`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB67: A field in a field",
+      "explanation": "The Frobenius map doesn't change the numbers of $`f`$."
+    },
+    {
+      "id": "ab67-q4",
+      "type": "multiple-choice",
+      "prompt": "Which field is **not** inside the one with 64 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one with 2 members"
+        },
+        {
+          "id": "B",
+          "text": "The one with 4 members"
+        },
+        {
+          "id": "C",
+          "text": "The one with 8 members"
+        },
+        {
+          "id": "D",
+          "text": "The one with 16 members"
+        }
+      ],
+      "answer": "D",
+      "category": "AB67: A field in a field",
+      "explanation": "$`16 = 2^4`$, $`64 = 2^6`$, and 4 doesn't divide 6."
+    },
+    {
+      "id": "ab68-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the Hamming distance count?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The places where two words differ"
+        },
+        {
+          "id": "B",
+          "text": "The ones in both words together"
+        },
+        {
+          "id": "C",
+          "text": "The words between two words"
+        },
+        {
+          "id": "D",
+          "text": "The bits that a wire can carry"
+        }
+      ],
+      "answer": "A",
+      "category": "AB68: How far apart?",
+      "explanation": "$`101`$ and $`110`$ differ at two places."
+    },
+    {
+      "id": "ab68-q2",
+      "type": "multiple-choice",
+      "prompt": "The smallest distance of a code is 5. How many flipped bits can it repair?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "4"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "C",
+      "category": "AB68: How far apart?",
+      "explanation": "$`\\frac{5 - 1}{2} = 2`$"
+    },
+    {
+      "id": "ab68-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the smallest distance of a linear code quickly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Count the ones of each word that isn't 0"
+        },
+        {
+          "id": "B",
+          "text": "Compare the first and the last word"
+        },
+        {
+          "id": "C",
+          "text": "Count the words, and halve that"
+        },
+        {
+          "id": "D",
+          "text": "Take the length minus the free bits"
+        }
+      ],
+      "answer": "A",
+      "category": "AB68: How far apart?",
+      "explanation": "The difference of two words is a word of the code, too."
+    },
+    {
+      "id": "ab68-q4",
+      "type": "multiple-choice",
+      "prompt": "What do the numbers in $`[7, 4, 3]`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Length, free bits, smallest distance"
+        },
+        {
+          "id": "B",
+          "text": "Length, smallest distance, free bits"
+        },
+        {
+          "id": "C",
+          "text": "Free bits, checks, flips"
+        },
+        {
+          "id": "D",
+          "text": "Words, ones, zeros"
+        }
+      ],
+      "answer": "A",
+      "category": "AB68: How far apart?",
+      "explanation": "7 bits are sent, 4 of them are free, and two words differ at 3 places or more."
+    },
+    {
+      "id": "ab69-q1",
+      "type": "multiple-choice",
+      "prompt": "In a Hamming code with 7 bits, the checks 2 and 4 fail. Which place do you flip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "B",
+      "category": "AB69: Seven bits for four",
+      "explanation": "Add the names of the failed checks."
+    },
+    {
+      "id": "ab69-q2",
+      "type": "multiple-choice",
+      "prompt": "Why are the check bits at the places 1, 2 and 4?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They arrive first"
+        },
+        {
+          "id": "B",
+          "text": "They are flipped less often"
+        },
+        {
+          "id": "C",
+          "text": "The other places are too far away"
+        },
+        {
+          "id": "D",
+          "text": "Each of them is in only one check"
+        }
+      ],
+      "answer": "D",
+      "category": "AB69: Seven bits for four",
+      "explanation": "So you can choose each check bit without disturbing the other checks."
+    },
+    {
+      "id": "ab69-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that the Hamming code with 7 bits is perfect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The balls around its words fill everything"
+        },
+        {
+          "id": "B",
+          "text": "It repairs any number of mistakes"
+        },
+        {
+          "id": "C",
+          "text": "It never makes a mistake"
+        },
+        {
+          "id": "D",
+          "text": "It has no check bits"
+        }
+      ],
+      "answer": "A",
+      "category": "AB69: Seven bits for four",
+      "explanation": "16 balls with 8 words each: $`16 \\cdot 8 = 128 = 2^7`$."
+    },
+    {
+      "id": "ab69-q4",
+      "type": "multiple-choice",
+      "prompt": "Two bits flip in a Hamming code with 7 bits, and you repair it as usual. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both mistakes are repaired"
+        },
+        {
+          "id": "B",
+          "text": "One of the mistakes is repaired"
+        },
+        {
+          "id": "C",
+          "text": "You flip a third, correct bit"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, because no check fails"
+        }
+      ],
+      "answer": "C",
+      "category": "AB69: Seven bits for four",
+      "explanation": "The checks point at another place, so three bits are wrong now."
+    },
+    {
+      "id": "ab70-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the cyclic codes of length $`n`$ in $`Z_2[x]/(x^n - 1)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The units"
+        },
+        {
+          "id": "B",
+          "text": "The irreducible members"
+        },
+        {
+          "id": "C",
+          "text": "The zero divisors"
+        },
+        {
+          "id": "D",
+          "text": "The ideals"
+        }
+      ],
+      "answer": "D",
+      "category": "AB70: Codes that turn",
+      "explanation": "Closed under plus, and under times $`x`$, which turns a word."
+    },
+    {
+      "id": "ab70-q2",
+      "type": "multiple-choice",
+      "prompt": "What does times $`x`$ do with a word, if $`x^n = 1`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns it by one place"
+        },
+        {
+          "id": "B",
+          "text": "It flips every bit"
+        },
+        {
+          "id": "C",
+          "text": "It adds a check bit"
+        },
+        {
+          "id": "D",
+          "text": "It deletes the last bit"
+        }
+      ],
+      "answer": "A",
+      "category": "AB70: Codes that turn",
+      "explanation": "The bit that falls off at the end comes back in front."
+    },
+    {
+      "id": "ab70-q3",
+      "type": "multiple-choice",
+      "prompt": "How does a network card check a packet with a CRC?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It compares it with a second copy"
+        },
+        {
+          "id": "B",
+          "text": "It counts the ones"
+        },
+        {
+          "id": "C",
+          "text": "It divides, and looks at the rest"
+        },
+        {
+          "id": "D",
+          "text": "It looks for prime factors"
+        }
+      ],
+      "answer": "C",
+      "category": "AB70: Codes that turn",
+      "explanation": "The sender made the packet a multiple of a fixed polynomial."
+    },
+    {
+      "id": "ab70-q4",
+      "type": "multiple-choice",
+      "prompt": "Why doesn't a CRC protect from an attacker?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only works for short messages"
+        },
+        {
+          "id": "B",
+          "text": "The polynomial is kept secret"
+        },
+        {
+          "id": "C",
+          "text": "Anybody can calculate a new, fitting rest"
+        },
+        {
+          "id": "D",
+          "text": "It repairs what the attacker did"
+        }
+      ],
+      "answer": "C",
+      "category": "AB70: Codes that turn",
+      "explanation": "It's made for accidents, and the polynomial is public."
+    },
+    {
+      "id": "ab71-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a Reed-Solomon code send?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zeros of a polynomial"
+        },
+        {
+          "id": "B",
+          "text": "Three copies of each number"
+        },
+        {
+          "id": "C",
+          "text": "Values of a polynomial"
+        },
+        {
+          "id": "D",
+          "text": "The factors of a number"
+        }
+      ],
+      "answer": "C",
+      "category": "AB71: Scratched discs",
+      "explanation": "The message gives the numbers in front of the powers."
+    },
+    {
+      "id": "ab71-q2",
+      "type": "multiple-choice",
+      "prompt": "A message has 4 numbers, and 10 values are sent. How many values may get lost?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "5"
+        },
+        {
+          "id": "D",
+          "text": "3"
+        }
+      ],
+      "answer": "B",
+      "category": "AB71: Scratched discs",
+      "explanation": "Any 4 values are enough for a polynomial with a degree below 4."
+    },
+    {
+      "id": "ab71-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do two different messages differ at many places?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All the values are different"
+        },
+        {
+          "id": "B",
+          "text": "The numbers are sorted"
+        },
+        {
+          "id": "C",
+          "text": "Their difference has only a few zeros"
+        },
+        {
+          "id": "D",
+          "text": "The clock has a prime number of hours"
+        }
+      ],
+      "answer": "C",
+      "category": "AB71: Scratched discs",
+      "explanation": "A polynomial with a degree below $`k`$ has at most $`k - 1`$ zeros."
+    },
+    {
+      "id": "ab71-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do discs use a field with 256 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "256 is a prime number"
+        },
+        {
+          "id": "B",
+          "text": "A disc has 256 tracks"
+        },
+        {
+          "id": "C",
+          "text": "Each member is one byte"
+        },
+        {
+          "id": "D",
+          "text": "Smaller fields don't exist"
+        }
+      ],
+      "answer": "C",
+      "category": "AB71: Scratched discs",
+      "explanation": "So a scratch over 8 bits in a row is only one or two mistakes."
+    },
+    {
+      "id": "ab72-q1",
+      "type": "multiple-choice",
+      "prompt": "What's $`\\mathbb{Q}(a)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All multiples of $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "All polynomials with the zero $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "The smallest field with all fractions and $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "The largest field without $`a`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB72: Add a root",
+      "explanation": "For $`\\sqrt{2}`$, it's all numbers $`a + b\\sqrt{2}`$."
+    },
+    {
+      "id": "ab72-q2",
+      "type": "multiple-choice",
+      "prompt": "What's true for the minimal polynomial of a number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its degree is at most 2"
+        },
+        {
+          "id": "B",
+          "text": "It has only real zeros"
+        },
+        {
+          "id": "C",
+          "text": "Its last number is 1"
+        },
+        {
+          "id": "D",
+          "text": "It's irreducible"
+        }
+      ],
+      "answer": "D",
+      "category": "AB72: Add a root",
+      "explanation": "Otherwise, one of its factors would be smaller and have the same zero."
+    },
+    {
+      "id": "ab72-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you call a number that isn't a zero of any polynomial with fractions, except 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Irrational"
+        },
+        {
+          "id": "B",
+          "text": "Imaginary"
+        },
+        {
+          "id": "C",
+          "text": "Transcendental"
+        },
+        {
+          "id": "D",
+          "text": "Primitive"
+        }
+      ],
+      "answer": "C",
+      "category": "AB72: Add a root",
+      "explanation": "$`\\pi`$ and $`e`$ are examples. $`\\sqrt{2}`$ is irrational, but a zero of $`x^2 - 2`$."
+    },
+    {
+      "id": "ab72-q4",
+      "type": "multiple-choice",
+      "prompt": "Which numbers do you need to mix all of $`\\mathbb{Q}(\\sqrt[3]{2})`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 and $`\\sqrt[3]{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "1, 2 and 3"
+        },
+        {
+          "id": "C",
+          "text": "Only $`\\sqrt[3]{2}`$"
+        },
+        {
+          "id": "D",
+          "text": "1, $`\\sqrt[3]{2}`$ and $`\\sqrt[3]{4}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB72: Add a root",
+      "explanation": "The minimal polynomial has the degree 3, so a basis has 3 numbers."
+    },
+    {
+      "id": "ab73-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the tower rule say about degrees?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You add them"
+        },
+        {
+          "id": "B",
+          "text": "You take the larger one"
+        },
+        {
+          "id": "C",
+          "text": "You multiply them"
+        },
+        {
+          "id": "D",
+          "text": "You subtract them"
+        }
+      ],
+      "answer": "C",
+      "category": "AB73: Stack them up",
+      "explanation": "$`[M : K] = [M : L] \\cdot [L : K]`$"
+    },
+    {
+      "id": "ab73-q2",
+      "type": "multiple-choice",
+      "prompt": "Why isn't $`\\sqrt[3]{2}`$ in a field of degree 4 over $`\\mathbb{Q}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "4 is larger than 3"
+        },
+        {
+          "id": "B",
+          "text": "3 doesn't divide 4"
+        },
+        {
+          "id": "C",
+          "text": "4 is an even number"
+        },
+        {
+          "id": "D",
+          "text": "A cube root is never in a field"
+        }
+      ],
+      "answer": "B",
+      "category": "AB73: Stack them up",
+      "explanation": "By the tower rule, the degree of each number inside divides the degree of the field."
+    },
+    {
+      "id": "ab73-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\sqrt{2} + \\sqrt{3}`$ makes the same field as $`\\sqrt{2}`$ and $`\\sqrt{3}`$ together. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Both numbers are above 3"
+        },
+        {
+          "id": "B",
+          "text": "Both roots are irrational"
+        },
+        {
+          "id": "C",
+          "text": "Sums and products are the same"
+        },
+        {
+          "id": "D",
+          "text": "Both fields have the degree 4"
+        }
+      ],
+      "answer": "D",
+      "category": "AB73: Stack them up",
+      "explanation": "One is inside the other one, and the degrees are the same."
+    },
+    {
+      "id": "ab73-q4",
+      "type": "multiple-choice",
+      "prompt": "Why do sums and products of roots always have a polynomial?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They're always whole numbers"
+        },
+        {
+          "id": "B",
+          "text": "They're in a field of finite degree"
+        },
+        {
+          "id": "C",
+          "text": "They can be rounded to fractions"
+        },
+        {
+          "id": "D",
+          "text": "All real numbers have one"
+        }
+      ],
+      "answer": "B",
+      "category": "AB73: Stack them up",
+      "explanation": "With degree $`n`$, the powers $`1, z, z^2`$ up to $`z^n`$ can't all be independent."
+    },
+    {
+      "id": "ab74-q1",
+      "type": "multiple-choice",
+      "prompt": "What does one step with ruler and compass add?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At most a cube root"
+        },
+        {
+          "id": "B",
+          "text": "At most a square root"
+        },
+        {
+          "id": "C",
+          "text": "Any real number"
+        },
+        {
+          "id": "D",
+          "text": "Only fractions"
+        }
+      ],
+      "answer": "B",
+      "category": "AB74: Ruler and compass",
+      "explanation": "You cut lines and circles, and that's an equation of degree 1 or 2."
+    },
+    {
+      "id": "ab74-q2",
+      "type": "multiple-choice",
+      "prompt": "Which degree can the field of a constructible number have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        },
+        {
+          "id": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "C",
+      "category": "AB74: Ruler and compass",
+      "explanation": "Each step has the degree 1 or 2, so it's a power of 2."
+    },
+    {
+      "id": "ab74-q3",
+      "type": "multiple-choice",
+      "prompt": "Why can't you double a cube with ruler and compass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sqrt[3]{2}`$ is transcendental"
+        },
+        {
+          "id": "B",
+          "text": "A cube has 8 corners"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt[3]{2}`$ has the degree 3"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt[3]{2}`$ is too small to draw"
+        }
+      ],
+      "answer": "C",
+      "category": "AB74: Ruler and compass",
+      "explanation": "3 isn't a power of 2."
+    },
+    {
+      "id": "ab74-q4",
+      "type": "multiple-choice",
+      "prompt": "Which regular polygon can **not** be drawn with ruler and compass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The one with 5 corners"
+        },
+        {
+          "id": "B",
+          "text": "The one with 6 corners"
+        },
+        {
+          "id": "C",
+          "text": "The one with 17 corners"
+        },
+        {
+          "id": "D",
+          "text": "The one with 7 corners"
+        }
+      ],
+      "answer": "D",
+      "category": "AB74: Ruler and compass",
+      "explanation": "$`\\varphi(7) = 6`$ isn't a power of 2."
+    },
+    {
+      "id": "ab75-q1",
+      "type": "multiple-choice",
+      "prompt": "What does an automorphism of a field do with a zero of $`x^3 - 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It sends it to a zero of $`x^3 - 2`$"
+        },
+        {
+          "id": "B",
+          "text": "It leaves it in its place"
+        },
+        {
+          "id": "C",
+          "text": "It sends it to its opposite"
+        },
+        {
+          "id": "D",
+          "text": "It sends it to any number"
+        }
+      ],
+      "answer": "A",
+      "category": "AB75: Swap the zeros",
+      "explanation": "It keeps plus and times, and the fractions don't move."
+    },
+    {
+      "id": "ab75-q2",
+      "type": "multiple-choice",
+      "prompt": "What's a splitting field of a polynomial?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The field of its real zeros"
+        },
+        {
+          "id": "B",
+          "text": "Any field where it's irreducible"
+        },
+        {
+          "id": "C",
+          "text": "The field with two of its zeros"
+        },
+        {
+          "id": "D",
+          "text": "The smallest field with all of its zeros"
+        }
+      ],
+      "answer": "D",
+      "category": "AB75: Swap the zeros",
+      "explanation": "There, it splits into factors of degree 1."
+    },
+    {
+      "id": "ab75-q3",
+      "type": "multiple-choice",
+      "prompt": "$`\\mathbb{Q}(\\sqrt[3]{2})`$ has only one automorphism. Why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its degree is a prime number"
+        },
+        {
+          "id": "B",
+          "text": "$`\\sqrt[3]{2}`$ isn't a fraction"
+        },
+        {
+          "id": "C",
+          "text": "The other two zeros aren't real"
+        },
+        {
+          "id": "D",
+          "text": "Automorphisms need square roots"
+        }
+      ],
+      "answer": "C",
+      "category": "AB75: Swap the zeros",
+      "explanation": "$`\\sqrt[3]{2}`$ has to go to a zero of $`x^3 - 2`$ inside the field, and there's only itself."
+    },
+    {
+      "id": "ab75-q4",
+      "type": "multiple-choice",
+      "prompt": "Which group do the automorphisms of the splitting field of $`x^3 - 2`$ make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`S_3`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_3`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Z_2 \\times Z_2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB75: Swap the zeros",
+      "explanation": "All 6 ways to mix the three zeros come up."
+    },
+    {
+      "id": "ab76-q1",
+      "type": "multiple-choice",
+      "prompt": "A subgroup of the Galois group gets larger. What happens to its field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets smaller"
+        },
+        {
+          "id": "B",
+          "text": "It gets larger, too"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It stops being a field"
+        }
+      ],
+      "answer": "A",
+      "category": "AB76: Two family trees",
+      "explanation": "The more moves, the fewer numbers stay still."
+    },
+    {
+      "id": "ab76-q2",
+      "type": "multiple-choice",
+      "prompt": "Which field belongs to the whole Galois group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The splitting field"
+        },
+        {
+          "id": "B",
+          "text": "$`\\mathbb{R}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\mathbb{Q}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\mathbb{Q}(i)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB76: Two family trees",
+      "explanation": "Only the fractions stay still under everyone."
+    },
+    {
+      "id": "ab76-q3",
+      "type": "multiple-choice",
+      "prompt": "What does it mean for a field if its subgroup is normal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has only real numbers"
+        },
+        {
+          "id": "B",
+          "text": "It has a prime degree"
+        },
+        {
+          "id": "C",
+          "text": "It's a splitting field, too"
+        },
+        {
+          "id": "D",
+          "text": "It's the only field of its size"
+        }
+      ],
+      "answer": "C",
+      "category": "AB76: Two family trees",
+      "explanation": "And its group is the quotient $`G/H`$."
+    },
+    {
+      "id": "ab76-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you count all fields between $`\\mathbb{Q}`$ and a splitting field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Count the subgroups of its group"
+        },
+        {
+          "id": "B",
+          "text": "Count the zeros of the polynomial"
+        },
+        {
+          "id": "C",
+          "text": "Count the divisors of the degree"
+        },
+        {
+          "id": "D",
+          "text": "Count the members of the group"
+        }
+      ],
+      "answer": "A",
+      "category": "AB76: Two family trees",
+      "explanation": "Each field belongs to exactly one subgroup."
+    },
+    {
+      "id": "ab77-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you get rid of the square in $`x^3 + 6x^2 + \\dots`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put in $`x = t - 6`$"
+        },
+        {
+          "id": "B",
+          "text": "Put in $`x = 6t`$"
+        },
+        {
+          "id": "C",
+          "text": "Divide everything by $`x^2`$"
+        },
+        {
+          "id": "D",
+          "text": "Put in $`x = t - 2`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB77: A formula for degree three",
+      "explanation": "You take away a third of the number in front of $`x^2`$."
+    },
+    {
+      "id": "ab77-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the trick for $`t^3 + pt + q = 0`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Write $`t`$ as a square"
+        },
+        {
+          "id": "B",
+          "text": "Guess all three zeros"
+        },
+        {
+          "id": "C",
+          "text": "Write $`t`$ as a sum of two unknowns"
+        },
+        {
+          "id": "D",
+          "text": "Divide by $`t - q`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB77: A formula for degree three",
+      "explanation": "Then you know the sum and the product of $`u^3`$ and $`v^3`$."
+    },
+    {
+      "id": "ab77-q3",
+      "type": "multiple-choice",
+      "prompt": "Why did the formula for degree 3 make people take $`i`$ seriously?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It only works for numbers with $`i`$"
+        },
+        {
+          "id": "B",
+          "text": "Without $`i`$, there are no cube roots"
+        },
+        {
+          "id": "C",
+          "text": "Each equation of degree 3 has the zero $`i`$"
+        },
+        {
+          "id": "D",
+          "text": "It needs $`i`$ even if all zeros are real"
+        }
+      ],
+      "answer": "D",
+      "category": "AB77: A formula for degree three",
+      "explanation": "For $`x^3 - 15x - 4`$, there's $`\\sqrt{-121}`$ on the way to the zero 4."
+    },
+    {
+      "id": "ab77-q4",
+      "type": "multiple-choice",
+      "prompt": "Who printed the formula for degree 3 in 1545?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Evariste Galois"
+        },
+        {
+          "id": "B",
+          "text": "Carl Friedrich Gauss"
+        },
+        {
+          "id": "C",
+          "text": "Leonhard Euler"
+        },
+        {
+          "id": "D",
+          "text": "Gerolamo Cardano"
+        }
+      ],
+      "answer": "D",
+      "category": "AB77: A formula for degree three",
+      "explanation": "He had it from Niccolò Tartaglia, and had promised to keep it secret."
+    },
+    {
+      "id": "ab78-q1",
+      "type": "multiple-choice",
+      "prompt": "What kind of quotients does a solvable group need on its way down?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ones with 2 members"
+        },
+        {
+          "id": "B",
+          "text": "Commutative ones"
+        },
+        {
+          "id": "C",
+          "text": "Simple ones"
+        },
+        {
+          "id": "D",
+          "text": "Ones without a generator"
+        }
+      ],
+      "answer": "B",
+      "category": "AB78: Step by step down",
+      "explanation": "Each group in the chain is normal in the one before."
+    },
+    {
+      "id": "ab78-q2",
+      "type": "multiple-choice",
+      "prompt": "What does adding an $`n`$-th root do, if the $`n`$-th roots of one are already there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It adds the group $`S_n`$"
+        },
+        {
+          "id": "B",
+          "text": "It adds no automorphisms"
+        },
+        {
+          "id": "C",
+          "text": "It adds a commutative group"
+        },
+        {
+          "id": "D",
+          "text": "It doubles the degree"
+        }
+      ],
+      "answer": "C",
+      "category": "AB78: Step by step down",
+      "explanation": "An automorphism turns the root by a root of one, and turns can change places."
+    },
+    {
+      "id": "ab78-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you find the smallest normal subgroup with a commutative quotient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take what the commutators make"
+        },
+        {
+          "id": "B",
+          "text": "Take the center"
+        },
+        {
+          "id": "C",
+          "text": "Take all members of order 2"
+        },
+        {
+          "id": "D",
+          "text": "Take the largest subgroup"
+        }
+      ],
+      "answer": "A",
+      "category": "AB78: Step by step down",
+      "explanation": "In the quotient, every $`aba^{-1}b^{-1}`$ has to become $`e`$."
+    },
+    {
+      "id": "ab78-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the chain get stuck at $`A_5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has an odd number of members"
+        },
+        {
+          "id": "B",
+          "text": "It has no members of order 2"
+        },
+        {
+          "id": "C",
+          "text": "It's commutative"
+        },
+        {
+          "id": "D",
+          "text": "Every loop of three is a commutator there"
+        }
+      ],
+      "answer": "D",
+      "category": "AB78: Step by step down",
+      "explanation": "With five things, two loops of three can share exactly one thing."
+    },
+    {
+      "id": "ab79-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the theorem of Abel and Ruffini say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Equations of degree 5 have no zeros"
+        },
+        {
+          "id": "B",
+          "text": "No formula with roots solves every equation of degree 5"
+        },
+        {
+          "id": "C",
+          "text": "Nobody has found a formula for degree 5 yet"
+        },
+        {
+          "id": "D",
+          "text": "No equation of degree 5 can be solved"
+        }
+      ],
+      "answer": "B",
+      "category": "AB79: No formula for degree five",
+      "explanation": "Some of them can be solved, such as $`x^5 - 2 = 0`$. And all of them have zeros."
+    },
+    {
+      "id": "ab79-q2",
+      "type": "multiple-choice",
+      "prompt": "Which two permutations make all of $`S_5`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two loops of three"
+        },
+        {
+          "id": "B",
+          "text": "A loop of five and a loop of three"
+        },
+        {
+          "id": "C",
+          "text": "A loop of five and a single swap"
+        },
+        {
+          "id": "D",
+          "text": "Two swaps"
+        }
+      ],
+      "answer": "C",
+      "category": "AB79: No formula for degree five",
+      "explanation": "Loops of three and five are even, so they never make a swap."
+    },
+    {
+      "id": "ab79-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does the swap come from in the group of $`x^5 - 4x + 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 divides 4 and 2"
+        },
+        {
+          "id": "B",
+          "text": "$`i`$ becomes $`-i`$"
+        },
+        {
+          "id": "C",
+          "text": "The degree is 5"
+        },
+        {
+          "id": "D",
+          "text": "0 isn't a zero"
+        }
+      ],
+      "answer": "B",
+      "category": "AB79: No formula for degree five",
+      "explanation": "It keeps the three real zeros and swaps the other two."
+    },
+    {
+      "id": "ab79-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you still get the zeros of $`x^5 - 4x + 2`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With Cardano's formula"
+        },
+        {
+          "id": "B",
+          "text": "With Euclid's method"
+        },
+        {
+          "id": "C",
+          "text": "Not at all, they don't exist"
+        },
+        {
+          "id": "D",
+          "text": "Step by step, as with Newton's method"
+        }
+      ],
+      "answer": "D",
+      "category": "AB79: No formula for degree five",
+      "explanation": "You get as many digits as you want, only no formula with roots."
     }
   ]
 }

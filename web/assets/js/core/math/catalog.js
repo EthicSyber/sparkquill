@@ -4159,6 +4159,159 @@ export const TOOLS = [
     "most": 3
   },
   {
+    "name": "finitefield",
+    "call": "finitefield(size)",
+    "topic": "Abstract algebra",
+    "about": "Whether there's a field with so many members, and how to build it.",
+    "example": "finitefield(16)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "powertable",
+    "call": "powertable(a, polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "The powers of a rest until one of them is 1.",
+    "example": "powertable(x, x^3 + x + 1, Z_2)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "restpower",
+    "call": "restpower(a, exponent, polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "A high power of a rest, by squaring.",
+    "example": "restpower(x, 100, x^3 + x + 1, Z_2)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "minpoly",
+    "call": "minpoly(a, polynomial, clock)",
+    "topic": "Abstract algebra",
+    "about": "The smallest polynomial over a clock that has this member of a field as a zero.",
+    "example": "minpoly(x + 1, x^4 + x + 1, Z_2)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "hamming",
+    "call": "hamming(a, b)",
+    "topic": "Abstract algebra",
+    "about": "At how many places two words differ.",
+    "example": "hamming([1, 0, 1, 1], [1, 1, 1, 0])",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "code",
+    "call": "code(rows, clock)",
+    "topic": "Abstract algebra",
+    "about": "A code from a few of its words: length, free numbers and smallest distance.",
+    "example": "code([[1, 0, 0, 1, 1], [0, 1, 1, 0, 1]], Z_2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "cycliccode",
+    "call": "cycliccode(polynomial, length, clock)",
+    "topic": "Abstract algebra",
+    "about": "The code of all multiples of a polynomial.",
+    "example": "cycliccode(x^3 + x + 1, 7, Z_2)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "checkbits",
+    "call": "checkbits(bits)",
+    "topic": "Abstract algebra",
+    "about": "Add checks to some bits, so that one mistake can be repaired.",
+    "example": "checkbits([1, 0, 1, 1])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "repairbits",
+    "call": "repairbits(bits)",
+    "topic": "Abstract algebra",
+    "about": "Find and repair one flipped bit.",
+    "example": "repairbits([0, 1, 1, 0, 1, 1, 1])",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "reedsolomon",
+    "call": "reedsolomon(message, length, clock)",
+    "topic": "Abstract algebra",
+    "about": "Send the values of a polynomial instead of a message.",
+    "example": "reedsolomon([3, 2], 6, Z_7)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "rsrepair",
+    "call": "rsrepair(values, many, clock)",
+    "topic": "Abstract algebra",
+    "about": "Find a message with so many numbers again, though some values are wrong.",
+    "example": "rsrepair([3, 5, 0, 2, 6, 6], 2, Z_7)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "minimal",
+    "call": "minimal(number)",
+    "topic": "Abstract algebra",
+    "about": "The polynomial of the smallest degree that has a number made of roots as a zero.",
+    "example": "minimal(sqrt(2) + sqrt(3))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "rulerandcompass",
+    "call": "rulerandcompass(corners)",
+    "topic": "Abstract algebra",
+    "about": "Whether ruler and compass are enough for a regular polygon.",
+    "example": "rulerandcompass(17)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "cardano",
+    "call": "cardano(polynomial)",
+    "topic": "Abstract algebra",
+    "about": "A zero of a polynomial of degree 3, by the old formula.",
+    "example": "cardano(x^3 + 6x - 20)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "splittypes",
+    "call": "splittypes(polynomial)",
+    "topic": "Abstract algebra",
+    "about": "How a polynomial splits on many clocks, and what that says about its group.",
+    "example": "splittypes(x^5 - x - 1)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "galois",
+    "call": "galois(polynomial)",
+    "topic": "Abstract algebra",
+    "about": "The group of a polynomial up to degree 5: which moves of the zeros keep all rules.",
+    "example": "galois(x^4 - 2)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "solvable",
+    "call": "solvable(group)",
+    "topic": "Abstract algebra",
+    "about": "Whether a group comes down to 1 in steps that commute.",
+    "example": "solvable(S_4)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",

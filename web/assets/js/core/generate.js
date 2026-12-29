@@ -21331,6 +21331,510 @@ function polFar(rng) {
   return restIs(ask, right, wrong, f(`${a}^2 + ${n} ${DOT} ${b * b} = ${right}`));
 }
 
+const powersUpTo = (p, low, high, most) =>
+  range(low, high)
+    .map((k) => [p, k, p ** k])
+    .filter(([, , q]) => q < most);
+/** The sizes of finite fields that aren't clocks: the prime, the exponent, and the size. */
+const FIELD_SIZES = [2, 3, 5, 7, 11, 13].flatMap((p) => powersUpTo(p, 2, 8, 3000));
+const NO_FIELD = [6, 10, 12, 14, 15, 18, 20, 21, 22, 24, 26, 28, 33, 35, 36, 45, 50, 55, 63, 72, 75, 80, 98, 99, 100, 108, 135, 200, 216, 225];
+const UNITS_OF = [9, 11, 13, 16, 17, 19, 25, 27, 29, 31, 37, 41, 43, 49, 61, 64, 73, 81];
+/** Polynomials over the clock with 2 hours whose powers of x are everything but 0. */
+const ALL_POWERS = [
+  [1, 0, 1, 1],
+  [1, 1, 0, 1],
+  [1, 0, 0, 1, 1],
+  [1, 1, 0, 0, 1],
+  [1, 0, 0, 1, 0, 1],
+];
+const TWO_FIELDS = [
+  [4, 6],
+  [6, 9],
+  [4, 10],
+  [6, 8],
+  [6, 15],
+  [10, 15],
+  [8, 12],
+  [9, 12],
+  [3, 4],
+  [6, 10],
+  [4, 9],
+];
+/** Regular polygons that ruler and compass can draw, and some that they can't. */
+const CAN_DRAW = [16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60, 64, 68, 80, 85, 96];
+const CANT_DRAW = [7, 9, 11, 13, 14, 18, 19, 21, 22, 23, 25, 26, 27, 28, 33, 35, 36, 39, 42, 45, 50, 54, 70, 90, 100];
+const MANY_EXPONENTS = [...range(4, 16), 18, 20, 24, 28, 30, 36];
+
+/** The number of monic irreducible polynomials of a degree over a clock. */
+function atomsOf(p, d) {
+  const smaller = dividing(d).filter((e) => e < d);
+  return (p ** d - smaller.reduce((all, e) => all + e * atomsOf(p, e), 0)) / d;
+}
+
+const bitsAre = (ask, right, wrong, why) => ({ prompt: ask, right: f(right), accept: [right], wrong: without(wrong, right).map(f), why });
+
+/** Four bits at the places 3, 5, 6 and 7, with the check bits at 1, 2 and 4. */
+const checked = ([a, b, c, d]) => [(a + b + d) % 2, (a + c + d) % 2, a, (b + c + d) % 2, b, c, d];
+
+function fourBits(rng) {
+  const n = rng.int(1, 15);
+  return [8, 4, 2, 1].map((k) => quotient(n, k) % 2);
+}
+
+function galChar(rng) {
+  const [p, k, q] = rng.pick(FIELD_SIZES);
+  return restIs(`What's the characteristic of the field with ${q} members?`, p, [k, q, p + 1, 0], `${f(`${q} = ${p}^${k}`)}, so ${p} ones add up to 0.`);
+}
+
+function galExists(rng) {
+  const [p, k, q] = rng.pick(FIELD_SIZES.filter((s) => s[2] < 260));
+  return {
+    prompt: 'Which of these numbers is the size of a finite field?',
+    right: f(String(q)),
+    wrong: rng
+      .shuffled(NO_FIELD)
+      .slice(0, 3)
+      .map((w) => f(String(w))),
+    why: `${f(`${q} = ${p}^${k}`)} is a power of one prime number. The others have at least two different primes.`,
+  };
+}
+
+function galDegree(rng) {
+  const [p, k, q] = rng.pick(FIELD_SIZES);
+  const ask = `Which degree does an irreducible polynomial over ${onZ(p)} need, so that its rests are a field with ${q} members?`;
+  return restIs(ask, k, [p, k + 1, k - 1, q / p], f(`${p}^${k} = ${q}`));
+}
+
+function galPrimitive(rng) {
+  const q = rng.pick(UNITS_OF);
+  const right = coprimeTo(q - 1).length;
+  const why = `The units are a clock with ${q - 1} hours, and ${f(`\\varphi(${q - 1}) = ${right}`)}.`;
+  return restIs(`How many primitive members does the field with ${q} members have?`, right, [q - 1, right - 1, right + 2, q - 2], why);
+}
+
+function galOrder(rng) {
+  const q = rng.pick(UNITS_OF);
+  const d = rng.pick(dividing(q - 1).slice(2));
+  const right = coprimeTo(d).length;
+  const why = `${d} divides ${q - 1}, and a clock with ${q - 1} hours has ${f(`\\varphi(${d}) = ${right}`)} members with this order.`;
+  return restIs(`How many members with the order ${d} does the field with ${q} members have?`, right, [d, d - 1, (q - 1) / d, right + 1], why);
+}
+
+const primitiveIn = (rng) => rng.pick([8, 9, 16, 25, 27, 32, 49, 64]);
+
+function galExponent(rng) {
+  const q = primitiveIn(rng);
+  const [a, b] = [rng.int(quotient(q, 2), q - 2), rng.int(quotient(q, 2), q - 2)];
+  const right = (a + b) % (q - 1);
+  const ask = `${f('x')} is primitive in the field with ${q} members. ${f(`x^{${a}} ${DOT} x^{${b}} = x^k`)} with ${f('k')} from 0 to ${q - 2}. What's ${f('k')}?`;
+  const why = `${f(`${a} + ${b} = ${a + b}`)}, and ${f(`x^{${q - 1}} = 1`)}: ${f(`${a + b} - ${a + b - right} = ${right}`)}.`;
+  return restIs(ask, right, [(a + b) % q, (a * b) % (q - 1), (right + 1) % (q - 1), abs(a - b)], why);
+}
+
+function galInverse(rng) {
+  const q = primitiveIn(rng);
+  const a = rng.pick(firstN(q - 2).filter((k) => 2 * k !== q - 1));
+  const right = q - 1 - a;
+  const ask = `${f('x')} is primitive in the field with ${q} members. The inverse of ${f(`x^{${a}}`)} is ${f('x^k')} with ${f('k')} from 0 to ${q - 2}. What's ${f('k')}?`;
+  return restIs(ask, right, [q - a, a, abs(q - 2 - a), 1], `${f(`x^{${q - 1}} = 1`)}, so ${f(`k = ${q - 1} - ${a} = ${right}`)}.`);
+}
+
+function galPower(rng) {
+  const g = rng.pick(ALL_POWERS);
+  const d = g.length - 1;
+  const k = rng.int(d + 1, Math.min(2 ** d - 2, d + 6));
+  const steps = [[1]];
+  for (let i = 0; i <= k; i += 1) steps.push(splitOn([...steps.at(-1), 0], g, 2)[1]);
+  const ask = `What's ${f(`x^{${k}}`)} in the field ${f(`Z_2[x]/(${poly(g)})`)}, as a rest with a degree below ${d}?`;
+  const why = `${f(`x^${d} = ${poly(steps[d])}`)}. Multiply by ${f('x')} again and again, and replace ${f(`x^${d}`)} each time.`;
+  return polyIs(ask, steps[k], [steps[k - 1], steps[k + 1], steps[d]], why, 2);
+}
+
+function galAtoms(rng) {
+  const [p, d] = rng.pick([
+    [2, 4],
+    [3, 4],
+    [5, 4],
+    [7, 4],
+    [2, 5],
+    [3, 5],
+    [5, 5],
+    [2, 6],
+    [3, 6],
+    [2, 7],
+    [3, 7],
+    [2, 8],
+    [2, 9],
+    [2, 10],
+  ]);
+  const right = atomsOf(p, d);
+  const all = p ** d;
+  const left = all - d * right;
+  const why = `The ones whose degree divides ${d} have ${all} as the sum of their degrees. The smaller degrees make ${left} of it: ${f(`\\frac{${all} - ${left}}{${d}} = ${right}`)}.`;
+  return restIs(
+    `How many monic irreducible polynomials of degree ${d} are there over ${f(`Z_${p}`)}?`,
+    right,
+    [quotient(all, d), all - left, right + 1, right - 1, all],
+    why,
+  );
+}
+
+function galInside(rng) {
+  const [p, n] = [rng.pick([2, 3, 5]), rng.pick([6, 8, 9, 10, 12, 15])];
+  const d = rng.pick(dividing(n).slice(1, -1));
+  const wrong = rng.shuffled(range(2, n + 1).filter((k) => n % k)).slice(0, 3);
+  const [a, b, c] = [...wrong].sort((u, v) => u - v);
+  return {
+    prompt: `Which of these is the size of a field inside the one with ${f(`${p}^{${n}}`)} members?`,
+    right: f(`${p}^{${d}}`),
+    wrong: wrong.map((k) => f(`${p}^{${k}}`)),
+    why: `${d} divides ${n}. ${a}, ${b} and ${c} don't.`,
+  };
+}
+
+function galFields(rng) {
+  const [p, n] = [rng.pick([2, 3, 5, 7]), rng.pick(MANY_EXPONENTS)];
+  const ds = dividing(n);
+  const k = ds.length;
+  return restIs(
+    `How many fields are inside the one with ${f(`${p}^{${n}}`)} members, with itself?`,
+    k,
+    [k - 1, k + 1, n, k - 2],
+    `One for each divisor of ${n}: ${ds.join(', ')}`,
+  );
+}
+
+function galLargest(rng) {
+  const all = [2, 3, 5].flatMap((p) => [4, 6, 8, 9, 10, 12, 15].map((n) => [p, n]));
+  const [p, n] = rng.pick(all.filter(([a, b]) => a ** b < 70000));
+  const d = dividing(n).at(-2);
+  const ask = `What's the size of the largest field inside the one with ${f(`${p}^{${n}} = ${p ** n}`)} members, except itself?`;
+  const why = `The largest divisor of ${n} below ${n} is ${d}, and ${f(`${p}^${d} = ${p ** d}`)}.`;
+  return restIs(ask, p ** d, [p ** (n - 1), p ** (d - 1), p ** (d + 1), d], why);
+}
+
+function galBoth(rng) {
+  const p = rng.pick([2, 3, 5]);
+  const [a, b] = rng.pick(TWO_FIELDS);
+  const g = gcd(a, b);
+  const size = (k) => f(`${p}^{${k}}`);
+  const ask = `The field with ${size(lcm(a, b))} members has one with ${size(a)} and one with ${size(b)} inside. How many members are in both of them?`;
+  const why = `What's in both is a field, too. Its exponent divides ${a} and ${b}, so the largest one is ${g}: ${f(`${p}^${g} = ${p ** g}`)}.`;
+  return restIs(ask, p ** g, [p ** (b - a), p, p ** (g + 1), g], why);
+}
+
+function galTwins(rng) {
+  const n = rng.int(3, 6);
+  const m = 2 ** n - 1;
+  const k = rng.pick(range(3, m - 1).filter((j) => j % 2));
+  const row = [k];
+  while ((row.at(-1) * 2) % m !== k) row.push((row.at(-1) * 2) % m);
+  const ask = `${f('x')} is primitive in the field with ${2 ** n} members. Start with ${f(`x^{${k}}`)} and square again and again. How many different members do you get, with the first one?`;
+  return restIs(ask, row.length, firstN(6), `The exponents double, and ${f(`x^{${m}} = 1`)}: ${row.join(', ')}, and then ${k} again.`);
+}
+
+function galApart(rng) {
+  const n = rng.int(6, 9);
+  const a = zerosOf(n).map(() => rng.int(0, 1));
+  const all = rng.shuffled(range(0, n - 1));
+  const places = all.slice(0, rng.int(2, 5)).sort((u, v) => u - v);
+  const b = a.map((x, i) => (places.includes(i) ? 1 - x : x));
+  const k = places.length;
+  const said = places.map((i) => i + 1);
+  const why = `They differ at the places ${said.slice(0, -1).join(', ')} and ${said.at(-1)}.`;
+  return restIs(`What's the Hamming distance of ${f(a.join(''))} and ${f(b.join(''))}?`, k, [n - k, k + 1, k - 1, abs(total(a) - total(b))], why);
+}
+
+function galRepairs(rng) {
+  const d = rng.int(3, 25);
+  const right = quotient(d - 1, 2);
+  const why = `${f(`\\frac{${d} - 1}{2}`)}${d % 2 ? '' : ', rounded down'}.`;
+  return restIs(`A code has the smallest distance ${d}. How many flipped bits can it repair for sure?`, right, [d - 1, right + 1, d, quotient(d, 2) + 1], why);
+}
+
+function galLinear(rng) {
+  const k = rng.int(2, 9);
+  const all = 2 ** k;
+  const why = f(`2^${k} = ${all}`);
+  const code = `A linear code over ${f('Z_2')} has`;
+  if (rng.int(0, 1)) return restIs(`${code} ${all} words. How many free bits does it have?`, k, [all / 2, k + 1, k - 1, 2 * k], why);
+  return restIs(`${code} ${k} free bits. How many words does it have?`, all, [2 * k, k * k, all - 1, 2 * all], why);
+}
+
+function galRoom(rng) {
+  const n = rng.int(4, 12);
+  const all = 2 ** n;
+  const right = quotient(all, n + 1);
+  const ask = `A code has words with ${n} bits, and it repairs one flip. By counting the balls, how many words can it have at most?`;
+  const why = `Each ball has ${f(`${n} + 1`)} words, and ${f(`${all} : ${n + 1}`)} is ${right}${all % (n + 1) ? ', rounded down' : ''}.`;
+  return restIs(ask, right, [quotient(all, n), all, right + 1, quotient(right, 2), right - 1], why);
+}
+
+const failingChecks = (i) => [1, 2, 4, 8].filter((c) => quotient(i, c) % 2);
+
+function galPlace(rng) {
+  const word = checked(fourBits(rng));
+  const i = rng.int(1, 7);
+  word[i - 1] = 1 - word[i - 1];
+  const fails = failingChecks(i);
+  const said = [`Check ${fails[0]} fails`, `The checks ${fails[0]} and ${fails[1]} fail`, 'All three checks fail'][fails.length - 1];
+  const ask = `${f(word.join(''))} arrives from a Hamming code with 7 bits, and one bit is wrong. Which place is it, from 1 to 7?`;
+  const why = `${said}, so it's ${f(fails.join(' + ') + (fails.length > 1 ? ` = ${i}` : ''))}.`;
+  return restIs(ask, i, [(i % 7) + 1, ((i + 2) % 7) + 1, ((i + 4) % 7) + 1], why);
+}
+
+function galEncode(rng) {
+  const data = fourBits(rng);
+  const word = checked(data);
+  const wrong = [0, 1, 3].map((i) => word.map((x, j) => (j === i ? 1 - x : x)).join(''));
+  const ask = `The data bits ${f(data.join(''))} go to the places 3, 5, 6 and 7 of a Hamming code. Which 7 bits do you send?`;
+  const why = `Every check needs an even number of ones. So the places 1, 2 and 4 are ${word[0]}, ${word[1]} and ${word[3]}.`;
+  return bitsAre(ask, word.join(''), wrong, why);
+}
+
+function galFailing(rng) {
+  const i = rng.pick(range(3, 15).filter((k) => k !== 4 && k !== 8));
+  const fails = failingChecks(i);
+  const said = `${fails.slice(0, -1).join(', ')} and ${fails.at(-1)}`;
+  const ask = `In a Hamming code with 15 bits, the checks ${said} fail${fails.length === 4 ? '' : ', and the others are fine'}. Which place is wrong?`;
+  return restIs(ask, i, [fails.at(-1), fails.length, 16 - i, i + 1], f(`${fails.join(' + ')} = ${i}`));
+}
+
+function galData(rng) {
+  const r = rng.int(3, 10);
+  const n = 2 ** r - 1;
+  const places = f(`2^{${r}} - 1 = ${n}`);
+  if (rng.int(0, 1)) return restIs(`A Hamming code has ${n} places. How many of them are check bits?`, r, [r + 1, r - 1, n - r, 2 * r], places);
+  const why = `${places} places, and ${r} of them are check bits.`;
+  return restIs(`A Hamming code has ${r} checks. How many bits are free for data?`, n - r, [n, n - r + 1, n + 1, 2 ** (r - 1)], why);
+}
+
+const sevenBits = (v, size) => v.toString(2).padStart(size, '0');
+
+function galTurn(rng) {
+  const [v, k] = [rng.int(1, 126), rng.int(1, 3)];
+  const word = sevenBits(v, 7);
+  const turned = (j) => word.slice(7 - j) + word.slice(0, 7 - j);
+  const ask = `Turn the word ${f(word)} to the right by ${k} place${plural(k)}, as in a cyclic code.`;
+  return bitsAre(ask, turned(k), [7 - k, k + 1, k + 2, k + 3].map(turned), `What falls off at the end comes back in front: ${f(word.slice(7 - k))}.`);
+}
+
+function galFree(rng) {
+  const n = rng.pick([7, 9, 15, 17, 21, 23, 31]);
+  const r = rng.int(2, n - 2);
+  const ask = `A cyclic code has words with ${n} bits, and its generator has the degree ${r}. How many free bits does it have?`;
+  return restIs(ask, n - r, [r, n - r - 1, n - r + 1, n], f(`${n} - ${r} = ${n - r}`));
+}
+
+function galLetters(rng) {
+  const v = rng.pick(range(5, 63).filter((k) => ![8, 16, 32].includes(k)));
+  const word = sevenBits(v, 6);
+  const bits = [...word].map(Number);
+  const p = trimmed([...bits].reverse());
+  const wrong = [trimmed(bits), [...p, 0], p.map((b, i) => (i ? 1 - b : b))];
+  return polyIs(
+    `Which polynomial belongs to the word ${f(word)}, with the constant first?`,
+    p,
+    wrong,
+    `The places stand for ${f('1, x, x^2')} up to ${f('x^5')}.`,
+    2,
+  );
+}
+
+function galWord(rng) {
+  const ms = rng.shuffled(firstN(15)).slice(0, 4);
+  const bitsOf = (m) => [0, 1, 2, 3].map((i) => quotient(m, 2 ** i) % 2);
+  const words = ms.map((m) => {
+    const b = [0, 0, 0, ...bitsOf(m), 0, 0, 0];
+    return firstN(7).map((i) => (b[i + 2] + b[i + 1] + b[i - 1]) % 2);
+  });
+  words.slice(1).forEach((w) => {
+    const i = rng.int(0, 6);
+    w[i] = 1 - w[i];
+  });
+  const [right, ...wrong] = words.map((w) => f(w.join('')));
+  const g = f('x^3 + x + 1');
+  return {
+    prompt: `Which word is in the cyclic code with the generator ${g} over ${f('Z_2')}? The constant comes first.`,
+    right,
+    wrong,
+    why: `It's ${g} times ${f(poly(trimmed(bitsOf(ms[0]).reverse())))}. The others leave a rest.`,
+  };
+}
+
+function galValue(rng) {
+  const p = rng.pick([7, 11, 13]);
+  const [a, b, c, x] = [rng.int(0, p - 1), rng.int(1, p - 1), rng.int(1, p - 1), rng.int(2, p - 1)];
+  const v = a + b * x + c * x * x;
+  const ask = `A Reed-Solomon code on ${onZ(p)} makes the message ${a}, ${b}, ${c} into a polynomial, with the constant first. What's its value at ${x}?`;
+  const wrong = [(a * x * x + b * x + c) % p, (a + b * x) % p, (v + 1) % p, (a + b + c) % p, (v + 2) % p];
+  return restIs(ask, v % p, wrong, `${f(`${a} + ${b} ${DOT} ${x} + ${c} ${DOT} ${x * x} = ${v}`)}, and that leaves ${v % p}.`);
+}
+
+function galLost(rng) {
+  const k = rng.int(3, 200);
+  const extra = 2 * rng.int(2, 16);
+  const n = k + extra;
+  const ask = `A Reed-Solomon code makes ${n} numbers out of ${k}. How many of them may get lost?`;
+  return restIs(ask, extra, [extra / 2, k, extra + 1, extra - 1], `Any ${k} values are enough: ${f(`${n} - ${k} = ${extra}`)}.`);
+}
+
+function galWrong(rng) {
+  const [k, t] = [rng.int(3, 200), rng.int(4, 33)];
+  const n = k + t;
+  const right = quotient(t, 2);
+  const ask = `A Reed-Solomon code makes ${n} numbers out of ${k}. How many wrong numbers can it repair, if nobody knows where they are?`;
+  const why = `The smallest distance is ${f(`${n} - ${k} + 1 = ${t + 1}`)}, so it's half of ${t}${t % 2 ? ', rounded down' : ''}.`;
+  return restIs(ask, right, [t, right + 1, right - 1, quotient(k, 2)], why);
+}
+
+function galRepair(rng) {
+  const [a, b, i, e] = [rng.int(0, 6), rng.int(1, 6), rng.int(0, 4), rng.int(1, 6)];
+  const row = [0, 1, 2, 3, 4].map((x) => (a + b * x) % 7);
+  const right = row[i];
+  const came = row.map((v, x) => (x === i ? (v + e) % 7 : v));
+  const ask = `A line on ${f('Z_7')} was sent as its values at 0, 1, 2, 3 and 4. ${f(came.join(', '))} arrives, and one number is wrong. What was it before?`;
+  const wrong = [came[i], (right + 1) % 7, (right + 3) % 7, (right + 5) % 7];
+  return restIs(ask, right, wrong, `The other four are on the line ${f(poly([b, a]))}. At ${i}, it's ${right}.`);
+}
+
+function galRoot(rng) {
+  const [p, n] = [rng.pick([2, 3, 5, 7, 11, 13]), rng.int(2, 12)];
+  const inside = p * rng.pick([1, 2, 3, 5].filter((m) => m % p));
+  const root = n === 2 ? '\\sqrt' : `\\sqrt[${n}]`;
+  const ask = `What's the degree of ${f(`\\mathbb{Q}(${root}{${inside}})`)} over ${f('\\mathbb{Q}')}?`;
+  return restIs(ask, n, [n - 1, n + 1, 2 * n, inside], `${f(`x^{${n}} - ${inside}`)} is irreducible, by Eisenstein's test with ${p}.`);
+}
+
+function galMinimal(rng) {
+  const [a, b, c] = [nonzero(rng, -6, 6), nonzero(rng, -3, 3), rng.pick([2, 3, 5, 6, 7, 10])];
+  const size = abs(b) === 1 ? '' : abs(b);
+  const said = (minus) => f(`${a} ${minus ? '-' : '+'} ${size}\\sqrt{${c}}`);
+  const [square, away] = [a * a, b * b * c];
+  const last = square - away;
+  const wrong = [
+    [1, 2 * a, last],
+    [1, -2 * a, square + away],
+    [1, -a, last],
+    [1, 0, -c],
+  ];
+  const why = `The other zero is ${said(b > 0)}. The sum of both is ${2 * a}, and the product is ${f(`${square} - ${away} = ${last}`)}.`;
+  return polyIs(`What's the minimal polynomial of ${said(b < 0)}?`, [1, -2 * a, last], wrong, why, 0);
+}
+
+function galTwoRoots(rng) {
+  const [a, b] = rng
+    .shuffled([2, 3, 5, 7, 11, 13])
+    .slice(0, 2)
+    .sort((u, v) => u - v);
+  const both = a + b;
+  const wrong = [
+    [1, 0, -both],
+    [1, 0, -2 * both, 0, both ** 2],
+    [1, 0, -both, 0, a * b],
+  ];
+  const why = `${f(`z^2 = ${both} + 2\\sqrt{${a * b}}`)}, so ${f(`(z^2 - ${both})^2 = ${4 * a * b}`)}.`;
+  return polyIs(`What's the minimal polynomial of ${f(`\\sqrt{${a}} + \\sqrt{${b}}`)}?`, [1, 0, -2 * both, 0, (a - b) ** 2], wrong, why, 0);
+}
+
+function galTower(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(2, 9)];
+  const all = a * b;
+  if (rng.int(0, 1)) {
+    const ask = `${f(`[L : K] = ${a}`)} and ${f(`[M : L] = ${b}`)}. What's ${f('[M : K]')}?`;
+    return restIs(ask, all, [a + b, abs(a - b), all + 1, a * a], f(`${b} ${DOT} ${a} = ${all}`));
+  }
+  const ask = `${f(`[M : K] = ${all}`)} and ${f(`[L : K] = ${a}`)}. ${f('L')} is between ${f('K')} and ${f('M')}. What's ${f('[M : L]')}?`;
+  return restIs(ask, b, [all - a, all, b + 1, a], f(`${all} : ${a} = ${b}`));
+}
+
+function galNotThere(rng) {
+  const n = rng.pick([6, 8, 10, 12, 15, 16, 18, 20, 24, 28, 30]);
+  const right = rng.pick(range(3, n - 1).filter((k) => n % k));
+  return {
+    prompt: `A field has the degree ${n} over ${f('\\mathbb{Q}')}. Which degree can a number in it **not** have?`,
+    right: f(String(right)),
+    wrong: rng
+      .shuffled(dividing(n))
+      .slice(0, 3)
+      .map((w) => f(String(w))),
+    why: `By the tower rule, the degree divides ${n}, and ${right} doesn't.`,
+  };
+}
+
+function galPolygon(rng) {
+  const n = rng.pick(CAN_DRAW);
+  const wrong = rng.shuffled(CANT_DRAW).slice(0, 3);
+  const [a, b, c] = wrong.map((w) => coprimeTo(w).length);
+  const said = (k) => `The one with ${k} corners`;
+  return {
+    prompt: 'Which regular polygon can you draw with ruler and compass?',
+    right: said(n),
+    wrong: wrong.map(said),
+    why: `${f(`\\varphi(${n}) = ${coprimeTo(n).length}`)} is a power of 2. For ${wrong[0]}, ${wrong[1]} and ${wrong[2]}, you get ${a}, ${b} and ${c}.`,
+  };
+}
+
+function galShift(rng) {
+  const [k, b, c] = [nonzero(rng, -5, 5), rng.int(-9, 9), nonzero(rng, -9, 9)];
+  const ask = `Put ${f('x = t + s')} into ${f(poly([1, 3 * k, b, c]))}, so that the square goes away. What's ${f('s')}?`;
+  return numIs(ask, -k, [k, 3 * k, -3 * k], `It's a third of the number in front of ${f('x^2')}, with the other sign.`);
+}
+
+function galUnder(rng) {
+  const [k, m] = [nonzero(rng, -5, 5), nonzero(rng, -7, 7)];
+  const [square, cube] = [m * m, k ** 3];
+  const ask = `What's under the square root in Cardano's formula for ${f(`${poly([1, 0, 3 * k, 2 * m], 't')} = 0`)}?`;
+  const why = f(`\\frac{q^2}{4} + \\frac{p^3}{27} = ${square} + ${inBrackets(cube)}`);
+  return numIs(ask, square + cube, [square - cube, 4 * square + 27 * cube, m + k], why);
+}
+
+function galCubic(rng) {
+  const [z, p] = [nonzero(rng, -5, 5), rng.int(1, 12)];
+  const v = z ** 3 + p * z;
+  const why = `${f(`${inBrackets(z)}^3 + ${p} ${DOT} ${inBrackets(z)} = ${v}`)}. There's only one, because ${f(`t^3 + ${poly([p, 0], 't')}`)} always grows.`;
+  return numIs(`What's the only real zero of ${f(poly([1, 0, p, -v], 't'))}?`, z, [-z, z + 1, z - 1], why);
+}
+
+function galDisc(rng) {
+  const [p, q] = [nonzero(rng, -7, 7), nonzero(rng, -5, 5)];
+  const [cube, square] = [-4 * p ** 3, 27 * q * q];
+  const wrong = [-cube - square, cube + square, p * p - 4 * q];
+  return numIs(`What's the discriminant of ${f(poly([1, 0, p, q]))}?`, cube - square, wrong, f(`-4p^3 - 27q^2 = ${cube} - ${square}`));
+}
+
+function galBetween(rng) {
+  const n = rng.pick([...range(4, 16), ...RICH]);
+  const k = dividing(n).length;
+  const ask = `The Galois group of a splitting field is ${onZ(n)}. How many fields are there from ${f('\\mathbb{Q}')} up to the splitting field, with both?`;
+  return restIs(ask, k, [k - 2, k - 1, k + 1, n], `One for each subgroup, so one for each divisor of ${n}.`);
+}
+
+function galStill(rng) {
+  const [a, b] = [rng.int(2, 12), rng.int(2, 12)];
+  const all = a * b;
+  const ask = `A Galois group has ${all} members, and a subgroup has ${b}. What's the degree over ${f('\\mathbb{Q}')} of the field that belongs to the subgroup?`;
+  return restIs(ask, a, [b, all, a + 1, all - b], `It's the number of cosets: ${f(`${all} : ${b} = ${a}`)}`);
+}
+
+function galOnes(rng) {
+  const n = rng.int(5, 40);
+  const right = coprimeTo(n).length;
+  const why = `One zero ${f('w')} makes all others, and it can go to ${f('w^k')} if ${f('k')} and ${n} share nothing: ${f(`\\varphi(${n}) = ${right}`)}`;
+  return restIs(`How many members does the Galois group of ${f(`x^{${n}} - 1`)} have?`, right, [n, n - 1, right + 2, right / 2], why);
+}
+
+function galStuck(rng) {
+  const right = rng.pick(['S_5', 'S_6', 'S_7', 'S_8', 'A_5', 'A_6', 'A_7', 'A_8', 'A_5 \\times Z_2', 'S_5 \\times Z_3']);
+  const down = ['S_3', 'S_4', 'A_4', 'Z_{60}', 'Z_{120}', 'D_{60}', 'D_5', 'D_{12}', 'S_4 \\times Z_5', 'Z_5 \\times Z_{25}', 'S_3 \\times S_3'];
+  return {
+    prompt: 'Which of these groups is **not** solvable?',
+    right: f(right),
+    wrong: rng.shuffled(down).slice(0, 3).map(f),
+    why: `It has loops of three out of five things, and their commutators are all of these loops again. The others go down to ${f('e')} in commutative steps.`,
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -23221,6 +23725,50 @@ export const KINDS = Object.freeze({
   'pol-back': kind('rings-and-polynomials', 'Ideals and quotients', 'advanced', polBack),
   'pol-line': kind('rings-and-polynomials', 'Ideals and quotients', 'intermediate', polLine),
   'pol-far': kind('rings-and-polynomials', 'Ideals and quotients', 'entry', polFar),
+  'gal-char': kind('fields-and-codes', 'Finite fields', 'entry', galChar),
+  'gal-exists': kind('fields-and-codes', 'Finite fields', 'entry', galExists, false),
+  'gal-degree': kind('fields-and-codes', 'Finite fields', 'entry', galDegree),
+  'gal-primitive': kind('fields-and-codes', 'Finite fields', 'intermediate', galPrimitive),
+  'gal-order': kind('fields-and-codes', 'Finite fields', 'advanced', galOrder),
+  'gal-exponent': kind('fields-and-codes', 'Finite fields', 'intermediate', galExponent),
+  'gal-inverse': kind('fields-and-codes', 'Finite fields', 'intermediate', galInverse),
+  'gal-power': kind('fields-and-codes', 'Finite fields', 'advanced', galPower),
+  'gal-atoms': kind('fields-and-codes', 'Finite fields', 'advanced', galAtoms),
+  'gal-inside': kind('fields-and-codes', 'Fields inside fields', 'entry', galInside, false),
+  'gal-fields': kind('fields-and-codes', 'Fields inside fields', 'entry', galFields),
+  'gal-largest': kind('fields-and-codes', 'Fields inside fields', 'intermediate', galLargest),
+  'gal-both': kind('fields-and-codes', 'Fields inside fields', 'intermediate', galBoth),
+  'gal-twins': kind('fields-and-codes', 'Fields inside fields', 'advanced', galTwins),
+  'gal-apart': kind('fields-and-codes', 'Distance and Hamming codes', 'entry', galApart),
+  'gal-repairs': kind('fields-and-codes', 'Distance and Hamming codes', 'entry', galRepairs),
+  'gal-linear': kind('fields-and-codes', 'Distance and Hamming codes', 'entry', galLinear),
+  'gal-room': kind('fields-and-codes', 'Distance and Hamming codes', 'intermediate', galRoom),
+  'gal-place': kind('fields-and-codes', 'Distance and Hamming codes', 'intermediate', galPlace),
+  'gal-encode': kind('fields-and-codes', 'Distance and Hamming codes', 'intermediate', galEncode),
+  'gal-failing': kind('fields-and-codes', 'Distance and Hamming codes', 'entry', galFailing),
+  'gal-data': kind('fields-and-codes', 'Distance and Hamming codes', 'intermediate', galData),
+  'gal-turn': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'entry', galTurn),
+  'gal-free': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'entry', galFree),
+  'gal-letters': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'entry', galLetters),
+  'gal-word': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'advanced', galWord, false),
+  'gal-value': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'intermediate', galValue),
+  'gal-lost': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'entry', galLost),
+  'gal-wrong': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'intermediate', galWrong),
+  'gal-repair': kind('fields-and-codes', 'Cyclic codes and Reed-Solomon', 'advanced', galRepair),
+  'gal-root': kind('fields-and-codes', 'Numbers made of roots', 'entry', galRoot),
+  'gal-minimal': kind('fields-and-codes', 'Numbers made of roots', 'intermediate', galMinimal),
+  'gal-two-roots': kind('fields-and-codes', 'Numbers made of roots', 'advanced', galTwoRoots),
+  'gal-tower': kind('fields-and-codes', 'Numbers made of roots', 'entry', galTower),
+  'gal-not-there': kind('fields-and-codes', 'Numbers made of roots', 'intermediate', galNotThere, false),
+  'gal-polygon': kind('fields-and-codes', 'Numbers made of roots', 'intermediate', galPolygon, false),
+  'gal-shift': kind('fields-and-codes', 'Equations and their groups', 'entry', galShift),
+  'gal-under': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galUnder),
+  'gal-cubic': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galCubic),
+  'gal-disc': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galDisc),
+  'gal-between': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galBetween),
+  'gal-still': kind('fields-and-codes', 'Equations and their groups', 'entry', galStill),
+  'gal-ones': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galOnes),
+  'gal-stuck': kind('fields-and-codes', 'Equations and their groups', 'intermediate', galStuck, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

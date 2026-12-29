@@ -4,7 +4,7 @@ summary: "Symmetry, groups, rings and fields: the rules behind numbers, puzzles 
 project: shuffles, sliding puzzles and secret codes, all explained by the same few rules
 school: Mathematics
 order: 111
-decks: [symmetry-and-groups, inside-a-group, groups-at-work, rings-and-polynomials]
+decks: [symmetry-and-groups, inside-a-group, groups-at-work, rings-and-polynomials, fields-and-codes]
 quiz: abstract-algebra-quiz
 tags: [abstract-algebra]
 ---
@@ -33,7 +33,9 @@ When groups move things, `orbits`, `groupsize` and `stabilizer` say where things
 
 For plus and times together, `ring`, `zerodivisors` and `idempotents` look at a clock, and `gaussdivide`, `gaussgcd`, `gaussfactor` and `twosquares` at whole numbers with i. `polymod`, `zerosmod`, `dividemod`, `gcdmod`, `factormod` and `irreducibles` take polynomials over a clock, `irreducible` also takes them over the fractions, and `restring` and `restinverse` calculate with their rests.
 
-After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups), [endless inside a group](/decks/generate:inside-a-group), [endless groups at work](/decks/generate:groups-at-work) and [endless rings and polynomials](/decks/generate:rings-and-polynomials) have new questions on every run. In the decks [Symmetry and groups](/decks/symmetry-and-groups), [Inside a group](/decks/inside-a-group), [Groups at work](/decks/groups-at-work) and [Rings and polynomials](/decks/rings-and-polynomials), you type your answers.
+For finite fields, there are `finitefield`, `powertable`, `restpower` and `minpoly`. `hamming`, `code`, `cycliccode`, `checkbits`, `repairbits`, `reedsolomon` and `rsrepair` build codes and repair broken words. `minimal` and `rulerandcompass` are for numbers made of roots, and `cardano`, `splittypes`, `galois` and `solvable` for equations and their groups.
+
+After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups), [endless inside a group](/decks/generate:inside-a-group), [endless groups at work](/decks/generate:groups-at-work), [endless rings and polynomials](/decks/generate:rings-and-polynomials) and [endless fields and codes](/decks/generate:fields-and-codes) have new questions on every run. In the decks [Symmetry and groups](/decks/symmetry-and-groups), [Inside a group](/decks/inside-a-group), [Groups at work](/decks/groups-at-work), [Rings and polynomials](/decks/rings-and-polynomials) and [Fields and codes](/decks/fields-and-codes), you type your answers.
 
 ## The path
 
@@ -120,3 +122,28 @@ After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:
 | AB61 | Rests of polynomials build new numbers, such as i |
 | AB62 | If two parts share nothing, the ring splits into both |
 | AB63 | The rests of an irreducible polynomial are a field |
+
+### Unit 5: Fields and codes
+
+| Lesson | The new idea |
+|---|---|
+| AB64 | A finite field has a prime power of members |
+| AB65 | The powers of one member are the whole field, without 0 |
+| AB66 | There's exactly one field for each prime power |
+| AB67 | Small fields sit inside large ones, as divisors do |
+| AB68 | The distance between words says how many errors a code can take |
+| AB69 | Three questions find one wrong bit out of seven |
+| AB70 | A code that turns is an ideal |
+| AB71 | A message sent as points of a curve survives scratches |
+| AB72 | A new root and all fractions make a field of finite degree |
+| AB73 | Degrees of fields on top of each other multiply |
+| AB74 | Ruler and compass only reach degrees that are powers of 2 |
+| AB75 | The symmetries of an equation swap its zeros |
+| AB76 | The fields inside are the subgroups, upside down |
+| AB77 | The formula for degree three needs i to find real zeros |
+| AB78 | A formula with roots is a staircase of commutative steps |
+| AB79 | The group of some equations of degree five has no such staircase |
+
+### Where to go from here
+
+That's the whole track. If you liked the codes and the fields, [the math behind encryption](/tracks/discrete-math) uses the same clocks to keep secrets. [Linear algebra](/tracks/linear-algebra) has more about bases and dimensions, which did so much work in this last unit. And if you'd like to see a program do it, build your own Hamming code or Rubik's cube solver in [Python](/tracks/python-projects): everything you need is in the lessons.

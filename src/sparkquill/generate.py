@@ -97,6 +97,7 @@ TOPICS = (
     Topic("inside-a-group", "Endless inside a group", "Subgroups, cosets, sizes that fit, orders, conjugates, quotient groups, and maps that keep the rule.", "math"),
     Topic("groups-at-work", "Endless groups at work", "Orbits, solids, colored patterns, necklaces, ribbons, wallpaper, puzzles, and the laws of the cube.", "math"),
     Topic("rings-and-polynomials", "Endless rings and polynomials", "Zero divisors, whole numbers with i, polynomials over a clock, irreducible ones, ideals and quotients.", "math"),
+    Topic("fields-and-codes", "Endless fields and codes", "Finite fields, codes that repair errors, numbers made of roots, ruler and compass, and the groups of equations.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -16228,6 +16229,355 @@ def _pol_far(rng: Rng) -> Made:
     return _rest_is(f"What's the norm of {_f(f'{a} {tail}')} in {_f(f'{BB_Z}[{ROOT}{{-{n}}}]')}?", right, [abs(a * a - n * b * b), a * a + b * b, a * a + n * abs(b), (a + n * abs(b)) ** 2], f"{_f(f'{a}^2 + {n} {DOT} {b * b} = {right}')}")
 
 
+#: The sizes of finite fields that aren't clocks: the prime, the exponent, and the size.
+FIELD_SIZES = [(p, k, p ** k) for p in (2, 3, 5, 7, 11, 13) for k in range(2, 9) if p ** k < 3000]
+BB_Q = "\\mathbb{Q}"
+NO_FIELD = (6, 10, 12, 14, 15, 18, 20, 21, 22, 24, 26, 28, 33, 35, 36, 45, 50, 55, 63, 72, 75, 80, 98, 99, 100, 108, 135, 200, 216, 225)
+UNITS_OF = (9, 11, 13, 16, 17, 19, 25, 27, 29, 31, 37, 41, 43, 49, 61, 64, 73, 81)
+#: Polynomials over the clock with 2 hours whose powers of x are everything but 0.
+ALL_POWERS = ([1, 0, 1, 1], [1, 1, 0, 1], [1, 0, 0, 1, 1], [1, 1, 0, 0, 1], [1, 0, 0, 1, 0, 1])
+TWO_FIELDS = ((4, 6), (6, 9), (4, 10), (6, 8), (6, 15), (10, 15), (8, 12), (9, 12), (3, 4), (6, 10), (4, 9))
+#: Regular polygons that ruler and compass can draw, and some that they can't.
+CAN_DRAW = (16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60, 64, 68, 80, 85, 96)
+CANT_DRAW = (7, 9, 11, 13, 14, 18, 19, 21, 22, 23, 25, 26, 27, 28, 33, 35, 36, 39, 42, 45, 50, 54, 70, 90, 100)
+
+
+def _atoms_of(p: int, d: int) -> int:
+    """The number of monic irreducible polynomials of a degree over a clock."""
+    return (p ** d - sum(e * _atoms_of(p, e) for e in _dividing(d) if e < d)) // d
+
+
+def _bits_are(ask: str, right: str, wrong: list[str], why: str) -> Made:
+    return {"prompt": ask, "right": _f(right), "accept": [right], "wrong": [_f(w) for w in _without(wrong, right)], "why": why}
+
+
+def _checked(data: list[int]) -> list[int]:
+    """Four bits at the places 3, 5, 6 and 7, with the check bits at 1, 2 and 4."""
+    a, b, c, d = data
+    return [(a + b + d) % 2, (a + c + d) % 2, a, (b + c + d) % 2, b, c, d]
+
+
+def _bit_word(bits) -> str:
+    return "".join(map(str, bits))
+
+
+def _four_bits(rng: Rng) -> list[int]:
+    n = rng.int(1, 15)
+    return [n // 8, n // 4 % 2, n // 2 % 2, n % 2]
+
+
+def _gal_char(rng: Rng) -> Made:
+    p, k, q = rng.pick(FIELD_SIZES)
+    return _rest_is(f"What's the characteristic of the field with {q} members?", p, [k, q, p + 1, 0], f"{_f(f'{q} = {p}^{k}')}, so {p} ones add up to 0.")
+
+
+def _gal_exists(rng: Rng) -> Made:
+    p, k, q = rng.pick([s for s in FIELD_SIZES if s[2] < 260])
+    wrong = rng.shuffled(NO_FIELD)[:3]
+    return {"prompt": "Which of these numbers is the size of a finite field?", "right": _f(str(q)), "wrong": [_f(str(w)) for w in wrong], "why": f"{_f(f'{q} = {p}^{k}')} is a power of one prime number. The others have at least two different primes."}
+
+
+def _gal_degree(rng: Rng) -> Made:
+    p, k, q = rng.pick(FIELD_SIZES)
+    return _rest_is(f"Which degree does an irreducible polynomial over {_f(f'Z_{{{p}}}')} need, so that its rests are a field with {q} members?", k, [p, k + 1, k - 1, q // p], f"{_f(f'{p}^{k} = {q}')}")
+
+
+def _gal_primitive(rng: Rng) -> Made:
+    q = rng.pick(UNITS_OF)
+    right = len(_coprime_to(q - 1))
+    return _rest_is(f"How many primitive members does the field with {q} members have?", right, [q - 1, right - 1, right + 2, q - 2], f"The units are a clock with {q - 1} hours, and {_f(f'{PHI}({q - 1}) = {right}')}.")
+
+
+def _gal_order(rng: Rng) -> Made:
+    q = rng.pick(UNITS_OF)
+    d = rng.pick(_dividing(q - 1)[2:])
+    right = len(_coprime_to(d))
+    return _rest_is(f"How many members with the order {d} does the field with {q} members have?", right, [d, d - 1, (q - 1) // d, right + 1], f"{d} divides {q - 1}, and a clock with {q - 1} hours has {_f(f'{PHI}({d}) = {right}')} members with this order.")
+
+
+def _gal_exponent(rng: Rng) -> Made:
+    q = rng.pick((8, 9, 16, 25, 27, 32, 49, 64))
+    a, b = rng.int(q // 2, q - 2), rng.int(q // 2, q - 2)
+    right = (a + b) % (q - 1)
+    return _rest_is(f"{_f('x')} is primitive in the field with {q} members. {_f(f'x^{{{a}}} {DOT} x^{{{b}}} = x^k')} with {_f('k')} from 0 to {q - 2}. What's {_f('k')}?", right, [(a + b) % q, a * b % (q - 1), (right + 1) % (q - 1), abs(a - b)], f"{_f(f'{a} + {b} = {a + b}')}, and {_f(f'x^{{{q - 1}}} = 1')}: {_f(f'{a + b} - {a + b - right} = {right}')}.")
+
+
+def _gal_inverse(rng: Rng) -> Made:
+    q = rng.pick((8, 9, 16, 25, 27, 32, 49, 64))
+    a = rng.pick([k for k in range(1, q - 1) if 2 * k != q - 1])
+    return _rest_is(f"{_f('x')} is primitive in the field with {q} members. The inverse of {_f(f'x^{{{a}}}')} is {_f('x^k')} with {_f('k')} from 0 to {q - 2}. What's {_f('k')}?", q - 1 - a, [q - a, a, abs(q - 2 - a), 1], f"{_f(f'x^{{{q - 1}}} = 1')}, so {_f(f'k = {q - 1} - {a} = {q - 1 - a}')}.")
+
+
+def _gal_power(rng: Rng) -> Made:
+    f = rng.pick(ALL_POWERS)
+    d = len(f) - 1
+    k = rng.int(d + 1, min(2 ** d - 2, d + 6))
+    steps = [[1]]
+    for _ in range(k + 1):
+        steps.append(_split_on([*steps[-1], 0], f, 2)[1])
+    return _poly_is(f"What's {_f(f'x^{{{k}}}')} in the field {_f(f'Z_2[x]/({_poly(*f)})')}, as a rest with a degree below {d}?", steps[k], [steps[k - 1], steps[k + 1], steps[d]], f"{_f(f'x^{d} = {_poly(*steps[d])}')}. Multiply by {_f('x')} again and again, and replace {_f(f'x^{d}')} each time.", 2)
+
+
+def _gal_atoms(rng: Rng) -> Made:
+    p, d = rng.pick(((2, 4), (3, 4), (5, 4), (7, 4), (2, 5), (3, 5), (5, 5), (2, 6), (3, 6), (2, 7), (3, 7), (2, 8), (2, 9), (2, 10)))
+    right = _atoms_of(p, d)
+    left = p ** d - d * right
+    return _rest_is(f"How many monic irreducible polynomials of degree {d} are there over {_f(f'Z_{p}')}?", right, [p ** d // d, p ** d - left, right + 1, right - 1, p ** d], f"The ones whose degree divides {d} have {p ** d} as the sum of their degrees. The smaller degrees make {left} of it: {_f(f'{FRAC}{{{p ** d} - {left}}}{{{d}}} = {right}')}.")
+
+
+def _gal_inside(rng: Rng) -> Made:
+    p, n = rng.pick((2, 3, 5)), rng.pick((6, 8, 9, 10, 12, 15))
+    d = rng.pick(_dividing(n)[1:-1])
+    wrong = rng.shuffled([k for k in range(2, n + 2) if n % k])[:3]
+    return {"prompt": f"Which of these is the size of a field inside the one with {_f(f'{p}^{{{n}}}')} members?", "right": _f(f"{p}^{{{d}}}"), "wrong": [_f(f"{p}^{{{k}}}") for k in wrong], "why": f"{d} divides {n}. {', '.join(map(str, sorted(wrong)[:2]))} and {sorted(wrong)[2]} don't."}
+
+
+def _gal_fields(rng: Rng) -> Made:
+    p, n = rng.pick((2, 3, 5, 7)), rng.pick((*range(4, 17), 18, 20, 24, 28, 30, 36))
+    ds = _dividing(n)
+    return _rest_is(f"How many fields are inside the one with {_f(f'{p}^{{{n}}}')} members, with itself?", len(ds), [len(ds) - 1, len(ds) + 1, n, len(ds) - 2], f"One for each divisor of {n}: {', '.join(map(str, ds))}")
+
+
+def _gal_largest(rng: Rng) -> Made:
+    p, n = rng.pick([(p, n) for p in (2, 3, 5) for n in (4, 6, 8, 9, 10, 12, 15) if p ** n < 70000])
+    d = _dividing(n)[-2]
+    return _rest_is(f"What's the size of the largest field inside the one with {_f(f'{p}^{{{n}}} = {p ** n}')} members, except itself?", p ** d, [p ** (n - 1), p ** (d - 1), p ** (d + 1), d], f"The largest divisor of {n} below {n} is {d}, and {_f(f'{p}^{d} = {p ** d}')}.")
+
+
+def _gal_both(rng: Rng) -> Made:
+    p = rng.pick((2, 3, 5))
+    a, b = rng.pick(TWO_FIELDS)
+    g, n = math.gcd(a, b), math.lcm(a, b)
+    return _rest_is(f"The field with {_f(f'{p}^{{{n}}}')} members has one with {_f(f'{p}^{{{a}}}')} and one with {_f(f'{p}^{{{b}}}')} inside. How many members are in both of them?", p ** g, [p ** (b - a), p, p ** (g + 1), g], f"What's in both is a field, too. Its exponent divides {a} and {b}, so the largest one is {g}: {_f(f'{p}^{g} = {p ** g}')}.")
+
+
+def _gal_twins(rng: Rng) -> Made:
+    n = rng.int(3, 6)
+    m = 2 ** n - 1
+    k = rng.pick([j for j in range(3, m) if j % 2])
+    row = [k]
+    while row[-1] * 2 % m != k:
+        row.append(row[-1] * 2 % m)
+    return _rest_is(f"{_f('x')} is primitive in the field with {2 ** n} members. Start with {_f(f'x^{{{k}}}')} and square again and again. How many different members do you get, with the first one?", len(row), [1, 2, 3, 4, 5, 6], f"The exponents double, and {_f(f'x^{{{m}}} = 1')}: {', '.join(map(str, row))}, and then {k} again.")
+
+
+def _gal_apart(rng: Rng) -> Made:
+    n = rng.int(6, 9)
+    a = [rng.int(0, 1) for _ in range(n)]
+    places = sorted(rng.shuffled(range(n))[:rng.int(2, 5)])
+    b = [1 - x if i in places else x for i, x in enumerate(a)]
+    said = ", ".join(str(i + 1) for i in places[:-1])
+    return _rest_is(f"What's the Hamming distance of {_f(_bit_word(a))} and {_f(_bit_word(b))}?", len(places), [n - len(places), len(places) + 1, len(places) - 1, abs(sum(a) - sum(b))], f"They differ at the places {said} and {places[-1] + 1}.")
+
+
+def _gal_repairs(rng: Rng) -> Made:
+    d = rng.int(3, 25)
+    return _rest_is(f"A code has the smallest distance {d}. How many flipped bits can it repair for sure?", (d - 1) // 2, [d - 1, (d - 1) // 2 + 1, d, d // 2 + 1], f"{_f(f'{FRAC}{{{d} - 1}}{{2}}')}" + ("" if d % 2 else ", rounded down") + ".")
+
+
+def _gal_linear(rng: Rng) -> Made:
+    k = rng.int(2, 9)
+    right = rng.int(0, 1)
+    if right:
+        return _rest_is(f"A linear code over {_f('Z_2')} has {2 ** k} words. How many free bits does it have?", k, [2 ** k // 2, k + 1, k - 1, 2 * k], f"{_f(f'2^{k} = {2 ** k}')}")
+    return _rest_is(f"A linear code over {_f('Z_2')} has {k} free bits. How many words does it have?", 2 ** k, [2 * k, k * k, 2 ** k - 1, 2 ** (k + 1)], f"{_f(f'2^{k} = {2 ** k}')}")
+
+
+def _gal_room(rng: Rng) -> Made:
+    n = rng.int(4, 12)
+    right = 2 ** n // (n + 1)
+    even = 2 ** n % (n + 1) == 0
+    return _rest_is(f"A code has words with {n} bits, and it repairs one flip. By counting the balls, how many words can it have at most?", right, [2 ** n // n, 2 ** n, right + 1, right // 2, right - 1], f"Each ball has {_f(f'{n} + 1')} words, and {_f(f'{2 ** n} : {n + 1}')} is {right}" + ("" if even else ", rounded down") + ".")
+
+
+def _gal_place(rng: Rng) -> Made:
+    word = _checked(_four_bits(rng))
+    i = rng.int(1, 7)
+    word[i - 1] = 1 - word[i - 1]
+    fails = [c for c in (1, 2, 4) if i & c]
+    said = f"Check {fails[0]} fails" if len(fails) == 1 else f"The checks {fails[0]} and {fails[1]} fail" if len(fails) == 2 else "All three checks fail"
+    return _rest_is(f"{_f(_bit_word(word))} arrives from a Hamming code with 7 bits, and one bit is wrong. Which place is it, from 1 to 7?", i, [i % 7 + 1, (i + 2) % 7 + 1, (i + 4) % 7 + 1], f"{said}, so it's {_f(' + '.join(map(str, fails)) + (f' = {i}' if len(fails) > 1 else ''))}.")
+
+
+def _gal_encode(rng: Rng) -> Made:
+    data = _four_bits(rng)
+    word = _checked(data)
+    wrong = [_bit_word(1 - x if j == i else x for j, x in enumerate(word)) for i in (0, 1, 3)]
+    return _bits_are(f"The data bits {_f(_bit_word(data))} go to the places 3, 5, 6 and 7 of a Hamming code. Which 7 bits do you send?", _bit_word(word), wrong, f"Every check needs an even number of ones. So the places 1, 2 and 4 are {word[0]}, {word[1]} and {word[3]}.")
+
+
+def _gal_failing(rng: Rng) -> Made:
+    i = rng.pick([k for k in range(3, 16) if k not in (4, 8)])
+    fails = [c for c in (1, 2, 4, 8) if i & c]
+    said = f"{', '.join(map(str, fails[:-1]))} and {fails[-1]}"
+    return _rest_is(f"In a Hamming code with 15 bits, the checks {said} fail" + ("" if len(fails) == 4 else ", and the others are fine") + ". Which place is wrong?", i, [fails[-1], len(fails), 16 - i, i + 1], f"{_f(' + '.join(map(str, fails)) + f' = {i}')}")
+
+
+def _gal_data(rng: Rng) -> Made:
+    r = rng.int(3, 10)
+    n = 2 ** r - 1
+    if rng.int(0, 1):
+        return _rest_is(f"A Hamming code has {n} places. How many of them are check bits?", r, [r + 1, r - 1, n - r, 2 * r], f"{_f(f'2^{{{r}}} - 1 = {n}')}")
+    return _rest_is(f"A Hamming code has {r} checks. How many bits are free for data?", n - r, [n, n - r + 1, n + 1, 2 ** (r - 1)], f"{_f(f'2^{{{r}}} - 1 = {n}')} places, and {r} of them are check bits.")
+
+
+def _gal_turn(rng: Rng) -> Made:
+    v, k = rng.int(1, 126), rng.int(1, 3)
+    word = _in_bits(v, 7)
+    turned = [word[7 - j:] + word[:7 - j] for j in range(7)]
+    return _bits_are(f"Turn the word {_f(word)} to the right by {k} place{'' if k == 1 else 's'}, as in a cyclic code.", turned[k], [turned[j] for j in (7 - k, k + 1, k + 2, k + 3)], f"What falls off at the end comes back in front: {_f(word[7 - k:])}.")
+
+
+def _gal_free(rng: Rng) -> Made:
+    n = rng.pick((7, 9, 15, 17, 21, 23, 31))
+    r = rng.int(2, n - 2)
+    return _rest_is(f"A cyclic code has words with {n} bits, and its generator has the degree {r}. How many free bits does it have?", n - r, [r, n - r - 1, n - r + 1, n], f"{_f(f'{n} - {r} = {n - r}')}")
+
+
+def _gal_letters(rng: Rng) -> Made:
+    v = rng.pick([k for k in range(5, 64) if k not in (8, 16, 32)])
+    word = _in_bits(v, 6)
+    back = _trimmed([int(b) for b in word])
+    p = _trimmed([int(b) for b in reversed(word)])
+    return _poly_is(f"Which polynomial belongs to the word {_f(word)}, with the constant first?", p, [back, [*p, 0], [1 - b if i else b for i, b in enumerate(p)]], f"The places stand for {_f('1, x, x^2')} up to {_f('x^5')}.", 2)
+
+
+def _gal_word(rng: Rng) -> Made:
+    ms = rng.shuffled(range(1, 16))[:4]
+    words = []
+    for m in ms:
+        w = [0] * 7
+        for i in range(4):
+            for j in (0, 1, 3):
+                w[i + j] = (w[i + j] + m // 2 ** i) % 2
+        words.append(w)
+    for w in words[1:]:
+        i = rng.int(0, 6)
+        w[i] = 1 - w[i]
+    p = _poly(*_trimmed([ms[0] // 2 ** i % 2 for i in (3, 2, 1, 0)]))
+    return {"prompt": f"Which word is in the cyclic code with the generator {_f('x^3 + x + 1')} over {_f('Z_2')}? The constant comes first.", "right": _f(_bit_word(words[0])), "wrong": [_f(_bit_word(w)) for w in words[1:]], "why": f"It's {_f('x^3 + x + 1')} times {_f(p)}. The others leave a rest."}
+
+
+def _gal_value(rng: Rng) -> Made:
+    p = rng.pick((7, 11, 13))
+    a, b, c, x = rng.int(0, p - 1), rng.int(1, p - 1), rng.int(1, p - 1), rng.int(2, p - 1)
+    v = a + b * x + c * x * x
+    return _rest_is(f"A Reed-Solomon code on {_f(f'Z_{{{p}}}')} makes the message {a}, {b}, {c} into a polynomial, with the constant first. What's its value at {x}?", v % p, [(a * x * x + b * x + c) % p, (a + b * x) % p, (v + 1) % p, (a + b + c) % p, (v + 2) % p], f"{_f(f'{a} + {b} {DOT} {x} + {c} {DOT} {x * x} = {v}')}, and that leaves {v % p}.")
+
+
+def _gal_lost(rng: Rng) -> Made:
+    k = rng.int(3, 200)
+    t = rng.int(2, 16)
+    n = k + 2 * t
+    return _rest_is(f"A Reed-Solomon code makes {n} numbers out of {k}. How many of them may get lost?", 2 * t, [t, k, 2 * t + 1, 2 * t - 1], f"Any {k} values are enough: {_f(f'{n} - {k} = {2 * t}')}.")
+
+
+def _gal_wrong(rng: Rng) -> Made:
+    k = rng.int(3, 200)
+    t = rng.int(4, 33)
+    n = k + t
+    return _rest_is(f"A Reed-Solomon code makes {n} numbers out of {k}. How many wrong numbers can it repair, if nobody knows where they are?", t // 2, [t, t // 2 + 1, t // 2 - 1, k // 2], f"The smallest distance is {_f(f'{n} - {k} + 1 = {t + 1}')}, so it's half of {t}" + (", rounded down" if t % 2 else "") + ".")
+
+
+def _gal_repair(rng: Rng) -> Made:
+    a, b, i, e = rng.int(0, 6), rng.int(1, 6), rng.int(0, 4), rng.int(1, 6)
+    row = [(a + b * x) % 7 for x in range(5)]
+    right = row[i]
+    came = [(v + e) % 7 if x == i else v for x, v in enumerate(row)]
+    line = _poly(b, a)
+    return _rest_is(f"A line on {_f('Z_7')} was sent as its values at 0, 1, 2, 3 and 4. {_f(', '.join(map(str, came)))} arrives, and one number is wrong. What was it before?", right, [came[i], (right + 1) % 7, (right + 3) % 7, (right + 5) % 7], f"The other four are on the line {_f(line)}. At {i}, it's {right}.")
+
+
+def _gal_root(rng: Rng) -> Made:
+    p, n = rng.pick((2, 3, 5, 7, 11, 13)), rng.int(2, 12)
+    k = rng.pick([m for m in (1, 2, 3, 5) if m % p])
+    root = ROOT if n == 2 else f"{ROOT}[{n}]"
+    return _rest_is(f"What's the degree of {_f(f'{BB_Q}({root}{{{k * p}}})')} over {_f(BB_Q)}?", n, [n - 1, n + 1, 2 * n, k * p], f"{_f(f'x^{{{n}}} - {k * p}')} is irreducible, by Eisenstein's test with {p}.")
+
+
+def _gal_minimal(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -6, 6), _nonzero(rng, -3, 3), rng.pick((2, 3, 5, 6, 7, 10))
+    size = "" if abs(b) == 1 else abs(b)
+    said = f"{a} {'-' if b < 0 else '+'} {size}{ROOT}{{{c}}}"
+    twin = f"{a} {'+' if b < 0 else '-'} {size}{ROOT}{{{c}}}"
+    last = a * a - b * b * c
+    return _poly_is(f"What's the minimal polynomial of {_f(said)}?", [1, -2 * a, last], [[1, 2 * a, last], [1, -2 * a, a * a + b * b * c], [1, -a, last], [1, 0, -c]], f"The other zero is {_f(twin)}. The sum of both is {2 * a}, and the product is {_f(f'{a * a} - {b * b * c} = {last}')}.", 0)
+
+
+def _gal_two_roots(rng: Rng) -> Made:
+    a, b = sorted(rng.shuffled((2, 3, 5, 7, 11, 13))[:2])
+    return _poly_is(f"What's the minimal polynomial of {_f(f'{ROOT}{{{a}}} + {ROOT}{{{b}}}')}?", [1, 0, -2 * (a + b), 0, (a - b) ** 2], [[1, 0, -(a + b)], [1, 0, -2 * (a + b), 0, (a + b) ** 2], [1, 0, -(a + b), 0, a * b]],
+                    f"{_f(f'z^2 = {a + b} + 2{ROOT}{{{a * b}}}')}, so {_f(f'(z^2 - {a + b})^2 = {4 * a * b}')}.", 0)
+
+
+def _gal_tower(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(2, 9)
+    if rng.int(0, 1):
+        return _rest_is(f"{_f(f'[L : K] = {a}')} and {_f(f'[M : L] = {b}')}. What's {_f('[M : K]')}?", a * b, [a + b, abs(a - b), a * b + 1, a ** 2], f"{_f(f'{b} {DOT} {a} = {a * b}')}")
+    return _rest_is(f"{_f(f'[M : K] = {a * b}')} and {_f(f'[L : K] = {a}')}. {_f('L')} is between {_f('K')} and {_f('M')}. What's {_f('[M : L]')}?", b, [a * b - a, a * b, b + 1, a], f"{_f(f'{a * b} : {a} = {b}')}")
+
+
+def _gal_not_there(rng: Rng) -> Made:
+    n = rng.pick((6, 8, 10, 12, 15, 16, 18, 20, 24, 28, 30))
+    right = rng.pick([k for k in range(3, n) if n % k])
+    wrong = rng.shuffled(_dividing(n))[:3]
+    return {"prompt": f"A field has the degree {n} over {_f(BB_Q)}. Which degree can a number in it **not** have?", "right": _f(str(right)), "wrong": [_f(str(w)) for w in wrong], "why": f"By the tower rule, the degree divides {n}, and {right} doesn't."}
+
+
+def _gal_polygon(rng: Rng) -> Made:
+    n = rng.pick(CAN_DRAW)
+    wrong = rng.shuffled(CANT_DRAW)[:3]
+    size = len(_coprime_to(n))
+    others = [len(_coprime_to(w)) for w in wrong]
+    return {"prompt": "Which regular polygon can you draw with ruler and compass?", "right": f"The one with {n} corners", "wrong": [f"The one with {w} corners" for w in wrong], "why": f"{_f(f'{PHI}({n}) = {size}')} is a power of 2. For {wrong[0]}, {wrong[1]} and {wrong[2]}, you get {others[0]}, {others[1]} and {others[2]}."}
+
+
+def _gal_shift(rng: Rng) -> Made:
+    k, b, c = _nonzero(rng, -5, 5), rng.int(-9, 9), _nonzero(rng, -9, 9)
+    return _num_is(f"Put {_f('x = t + s')} into {_f(_poly(1, 3 * k, b, c))}, so that the square goes away. What's {_f('s')}?", -k, [k, 3 * k, -3 * k], f"It's a third of the number in front of {_f('x^2')}, with the other sign.")
+
+
+def _gal_under(rng: Rng) -> Made:
+    k, m = _nonzero(rng, -5, 5), _nonzero(rng, -7, 7)
+    right = m * m + k ** 3
+    return _num_is(f"What's under the square root in Cardano's formula for {_f(_poly(1, 0, 3 * k, 2 * m, letter='t') + ' = 0')}?", right, [m * m - k ** 3, 4 * m * m + 27 * k ** 3, m + k], f"{_f(f'{FRAC}{{q^2}}{{4}} + {FRAC}{{p^3}}{{27}} = {m * m} + {_signed(k ** 3)}')}")
+
+
+def _gal_cubic(rng: Rng) -> Made:
+    z, p = _nonzero(rng, -5, 5), rng.int(1, 12)
+    q = -(z ** 3 + p * z)
+    return _num_is(f"What's the only real zero of {_f(_poly(1, 0, p, q, letter='t'))}?", z, [-z, z + 1, z - 1], f"{_f(f'{_signed(z)}^3 + {p} {DOT} {_signed(z)} = {z ** 3 + p * z}')}. There's only one, because {_f(f't^3 + {_poly(p, 0, letter=chr(116))}')} always grows.")
+
+
+def _gal_disc(rng: Rng) -> Made:
+    p, q = _nonzero(rng, -7, 7), _nonzero(rng, -5, 5)
+    right = -4 * p ** 3 - 27 * q * q
+    return _num_is(f"What's the discriminant of {_f(_poly(1, 0, p, q))}?", right, [4 * p ** 3 - 27 * q * q, -4 * p ** 3 + 27 * q * q, p * p - 4 * q], f"{_f(f'-4p^3 - 27q^2 = {-4 * p ** 3} - {27 * q * q}')}")
+
+
+def _gal_between(rng: Rng) -> Made:
+    n = rng.pick((*range(4, 17), *RICH))
+    ds = _dividing(n)
+    return _rest_is(f"The Galois group of a splitting field is {_f(f'Z_{{{n}}}')}. How many fields are there from {_f(BB_Q)} up to the splitting field, with both?", len(ds), [len(ds) - 2, len(ds) - 1, len(ds) + 1, n], f"One for each subgroup, so one for each divisor of {n}.")
+
+
+def _gal_still(rng: Rng) -> Made:
+    a, b = rng.int(2, 12), rng.int(2, 12)
+    return _rest_is(f"A Galois group has {a * b} members, and a subgroup has {b}. What's the degree over {_f(BB_Q)} of the field that belongs to the subgroup?", a, [b, a * b, a + 1, a * b - b], f"It's the number of cosets: {_f(f'{a * b} : {b} = {a}')}")
+
+
+def _gal_ones(rng: Rng) -> Made:
+    n = rng.int(5, 40)
+    right = len(_coprime_to(n))
+    return _rest_is(f"How many members does the Galois group of {_f(f'x^{{{n}}} - 1')} have?", right, [n, n - 1, right + 2, right // 2], f"One zero {_f('w')} makes all others, and it can go to {_f('w^k')} if {_f('k')} and {n} share nothing: {_f(f'{PHI}({n}) = {right}')}")
+
+
+def _gal_stuck(rng: Rng) -> Made:
+    right = rng.pick(("S_5", "S_6", "S_7", "S_8", "A_5", "A_6", "A_7", "A_8", "A_5 \\times Z_2", "S_5 \\times Z_3"))
+    wrong = rng.shuffled(("S_3", "S_4", "A_4", "Z_{60}", "Z_{120}", "D_{60}", "D_5", "D_{12}", "S_4 \\times Z_5", "Z_5 \\times Z_{25}", "S_3 \\times S_3"))[:3]
+    return {"prompt": "Which of these groups is **not** solvable?", "right": _f(right), "wrong": [_f(w) for w in wrong], "why": "It has loops of three out of five things, and their commutators are all of these loops again. The others go down to " + _f("e") + " in commutative steps."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -18034,6 +18384,50 @@ KINDS: dict[str, Kind] = {
     "pol-back": Kind("rings-and-polynomials", "Ideals and quotients", "advanced", _pol_back),
     "pol-line": Kind("rings-and-polynomials", "Ideals and quotients", "intermediate", _pol_line),
     "pol-far": Kind("rings-and-polynomials", "Ideals and quotients", "entry", _pol_far),
+    "gal-char": Kind("fields-and-codes", "Finite fields", "entry", _gal_char),
+    "gal-exists": Kind("fields-and-codes", "Finite fields", "entry", _gal_exists, typed=False),
+    "gal-degree": Kind("fields-and-codes", "Finite fields", "entry", _gal_degree),
+    "gal-primitive": Kind("fields-and-codes", "Finite fields", "intermediate", _gal_primitive),
+    "gal-order": Kind("fields-and-codes", "Finite fields", "advanced", _gal_order),
+    "gal-exponent": Kind("fields-and-codes", "Finite fields", "intermediate", _gal_exponent),
+    "gal-inverse": Kind("fields-and-codes", "Finite fields", "intermediate", _gal_inverse),
+    "gal-power": Kind("fields-and-codes", "Finite fields", "advanced", _gal_power),
+    "gal-atoms": Kind("fields-and-codes", "Finite fields", "advanced", _gal_atoms),
+    "gal-inside": Kind("fields-and-codes", "Fields inside fields", "entry", _gal_inside, typed=False),
+    "gal-fields": Kind("fields-and-codes", "Fields inside fields", "entry", _gal_fields),
+    "gal-largest": Kind("fields-and-codes", "Fields inside fields", "intermediate", _gal_largest),
+    "gal-both": Kind("fields-and-codes", "Fields inside fields", "intermediate", _gal_both),
+    "gal-twins": Kind("fields-and-codes", "Fields inside fields", "advanced", _gal_twins),
+    "gal-apart": Kind("fields-and-codes", "Distance and Hamming codes", "entry", _gal_apart),
+    "gal-repairs": Kind("fields-and-codes", "Distance and Hamming codes", "entry", _gal_repairs),
+    "gal-linear": Kind("fields-and-codes", "Distance and Hamming codes", "entry", _gal_linear),
+    "gal-room": Kind("fields-and-codes", "Distance and Hamming codes", "intermediate", _gal_room),
+    "gal-place": Kind("fields-and-codes", "Distance and Hamming codes", "intermediate", _gal_place),
+    "gal-encode": Kind("fields-and-codes", "Distance and Hamming codes", "intermediate", _gal_encode),
+    "gal-failing": Kind("fields-and-codes", "Distance and Hamming codes", "entry", _gal_failing),
+    "gal-data": Kind("fields-and-codes", "Distance and Hamming codes", "intermediate", _gal_data),
+    "gal-turn": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "entry", _gal_turn),
+    "gal-free": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "entry", _gal_free),
+    "gal-letters": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "entry", _gal_letters),
+    "gal-word": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "advanced", _gal_word, typed=False),
+    "gal-value": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "intermediate", _gal_value),
+    "gal-lost": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "entry", _gal_lost),
+    "gal-wrong": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "intermediate", _gal_wrong),
+    "gal-repair": Kind("fields-and-codes", "Cyclic codes and Reed-Solomon", "advanced", _gal_repair),
+    "gal-root": Kind("fields-and-codes", "Numbers made of roots", "entry", _gal_root),
+    "gal-minimal": Kind("fields-and-codes", "Numbers made of roots", "intermediate", _gal_minimal),
+    "gal-two-roots": Kind("fields-and-codes", "Numbers made of roots", "advanced", _gal_two_roots),
+    "gal-tower": Kind("fields-and-codes", "Numbers made of roots", "entry", _gal_tower),
+    "gal-not-there": Kind("fields-and-codes", "Numbers made of roots", "intermediate", _gal_not_there, typed=False),
+    "gal-polygon": Kind("fields-and-codes", "Numbers made of roots", "intermediate", _gal_polygon, typed=False),
+    "gal-shift": Kind("fields-and-codes", "Equations and their groups", "entry", _gal_shift),
+    "gal-under": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_under),
+    "gal-cubic": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_cubic),
+    "gal-disc": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_disc),
+    "gal-between": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_between),
+    "gal-still": Kind("fields-and-codes", "Equations and their groups", "entry", _gal_still),
+    "gal-ones": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_ones),
+    "gal-stuck": Kind("fields-and-codes", "Equations and their groups", "intermediate", _gal_stuck, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

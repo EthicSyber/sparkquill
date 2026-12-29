@@ -3329,6 +3329,169 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_degrees(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about fields, codes and equations, answered again by trying everything out, with the helpers of the lesson test."""
+    from . import test_degree_lessons as deg
+    from . import test_ring_lessons as ring
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    tex = re.findall(r"\$`(.+?)`\$", prompt)
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+    words = [t for t in tex if re.fullmatch(r"[01]{4,}", t)]
+
+    def read(s: str) -> tuple:
+        """The numbers of a polynomial, the constant first."""
+        out: dict[int, int] = {}
+        for sign, size, x, k in re.findall(r"([+-]?) ?(\d*)([xt]?)(?:\^\{?(\d+)\}?)?", s.replace(" = 0", "")):
+            if size or x:
+                at = int(k or 1) if x else 0
+                assert at not in out
+                out[at] = int(sign + (size or "1"))
+        return ring.cut(out.get(i, 0) for i in range(max(out) + 1))
+
+    ok = true = None
+    poly = lambda p: lambda t: read(t) == ring.cut(p)  # noqa: E731
+    power = lambda t: int(t.split("^")[0]) ** int(re.search(r"\^\{?(\d+)", t)[1])  # noqa: E731
+    if name == "char":
+        true = next(p for p in range(2, 99) if v[0] % p == 0)
+        assert deg.is_size(v[0])
+    elif name == "exists":
+        ok = lambda t: deg.is_size(int(t))  # noqa: E731
+    elif name == "degree":
+        true = next(k for k in range(1, 20) if v[0] ** k == v[1])
+    elif name == "primitive":
+        true = sum(math.gcd(k, v[0] - 1) == 1 for k in range(v[0] - 1))
+    elif name == "order":
+        # The units are the numbers 0 to q - 2 with plus.
+        n, d = v[1] - 1, v[0]
+        true = sum(next(k for k in range(1, n + 1) if a * k % n == 0) == d for a in range(n))
+    elif name == "exponent":
+        ok = lambda t: (int(t) - v[1] - v[2]) % (v[0] - 1) == 0 and 0 <= int(t) < v[0] - 1  # noqa: E731
+    elif name == "inverse":
+        ok = lambda t: (int(t) + v[1]) % (v[0] - 1) == 0 and 0 <= int(t) < v[0] - 1  # noqa: E731
+    elif name == "power":
+        ok = poly(ring.rest(ring.power(ring.X, v[0]), read(re.search(r"/\((.+?)\)`", prompt)[1]), 2))
+    elif name == "atoms":
+        d, p = v
+        # Each polynomial that isn't irreducible is a product of irreducible ones of smaller degrees in one way: count these products.
+        count: list[int] = [0]
+        for k in range(1, d + 1):
+            made = [1] + [0] * k
+            for size, many in enumerate(count[1:], 1):
+                for _ in range(many):
+                    for i in range(size, k + 1):
+                        made[i] += made[i - size]
+            count.append(p ** k - made[k])
+        true = count[d]
+    elif name == "inside":
+        ok = lambda t: deg.inside(power(t), power(tex[0]))  # noqa: E731
+    elif name == "fields":
+        p, n = v
+        true = sum(any(k * j == n for j in range(1, n + 1)) for k in range(1, n + 1))
+    elif name == "largest":
+        p, n, q_ = v
+        true = max(p ** k for k in range(1, n) if deg.inside(p ** k, q_))
+        assert p ** n == q_
+    elif name == "both":
+        p, n, _, a, _, b = v
+        assert n % a == n % b == 0
+        true = max(p ** k for k in range(1, 9) if a % k == b % k == 0)
+    elif name == "twins":
+        true = len({v[1] * 2 ** k % (v[0] - 1) for k in range(12)})
+    elif name == "apart":
+        true = sum(x != y for x, y in zip(*words, strict=True))
+    elif name == "repairs":
+        true = max(t for t in range(20) if 2 * t < v[0])
+    elif name == "linear":
+        true = 2 ** v[1] if "How many words" in prompt else next(k for k in range(20) if 2 ** k == v[1])
+    elif name == "room":
+        true = max(w for w in range(2 ** v[0]) if w * (v[0] + 1) <= 2 ** v[0])
+    elif name == "place":
+        true = deg.wrong_place(words[0])
+    elif name == "encode":
+        ok = lambda t: tuple(t) in deg.HAMMING and t[2] + t[4:] == words[0]  # noqa: E731
+    elif name == "failing":
+        fails = {int(x) for x in re.findall(r"\d+", prompt.split("checks")[1].split("fail")[0])}
+        (true,) = [i for i in range(1, 16) if {c for c in (1, 2, 4, 8) if f"{i:04b}"[::-1][(1, 2, 4, 8).index(c)] == "1"} == fails]
+    elif name == "data":
+        true = 2 ** v[0] - 1 - v[0] if "free" in prompt else next(r for r in range(20) if 2 ** r == v[0] + 1)
+    elif name == "turn":
+        word = words[0]
+        for _ in range(v[1]):
+            word = word[-1] + word[:-1]
+        ok = lambda t: t == word  # noqa: E731
+    elif name == "free":
+        true = v[0] - v[1]
+    elif name == "letters":
+        ok = poly([int(b) for b in words[0]])
+    elif name == "word":
+        ok = lambda t: tuple(map(int, t)) in deg.multiples((1, 1, 0, 1), 7)  # noqa: E731
+    elif name == "value":
+        p, a, b, c, x = v
+        true = ring.at((a, b, c), x, p)
+    elif name in ("lost", "wrong"):
+        n, k = v
+        # The largest number of mistakes that the smallest distance allows.
+        true = max(t for t in range(n) if (2 if name == "wrong" else 1) * t < n - k + 1)
+    elif name == "repair":
+        came = [int(x) for x in tex[1].split(", ")]
+        (line,) = [row for a in range(7) for b in range(7) if deg.apart(row := [(a + b * x) % 7 for x in range(5)], came) == 1]
+        true = next(x for x, y in zip(line, came, strict=True) if x != y)
+    elif name == "root":
+        n = int(m[1]) if (m := re.search(r"\\sqrt\[(\d+)\]", tex[0])) else 2
+        c = int(re.search(r"\{(\d+)\}\)", tex[0])[1])
+        assert any(ring.prime(p) and c % p == 0 and c % p ** 2 for p in range(2, c + 1))
+        true = deg.degree(lambda a: a, deg.turns(c, n))
+    elif name in ("minimal", "two-roots"):
+        roots = [deg.turns(int(c), 2) for c in re.findall(r"\\sqrt\{(\d+)\}", tex[0])]
+        if name == "minimal":
+            a, b = re.fullmatch(r"(-?\d+) ([+-] \d*)\\sqrt\{\d+\}", tex[0]).groups()
+            b = int(b.replace(" ", "") + ("" if b[-1].isdigit() else "1"))
+            want = deg.polynomial(lambda r: int(a) + b * r, *roots)
+        else:
+            want = deg.polynomial(lambda r, s: r + s, *roots)
+        ok = lambda t: t == want.strip("$`")  # noqa: E731
+    elif name == "tower":
+        true = v[0] * v[1] if "What's $`[M : K]`$" in prompt else v[0] / v[1]
+    elif name == "not-there":
+        ok = lambda t: v[0] % int(t) != 0  # noqa: E731
+    elif name == "polygon":
+        ok = lambda t: deg.drawable(int(re.search(r"\d+", t)[0]))  # noqa: E731
+    elif name == "shift":
+        p = read(tex[1])
+
+        def square_after(s: int) -> int:
+            whole: tuple = ()
+            for k, c in enumerate(p):
+                whole = ring.plus(whole, ring.times((c,), ring.power((s, 1), k)))
+            return whole[2] if len(whole) > 2 else 0
+        ok = lambda t: square_after(int(t)) == 0  # noqa: E731
+    elif name == "under":
+        p = read(tex[0])
+        true = deg.below(p[1], p[0])
+    elif name == "cubic":
+        (true,) = [x for x in range(-150, 151) if ring.at(read(tex[0]), x) == 0]
+    elif name == "disc":
+        c, b, _, _ = read(tex[0])
+        # The product of (a - b)^2 is minus the product of the slopes at the three zeros, and that's a resultant.
+        ok = lambda t: abs(int(t) - (0 if 4 * b ** 3 + 27 * c * c == 0 else deg.disc((c, b, 0, 1)))) < 1  # noqa: E731
+    elif name == "between":
+        true = len({frozenset(range(0, v[0], d)) for d in range(1, v[0] + 1) if v[0] % d == 0})
+    elif name == "still":
+        true = v[0] / v[1]
+    elif name == "ones":
+        true = len({k for k in range(1, v[0]) if any(k * j % v[0] == 1 for j in range(v[0]))})
+    elif name == "stuck":
+        ok = lambda t: bool(re.search(r"[SA]_[5-9]", t))  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: int(t) == true)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_rings(kind: str, q: dict, asked: dict | None) -> None:
     """A question about rings and polynomials, answered again by trying everything out, with the helpers of the lesson test."""
     from . import test_ring_lessons as ring
@@ -5728,6 +5891,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("est-"):
             check_estimates(kind, q, asked)
+            continue
+        if kind.startswith("gal-"):
+            check_degrees(kind, q, asked)
             continue
         if kind.startswith("pol-"):
             check_rings(kind, q, asked)

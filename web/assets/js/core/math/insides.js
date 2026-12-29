@@ -91,7 +91,7 @@ function said(g, xs) {
   return `{${shown.join(', ')}${xs.length > MAX_SHOWN ? ', ...' : ''}}`;
 }
 
-const back = (g, a) => g.t[a].indexOf(0);
+export const back = (g, a) => g.t[a].indexOf(0);
 
 export function order(g, a) {
   let n = 1;
@@ -102,7 +102,7 @@ export function order(g, a) {
 const orders = (g) => everyone(g).map((a) => order(g, a));
 
 /** Everything that some members make. In a finite group, products are enough. */
-function closure(g, start) {
+export function closure(g, start) {
   const seen = new Set([0]);
   const todo = [0];
   while (todo.length) {
@@ -148,7 +148,7 @@ function leaves(g, xs) {
 const turnedPair = (g) => firstPair(everyone(g), everyone(g), (a, b) => g.t[a][b] !== g.t[b][a]);
 const commutative = (g) => !turnedPair(g);
 
-function partOf(g, xs) {
+export function partOf(g, xs) {
   const place = new Map(xs.map((x, i) => [x, i]));
   return { title: '', names: xs.map((x) => g.names[x]), t: xs.map((a) => xs.map((b) => place.get(g.t[a][b]))), kind: '', parts: [], size: xs.length };
 }
@@ -361,7 +361,7 @@ function countsOf(all) {
 }
 
 /** The name of a group, or nothing. */
-function kindOf(g) {
+export function kindOf(g) {
   if (commutative(g)) return clocksOf(g).map((n) => `Z_${n}`).join('*'); // prettier-ignore
   const all = orders(g);
   const half = g.size / 2;
