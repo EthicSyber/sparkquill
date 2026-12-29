@@ -10,27 +10,27 @@ import { factorize } from './numbers.js';
 
 const MAX_THINGS = 100; // in a mix-up
 const MAX_MEMBERS = 24; // of a set with a rule
-const MAX_ROWS = 24;
+export const MAX_ROWS = 24;
 const MOST = 10 ** 12;
 
-const s = (n, word) => (n === 1 ? `${n} ${word}` : `${n} ${word}s`);
-const listed = (words) => (words.length === 1 ? String(words[0]) : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`);
+export const s = (n, word) => (n === 1 ? `${n} ${word}` : `${n} ${word}s`);
+export const listed = (words) => (words.length === 1 ? String(words[0]) : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`);
 const written = (p) => `[${p.join(', ')}]`;
-const loop = (c) => `(${c.join(' ')})`;
-const say = (words) => [words, null];
-const upTo = (n, make) => Array.from({ length: n }, (_, i) => make(i));
+export const loop = (c) => `(${c.join(' ')})`;
+export const say = (words) => [words, null];
+export const upTo = (n, make) => Array.from({ length: n }, (_, i) => make(i));
 const rest = (a, n) => ((a % n) + n) % n;
-const product = (ns) => ns.reduce((a, b) => a * b, 1);
+export const product = (ns) => ns.reduce((a, b) => a * b, 1);
 const total = (ns) => ns.reduce((a, b) => a + b, 0);
 
-function gcd(a, b) {
+export function gcd(a, b) {
   while (b) [a, b] = [b, a % b];
   return a;
 }
 const lcm = (ns) => ns.reduce((a, b) => (a / gcd(a, b)) * b, 1);
 
 /** The loops with more than one member, each from its smallest one. */
-function loopsOf(p) {
+export function loopsOf(p) {
   const seen = new Set();
   const out = [];
   for (let start = 1; start <= p.length; start += 1) {
@@ -46,7 +46,7 @@ function loopsOf(p) {
 
 const asLoops = (p) => loopsOf(p).map(loop).join('') || 'nothing moves';
 /** First q, then p. */
-const after = (p, q) => q.map((k) => p[k - 1]);
+export const after = (p, q) => q.map((k) => p[k - 1]);
 
 function few(p) {
   if (p.length > MAX_THINGS) throw new MathLimitError(`At most ${MAX_THINGS} things can be mixed here.`);

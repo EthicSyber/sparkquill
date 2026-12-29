@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.88.0] - 2026-12-29
+
+### Added
+
+- **Abstract algebra, unit 2: inside a group.** 16 lessons, AB16 to AB31: a group inside a group, what do they make, every subgroup of a clock, the family tree, shift it along, the size must fit, every member fits in, sizes that are missing, seen from elsewhere, sort them into classes, left and right agree, calculate with whole classes, maps that keep the rule, the kernel, one theorem ties it together, and from clock to clock.
+- **Inside a group**, a deck of 67 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless inside a group**: 45 kinds of questions with new numbers on every run, on the site and with `sparkquill generate inside-a-group`.
+- **Fifteen math tools for looking inside a group**: `members`, `whichgroup` and `center` describe a group, `makes`, `issubgroup` and `subgroups` find what's inside it, `cosets` shifts a subgroup along, `conjugates` and `commutes` look at one member from everywhere, `isnormal` and `quotient` calculate with whole cosets, and `clockmaps`, `keepsrule`, `kernel` and `automorphisms` study the maps between groups.
+
 ## [2.87.0] - 2026-12-29
 
 ### Added
@@ -3254,7 +3263,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.87.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.88.0...HEAD
+[2.88.0]: https://github.com/EthicSyber/sparkquill/compare/v2.87.0...v2.88.0
 [2.87.0]: https://github.com/EthicSyber/sparkquill/compare/v2.86.0...v2.87.0
 [2.86.0]: https://github.com/EthicSyber/sparkquill/compare/v2.85.0...v2.86.0
 [2.85.0]: https://github.com/EthicSyber/sparkquill/compare/v2.84.0...v2.85.0

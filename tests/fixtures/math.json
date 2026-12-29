@@ -13053,6 +13053,523 @@
       }
     },
     {
+      "line": "members(D_4)",
+      "result": {
+        "typed": "\\operatorname{members}\\left(D_{4}\\right)",
+        "text": "8",
+        "tex": "8",
+        "note": "The order matters: t with f gives tf, the other way round it's t^3f.",
+        "table": {
+          "head": [
+            "Member",
+            "Order",
+            "Undone by"
+          ],
+          "rows": [
+            [
+              "e",
+              "1",
+              "e"
+            ],
+            [
+              "t",
+              "4",
+              "t^3"
+            ],
+            [
+              "t^2",
+              "2",
+              "t^2"
+            ],
+            [
+              "t^3",
+              "4",
+              "t"
+            ],
+            [
+              "f",
+              "2",
+              "f"
+            ],
+            [
+              "tf",
+              "2",
+              "tf"
+            ],
+            [
+              "t^2f",
+              "2",
+              "t^2f"
+            ],
+            [
+              "t^3f",
+              "2",
+              "t^3f"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "makes(Z_12, {8, 6})",
+      "result": {
+        "typed": "\\operatorname{makes}\\left(Z_{12}, \\left\\{8, 6\\right\\}\\right)",
+        "text": "{0, 2, 4, 6, 8, 10}",
+        "tex": "\\text{\\{0, 2, 4, 6, 8, 10\\}}",
+        "steps": [
+          {
+            "say": "Start with {0, 6, 8}."
+          },
+          {
+            "say": "Put any two of them together: that makes 5 members."
+          },
+          {
+            "say": "Put any two of them together: that makes 6 members."
+          },
+          {
+            "say": "Now nothing new comes up."
+          }
+        ],
+        "note": "6 members of 12. 12/6 = 2"
+      }
+    },
+    {
+      "line": "issubgroup(D_4, {e, t^2, f, t^2f})",
+      "result": {
+        "typed": "\\operatorname{issubgroup}\\left(D_{4}, \\left\\{e, t^{2}, f, t^{2}f\\right\\}\\right)",
+        "text": "a subgroup",
+        "tex": "\\text{a subgroup}",
+        "steps": [
+          {
+            "say": "e is there."
+          },
+          {
+            "say": "No product leads out of the set."
+          },
+          {
+            "say": "In a finite set, that's enough: go on with a member, and one step before its way comes home, you meet what undoes it."
+          }
+        ],
+        "note": "4 divides 8, as it has to."
+      }
+    },
+    {
+      "line": "subgroups(S_3)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(S_{3}\\right)",
+        "text": "6",
+        "tex": "6",
+        "note": "Their sizes are 1, 2, 3 and 6. All of them divide 6. 3 are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{e}",
+              "yes"
+            ],
+            [
+              "2",
+              "{e, (2 3)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 2)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 2 3), (1 3 2)}",
+              "yes"
+            ],
+            [
+              "6",
+              "{e, (2 3), (1 2), (1 2 3), (1 3 2), (1 3)}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cosets(S_3, {e, (1, 2)})",
+      "result": {
+        "typed": "\\operatorname{cosets}\\left(S_{3}, \\left\\{e, \\left(1, 2\\right)\\right\\}\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "H = {e, (1 2)}. Put each member of the group in front of H, then behind it."
+          },
+          {
+            "say": "Every coset has 2 members, and no two of them overlap. So there are 6/2 = 3."
+          }
+        ],
+        "note": "Left and right make different cosets, so H isn't normal.",
+        "table": {
+          "head": [
+            "aH",
+            "Ha"
+          ],
+          "rows": [
+            [
+              "{e, (1 2)}",
+              "{e, (1 2)}"
+            ],
+            [
+              "{(2 3), (1 3 2)}",
+              "{(2 3), (1 2 3)}"
+            ],
+            [
+              "{(1 2 3), (1 3)}",
+              "{(1 3 2), (1 3)}"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "conjugates(S_4)",
+      "result": {
+        "typed": "\\operatorname{conjugates}\\left(S_{4}\\right)",
+        "text": "5",
+        "tex": "5",
+        "note": "1 + 3 + 6 + 6 + 8 = 24",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "{e}",
+              "1"
+            ],
+            [
+              "3",
+              "{(1 2)(3 4), (1 3)(2 4), (1 4)(2 3)}",
+              "2"
+            ],
+            [
+              "6",
+              "{(3 4), (2 3), (2 4), (1 2), (1 3), (1 4)}",
+              "2"
+            ],
+            [
+              "6",
+              "{(1 2 3 4), (1 2 4 3), (1 3 4 2), (1 3 2 4), (1 4 3 2), (1 4 2 3)}",
+              "4"
+            ],
+            [
+              "8",
+              "{(2 3 4), (2 4 3), (1 2 3), (1 2 4), (1 3 2), (1 3 4), (1 4 2), (1 4 3)}",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "center(D_4)",
+      "result": {
+        "typed": "\\operatorname{center}\\left(D_{4}\\right)",
+        "text": "{e, t^2}",
+        "tex": "\\text{\\{e, t^2\\}}",
+        "steps": [
+          {
+            "say": "These members commute with every other one."
+          }
+        ],
+        "note": "2 of 8 members."
+      }
+    },
+    {
+      "line": "commutes(D_4, f)",
+      "result": {
+        "typed": "\\operatorname{commutes}\\left(D_{4}, f\\right)",
+        "text": "{e, t^2, f, t^2f}",
+        "tex": "\\text{\\{e, t^2, f, t^2f\\}}",
+        "steps": [
+          {
+            "say": "These members give the same result before and after f."
+          }
+        ],
+        "note": "4 members. So f has 8/4 = 2 conjugates, itself included."
+      }
+    },
+    {
+      "line": "isnormal(D_4, {e, t^2})",
+      "result": {
+        "typed": "\\operatorname{isnormal}\\left(D_{4}, \\left\\{e, t^{2}\\right\\}\\right)",
+        "text": "normal",
+        "tex": "\\text{normal}",
+        "steps": [
+          {
+            "say": "x h x^-1 stays in the subgroup for every x of the group and every h of the subgroup."
+          }
+        ]
+      }
+    },
+    {
+      "line": "quotient(D_4, {e, t^2})",
+      "result": {
+        "typed": "\\operatorname{quotient}\\left(D_{4}, \\left\\{e, t^{2}\\right\\}\\right)",
+        "text": "Z_2*Z_2",
+        "tex": "\\text{Z_2*Z_2}",
+        "steps": [
+          {
+            "say": "H = {e, t^2}, and there are 8/2 = 4 cosets."
+          },
+          {
+            "say": "tH = {t, t^3}"
+          },
+          {
+            "say": "fH = {f, t^2f}"
+          },
+          {
+            "say": "tfH = {tf, t^3f}"
+          }
+        ],
+        "note": "To put two cosets together, take one member of each. The choice doesn't matter.",
+        "table": {
+          "head": [
+            "",
+            "H",
+            "tH",
+            "fH",
+            "tfH"
+          ],
+          "rows": [
+            [
+              "H",
+              "H",
+              "tH",
+              "fH",
+              "tfH"
+            ],
+            [
+              "tH",
+              "tH",
+              "H",
+              "tfH",
+              "fH"
+            ],
+            [
+              "fH",
+              "fH",
+              "tfH",
+              "H",
+              "tH"
+            ],
+            [
+              "tfH",
+              "tfH",
+              "fH",
+              "tH",
+              "H"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(U_15)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(U_{15}\\right)",
+        "text": "Z_2*Z_4",
+        "tex": "\\text{Z_2*Z_4}",
+        "note": "It's commutative, so it's made of clocks.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "4",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clockmaps(12, 8)",
+      "result": {
+        "typed": "\\operatorname{clockmaps}\\left(12, 8\\right)",
+        "text": "[0, 2, 4, 6]",
+        "tex": "\\left[0, 2, 4, 6\\right]",
+        "steps": [
+          {
+            "say": "A map is fixed by where 1 goes, because all the other numbers are sums of ones."
+          },
+          {
+            "say": "If 1 goes to k, then 12 goes to 12k. But 12 is 0 on the first clock, so 12k has to be 0 on the clock with 8."
+          },
+          {
+            "say": "That works for the multiples of 8/4 = 2."
+          }
+        ],
+        "note": "4 maps: as many as the greatest common divisor of 12 and 8.",
+        "table": {
+          "head": [
+            "1 goes to",
+            "Numbers it reaches",
+            "Numbers that go to 0"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "4",
+              "3"
+            ],
+            [
+              "4",
+              "2",
+              "6"
+            ],
+            [
+              "6",
+              "4",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(2x, x, Z_6, Z_12)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(2x, x, Z_{6}, Z_{12}\\right)",
+        "text": "keeps the rule",
+        "tex": "\\text{keeps the rule}",
+        "steps": [
+          {
+            "say": "For any two members, it doesn't matter whether you put them together before or after the map."
+          },
+          {
+            "say": "The kernel, everything that goes to 0: {0}"
+          },
+          {
+            "say": "The image, everything that's reached: {0, 2, 4, 6, 8, 10}"
+          },
+          {
+            "say": "6/1 = 6: the image has as many members as the kernel has cosets."
+          }
+        ],
+        "note": "It's one to one.",
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "4",
+              "8"
+            ],
+            [
+              "5",
+              "10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kernel(x^2, x, U_15, U_15)",
+      "result": {
+        "typed": "\\operatorname{kernel}\\left(x^{2}, x, U_{15}, U_{15}\\right)",
+        "text": "{1, 4, 11, 14}",
+        "tex": "\\text{\\{1, 4, 11, 14\\}}",
+        "steps": [
+          {
+            "say": "These members go to 1."
+          }
+        ],
+        "note": "4 members, so the map reaches 8/4 = 2 members of U_15."
+      }
+    },
+    {
+      "line": "automorphisms(Z_8)",
+      "result": {
+        "typed": "\\operatorname{automorphisms}\\left(Z_{8}\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "1 makes the whole group. So it's enough to know where it goes."
+          },
+          {
+            "say": "A member can only go to one with the same order."
+          },
+          {
+            "say": "Of 4 choices, 4 keep the rule."
+          }
+        ],
+        "table": {
+          "head": [
+            "1"
+          ],
+          "rows": [
+            [
+              "1"
+            ],
+            [
+              "3"
+            ],
+            [
+              "5"
+            ],
+            [
+              "7"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "choices({a, b, c, d}, 2)",
       "result": {
         "typed": "\\operatorname{choices}\\left(\\left\\{a, b, c, d\\right\\}, 2\\right)",
@@ -113928,6 +114445,3855 @@
         "error": "SQ_MATH_LIMIT",
         "message": "The number of members must be from 1 to 10^9.",
         "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "members(D_4)",
+      "result": {
+        "typed": "\\operatorname{members}\\left(D_{4}\\right)",
+        "text": "8",
+        "tex": "8",
+        "note": "The order matters: t with f gives tf, the other way round it's t^3f.",
+        "table": {
+          "head": [
+            "Member",
+            "Order",
+            "Undone by"
+          ],
+          "rows": [
+            [
+              "e",
+              "1",
+              "e"
+            ],
+            [
+              "t",
+              "4",
+              "t^3"
+            ],
+            [
+              "t^2",
+              "2",
+              "t^2"
+            ],
+            [
+              "t^3",
+              "4",
+              "t"
+            ],
+            [
+              "f",
+              "2",
+              "f"
+            ],
+            [
+              "tf",
+              "2",
+              "tf"
+            ],
+            [
+              "t^2f",
+              "2",
+              "t^2f"
+            ],
+            [
+              "t^3f",
+              "2",
+              "t^3f"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "members(Z_2*Z_4)",
+      "result": {
+        "typed": "\\operatorname{members}\\left(Z_{2}Z_{4}\\right)",
+        "text": "8",
+        "tex": "8",
+        "note": "The order doesn't matter, so the group is commutative.",
+        "table": {
+          "head": [
+            "Member",
+            "Order",
+            "Undone by"
+          ],
+          "rows": [
+            [
+              "(0, 0)",
+              "1",
+              "(0, 0)"
+            ],
+            [
+              "(0, 1)",
+              "4",
+              "(0, 3)"
+            ],
+            [
+              "(0, 2)",
+              "2",
+              "(0, 2)"
+            ],
+            [
+              "(0, 3)",
+              "4",
+              "(0, 1)"
+            ],
+            [
+              "(1, 0)",
+              "2",
+              "(1, 0)"
+            ],
+            [
+              "(1, 1)",
+              "4",
+              "(1, 3)"
+            ],
+            [
+              "(1, 2)",
+              "2",
+              "(1, 2)"
+            ],
+            [
+              "(1, 3)",
+              "4",
+              "(1, 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "members(S_5)",
+      "result": {
+        "typed": "\\operatorname{members}\\left(S_{5}\\right)",
+        "text": "120",
+        "tex": "120",
+        "note": "The order matters: (4 5) with (3 4) gives (3 5 4), the other way round it's (3 4 5). Here are the first 24 members.",
+        "table": {
+          "head": [
+            "Member",
+            "Order",
+            "Undone by"
+          ],
+          "rows": [
+            [
+              "e",
+              "1",
+              "e"
+            ],
+            [
+              "(4 5)",
+              "2",
+              "(4 5)"
+            ],
+            [
+              "(3 4)",
+              "2",
+              "(3 4)"
+            ],
+            [
+              "(3 4 5)",
+              "3",
+              "(3 5 4)"
+            ],
+            [
+              "(3 5 4)",
+              "3",
+              "(3 4 5)"
+            ],
+            [
+              "(3 5)",
+              "2",
+              "(3 5)"
+            ],
+            [
+              "(2 3)",
+              "2",
+              "(2 3)"
+            ],
+            [
+              "(2 3)(4 5)",
+              "2",
+              "(2 3)(4 5)"
+            ],
+            [
+              "(2 3 4)",
+              "3",
+              "(2 4 3)"
+            ],
+            [
+              "(2 3 4 5)",
+              "4",
+              "(2 5 4 3)"
+            ],
+            [
+              "(2 3 5 4)",
+              "4",
+              "(2 4 5 3)"
+            ],
+            [
+              "(2 3 5)",
+              "3",
+              "(2 5 3)"
+            ],
+            [
+              "(2 4 3)",
+              "3",
+              "(2 3 4)"
+            ],
+            [
+              "(2 4 5 3)",
+              "4",
+              "(2 3 5 4)"
+            ],
+            [
+              "(2 4)",
+              "2",
+              "(2 4)"
+            ],
+            [
+              "(2 4 5)",
+              "3",
+              "(2 5 4)"
+            ],
+            [
+              "(2 4)(3 5)",
+              "2",
+              "(2 4)(3 5)"
+            ],
+            [
+              "(2 4 3 5)",
+              "4",
+              "(2 5 3 4)"
+            ],
+            [
+              "(2 5 4 3)",
+              "4",
+              "(2 3 4 5)"
+            ],
+            [
+              "(2 5 3)",
+              "3",
+              "(2 3 5)"
+            ],
+            [
+              "(2 5 4)",
+              "3",
+              "(2 4 5)"
+            ],
+            [
+              "(2 5)",
+              "2",
+              "(2 5)"
+            ],
+            [
+              "(2 5 3 4)",
+              "4",
+              "(2 4 3 5)"
+            ],
+            [
+              "(2 5)(3 4)",
+              "2",
+              "(2 5)(3 4)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "members(Q_8)",
+      "result": {
+        "typed": "\\operatorname{members}\\left(Q_{8}\\right)",
+        "text": "8",
+        "tex": "8",
+        "note": "The order matters: i with j gives k, the other way round it's -k.",
+        "table": {
+          "head": [
+            "Member",
+            "Order",
+            "Undone by"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "-1",
+              "2",
+              "-1"
+            ],
+            [
+              "i",
+              "4",
+              "-i"
+            ],
+            [
+              "-i",
+              "4",
+              "i"
+            ],
+            [
+              "j",
+              "4",
+              "-j"
+            ],
+            [
+              "-j",
+              "4",
+              "j"
+            ],
+            [
+              "k",
+              "4",
+              "-k"
+            ],
+            [
+              "-k",
+              "4",
+              "k"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "makes(Z_12, {8, 6})",
+      "result": {
+        "typed": "\\operatorname{makes}\\left(Z_{12}, \\left\\{8, 6\\right\\}\\right)",
+        "text": "{0, 2, 4, 6, 8, 10}",
+        "tex": "\\text{\\{0, 2, 4, 6, 8, 10\\}}",
+        "steps": [
+          {
+            "say": "Start with {0, 6, 8}."
+          },
+          {
+            "say": "Put any two of them together: that makes 5 members."
+          },
+          {
+            "say": "Put any two of them together: that makes 6 members."
+          },
+          {
+            "say": "Now nothing new comes up."
+          }
+        ],
+        "note": "6 members of 12. 12/6 = 2"
+      }
+    },
+    {
+      "line": "makes(S_4, {(1, 2), (1, 2, 3, 4)})",
+      "result": {
+        "typed": "\\operatorname{makes}\\left(S_{4}, \\left\\{\\left(1, 2\\right), \\left(1, 2, 3, 4\\right)\\right\\}\\right)",
+        "text": "{e, (3 4), (2 3), (2 3 4), (2 4 3), (2 4), (1 2), (1 2)(3 4), (1 2 3), (1 2 3 4), (1 2 4 3), (1 2 4), (1 3 2), (1 3 4 2), (1 3), (1 3 4), (1 3)(2 4), (1 3 2 4), (1 4 3 2), (1 4 2), (1 4 3), (1 4), (1 4 2 3), (1 4)(2 3)}",
+        "tex": "\\text{\\{e, (3 4), (2 3), (2 3 4), (2 4 3), (2 4), (1 2), (1 2)(3 4), (1 2 3), (1 2 3 4), (1 2 4 3), (1 2 4), (1 3 2), (1 3 4 2), (1 3), (1 3 4), (1 3)(2 4), (1 3 2 4), (1 4 3 2), (1 4 2), (1 4 3), (1 4), (1 4 2 3), (1 4)(2 3)\\}}",
+        "steps": [
+          {
+            "say": "Start with {e, (1 2), (1 2 3 4)}."
+          },
+          {
+            "say": "Put any two of them together: that makes 6 members."
+          },
+          {
+            "say": "Put any two of them together: that makes 16 members."
+          },
+          {
+            "say": "Put any two of them together: that makes 24 members."
+          },
+          {
+            "say": "Now nothing new comes up."
+          }
+        ],
+        "note": "All 24 members, so that's the whole group."
+      }
+    },
+    {
+      "line": "makes(D_6, {t^2, f})",
+      "result": {
+        "typed": "\\operatorname{makes}\\left(D_{6}, \\left\\{t^{2}, f\\right\\}\\right)",
+        "text": "{e, t^2, t^4, f, t^2f, t^4f}",
+        "tex": "\\text{\\{e, t^2, t^4, f, t^2f, t^4f\\}}",
+        "steps": [
+          {
+            "say": "Start with {e, t^2, f}."
+          },
+          {
+            "say": "Put any two of them together: that makes 6 members."
+          },
+          {
+            "say": "Now nothing new comes up."
+          }
+        ],
+        "note": "6 members of 12. 12/6 = 2"
+      }
+    },
+    {
+      "line": "issubgroup(D_4, {e, t^2, f, t^2f})",
+      "result": {
+        "typed": "\\operatorname{issubgroup}\\left(D_{4}, \\left\\{e, t^{2}, f, t^{2}f\\right\\}\\right)",
+        "text": "a subgroup",
+        "tex": "\\text{a subgroup}",
+        "steps": [
+          {
+            "say": "e is there."
+          },
+          {
+            "say": "No product leads out of the set."
+          },
+          {
+            "say": "In a finite set, that's enough: go on with a member, and one step before its way comes home, you meet what undoes it."
+          }
+        ],
+        "note": "4 divides 8, as it has to."
+      }
+    },
+    {
+      "line": "issubgroup(D_4, {e, t, f})",
+      "result": {
+        "typed": "\\operatorname{issubgroup}\\left(D_{4}, \\left\\{e, t, f\\right\\}\\right)",
+        "text": "not a subgroup",
+        "tex": "\\text{not a subgroup}",
+        "steps": [
+          {
+            "say": "e is there."
+          },
+          {
+            "say": "t with t gives t^2, which isn't in the set."
+          }
+        ],
+        "note": "It couldn't work anyway: 3 doesn't divide 8."
+      }
+    },
+    {
+      "line": "issubgroup(D_4, {t})",
+      "result": {
+        "typed": "\\operatorname{issubgroup}\\left(D_{4}, \\left\\{t\\right\\}\\right)",
+        "text": "not a subgroup",
+        "tex": "\\text{not a subgroup}",
+        "steps": [
+          {
+            "say": "e is missing. Every group needs the member that does nothing."
+          }
+        ]
+      }
+    },
+    {
+      "line": "subgroups(S_3)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(S_{3}\\right)",
+        "text": "6",
+        "tex": "6",
+        "note": "Their sizes are 1, 2, 3 and 6. All of them divide 6. 3 are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{e}",
+              "yes"
+            ],
+            [
+              "2",
+              "{e, (2 3)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 2)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 2 3), (1 3 2)}",
+              "yes"
+            ],
+            [
+              "6",
+              "{e, (2 3), (1 2), (1 2 3), (1 3 2), (1 3)}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subgroups(S_4)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(S_{4}\\right)",
+        "text": "30",
+        "tex": "30",
+        "note": "Their sizes are 1, 2, 3, 4, 6, 8, 12 and 24. All of them divide 24. 4 are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{e}",
+              "yes"
+            ],
+            [
+              "2",
+              "{e, (3 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (2 3)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (2 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 2)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 2)(3 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 3)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 3)(2 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (2 3 4), (2 4 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 2 3), (1 3 2)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 2 4), (1 4 2)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 3 4), (1 4 3)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (3 4), (1 2), (1 2)(3 4)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (2 3), (1 4), (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (2 4), (1 3), (1 3)(2 4)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (1 2)(3 4), (1 3)(2 4), (1 4)(2 3)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{e, (1 2)(3 4), (1 3 2 4), (1 4 2 3)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (1 2 3 4), (1 3)(2 4), (1 4 3 2)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (1 2 4 3), (1 3 4 2), (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (3 4), (2 3), (2 3 4), (2 4 3), (2 4)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (3 4), (1 3), (1 3 4), (1 4 3), (1 4)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 3), (1 2), (1 2 3), (1 3 2), (1 3)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 4), (1 2), (1 2 4), (1 4 2), (1 4)}",
+              "no"
+            ],
+            [
+              "8",
+              "{e, (3 4), (1 2), (1 2)(3 4), (1 3)(2 4), (1 3 2 4), (1 4 2 3), (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "8",
+              "{e, (2 3), (1 2)(3 4), (1 2 4 3), (1 3 4 2), (1 3)(2 4), (1 4), (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "8",
+              "{e, (2 4), (1 2)(3 4), (1 2 3 4), (1 3), (1 3)(2 4), (1 4 3 2), (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "12",
+              "{e, (2 3 4), (2 4 3), (1 2)(3 4), (1 2 3), (1 2 4), (1 3 2), (1 3 4), (1 3)(2 4), (1 4 2), (1 4 3), (1 4)(2 3)}",
+              "yes"
+            ],
+            [
+              "24",
+              "{e, (3 4), (2 3), (2 3 4), (2 4 3), (2 4), (1 2), (1 2)(3 4), (1 2 3), (1 2 3 4), (1 2 4 3), (1 2 4), (1 3 2), (1 3 4 2), (1 3), (1 3 4), (1 3)(2 4), (1 3 2 4), (1 4 3 2), (1 4 2), (1 4 3), (1 4), (1 4 2 3), (1 4)(2 3)}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subgroups(Z_12)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(Z_{12}\\right)",
+        "text": "6",
+        "tex": "6",
+        "note": "Their sizes are 1, 2, 3, 4, 6 and 12. All of them divide 12. All of them are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{0}",
+              "yes"
+            ],
+            [
+              "2",
+              "{0, 6}",
+              "yes"
+            ],
+            [
+              "3",
+              "{0, 4, 8}",
+              "yes"
+            ],
+            [
+              "4",
+              "{0, 3, 6, 9}",
+              "yes"
+            ],
+            [
+              "6",
+              "{0, 2, 4, 6, 8, 10}",
+              "yes"
+            ],
+            [
+              "12",
+              "{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subgroups(Q_8)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(Q_{8}\\right)",
+        "text": "6",
+        "tex": "6",
+        "note": "Their sizes are 1, 2, 4 and 8. All of them divide 8. All of them are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{1}",
+              "yes"
+            ],
+            [
+              "2",
+              "{1, -1}",
+              "yes"
+            ],
+            [
+              "4",
+              "{1, -1, i, -i}",
+              "yes"
+            ],
+            [
+              "4",
+              "{1, -1, j, -j}",
+              "yes"
+            ],
+            [
+              "4",
+              "{1, -1, k, -k}",
+              "yes"
+            ],
+            [
+              "8",
+              "{1, -1, i, -i, j, -j, k, -k}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subgroups(A_5)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(A_{5}\\right)",
+        "text": "59",
+        "tex": "59",
+        "note": "Their sizes are 1, 2, 3, 4, 5, 6, 10, 12 and 60. All of them divide 60. 2 are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{e}",
+              "yes"
+            ],
+            [
+              "2",
+              "{e, (2 3)(4 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (2 4)(3 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (2 5)(3 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 2)(4 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 2)(3 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 2)(3 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 3)(4 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 3)(2 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 3)(2 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 4)(3 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 4)(2 5)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 5)(3 4)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 5)(2 3)}",
+              "no"
+            ],
+            [
+              "2",
+              "{e, (1 5)(2 4)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (3 4 5), (3 5 4)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (2 3 4), (2 4 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (2 3 5), (2 5 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (2 4 5), (2 5 4)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 2 3), (1 3 2)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 2 4), (1 4 2)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 2 5), (1 5 2)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 3 4), (1 4 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 3 5), (1 5 3)}",
+              "no"
+            ],
+            [
+              "3",
+              "{e, (1 4 5), (1 5 4)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (2 3)(4 5), (2 4)(3 5), (2 5)(3 4)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (1 2)(4 5), (1 4)(2 5), (1 5)(2 4)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (1 2)(3 4), (1 3)(2 4), (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (1 2)(3 5), (1 3)(2 5), (1 5)(2 3)}",
+              "no"
+            ],
+            [
+              "4",
+              "{e, (1 3)(4 5), (1 4)(3 5), (1 5)(3 4)}",
+              "no"
+            ],
+            [
+              "5",
+              "{e, (1 2 3 4 5), (1 3 5 2 4), (1 4 2 5 3), (1 5 4 3 2)}",
+              "no"
+            ],
+            [
+              "5",
+              "{e, (1 2 3 5 4), (1 3 4 2 5), (1 4 5 3 2), (1 5 2 4 3)}",
+              "no"
+            ],
+            [
+              "5",
+              "{e, (1 2 4 5 3), (1 3 5 4 2), (1 4 3 2 5), (1 5 2 3 4)}",
+              "no"
+            ],
+            [
+              "5",
+              "{e, (1 2 4 3 5), (1 3 2 5 4), (1 4 5 2 3), (1 5 3 4 2)}",
+              "no"
+            ],
+            [
+              "5",
+              "{e, (1 2 5 4 3), (1 3 4 5 2), (1 4 2 3 5), (1 5 3 2 4)}",
+              "no"
+            ],
+            [
+              "5",
+              "{e, (1 2 5 3 4), (1 3 2 4 5), (1 4 3 5 2), (1 5 4 2 3)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (3 4 5), (3 5 4), (1 2)(4 5), (1 2)(3 4), (1 2)(3 5)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 3)(4 5), (1 2)(4 5), (1 2 3), (1 3 2), (1 3)(4 5)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 3)(4 5), (1 4 5), (1 4)(2 3), (1 5 4), (1 5)(2 3)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 3 4), (2 4 3), (1 5)(3 4), (1 5)(2 3), (1 5)(2 4)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 3 5), (2 5 3), (1 4)(3 5), (1 4)(2 3), (1 4)(2 5)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 4 5), (2 5 4), (1 3)(4 5), (1 3)(2 4), (1 3)(2 5)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 4)(3 5), (1 2)(3 5), (1 2 4), (1 4 2), (1 4)(3 5)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 4)(3 5), (1 3 5), (1 3)(2 4), (1 5 3), (1 5)(2 4)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 5)(3 4), (1 2)(3 4), (1 2 5), (1 5 2), (1 5)(3 4)}",
+              "no"
+            ],
+            [
+              "6",
+              "{e, (2 5)(3 4), (1 3 4), (1 3)(2 5), (1 4 3), (1 4)(2 5)}",
+              "no"
+            ],
+            [
+              "10",
+              "{e, (2 3)(4 5), (1 2)(3 4), (1 2 4 5 3), (1 3 5 4 2), (1 3)(2 5), (1 4)(3 5), (1 4 3 2 5), (1 5 2 3 4), (1 5)(2 4)}",
+              "no"
+            ],
+            [
+              "10",
+              "{e, (2 3)(4 5), (1 2)(3 5), (1 2 5 4 3), (1 3 4 5 2), (1 3)(2 4), (1 4 2 3 5), (1 4)(2 5), (1 5)(3 4), (1 5 3 2 4)}",
+              "no"
+            ],
+            [
+              "10",
+              "{e, (2 4)(3 5), (1 2)(4 5), (1 2 5 3 4), (1 3 2 4 5), (1 3)(2 5), (1 4 3 5 2), (1 4)(2 3), (1 5)(3 4), (1 5 4 2 3)}",
+              "no"
+            ],
+            [
+              "10",
+              "{e, (2 4)(3 5), (1 2)(3 4), (1 2 3 5 4), (1 3)(4 5), (1 3 4 2 5), (1 4 5 3 2), (1 4)(2 5), (1 5)(2 3), (1 5 2 4 3)}",
+              "no"
+            ],
+            [
+              "10",
+              "{e, (2 5)(3 4), (1 2)(4 5), (1 2 4 3 5), (1 3)(2 4), (1 3 2 5 4), (1 4)(3 5), (1 4 5 2 3), (1 5 3 4 2), (1 5)(2 3)}",
+              "no"
+            ],
+            [
+              "10",
+              "{e, (2 5)(3 4), (1 2)(3 5), (1 2 3 4 5), (1 3)(4 5), (1 3 5 2 4), (1 4)(2 3), (1 4 2 5 3), (1 5 4 3 2), (1 5)(2 4)}",
+              "no"
+            ],
+            [
+              "12",
+              "{e, (3 4 5), (3 5 4), (2 3)(4 5), (2 3 4), (2 3 5), (2 4 3), (2 4 5), (2 4)(3 5), (2 5 3), (2 5 4), (2 5)(3 4)}",
+              "no"
+            ],
+            [
+              "12",
+              "{e, (3 4 5), (3 5 4), (1 3)(4 5), (1 3 4), (1 3 5), (1 4 3), (1 4 5), (1 4)(3 5), (1 5 3), (1 5 4), (1 5)(3 4)}",
+              "no"
+            ],
+            [
+              "12",
+              "{e, (2 3 4), (2 4 3), (1 2)(3 4), (1 2 3), (1 2 4), (1 3 2), (1 3 4), (1 3)(2 4), (1 4 2), (1 4 3), (1 4)(2 3)}",
+              "no"
+            ],
+            [
+              "12",
+              "{e, (2 3 5), (2 5 3), (1 2)(3 5), (1 2 3), (1 2 5), (1 3 2), (1 3 5), (1 3)(2 5), (1 5 2), (1 5 3), (1 5)(2 3)}",
+              "no"
+            ],
+            [
+              "12",
+              "{e, (2 4 5), (2 5 4), (1 2)(4 5), (1 2 4), (1 2 5), (1 4 2), (1 4 5), (1 4)(2 5), (1 5 2), (1 5 4), (1 5)(2 4)}",
+              "no"
+            ],
+            [
+              "60",
+              "{e, (3 4 5), (3 5 4), (2 3)(4 5), (2 3 4), (2 3 5), (2 4 3), (2 4 5), (2 4)(3 5), (2 5 3), (2 5 4), (2 5)(3 4), (1 2)(4 5), (1 2)(3 4), (1 2)(3 5), (1 2 3), (1 2 3 4 5), (1 2 3 5 4), (1 2 4 5 3), (1 2 4), (1 2 4 3 5), (1 2 5 4 3), (1 2 5), (1 2 5 3 4), ...}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subgroups(Z_2^5)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(Z_{2}^{5}\\right)",
+        "text": "374",
+        "tex": "374",
+        "note": "Their sizes are 1, 2, 4, 8, 16 and 32. All of them divide 32. All of them are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{(0, 0, 0, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 0, 1, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 0, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 0, 1, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 0, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 0, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 0, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 0, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 1, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 1, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (0, 1, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 0, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 0, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 0, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 1, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 1, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 0, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 0, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 0, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 0, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 1, 0, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 1, 1, 0)}",
+              "yes"
+            ],
+            [
+              "2",
+              "{(0, 0, 0, 0, 0), (1, 1, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 0, 1, 0), (0, 0, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 1, 0, 0), (0, 0, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 1, 1, 0), (0, 0, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 1, 0, 0, 0), (0, 1, 0, 0, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 1, 0, 1, 0), (0, 1, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 1, 1, 0, 0), (0, 1, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 1, 1, 1, 0), (0, 1, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 0, 0, 0, 0), (1, 0, 0, 0, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 0, 0, 1, 0), (1, 0, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 0, 1, 0, 0), (1, 0, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 0, 1, 1, 0), (1, 0, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 1, 0, 0, 0), (1, 1, 0, 0, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 1, 0, 1, 0), (1, 1, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 1, 1, 0, 0), (1, 1, 1, 0, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 0, 1), (1, 1, 1, 1, 0), (1, 1, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 0, 1, 0, 0), (0, 0, 1, 1, 0)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 0, 1, 0, 1), (0, 0, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 1, 0, 0, 0), (0, 1, 0, 1, 0)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 1, 0, 0, 1), (0, 1, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 1, 1, 0, 0), (0, 1, 1, 1, 0)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (0, 1, 1, 0, 1), (0, 1, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (1, 0, 0, 0, 0), (1, 0, 0, 1, 0)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (1, 0, 0, 0, 1), (1, 0, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (1, 0, 1, 0, 0), (1, 0, 1, 1, 0)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (1, 0, 1, 0, 1), (1, 0, 1, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (1, 1, 0, 0, 0), (1, 1, 0, 1, 0)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (1, 1, 0, 0, 1), (1, 1, 0, 1, 1)}",
+              "yes"
+            ],
+            [
+              "4",
+              "{(0, 0, 0, 0, 0), (0, 0, 0, 1, 0), (1, 1, 1, 0, 0), (1, 1, 1, 1, 0)}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "subgroups(Z_1)",
+      "result": {
+        "typed": "\\operatorname{subgroups}\\left(Z_{1}\\right)",
+        "text": "1",
+        "tex": "1",
+        "note": "There's only the member that does nothing. All of them are normal.",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Normal"
+          ],
+          "rows": [
+            [
+              "1",
+              "{0}",
+              "yes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cosets(S_3, {e, (1, 2)})",
+      "result": {
+        "typed": "\\operatorname{cosets}\\left(S_{3}, \\left\\{e, \\left(1, 2\\right)\\right\\}\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "H = {e, (1 2)}. Put each member of the group in front of H, then behind it."
+          },
+          {
+            "say": "Every coset has 2 members, and no two of them overlap. So there are 6/2 = 3."
+          }
+        ],
+        "note": "Left and right make different cosets, so H isn't normal.",
+        "table": {
+          "head": [
+            "aH",
+            "Ha"
+          ],
+          "rows": [
+            [
+              "{e, (1 2)}",
+              "{e, (1 2)}"
+            ],
+            [
+              "{(2 3), (1 3 2)}",
+              "{(2 3), (1 2 3)}"
+            ],
+            [
+              "{(1 2 3), (1 3)}",
+              "{(1 3 2), (1 3)}"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cosets(Z_12, {0, 4, 8})",
+      "result": {
+        "typed": "\\operatorname{cosets}\\left(Z_{12}, \\left\\{0, 4, 8\\right\\}\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "H = {0, 4, 8}. Put each member of the group in front of H, then behind it."
+          },
+          {
+            "say": "Every coset has 3 members, and no two of them overlap. So there are 12/3 = 4."
+          }
+        ],
+        "note": "Left and right make the same cosets, so H is normal.",
+        "table": {
+          "head": [
+            "aH",
+            "Ha"
+          ],
+          "rows": [
+            [
+              "{0, 4, 8}",
+              "{0, 4, 8}"
+            ],
+            [
+              "{1, 5, 9}",
+              "{1, 5, 9}"
+            ],
+            [
+              "{2, 6, 10}",
+              "{2, 6, 10}"
+            ],
+            [
+              "{3, 7, 11}",
+              "{3, 7, 11}"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "cosets(Z_12, {4, 8})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "{4, 8} isn't a subgroup of Z_12.",
+        "hint": "With makes, you find out what the members make together."
+      }
+    },
+    {
+      "line": "conjugates(S_4)",
+      "result": {
+        "typed": "\\operatorname{conjugates}\\left(S_{4}\\right)",
+        "text": "5",
+        "tex": "5",
+        "note": "1 + 3 + 6 + 6 + 8 = 24",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "{e}",
+              "1"
+            ],
+            [
+              "3",
+              "{(1 2)(3 4), (1 3)(2 4), (1 4)(2 3)}",
+              "2"
+            ],
+            [
+              "6",
+              "{(3 4), (2 3), (2 4), (1 2), (1 3), (1 4)}",
+              "2"
+            ],
+            [
+              "6",
+              "{(1 2 3 4), (1 2 4 3), (1 3 4 2), (1 3 2 4), (1 4 3 2), (1 4 2 3)}",
+              "4"
+            ],
+            [
+              "8",
+              "{(2 3 4), (2 4 3), (1 2 3), (1 2 4), (1 3 2), (1 3 4), (1 4 2), (1 4 3)}",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "conjugates(D_4, f)",
+      "result": {
+        "typed": "\\operatorname{conjugates}\\left(D_{4}, f\\right)",
+        "text": "{f, t^2f}",
+        "tex": "\\text{\\{f, t^2f\\}}",
+        "steps": [
+          {
+            "say": "Work out x a x^-1 for every x, with a = f."
+          },
+          {
+            "say": "With x = e: x, then a, then back is f."
+          },
+          {
+            "say": "With x = t: x, then a, then back is t^2f."
+          }
+        ],
+        "note": "All of them have the order 2."
+      }
+    },
+    {
+      "line": "conjugates(Q_8, i)",
+      "result": {
+        "typed": "\\operatorname{conjugates}\\left(Q_{8}, i\\right)",
+        "text": "{i, -i}",
+        "tex": "\\text{\\{i, -i\\}}",
+        "steps": [
+          {
+            "say": "Work out x a x^-1 for every x, with a = i."
+          },
+          {
+            "say": "With x = 1: x, then a, then back is i."
+          },
+          {
+            "say": "With x = j: x, then a, then back is -i."
+          }
+        ],
+        "note": "All of them have the order 4."
+      }
+    },
+    {
+      "line": "conjugates(Z_30)",
+      "result": {
+        "typed": "\\operatorname{conjugates}\\left(Z_{30}\\right)",
+        "text": "30",
+        "tex": "30",
+        "note": "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + ... = 30",
+        "table": {
+          "head": [
+            "Size",
+            "Members",
+            "Order"
+          ],
+          "rows": [
+            [
+              "1",
+              "{0}",
+              "1"
+            ],
+            [
+              "1",
+              "{1}",
+              "30"
+            ],
+            [
+              "1",
+              "{2}",
+              "15"
+            ],
+            [
+              "1",
+              "{3}",
+              "10"
+            ],
+            [
+              "1",
+              "{4}",
+              "15"
+            ],
+            [
+              "1",
+              "{5}",
+              "6"
+            ],
+            [
+              "1",
+              "{6}",
+              "5"
+            ],
+            [
+              "1",
+              "{7}",
+              "30"
+            ],
+            [
+              "1",
+              "{8}",
+              "15"
+            ],
+            [
+              "1",
+              "{9}",
+              "10"
+            ],
+            [
+              "1",
+              "{10}",
+              "3"
+            ],
+            [
+              "1",
+              "{11}",
+              "30"
+            ],
+            [
+              "1",
+              "{12}",
+              "5"
+            ],
+            [
+              "1",
+              "{13}",
+              "30"
+            ],
+            [
+              "1",
+              "{14}",
+              "15"
+            ],
+            [
+              "1",
+              "{15}",
+              "2"
+            ],
+            [
+              "1",
+              "{16}",
+              "15"
+            ],
+            [
+              "1",
+              "{17}",
+              "30"
+            ],
+            [
+              "1",
+              "{18}",
+              "5"
+            ],
+            [
+              "1",
+              "{19}",
+              "30"
+            ],
+            [
+              "1",
+              "{20}",
+              "3"
+            ],
+            [
+              "1",
+              "{21}",
+              "10"
+            ],
+            [
+              "1",
+              "{22}",
+              "15"
+            ],
+            [
+              "1",
+              "{23}",
+              "30"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "center(D_4)",
+      "result": {
+        "typed": "\\operatorname{center}\\left(D_{4}\\right)",
+        "text": "{e, t^2}",
+        "tex": "\\text{\\{e, t^2\\}}",
+        "steps": [
+          {
+            "say": "These members commute with every other one."
+          }
+        ],
+        "note": "2 of 8 members."
+      }
+    },
+    {
+      "line": "center(S_3)",
+      "result": {
+        "typed": "\\operatorname{center}\\left(S_{3}\\right)",
+        "text": "{e}",
+        "tex": "\\text{\\{e\\}}",
+        "steps": [
+          {
+            "say": "These members commute with every other one."
+          }
+        ],
+        "note": "Only the member that does nothing."
+      }
+    },
+    {
+      "line": "center(Z_5)",
+      "result": {
+        "typed": "\\operatorname{center}\\left(Z_{5}\\right)",
+        "text": "{0, 1, 2, 3, 4}",
+        "tex": "\\text{\\{0, 1, 2, 3, 4\\}}",
+        "steps": [
+          {
+            "say": "These members commute with every other one."
+          }
+        ],
+        "note": "That's everything, so the group is commutative."
+      }
+    },
+    {
+      "line": "commutes(D_4, f)",
+      "result": {
+        "typed": "\\operatorname{commutes}\\left(D_{4}, f\\right)",
+        "text": "{e, t^2, f, t^2f}",
+        "tex": "\\text{\\{e, t^2, f, t^2f\\}}",
+        "steps": [
+          {
+            "say": "These members give the same result before and after f."
+          }
+        ],
+        "note": "4 members. So f has 8/4 = 2 conjugates, itself included."
+      }
+    },
+    {
+      "line": "isnormal(D_4, {e, t^2})",
+      "result": {
+        "typed": "\\operatorname{isnormal}\\left(D_{4}, \\left\\{e, t^{2}\\right\\}\\right)",
+        "text": "normal",
+        "tex": "\\text{normal}",
+        "steps": [
+          {
+            "say": "x h x^-1 stays in the subgroup for every x of the group and every h of the subgroup."
+          }
+        ]
+      }
+    },
+    {
+      "line": "isnormal(D_4, {e, f})",
+      "result": {
+        "typed": "\\operatorname{isnormal}\\left(D_{4}, \\left\\{e, f\\right\\}\\right)",
+        "text": "not normal",
+        "tex": "\\text{not normal}",
+        "steps": [
+          {
+            "say": "Take x = t and h = f: x h x^-1 = t^2f, which isn't in the subgroup."
+          }
+        ]
+      }
+    },
+    {
+      "line": "isnormal(Q_8, {1, -1, i, -i})",
+      "result": {
+        "typed": "\\operatorname{isnormal}\\left(Q_{8}, \\left\\{1, -1, i, -i\\right\\}\\right)",
+        "text": "normal",
+        "tex": "\\text{normal}",
+        "steps": [
+          {
+            "say": "x h x^-1 stays in the subgroup for every x of the group and every h of the subgroup."
+          }
+        ],
+        "note": "Half of a group is always normal: there's only one other coset."
+      }
+    },
+    {
+      "line": "isnormal(Z_12, {0, 6})",
+      "result": {
+        "typed": "\\operatorname{isnormal}\\left(Z_{12}, \\left\\{0, 6\\right\\}\\right)",
+        "text": "normal",
+        "tex": "\\text{normal}",
+        "steps": [
+          {
+            "say": "x h x^-1 stays in the subgroup for every x of the group and every h of the subgroup."
+          }
+        ],
+        "note": "In a commutative group, every subgroup is normal."
+      }
+    },
+    {
+      "line": "quotient(D_4, {e, t^2})",
+      "result": {
+        "typed": "\\operatorname{quotient}\\left(D_{4}, \\left\\{e, t^{2}\\right\\}\\right)",
+        "text": "Z_2*Z_2",
+        "tex": "\\text{Z_2*Z_2}",
+        "steps": [
+          {
+            "say": "H = {e, t^2}, and there are 8/2 = 4 cosets."
+          },
+          {
+            "say": "tH = {t, t^3}"
+          },
+          {
+            "say": "fH = {f, t^2f}"
+          },
+          {
+            "say": "tfH = {tf, t^3f}"
+          }
+        ],
+        "note": "To put two cosets together, take one member of each. The choice doesn't matter.",
+        "table": {
+          "head": [
+            "",
+            "H",
+            "tH",
+            "fH",
+            "tfH"
+          ],
+          "rows": [
+            [
+              "H",
+              "H",
+              "tH",
+              "fH",
+              "tfH"
+            ],
+            [
+              "tH",
+              "tH",
+              "H",
+              "tfH",
+              "fH"
+            ],
+            [
+              "fH",
+              "fH",
+              "tfH",
+              "H",
+              "tH"
+            ],
+            [
+              "tfH",
+              "tfH",
+              "fH",
+              "tH",
+              "H"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "quotient(D_4, {e, f})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This subgroup isn't normal: with x = t, x f x^-1 = t^2f is outside.",
+        "hint": "Only with a normal subgroup do the cosets make a group."
+      }
+    },
+    {
+      "line": "quotient(Z_12, {0, 4, 8})",
+      "result": {
+        "typed": "\\operatorname{quotient}\\left(Z_{12}, \\left\\{0, 4, 8\\right\\}\\right)",
+        "text": "Z_4",
+        "tex": "\\text{Z_4}",
+        "steps": [
+          {
+            "say": "H = {0, 4, 8}, and there are 12/3 = 4 cosets."
+          },
+          {
+            "say": "1 + H = {1, 5, 9}"
+          },
+          {
+            "say": "2 + H = {2, 6, 10}"
+          },
+          {
+            "say": "3 + H = {3, 7, 11}"
+          }
+        ],
+        "note": "To put two cosets together, take one member of each. The choice doesn't matter.",
+        "table": {
+          "head": [
+            "",
+            "H",
+            "1 + H",
+            "2 + H",
+            "3 + H"
+          ],
+          "rows": [
+            [
+              "H",
+              "H",
+              "1 + H",
+              "2 + H",
+              "3 + H"
+            ],
+            [
+              "1 + H",
+              "1 + H",
+              "2 + H",
+              "3 + H",
+              "H"
+            ],
+            [
+              "2 + H",
+              "2 + H",
+              "3 + H",
+              "H",
+              "1 + H"
+            ],
+            [
+              "3 + H",
+              "3 + H",
+              "H",
+              "1 + H",
+              "2 + H"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "quotient(S_4, {e, (1,2)(3,4), (1,3)(2,4), (1,4)(2,3)})",
+      "result": {
+        "typed": "\\operatorname{quotient}\\left(S_{4}, \\left\\{e, \\left(1, 2\\right) \\left(3, 4\\right), \\left(1, 3\\right) \\left(2, 4\\right), \\left(1, 4\\right) \\left(2, 3\\right)\\right\\}\\right)",
+        "text": "S_3",
+        "tex": "\\text{S_3}",
+        "steps": [
+          {
+            "say": "H = {e, (1 2)(3 4), (1 3)(2 4), (1 4)(2 3)}, and there are 24/4 = 6 cosets."
+          },
+          {
+            "say": "(3 4)H = {(3 4), (1 2), (1 3 2 4), (1 4 2 3)}"
+          },
+          {
+            "say": "(2 3)H = {(2 3), (1 2 4 3), (1 3 4 2), (1 4)}"
+          },
+          {
+            "say": "(2 3 4)H = {(2 3 4), (1 2 4), (1 3 2), (1 4 3)}"
+          },
+          {
+            "say": "(2 4 3)H = {(2 4 3), (1 2 3), (1 3 4), (1 4 2)}"
+          },
+          {
+            "say": "(2 4)H = {(2 4), (1 2 3 4), (1 3), (1 4 3 2)}"
+          }
+        ],
+        "note": "To put two cosets together, take one member of each. The choice doesn't matter.",
+        "table": {
+          "head": [
+            "",
+            "H",
+            "(3 4)H",
+            "(2 3)H",
+            "(2 3 4)H",
+            "(2 4 3)H",
+            "(2 4)H"
+          ],
+          "rows": [
+            [
+              "H",
+              "H",
+              "(3 4)H",
+              "(2 3)H",
+              "(2 3 4)H",
+              "(2 4 3)H",
+              "(2 4)H"
+            ],
+            [
+              "(3 4)H",
+              "(3 4)H",
+              "H",
+              "(2 4 3)H",
+              "(2 4)H",
+              "(2 3)H",
+              "(2 3 4)H"
+            ],
+            [
+              "(2 3)H",
+              "(2 3)H",
+              "(2 3 4)H",
+              "H",
+              "(3 4)H",
+              "(2 4)H",
+              "(2 4 3)H"
+            ],
+            [
+              "(2 3 4)H",
+              "(2 3 4)H",
+              "(2 3)H",
+              "(2 4)H",
+              "(2 4 3)H",
+              "H",
+              "(3 4)H"
+            ],
+            [
+              "(2 4 3)H",
+              "(2 4 3)H",
+              "(2 4)H",
+              "(3 4)H",
+              "H",
+              "(2 3 4)H",
+              "(2 3)H"
+            ],
+            [
+              "(2 4)H",
+              "(2 4)H",
+              "(2 4 3)H",
+              "(2 3 4)H",
+              "(2 3)H",
+              "(3 4)H",
+              "H"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "quotient(Z_4*Z_4, {(0,0), (2,2)})",
+      "result": {
+        "typed": "\\operatorname{quotient}\\left(Z_{4}Z_{4}, \\left\\{\\left(0, 0\\right), \\left(2, 2\\right)\\right\\}\\right)",
+        "text": "Z_2*Z_4",
+        "tex": "\\text{Z_2*Z_4}",
+        "steps": [
+          {
+            "say": "H = {(0, 0), (2, 2)}, and there are 16/2 = 8 cosets."
+          },
+          {
+            "say": "(0, 1) + H = {(0, 1), (2, 3)}"
+          },
+          {
+            "say": "(0, 2) + H = {(0, 2), (2, 0)}"
+          },
+          {
+            "say": "(0, 3) + H = {(0, 3), (2, 1)}"
+          },
+          {
+            "say": "(1, 0) + H = {(1, 0), (3, 2)}"
+          },
+          {
+            "say": "(1, 1) + H = {(1, 1), (3, 3)}"
+          },
+          {
+            "say": "(1, 2) + H = {(1, 2), (3, 0)}"
+          },
+          {
+            "say": "(1, 3) + H = {(1, 3), (3, 1)}"
+          }
+        ],
+        "note": "To put two cosets together, take one member of each. The choice doesn't matter.",
+        "table": {
+          "head": [
+            "",
+            "H",
+            "(0, 1) + H",
+            "(0, 2) + H",
+            "(0, 3) + H",
+            "(1, 0) + H",
+            "(1, 1) + H",
+            "(1, 2) + H",
+            "(1, 3) + H"
+          ],
+          "rows": [
+            [
+              "H",
+              "H",
+              "(0, 1) + H",
+              "(0, 2) + H",
+              "(0, 3) + H",
+              "(1, 0) + H",
+              "(1, 1) + H",
+              "(1, 2) + H",
+              "(1, 3) + H"
+            ],
+            [
+              "(0, 1) + H",
+              "(0, 1) + H",
+              "(0, 2) + H",
+              "(0, 3) + H",
+              "H",
+              "(1, 1) + H",
+              "(1, 2) + H",
+              "(1, 3) + H",
+              "(1, 0) + H"
+            ],
+            [
+              "(0, 2) + H",
+              "(0, 2) + H",
+              "(0, 3) + H",
+              "H",
+              "(0, 1) + H",
+              "(1, 2) + H",
+              "(1, 3) + H",
+              "(1, 0) + H",
+              "(1, 1) + H"
+            ],
+            [
+              "(0, 3) + H",
+              "(0, 3) + H",
+              "H",
+              "(0, 1) + H",
+              "(0, 2) + H",
+              "(1, 3) + H",
+              "(1, 0) + H",
+              "(1, 1) + H",
+              "(1, 2) + H"
+            ],
+            [
+              "(1, 0) + H",
+              "(1, 0) + H",
+              "(1, 1) + H",
+              "(1, 2) + H",
+              "(1, 3) + H",
+              "(0, 2) + H",
+              "(0, 3) + H",
+              "H",
+              "(0, 1) + H"
+            ],
+            [
+              "(1, 1) + H",
+              "(1, 1) + H",
+              "(1, 2) + H",
+              "(1, 3) + H",
+              "(1, 0) + H",
+              "(0, 3) + H",
+              "H",
+              "(0, 1) + H",
+              "(0, 2) + H"
+            ],
+            [
+              "(1, 2) + H",
+              "(1, 2) + H",
+              "(1, 3) + H",
+              "(1, 0) + H",
+              "(1, 1) + H",
+              "H",
+              "(0, 1) + H",
+              "(0, 2) + H",
+              "(0, 3) + H"
+            ],
+            [
+              "(1, 3) + H",
+              "(1, 3) + H",
+              "(1, 0) + H",
+              "(1, 1) + H",
+              "(1, 2) + H",
+              "(0, 1) + H",
+              "(0, 2) + H",
+              "(0, 3) + H",
+              "H"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(U_15)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(U_{15}\\right)",
+        "text": "Z_2*Z_4",
+        "tex": "\\text{Z_2*Z_4}",
+        "note": "It's commutative, so it's made of clocks.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "4",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(U_20)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(U_{20}\\right)",
+        "text": "Z_2*Z_4",
+        "tex": "\\text{Z_2*Z_4}",
+        "note": "It's commutative, so it's made of clocks.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "4",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(D_3*Z_2)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(D_{3}Z_{2}\\right)",
+        "text": "D_6",
+        "tex": "\\text{D_6}",
+        "note": "It isn't commutative.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "7"
+            ],
+            [
+              "3",
+              "2"
+            ],
+            [
+              "6",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(S_3*Z_3)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(S_{3}Z_{3}\\right)",
+        "text": "no short name",
+        "tex": "\\text{no short name}",
+        "note": "It isn't commutative, and it's none of D_n, S_4, A_4, A_5 and Q_8.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "8"
+            ],
+            [
+              "6",
+              "6"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(A_4, {e, (1,2)(3,4), (1,3)(2,4), (1,4)(2,3)})",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(A_{4}, \\left\\{e, \\left(1, 2\\right) \\left(3, 4\\right), \\left(1, 3\\right) \\left(2, 4\\right), \\left(1, 4\\right) \\left(2, 3\\right)\\right\\}\\right)",
+        "text": "Z_2*Z_2",
+        "tex": "\\text{Z_2*Z_2}",
+        "note": "It's commutative, so it's made of clocks.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(A_4*Z_1)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(A_{4}Z_{1}\\right)",
+        "text": "A_4",
+        "tex": "\\text{A_4}",
+        "note": "It isn't commutative.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "8"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(D_12)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(D_{12}\\right)",
+        "text": "D_12",
+        "tex": "\\text{D_12}",
+        "note": "It isn't commutative.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "13"
+            ],
+            [
+              "3",
+              "2"
+            ],
+            [
+              "4",
+              "2"
+            ],
+            [
+              "6",
+              "2"
+            ],
+            [
+              "12",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "whichgroup(A_5)",
+      "result": {
+        "typed": "\\operatorname{whichgroup}\\left(A_{5}\\right)",
+        "text": "A_5",
+        "tex": "\\text{A_5}",
+        "note": "It isn't commutative.",
+        "table": {
+          "head": [
+            "Order",
+            "Members"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "15"
+            ],
+            [
+              "3",
+              "20"
+            ],
+            [
+              "5",
+              "24"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clockmaps(12, 8)",
+      "result": {
+        "typed": "\\operatorname{clockmaps}\\left(12, 8\\right)",
+        "text": "[0, 2, 4, 6]",
+        "tex": "\\left[0, 2, 4, 6\\right]",
+        "steps": [
+          {
+            "say": "A map is fixed by where 1 goes, because all the other numbers are sums of ones."
+          },
+          {
+            "say": "If 1 goes to k, then 12 goes to 12k. But 12 is 0 on the first clock, so 12k has to be 0 on the clock with 8."
+          },
+          {
+            "say": "That works for the multiples of 8/4 = 2."
+          }
+        ],
+        "note": "4 maps: as many as the greatest common divisor of 12 and 8.",
+        "table": {
+          "head": [
+            "1 goes to",
+            "Numbers it reaches",
+            "Numbers that go to 0"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "4",
+              "3"
+            ],
+            [
+              "4",
+              "2",
+              "6"
+            ],
+            [
+              "6",
+              "4",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "clockmaps(5, 7)",
+      "result": {
+        "typed": "\\operatorname{clockmaps}\\left(5, 7\\right)",
+        "text": "[0]",
+        "tex": "\\left[0\\right]",
+        "steps": [
+          {
+            "say": "A map is fixed by where 1 goes, because all the other numbers are sums of ones."
+          },
+          {
+            "say": "If 1 goes to k, then 5 goes to 5k. But 5 is 0 on the first clock, so 5k has to be 0 on the clock with 7."
+          },
+          {
+            "say": "That works for the multiples of 7/1 = 7."
+          }
+        ],
+        "note": "1 map: as many as the greatest common divisor of 5 and 7.",
+        "table": {
+          "head": [
+            "1 goes to",
+            "Numbers it reaches",
+            "Numbers that go to 0"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(2x, x, Z_6, Z_12)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(2x, x, Z_{6}, Z_{12}\\right)",
+        "text": "keeps the rule",
+        "tex": "\\text{keeps the rule}",
+        "steps": [
+          {
+            "say": "For any two members, it doesn't matter whether you put them together before or after the map."
+          },
+          {
+            "say": "The kernel, everything that goes to 0: {0}"
+          },
+          {
+            "say": "The image, everything that's reached: {0, 2, 4, 6, 8, 10}"
+          },
+          {
+            "say": "6/1 = 6: the image has as many members as the kernel has cosets."
+          }
+        ],
+        "note": "It's one to one.",
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "4",
+              "8"
+            ],
+            [
+              "5",
+              "10"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(x + 1, x, Z_6, Z_6)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(x + 1, x, Z_{6}, Z_{6}\\right)",
+        "text": "breaks the rule",
+        "tex": "\\text{breaks the rule}",
+        "steps": [
+          {
+            "say": "0 with 0 is 0, which goes to 1. But 1 with 1 is 2."
+          }
+        ],
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "4"
+            ],
+            [
+              "4",
+              "5"
+            ],
+            [
+              "5",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(2^x, x, Z_4, U_5)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(2^{x}, x, Z_{4}, U_{5}\\right)",
+        "text": "keeps the rule",
+        "tex": "\\text{keeps the rule}",
+        "steps": [
+          {
+            "say": "For any two members, it doesn't matter whether you put them together before or after the map."
+          },
+          {
+            "say": "The kernel, everything that goes to 1: {0}"
+          },
+          {
+            "say": "The image, everything that's reached: {1, 2, 3, 4}"
+          },
+          {
+            "say": "4/1 = 4: the image has as many members as the kernel has cosets."
+          }
+        ],
+        "note": "It's one to one and reaches everything, so the groups are the same.",
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(t^x, x, Z_4, D_4)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(t^{x}, x, Z_{4}, D_{4}\\right)",
+        "text": "keeps the rule",
+        "tex": "\\text{keeps the rule}",
+        "steps": [
+          {
+            "say": "For any two members, it doesn't matter whether you put them together before or after the map."
+          },
+          {
+            "say": "The kernel, everything that goes to e: {0}"
+          },
+          {
+            "say": "The image, everything that's reached: {e, t, t^2, t^3}"
+          },
+          {
+            "say": "4/1 = 4: the image has as many members as the kernel has cosets."
+          }
+        ],
+        "note": "It's one to one.",
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "0",
+              "e"
+            ],
+            [
+              "1",
+              "t"
+            ],
+            [
+              "2",
+              "t^2"
+            ],
+            [
+              "3",
+              "t^3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(x^2, x, D_4, D_4)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(x^{2}, x, D_{4}, D_{4}\\right)",
+        "text": "breaks the rule",
+        "tex": "\\text{breaks the rule}",
+        "steps": [
+          {
+            "say": "t with f is tf, which goes to e. But t^2 with e is t^2."
+          }
+        ],
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "e",
+              "e"
+            ],
+            [
+              "t",
+              "t^2"
+            ],
+            [
+              "t^2",
+              "e"
+            ],
+            [
+              "t^3",
+              "t^2"
+            ],
+            [
+              "f",
+              "e"
+            ],
+            [
+              "tf",
+              "e"
+            ],
+            [
+              "t^2f",
+              "e"
+            ],
+            [
+              "t^3f",
+              "e"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(t*x*t^-1, x, D_4, D_4)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(t x t^{-1}, x, D_{4}, D_{4}\\right)",
+        "text": "keeps the rule",
+        "tex": "\\text{keeps the rule}",
+        "steps": [
+          {
+            "say": "For any two members, it doesn't matter whether you put them together before or after the map."
+          },
+          {
+            "say": "The kernel, everything that goes to e: {e}"
+          },
+          {
+            "say": "The image, everything that's reached: {e, t, t^2, t^3, f, tf, t^2f, t^3f}"
+          },
+          {
+            "say": "8/1 = 8: the image has as many members as the kernel has cosets."
+          }
+        ],
+        "note": "It's one to one and reaches everything, so the groups are the same.",
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "e",
+              "e"
+            ],
+            [
+              "t",
+              "t"
+            ],
+            [
+              "t^2",
+              "t^2"
+            ],
+            [
+              "t^3",
+              "t^3"
+            ],
+            [
+              "f",
+              "t^2f"
+            ],
+            [
+              "tf",
+              "t^3f"
+            ],
+            [
+              "t^2f",
+              "f"
+            ],
+            [
+              "t^3f",
+              "tf"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(x + y, (x, y), Z_4*Z_2, Z_2)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(x + y, \\left(x, y\\right), Z_{4}Z_{2}, Z_{2}\\right)",
+        "text": "keeps the rule",
+        "tex": "\\text{keeps the rule}",
+        "steps": [
+          {
+            "say": "For any two members, it doesn't matter whether you put them together before or after the map."
+          },
+          {
+            "say": "The kernel, everything that goes to 0: {(0, 0), (1, 1), (2, 0), (3, 1)}"
+          },
+          {
+            "say": "The image, everything that's reached: {0, 1}"
+          },
+          {
+            "say": "8/4 = 2: the image has as many members as the kernel has cosets."
+          }
+        ],
+        "note": "It reaches everything.",
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "(0, 0)",
+              "0"
+            ],
+            [
+              "(0, 1)",
+              "1"
+            ],
+            [
+              "(1, 0)",
+              "1"
+            ],
+            [
+              "(1, 1)",
+              "0"
+            ],
+            [
+              "(2, 0)",
+              "0"
+            ],
+            [
+              "(2, 1)",
+              "1"
+            ],
+            [
+              "(3, 0)",
+              "1"
+            ],
+            [
+              "(3, 1)",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule(x + y, (x, y), Z_4*Z_3, Z_12)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(x + y, \\left(x, y\\right), Z_{4}Z_{3}, Z_{12}\\right)",
+        "text": "breaks the rule",
+        "tex": "\\text{breaks the rule}",
+        "steps": [
+          {
+            "say": "(0, 1) with (0, 2) is (0, 0), which goes to 0. But 1 with 2 is 3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "(0, 0)",
+              "0"
+            ],
+            [
+              "(0, 1)",
+              "1"
+            ],
+            [
+              "(0, 2)",
+              "2"
+            ],
+            [
+              "(1, 0)",
+              "1"
+            ],
+            [
+              "(1, 1)",
+              "2"
+            ],
+            [
+              "(1, 2)",
+              "3"
+            ],
+            [
+              "(2, 0)",
+              "2"
+            ],
+            [
+              "(2, 1)",
+              "3"
+            ],
+            [
+              "(2, 2)",
+              "4"
+            ],
+            [
+              "(3, 0)",
+              "3"
+            ],
+            [
+              "(3, 1)",
+              "4"
+            ],
+            [
+              "(3, 2)",
+              "5"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "keepsrule((x, x), x, Z_6, Z_2*Z_3)",
+      "result": {
+        "typed": "\\operatorname{keepsrule}\\left(\\left(x, x\\right), x, Z_{6}, Z_{2}Z_{3}\\right)",
+        "text": "keeps the rule",
+        "tex": "\\text{keeps the rule}",
+        "steps": [
+          {
+            "say": "For any two members, it doesn't matter whether you put them together before or after the map."
+          },
+          {
+            "say": "The kernel, everything that goes to (0, 0): {0}"
+          },
+          {
+            "say": "The image, everything that's reached: {(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)}"
+          },
+          {
+            "say": "6/1 = 6: the image has as many members as the kernel has cosets."
+          }
+        ],
+        "note": "It's one to one and reaches everything, so the groups are the same.",
+        "table": {
+          "head": [
+            "Member",
+            "Goes to"
+          ],
+          "rows": [
+            [
+              "0",
+              "(0, 0)"
+            ],
+            [
+              "1",
+              "(1, 1)"
+            ],
+            [
+              "2",
+              "(0, 2)"
+            ],
+            [
+              "3",
+              "(1, 0)"
+            ],
+            [
+              "4",
+              "(0, 1)"
+            ],
+            [
+              "5",
+              "(1, 2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "kernel(x^2, x, U_15, U_15)",
+      "result": {
+        "typed": "\\operatorname{kernel}\\left(x^{2}, x, U_{15}, U_{15}\\right)",
+        "text": "{1, 4, 11, 14}",
+        "tex": "\\text{\\{1, 4, 11, 14\\}}",
+        "steps": [
+          {
+            "say": "These members go to 1."
+          }
+        ],
+        "note": "4 members, so the map reaches 8/4 = 2 members of U_15."
+      }
+    },
+    {
+      "line": "kernel(x + 1, x, Z_6, Z_6)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This map doesn't keep the rule. 0 with 0 is 0, which goes to 1. But 1 with 1 is 2.",
+        "hint": "Only a map that keeps the rule has a kernel."
+      }
+    },
+    {
+      "line": "kernel(x, x, D_4, S_4)",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "A rule can start from numbers on clocks, or go from a group to itself.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "automorphisms(Z_8)",
+      "result": {
+        "typed": "\\operatorname{automorphisms}\\left(Z_{8}\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "1 makes the whole group. So it's enough to know where it goes."
+          },
+          {
+            "say": "A member can only go to one with the same order."
+          },
+          {
+            "say": "Of 4 choices, 4 keep the rule."
+          }
+        ],
+        "table": {
+          "head": [
+            "1"
+          ],
+          "rows": [
+            [
+              "1"
+            ],
+            [
+              "3"
+            ],
+            [
+              "5"
+            ],
+            [
+              "7"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "automorphisms(D_4)",
+      "result": {
+        "typed": "\\operatorname{automorphisms}\\left(D_{4}\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "t and f make the whole group. So it's enough to know where they go."
+          },
+          {
+            "say": "A member can only go to one with the same order."
+          },
+          {
+            "say": "Of 10 choices, 8 keep the rule."
+          }
+        ],
+        "note": "4 of them come from looking at the group from another member: x a x^-1.",
+        "table": {
+          "head": [
+            "t",
+            "f"
+          ],
+          "rows": [
+            [
+              "t",
+              "f"
+            ],
+            [
+              "t",
+              "tf"
+            ],
+            [
+              "t",
+              "t^2f"
+            ],
+            [
+              "t",
+              "t^3f"
+            ],
+            [
+              "t^3",
+              "f"
+            ],
+            [
+              "t^3",
+              "tf"
+            ],
+            [
+              "t^3",
+              "t^2f"
+            ],
+            [
+              "t^3",
+              "t^3f"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "automorphisms(Z_2^3)",
+      "result": {
+        "typed": "\\operatorname{automorphisms}\\left(Z_{2}^{3}\\right)",
+        "text": "168",
+        "tex": "168",
+        "steps": [
+          {
+            "say": "(0, 0, 1), (0, 1, 0) and (1, 0, 0) make the whole group. So it's enough to know where they go."
+          },
+          {
+            "say": "A member can only go to one with the same order."
+          },
+          {
+            "say": "Of 343 choices, 168 keep the rule."
+          }
+        ],
+        "table": {
+          "head": [
+            "(0, 0, 1)",
+            "(0, 1, 0)",
+            "(1, 0, 0)"
+          ],
+          "rows": [
+            [
+              "(0, 0, 1)",
+              "(0, 1, 0)",
+              "(1, 0, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(0, 1, 0)",
+              "(1, 0, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(0, 1, 0)",
+              "(1, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(0, 1, 0)",
+              "(1, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(0, 1, 1)",
+              "(1, 0, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(0, 1, 1)",
+              "(1, 0, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(0, 1, 1)",
+              "(1, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(0, 1, 1)",
+              "(1, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 0)",
+              "(0, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 0)",
+              "(0, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 0)",
+              "(1, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 0)",
+              "(1, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 1)",
+              "(0, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 1)",
+              "(0, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 1)",
+              "(1, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 0, 1)",
+              "(1, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 0)",
+              "(0, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 0)",
+              "(0, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 0)",
+              "(1, 0, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 0)",
+              "(1, 0, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 1)",
+              "(0, 1, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 1)",
+              "(0, 1, 1)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 1)",
+              "(1, 0, 0)"
+            ],
+            [
+              "(0, 0, 1)",
+              "(1, 1, 1)",
+              "(1, 0, 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "automorphisms(S_4)",
+      "result": {
+        "typed": "\\operatorname{automorphisms}\\left(S_{4}\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "(1 2 3 4) and (1 2 4 3) make the whole group. So it's enough to know where they go."
+          },
+          {
+            "say": "A member can only go to one with the same order."
+          },
+          {
+            "say": "Of 36 choices, 24 keep the rule."
+          }
+        ],
+        "note": "24 of them come from looking at the group from another member: x a x^-1.",
+        "table": {
+          "head": [
+            "(1 2 3 4)",
+            "(1 2 4 3)"
+          ],
+          "rows": [
+            [
+              "(1 2 3 4)",
+              "(1 2 4 3)"
+            ],
+            [
+              "(1 2 3 4)",
+              "(1 3 4 2)"
+            ],
+            [
+              "(1 2 3 4)",
+              "(1 3 2 4)"
+            ],
+            [
+              "(1 2 3 4)",
+              "(1 4 2 3)"
+            ],
+            [
+              "(1 2 4 3)",
+              "(1 2 3 4)"
+            ],
+            [
+              "(1 2 4 3)",
+              "(1 3 2 4)"
+            ],
+            [
+              "(1 2 4 3)",
+              "(1 4 3 2)"
+            ],
+            [
+              "(1 2 4 3)",
+              "(1 4 2 3)"
+            ],
+            [
+              "(1 3 4 2)",
+              "(1 2 3 4)"
+            ],
+            [
+              "(1 3 4 2)",
+              "(1 3 2 4)"
+            ],
+            [
+              "(1 3 4 2)",
+              "(1 4 3 2)"
+            ],
+            [
+              "(1 3 4 2)",
+              "(1 4 2 3)"
+            ],
+            [
+              "(1 3 2 4)",
+              "(1 2 3 4)"
+            ],
+            [
+              "(1 3 2 4)",
+              "(1 2 4 3)"
+            ],
+            [
+              "(1 3 2 4)",
+              "(1 3 4 2)"
+            ],
+            [
+              "(1 3 2 4)",
+              "(1 4 3 2)"
+            ],
+            [
+              "(1 4 3 2)",
+              "(1 2 4 3)"
+            ],
+            [
+              "(1 4 3 2)",
+              "(1 3 4 2)"
+            ],
+            [
+              "(1 4 3 2)",
+              "(1 3 2 4)"
+            ],
+            [
+              "(1 4 3 2)",
+              "(1 4 2 3)"
+            ],
+            [
+              "(1 4 2 3)",
+              "(1 2 3 4)"
+            ],
+            [
+              "(1 4 2 3)",
+              "(1 2 4 3)"
+            ],
+            [
+              "(1 4 2 3)",
+              "(1 3 4 2)"
+            ],
+            [
+              "(1 4 2 3)",
+              "(1 4 3 2)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "automorphisms(Q_8)",
+      "result": {
+        "typed": "\\operatorname{automorphisms}\\left(Q_{8}\\right)",
+        "text": "24",
+        "tex": "24",
+        "steps": [
+          {
+            "say": "i and j make the whole group. So it's enough to know where they go."
+          },
+          {
+            "say": "A member can only go to one with the same order."
+          },
+          {
+            "say": "Of 36 choices, 24 keep the rule."
+          }
+        ],
+        "note": "4 of them come from looking at the group from another member: x a x^-1.",
+        "table": {
+          "head": [
+            "i",
+            "j"
+          ],
+          "rows": [
+            [
+              "i",
+              "j"
+            ],
+            [
+              "i",
+              "-j"
+            ],
+            [
+              "i",
+              "k"
+            ],
+            [
+              "i",
+              "-k"
+            ],
+            [
+              "-i",
+              "j"
+            ],
+            [
+              "-i",
+              "-j"
+            ],
+            [
+              "-i",
+              "k"
+            ],
+            [
+              "-i",
+              "-k"
+            ],
+            [
+              "j",
+              "i"
+            ],
+            [
+              "j",
+              "-i"
+            ],
+            [
+              "j",
+              "k"
+            ],
+            [
+              "j",
+              "-k"
+            ],
+            [
+              "-j",
+              "i"
+            ],
+            [
+              "-j",
+              "-i"
+            ],
+            [
+              "-j",
+              "k"
+            ],
+            [
+              "-j",
+              "-k"
+            ],
+            [
+              "k",
+              "i"
+            ],
+            [
+              "k",
+              "-i"
+            ],
+            [
+              "k",
+              "j"
+            ],
+            [
+              "k",
+              "-j"
+            ],
+            [
+              "-k",
+              "i"
+            ],
+            [
+              "-k",
+              "-i"
+            ],
+            [
+              "-k",
+              "j"
+            ],
+            [
+              "-k",
+              "-j"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "automorphisms(Z_1)",
+      "result": {
+        "typed": "\\operatorname{automorphisms}\\left(Z_{1}\\right)",
+        "text": "1",
+        "tex": "1",
+        "note": "There's only one member."
+      }
+    },
+    {
+      "line": "automorphisms(Z_2^4)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "This group has too many maps to try.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "members(X_4)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a group, such as Z_12 or D_4.",
+        "hint": "There are Z_n, U_n, D_n, S_n, A_n and Q_8, and Z_2*Z_4 puts two side by side."
+      }
+    },
+    {
+      "line": "members(Z_500)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "For Z_n, the number goes from 1 to 120 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "members(4)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a group, such as Z_12 or D_4.",
+        "hint": "There are Z_n, U_n, D_n, S_n, A_n and Q_8, and Z_2*Z_4 puts two side by side."
+      }
+    },
+    {
+      "line": "members(S_6)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "For S_n, the number goes from 1 to 5 here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "members(Q_7)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "Of this kind, only Q_8 is here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "makes(S_3, {(1, 4)})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This permutation isn't a member of S_3.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "makes(A_4, {(1, 2)})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This permutation is odd, so it isn't a member of A_4.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "makes(U_15, {3})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "3 isn't a member of U_15, because it shares a factor with 15.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "makes(D_4, {g})",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This isn't a member of D_4.",
+        "hint": "Its members look like t, t^2, t^3."
+      }
+    },
+    {
+      "line": "makes(S_3, {[2, 1]})",
+      "result": {
+        "typed": "\\operatorname{makes}\\left(S_{3}, \\left\\{\\left[2, 1\\right]\\right\\}\\right)",
+        "text": "{e, (1 2)}",
+        "tex": "\\text{\\{e, (1 2)\\}}",
+        "steps": [
+          {
+            "say": "Start with {e, (1 2)}."
+          },
+          {
+            "say": "Now nothing new comes up."
+          }
+        ],
+        "note": "2 members of 6. 6/2 = 3"
+      }
+    },
+    {
+      "line": "makes(S_3, {[2, 2]})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "A permutation lists every number from 1 up once, such as [2, 3, 1].",
+        "hint": ""
+      }
+    },
+    {
+      "line": "makes(Z_6, {})",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The set is empty.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "makes(Q_8, {-j, k^3})",
+      "result": {
+        "typed": "\\operatorname{makes}\\left(Q_{8}, \\left\\{-j, k^{3}\\right\\}\\right)",
+        "text": "{1, -1, i, -i, j, -j, k, -k}",
+        "tex": "\\text{\\{1, -1, i, -i, j, -j, k, -k\\}}",
+        "steps": [
+          {
+            "say": "Start with {1, -j, -k}."
+          },
+          {
+            "say": "Put any two of them together: that makes 6 members."
+          },
+          {
+            "say": "Put any two of them together: that makes 8 members."
+          },
+          {
+            "say": "Now nothing new comes up."
+          }
+        ],
+        "note": "All 8 members, so that's the whole group."
+      }
+    },
+    {
+      "line": "commutes(S_3, (1, 2)(2, 3))",
+      "result": {
+        "typed": "\\operatorname{commutes}\\left(S_{3}, \\left(1, 2\\right) \\left(2, 3\\right)\\right)",
+        "text": "{e, (1 2 3), (1 3 2)}",
+        "tex": "\\text{\\{e, (1 2 3), (1 3 2)\\}}",
+        "steps": [
+          {
+            "say": "These members give the same result before and after (1 2 3)."
+          }
+        ],
+        "note": "3 members. So (1 2 3) has 6/3 = 2 conjugates, itself included."
+      }
+    },
+    {
+      "line": "center(Z_2^7)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "From 1 to 6 groups of the same kind can stand side by side here.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "keepsrule(x, 3, Z_6, Z_6)",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "This needs a letter for a member, such as x, or (x, y) for two groups side by side.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "members(D_4*S_3)",
+      "result": {
+        "typed": "\\operatorname{members}\\left(D_{4}S_{3}\\right)",
+        "text": "48",
+        "tex": "48",
+        "note": "The order matters: (e, (2 3)) with (e, (1 2)) gives (e, (1 3 2)), the other way round it's (e, (1 2 3)). Here are the first 24 members.",
+        "table": {
+          "head": [
+            "Member",
+            "Order",
+            "Undone by"
+          ],
+          "rows": [
+            [
+              "(e, e)",
+              "1",
+              "(e, e)"
+            ],
+            [
+              "(e, (2 3))",
+              "2",
+              "(e, (2 3))"
+            ],
+            [
+              "(e, (1 2))",
+              "2",
+              "(e, (1 2))"
+            ],
+            [
+              "(e, (1 2 3))",
+              "3",
+              "(e, (1 3 2))"
+            ],
+            [
+              "(e, (1 3 2))",
+              "3",
+              "(e, (1 2 3))"
+            ],
+            [
+              "(e, (1 3))",
+              "2",
+              "(e, (1 3))"
+            ],
+            [
+              "(t, e)",
+              "4",
+              "(t^3, e)"
+            ],
+            [
+              "(t, (2 3))",
+              "4",
+              "(t^3, (2 3))"
+            ],
+            [
+              "(t, (1 2))",
+              "4",
+              "(t^3, (1 2))"
+            ],
+            [
+              "(t, (1 2 3))",
+              "12",
+              "(t^3, (1 3 2))"
+            ],
+            [
+              "(t, (1 3 2))",
+              "12",
+              "(t^3, (1 2 3))"
+            ],
+            [
+              "(t, (1 3))",
+              "4",
+              "(t^3, (1 3))"
+            ],
+            [
+              "(t^2, e)",
+              "2",
+              "(t^2, e)"
+            ],
+            [
+              "(t^2, (2 3))",
+              "2",
+              "(t^2, (2 3))"
+            ],
+            [
+              "(t^2, (1 2))",
+              "2",
+              "(t^2, (1 2))"
+            ],
+            [
+              "(t^2, (1 2 3))",
+              "6",
+              "(t^2, (1 3 2))"
+            ],
+            [
+              "(t^2, (1 3 2))",
+              "6",
+              "(t^2, (1 2 3))"
+            ],
+            [
+              "(t^2, (1 3))",
+              "2",
+              "(t^2, (1 3))"
+            ],
+            [
+              "(t^3, e)",
+              "4",
+              "(t, e)"
+            ],
+            [
+              "(t^3, (2 3))",
+              "4",
+              "(t, (2 3))"
+            ],
+            [
+              "(t^3, (1 2))",
+              "4",
+              "(t, (1 2))"
+            ],
+            [
+              "(t^3, (1 2 3))",
+              "12",
+              "(t, (1 3 2))"
+            ],
+            [
+              "(t^3, (1 3 2))",
+              "12",
+              "(t, (1 2 3))"
+            ],
+            [
+              "(t^3, (1 3))",
+              "4",
+              "(t, (1 3))"
+            ]
+          ]
+        }
       }
     }
   ],

@@ -1436,6 +1436,13 @@ pendulum(pi/3, 1) | pendulum(170 deg, 2) | pendulum(pi, 1) | epidemic(0.4, 0.1, 
 symmetries(5) | symmetries(2) | mixup([1, 3, 2], [4, 5]) | mixup([1, 2], [2, 3]) | undo([2, 3, 1]) | undo([1, 1]) | home([2, 3, 1, 5, 4]) | repeat([2, 3, 1, 5, 4], 100) | repeat([2, 1], -3) | swaps([2, 3, 1, 5, 4])
 swaps([1, 2]) | riffle(52) | riffle(7) | fifteen([1, 2, 3, 4, 5, 6, 8, 7, 0]) | fifteen([1, 2, 3]) | optable(mod(a*b, 5), a, b, {1, 2, 3, 4}) | isgroup(mod(a*b, 6), a, b, {1, 2, 3, 4, 5}) | isgroup(mod(a + b, 4), a, b, {0, 1, 2, 3}) | isgroup(a - b, a, b, {0, 1, 2}) | around(3, 8)
 around(3, 0) | generators(12) | clockorders(2, 4) | clockorders(3, 5) | samegroup([4, 6], [2, 12]) | samegroup([4], [2, 2]) | abelian(72) | abelian(0)
+members(D_4) | members(Z_2*Z_4) | members(S_5) | members(Q_8) | makes(Z_12, {8, 6}) | makes(S_4, {(1, 2), (1, 2, 3, 4)}) | makes(D_6, {t^2, f}) | issubgroup(D_4, {e, t^2, f, t^2f}) | issubgroup(D_4, {e, t, f}) | issubgroup(D_4, {t}) | subgroups(S_3) | subgroups(S_4)
+subgroups(Z_12) | subgroups(Q_8) | subgroups(A_5) | subgroups(Z_2^5) | subgroups(Z_1) | cosets(S_3, {e, (1, 2)}) | cosets(Z_12, {0, 4, 8}) | cosets(Z_12, {4, 8}) | conjugates(S_4) | conjugates(D_4, f) | conjugates(Q_8, i) | conjugates(Z_30)
+center(D_4) | center(S_3) | center(Z_5) | commutes(D_4, f) | isnormal(D_4, {e, t^2}) | isnormal(D_4, {e, f}) | isnormal(Q_8, {1, -1, i, -i}) | isnormal(Z_12, {0, 6}) | quotient(D_4, {e, t^2}) | quotient(D_4, {e, f}) | quotient(Z_12, {0, 4, 8}) | quotient(S_4, {e, (1,2)(3,4), (1,3)(2,4), (1,4)(2,3)})
+quotient(Z_4*Z_4, {(0,0), (2,2)}) | whichgroup(U_15) | whichgroup(U_20) | whichgroup(D_3*Z_2) | whichgroup(S_3*Z_3) | whichgroup(A_4, {e, (1,2)(3,4), (1,3)(2,4), (1,4)(2,3)}) | whichgroup(A_4*Z_1) | whichgroup(D_12) | whichgroup(A_5) | clockmaps(12, 8) | clockmaps(5, 7) | keepsrule(2x, x, Z_6, Z_12)
+keepsrule(x + 1, x, Z_6, Z_6) | keepsrule(2^x, x, Z_4, U_5) | keepsrule(t^x, x, Z_4, D_4) | keepsrule(x^2, x, D_4, D_4) | keepsrule(t*x*t^-1, x, D_4, D_4) | keepsrule(x + y, (x, y), Z_4*Z_2, Z_2) | keepsrule(x + y, (x, y), Z_4*Z_3, Z_12) | keepsrule((x, x), x, Z_6, Z_2*Z_3) | kernel(x^2, x, U_15, U_15) | kernel(x + 1, x, Z_6, Z_6) | kernel(x, x, D_4, S_4) | automorphisms(Z_8)
+automorphisms(D_4) | automorphisms(Z_2^3) | automorphisms(S_4) | automorphisms(Q_8) | automorphisms(Z_1) | automorphisms(Z_2^4) | members(X_4) | members(Z_500) | members(4) | members(S_6) | members(Q_7) | makes(S_3, {(1, 4)})
+makes(A_4, {(1, 2)}) | makes(U_15, {3}) | makes(D_4, {g}) | makes(S_3, {[2, 1]}) | makes(S_3, {[2, 2]}) | makes(Z_6, {}) | makes(Q_8, {-j, k^3}) | commutes(S_3, (1, 2)(2, 3)) | center(Z_2^7) | keepsrule(x, 3, Z_6, Z_6) | members(D_4*S_3)
 """
 
 #: (typed, right, form, tolerance)

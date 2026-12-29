@@ -3329,6 +3329,160 @@ def check_steps(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
 
 
+def check_insides(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about what's inside a group, answered again by trying everything out, with the helpers of the lesson test."""
+    from .test_inside_lessons import center, classes, clock, closed, dihedral, left, maps, quotient, seen_from, span, subgroups, swapped
+    from .test_symmetry_lessons import loops, of, order, orders, units
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    v = [int(x) for x in re.findall(r"-?\d+", prompt)]
+    divides = lambda n: [d for d in range(1, n + 1) if n % d == 0]  # noqa: E731
+    in_set = lambda t: set(map(int, re.findall(r"\d+", t)))  # noqa: E731
+    ok = true = None
+    if name in ("made", "two"):
+        at, new = set(), {0}
+        while new:
+            at, new = at | new, {(a + k) % v[-1] for a in new for k in v[:-1]} - at - new
+        true = len(at)
+    elif name == "many":
+        true = len({span(clock(v[0]), a) for a in range(v[0])})
+    elif name == "maker":
+        true = next(k for k in range(1, v[1] + 1) if len(span(clock(v[2]), k)) == v[3])
+    elif name == "share":
+        true = min(span(clock(v[3]), v[1]) & span(clock(v[3]), v[2]) - {0})
+    elif name == "missing":
+        g = clock(v[-1])
+        ok = lambda t: int(t) not in v[:-1] and int(t) < v[-1] and closed(g, {*v[:-1], int(t)})  # noqa: E731
+    elif name == "which":
+        ok = lambda t: closed(clock(v[0]), in_set(t))  # noqa: E731
+    elif name == "polygon":
+        true = len(subgroups(dihedral(v[0]))) if v[0] < 6 else v[0] + 3
+        assert len(divides(v[0])) == 2
+    elif name == "cosets":
+        true = len(left(clock(v[1]), span(clock(v[1]), v[0])))
+    elif name == "smallest":
+        true = min(next(c for c in left(clock(v[1]), span(clock(v[1]), v[0])) if v[2] in c))
+    elif name == "same":
+        ok = lambda t: (int(t) - v[1]) % v[0] == 0  # noqa: E731
+    elif name == "index":
+        ok = lambda t: int(t) * v[1] == v[0]  # noqa: E731
+    elif name == "whole":
+        true = v[0] * v[1]
+    elif name == "sizes":
+        true = len(divides(v[0]))
+    elif name == "fits":
+        ok = lambda t: int(t) not in divides(v[0])  # noqa: E731
+    elif name == "meet":
+        true = max(set(divides(v[0])) & set(divides(v[1])))
+    elif name == "both":
+        true = next(n for n in itertools.count(1) if n % v[0] == n % v[1] == 0)
+    elif name == "next":
+        true = divides(v[0])[-2]
+    elif name == "exponent":
+        ok = lambda t: 0 <= int(t) < v[0] and (int(t) - v[-1]) % v[0] == 0  # noqa: E731
+    elif name in ("fermat", "euler"):
+        true = v[0] ** v[1] % v[2]
+        assert name == "fermat" or v[-1] == len(units(v[2])[0])
+    elif name == "only":
+        true = next(m for m in range(2, v[0] + 1) if v[0] % m == v[1] % m == 0)
+        assert [m for m in range(1, v[0] + 1) if v[0] % m == v[1] % m == 0] == [1, true]
+    elif name == "prime":
+        true = orders(*clock(v[0])).count(v[0])
+    elif name == "sylow":
+        true = max(d for d in divides(v[0]) if d == 1 or all(p % v[1] == 0 for p in divides(d)[1:]))
+    elif name == "sure":
+        # Groups of these sizes always have a member of some composite order, too.
+        assert v[0] not in (28, 30, 40, 45, 66, 70, 84, 90)
+        ok = lambda t: v[0] % int(t) == 0 and len(divides(int(t))) == 2  # noqa: E731
+    elif name == "carry":
+        x, a = (of(t, 5) for t in re.findall(r"is ((?:\([\d ]+\))+)", prompt))
+        true = seen_from(swapped(5), x, a)
+        ok = lambda t: of(t, 5) == true  # noqa: E731
+    elif name == "twins":
+        *loop, n = v
+        true = sum([len(c) for c in loops(p) if len(c) > 1] == [len(loop)] for p in swapped(n)[0]) if n < 7 else math.comb(n, len(loop)) * math.factorial(len(loop) - 1)
+    elif name == "kinds":
+        true = len(classes(swapped(v[0]))) if v[0] < 5 else len({tuple(sorted(c)) for c in splits(v[0])})
+    elif name == "flips":
+        g = dihedral(v[0]) if v[0] < 13 else None
+        true = len(classes(g)) if g else sum(1 for a in range(v[0]) if a <= -a % v[0]) + 2 - v[0] % 2
+    elif name == "class":
+        members, c = v
+        assert members // c in class_sizes(members), prompt
+        ok = lambda t: int(t) * c == members  # noqa: E731
+    elif name == "center":
+        true = len(center(dihedral(v[0]))) if v[0] < 25 else sum(2 * k % v[0] == 0 for k in range(v[0]))
+    elif name == "alike":
+        lengths = lambda p: sorted(map(len, loops(p)))  # noqa: E731
+        goal = lengths(of(prompt.split(" in ")[0].split("conjugate of")[1], 5))
+        ok = lambda t: lengths(of(t, 5)) == goal  # noqa: E731
+    elif name == "quotient":
+        true = len(quotient(clock(v[0]), span(clock(v[0]), v[1]))[0])
+    elif name == "add":
+        ok = lambda t: 0 <= int(t) < v[1] and (int(t) - v[0] - v[2]) % v[1] == 0  # noqa: E731
+    elif name == "down":
+        g = clock(v[2])
+        members, work = quotient(g, span(g, v[1]))
+        first = at = next(c for c in members if v[0] in c)
+        true = 1
+        while 0 not in at:
+            at, true = work(at, first), true + 1
+    elif name == "fold":
+        n, k = v
+        g = dihedral(n)
+        turned = (*range(k + 1, n + 1), *range(1, k + 1))
+        assert order(turned) * k == n
+        true = len(left(g, span(g, turned)))
+    elif name == "grow":
+        true = v[1] * v[2]
+    elif name == "powers":
+        true, work = 1, units(v[0])[1]
+        for _ in range(v[3]):
+            true = work(true, v[2])
+    elif name in ("kernel", "image"):
+        k, n = v
+        true = sum(k * x % n == 0 for x in range(n)) if name == "kernel" else len({k * x % n for x in range(n)})
+    elif name == "solve":
+        true = sum((v[0] * x - v[1]) % v[2] == 0 for x in range(v[2]))
+    elif name == "split":
+        ok = lambda t: int(t) * v[1] == v[0]  # noqa: E731
+    elif name == "maps":
+        true = len(maps(clock(v[0]), clock(v[1]), 1)) if v[0] * v[1] < 400 else sum(v[0] * b % v[1] == 0 for b in range(v[1]))
+    elif name == "mirror":
+        true = sum(len({k * x % v[0] for x in range(v[0])}) == v[0] for k in range(v[0]))
+    elif name == "rule":
+        ok = lambda t: all(value(t, {"x": a + b}) == value(t, {"x": a}) + value(t, {"x": b}) for a in range(4) for b in range(4))  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: int(t) == true)
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good, true)
+    if asked and "accept" in asked:
+        right = choices[q["answer"]]
+        if name == "carry":
+            assert right in asked["accept"] and all(of(w.replace(",", ""), 5) == true for w in asked["accept"]), asked["accept"]
+        else:
+            assert judge(typed(f"$`{right}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
+@lru_cache(maxsize=None)
+def class_sizes(members: int) -> set[int]:
+    """The sizes of the classes of conjugates in some groups with so many members."""
+    from .test_inside_lessons import classes, dihedral, even, seen_from, swapped
+    if members in (60, 120):
+        g = even(5) if members == 60 else swapped(5)
+        some = [(2, 3, 1, 4, 5), (2, 1, 4, 3, 5), (2, 3, 4, 5, 1), (2, 1, 3, 4, 5), (2, 3, 4, 1, 5), (2, 1, 4, 5, 3)]
+        return {len({seen_from(g, x, a) for x in g[0]}) for a in some if a in g[0]}
+    groups = [dihedral(members // 2), *([even(4)] if members == 12 else [swapped(4)] if members == 24 else [])]
+    return {len(x) for g in groups for x in classes(g)}
+
+
+def splits(n: int, most: int = 99) -> list[tuple]:
+    """Every way to write a number as a sum, the largest part first."""
+    return [(k, *rest) for k in range(1, min(n, most) + 1) for rest in splits(n - k, k)] if n else [()]
+
+
 def check_groups(kind: str, q: dict, asked: dict | None) -> None:
     """A question about symmetry and groups, answered again by trying everything out, with the helpers of the lesson test."""
     from .test_symmetry_lessons import back, clocks, cyclic, of, order, orders, polygon, solved, swaps, then, times, units
@@ -5304,6 +5458,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("est-"):
             check_estimates(kind, q, asked)
+            continue
+        if kind.startswith("ins-"):
+            check_insides(kind, q, asked)
             continue
         if kind.startswith("grp-"):
             check_groups(kind, q, asked)

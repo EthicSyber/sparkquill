@@ -621,7 +621,8 @@ def to_tex(t) -> str:
     if kind == "num":
         return t[1]
     if kind == "word":
-        return rf"\text{{{t[1]}}}"
+        said = re.sub(r"[{}]", r"\\\g<0>", t[1])
+        return rf"\text{{{said}}}"
     if kind == "sym":
         return _tex_name(t[1])
     if kind == "const":

@@ -4,7 +4,7 @@ summary: "Symmetry, groups, rings and fields: the rules behind numbers, puzzles 
 project: shuffles, sliding puzzles and secret codes, all explained by the same few rules
 school: Mathematics
 order: 111
-decks: [symmetry-and-groups]
+decks: [symmetry-and-groups, inside-a-group]
 quiz: abstract-algebra-quiz
 tags: [abstract-algebra]
 ---
@@ -27,7 +27,9 @@ Take things into your hands. Cut out a triangle and a square, number their corne
 
 The [math tools](/math) do the long parts. `symmetries` lists the moves of a polygon. `cycles` and `mixup` go from a list to its loops and back, `compose` does two permutations after each other, and `undo`, `home`, `repeat` and `swaps` show the way back, the order, a power, and the swaps. `riffle` shuffles cards, and `fifteen` tests a sliding puzzle. `optable` and `isgroup` look at any set with any rule. For clocks, there are `around`, `generators`, `units`, `clockorders`, `samegroup` and `abelian`.
 
-After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups) has new questions on every run. In the deck [Symmetry and groups](/decks/symmetry-and-groups), you type your answers.
+To look inside a group, start with `members` and `subgroups`. `makes`, `cosets`, `conjugates` and `center` follow single members and small parts, `isnormal` and `quotient` calculate with whole cosets, and `keepsrule`, `kernel`, `clockmaps` and `automorphisms` are for maps.
+
+After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:symmetry-and-groups) and [endless inside a group](/decks/generate:inside-a-group) have new questions on every run. In the decks [Symmetry and groups](/decks/symmetry-and-groups) and [Inside a group](/decks/inside-a-group), you type your answers.
 
 ## The path
 
@@ -51,3 +53,24 @@ After each lesson, take its quiz. [Endless symmetry and groups](/decks/generate:
 | AB13 | A group that's made by one member is a clock |
 | AB14 | Two clocks are one if they share no factor |
 | AB15 | Groups with the same table are the same group |
+
+### Unit 2: Inside a group
+
+| Lesson | The new idea |
+|---|---|
+| AB16 | A part of a finite group is a group as soon as nothing leads out |
+| AB17 | A few members can make everything |
+| AB18 | A clock has one subgroup for each divisor |
+| AB19 | The picture of all subgroups shows how a group is built |
+| AB20 | Shifted copies of a subgroup fill the group like tiles |
+| AB21 | So the size of a subgroup divides the size of the group |
+| AB22 | Fermat's little theorem is one line now |
+| AB23 | A divisor doesn't promise a subgroup, but a power of a prime does |
+| AB24 | Conjugates are the same move, seen from elsewhere |
+| AB25 | The sizes of the classes add up, and that proves things |
+| AB26 | A normal subgroup looks the same from everywhere |
+| AB27 | The cosets of a normal subgroup are a group themselves |
+| AB28 | A good map doesn't care whether you multiply before or after |
+| AB29 | The kernel says what a map forgets |
+| AB30 | Ignore what a map forgets, and what's left is what it reaches |
+| AB31 | The symmetries of a clock that adds are a clock that multiplies |

@@ -94,6 +94,7 @@ TOPICS = (
     Topic("slopes-and-areas-from-numbers", "Endless slopes and areas from numbers", "Slopes from both sides, bends from three points, noise, better mixes, trapezoids, Simpson, Romberg, Gauss, and random points.", "math"),
     Topic("simulating-motion", "Endless simulating motion", "Steps by Euler, Heun, Runge and Kutta, springs, planets, pendulums, stiff problems, animals, epidemics, heat and chaos.", "math"),
     Topic("symmetry-and-groups", "Endless symmetry and groups", "Symmetries, permutations and their loops, even and odd, the rules of a group, clocks that add and multiply, and clocks side by side.", "math"),
+    Topic("inside-a-group", "Endless inside a group", "Subgroups, cosets, sizes that fit, orders, conjugates, quotient groups, and maps that keep the rule.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -15062,6 +15063,399 @@ def _grp_same(rng: Rng) -> Made:
     return {"prompt": f"Which group is the same as {_f(_side_by_side(one))}?", "right": _f(_side_by_side(two)), "wrong": [_f(_side_by_side(w)) for w in others], "why": "Cut every clock into powers of primes. Only the same pieces make the same group."}
 
 
+BB_Z = "\\mathbb{Z}"
+
+
+def _dividing(n: int) -> list[int]:
+    return [k for k in range(1, n + 1) if n % k == 0]
+
+
+def _on_clock(n: int) -> str:
+    return _named_group("Z", n)
+
+
+def _made_by(*ks: int) -> str:
+    return f"\\langle {', '.join(map(str, ks))} \\rangle"
+
+
+def _as_set(ks) -> str:
+    return _f(f"\\{{{', '.join(map(str, ks))}\\}}")
+
+
+#: Sizes of groups with many divisors.
+RICH = (12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48, 50, 54, 56, 60, 66, 70, 72, 75, 80, 84, 90, 96, 100)
+
+
+def _ins_made(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    k = rng.int(2, n - 1)
+    g = math.gcd(k, n)
+    return _rest_is(f"How many members does {_f(_made_by(k))} have in {_on_clock(n)}?", n // g, [n // k, k, g, n - k, n // g + 1], f"{_f(f'{GCD}({k}, {n}) = {g}')}, and {_f(f'{_over(n, g)} = {n // g}')}.")
+
+
+def _ins_two(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    a, b = rng.int(2, n - 1), rng.int(2, n - 1)
+    g = math.gcd(a, b, n)
+    ask = f"How many members does {_f(_made_by(a, b))} have in {_on_clock(n)}?"
+    return _rest_is(ask, n // g, [n // math.gcd(a, n), n // math.gcd(b, n), 2, g, n // g + 2], f"{_f(f'{GCD}({a}, {b}, {n}) = {g}')}, and {_f(f'{_over(n, g)} = {n // g}')}.")
+
+
+def _ins_many(rng: Rng) -> Made:
+    n = rng.int(8, 100)
+    ds = _dividing(n)
+    return _rest_is(f"How many subgroups does {_on_clock(n)} have?", len(ds), [len(ds) - 1, len(ds) - 2, len(_primes_of(n)), n, len(ds) + 1], f"One for each divisor: {', '.join(map(str, ds))}.")
+
+
+def _ins_maker(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    d = rng.pick(_dividing(n)[1:-1])
+    ask = f"Which number from 1 to {n - 1} is the smallest one that makes the subgroup of {_on_clock(n)} with {d} members?"
+    return _rest_is(ask, n // d, [d, n - d, n // d + 1, 2 * (n // d), 1], f"{_f(f'{_over(n, d)} = {n // d}')}")
+
+
+def _ins_share(rng: Rng) -> Made:
+    n = rng.pick((24, 36, 48, 60, 72, 84, 90, 96))
+    while True:
+        a, b = rng.pick(_dividing(n)[1:-1]), rng.pick(_dividing(n)[1:-1])
+        right = math.lcm(a, b)
+        if a < b and b % a and right < n:
+            break
+    ask = f"Which number is the smallest one above 0 that {_f(_made_by(a))} and {_f(_made_by(b))} share in {_on_clock(n)}?"
+    return _rest_is(ask, right, [math.gcd(a, b), a + b, a * b, b, 2 * right], f"It's the least common multiple of {a} and {b}.")
+
+
+def _ins_missing(rng: Rng) -> Made:
+    k, m = rng.int(2, 9), rng.int(4, 6)
+    n = k * m
+    gone = k * rng.int(1, m - 1)
+    ask = f"Which number is missing in {_as_set(j for j in range(0, n, k) if j != gone)}, so that it's a subgroup of {_on_clock(n)}?"
+    return _rest_is(ask, gone, [gone + 1, gone - 1, n, gone + k, n - 1], f"It's made by {k}, so all multiples of {k} have to be there.")
+
+
+def _ins_which(rng: Rng) -> Made:
+    k, m = rng.int(2, 6), rng.int(4, 6)
+    n = k * m
+    whole = list(range(0, n, k))
+    wrong = [[j + 1 for j in whole], whole[:-1], [*whole[:2], *(j + 1 for j in whole[2:])]]
+    return {"prompt": f"Which of these sets is a subgroup of {_on_clock(n)}?", "right": _as_set(whole), "wrong": [_as_set(w) for w in wrong], "why": f"The multiples of {k} stay multiples of {k}. In the other sets, 0 is missing, or some sum leads out."}
+
+
+def _ins_polygon(rng: Rng) -> Made:
+    p = rng.pick((3, 5, 7, 11, 13, 17, 19, 23, 29, 31))
+    ask = f"{p} is a prime. How many subgroups does {_named_group('D', p)} have, if you count the smallest and the largest one, too?"
+    return _rest_is(ask, p + 3, [p + 2, 2 * p, p, 4, p + 1], f"The smallest one, {p} with a flip, the turns, and everything.")
+
+
+def _ins_cosets(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    k = rng.int(2, n - 1)
+    g = math.gcd(k, n)
+    return _rest_is(f"How many cosets does {_f(_made_by(k))} have in {_on_clock(n)}?", g, [n // g, k, n // k, g + 1, n], f"It has {_f(f'{_over(n, g)} = {n // g}')} member{'' if n == g else 's'}, and {_f(f'{_over(n, n // g)} = {g}')}.")
+
+
+def _ins_smallest(rng: Rng) -> Made:
+    k, m = rng.int(4, 12), rng.int(3, 8)
+    n = k * m
+    a = rng.int(k, n - 1)
+    ask = f"What's the smallest number in the coset of {_f(_made_by(k))} in {_on_clock(n)} that {a} is in?"
+    return _rest_is(ask, a % k, [a // k, k, k - a % k, n - a, a % k + 1], f"Take away {k} until you can't any more: {_f(f'{a} = {a // k} {DOT} {k} + {a % k}')}.")
+
+
+def _ins_same(rng: Rng) -> Made:
+    m, a = rng.int(5, 19), rng.int(1, 60)
+    right = a + m * rng.int(2, 6)
+    wrong = [right + 1, right - 1, right + 2, right - 2]
+    return {"prompt": f"Which number is in the same coset of {_f(f'{m}{BB_Z}')} as {a}?", "right": _f(str(right)), "wrong": [_f(str(w)) for w in rng.shuffled(wrong)[:3]], "why": f"{_f(f'{right} - {a} = {right - a} = {(right - a) // m} {DOT} {m}')}"}
+
+
+def _ins_index(rng: Rng) -> Made:
+    h, i = rng.int(2, 20), rng.int(2, 12)
+    return _rest_is(f"A group has {h * i} members, and a subgroup has {h}. How many cosets does the subgroup have?", i, [h, h * i - h, i + 1, i - 1, h * i], f"{_f(f'{_over(h * i, h)} = {i}')}")
+
+
+def _ins_whole(rng: Rng) -> Made:
+    h, i = rng.int(3, 20), rng.int(3, 12)
+    return _rest_is(f"A subgroup with {h} members has {i} cosets. How many members does the group have?", h * i, [h + i, h * i + h, h * i - h, h * (i - 1) + 1, i ** 2], f"{_f(f'{i} {DOT} {h} = {h * i}')}")
+
+
+def _ins_sizes(rng: Rng) -> Made:
+    n = rng.int(10, 100)
+    ds = _dividing(n)
+    ask = f"How many sizes does Lagrange's theorem allow for the subgroups of a group with {n} members?"
+    return _rest_is(ask, len(ds), [len(ds) - 1, len(ds) - 2, len(ds) + 1, n, len(_primes_of(n))], f"The divisors: {', '.join(map(str, ds))}.")
+
+
+def _ins_fits(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    ds = _dividing(n)
+    no = rng.pick([k for k in range(3, n // 2 + 1) if n % k])
+    return {"prompt": f"Which size is impossible for a subgroup of a group with {n} members?", "right": _f(str(no)), "wrong": [_f(str(d)) for d in rng.shuffled(ds)[:3]], "why": f"{no} doesn't divide {n}."}
+
+
+def _ins_meet(rng: Rng) -> Made:
+    while True:
+        a, b = rng.int(4, 40), rng.int(4, 40)
+        if a % b and b % a:
+            break
+    g = math.gcd(a, b)
+    ask = f"Two subgroups of the same group have {a} and {b} members. How many members can they share at most?"
+    return _rest_is(ask, g, [min(a, b), a + b, abs(a - b), math.lcm(a, b), g + 1], f"The size of what they share divides both: {_f(f'{GCD}({a}, {b}) = {g}')}.")
+
+
+def _ins_both(rng: Rng) -> Made:
+    while True:
+        a, b = rng.int(4, 30), rng.int(4, 30)
+        if a % b and b % a:
+            break
+    right = math.lcm(a, b)
+    ask = f"A group has a subgroup with {a} members and one with {b}. Lagrange's theorem says that the group has at least how many members?"
+    return _rest_is(ask, right, [a + b, max(a, b), a + b - 1, a * b, 2 * right], f"{a} and {b} both divide the size of the group. {right} is the smallest number for that.")
+
+
+def _ins_next(rng: Rng) -> Made:
+    n = rng.pick((15, 21, 25, 27, 33, 35, 39, 45, 49, 55, 63, 65, 75, 77, 81, 85, 91, 95, 99, 105, 28, 36, 50, 64))
+    ds = _dividing(n)
+    ask = f"A group has {n} members. How many members can a subgroup have at most, if it isn't the whole group?"
+    return _rest_is(ask, ds[-2], [n - 1, n // 2, ds[-3] if len(ds) > 2 else 1, ds[1], ds[-2] + 1], f"It's the largest divisor of {n} below {n}.")
+
+
+def _ins_exponent(rng: Rng) -> Made:
+    n, k = rng.int(6, 40), rng.int(50, 400)
+    ask = f"{_f('a')} is a member of a group with {n} members. Which exponent from 0 to {n - 1} surely has the same effect as {_f(f'a^{{{k}}}')}?"
+    return _rest_is(ask, k % n, [k // n, (k + 1) % n, (k - 1) % n, n - k % n, k % (n - 1)], f"{_f(f'{k} = {n} {DOT} {k // n} + {k % n}')}, and {_f(f'a^{{{n}}} = e')}.")
+
+
+def _ins_fermat(rng: Rng) -> Made:
+    p = rng.pick((7, 11, 13, 17, 19, 23, 29, 31))
+    a, k = rng.int(2, min(p - 1, 12)), rng.int(2, 9) * (p - 1) + rng.int(0, 3)
+    left, right = k % (p - 1), pow(a, k, p)
+    ask = f"What's the rest of {_f(f'{a}^{{{k}}}')}, divided by the prime {p}?"
+    return _rest_is(ask, right, [pow(a, k % p, p), a, 0, (right + 1) % p, p - right], f"{_f(f'{a}^{{{p - 1}}}')} leaves 1, and {_f(f'{k} = {p - 1} {DOT} {k // (p - 1)} + {left}')}. So look at {_f(f'{a}^{left} = {a ** left}')}.")
+
+
+def _ins_euler(rng: Rng) -> Made:
+    n = rng.pick((9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 28, 30))
+    a = rng.pick([k for k in _coprime_to(n)[1:] if k < 14])
+    size = len(_coprime_to(n))
+    k = rng.int(2, 9) * size + rng.int(1, 2)
+    left, right = k % size, pow(a, k, n)
+    ask = f"What's the rest of {_f(f'{a}^{{{k}}}')}, divided by {n}? Use that {_f(f'{PHI}({n}) = {size}')}."
+    return _rest_is(ask, right, [1, pow(a, left + 1, n), 0, (right + 1) % n, n - right], f"{_f(f'{a}^{{{size}}}')} leaves 1, and {_f(f'{k} = {size} {DOT} {k // size} + {left}')}. So look at {_f(f'{a}^{left} = {a ** left}')}.")
+
+
+def _ins_only(rng: Rng) -> Made:
+    p = rng.pick((2, 3, 5, 7, 11, 13))
+    while True:
+        i, j = rng.int(2, 12), rng.int(2, 12)
+        if math.gcd(i, j) == 1:
+            break
+    ask = f"{_f(f'a^{{{p * i}}} = e')} and {_f(f'a^{{{p * j}}} = e')}, but {_f('a')} isn't {_f('e')}. What's the order of {_f('a')}?"
+    return _rest_is(ask, p, [p * i, p * j, p * i * j, 1, i * j], f"It divides {p * i} and {p * j}, so it's 1 or {p}.")
+
+
+def _ins_prime(rng: Rng) -> Made:
+    p = rng.pick(PRIMES_UP)
+    return _rest_is(f"A group has {p} members. How many of them make the whole group on their own?", p - 1, [p, 1, 2, (p - 1) // 2, p - 2], f"{p} is a prime, so every order is 1 or {p}. Only {_f('e')} has the order 1.")
+
+
+PRIMES_UP = (5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101)
+
+
+def _ins_sylow(rng: Rng) -> Made:
+    p, k = rng.pick(((2, 2), (2, 3), (2, 4), (2, 5), (3, 2), (3, 3), (5, 2)))
+    m = rng.pick([j for j in range(3, 16) if j % p])
+    n, right = p ** k * m, p ** k
+    ask = f"A group has {n} members. What's the largest power of {p} for which there's surely a subgroup with that many members?"
+    return _rest_is(ask, right, [p, right * p, right // p, m, n], f"{_f(f'{n} = {p}^{k} {DOT} {m}')}, and {m} isn't a multiple of {p}.")
+
+
+#: Sizes for which only the prime orders are certain: for each other divisor, some group doesn't have it.
+ONLY_PRIMES = (12, 18, 20, 24, 36, 42, 48, 50, 54, 56, 60, 72, 75, 80, 96, 100)
+
+
+def _ins_sure(rng: Rng) -> Made:
+    n = rng.pick(ONLY_PRIMES)
+    ds = _dividing(n)[1:]
+    primes = [d for d in ds if _primes_of(d) == [(d, 1)]]
+    others = [d for d in ds if d not in primes]
+    return {"prompt": f"You only know that a group has {n} members. Which order does one of its members surely have?", "right": _f(str(rng.pick(primes))), "wrong": [_f(str(d)) for d in rng.shuffled(others)[:3]], "why": "Cauchy's theorem promises it for every prime that divides the size. For the other numbers here, there are groups without such a member."}
+
+
+def _loop_perm(c: list[int], n: int) -> list[int]:
+    p = list(range(1, n + 1))
+    for i, a in enumerate(c):
+        p[a - 1] = c[(i + 1) % len(c)]
+    return p
+
+
+def _ins_carry(rng: Rng) -> Made:
+    n = 5
+    a = _loop_perm(rng.shuffled([1, 2, 3, 4, 5])[:rng.int(2, 3)], n)
+    while True:
+        x = _loop_perm(rng.shuffled([1, 2, 3, 4, 5])[:rng.int(2, 4)], n)
+        right = _after(_after(x, a), _turned_back(x))
+        if right != a:
+            break
+    c = _loops_of(a)[0]
+    ask = f"{_f('x')} is {_said_loops(x)}, and {_f('a')} is {_said_loops(a)}. What's {_f('xax^{-1}')}? Write a loop."
+    return _loops_is(ask, right, [a, _after(_after(_turned_back(x), a), x), _turned_back(right), _after(x, a)], f"Replace each number in {_in_loop(c)} by the one that {_f('x')} sends it to: {_in_loop([x[k - 1] for k in c])}.")
+
+
+def _ins_twins(rng: Rng) -> Made:
+    n = rng.int(4, 9)
+    k = rng.int(2, min(n, 5))
+    right = math.factorial(n) // (k * math.factorial(n - k))
+    c = list(range(1, k + 1))
+    ask = f"How many conjugates does {_in_loop(c)} have in {_f(f'S_{n}')}, itself included?"
+    return _rest_is(ask, right, [math.comb(n, k) if k > 2 else 2 * right, right * k, math.factorial(k), right + 1, math.factorial(n)], f"All loops of length {k}: pick {k} numbers in order, and divide by {k}, because the loop can start anywhere.")
+
+
+SPLIT_COUNTS = (1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42)
+
+
+def _ins_kinds(rng: Rng) -> Made:
+    n = rng.int(3, 10)
+    right = SPLIT_COUNTS[n]
+    return _rest_is(f"How many conjugacy classes does {_named_group('S', n)} have?", right, [n, SPLIT_COUNTS[n - 1], right + 1, 2 * n, math.factorial(n)], f"As many as there are ways to split {n} into a sum, because only the lengths of the loops count.")
+
+
+def _ins_flips(rng: Rng) -> Made:
+    n = rng.int(3, 40)
+    right = n // 2 + 3 if n % 2 == 0 else (n + 3) // 2
+    why = f"{_f('e')}, the half turn, {n // 2 - 1} pair{'' if n == 4 else 's'} of turns, and two kinds of flips." if n % 2 == 0 else f"{_f('e')}, {(n - 1) // 2} pair{'' if n == 3 else 's'} of turns, and all the flips together."
+    return _rest_is(f"How many conjugacy classes does {_named_group('D', n)} have?", right, [n, 2 * n, right + 1, right - 1, n + 3], why)
+
+
+#: Members that commute with one, and its conjugates, in mixes of four or five things and their even halves.
+COMMUTING = ((4, 6), (8, 3), (3, 8), (4, 3), (3, 4), (12, 10), (8, 15), (6, 20), (4, 30), (5, 24), (4, 15), (5, 12), (3, 20))
+
+
+def _ins_class(rng: Rng) -> Made:
+    n = rng.int(3, 15)
+    c, k = rng.pick((rng.pick(COMMUTING), (n, 2) if rng.int(0, 1) else (2, n) if n % 2 else (4, n // 2)))
+    ask = f"A group has {c * k} members, and {c} of them commute with {_f('a')}. How many conjugates does {_f('a')} have, itself included?"
+    return _rest_is(ask, k, [c, c * k - c, k + 1, k - 1, c * k], f"{_f(f'{_over(c * k, c)} = {k}')}")
+
+
+def _ins_center(rng: Rng) -> Made:
+    n = rng.int(3, 60)
+    right = 1 if n % 2 else 2
+    return _rest_is(f"How many members does the center of {_named_group('D', n)} have?", right, [3 - right, n, 2 * n, 0, 4], f"{_f('e')} and the half turn." if right == 2 else f"With {n} corners, there's no half turn. So only {_f('e')} commutes with everything.")
+
+
+def _ins_alike(rng: Rng) -> Made:
+    p = _a_mix(rng, 5)
+    kind = sorted(map(len, _loops_of(p)))
+    found = ""
+    others: dict[tuple, str] = {}
+    while not found or len(others) < 3:
+        q = _a_mix(rng, 5)
+        lengths = sorted(map(len, _loops_of(q)))
+        if lengths == kind:
+            if q != p and not found:
+                found = _said_loops(q)
+        elif tuple(lengths) not in others and len(others) < 3:
+            others[tuple(lengths)] = _said_loops(q)
+    return {"prompt": f"Which of these permutations is a conjugate of {_said_loops(p)} in {_f('S_5')}?", "right": found, "wrong": list(others.values()), "why": "In the group of all permutations, conjugates are the ones whose loops have the same lengths."}
+
+
+def _ins_quotient(rng: Rng) -> Made:
+    n = rng.pick(RICH)
+    k = rng.pick(_dividing(n)[1:-1])
+    ask = f"How many members does the quotient group {_f(f'{_side_by_side((n,))} / {_made_by(k)}')} have?"
+    return _rest_is(ask, k, [n // k, n - k, k + 1, n, k - 1], f"{_f(_made_by(k))} has {_f(f'{_over(n, k)} = {n // k}')} members, and {_f(f'{_over(n, n // k)} = {k}')}.")
+
+
+def _ins_add(rng: Rng) -> Made:
+    n = rng.int(5, 30)
+    a, b = rng.int(2, n - 1), rng.int(2, n - 1)
+    z = f"{n}{BB_Z}"
+    down = "" if a + b < n else ", and " + _f(f"{a + b} - {n} = {a + b - n}")
+    ask = f"What's {_f(f'({a} + {z}) + ({b} + {z})')}? Give the number from 0 to {n - 1} in this coset."
+    return _rest_is(ask, (a + b) % n, [a + b, a * b % n, (a + b + 1) % n, abs(a - b), n - (a + b) % n], f"{_f(f'{a} + {b} = {a + b}')}{down}.")
+
+
+def _ins_down(rng: Rng) -> Made:
+    k, m = rng.int(4, 15), rng.int(2, 6)
+    a = rng.int(2, k - 1)
+    right, h = _order_on(a, k), _made_by(k)
+    ask = f"What's the order of {_f(f'{a} + {h}')} in {_f(f'{_side_by_side((k * m,))} / {h}')}?"
+    return _rest_is(ask, right, [_order_on(a, k * m), a, m, right + 1, k * m], f"The quotient is a clock with {k} numbers. {_f(f'{right} {DOT} {a} = {right * a}')} is the first multiple of {k}.")
+
+
+def _ins_fold(rng: Rng) -> Made:
+    k, m = rng.int(3, 12), rng.int(2, 5)
+    n = k * m
+    ask = f"In {_named_group('D', n)}, the turn {_f(f't^{{{k}}}')} makes a normal subgroup. How many members does its quotient group have?"
+    return _rest_is(ask, 2 * k, [m, k, 2 * n, 2 * m, 2 * k + 1], f"The subgroup has {_f(f'{_over(n, k)} = {m}')} members, and {_f(f'{_over(2 * n, m)} = {2 * k}')}.")
+
+
+def _ins_grow(rng: Rng) -> Made:
+    k, m = _nonzero(rng, -12, 12), rng.int(3, 15)
+    said = k if k > 0 else f"({k})"
+    ask = f"A homomorphism from the whole numbers to the whole numbers sends 1 to {_f(str(k))}. Where does it send {m}?"
+    return _num_is(ask, k * m, [k + m, m, -k * m, k * m + k, k * m + 1], f"{m} is made of {m} ones, so it's {_f(f'{m} {DOT} {said} = {k * m}')}.")
+
+
+def _ins_powers(rng: Rng) -> Made:
+    n = rng.pick((7, 9, 11, 13, 14, 15, 17, 19, 20))
+    a, m = rng.pick([k for k in _coprime_to(n)[1:] if k < 10]), rng.int(2, 5)
+    right = a ** m % n
+    ask = f"A homomorphism from the whole numbers to {_named_group('U', n)} sends 1 to {a}. Where does it send {m}?"
+    return _rest_is(ask, right, [a * m % n, (a + m) % n, a, (right + 1) % n, 1], f"Adding becomes multiplying, so it's {_f(f'{a}^{m} = {a ** m}')}. Divided by {n}, that leaves {right}.")
+
+
+def _ins_kernel(rng: Rng) -> Made:
+    n = rng.int(8, 40)
+    k = rng.int(2, n - 1)
+    g = math.gcd(k, n)
+    return _rest_is(f"How many members does the kernel of {_f(f'{k}x')} on {_on_clock(n)} have?", g, [n // g, k, g + 1, 0, n], f"{_f(f'{k}x')} is 0 for {_f(f'{GCD}({k}, {n}) = {g}')} number{'' if g == 1 else 's'} of the clock.")
+
+
+def _ins_image(rng: Rng) -> Made:
+    n = rng.int(8, 40)
+    k = rng.int(2, n - 1)
+    g = math.gcd(k, n)
+    return _rest_is(f"How many members does the image of {_f(f'{k}x')} on {_on_clock(n)} have?", n // g, [g, k, n // g + 1, n - g, n // k], f"The kernel has {g} member{'' if g == 1 else 's'}, and {_f(f'{_over(n, g)} = {n // g}')}.")
+
+
+def _ins_solve(rng: Rng) -> Made:
+    g, m = rng.int(2, 6), rng.int(3, 8)
+    n = g * m
+    k = g * rng.pick(_coprime_to(m))
+    b = rng.int(1, n - 1)
+    right = g if b % g == 0 else 0
+    ask = f"How many solutions does {_f(f'{k}x = {b}')} have on the clock with {n} numbers?"
+    why = f"{b} is a multiple of {_f(f'{GCD}({k}, {n}) = {g}')}, so there are as many solutions as the kernel has members." if right else f"{_f(f'{k}x')} only reaches multiples of {_f(f'{GCD}({k}, {n}) = {g}')}, and {b} isn't one."
+    return _rest_is(ask, right, [g - right, 1, n, m if m != g else m + 1, g + 1], why)
+
+
+def _ins_split(rng: Rng) -> Made:
+    k, i = rng.int(2, 15), rng.int(2, 12)
+    known, asked, a, b = rng.pick((("reaches {} members", "its kernel", i, k), ("has a kernel with {} members", "its image", k, i)))
+    ask = f"A homomorphism from a group with {k * i} members {known.format(a)}. How many members does {asked} have?"
+    return _rest_is(ask, b, [a, k * i - a, b + 1, b - 1, k * i], f"{_f(f'{k * i} = {a} {DOT} {b}')}")
+
+
+def _ins_maps(rng: Rng) -> Made:
+    m, n = rng.int(4, 60), rng.int(4, 60)
+    g = math.gcd(m, n)
+    return _rest_is(f"How many homomorphisms go from {_on_clock(m)} to {_on_clock(n)}?", g, [m, n, math.lcm(m, n), g + 1, g - 1, 0], f"{_f(f'{GCD}({m}, {n}) = {g}')}")
+
+
+def _ins_mirror(rng: Rng) -> Made:
+    n = rng.int(5, 40)
+    right = len(_coprime_to(n))
+    return _rest_is(f"How many automorphisms does {_on_clock(n)} have?", right, [n, n - 1, n // 2, right + 2, right - 1], f"1 has to go to a number that reaches everything, and there are {_f(f'{PHI}({n}) = {right}')} of them.")
+
+
+def _ins_rule(rng: Rng) -> Made:
+    k, c = rng.int(2, 12), rng.int(1, 12)
+    wrong = [f"{k}x + {c}", f"x^{rng.int(2, 5)}", f"{rng.int(2, 9)}^x", f"x - {c}", f"{k}x^2"]
+    return {"prompt": f"Which map from the whole numbers with {_f('+')} to the numbers with {_f('+')} is a homomorphism?", "right": _f(f"{'-' if rng.int(0, 1) else ''}{k}x"), "wrong": [_f(w) for w in rng.shuffled(wrong)[:3]], "why": f"{_f(f'{k}(a + b) = {k}a + {k}b')}, and with a minus in front, it's the same. The others break the rule."}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -16741,6 +17135,51 @@ KINDS: dict[str, Kind] = {
     "grp-twos": Kind("symmetry-and-groups", "Cyclic groups and pairs", "advanced", _grp_twos),
     "grp-kinds": Kind("symmetry-and-groups", "Cyclic groups and pairs", "advanced", _grp_kinds),
     "grp-same": Kind("symmetry-and-groups", "Cyclic groups and pairs", "advanced", _grp_same, typed=False),
+    "ins-made": Kind("inside-a-group", "Groups inside groups", "entry", _ins_made),
+    "ins-two": Kind("inside-a-group", "Groups inside groups", "intermediate", _ins_two),
+    "ins-many": Kind("inside-a-group", "Groups inside groups", "entry", _ins_many),
+    "ins-maker": Kind("inside-a-group", "Groups inside groups", "intermediate", _ins_maker),
+    "ins-share": Kind("inside-a-group", "Groups inside groups", "intermediate", _ins_share),
+    "ins-missing": Kind("inside-a-group", "Groups inside groups", "entry", _ins_missing),
+    "ins-which": Kind("inside-a-group", "Groups inside groups", "entry", _ins_which, typed=False),
+    "ins-polygon": Kind("inside-a-group", "Groups inside groups", "advanced", _ins_polygon),
+    "ins-cosets": Kind("inside-a-group", "Cosets and sizes", "intermediate", _ins_cosets),
+    "ins-smallest": Kind("inside-a-group", "Cosets and sizes", "entry", _ins_smallest),
+    "ins-same": Kind("inside-a-group", "Cosets and sizes", "entry", _ins_same, typed=False),
+    "ins-index": Kind("inside-a-group", "Cosets and sizes", "entry", _ins_index),
+    "ins-whole": Kind("inside-a-group", "Cosets and sizes", "entry", _ins_whole),
+    "ins-sizes": Kind("inside-a-group", "Cosets and sizes", "intermediate", _ins_sizes),
+    "ins-fits": Kind("inside-a-group", "Cosets and sizes", "entry", _ins_fits, typed=False),
+    "ins-meet": Kind("inside-a-group", "Cosets and sizes", "intermediate", _ins_meet),
+    "ins-both": Kind("inside-a-group", "Cosets and sizes", "intermediate", _ins_both),
+    "ins-next": Kind("inside-a-group", "Cosets and sizes", "intermediate", _ins_next),
+    "ins-exponent": Kind("inside-a-group", "Orders", "intermediate", _ins_exponent),
+    "ins-fermat": Kind("inside-a-group", "Orders", "intermediate", _ins_fermat),
+    "ins-euler": Kind("inside-a-group", "Orders", "advanced", _ins_euler),
+    "ins-only": Kind("inside-a-group", "Orders", "intermediate", _ins_only),
+    "ins-prime": Kind("inside-a-group", "Orders", "intermediate", _ins_prime),
+    "ins-sylow": Kind("inside-a-group", "Orders", "advanced", _ins_sylow),
+    "ins-sure": Kind("inside-a-group", "Orders", "intermediate", _ins_sure, typed=False),
+    "ins-carry": Kind("inside-a-group", "Conjugates", "intermediate", _ins_carry),
+    "ins-twins": Kind("inside-a-group", "Conjugates", "advanced", _ins_twins),
+    "ins-kinds": Kind("inside-a-group", "Conjugates", "advanced", _ins_kinds),
+    "ins-flips": Kind("inside-a-group", "Conjugates", "advanced", _ins_flips),
+    "ins-class": Kind("inside-a-group", "Conjugates", "intermediate", _ins_class),
+    "ins-center": Kind("inside-a-group", "Conjugates", "intermediate", _ins_center),
+    "ins-alike": Kind("inside-a-group", "Conjugates", "intermediate", _ins_alike, typed=False),
+    "ins-quotient": Kind("inside-a-group", "Normal subgroups and quotients", "intermediate", _ins_quotient),
+    "ins-add": Kind("inside-a-group", "Normal subgroups and quotients", "entry", _ins_add),
+    "ins-down": Kind("inside-a-group", "Normal subgroups and quotients", "advanced", _ins_down),
+    "ins-fold": Kind("inside-a-group", "Normal subgroups and quotients", "advanced", _ins_fold),
+    "ins-grow": Kind("inside-a-group", "Maps between groups", "entry", _ins_grow),
+    "ins-powers": Kind("inside-a-group", "Maps between groups", "intermediate", _ins_powers),
+    "ins-kernel": Kind("inside-a-group", "Maps between groups", "intermediate", _ins_kernel),
+    "ins-image": Kind("inside-a-group", "Maps between groups", "intermediate", _ins_image),
+    "ins-solve": Kind("inside-a-group", "Maps between groups", "advanced", _ins_solve),
+    "ins-split": Kind("inside-a-group", "Maps between groups", "intermediate", _ins_split),
+    "ins-maps": Kind("inside-a-group", "Maps between groups", "intermediate", _ins_maps),
+    "ins-mirror": Kind("inside-a-group", "Maps between groups", "advanced", _ins_mirror),
+    "ins-rule": Kind("inside-a-group", "Maps between groups", "entry", _ins_rule, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

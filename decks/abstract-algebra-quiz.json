@@ -1673,6 +1673,1670 @@
       "answer": "B",
       "category": "AB15: Same group, other clothes",
       "explanation": "You can split the exponent 3 into 3, 2 + 1 or 1 + 1 + 1."
+    },
+    {
+      "id": "ab16-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a subgroup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Any set with fewer members than the group"
+        },
+        {
+          "id": "B",
+          "text": "A set of members that's a group itself"
+        },
+        {
+          "id": "C",
+          "text": "The members that undo themselves"
+        },
+        {
+          "id": "D",
+          "text": "A group with the same number of members"
+        }
+      ],
+      "answer": "B",
+      "category": "AB16: A group inside a group",
+      "explanation": "It uses the same operation as the whole group."
+    },
+    {
+      "id": "ab16-q2",
+      "type": "multiple-choice",
+      "prompt": "What's enough to check for a finite set of members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It contains exactly half of the members"
+        },
+        {
+          "id": "B",
+          "text": "Everybody in it undoes themselves"
+        },
+        {
+          "id": "C",
+          "text": "Its members are made by one of them"
+        },
+        {
+          "id": "D",
+          "text": "No product leads out of it"
+        }
+      ],
+      "answer": "D",
+      "category": "AB16: A group inside a group",
+      "explanation": "Going on with a member brings you home, and one step before that, you meet what undoes it."
+    },
+    {
+      "id": "ab16-q3",
+      "type": "multiple-choice",
+      "prompt": "Why aren't the numbers 1, 2, 3 and so on a subgroup of the whole numbers with $`+`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two of them can add up to an even number"
+        },
+        {
+          "id": "B",
+          "text": "Nothing in there undoes 3"
+        },
+        {
+          "id": "C",
+          "text": "There are too many of them"
+        },
+        {
+          "id": "D",
+          "text": "The brackets matter"
+        }
+      ],
+      "answer": "B",
+      "category": "AB16: A group inside a group",
+      "explanation": "For an endless set, being closed isn't enough."
+    },
+    {
+      "id": "ab16-q4",
+      "type": "multiple-choice",
+      "prompt": "Which subgroups does every group have for free?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The even and the odd members"
+        },
+        {
+          "id": "B",
+          "text": "$`\\{e\\}`$ and the whole group"
+        },
+        {
+          "id": "C",
+          "text": "All sets with 2 members"
+        },
+        {
+          "id": "D",
+          "text": "Only the whole group"
+        }
+      ],
+      "answer": "B",
+      "category": "AB16: A group inside a group",
+      "explanation": "Doing nothing is a tiny group of its own."
+    },
+    {
+      "id": "ab17-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\langle a, b \\rangle`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The product of $`a`$ and $`b`$"
+        },
+        {
+          "id": "B",
+          "text": "Everything that you can make from $`a`$ and $`b`$"
+        },
+        {
+          "id": "C",
+          "text": "All members that commute with $`a`$ and $`b`$"
+        },
+        {
+          "id": "D",
+          "text": "The members that $`a`$ and $`b`$ share"
+        }
+      ],
+      "answer": "B",
+      "category": "AB17: What do they make?",
+      "explanation": "It's the smallest subgroup that has both of them in it."
+    },
+    {
+      "id": "ab17-q2",
+      "type": "multiple-choice",
+      "prompt": "What do 8 and 6 make on the clock with 12 numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All even numbers"
+        },
+        {
+          "id": "B",
+          "text": "Only 0, 6 and 8"
+        },
+        {
+          "id": "C",
+          "text": "The whole clock"
+        },
+        {
+          "id": "D",
+          "text": "All multiples of 6"
+        }
+      ],
+      "answer": "A",
+      "category": "AB17: What do they make?",
+      "explanation": "$`8 - 6 = 2`$, and 2 makes the rest."
+    },
+    {
+      "id": "ab17-q3",
+      "type": "multiple-choice",
+      "prompt": "Which permutations are enough to make all of $`S_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The swaps of neighbors"
+        },
+        {
+          "id": "B",
+          "text": "All even permutations"
+        },
+        {
+          "id": "C",
+          "text": "The loops of length 3"
+        },
+        {
+          "id": "D",
+          "text": "The permutations that move everything"
+        }
+      ],
+      "answer": "A",
+      "category": "AB17: What do they make?",
+      "explanation": "That's how you sort a shelf two books at a time."
+    },
+    {
+      "id": "ab17-q4",
+      "type": "multiple-choice",
+      "prompt": "In $`D_4`$, are the products $`a^i b^j`$ always enough to reach everything that $`a`$ and $`b`$ make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "No, $`abab`$ can be new if the order matters"
+        },
+        {
+          "id": "B",
+          "text": "Yes, because you can sort the letters in every product"
+        },
+        {
+          "id": "C",
+          "text": "Yes, because the group is finite"
+        },
+        {
+          "id": "D",
+          "text": "No, you need a third member"
+        }
+      ],
+      "answer": "A",
+      "category": "AB17: What do they make?",
+      "explanation": "Try it with two flips."
+    },
+    {
+      "id": "ab18-q1",
+      "type": "multiple-choice",
+      "prompt": "How many subgroups does the clock with $`n`$ numbers have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One for each number below $`n`$"
+        },
+        {
+          "id": "B",
+          "text": "One for each divisor of $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Always two"
+        },
+        {
+          "id": "D",
+          "text": "As many as $`n`$ has prime factors"
+        }
+      ],
+      "answer": "B",
+      "category": "AB18: Every subgroup of a clock",
+      "explanation": "And no others: the smallest number in it makes everything else."
+    },
+    {
+      "id": "ab18-q2",
+      "type": "multiple-choice",
+      "prompt": "Which argument shows that a subgroup of a clock is made by one number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take its smallest number above 0, and look at the rests"
+        },
+        {
+          "id": "B",
+          "text": "Count its members, and compare them with $`n`$"
+        },
+        {
+          "id": "C",
+          "text": "Draw the clock, and look for a pattern"
+        },
+        {
+          "id": "D",
+          "text": "Take its largest number, and halve it"
+        }
+      ],
+      "answer": "A",
+      "category": "AB18: Every subgroup of a clock",
+      "explanation": "A rest would be in the subgroup and even smaller."
+    },
+    {
+      "id": "ab18-q3",
+      "type": "multiple-choice",
+      "prompt": "$`a`$ and $`b`$ divide $`n`$. What do $`\\langle a \\rangle`$ and $`\\langle b \\rangle`$ share on this clock?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What their greatest common divisor makes"
+        },
+        {
+          "id": "B",
+          "text": "What their least common multiple makes"
+        },
+        {
+          "id": "C",
+          "text": "Only 0"
+        },
+        {
+          "id": "D",
+          "text": "What their sum makes"
+        }
+      ],
+      "answer": "B",
+      "category": "AB18: Every subgroup of a clock",
+      "explanation": "The common multiples of both are in both."
+    },
+    {
+      "id": "ab18-q4",
+      "type": "multiple-choice",
+      "prompt": "Which subgroup of the whole numbers is larger, $`3\\mathbb{Z}`$ or $`6\\mathbb{Z}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`3\\mathbb{Z}`$, because it contains $`6\\mathbb{Z}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`6\\mathbb{Z}`$, because 6 is larger than 3"
+        },
+        {
+          "id": "C",
+          "text": "They have nothing in common"
+        },
+        {
+          "id": "D",
+          "text": "Both contain the same numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "AB18: Every subgroup of a clock",
+      "explanation": "Every multiple of 6 is a multiple of 3."
+    },
+    {
+      "id": "ab19-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a line in the family tree of a group mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two subgroups have the same size"
+        },
+        {
+          "id": "B",
+          "text": "The lower subgroup is inside the upper one"
+        },
+        {
+          "id": "C",
+          "text": "The two subgroups share nothing"
+        },
+        {
+          "id": "D",
+          "text": "The upper one was found first"
+        }
+      ],
+      "answer": "B",
+      "category": "AB19: The family tree",
+      "explanation": "From the bottom to the top, the subgroups grow."
+    },
+    {
+      "id": "ab19-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`ji`$ for quaternions, if $`ij = k`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`k`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-k`$"
+        },
+        {
+          "id": "C",
+          "text": "$`-1`$"
+        },
+        {
+          "id": "D",
+          "text": "$`i`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB19: The family tree",
+      "explanation": "The order matters, and it only changes the sign."
+    },
+    {
+      "id": "ab19-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you see that $`D_4`$ and $`Q_8`$ are different groups?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`D_4`$ has more members"
+        },
+        {
+          "id": "B",
+          "text": "Only one of them is commutative"
+        },
+        {
+          "id": "C",
+          "text": "Only one of them has a member with the order 4"
+        },
+        {
+          "id": "D",
+          "text": "$`D_4`$ has more members that undo themselves"
+        }
+      ],
+      "answer": "D",
+      "category": "AB19: The family tree",
+      "explanation": "Five have the order 2 in the first one, and only $`-1`$ in the second one."
+    },
+    {
+      "id": "ab19-q4",
+      "type": "multiple-choice",
+      "prompt": "Which move is in all three subgroups of $`D_4`$ with 4 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The quarter turn"
+        },
+        {
+          "id": "B",
+          "text": "A flip over a diagonal"
+        },
+        {
+          "id": "C",
+          "text": "The half turn"
+        },
+        {
+          "id": "D",
+          "text": "A flip from side to side"
+        }
+      ],
+      "answer": "C",
+      "category": "AB19: The family tree",
+      "explanation": "It's the one that commutes with everything."
+    },
+    {
+      "id": "ab20-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a coset of a subgroup $`H`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A subgroup inside $`H`$"
+        },
+        {
+          "id": "B",
+          "text": "$`H`$ with one member put in front of everything"
+        },
+        {
+          "id": "C",
+          "text": "Everything that commutes with $`H`$"
+        },
+        {
+          "id": "D",
+          "text": "Another subgroup with the same number of members as $`H`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB20: Shift it along",
+      "explanation": "Like tiles, the cosets fill the whole group."
+    },
+    {
+      "id": "ab20-q2",
+      "type": "multiple-choice",
+      "prompt": "Two cosets of the same subgroup share a member. What do you know?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One of them is $`H`$ itself"
+        },
+        {
+          "id": "B",
+          "text": "They share exactly half"
+        },
+        {
+          "id": "C",
+          "text": "The group is commutative"
+        },
+        {
+          "id": "D",
+          "text": "They're the same coset"
+        }
+      ],
+      "answer": "D",
+      "category": "AB20: Shift it along",
+      "explanation": "Different cosets have nothing in common."
+    },
+    {
+      "id": "ab20-q3",
+      "type": "multiple-choice",
+      "prompt": "How many cosets of a subgroup are subgroups themselves?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All of them"
+        },
+        {
+          "id": "B",
+          "text": "None"
+        },
+        {
+          "id": "C",
+          "text": "It depends on the group"
+        },
+        {
+          "id": "D",
+          "text": "Exactly one"
+        }
+      ],
+      "answer": "D",
+      "category": "AB20: Shift it along",
+      "explanation": "Only $`H`$ contains the member that does nothing."
+    },
+    {
+      "id": "ab20-q4",
+      "type": "multiple-choice",
+      "prompt": "When are two whole numbers in the same coset of $`12\\mathbb{Z}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When both are multiples of 12"
+        },
+        {
+          "id": "B",
+          "text": "When they leave the same rest, divided by 12"
+        },
+        {
+          "id": "C",
+          "text": "When you get 12 or a multiple of 12 by adding them"
+        },
+        {
+          "id": "D",
+          "text": "When both are smaller than 12"
+        }
+      ],
+      "answer": "B",
+      "category": "AB20: Shift it along",
+      "explanation": "Then their difference is a multiple of 12."
+    },
+    {
+      "id": "ab21-q1",
+      "type": "multiple-choice",
+      "prompt": "Which rule about subgroups is named after Lagrange?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every divisor belongs to a subgroup"
+        },
+        {
+          "id": "B",
+          "text": "The size of a subgroup divides the size of the group"
+        },
+        {
+          "id": "C",
+          "text": "Every group has a subgroup of half its size"
+        },
+        {
+          "id": "D",
+          "text": "The subgroups of a group have different sizes"
+        }
+      ],
+      "answer": "B",
+      "category": "AB21: The size must fit",
+      "explanation": "The cosets are tiles of the same size that fill the group."
+    },
+    {
+      "id": "ab21-q2",
+      "type": "multiple-choice",
+      "prompt": "Which size is impossible for a subgroup of a group with 24 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "12"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "C",
+      "category": "AB21: The size must fit",
+      "explanation": "9 doesn't divide 24."
+    },
+    {
+      "id": "ab21-q3",
+      "type": "multiple-choice",
+      "prompt": "What's the index of a subgroup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of its members"
+        },
+        {
+          "id": "B",
+          "text": "The place where it stands in the family tree"
+        },
+        {
+          "id": "C",
+          "text": "The number of its cosets"
+        },
+        {
+          "id": "D",
+          "text": "The order of its largest member"
+        }
+      ],
+      "answer": "C",
+      "category": "AB21: The size must fit",
+      "explanation": "Index times size is the size of the whole group."
+    },
+    {
+      "id": "ab21-q4",
+      "type": "multiple-choice",
+      "prompt": "A subgroup has more than half of all members. What is it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The center"
+        },
+        {
+          "id": "B",
+          "text": "A normal subgroup with index 2"
+        },
+        {
+          "id": "C",
+          "text": "That can't happen"
+        },
+        {
+          "id": "D",
+          "text": "The whole group"
+        }
+      ],
+      "answer": "D",
+      "category": "AB21: The size must fit",
+      "explanation": "No proper divisor is larger than half."
+    },
+    {
+      "id": "ab22-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does the order of a member divide the size of the group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its powers are a subgroup with that many members"
+        },
+        {
+          "id": "B",
+          "text": "Every member has a different order"
+        },
+        {
+          "id": "C",
+          "text": "Each member commutes with its powers"
+        },
+        {
+          "id": "D",
+          "text": "The orders of all members add up to the size"
+        }
+      ],
+      "answer": "A",
+      "category": "AB22: Every member fits in",
+      "explanation": "Then Lagrange's theorem does the rest."
+    },
+    {
+      "id": "ab22-q2",
+      "type": "multiple-choice",
+      "prompt": "What's $`a^n`$, if the group has $`n`$ members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Always $`a`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e`$, but only in commutative groups"
+        },
+        {
+          "id": "C",
+          "text": "Always $`e`$"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the order of $`a`$"
+        }
+      ],
+      "answer": "C",
+      "category": "AB22: Every member fits in",
+      "explanation": "The order of $`a`$ divides $`n`$."
+    },
+    {
+      "id": "ab22-q3",
+      "type": "multiple-choice",
+      "prompt": "Which group gives you Fermat's little theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_p`$, with its $`p`$ members"
+        },
+        {
+          "id": "B",
+          "text": "$`S_p`$, with its $`p!`$ members"
+        },
+        {
+          "id": "C",
+          "text": "$`U_p`$, with its $`p - 1`$ members"
+        },
+        {
+          "id": "D",
+          "text": "$`D_p`$, with its $`2p`$ members"
+        }
+      ],
+      "answer": "C",
+      "category": "AB22: Every member fits in",
+      "explanation": "So $`a^{p-1}`$ is 1 there."
+    },
+    {
+      "id": "ab22-q4",
+      "type": "multiple-choice",
+      "prompt": "How many different groups have 101 members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "100"
+        },
+        {
+          "id": "D",
+          "text": "101"
+        }
+      ],
+      "answer": "B",
+      "category": "AB22: Every member fits in",
+      "explanation": "101 is a prime, so everybody except $`e`$ makes the whole group."
+    },
+    {
+      "id": "ab23-q1",
+      "type": "multiple-choice",
+      "prompt": "Which group has 12 members, but no subgroup with 6?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`D_6`$"
+        },
+        {
+          "id": "B",
+          "text": "$`Z_{12}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`Z_2 \\times Z_6`$"
+        },
+        {
+          "id": "D",
+          "text": "$`A_4`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB23: Sizes that are missing",
+      "explanation": "Its 8 loops of three would all have to fit in."
+    },
+    {
+      "id": "ab23-q2",
+      "type": "multiple-choice",
+      "prompt": "What does Cauchy's theorem promise?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A subgroup for every divisor of the size"
+        },
+        {
+          "id": "B",
+          "text": "A member with the order $`p`$ for each prime $`p`$ that divides the size"
+        },
+        {
+          "id": "C",
+          "text": "A member with every possible order"
+        },
+        {
+          "id": "D",
+          "text": "A generator of the whole group, but only if its size is a prime"
+        }
+      ],
+      "answer": "B",
+      "category": "AB23: Sizes that are missing",
+      "explanation": "For other divisors, nothing is promised."
+    },
+    {
+      "id": "ab23-q3",
+      "type": "multiple-choice",
+      "prompt": "A group has 40 members. For which of these sizes is a subgroup sure?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "20"
+        },
+        {
+          "id": "C",
+          "text": "4 and 10"
+        },
+        {
+          "id": "D",
+          "text": "8"
+        }
+      ],
+      "answer": "D",
+      "category": "AB23: Sizes that are missing",
+      "explanation": "$`40 = 8 \\cdot 5`$, and 8 is a power of a prime."
+    },
+    {
+      "id": "ab23-q4",
+      "type": "multiple-choice",
+      "prompt": "Half of a group's members form a subgroup. Where are all the squares?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Outside the subgroup"
+        },
+        {
+          "id": "B",
+          "text": "Inside the subgroup"
+        },
+        {
+          "id": "C",
+          "text": "Half of them inside, half of them outside"
+        },
+        {
+          "id": "D",
+          "text": "Only $`e`$ is a square"
+        }
+      ],
+      "answer": "B",
+      "category": "AB23: Sizes that are missing",
+      "explanation": "There are only two cosets, and a square always lands in the first one."
+    },
+    {
+      "id": "ab24-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you do for $`xax^{-1}`$, in this order?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Undo $`x`$, do $`a`$, do $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "Do $`x`$, do $`a`$, undo $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "Do $`a`$, do $`x`$, undo $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "Undo $`a`$, do $`x`$, do $`a`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB24: Seen from elsewhere",
+      "explanation": "The right one is done first."
+    },
+    {
+      "id": "ab24-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the conjugate of a loop by $`x`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Replace each number by the one that $`x`$ sends it to"
+        },
+        {
+          "id": "B",
+          "text": "Read the loop backward"
+        },
+        {
+          "id": "C",
+          "text": "Put the loop of $`x`$ behind it"
+        },
+        {
+          "id": "D",
+          "text": "Put $`x`$ in front of the loop, and leave it like that"
+        }
+      ],
+      "answer": "A",
+      "category": "AB24: Seen from elsewhere",
+      "explanation": "The length of the loop stays the same."
+    },
+    {
+      "id": "ab24-q3",
+      "type": "multiple-choice",
+      "prompt": "When are two permutations of the same things conjugates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When they have the same order"
+        },
+        {
+          "id": "B",
+          "text": "When their loops have the same lengths"
+        },
+        {
+          "id": "C",
+          "text": "When both are even"
+        },
+        {
+          "id": "D",
+          "text": "When they move the same things"
+        }
+      ],
+      "answer": "B",
+      "category": "AB24: Seen from elsewhere",
+      "explanation": "(1 2) and (1 2)(3 4) both have the order 2, but they aren't."
+    },
+    {
+      "id": "ab24-q4",
+      "type": "multiple-choice",
+      "prompt": "How many conjugates does a member of a commutative group have, itself included?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "As many as the group has members"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "As many as its order"
+        }
+      ],
+      "answer": "C",
+      "category": "AB24: Seen from elsewhere",
+      "explanation": "$`xax^{-1} = axx^{-1} = a`$"
+    },
+    {
+      "id": "ab25-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the center of a group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All members that undo themselves"
+        },
+        {
+          "id": "B",
+          "text": "The member that does nothing"
+        },
+        {
+          "id": "C",
+          "text": "All members that commute with everybody"
+        },
+        {
+          "id": "D",
+          "text": "The largest class"
+        }
+      ],
+      "answer": "C",
+      "category": "AB25: Sort them into classes",
+      "explanation": "Each of them is alone in its class."
+    },
+    {
+      "id": "ab25-q2",
+      "type": "multiple-choice",
+      "prompt": "How large is the class of $`a`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of members of the group, divided by the number of classes"
+        },
+        {
+          "id": "B",
+          "text": "The size of the group, divided by the order of $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "As large as the center"
+        },
+        {
+          "id": "D",
+          "text": "The size of the group, divided by the number of members that commute with $`a`$"
+        }
+      ],
+      "answer": "D",
+      "category": "AB25: Sort them into classes",
+      "explanation": "So the size of a class always divides the size of the group."
+    },
+    {
+      "id": "ab25-q3",
+      "type": "multiple-choice",
+      "prompt": "The classes of a group have the sizes 1, 1, 2, 2 and 2. How large is its center?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "6"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "D",
+      "category": "AB25: Sort them into classes",
+      "explanation": "The members of the center are exactly the ones that are alone."
+    },
+    {
+      "id": "ab25-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does a group with 9 members have a center with more than $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Otherwise, the sizes of the classes couldn't add up to 9"
+        },
+        {
+          "id": "B",
+          "text": "Every group has a center with 3 members"
+        },
+        {
+          "id": "C",
+          "text": "9 is odd, so somebody has to be left without a partner"
+        },
+        {
+          "id": "D",
+          "text": "A group with 9 members has no subgroups"
+        }
+      ],
+      "answer": "A",
+      "category": "AB25: Sort them into classes",
+      "explanation": "1 plus a multiple of 3 is never 9."
+    },
+    {
+      "id": "ab26-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`aN = Na`$ say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`a`$ commutes with every member of $`N`$"
+        },
+        {
+          "id": "B",
+          "text": "The left and the right coset have the same members"
+        },
+        {
+          "id": "C",
+          "text": "$`a`$ is a member of $`N`$"
+        },
+        {
+          "id": "D",
+          "text": "$`N`$ has as many members as the group"
+        }
+      ],
+      "answer": "B",
+      "category": "AB26: Left and right agree",
+      "explanation": "The members may change places among themselves."
+    },
+    {
+      "id": "ab26-q2",
+      "type": "multiple-choice",
+      "prompt": "Why is a subgroup with half of the members always normal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of a group is always commutative, and then every subgroup is normal"
+        },
+        {
+          "id": "B",
+          "text": "It has an even number of members"
+        },
+        {
+          "id": "C",
+          "text": "There's only one other coset, whether from the left or from the right"
+        },
+        {
+          "id": "D",
+          "text": "It's always the center"
+        }
+      ],
+      "answer": "C",
+      "category": "AB26: Left and right agree",
+      "explanation": "That's why $`A_n`$ is normal in $`S_n`$."
+    },
+    {
+      "id": "ab26-q3",
+      "type": "multiple-choice",
+      "prompt": "What is every normal subgroup made of?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whole cosets of the center"
+        },
+        {
+          "id": "B",
+          "text": "Only members of the center"
+        },
+        {
+          "id": "C",
+          "text": "Members with the same order"
+        },
+        {
+          "id": "D",
+          "text": "Whole conjugacy classes"
+        }
+      ],
+      "answer": "D",
+      "category": "AB26: Left and right agree",
+      "explanation": "If a member is in, everything that looks like it from elsewhere is in, too."
+    },
+    {
+      "id": "ab26-q4",
+      "type": "multiple-choice",
+      "prompt": "In which groups is every subgroup normal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only in commutative groups"
+        },
+        {
+          "id": "B",
+          "text": "In all commutative groups, and in a few others"
+        },
+        {
+          "id": "C",
+          "text": "In all groups with an even size"
+        },
+        {
+          "id": "D",
+          "text": "In all finite groups, but in no endless ones"
+        }
+      ],
+      "answer": "B",
+      "category": "AB26: Left and right agree",
+      "explanation": "$`Q_8`$ is one of the others."
+    },
+    {
+      "id": "ab27-q1",
+      "type": "multiple-choice",
+      "prompt": "What are the members of $`G/N`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The members of $`G`$ that aren't in $`N`$"
+        },
+        {
+          "id": "B",
+          "text": "The cosets of $`N`$"
+        },
+        {
+          "id": "C",
+          "text": "The fractions of two members"
+        },
+        {
+          "id": "D",
+          "text": "The subgroups of $`N`$"
+        }
+      ],
+      "answer": "B",
+      "category": "AB27: Calculate with whole classes",
+      "explanation": "You calculate with whole sets, as with even and odd."
+    },
+    {
+      "id": "ab27-q2",
+      "type": "multiple-choice",
+      "prompt": "What goes wrong if the subgroup isn't normal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are no cosets"
+        },
+        {
+          "id": "B",
+          "text": "The product depends on which members you take"
+        },
+        {
+          "id": "C",
+          "text": "The cosets have different sizes"
+        },
+        {
+          "id": "D",
+          "text": "The product of two cosets is always $`N`$ itself"
+        }
+      ],
+      "answer": "B",
+      "category": "AB27: Calculate with whole classes",
+      "explanation": "Two people would get two different cosets."
+    },
+    {
+      "id": "ab27-q3",
+      "type": "multiple-choice",
+      "prompt": "What's $`S_n/A_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A group with $`n`$ members"
+        },
+        {
+          "id": "B",
+          "text": "The same as $`A_n`$"
+        },
+        {
+          "id": "C",
+          "text": "A group with half of $`n!`$ members"
+        },
+        {
+          "id": "D",
+          "text": "A group with 2 members"
+        }
+      ],
+      "answer": "D",
+      "category": "AB27: Calculate with whole classes",
+      "explanation": "Only even and odd are left."
+    },
+    {
+      "id": "ab27-q4",
+      "type": "multiple-choice",
+      "prompt": "Which member of $`G/N`$ does nothing?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`N`$ itself"
+        },
+        {
+          "id": "B",
+          "text": "The number 0"
+        },
+        {
+          "id": "C",
+          "text": "The empty set"
+        },
+        {
+          "id": "D",
+          "text": "The whole group"
+        }
+      ],
+      "answer": "A",
+      "category": "AB27: Calculate with whole classes",
+      "explanation": "It's the coset of $`e`$."
+    },
+    {
+      "id": "ab28-q1",
+      "type": "multiple-choice",
+      "prompt": "What makes a map $`\\varphi`$ a homomorphism?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\varphi(ab) = \\varphi(a)\\varphi(b)`$ for all $`a`$ and $`b`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\varphi(a) = a`$ for at least one $`a`$"
+        },
+        {
+          "id": "C",
+          "text": "It reaches every member of the second group"
+        },
+        {
+          "id": "D",
+          "text": "It never sends two different members to one and the same place"
+        }
+      ],
+      "answer": "A",
+      "category": "AB28: Maps that keep the rule",
+      "explanation": "It doesn't matter whether you multiply before or after the map."
+    },
+    {
+      "id": "ab28-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the logarithm do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It turns multiplying into adding"
+        },
+        {
+          "id": "B",
+          "text": "It turns adding into multiplying"
+        },
+        {
+          "id": "C",
+          "text": "It turns powers into roots"
+        },
+        {
+          "id": "D",
+          "text": "It keeps every number as it is"
+        }
+      ],
+      "answer": "A",
+      "category": "AB28: Maps that keep the rule",
+      "explanation": "$`\\ln(ab) = \\ln a + \\ln b`$"
+    },
+    {
+      "id": "ab28-q3",
+      "type": "multiple-choice",
+      "prompt": "Where does a homomorphism send $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To any member that you like"
+        },
+        {
+          "id": "B",
+          "text": "To the member with the largest order in the second group"
+        },
+        {
+          "id": "C",
+          "text": "To the member that does nothing in the second group"
+        },
+        {
+          "id": "D",
+          "text": "Always to the number 1"
+        }
+      ],
+      "answer": "C",
+      "category": "AB28: Maps that keep the rule",
+      "explanation": "$`\\varphi(e) = \\varphi(e)\\varphi(e)`$, and then you cancel."
+    },
+    {
+      "id": "ab28-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is it enough to know where the generators go?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The other members all go to $`e`$"
+        },
+        {
+          "id": "B",
+          "text": "Everything else is a product of them"
+        },
+        {
+          "id": "C",
+          "text": "A map can only have one generator"
+        },
+        {
+          "id": "D",
+          "text": "The generators are the largest members"
+        }
+      ],
+      "answer": "B",
+      "category": "AB28: Maps that keep the rule",
+      "explanation": "And products go to products."
+    },
+    {
+      "id": "ab29-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the kernel of a homomorphism?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Everything that's reached"
+        },
+        {
+          "id": "B",
+          "text": "Everything that stays where it is"
+        },
+        {
+          "id": "C",
+          "text": "Everything that goes to $`e`$"
+        },
+        {
+          "id": "D",
+          "text": "The generators of the first group"
+        }
+      ],
+      "answer": "C",
+      "category": "AB29: The kernel",
+      "explanation": "It says what the map forgets."
+    },
+    {
+      "id": "ab29-q2",
+      "type": "multiple-choice",
+      "prompt": "The kernel has 3 members. How many solutions can $`\\varphi(x) = b`$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1 or 3"
+        },
+        {
+          "id": "B",
+          "text": "Exactly 3"
+        },
+        {
+          "id": "C",
+          "text": "None or 3"
+        },
+        {
+          "id": "D",
+          "text": "Any number up to 3"
+        }
+      ],
+      "answer": "C",
+      "category": "AB29: The kernel",
+      "explanation": "All solutions together are a coset of the kernel."
+    },
+    {
+      "id": "ab29-q3",
+      "type": "multiple-choice",
+      "prompt": "When is a homomorphism one to one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When it reaches everything"
+        },
+        {
+          "id": "B",
+          "text": "When only $`e`$ goes to $`e`$"
+        },
+        {
+          "id": "C",
+          "text": "When the second group is larger"
+        },
+        {
+          "id": "D",
+          "text": "When the kernel is the whole group"
+        }
+      ],
+      "answer": "B",
+      "category": "AB29: The kernel",
+      "explanation": "Two members go to the same place if they differ by something of the kernel."
+    },
+    {
+      "id": "ab29-q4",
+      "type": "multiple-choice",
+      "prompt": "What's special about the kernel as a subgroup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's always normal"
+        },
+        {
+          "id": "B",
+          "text": "It's always half of the group"
+        },
+        {
+          "id": "C",
+          "text": "It's always the center"
+        },
+        {
+          "id": "D",
+          "text": "It's always cyclic"
+        }
+      ],
+      "answer": "A",
+      "category": "AB29: The kernel",
+      "explanation": "That's often the quickest way to show that a subgroup is normal."
+    },
+    {
+      "id": "ab30-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the first isomorphism theorem say?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The kernel and the image are the same group"
+        },
+        {
+          "id": "B",
+          "text": "The group is the kernel times the image"
+        },
+        {
+          "id": "C",
+          "text": "Every group is an image of a clock"
+        },
+        {
+          "id": "D",
+          "text": "The group, divided by the kernel, is the image"
+        }
+      ],
+      "answer": "D",
+      "category": "AB30: One theorem ties it together",
+      "explanation": "Ignore what the map forgets, and you see what it reaches."
+    },
+    {
+      "id": "ab30-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you get from all numbers, if you ignore the whole ones?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A circle"
+        },
+        {
+          "id": "B",
+          "text": "A line"
+        },
+        {
+          "id": "C",
+          "text": "A single point"
+        },
+        {
+          "id": "D",
+          "text": "A clock with 10 numbers"
+        }
+      ],
+      "answer": "A",
+      "category": "AB30: One theorem ties it together",
+      "explanation": "After one full turn, you're at the same point again."
+    },
+    {
+      "id": "ab30-q3",
+      "type": "multiple-choice",
+      "prompt": "Why does every homomorphism from a group with 8 members to one with 15 send everything to $`e`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8 is smaller than 15"
+        },
+        {
+          "id": "B",
+          "text": "15 isn't a prime"
+        },
+        {
+          "id": "C",
+          "text": "The size of the image divides 8 and 15"
+        },
+        {
+          "id": "D",
+          "text": "The second group isn't commutative"
+        }
+      ],
+      "answer": "C",
+      "category": "AB30: One theorem ties it together",
+      "explanation": "Only 1 divides both."
+    },
+    {
+      "id": "ab30-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find out what $`G/N`$ is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look for a map with the kernel $`N`$, and see what it reaches"
+        },
+        {
+          "id": "B",
+          "text": "Look for a subgroup of $`G`$ with the same size as $`N`$"
+        },
+        {
+          "id": "C",
+          "text": "Take the members of $`G`$ that aren't in $`N`$"
+        },
+        {
+          "id": "D",
+          "text": "Divide the order of each member by the size of $`N`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB30: One theorem ties it together",
+      "explanation": "For example, the sign has the kernel $`A_n`$."
+    },
+    {
+      "id": "ab31-q1",
+      "type": "multiple-choice",
+      "prompt": "How many homomorphisms go from $`Z_m`$ to $`Z_n`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`m \\cdot n`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\operatorname{lcm}(m, n)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\gcd(m, n)`$"
+        },
+        {
+          "id": "D",
+          "text": "Always 1"
+        }
+      ],
+      "answer": "C",
+      "category": "AB31: From clock to clock",
+      "explanation": "1 has to go to a number that becomes 0 after $`m`$ steps."
+    },
+    {
+      "id": "ab31-q2",
+      "type": "multiple-choice",
+      "prompt": "What's an automorphism of a group?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A map that sends everything to $`e`$"
+        },
+        {
+          "id": "B",
+          "text": "A member that undoes itself"
+        },
+        {
+          "id": "C",
+          "text": "A map to a smaller group"
+        },
+        {
+          "id": "D",
+          "text": "An isomorphism from the group to itself"
+        }
+      ],
+      "answer": "D",
+      "category": "AB31: From clock to clock",
+      "explanation": "You rename the members, and the table is still right."
+    },
+    {
+      "id": "ab31-q3",
+      "type": "multiple-choice",
+      "prompt": "Which group do the automorphisms of the clock $`Z_n`$ make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Z_n`$ again"
+        },
+        {
+          "id": "B",
+          "text": "$`S_n`$, all permutations"
+        },
+        {
+          "id": "C",
+          "text": "$`D_n`$, the moves of a polygon"
+        },
+        {
+          "id": "D",
+          "text": "$`U_n`$, the clock that multiplies"
+        }
+      ],
+      "answer": "D",
+      "category": "AB31: From clock to clock",
+      "explanation": "If you do $`5x`$ and then $`7x`$, you've done $`35x`$."
+    },
+    {
+      "id": "ab31-q4",
+      "type": "multiple-choice",
+      "prompt": "Which automorphisms does a group get from its own members?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`xax^{-1}`$ for a fixed $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "$`xa`$ for a fixed $`x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`a^2`$ for every $`a`$"
+        },
+        {
+          "id": "D",
+          "text": "$`a^{-1}`$ for every $`a`$"
+        }
+      ],
+      "answer": "A",
+      "category": "AB31: From clock to clock",
+      "explanation": "$`xa`$ doesn't even send $`e`$ to $`e`$."
     }
   ]
 }

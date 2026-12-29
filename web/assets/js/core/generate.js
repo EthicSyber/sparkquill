@@ -19740,6 +19740,510 @@ function grpSame(rng) {
   };
 }
 
+const wholeClass = '\\mathbb{Z}';
+const dividing = (n) => firstN(n).filter((k) => n % k === 0);
+const onClock = (n) => namedGroup('Z', n);
+const madeBy = (...ks) => `\\langle ${ks.join(', ')} \\rangle`;
+const asSet = (ks) => f(`\\{${ks.join(', ')}\\}`);
+
+/** Sizes of groups with many divisors. */
+const RICH = [12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48, 50, 54, 56, 60, 66, 70, 72, 75, 80, 84, 90, 96, 100];
+
+/** The rest of a power. */
+const restOfPower = (a, k, n) => firstN(k).reduce((r) => (r * a) % n, 1 % n);
+
+function insMade(rng) {
+  const n = rng.pick(RICH);
+  const k = rng.int(2, n - 1);
+  const g = gcd(k, n);
+  const wrong = [quotient(n, k), k, g, n - k, n / g + 1];
+  const why = `${f(`\\gcd(${k}, ${n}) = ${g}`)}, and ${f(`${over(n, g)} = ${n / g}`)}.`;
+  return restIs(`How many members does ${f(madeBy(k))} have in ${onClock(n)}?`, n / g, wrong, why);
+}
+
+function insTwo(rng) {
+  const n = rng.pick(RICH);
+  const [a, b] = [rng.int(2, n - 1), rng.int(2, n - 1)];
+  const g = gcd(gcd(a, b), n);
+  const ask = `How many members does ${f(madeBy(a, b))} have in ${onClock(n)}?`;
+  const why = `${f(`\\gcd(${a}, ${b}, ${n}) = ${g}`)}, and ${f(`${over(n, g)} = ${n / g}`)}.`;
+  return restIs(ask, n / g, [n / gcd(a, n), n / gcd(b, n), 2, g, n / g + 2], why);
+}
+
+function insMany(rng) {
+  const n = rng.int(8, 100);
+  const ds = dividing(n);
+  const wrong = [ds.length - 1, ds.length - 2, primesOf(n).length, n, ds.length + 1];
+  return restIs(`How many subgroups does ${onClock(n)} have?`, ds.length, wrong, `One for each divisor: ${ds.join(', ')}.`);
+}
+
+function insMaker(rng) {
+  const n = rng.pick(RICH);
+  const d = rng.pick(dividing(n).slice(1, -1));
+  const ask = `Which number from 1 to ${n - 1} is the smallest one that makes the subgroup of ${onClock(n)} with ${d} members?`;
+  return restIs(ask, n / d, [d, n - d, n / d + 1, 2 * (n / d), 1], f(`${over(n, d)} = ${n / d}`));
+}
+
+function insShare(rng) {
+  const n = rng.pick([24, 36, 48, 60, 72, 84, 90, 96]);
+  let a, b, right;
+  do {
+    [a, b] = [rng.pick(dividing(n).slice(1, -1)), rng.pick(dividing(n).slice(1, -1))];
+    right = lcm(a, b);
+  } while (!(a < b && b % a && right < n));
+  const ask = `Which number is the smallest one above 0 that ${f(madeBy(a))} and ${f(madeBy(b))} share in ${onClock(n)}?`;
+  return restIs(ask, right, [gcd(a, b), a + b, a * b, b, 2 * right], `It's the least common multiple of ${a} and ${b}.`);
+}
+
+function insMissing(rng) {
+  const [k, m] = [rng.int(2, 9), rng.int(4, 6)];
+  const n = k * m;
+  const gone = k * rng.int(1, m - 1);
+  const rest = upTo(m, (i) => i * k).filter((j) => j !== gone);
+  const ask = `Which number is missing in ${asSet(rest)}, so that it's a subgroup of ${onClock(n)}?`;
+  const why = `It's made by ${k}, so all multiples of ${k} have to be there.`;
+  return restIs(ask, gone, [gone + 1, gone - 1, n, gone + k, n - 1], why);
+}
+
+function insWhich(rng) {
+  const [k, m] = [rng.int(2, 6), rng.int(4, 6)];
+  const whole = upTo(m, (i) => i * k);
+  const next = (list) => list.map((j) => j + 1);
+  return {
+    prompt: `Which of these sets is a subgroup of ${onClock(k * m)}?`,
+    right: asSet(whole),
+    wrong: [next(whole), whole.slice(0, -1), [...whole.slice(0, 2), ...next(whole.slice(2))]].map(asSet),
+    why: `The multiples of ${k} stay multiples of ${k}. In the other sets, 0 is missing, or some sum leads out.`,
+  };
+}
+
+function insPolygon(rng) {
+  const p = rng.pick([3, 5, 7, 11, 13, 17, 19, 23, 29, 31]);
+  const ask = `${p} is a prime. How many subgroups does ${namedGroup('D', p)} have, if you count the smallest and the largest one, too?`;
+  const why = `The smallest one, ${p} with a flip, the turns, and everything.`;
+  return restIs(ask, p + 3, [p + 2, 2 * p, p, 4, p + 1], why);
+}
+
+function insCosets(rng) {
+  const n = rng.pick(RICH);
+  const k = rng.int(2, n - 1);
+  const g = gcd(k, n);
+  const why = `It has ${f(`${over(n, g)} = ${n / g}`)} member${plural(n / g)}, and ${f(`${over(n, n / g)} = ${g}`)}.`;
+  return restIs(`How many cosets does ${f(madeBy(k))} have in ${onClock(n)}?`, g, [n / g, k, quotient(n, k), g + 1, n], why);
+}
+
+function insSmallest(rng) {
+  const [k, m] = [rng.int(4, 12), rng.int(3, 8)];
+  const n = k * m;
+  const a = rng.int(k, n - 1);
+  const [times, right] = [quotient(a, k), a % k];
+  const ask = `What's the smallest number in the coset of ${f(madeBy(k))} in ${onClock(n)} that ${a} is in?`;
+  const why = `Take away ${k} until you can't any more: ${f(`${a} = ${times} ${DOT} ${k} + ${right}`)}.`;
+  return restIs(ask, right, [times, k, k - right, n - a, right + 1], why);
+}
+
+function insSame(rng) {
+  const [m, a] = [rng.int(5, 19), rng.int(1, 60)];
+  const right = a + m * rng.int(2, 6);
+  return {
+    prompt: `Which number is in the same coset of ${f(m + wholeClass)} as ${a}?`,
+    right: f(right),
+    wrong: rng
+      .shuffled([right + 1, right - 1, right + 2, right - 2])
+      .slice(0, 3)
+      .map(f),
+    why: f(`${right} - ${a} = ${right - a} = ${(right - a) / m} ${DOT} ${m}`),
+  };
+}
+
+function insIndex(rng) {
+  const [h, i] = [rng.int(2, 20), rng.int(2, 12)];
+  const ask = `A group has ${h * i} members, and a subgroup has ${h}. How many cosets does the subgroup have?`;
+  return restIs(ask, i, [h, h * i - h, i + 1, i - 1, h * i], f(`${over(h * i, h)} = ${i}`));
+}
+
+function insWhole(rng) {
+  const [h, i] = [rng.int(3, 20), rng.int(3, 12)];
+  const ask = `A subgroup with ${h} members has ${i} cosets. How many members does the group have?`;
+  return restIs(ask, h * i, [h + i, h * i + h, h * i - h, h * (i - 1) + 1, i * i], f(`${i} ${DOT} ${h} = ${h * i}`));
+}
+
+function insSizes(rng) {
+  const n = rng.int(10, 100);
+  const ds = dividing(n);
+  const ask = `How many sizes does Lagrange's theorem allow for the subgroups of a group with ${n} members?`;
+  const wrong = [ds.length - 1, ds.length - 2, ds.length + 1, n, primesOf(n).length];
+  return restIs(ask, ds.length, wrong, `The divisors: ${ds.join(', ')}.`);
+}
+
+function insFits(rng) {
+  const n = rng.pick(RICH);
+  const ds = dividing(n);
+  const no = rng.pick(range(3, quotient(n, 2)).filter((k) => n % k));
+  return {
+    prompt: `Which size is impossible for a subgroup of a group with ${n} members?`,
+    right: f(no),
+    wrong: rng.shuffled(ds).slice(0, 3).map(f),
+    why: `${no} doesn't divide ${n}.`,
+  };
+}
+
+/** Two numbers where none divides the other. */
+function twoApart(rng, most) {
+  let a, b;
+  do [a, b] = [rng.int(4, most), rng.int(4, most)];
+  while (a % b === 0 || b % a === 0);
+  return [a, b];
+}
+
+function insMeet(rng) {
+  const [a, b] = twoApart(rng, 40);
+  const g = gcd(a, b);
+  const ask = `Two subgroups of the same group have ${a} and ${b} members. How many members can they share at most?`;
+  const why = `The size of what they share divides both: ${f(`\\gcd(${a}, ${b}) = ${g}`)}.`;
+  return restIs(ask, g, [Math.min(a, b), a + b, abs(a - b), lcm(a, b), g + 1], why);
+}
+
+function insBoth(rng) {
+  const [a, b] = twoApart(rng, 30);
+  const right = lcm(a, b);
+  const ask = `A group has a subgroup with ${a} members and one with ${b}. Lagrange's theorem says that the group has at least how many members?`;
+  const why = `${a} and ${b} both divide the size of the group. ${right} is the smallest number for that.`;
+  return restIs(ask, right, [a + b, Math.max(a, b), a + b - 1, a * b, 2 * right], why);
+}
+
+function insNext(rng) {
+  const n = rng.pick([15, 21, 25, 27, 33, 35, 39, 45, 49, 55, 63, 65, 75, 77, 81, 85, 91, 95, 99, 105, 28, 36, 50, 64]);
+  const ds = dividing(n);
+  const right = ds.at(-2);
+  const ask = `A group has ${n} members. How many members can a subgroup have at most, if it isn't the whole group?`;
+  const why = `It's the largest divisor of ${n} below ${n}.`;
+  return restIs(ask, right, [n - 1, quotient(n, 2), ds.at(-3), ds[1], right + 1], why);
+}
+
+function insExponent(rng) {
+  const [n, k] = [rng.int(6, 40), rng.int(50, 400)];
+  const right = k % n;
+  const ask = `${f('a')} is a member of a group with ${n} members. Which exponent from 0 to ${n - 1} surely has the same effect as ${f(`a^{${k}}`)}?`;
+  const why = `${f(`${k} = ${n} ${DOT} ${quotient(k, n)} + ${right}`)}, and ${f(`a^{${n}} = e`)}.`;
+  return restIs(ask, right, [quotient(k, n), (k + 1) % n, (k - 1) % n, n - right, k % (n - 1)], why);
+}
+
+function insFermat(rng) {
+  const p = rng.pick([7, 11, 13, 17, 19, 23, 29, 31]);
+  const [a, k] = [rng.int(2, Math.min(p - 1, 12)), rng.int(2, 9) * (p - 1) + rng.int(0, 3)];
+  const left = k % (p - 1);
+  const right = restOfPower(a, k, p);
+  const ask = `What's the rest of ${f(`${a}^{${k}}`)}, divided by the prime ${p}?`;
+  const why = `${f(`${a}^{${p - 1}}`)} leaves 1, and ${f(`${k} = ${p - 1} ${DOT} ${quotient(k, p - 1)} + ${left}`)}. So look at ${f(`${a}^${left} = ${a ** left}`)}.`;
+  return restIs(ask, right, [restOfPower(a, k % p, p), a, 0, (right + 1) % p, p - right], why);
+}
+
+function insEuler(rng) {
+  const n = rng.pick([9, 10, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 26, 28, 30]);
+  const a = rng.pick(
+    coprimeTo(n)
+      .slice(1)
+      .filter((k) => k < 14),
+  );
+  const size = coprimeTo(n).length;
+  const k = rng.int(2, 9) * size + rng.int(1, 2);
+  const left = k % size;
+  const right = restOfPower(a, k, n);
+  const ask = `What's the rest of ${f(`${a}^{${k}}`)}, divided by ${n}? Use that ${f(`${PHI}(${n}) = ${size}`)}.`;
+  const why = `${f(`${a}^{${size}}`)} leaves 1, and ${f(`${k} = ${size} ${DOT} ${quotient(k, size)} + ${left}`)}. So look at ${f(`${a}^${left} = ${a ** left}`)}.`;
+  return restIs(ask, right, [1, restOfPower(a, left + 1, n), 0, (right + 1) % n, n - right], why);
+}
+
+function insOnly(rng) {
+  const p = rng.pick([2, 3, 5, 7, 11, 13]);
+  let i, j;
+  do [i, j] = [rng.int(2, 12), rng.int(2, 12)];
+  while (gcd(i, j) !== 1);
+  const ask = `${f(`a^{${p * i}} = e`)} and ${f(`a^{${p * j}} = e`)}, but ${f('a')} isn't ${f('e')}. What's the order of ${f('a')}?`;
+  const why = `It divides ${p * i} and ${p * j}, so it's 1 or ${p}.`;
+  return restIs(ask, p, [p * i, p * j, p * i * j, 1, i * j], why);
+}
+
+const PRIMES_UP = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101];
+
+function insPrime(rng) {
+  const p = rng.pick(PRIMES_UP);
+  const ask = `A group has ${p} members. How many of them make the whole group on their own?`;
+  const why = `${p} is a prime, so every order is 1 or ${p}. Only ${f('e')} has the order 1.`;
+  return restIs(ask, p - 1, [p, 1, 2, (p - 1) / 2, p - 2], why);
+}
+
+function insSylow(rng) {
+  const [p, k] = rng.pick([
+    [2, 2],
+    [2, 3],
+    [2, 4],
+    [2, 5],
+    [3, 2],
+    [3, 3],
+    [5, 2],
+  ]);
+  const m = rng.pick(range(3, 15).filter((j) => j % p));
+  const right = p ** k;
+  const n = right * m;
+  const ask = `A group has ${n} members. What's the largest power of ${p} for which there's surely a subgroup with that many members?`;
+  const why = `${f(`${n} = ${p}^${k} ${DOT} ${m}`)}, and ${m} isn't a multiple of ${p}.`;
+  return restIs(ask, right, [p, right * p, right / p, m, n], why);
+}
+
+/** Sizes for which only the prime orders are certain: for each other divisor, some group doesn't have it. */
+const ONLY_PRIMES = [12, 18, 20, 24, 36, 42, 48, 50, 54, 56, 60, 72, 75, 80, 96, 100];
+
+function insSure(rng) {
+  const isPrime = (d) => primesOf(d).length === 1 && primesOf(d)[0][1] === 1;
+  const n = rng.pick(ONLY_PRIMES);
+  const ds = dividing(n).slice(1);
+  const right = f(rng.pick(ds.filter(isPrime)));
+  const others = ds.filter((d) => !isPrime(d));
+  return {
+    prompt: `You only know that a group has ${n} members. Which order does one of its members surely have?`,
+    right,
+    wrong: rng.shuffled(others).slice(0, 3).map(f),
+    why: "Cauchy's theorem promises it for every prime that divides the size. For the other numbers here, there are groups without such a member.",
+  };
+}
+
+/** The permutation of n things that is one loop. */
+function loopPerm(c, n) {
+  const p = firstN(n);
+  c.forEach((a, i) => (p[a - 1] = c[(i + 1) % c.length]));
+  return p;
+}
+
+function insCarry(rng) {
+  const mixed = (most) => rng.shuffled(firstN(5)).slice(0, rng.int(2, most));
+  const a = loopPerm(mixed(3), 5);
+  let x, right;
+  do {
+    x = loopPerm(mixed(4), 5);
+    right = thenOf(thenOf(x, a), turnedBack(x));
+  } while (asList(right) === asList(a));
+  const c = loopsOf(a)[0];
+  const ask = `${f('x')} is ${saidLoops(x)}, and ${f('a')} is ${saidLoops(a)}. What's ${f('xax^{-1}')}? Write a loop.`;
+  const wrong = [a, thenOf(thenOf(turnedBack(x), a), x), turnedBack(right), thenOf(x, a)];
+  const why = `Replace each number in ${inLoop(c)} by the one that ${f('x')} sends it to: ${inLoop(c.map((k) => x[k - 1]))}.`;
+  return loopsIs(ask, right, wrong, why);
+}
+
+function insTwins(rng) {
+  const n = rng.int(4, 9);
+  const k = rng.int(2, Math.min(n, 5));
+  const right = factorial(n) / (k * factorial(n - k));
+  const ask = `How many conjugates does ${inLoop(firstN(k))} have in ${f(`S_${n}`)}, itself included?`;
+  const wrong = [k > 2 ? choose(n, k) : 2 * right, right * k, factorial(k), right + 1, factorial(n)];
+  const why = `All loops of length ${k}: pick ${k} numbers in order, and divide by ${k}, because the loop can start anywhere.`;
+  return restIs(ask, right, wrong, why);
+}
+
+const SPLIT_COUNTS = [1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42];
+
+function insKinds(rng) {
+  const n = rng.int(3, 10);
+  const right = SPLIT_COUNTS[n];
+  const why = `As many as there are ways to split ${n} into a sum, because only the lengths of the loops count.`;
+  const wrong = [n, SPLIT_COUNTS[n - 1], right + 1, 2 * n, factorial(n)];
+  return restIs(`How many conjugacy classes does ${namedGroup('S', n)} have?`, right, wrong, why);
+}
+
+function insFlips(rng) {
+  const n = rng.int(3, 40);
+  const even = n % 2 === 0;
+  const right = even ? n / 2 + 3 : (n + 3) / 2;
+  const why = even
+    ? `${f('e')}, the half turn, ${n / 2 - 1} pair${plural(n / 2 - 1)} of turns, and two kinds of flips.`
+    : `${f('e')}, ${(n - 1) / 2} pair${plural((n - 1) / 2)} of turns, and all the flips together.`;
+  const wrong = [n, 2 * n, right + 1, right - 1, n + 3];
+  return restIs(`How many conjugacy classes does ${namedGroup('D', n)} have?`, right, wrong, why);
+}
+
+/** Members that commute with one, and its conjugates, in mixes of four or five things and their even halves. */
+const COMMUTING = [
+  [4, 6],
+  [8, 3],
+  [3, 8],
+  [4, 3],
+  [3, 4],
+  [12, 10],
+  [8, 15],
+  [6, 20],
+  [4, 30],
+  [5, 24],
+  [4, 15],
+  [5, 12],
+  [3, 20],
+];
+
+function insClass(rng) {
+  const n = rng.int(3, 15);
+  const [c, k] = rng.pick([rng.pick(COMMUTING), rng.int(0, 1) ? [n, 2] : n % 2 ? [2, n] : [4, n / 2]]);
+  const ask = `A group has ${c * k} members, and ${c} of them commute with ${f('a')}. How many conjugates does ${f('a')} have, itself included?`;
+  return restIs(ask, k, [c, c * k - c, k + 1, k - 1, c * k], f(`${over(c * k, c)} = ${k}`));
+}
+
+function insCenter(rng) {
+  const n = rng.int(3, 60);
+  const right = n % 2 ? 1 : 2;
+  const why = n % 2 ? `With ${n} corners, there's no half turn. So only ${f('e')} commutes with everything.` : `${f('e')} and the half turn.`;
+  const ask = `How many members does the center of ${namedGroup('D', n)} have?`;
+  return restIs(ask, right, [3 - right, n, 2 * n, 0, 4], why);
+}
+
+function insAlike(rng) {
+  const lengths = (q) =>
+    loopsOf(q)
+      .map((c) => c.length)
+      .sort((a, b) => a - b)
+      .join();
+  const p = aMix(rng, 5);
+  let found = '';
+  const others = new Map();
+  while (!found || others.size < 3) {
+    const q = aMix(rng, 5);
+    const kind = lengths(q);
+    if (kind === lengths(p)) {
+      if (asList(q) !== asList(p) && !found) found = saidLoops(q);
+    } else if (!others.has(kind) && others.size < 3) others.set(kind, saidLoops(q));
+  }
+  return {
+    prompt: `Which of these permutations is a conjugate of ${saidLoops(p)} in ${f('S_5')}?`,
+    right: found,
+    wrong: [...others.values()],
+    why: 'In the group of all permutations, conjugates are the ones whose loops have the same lengths.',
+  };
+}
+
+function insQuotient(rng) {
+  const n = rng.pick(RICH);
+  const k = rng.pick(dividing(n).slice(1, -1));
+  const ask = `How many members does the quotient group ${f(`${sideBySide([n])} / ${madeBy(k)}`)} have?`;
+  const why = `${f(madeBy(k))} has ${f(`${over(n, k)} = ${n / k}`)} members, and ${f(`${over(n, n / k)} = ${k}`)}.`;
+  return restIs(ask, k, [n / k, n - k, k + 1, n, k - 1], why);
+}
+
+function insAdd(rng) {
+  const n = rng.int(5, 30);
+  const [a, b] = [rng.int(2, n - 1), rng.int(2, n - 1)];
+  const z = `${n}${wholeClass}`;
+  const right = (a + b) % n;
+  const down = a + b < n ? '' : `, and ${f(`${a + b} - ${n} = ${a + b - n}`)}`;
+  const ask = `What's ${f(`(${a} + ${z}) + (${b} + ${z})`)}? Give the number from 0 to ${n - 1} in this coset.`;
+  const wrong = [a + b, (a * b) % n, (a + b + 1) % n, abs(a - b), n - right];
+  return restIs(ask, right, wrong, `${f(`${a} + ${b} = ${a + b}`)}${down}.`);
+}
+
+function insDown(rng) {
+  const [k, m] = [rng.int(4, 15), rng.int(2, 6)];
+  const a = rng.int(2, k - 1);
+  const [right, h] = [orderOn(a, k), madeBy(k)];
+  const ask = `What's the order of ${f(`${a} + ${h}`)} in ${f(`${sideBySide([k * m])} / ${h}`)}?`;
+  const why = `The quotient is a clock with ${k} numbers. ${f(`${right} ${DOT} ${a} = ${right * a}`)} is the first multiple of ${k}.`;
+  return restIs(ask, right, [orderOn(a, k * m), a, m, right + 1, k * m], why);
+}
+
+function insFold(rng) {
+  const [k, m] = [rng.int(3, 12), rng.int(2, 5)];
+  const n = k * m;
+  const ask = `In ${namedGroup('D', n)}, the turn ${f(`t^{${k}}`)} makes a normal subgroup. How many members does its quotient group have?`;
+  const why = `The subgroup has ${f(`${over(n, k)} = ${m}`)} members, and ${f(`${over(2 * n, m)} = ${2 * k}`)}.`;
+  return restIs(ask, 2 * k, [m, k, 2 * n, 2 * m, 2 * k + 1], why);
+}
+
+function insGrow(rng) {
+  const [k, m] = [nonzero(rng, -12, 12), rng.int(3, 15)];
+  const ask = `A homomorphism from the whole numbers to the whole numbers sends 1 to ${f(k)}. Where does it send ${m}?`;
+  const why = `${m} is made of ${m} ones, so it's ${f(`${m} ${DOT} ${k > 0 ? k : `(${k})`} = ${k * m}`)}.`;
+  return numIs(ask, k * m, [k + m, m, -k * m, k * m + k, k * m + 1], why);
+}
+
+function insPowers(rng) {
+  const n = rng.pick([7, 9, 11, 13, 14, 15, 17, 19, 20]);
+  const a = rng.pick(
+    coprimeTo(n)
+      .slice(1)
+      .filter((k) => k < 10),
+  );
+  const m = rng.int(2, 5);
+  const right = a ** m % n;
+  const ask = `A homomorphism from the whole numbers to ${namedGroup('U', n)} sends 1 to ${a}. Where does it send ${m}?`;
+  const why = `Adding becomes multiplying, so it's ${f(`${a}^${m} = ${a ** m}`)}. Divided by ${n}, that leaves ${right}.`;
+  return restIs(ask, right, [(a * m) % n, (a + m) % n, a, (right + 1) % n, 1], why);
+}
+
+function insKernel(rng) {
+  const n = rng.int(8, 40);
+  const k = rng.int(2, n - 1);
+  const g = gcd(k, n);
+  const why = `${f(`${k}x`)} is 0 for ${f(`\\gcd(${k}, ${n}) = ${g}`)} number${plural(g)} of the clock.`;
+  const ask = `How many members does the kernel of ${f(`${k}x`)} on ${onClock(n)} have?`;
+  return restIs(ask, g, [n / g, k, g + 1, 0, n], why);
+}
+
+function insImage(rng) {
+  const n = rng.int(8, 40);
+  const k = rng.int(2, n - 1);
+  const g = gcd(k, n);
+  const why = `The kernel has ${g} member${plural(g)}, and ${f(`${over(n, g)} = ${n / g}`)}.`;
+  const ask = `How many members does the image of ${f(`${k}x`)} on ${onClock(n)} have?`;
+  return restIs(ask, n / g, [g, k, n / g + 1, n - g, quotient(n, k)], why);
+}
+
+function insSolve(rng) {
+  const [g, m] = [rng.int(2, 6), rng.int(3, 8)];
+  const n = g * m;
+  const k = g * rng.pick(coprimeTo(m));
+  const b = rng.int(1, n - 1);
+  const right = b % g === 0 ? g : 0;
+  const shared = f(`\\gcd(${k}, ${n}) = ${g}`);
+  const ask = `How many solutions does ${f(`${k}x = ${b}`)} have on the clock with ${n} numbers?`;
+  const why = right
+    ? `${b} is a multiple of ${shared}, so there are as many solutions as the kernel has members.`
+    : `${f(`${k}x`)} only reaches multiples of ${shared}, and ${b} isn't one.`;
+  return restIs(ask, right, [g - right, 1, n, m === g ? m + 1 : m, g + 1], why);
+}
+
+function insSplit(rng) {
+  const [k, i] = [rng.int(2, 15), rng.int(2, 12)];
+  const [known, asked, a, b] = rng.pick([
+    [`reaches ${i} members`, 'its kernel', i, k],
+    [`has a kernel with ${k} members`, 'its image', k, i],
+  ]);
+  const ask = `A homomorphism from a group with ${k * i} members ${known}. How many members does ${asked} have?`;
+  return restIs(ask, b, [a, k * i - a, b + 1, b - 1, k * i], f(`${k * i} = ${a} ${DOT} ${b}`));
+}
+
+function insMaps(rng) {
+  const [m, n] = [rng.int(4, 60), rng.int(4, 60)];
+  const g = gcd(m, n);
+  const ask = `How many homomorphisms go from ${onClock(m)} to ${onClock(n)}?`;
+  return restIs(ask, g, [m, n, lcm(m, n), g + 1, g - 1, 0], f(`\\gcd(${m}, ${n}) = ${g}`));
+}
+
+function insMirror(rng) {
+  const n = rng.int(5, 40);
+  const right = coprimeTo(n).length;
+  const why = `1 has to go to a number that reaches everything, and there are ${f(`${PHI}(${n}) = ${right}`)} of them.`;
+  const wrong = [n, n - 1, quotient(n, 2), right + 2, right - 1];
+  return restIs(`How many automorphisms does ${onClock(n)} have?`, right, wrong, why);
+}
+
+function insRule(rng) {
+  const [k, c] = [rng.int(2, 12), rng.int(1, 12)];
+  const wrong = [`${k}x + ${c}`, `x^${rng.int(2, 5)}`, `${rng.int(2, 9)}^x`, `x - ${c}`, `${k}x^2`];
+  const plus = f('+');
+  return {
+    prompt: `Which map from the whole numbers with ${plus} to the numbers with ${plus} is a homomorphism?`,
+    right: f(`${rng.int(0, 1) ? '-' : ''}${k}x`),
+    wrong: rng.shuffled(wrong).slice(0, 3).map(f),
+    why: `${f(`${k}(a + b) = ${k}a + ${k}b`)}, and with a minus in front, it's the same. The others break the rule.`,
+  };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -21503,6 +22007,51 @@ export const KINDS = Object.freeze({
   'grp-twos': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'advanced', grpTwos),
   'grp-kinds': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'advanced', grpKinds),
   'grp-same': kind('symmetry-and-groups', 'Cyclic groups and pairs', 'advanced', grpSame, false),
+  'ins-made': kind('inside-a-group', 'Groups inside groups', 'entry', insMade),
+  'ins-two': kind('inside-a-group', 'Groups inside groups', 'intermediate', insTwo),
+  'ins-many': kind('inside-a-group', 'Groups inside groups', 'entry', insMany),
+  'ins-maker': kind('inside-a-group', 'Groups inside groups', 'intermediate', insMaker),
+  'ins-share': kind('inside-a-group', 'Groups inside groups', 'intermediate', insShare),
+  'ins-missing': kind('inside-a-group', 'Groups inside groups', 'entry', insMissing),
+  'ins-which': kind('inside-a-group', 'Groups inside groups', 'entry', insWhich, false),
+  'ins-polygon': kind('inside-a-group', 'Groups inside groups', 'advanced', insPolygon),
+  'ins-cosets': kind('inside-a-group', 'Cosets and sizes', 'intermediate', insCosets),
+  'ins-smallest': kind('inside-a-group', 'Cosets and sizes', 'entry', insSmallest),
+  'ins-same': kind('inside-a-group', 'Cosets and sizes', 'entry', insSame, false),
+  'ins-index': kind('inside-a-group', 'Cosets and sizes', 'entry', insIndex),
+  'ins-whole': kind('inside-a-group', 'Cosets and sizes', 'entry', insWhole),
+  'ins-sizes': kind('inside-a-group', 'Cosets and sizes', 'intermediate', insSizes),
+  'ins-fits': kind('inside-a-group', 'Cosets and sizes', 'entry', insFits, false),
+  'ins-meet': kind('inside-a-group', 'Cosets and sizes', 'intermediate', insMeet),
+  'ins-both': kind('inside-a-group', 'Cosets and sizes', 'intermediate', insBoth),
+  'ins-next': kind('inside-a-group', 'Cosets and sizes', 'intermediate', insNext),
+  'ins-exponent': kind('inside-a-group', 'Orders', 'intermediate', insExponent),
+  'ins-fermat': kind('inside-a-group', 'Orders', 'intermediate', insFermat),
+  'ins-euler': kind('inside-a-group', 'Orders', 'advanced', insEuler),
+  'ins-only': kind('inside-a-group', 'Orders', 'intermediate', insOnly),
+  'ins-prime': kind('inside-a-group', 'Orders', 'intermediate', insPrime),
+  'ins-sylow': kind('inside-a-group', 'Orders', 'advanced', insSylow),
+  'ins-sure': kind('inside-a-group', 'Orders', 'intermediate', insSure, false),
+  'ins-carry': kind('inside-a-group', 'Conjugates', 'intermediate', insCarry),
+  'ins-twins': kind('inside-a-group', 'Conjugates', 'advanced', insTwins),
+  'ins-kinds': kind('inside-a-group', 'Conjugates', 'advanced', insKinds),
+  'ins-flips': kind('inside-a-group', 'Conjugates', 'advanced', insFlips),
+  'ins-class': kind('inside-a-group', 'Conjugates', 'intermediate', insClass),
+  'ins-center': kind('inside-a-group', 'Conjugates', 'intermediate', insCenter),
+  'ins-alike': kind('inside-a-group', 'Conjugates', 'intermediate', insAlike, false),
+  'ins-quotient': kind('inside-a-group', 'Normal subgroups and quotients', 'intermediate', insQuotient),
+  'ins-add': kind('inside-a-group', 'Normal subgroups and quotients', 'entry', insAdd),
+  'ins-down': kind('inside-a-group', 'Normal subgroups and quotients', 'advanced', insDown),
+  'ins-fold': kind('inside-a-group', 'Normal subgroups and quotients', 'advanced', insFold),
+  'ins-grow': kind('inside-a-group', 'Maps between groups', 'entry', insGrow),
+  'ins-powers': kind('inside-a-group', 'Maps between groups', 'intermediate', insPowers),
+  'ins-kernel': kind('inside-a-group', 'Maps between groups', 'intermediate', insKernel),
+  'ins-image': kind('inside-a-group', 'Maps between groups', 'intermediate', insImage),
+  'ins-solve': kind('inside-a-group', 'Maps between groups', 'advanced', insSolve),
+  'ins-split': kind('inside-a-group', 'Maps between groups', 'intermediate', insSplit),
+  'ins-maps': kind('inside-a-group', 'Maps between groups', 'intermediate', insMaps),
+  'ins-mirror': kind('inside-a-group', 'Maps between groups', 'advanced', insMirror),
+  'ins-rule': kind('inside-a-group', 'Maps between groups', 'entry', insRule, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

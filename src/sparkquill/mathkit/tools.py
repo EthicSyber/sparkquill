@@ -33,6 +33,7 @@ from . import fields as fi
 from . import flows as fl
 from . import guesses as gu
 from . import hypotheses as hy
+from . import insides as gi
 from . import integrals as it
 from . import limits as li
 from . import locks as lk
@@ -2972,6 +2973,122 @@ def t_isgroup(rule, x, y, members):
     return Answer(*gr.isgroup(names, work))
 
 
+GROUP_NAME = re.compile(r"([ZUDSAQ])_(\d{1,4})")
+
+
+def _group_parts(t) -> list[gi.Group]:
+    if t[0] == "mul":
+        return [g for x in t[1:] for g in _group_parts(x)]
+    if t[0] == "pow":
+        k = _int(value_of(t[2]))
+        if not 1 <= k <= 6:
+            raise MathLimitError("From 1 to 6 groups of the same kind can stand side by side here.")
+        return _group_parts(t[1]) * k
+    m = GROUP_NAME.fullmatch(t[1]) if t[0] == "sym" else None
+    if not m:
+        raise MathSyntaxError("This needs a group, such as Z_12 or D_4.", hint="There are Z_n, U_n, D_n, S_n, A_n and Q_8, and Z_2*Z_4 puts two side by side.")
+    return [gi.named(m[1], int(m[2]))]
+
+
+def _group(t) -> gi.Group:
+    return gi.side_by_side(_group_parts(t))
+
+
+def _in_group(g: gi.Group, t, letter=None, member: int = 0) -> int:
+    """The number of a member that somebody typed, such as t^2f in D_4 or [2, 3, 1] in S_3."""
+    if t == letter:
+        return member
+    if g.kind == "A":   # A product such as (1, 2)(3, 4) is made of odd ones, so it's worked out in S_n.
+        whole = gi.named("S", g.n)
+        p = whole.things[_in_group(whole, t, letter, whole.things.index(g.things[member]))]
+        if p not in g.things:
+            raise MathDomainError(f"This permutation is odd, so it isn't a member of {g.title}.")
+        return g.things.index(p)
+    if g.kind in ("Z", "U"):
+        k = _int(value_of(t)) % g.n
+        if k not in g.things:
+            raise MathDomainError(f"{k} isn't a member of {g.title}, because it shares a factor with {g.n}.")
+        return g.things.index(k)
+    if t[0] == "mul":
+        out = 0
+        for x in t[1:]:
+            out = g.t[out][_in_group(g, x, letter, member)]
+        return out
+    if t[0] == "pow":
+        a, k = _in_group(g, t[1], letter, member), _int(value_of(t[2]))
+        out = 0
+        for _ in range(k % gi.order(g, a)):
+            out = g.t[out][a]
+        return out
+    if t in (("num", "1"), ("const", "e")):
+        return 0
+    if g.kind == "*" and t[0] == "group" and t[1] == "(" and len(t) == len(g.parts) + 3:
+        return g.things.index(tuple(_in_group(p, x, letter, member) for p, x in zip(g.parts, t[3:])))
+    if g.kind == "D" and t in (("sym", "t"), ("sym", "f")):
+        return 1 if t[1] == "t" else g.n
+    if g.kind == "Q" and (t == ("const", "i") or t[0] == "sym" and t[1] in ("j", "k")):
+        return g.names.index(t[1])
+    if g.kind == "Q" and t[0] == "neg":
+        return g.t[1][_in_group(g, t[1], letter, member)]
+    if g.kind == "S" and t[0] == "group" and t[1] in ("[", "("):
+        row = _ints(value_of(t))
+        if t[1] == "(":
+            row = gr.mixup([row])[0]
+        elif sorted(row) != list(range(1, len(row) + 1)):
+            raise MathDomainError("A permutation lists every number from 1 up once, such as [2, 3, 1].")
+        row += range(len(row) + 1, g.n + 1)
+        if tuple(row) in g.things:
+            return g.things.index(tuple(row))
+        raise MathDomainError(f"This permutation isn't a member of {g.title}.")
+    raise MathSyntaxError(f"This isn't a member of {g.title}.", hint=f"Its members look like {', '.join(g.names[1:4]) or g.names[0]}." + (" Write loops with commas, such as (1, 2, 3)." if g.kind == "S" else ""))
+
+
+def _some_members(g: gi.Group, t) -> list[int]:
+    items = t[3:] if t[0] == "group" and t[1] == "{" else [t]
+    if not items:
+        raise MathDomainError("The set is empty.")
+    return sorted({_in_group(g, x) for x in items})
+
+
+def _of_group(work: Callable):
+    """A tool for a group, maybe with some of its members."""
+    def tool(t, *more):
+        g = _group(t)
+        return Answer(*work(g, *(_some_members(g, x) for x in more)))
+    return tool
+
+
+def _with_member(work: Callable):
+    """A tool for a group, maybe with one of its members."""
+    def tool(t, *more):
+        g = _group(t)
+        return Answer(*work(g, *(_in_group(g, x) for x in more)))
+    return tool
+
+
+def _with_map(work: Callable):
+    """A tool for a rule that sends every member of a group to a member of another one."""
+    def tool(rule, x, a, b):
+        g, h = _group(a), _group(b)
+        places = [x] if x[0] == "sym" else list(x[3:]) if x[0] == "group" and x[1] == "(" else []
+        parts = [g] if x[0] == "sym" else list(g.parts)
+        if not places or any(p[0] != "sym" for p in places) or len(places) != len(parts):
+            raise MathSyntaxError("This needs a letter for a member, such as x, or (x, y) for two groups side by side.")
+        if all(p.kind in ("Z", "U") for p in parts):
+            to = []
+            for v in (g.things if x[0] == "sym" else [[p.things[i] for p, i in zip(parts, r)] for r in g.things]):
+                now = rule
+                for p, k in zip(places, [v] if x[0] == "sym" else v):
+                    now = _put(now, p, ("num", str(k)))
+                to.append(_in_group(h, now))
+        elif x[0] == "sym" and g.title == h.title:
+            to = [_in_group(h, rule, x, i) for i in range(g.size)]
+        else:
+            raise MathUnsolvedError("A rule can start from numbers on clocks, or go from a group to itself.")
+        return Answer(*work(g, h, to))
+    return tool
+
+
 def t_units(n):
     k = _int(n)
     if not 2 <= k <= 60:
@@ -3509,6 +3626,21 @@ TOOLS = (
     _t(9, "clockorders(n, m, ...)", "How many members of clocks side by side have which order.", "clockorders(4, 6)", _fold(gr.clockorders), 1, 5),
     _t(9, "samegroup([clocks], [clocks])", "Whether two rows of clocks are the same group.", "samegroup([4, 6], [2, 12])", lambda a, b: Answer(*gr.samegroup(_ints(a), _ints(b))), 2),
     _t(9, "abelian(n)", "Every commutative group with n members.", "abelian(72)", _whole(gr.abelian), 1),
+    _t(9, "members(group)", "The members of a group, with their orders and what undoes them.", "members(D_4)", _of_group(gi.members), 1),
+    _t(9, "makes(group, set)", "The smallest subgroup with some members in it.", "makes(Z_12, {8, 6})", _of_group(gi.makes), 2),
+    _t(9, "issubgroup(group, set)", "Whether some members are a group of their own.", "issubgroup(D_4, {e, t^2, f, t^2f})", _of_group(gi.issubgroup), 2),
+    _t(9, "subgroups(group)", "Every subgroup of a group.", "subgroups(S_3)", _of_group(gi.subgroups), 1),
+    _t(9, "cosets(group, subgroup)", "The cosets of a subgroup, from the left and from the right.", "cosets(S_3, {e, (1, 2)})", _of_group(gi.cosets), 2),
+    _t(9, "conjugates(group, member)", "The members that look the same from another place, for one member or for all.", "conjugates(S_4)", _with_member(gi.conjugates), 1, 2),
+    _t(9, "center(group)", "The members that commute with all the others.", "center(D_4)", _of_group(gi.center), 1),
+    _t(9, "commutes(group, member)", "Everything that commutes with a member.", "commutes(D_4, f)", _with_member(gi.commutes), 2),
+    _t(9, "isnormal(group, subgroup)", "Whether a subgroup is normal.", "isnormal(D_4, {e, t^2})", _of_group(gi.isnormal), 2),
+    _t(9, "quotient(group, subgroup)", "The group that the cosets of a normal subgroup make.", "quotient(D_4, {e, t^2})", _of_group(gi.quotient), 2),
+    _t(9, "whichgroup(group, subgroup)", "The usual name of a group or of a subgroup.", "whichgroup(U_15)", _of_group(gi.whichgroup), 1, 2),
+    _t(9, "clockmaps(m, n)", "Every map from the clock with m numbers to the one with n that keeps adding.", "clockmaps(12, 8)", _whole(gi.clockmaps, "list"), 2),
+    _t(9, "keepsrule(rule, x, group, group)", "Whether a map between groups keeps their rule, with its kernel and image.", "keepsrule(2x, x, Z_6, Z_12)", _with_map(gi.keepsrule), 4),
+    _t(9, "kernel(rule, x, group, group)", "Everything that a map between groups sends to the member that does nothing.", "kernel(x^2, x, U_15, U_15)", _with_map(gi.kernel), 4),
+    _t(9, "automorphisms(group)", "Every way to rename the members of a group so that its table stays right.", "automorphisms(Z_8)", _of_group(gi.automorphisms), 1),
     _t(10, "choices(set, k)", "Every choice of k members, where the order doesn't count.", "choices({a, b, c, d}, 2)", t_choices, 2),
     _t(10, "orders(set, k)", "Every order of the members, or of k of them.", "orders({a, b, c})", t_orders, 1, 2),
     _t(10, "multichoose(kinds, k)", "Ways to take k things of some kinds, as often as you like.", "multichoose(4, 6)", _counted(ct.multichoose), 2),
@@ -3640,7 +3772,8 @@ EQUATIONS = ("dsolve", "issolution", "euler", "rests", "heun", "midstep", "runge
 
 
 #: The tools that read a statement, with letters that are true or false or with a letter to try numbers for.
-LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists", "relate", "optable", "isgroup")
+LOGIC_TOOLS = ("truth", "equiv", "negate", "follows", "satisfy", "dnf", "cnf", "minimize", "forall", "exists", "relate", "optable", "isgroup",
+               "members", "makes", "issubgroup", "subgroups", "cosets", "conjugates", "center", "commutes", "isnormal", "quotient", "whichgroup", "keepsrule", "kernel", "automorphisms")
 
 
 def _call(t) -> Answer:

@@ -47,6 +47,7 @@ import * as sn from './spans.js';
 import * as mo from './stepping.js';
 import * as st from './stretches.js';
 import * as sf from './surfaces.js';
+import * as gi from './insides.js';
 import * as gr from './symmetry.js';
 import * as sp from './space.js';
 import * as sy from './systems.js';
@@ -2380,6 +2381,112 @@ function opTable(...given) {
 
 const isGroup = (...given) => explained(gr.isGroup(...withRule(...given).slice(0, 2)));
 
+const GROUP_NAME = /^([ZUDSAQ])_(\d{1,4})$/;
+
+function groupParts(t) {
+  if (t[0] === 'mul') return t.slice(1).flatMap(groupParts);
+  if (t[0] === 'pow') {
+    const k = Number(int(valueOf(t[2])));
+    if (k < 1 || k > 6) throw new MathLimitError('From 1 to 6 groups of the same kind can stand side by side here.');
+    const parts = groupParts(t[1]);
+    return Array.from({ length: k }, () => parts).flat();
+  }
+  const m = t[0] === 'sym' && GROUP_NAME.exec(t[1]);
+  if (!m) {
+    throw new MathSyntaxError('This needs a group, such as Z_12 or D_4.', {
+      hint: 'There are Z_n, U_n, D_n, S_n, A_n and Q_8, and Z_2*Z_4 puts two side by side.',
+    });
+  }
+  return [gi.named(m[1], Number(m[2]))];
+}
+
+const groupFrom = (t) => gi.sideBySide(groupParts(t));
+const placeOf = (g, thing) => g.things.findIndex((x) => String(x) === String(thing));
+
+/** The number of a member that somebody typed, such as t^2f in D_4 or [2, 3, 1] in S_3. */
+function inGroup(g, t, letter = null, member = 0) {
+  if (letter && same(t, letter)) return member;
+  const read = (x) => inGroup(g, x, letter, member);
+  if (g.kind === 'A') {
+    // A product such as (1, 2)(3, 4) is made of odd ones, so it's worked out in S_n.
+    const whole = gi.named('S', g.n);
+    const p = whole.things[inGroup(whole, t, letter, placeOf(whole, g.things[member]))];
+    if (placeOf(g, p) < 0) throw new MathDomainError(`This permutation is odd, so it isn't a member of ${g.title}.`);
+    return placeOf(g, p);
+  }
+  if (g.kind === 'Z' || g.kind === 'U') {
+    const n = BigInt(g.n);
+    const k = Number(((int(valueOf(t)) % n) + n) % n);
+    if (placeOf(g, k) < 0) throw new MathDomainError(`${k} isn't a member of ${g.title}, because it shares a factor with ${g.n}.`);
+    return placeOf(g, k);
+  }
+  if (t[0] === 'mul') return t.slice(1).reduce((out, x) => g.t[out][read(x)], 0);
+  if (t[0] === 'pow') {
+    const [a, k] = [read(t[1]), int(valueOf(t[2]))];
+    const n = BigInt(gi.order(g, a));
+    let out = 0;
+    for (let left = ((k % n) + n) % n; left > 0n; left -= 1n) out = g.t[out][a];
+    return out;
+  }
+  const [kind, name] = t;
+  if ((kind === 'num' && name === '1') || (kind === 'const' && name === 'e')) return 0;
+  if (g.kind === '*' && kind === 'group' && name === '(' && t.length === g.parts.length + 3) {
+    return placeOf(g, g.parts.map((p, i) => inGroup(p, t[i + 3], letter, member))); // prettier-ignore
+  }
+  if (g.kind === 'D' && kind === 'sym' && (name === 't' || name === 'f')) return name === 't' ? 1 : g.n;
+  if (g.kind === 'Q' && ((kind === 'const' && name === 'i') || (kind === 'sym' && (name === 'j' || name === 'k')))) return g.names.indexOf(name);
+  if (g.kind === 'Q' && kind === 'neg') return g.t[1][read(name)];
+  if (g.kind === 'S' && kind === 'group' && (name === '[' || name === '(')) {
+    let row = wholes(valueOf(t)).map(Number);
+    if (name === '(') [row] = gr.mixup([row]);
+    else row = permutation(valueOf(t));
+    while (row.length < g.n) row.push(row.length + 1);
+    if (placeOf(g, row) >= 0) return placeOf(g, row);
+    throw new MathDomainError(`This permutation isn't a member of ${g.title}.`);
+  }
+  const loops = g.kind === 'S' ? ' Write loops with commas, such as (1, 2, 3).' : '';
+  throw new MathSyntaxError(`This isn't a member of ${g.title}.`, {
+    hint: `Its members look like ${g.names.slice(1, 4).join(', ') || g.names[0]}.${loops}`,
+  });
+}
+
+function someMembers(g, t) {
+  const items = t[0] === 'group' && t[1] === '{' ? t.slice(3) : [t];
+  if (!items.length) throw new MathDomainError('The set is empty.');
+  return [...new Set(items.map((x) => inGroup(g, x)))].sort((a, b) => a - b);
+}
+
+/** A tool for a group, maybe with some of its members, or with one of them. */
+const ofGroup =
+  (work, read = someMembers) =>
+  (t, ...more) => {
+    const g = groupFrom(t);
+    return explained(work(g, ...more.map((x) => read(g, x))));
+  };
+const withMember = (work) => ofGroup(work, (g, x) => inGroup(g, x));
+
+/** A tool for a rule that sends every member of a group to a member of another one. */
+const withMap = (work) => (rule, x, a, b) => {
+  const [g, h] = [groupFrom(a), groupFrom(b)];
+  const one = x[0] === 'sym';
+  const pair = x[0] === 'group' && x[1] === '(' ? x.slice(3) : [];
+  const places = one ? [x] : pair;
+  const parts = one ? [g] : g.parts;
+  if (!places.length || places.some((p) => p[0] !== 'sym') || places.length !== parts.length) {
+    throw new MathSyntaxError('This needs a letter for a member, such as x, or (x, y) for two groups side by side.');
+  }
+  let to;
+  if (parts.every((p) => p.kind === 'Z' || p.kind === 'U')) {
+    to = g.things.map((v) => {
+      const values = one ? [v] : v.map((i, j) => parts[j].things[i]);
+      return inGroup(h, places.reduce((now, p, i) => put(now, p, ['num', String(values[i])]), rule)); // prettier-ignore
+    });
+  } else if (one && g.title === h.title) {
+    to = g.things.map((_, i) => inGroup(h, rule, x, i));
+  } else throw new MathUnsolvedError('A rule can start from numbers on clocks, or go from a group to itself.');
+  return explained(work(g, h, to));
+};
+
 function units(n) {
   const k = int(n);
   if (k < 2n || k > 60n) throw new MathLimitError('The modulus must be from 2 to 60.');
@@ -2929,6 +3036,21 @@ const RUN = {
   clockorders: folded(gr.clockOrders),
   samegroup: (a, b) => explained(gr.sameGroup(wholes(a), wholes(b))),
   abelian: wholeTool(gr.abelian),
+  members: ofGroup(gi.members),
+  makes: ofGroup(gi.makes),
+  issubgroup: ofGroup(gi.isSubgroup),
+  subgroups: ofGroup(gi.subgroups),
+  cosets: ofGroup(gi.cosets),
+  conjugates: withMember(gi.conjugates),
+  center: ofGroup(gi.center),
+  commutes: withMember(gi.commutes),
+  isnormal: ofGroup(gi.isNormal),
+  quotient: ofGroup(gi.quotient),
+  whichgroup: ofGroup(gi.whichGroup),
+  clockmaps: wholeTool(gi.clockMaps, 'list'),
+  keepsrule: withMap(gi.keepsRule),
+  kernel: withMap(gi.kernel),
+  automorphisms: ofGroup(gi.automorphisms),
   choices: allChoices,
   orders: allOrders,
   multichoose: countedBy(ct.multichoose),
@@ -2969,7 +3091,35 @@ export const LISTS = new Set(TOOLS.filter((t) => t.most > 1).map((t) => t.name))
 /** The tools that read an equation with y' in it. */
 const EQUATIONS = ['dsolve', 'issolution', 'euler', 'rests', 'heun', 'midstep', 'rungekutta', 'backward', 'steprace', 'stepfit'];
 /** The tools that read a statement, with letters that are true or false or with a letter to try numbers for. */
-const LOGIC_TOOLS = ['truth', 'equiv', 'negate', 'follows', 'satisfy', 'dnf', 'cnf', 'minimize', 'forall', 'exists', 'relate', 'optable', 'isgroup'];
+const LOGIC_TOOLS = [
+  'truth',
+  'equiv',
+  'negate',
+  'follows',
+  'satisfy',
+  'dnf',
+  'cnf',
+  'minimize',
+  'forall',
+  'exists',
+  'relate',
+  'optable',
+  'isgroup',
+  'members',
+  'makes',
+  'issubgroup',
+  'subgroups',
+  'cosets',
+  'conjugates',
+  'center',
+  'commutes',
+  'isnormal',
+  'quotient',
+  'whichgroup',
+  'keepsrule',
+  'kernel',
+  'automorphisms',
+];
 const TAKES_TREES = new Set([
   ...LOGIC_TOOLS,
   'domain',

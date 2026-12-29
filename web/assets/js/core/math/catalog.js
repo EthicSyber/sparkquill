@@ -3745,6 +3745,141 @@ export const TOOLS = [
     "most": 1
   },
   {
+    "name": "members",
+    "call": "members(group)",
+    "topic": "Abstract algebra",
+    "about": "The members of a group, with their orders and what undoes them.",
+    "example": "members(D_4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "makes",
+    "call": "makes(group, set)",
+    "topic": "Abstract algebra",
+    "about": "The smallest subgroup with some members in it.",
+    "example": "makes(Z_12, {8, 6})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "issubgroup",
+    "call": "issubgroup(group, set)",
+    "topic": "Abstract algebra",
+    "about": "Whether some members are a group of their own.",
+    "example": "issubgroup(D_4, {e, t^2, f, t^2f})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "subgroups",
+    "call": "subgroups(group)",
+    "topic": "Abstract algebra",
+    "about": "Every subgroup of a group.",
+    "example": "subgroups(S_3)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "cosets",
+    "call": "cosets(group, subgroup)",
+    "topic": "Abstract algebra",
+    "about": "The cosets of a subgroup, from the left and from the right.",
+    "example": "cosets(S_3, {e, (1, 2)})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "conjugates",
+    "call": "conjugates(group, member)",
+    "topic": "Abstract algebra",
+    "about": "The members that look the same from another place, for one member or for all.",
+    "example": "conjugates(S_4)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "center",
+    "call": "center(group)",
+    "topic": "Abstract algebra",
+    "about": "The members that commute with all the others.",
+    "example": "center(D_4)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "commutes",
+    "call": "commutes(group, member)",
+    "topic": "Abstract algebra",
+    "about": "Everything that commutes with a member.",
+    "example": "commutes(D_4, f)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "isnormal",
+    "call": "isnormal(group, subgroup)",
+    "topic": "Abstract algebra",
+    "about": "Whether a subgroup is normal.",
+    "example": "isnormal(D_4, {e, t^2})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "quotient",
+    "call": "quotient(group, subgroup)",
+    "topic": "Abstract algebra",
+    "about": "The group that the cosets of a normal subgroup make.",
+    "example": "quotient(D_4, {e, t^2})",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "whichgroup",
+    "call": "whichgroup(group, subgroup)",
+    "topic": "Abstract algebra",
+    "about": "The usual name of a group or of a subgroup.",
+    "example": "whichgroup(U_15)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "clockmaps",
+    "call": "clockmaps(m, n)",
+    "topic": "Abstract algebra",
+    "about": "Every map from the clock with m numbers to the one with n that keeps adding.",
+    "example": "clockmaps(12, 8)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "keepsrule",
+    "call": "keepsrule(rule, x, group, group)",
+    "topic": "Abstract algebra",
+    "about": "Whether a map between groups keeps their rule, with its kernel and image.",
+    "example": "keepsrule(2x, x, Z_6, Z_12)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "kernel",
+    "call": "kernel(rule, x, group, group)",
+    "topic": "Abstract algebra",
+    "about": "Everything that a map between groups sends to the member that does nothing.",
+    "example": "kernel(x^2, x, U_15, U_15)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "automorphisms",
+    "call": "automorphisms(group)",
+    "topic": "Abstract algebra",
+    "about": "Every way to rename the members of a group so that its table stays right.",
+    "example": "automorphisms(Z_8)",
+    "least": 1,
+    "most": 1
+  },
+  {
     "name": "choices",
     "call": "choices(set, k)",
     "topic": "Counting",

@@ -670,7 +670,7 @@ export function toTex(t) {
     case 'num':
       return a;
     case 'word':
-      return `\\text{${a}}`;
+      return `\\text{${a.replace(/[{}]/g, '\\$&')}}`;
     case 'sym':
       return texName(a);
     case 'const':

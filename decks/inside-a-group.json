@@ -1,0 +1,825 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "inside-a-group",
+  "title": "Inside a group",
+  "description": "Subgroups, cosets, orders, conjugates, normal subgroups and quotients, and maps between groups. You type every answer.",
+  "tags": [
+    "abstract-algebra"
+  ],
+  "questions": [
+    {
+      "id": "sub-fives",
+      "type": "command",
+      "prompt": "Is $`\\{0, 5, 10\\}`$ a subgroup of $`Z_{15}`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Subgroups",
+      "difficulty": "entry",
+      "explanation": "No sum leads out."
+    },
+    {
+      "id": "sub-odd",
+      "type": "command",
+      "prompt": "Is $`\\{0, 1, 3, 5, 7\\}`$ a subgroup of $`Z_8`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Subgroups",
+      "difficulty": "entry",
+      "explanation": "$`1 + 1 = 2`$ leads out."
+    },
+    {
+      "id": "sub-units",
+      "type": "command",
+      "prompt": "Is $`\\{1, 9\\}`$ a subgroup of $`U_{10}`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Subgroups",
+      "difficulty": "entry",
+      "explanation": "$`9 \\cdot 9 = 81`$, and that's 1 on this clock."
+    },
+    {
+      "id": "sub-missing",
+      "type": "command",
+      "prompt": "$`\\{0, 4, 8, 12\\}`$ is almost a subgroup of $`Z_{20}`$. Which number is missing?",
+      "accept": [
+        "16"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "entry",
+      "explanation": "$`4 + 12 = 16`$"
+    },
+    {
+      "id": "sub-made",
+      "type": "command",
+      "prompt": "How many members does $`\\langle 10, 15 \\rangle`$ have in $`Z_{60}`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "intermediate",
+      "explanation": "10 and 15 make 5, and $`\\frac{60}{5} = 12`$."
+    },
+    {
+      "id": "sub-one",
+      "type": "command",
+      "prompt": "How many members does $`\\langle 21 \\rangle`$ have in $`Z_{28}`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "entry",
+      "explanation": "21 and 28 share 7, and $`\\frac{28}{7} = 4`$."
+    },
+    {
+      "id": "sub-powers",
+      "type": "command",
+      "prompt": "How many members does $`\\langle 2 \\rangle`$ have in $`U_{17}`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "intermediate",
+      "explanation": "$`2^4 = 16`$ is $`-1`$ there, so $`2^8`$ is 1."
+    },
+    {
+      "id": "sub-flips",
+      "type": "command",
+      "prompt": "How many members do $`f`$ and $`t^3 f`$ make together in $`D_6`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "intermediate",
+      "explanation": "Together they make $`t^3`$, and then nothing new."
+    },
+    {
+      "id": "sub-clock",
+      "type": "command",
+      "prompt": "How many subgroups does $`Z_{18}`$ have?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "entry",
+      "explanation": "One for each of 1, 2, 3, 6, 9 and 18."
+    },
+    {
+      "id": "sub-clock-long",
+      "type": "command",
+      "prompt": "How many subgroups does $`Z_{100}`$ have?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "intermediate",
+      "explanation": "$`100 = 2^2 \\cdot 5^2`$, so there are $`3 \\cdot 3`$ divisors."
+    },
+    {
+      "id": "sub-share",
+      "type": "command",
+      "prompt": "Which number from 1 to 35 makes everything that $`\\langle 6 \\rangle`$ and $`\\langle 9 \\rangle`$ share in $`Z_{36}`$?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "intermediate",
+      "explanation": "It's the least common multiple."
+    },
+    {
+      "id": "sub-seven",
+      "type": "command",
+      "prompt": "How many subgroups does $`D_7`$ have?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "intermediate",
+      "explanation": "$`\\{e\\}`$, seven with a flip, the turns, and everything."
+    },
+    {
+      "id": "sub-quaternion",
+      "type": "command",
+      "prompt": "What's $`k \\cdot i \\cdot j`$ for quaternions?",
+      "accept": [
+        "-1"
+      ],
+      "match": "math",
+      "category": "Subgroups",
+      "difficulty": "intermediate",
+      "explanation": "$`ki = j`$, and $`j^2 = -1`$."
+    },
+    {
+      "id": "sub-word",
+      "type": "command",
+      "prompt": "What do you call a set of members that makes the whole group? It ... the group. One word.",
+      "accept": [
+        "generates",
+        "generate"
+      ],
+      "category": "Subgroups",
+      "difficulty": "entry",
+      "explanation": "Its members are generators."
+    },
+    {
+      "id": "cos-count",
+      "type": "command",
+      "prompt": "How many cosets does $`\\langle 6 \\rangle`$ have in $`Z_{30}`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "entry",
+      "explanation": "It has 5 members, and $`\\frac{30}{5} = 6`$."
+    },
+    {
+      "id": "cos-smallest",
+      "type": "command",
+      "prompt": "What's the smallest number in the coset of $`\\langle 7 \\rangle`$ in $`Z_{28}`$ that 25 is in?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "entry",
+      "explanation": "$`25 - 21 = 4`$"
+    },
+    {
+      "id": "cos-same",
+      "type": "command",
+      "prompt": "Are 38 and 83 in the same coset of $`9\\mathbb{Z}`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Cosets and sizes",
+      "difficulty": "entry",
+      "explanation": "$`83 - 38 = 45`$ is a multiple of 9."
+    },
+    {
+      "id": "cos-index",
+      "type": "command",
+      "prompt": "A group has 84 members, and a subgroup has 12. What's its index?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{84}{12} = 7`$"
+    },
+    {
+      "id": "cos-back",
+      "type": "command",
+      "prompt": "A subgroup with 9 members has 8 cosets. How many members does the group have?",
+      "accept": [
+        "72"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "entry",
+      "explanation": "$`8 \\cdot 9 = 72`$"
+    },
+    {
+      "id": "cos-fit",
+      "type": "command",
+      "prompt": "Can a group with 45 members have a subgroup with 10 members? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Cosets and sizes",
+      "difficulty": "entry",
+      "explanation": "10 doesn't divide 45."
+    },
+    {
+      "id": "cos-sizes",
+      "type": "command",
+      "prompt": "How many sizes does Lagrange's theorem allow for the subgroups of a group with 28 members?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "intermediate",
+      "explanation": "1, 2, 4, 7, 14 and 28."
+    },
+    {
+      "id": "cos-largest",
+      "type": "command",
+      "prompt": "A group has 45 members. How many members can a subgroup have at most, if it isn't the whole group?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "intermediate",
+      "explanation": "It's the next smaller divisor."
+    },
+    {
+      "id": "cos-meet",
+      "type": "command",
+      "prompt": "Two subgroups have 9 and 16 members. How many members do they share?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "intermediate",
+      "explanation": "The size of what they share divides both."
+    },
+    {
+      "id": "cos-both",
+      "type": "command",
+      "prompt": "A group has a subgroup with 6 members and one with 10. How many members does it have at least?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Cosets and sizes",
+      "difficulty": "intermediate",
+      "explanation": "Both sizes have to divide it."
+    },
+    {
+      "id": "cos-word",
+      "type": "command",
+      "prompt": "Whose theorem says that the size of a subgroup divides the size of the group? Only the last name.",
+      "accept": [
+        "Lagrange",
+        "Joseph-Louis Lagrange"
+      ],
+      "category": "Cosets and sizes",
+      "difficulty": "entry",
+      "explanation": "Joseph-Louis Lagrange found it for permutations, before anybody spoke of groups."
+    },
+    {
+      "id": "orf-rest",
+      "type": "command",
+      "prompt": "What's the rest of $`5^{74}`$, divided by 13?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "$`5^{12}`$ leaves 1, and $`74 = 12 \\cdot 6 + 2`$. $`5^2 = 25`$ leaves 12."
+    },
+    {
+      "id": "orf-rest-large",
+      "type": "command",
+      "prompt": "What's the rest of $`2^{101}`$, divided by 101?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "101 is a prime, so $`2^{100}`$ leaves 1."
+    },
+    {
+      "id": "orf-digit",
+      "type": "command",
+      "prompt": "What are the last two digits of $`3^{42}`$? Use that $`\\varphi(100) = 40`$.",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "$`3^{40}`$ leaves 1, divided by 100, so it's $`3^2`$, and the digits are 09."
+    },
+    {
+      "id": "orf-kinds",
+      "type": "command",
+      "prompt": "How many different orders are possible for the members of a group with 25 members?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "1, 5 and 25."
+    },
+    {
+      "id": "orf-prime",
+      "type": "command",
+      "prompt": "How many members of a group with 19 members have the order 19?",
+      "accept": [
+        "18"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "Everybody except $`e`$."
+    },
+    {
+      "id": "orf-both",
+      "type": "command",
+      "prompt": "$`a^{12} = e`$ and $`a^{35} = e`$. What's the order of $`a`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "The order divides 12 and 35."
+    },
+    {
+      "id": "orf-both-more",
+      "type": "command",
+      "prompt": "$`a^{12} = e`$ and $`a^{20} = e`$, and $`a^2`$ isn't $`e`$. What's the order of $`a`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "It divides 12 and 20, so it's 1, 2 or 4."
+    },
+    {
+      "id": "orf-loops",
+      "type": "command",
+      "prompt": "How many members of $`A_4`$ have the order 3?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "Four ways to leave one alone, and two directions each."
+    },
+    {
+      "id": "orf-sylow",
+      "type": "command",
+      "prompt": "A group has 360 members. What's the largest power of 3 for which there's surely a subgroup?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Orders",
+      "difficulty": "intermediate",
+      "explanation": "$`360 = 8 \\cdot 9 \\cdot 5`$"
+    },
+    {
+      "id": "orf-cauchy",
+      "type": "command",
+      "prompt": "Does every group with 22 members have a member with the order 11? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Orders",
+      "difficulty": "entry",
+      "explanation": "11 is a prime that divides 22."
+    },
+    {
+      "id": "con-swap",
+      "type": "command",
+      "prompt": "$`x = (1 3)`$ and $`a = (1 2)`$. What's $`xax^{-1}`$? Write a loop.",
+      "accept": [
+        "(2 3)",
+        "(3 2)",
+        "(2, 3)",
+        "(3, 2)",
+        "(23)",
+        "(32)"
+      ],
+      "category": "Conjugates",
+      "difficulty": "entry",
+      "explanation": "1 becomes 3, and 2 stays."
+    },
+    {
+      "id": "con-loop",
+      "type": "command",
+      "prompt": "$`x = (1 2 3 4)`$ and $`a = (1 3 2)`$. What's $`xax^{-1}`$? Write a loop.",
+      "accept": [
+        "(2 4 3)",
+        "(4 3 2)",
+        "(3 2 4)",
+        "(2, 4, 3)",
+        "(4, 3, 2)",
+        "(3, 2, 4)",
+        "(243)",
+        "(432)",
+        "(324)"
+      ],
+      "category": "Conjugates",
+      "difficulty": "intermediate",
+      "explanation": "1 becomes 2, 3 becomes 4, and 2 becomes 3."
+    },
+    {
+      "id": "con-five",
+      "type": "command",
+      "prompt": "$`x = (1 5)(2 4)`$ and $`a = (1 2 3)`$. What's $`xax^{-1}`$? Write a loop.",
+      "accept": [
+        "(3 5 4)",
+        "(5 4 3)",
+        "(4 3 5)",
+        "(3, 5, 4)",
+        "(5, 4, 3)",
+        "(4, 3, 5)",
+        "(354)",
+        "(543)",
+        "(435)"
+      ],
+      "category": "Conjugates",
+      "difficulty": "intermediate",
+      "explanation": "1 becomes 5, 2 becomes 4, and 3 stays."
+    },
+    {
+      "id": "con-count",
+      "type": "command",
+      "prompt": "How many conjugates does (1 2 3) have in $`S_4`$, itself included?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "intermediate",
+      "explanation": "All loops of three are conjugates in $`S_4`$."
+    },
+    {
+      "id": "con-smaller",
+      "type": "command",
+      "prompt": "How many conjugates does (1 2 3) have in $`A_4`$, itself included?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "advanced",
+      "explanation": "Only 3 even permutations commute with it, and $`\\frac{12}{3} = 4`$."
+    },
+    {
+      "id": "con-kinds",
+      "type": "command",
+      "prompt": "How many conjugacy classes does $`S_6`$ have?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "intermediate",
+      "explanation": "As many as there are ways to split 6 into a sum."
+    },
+    {
+      "id": "con-classes",
+      "type": "command",
+      "prompt": "How many conjugacy classes does $`D_5`$ have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "intermediate",
+      "explanation": "$`\\{e\\}`$, two pairs of turns, and all flips."
+    },
+    {
+      "id": "con-size",
+      "type": "command",
+      "prompt": "A group has 36 members, and 9 of them commute with $`a`$. How many conjugates does $`a`$ have, itself included?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "entry",
+      "explanation": "$`\\frac{36}{9} = 4`$"
+    },
+    {
+      "id": "con-center",
+      "type": "command",
+      "prompt": "How many members does the center of $`D_8`$ have?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "intermediate",
+      "explanation": "$`e`$ and the half turn."
+    },
+    {
+      "id": "con-center-flat",
+      "type": "command",
+      "prompt": "How many members does the center of $`Z_{14}`$ have?",
+      "accept": [
+        "14"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "entry",
+      "explanation": "It's commutative, so everybody commutes with everybody."
+    },
+    {
+      "id": "con-alone",
+      "type": "command",
+      "prompt": "The classes of a group have the sizes 1, 3, 4 and 4. How many members does the group have?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Conjugates",
+      "difficulty": "intermediate",
+      "explanation": "Every member is in one class. This group is $`A_4`$."
+    },
+    {
+      "id": "quo-half",
+      "type": "command",
+      "prompt": "A subgroup has 30 of the 60 members of a group. Is it surely normal? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Normal subgroups and quotients",
+      "difficulty": "entry",
+      "explanation": "There's only one other coset."
+    },
+    {
+      "id": "quo-swap",
+      "type": "command",
+      "prompt": "Is $`\\{e, (1 2)\\}`$ normal in $`S_4`$? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Normal subgroups and quotients",
+      "difficulty": "intermediate",
+      "explanation": "(1 3) carries it to (3 2)."
+    },
+    {
+      "id": "quo-size",
+      "type": "command",
+      "prompt": "How many members does $`Z_{40}/\\langle 8 \\rangle`$ have?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Normal subgroups and quotients",
+      "difficulty": "entry",
+      "explanation": "$`\\langle 8 \\rangle`$ has 5 members, and $`\\frac{40}{5} = 8`$."
+    },
+    {
+      "id": "quo-sum",
+      "type": "command",
+      "prompt": "What's $`(5 + 7\\mathbb{Z}) + (6 + 7\\mathbb{Z})`$? Give the number from 0 to 6 in this coset.",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Normal subgroups and quotients",
+      "difficulty": "entry",
+      "explanation": "$`5 + 6 = 11`$, and $`11 - 7 = 4`$."
+    },
+    {
+      "id": "quo-order",
+      "type": "command",
+      "prompt": "What's the order of $`3 + \\langle 12 \\rangle`$ in $`Z_{24}/\\langle 12 \\rangle`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Normal subgroups and quotients",
+      "difficulty": "intermediate",
+      "explanation": "$`4 \\cdot 3 = 12`$"
+    },
+    {
+      "id": "quo-square",
+      "type": "command",
+      "prompt": "How many members of $`D_4/\\{e, t^2\\}`$ have the order 2?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Normal subgroups and quotients",
+      "difficulty": "intermediate",
+      "explanation": "Everybody except the subgroup itself."
+    },
+    {
+      "id": "quo-normal",
+      "type": "command",
+      "prompt": "How many normal subgroups does $`S_4`$ have?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Normal subgroups and quotients",
+      "difficulty": "intermediate",
+      "explanation": "$`\\{e\\}`$, the double swaps with $`e`$, $`A_4`$, and everything."
+    },
+    {
+      "id": "quo-word",
+      "type": "command",
+      "prompt": "What do you call a subgroup whose left and right cosets are the same? One word.",
+      "accept": [
+        "normal",
+        "a normal subgroup",
+        "normal subgroup"
+      ],
+      "category": "Normal subgroups and quotients",
+      "difficulty": "intermediate",
+      "explanation": "You can calculate with its cosets."
+    },
+    {
+      "id": "map-grow",
+      "type": "command",
+      "prompt": "A homomorphism from the whole numbers to the whole numbers sends 1 to $`-3`$. Where does it send 8?",
+      "accept": [
+        "-24"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "entry",
+      "explanation": "8 is eight ones."
+    },
+    {
+      "id": "map-clock",
+      "type": "command",
+      "prompt": "A homomorphism from the whole numbers to $`U_{11}`$ sends 1 to 2. Where does it send 6?",
+      "accept": [
+        "9"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "intermediate",
+      "explanation": "$`2^6 = 64 = 5 \\cdot 11 + 9`$"
+    },
+    {
+      "id": "map-double",
+      "type": "command",
+      "prompt": "Does $`7x`$ keep the rule on the whole numbers with $`+`$? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Maps between groups",
+      "difficulty": "entry",
+      "explanation": "$`7(a + b) = 7a + 7b`$"
+    },
+    {
+      "id": "map-order",
+      "type": "command",
+      "prompt": "$`a`$ has the order 10. Can a homomorphism send it to a member with the order 3? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Maps between groups",
+      "difficulty": "entry",
+      "explanation": "The new order has to divide 10."
+    },
+    {
+      "id": "map-kernel",
+      "type": "command",
+      "prompt": "How many members does the kernel of $`6x`$ on $`Z_{15}`$ have?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "intermediate",
+      "explanation": "0, 5 and 10."
+    },
+    {
+      "id": "map-image",
+      "type": "command",
+      "prompt": "How many members does the image of $`6x`$ on $`Z_{15}`$ have?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{15}{3} = 5`$"
+    },
+    {
+      "id": "map-solve",
+      "type": "command",
+      "prompt": "How many solutions does $`4x = 8`$ have on the clock with 20 numbers?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "intermediate",
+      "explanation": "The kernel of $`4x`$ has 4 members: 0, 5, 10 and 15."
+    },
+    {
+      "id": "map-solve-none",
+      "type": "command",
+      "prompt": "How many solutions does $`4x = 6`$ have on the clock with 20 numbers?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "intermediate",
+      "explanation": "6 isn't a multiple of 4 on this clock."
+    },
+    {
+      "id": "map-sizes",
+      "type": "command",
+      "prompt": "A homomorphism from a group with 48 members reaches 6 members. How many members does its kernel have?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "entry",
+      "explanation": "$`48 = 8 \\cdot 6`$"
+    },
+    {
+      "id": "map-count",
+      "type": "command",
+      "prompt": "How many homomorphisms go from $`Z_{18}`$ to $`Z_{24}`$?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "entry",
+      "explanation": "As many as $`\\gcd(18, 24)`$."
+    },
+    {
+      "id": "map-count-back",
+      "type": "command",
+      "prompt": "How many homomorphisms go from $`Z_9`$ to $`Z_{10}`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "entry",
+      "explanation": "9 and 10 share no factor, so everything goes to 0."
+    },
+    {
+      "id": "map-mirror",
+      "type": "command",
+      "prompt": "How many automorphisms does $`Z_{15}`$ have?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "intermediate",
+      "explanation": "$`\\varphi(15) = 2 \\cdot 4`$"
+    },
+    {
+      "id": "map-mirror-triangle",
+      "type": "command",
+      "prompt": "How many automorphisms does $`S_3`$ have?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Maps between groups",
+      "difficulty": "advanced",
+      "explanation": "A loop of three goes to one of 2, and a swap to one of 3."
+    }
+  ]
+}
