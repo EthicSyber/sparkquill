@@ -4,7 +4,7 @@ summary: "Surfaces instead of curves, and slopes in every direction: the mathema
 project: mountains, heat, wind and learning computers, read from their formulas
 school: Mathematics
 order: 109
-decks: [surfaces-and-slopes, peaks-and-valleys, double-and-triple-integrals]
+decks: [surfaces-and-slopes, peaks-and-valleys, double-and-triple-integrals, curves-and-vector-fields]
 quiz: multivariable-calculus-quiz
 tags: [multivariable-calculus]
 ---
@@ -26,7 +26,7 @@ Every lesson has one new idea, a picture, practice with full answers, and only u
 
 Do the practice problems on paper, and draw a small map whenever you can: a few level curves and an arrow often tell you more than the formula.
 
-The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. `critical` finds the peaks, the valleys and the passes, `secondtest` looks closely at one of them, and `closeup` finds the quadratic that fits best. `lagrange` looks for the best place on a curve, `within` in a region, and `descend` goes downhill in small steps. `double` and `triple` add up over areas and solids, `swaporder` turns the order around, `inpolar`, `incylinder` and `insphere` use round coordinates, and `areafactor` finds the factor for any new letters. `averageover`, `balance` and `inertia` answer questions about plates and solids, and `gridsum` adds up boxes. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
+The [math tools](/math) show every step. `partial(x^2*y^3, x)` takes a partial derivative, `gradient` and `steepest` show the way uphill, and `slopeto` finds the slope in any direction. `cut` and `level` slice a surface, `tangentplane`, `nearby` and `errorof` work with the plane that touches it, `planelimit` looks for limits on many paths, `hessian` collects the second derivatives, and `chain` follows every way of the chain rule. `critical` finds the peaks, the valleys and the passes, `secondtest` looks closely at one of them, and `closeup` finds the quadratic that fits best. `lagrange` looks for the best place on a curve, `within` in a region, and `descend` goes downhill in small steps. `double` and `triple` add up over areas and solids, `swaporder` turns the order around, `inpolar`, `incylinder` and `insphere` use round coordinates, and `areafactor` finds the factor for any new letters. `averageover`, `balance` and `inertia` answer questions about plates and solids, and `gridsum` adds up boxes. For curves, there are `velocity`, `tangentline`, `curvelength`, `curvature` and `motion`, and for fields `alongcurve`, `work`, `potential`, `divergence`, `curl` and `drift`. A graph with `view: 35, 25` draws surfaces in space, and `levels` and `arrows` draw maps.
 
 After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:surfaces-and-slopes) has new functions on every run. In the [Surfaces and slopes](/decks/surfaces-and-slopes) deck, you type your answers.
 
@@ -95,6 +95,27 @@ After each lesson, take its quiz. [Endless surfaces and slopes](/decks/generate:
 | MV46 | A determinant says how much an area grows |
 | MV47 | The shape picks the coordinates |
 
+### Unit 4: Curves and vector fields
+
+| Lesson | The new idea |
+|---|---|
+| MV48 | One letter, the time, runs along a curve in space |
+| MV49 | The velocity is an arrow, and its length is the speed |
+| MV50 | The length of a path is the integral of the speed |
+| MV51 | A bend is as tight as the circle that fits best |
+| MV52 | One part of the push changes the speed, the other one the direction |
+| MV53 | Along a wire, you add up the density times the length |
+| MV54 | A field has an arrow at each point |
+| MV55 | Only the part of the arrow along the way does work |
+| MV56 | Different ways can give different work |
+| MV57 | Through a gradient field, only the two ends count |
+| MV58 | Two derivatives, taken crosswise, tell if a field can be a gradient |
+| MV59 | Integrate back, one letter after the other |
+| MV60 | What's lost in height comes back as speed |
+| MV61 | The divergence says how much comes out of a point |
+| MV62 | The curl says how fast a small wheel spins |
+| MV63 | Look at the field first, then calculate |
+
 ### Where to go from here
 
-The track is still growing. Next come curves and vector fields, and then the theorems of Green, Stokes and Gauss.
+The track is still growing. Next come flux and the theorems of Green, Stokes and Gauss.

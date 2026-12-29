@@ -104,6 +104,11 @@ export const TOPICS = Object.freeze([
     title: 'Endless double and triple integrals',
     about: 'Volumes from slices, regions with any border, both orders, averages and balance points, round coordinates, solids, and the Jacobian.',
   },
+  {
+    id: 'curves-and-vector-fields',
+    title: 'Endless curves and vector fields',
+    about: 'Velocity and speed in space, lengths and bends, integrals along a wire and through a field, potentials, energy, divergence and curl.',
+  },
   { id: 'data', title: 'Endless data', about: 'Shares, means, medians, quartiles, outliers, spread, samples and z-scores.' },
   { id: 'chance', title: 'Endless chance', about: 'Dice, bags, trees, what you already know, counting, expected values and spread.' },
   { id: 'distributions', title: 'Endless distributions', about: 'Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.' },

@@ -3084,6 +3084,127 @@ def check_volumes(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_fields(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about curves and vector fields. The curve and the field in the prompt are read, and small pieces are added up."""
+    from .test_field_lessons import along, bend, far, fits, grad, is_gradient, length, push_of, speed_of, spin, spread, walk, work
+    from .texmath import value
+    prompt, right = q["prompt"], q["answer"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    said = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    spots = [tuple(float(v) for v in line.strip("()").split(",")) for line in lines if re.fullmatch(r"\([-\d, ]+\)", line)]
+    times = [value(line.split("=")[1]) for line in lines if line.startswith("t = ")]
+    near = lambda a, b, room=1e-5: abs(a - b) < room * (1 + abs(a))  # noqa: E731
+    rule = lambda tex, names="xyz", **known: lambda *p: value(tex.split("=")[-1], {**dict(zip(names, p)), **known})  # noqa: E731
+
+    def each(tex: str, names: str = "xyz", **known):
+        """A curve or a field: one rule for each place of the list."""
+        rules = [rule(part, names, **known) for part in tex[1:-1].split(", ")]
+        return lambda *p: tuple(r(*p) for r in rules)
+
+    curve = each(lines[0], "t") if lines and "t" in lines[0].replace(r"\int", "") and lines[0][0] == "(" else None
+    field = each(lines[0]) if lines and re.fullmatch(r"\(.*[xy].*, .*\)", lines[0]) else None
+    true = ok = None
+    if kind == "fld-place":
+        true = curve(times[0])
+    elif kind == "fld-velocity":
+        true = speed_of(curve, times[0])
+    elif kind == "fld-accel":
+        true = push_of(curve, times[0])
+    elif kind == "fld-speed":
+        true = far(*spots[0])
+    elif kind == "fld-helix":
+        true = far(*speed_of(curve, 0.7))
+    elif kind == "fld-line":
+        true = tuple(a + (b - a) / times[1] for a, b in zip(*spots))
+    elif kind == "fld-square":
+        ok = lambda t: abs(sum(a * b for a, b in zip(speed_of(curve, value(t)), spots[0]))) < 1e-5  # noqa: E731
+    elif kind == "fld-way":
+        true = length(lambda t: tuple(v * t for v in spots[0]), times)
+    elif kind in ("fld-turns", "fld-cubic"):
+        true = length(curve, times)
+    elif kind == "fld-thread":
+        n = said[0] if "times" in plain else 1
+        up, around = said[-2:]
+        r = around / 2 / math.pi
+        true = length(lambda t: (r * math.cos(t), r * math.sin(t), up * t / (2 * math.pi * n)), (0, 2 * math.pi * n))
+    elif kind == "fld-circle":
+        r = value(lines[0])
+        true = bend(lambda t: (r * math.cos(t), r * math.sin(t)), 0.4)
+    elif kind == "fld-bend":
+        true = bend(lambda x: (x, rule(lines[0])(x)), spots[0][0])
+    elif kind == "fld-coil":
+        true = bend(curve, 0.4)
+    elif kind == "fld-side":
+        radius, v = said[:2]
+        true = far(*push_of(lambda t: (radius * math.cos(v * t / radius), radius * math.sin(v * t / radius)), 0))
+    elif kind == "fld-along":
+        v, a = spots
+        true = (far(*(p + 1e-6 * s for p, s in zip(v, a))) - far(*(p - 1e-6 * s for p, s in zip(v, a)))) / 2e-6
+    elif kind == "fld-wire":
+        end = spots[1]
+        true = along(rule(re.search(r"\((.+)\)", lines[0]).group(1)), lambda t: tuple(t * v for v in end), (0, 1))
+    elif kind == "fld-arch":
+        r = said[0]
+        true = along(rule(re.search(r"_C (.+?) \\,", lines[0]).group(1)), lambda t: (r * math.cos(t), r * math.sin(t)), (0, math.pi))
+    elif kind == "fld-mean":
+        way = lambda t: tuple(a + t * (b - a) for a, b in zip(*spots))  # noqa: E731
+        true = along(rule(lines[2]), way, (0, 1)) / length(way, (0, 1))
+    elif kind == "fld-arrow":
+        true = field(*spots[0])
+    elif kind in ("fld-uphill", "fld-force"):
+        true = tuple((1 if kind == "fld-uphill" else -1) * v for v in grad(rule(lines[0]), *spots[0]))
+    elif kind == "fld-steady":
+        true = walk(lambda x, y: spots[0], *spots[1:])
+    elif kind == "fld-curved":
+        true = work(field, each(lines[1], "t"), times)
+    elif kind == "fld-whirl":
+        r, way = said[0], -1 if " clockwise" in plain else 1
+        true = work(field, lambda t: (r * math.cos(t), way * r * math.sin(t)), (0, 2 * math.pi))
+    elif kind == "fld-corner":
+        parts = re.fullmatch(r"\\int_C (.+?) \\, dx \+ (.+?) \\, dy", lines[0]).groups()
+        true = walk(each(f"({', '.join(parts)})"), *spots)
+    elif kind == "fld-loop":
+        true = said[0] - said[1]
+    elif kind == "fld-ends":
+        f = rule(lines[0])
+        a, b = spots
+        winding = lambda t: (a[0] + t * (b[0] - a[0]) + math.sin(math.pi * t), a[1] + t * t * (b[1] - a[1]))  # noqa: E731
+        true = work(lambda *p: grad(f, *p), winding, (0, 1))
+    elif kind == "fld-which":
+        ok = lambda t: is_gradient(each(t)) == "Yes"  # noqa: E731
+    elif kind == "fld-match":
+        ok = lambda t: is_gradient(each(lines[1], k=value(t))) == "Yes"  # noqa: E731
+    elif kind in ("fld-hill", "fld-hill-space"):
+        n = 2 if kind == "fld-hill" else 3
+        hill = fits(field)
+        ok = lambda t: all(near(hill(*p[:n]), rule(t)(*p[:n])) for p in ((0.7, 1.3, -0.4), (-1.1, 0.6, 0.9)))  # noqa: E731
+    elif kind == "fld-slide":
+        ok = lambda t: near(value(t) ** 2 / 2, walk(lambda x, y: (0, -10), (0, said[0]), (3, 0)))  # noqa: E731
+    elif kind == "fld-spring":
+        true = -walk(lambda x: (rule(lines[0])(x),), (0,), (float(lines[2].split("=")[1]),))
+    elif kind in ("fld-div", "fld-div-at"):
+        true = spread(field, *(spots[0] if spots else (0.7, 1.3)))
+    elif kind in ("fld-curl", "fld-curl-at", "fld-wheel"):
+        true = spin(field, *(spots[0] if spots else (0.7, 1.3)))
+    elif kind == "fld-div-rule":
+        ok = lambda t: all(near(spread(field, *p), rule(t)(*p)) for p in ((0.7, 1.3), (-1.1, 0.6)))  # noqa: E731
+    elif kind == "fld-sign":
+        n = value(lines[0])
+        here = {"A source": lambda x, y: (x, y), "A sink": lambda x, y: (-x, -y), "A whirl that turns counterclockwise": lambda x, y: (-y, x), "A whirl that turns clockwise": lambda x, y: (y, -x)}
+        ok = lambda t: (spread if "divergence" in plain else spin)(here[t], 0.7, 1.3) * n > 0.1  # noqa: E731
+    else:
+        raise AssertionError(f"no check for {kind}")
+    if isinstance(true, tuple):
+        ok = lambda t: all(near(a, b, 1e-4) for a, b in zip(true, each(t)(), strict=True))  # noqa: E731
+    elif ok is None:
+        ok = lambda t: near(true, value(t), 1e-4)  # noqa: E731
+    assert [i for i, t in choices.items() if ok(t)] == [right], (prompt, choices, right)
+    if asked and "accept" in asked:
+        typed = asked["accept"][0]
+        assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
+
+
 def check_surfaces(kind: str, q: dict, asked: dict | None) -> None:
     """A question about a function of two letters. Slopes are measured with small steps, so nothing is shared with the code that wrote the question."""
     from .texmath import value
@@ -4303,6 +4424,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("vol-"):
             check_volumes(kind, q, asked)
+            continue
+        if kind.startswith("fld-"):
+            check_fields(kind, q, asked)
             continue
         if kind.startswith("ops-"):
             check_four_operations(kind, q, asked)

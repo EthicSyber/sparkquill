@@ -462,7 +462,7 @@ export function withinCorners(e, given) {
 // --- downhill in small steps --------------------------------------------------
 
 /** Six digits, and 0 for what's only left over from rounding. */
-const shown = (v) => (Math.abs(v) < 1e-9 ? '0' : decimal(v, 6));
+export const shown = (v) => (Math.abs(v) < 1e-9 ? '0' : decimal(v, 6));
 
 /** Steps against the gradient, with a table. */
 export function descend(e, start, size, count) {

@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.80.0] - 2026-12-29
+
+### Added
+
+- **Calculus with several variables, unit 4: curves and vector fields.** 16 lessons, MV48 to MV63: on the move in space, which way and how fast, unroll the spiral, tight bends, what pushes you, a wire with weight, arrows everywhere, tailwind and headwind, not every way is equal, only the ends count, the cross test, find the hidden hill, energy stays, sources and sinks, the little wheel, and read a field.
+- **Curves and vector fields**, a deck of 59 questions with typed answers, 64 more questions in the lesson quiz, and 17 achievements.
+- **Endless curves and vector fields**: 41 kinds of questions with new numbers on every run, on the site and with `sparkquill generate curves-and-vector-fields`.
+- **Eleven math tools for curves and fields**, with steps: `velocity`, `tangentline`, `curvelength` and `curvature` for a curve, `motion` finds a path from its acceleration, `alongcurve` integrates along a wire and `work` through a field, `potential` finds the function behind a field, `divergence` and `curl` find sources and whirls, and `drift` follows the arrows in small steps.
+
 ## [2.79.0] - 2026-12-29
 
 ### Added
@@ -3174,7 +3183,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.79.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.80.0...HEAD
+[2.80.0]: https://github.com/EthicSyber/sparkquill/compare/v2.79.0...v2.80.0
 [2.79.0]: https://github.com/EthicSyber/sparkquill/compare/v2.78.0...v2.79.0
 [2.78.0]: https://github.com/EthicSyber/sparkquill/compare/v2.77.0...v2.78.0
 [2.77.0]: https://github.com/EthicSyber/sparkquill/compare/v2.76.0...v2.77.0

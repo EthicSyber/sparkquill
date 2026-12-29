@@ -27,6 +27,7 @@ from . import derivatives as de
 from . import diffeq as dq
 from . import distributions as di
 from . import endless as en
+from . import fields as fi
 from . import hypotheses as hy
 from . import integrals as it
 from . import limits as li
@@ -1960,6 +1961,42 @@ def t_gridsum(e, *ranges):
     return Answer(*vo.grid_sum(_expr(e), [_grid(r) for r in ranges]))
 
 
+def _for_curve(work: Callable) -> Callable:
+    """A tool for a curve and maybe a moment."""
+    return lambda curve, at=None: Answer(*work(_point(curve), None if at is None else _expr(at)))
+
+
+def _for_field(work: Callable) -> Callable:
+    """A tool for a field and maybe a point."""
+    return lambda field, at=None: Answer(*work(_point(field), None if at is None else _point(at)))
+
+
+def t_curvelength(curve, span):
+    return Answer(*fi.curve_length(_point(curve), _span(span)))
+
+
+def t_motion(push, v0, start):
+    return Answer(*fi.motion(_point(push), _point(v0), _point(start)))
+
+
+def t_alongcurve(e, curve, span):
+    return Answer(*fi.along_curve(_expr(e), _point(curve), _span(span)))
+
+
+def _is_span(v) -> bool:
+    return isinstance(v, list) and len(v) == 3 and isinstance(v[0], Expr) and v[0].kind == "s"
+
+
+def t_work(field, first, *more):
+    if len(more) == 1 and _is_span(more[0]):
+        return Answer(*fi.work(_point(field), _point(first), _span(more[0])))
+    return Answer(*fi.work_on_lines(_point(field), [_point(p) for p in (first, *more)]))
+
+
+def t_drift(field, start, size, count):
+    return Answer(*fi.drift(_point(field), _point(start), _expr(size), _int(count)))
+
+
 def t_planelimit(e, at):
     return Answer(*sf.plane_limit(_expr(e), _point(at)))
 
@@ -3064,6 +3101,17 @@ TOOLS = (
     _t(14, "balance(density, range, range, ...)", "The mass of a plate or a solid, and the point where it balances.", "balance(1, (y, 0, x), (x, 0, 3))", _with_spans(vo.balance), 3, 4),
     _t(14, "inertia(density, range, range, ...)", "How hard it is to turn a plate around the origin, or a solid around the z-axis.", "inertia(1, (r, 0, 2), (t, 0, 2pi))", _with_spans(vo.inertia), 3, 4),
     _t(14, "gridsum(expression, range, range)", "A volume from boxes. Each range also says how many parts it has.", "gridsum(x*y, (x, 0, 2, 2), (y, 0, 4, 2))", t_gridsum, 3),
+    _t(14, "velocity(curve, moment)", "How a point moves along a curve: its velocity, its speed and its acceleration.", "velocity((cos(t), sin(t), t), pi)", _for_curve(fi.velocity), 1, 2),
+    _t(14, "tangentline(curve, moment)", "The line that touches a curve at one moment.", "tangentline((t, t^2, t^3), 1)", _for_curve(fi.tangent_line), 2),
+    _t(14, "curvelength(curve, range)", "The length of a curve in the plane or in space.", "curvelength((cos(t), sin(t), t), (t, 0, 2pi))", t_curvelength, 2),
+    _t(14, "curvature(curve, moment)", "How sharply a curve bends: 1 divided by the radius of the circle that fits best.", "curvature((t, t^2), 0)", _for_curve(fi.curvature), 1, 2),
+    _t(14, "motion(acceleration, velocity, place)", "Where something is at the time t, from its acceleration and its start.", "motion((0, -10), (3, 20), (0, 2))", t_motion, 3),
+    _t(14, "alongcurve(expression, curve, range)", "A function added up along a curve, such as the mass of a wire.", "alongcurve(x*y, (cos(t), sin(t)), (t, 0, pi/2))", t_alongcurve, 3),
+    _t(14, "work(field, curve, range)", "What a field does along a curve. Points instead of the curve give straight ways: work((y, x), (0, 0), (1, 2)).", "work((-y, x), (cos(t), sin(t)), (t, 0, 2pi))", t_work, 3, 12),
+    _t(14, "potential(field)", "The function whose gradient is this field, if there is one.", "potential((2x*y, x^2 + 1))", _for_field(lambda f, _: fi.potential(f)), 1),
+    _t(14, "divergence(field, point)", "How much more flows out of a small spot than into it.", "divergence((x*y, y^2, z))", _for_field(fi.divergence), 1, 2),
+    _t(14, "curl(field, point)", "How a field makes a small wheel spin.", "curl((-y, x))", _for_field(fi.curl), 1, 2),
+    _t(14, "drift(field, start, step, count)", "Where a leaf goes that follows the arrows of a field.", "drift((-y, x), (1, 0), 0.1, 10)", t_drift, 4),
     _t(5, "det(matrix)", "The determinant.", "det([[1, 2], [3, 4]])", t_det, 1),
     _t(5, "inv(matrix)", "The inverse.", "inv([[2, 1], [5, 3]])", t_inv, 1),
     _t(5, "matmul(matrix, matrix)", "Two matrices multiplied, entry by entry.", "matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]])", t_matmul, 2),

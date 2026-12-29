@@ -1621,6 +1621,105 @@ export const TOOLS = [
     "most": 3
   },
   {
+    "name": "velocity",
+    "call": "velocity(curve, moment)",
+    "topic": "Several variables",
+    "about": "How a point moves along a curve: its velocity, its speed and its acceleration.",
+    "example": "velocity((cos(t), sin(t), t), pi)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "tangentline",
+    "call": "tangentline(curve, moment)",
+    "topic": "Several variables",
+    "about": "The line that touches a curve at one moment.",
+    "example": "tangentline((t, t^2, t^3), 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "curvelength",
+    "call": "curvelength(curve, range)",
+    "topic": "Several variables",
+    "about": "The length of a curve in the plane or in space.",
+    "example": "curvelength((cos(t), sin(t), t), (t, 0, 2pi))",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "curvature",
+    "call": "curvature(curve, moment)",
+    "topic": "Several variables",
+    "about": "How sharply a curve bends: 1 divided by the radius of the circle that fits best.",
+    "example": "curvature((t, t^2), 0)",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "motion",
+    "call": "motion(acceleration, velocity, place)",
+    "topic": "Several variables",
+    "about": "Where something is at the time t, from its acceleration and its start.",
+    "example": "motion((0, -10), (3, 20), (0, 2))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "alongcurve",
+    "call": "alongcurve(expression, curve, range)",
+    "topic": "Several variables",
+    "about": "A function added up along a curve, such as the mass of a wire.",
+    "example": "alongcurve(x*y, (cos(t), sin(t)), (t, 0, pi/2))",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "work",
+    "call": "work(field, curve, range)",
+    "topic": "Several variables",
+    "about": "What a field does along a curve. Points instead of the curve give straight ways: work((y, x), (0, 0), (1, 2)).",
+    "example": "work((-y, x), (cos(t), sin(t)), (t, 0, 2pi))",
+    "least": 3,
+    "most": 12
+  },
+  {
+    "name": "potential",
+    "call": "potential(field)",
+    "topic": "Several variables",
+    "about": "The function whose gradient is this field, if there is one.",
+    "example": "potential((2x*y, x^2 + 1))",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "divergence",
+    "call": "divergence(field, point)",
+    "topic": "Several variables",
+    "about": "How much more flows out of a small spot than into it.",
+    "example": "divergence((x*y, y^2, z))",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "curl",
+    "call": "curl(field, point)",
+    "topic": "Several variables",
+    "about": "How a field makes a small wheel spin.",
+    "example": "curl((-y, x))",
+    "least": 1,
+    "most": 2
+  },
+  {
+    "name": "drift",
+    "call": "drift(field, start, step, count)",
+    "topic": "Several variables",
+    "about": "Where a leaf goes that follows the arrows of a field.",
+    "example": "drift((-y, x), (1, 0), 0.1, 10)",
+    "least": 4,
+    "most": 4
+  },
+  {
     "name": "det",
     "call": "det(matrix)",
     "topic": "Linear algebra",

@@ -166,7 +166,7 @@ def check_examples(path, said: tuple) -> None:
     for found in re.finditer(rf"{BLOCK.pattern}|{INLINE.pattern}", text, flags=re.S | re.M):
         for tex in split(found[1]) if found[1] else [found[2]]:
             tex = re.sub(r"([_^]\{)[a-z]=", r"\1", tex.replace(r"\div", r"\cdot 1 /"))
-            if re.search(r"\\(dots|ne|neq|le|ge|to|lim|text|begin|ldots|pm|quad|nabla|partial|infty|varphi|lambda|mu|rho|sum|mp|iint|iiint|vmatrix)(?![a-z])|[<>°]|\.\.\.|\\;|\||[+]\d$", tex):
+            if re.search(r"\\(dots|ne|neq|le|ge|to|lim|text|begin|ldots|pm|quad|nabla|partial|infty|varphi|lambda|mu|rho|sum|mp|kappa|oint|iint|iiint|vmatrix)(?![a-z])|[<>°]|\.\.\.|\\;|\||[+]\d$", tex):
                 continue
             plain = [value(p) for p in re.split(r"=|\\approx", tex) if p.strip() and not re.search(r"\\int|\\left ?\[|\\right ?\]|\\bar|\\varphi", p) and not letters(p)]
             room = 0.501 * 10 ** -len(re.search(r"(?:\.(\d+))?\s*$", tex)[1] or "") if "approx" in tex else 1e-9

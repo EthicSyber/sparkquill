@@ -16436,6 +16436,424 @@ function volWhich(rng) {
   return { prompt: `${start} ${what}. What's the easiest choice?`, right: VOLUME_WAYS[right], wrong: VOLUME_WAYS.filter((_, i) => i !== right), why };
 }
 
+const [COS, SIN, INT, VEC, DEL] = ['\\cos', '\\sin', '\\int', '\\vec', '\\nabla'];
+const FIELD_LEGS = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 6, 10], [6, 8, 10], [8, 15, 17], [15, 8, 17]]; // prettier-ignore
+/** [a, b, c] so that the curve (at, bt^2, ct^3) has the speed a + 3ct^2. */
+const FIELD_CUBICS = [[6, 3, 1], [3, 3, 2], [2, 3, 3], [1, 3, 6], [6, 6, 4], [12, 6, 2], [24, 6, 1]]; // prettier-ignore
+/** A height in meters, and how fast you are after it, with g = 10. */
+const FIELD_DROPS = [['0.2', 2], ['0.8', 4], ['1.8', 6], ['3.2', 8], ['5', 10], ['7.2', 12], ['9.8', 14], ['12.8', 16], ['16.2', 18], ['20', 20], ['45', 30]]; // prettier-ignore
+const FIELD_SIGNS = [
+  ['divergence', 1, 'A source'],
+  ['divergence', -1, 'A sink'],
+  ['curl', 1, 'A whirl that turns counterclockwise'],
+  ['curl', -1, 'A whirl that turns clockwise'],
+];
+
+const inTime = (...terms) => ofLetters('t', terms);
+const tuple = (...parts) => `(${parts.join(', ')})`;
+/** The integral along the path C. */
+const alongC = `${INT}_C`;
+
+/** A question whose answer is a list of two or three numbers. */
+function fldAt(ask, right, wrong, why) {
+  const bumped = right.map((_, i) => right.map((v, j) => v + (i === j ? 1 : 0)));
+  const more = [...bumped, right.map((v) => v + 1), right.map((v) => v - 1)];
+  return {
+    prompt: `${ask} Answer as ${right.length === 2 ? '(x, y)' : '(x, y, z)'}.`,
+    right: f(tuple(...right)),
+    accept: [tuple(...right)],
+    match: 'math',
+    wrong: withoutPoint(wrong, right).map((w) => f(tuple(...w))),
+    more: more.map((w) => f(tuple(...w))),
+    why,
+  };
+}
+
+function fldPlace(rng) {
+  const [a, b, c, d, t] = [rng.int(1, 5), rng.int(2, 9), rng.int(1, 4), rng.int(1, 3), rng.int(2, 4)];
+  const curve = tuple(inTime([a, 1]), inTime([b, 0], [-c, 1]), inTime([d, 2]));
+  const wrong = [[a * t, b - c * t, 2 * d * t], [a, -c, 2 * d * t], [a * t, b + c * t, d * t * t], [a + t, b - c, d * t]]; // prettier-ignore
+  return fldAt(
+    `A drone is at ${f(curve)}. Where is it at ${f(`t = ${t}`)}?`,
+    [a * t, b - c * t, d * t * t],
+    wrong,
+    `You put in ${t} for ${f('t')} in all three places.`,
+  );
+}
+
+function fldVelocity(rng) {
+  const [a, b, c, t] = [rng.int(1, 4), nonzero(rng, -6, 6), rng.int(1, 2), rng.int(1, 3)];
+  const curve = tuple(inTime([a, 2]), inTime([b, 1]), inTime([c, 3]));
+  const wrong = [[a * t * t, b * t, c * t ** 3], [2 * a, 0, 6 * c * t], [2 * a * t, b * t, 3 * c * t * t], [a * t, b, c * t * t]]; // prettier-ignore
+  const why = `The derivative of each place: ${f(tuple(inTime([2 * a, 1]), b, inTime([3 * c, 2])))}`;
+  return fldAt(`A point is at ${f(curve)}. What's its velocity at ${f(`t = ${t}`)}?`, [2 * a * t, b, 3 * c * t * t], wrong, why);
+}
+
+function fldAccel(rng) {
+  const [a, b, c, t] = [rng.int(1, 3), rng.int(1, 6), nonzero(rng, -7, 7), rng.int(1, 3)];
+  const curve = tuple(inTime([a, 3]), inTime([b, 2]), inTime([c, 1]));
+  const wrong = [[3 * a * t * t, 2 * b * t, c], [6 * a * t, 2 * b, c], [3 * a * t, b, 0], [6 * a, 2 * b, 0]]; // prettier-ignore
+  const why = `You take the derivative twice: ${f(tuple(inTime([6 * a, 1]), 2 * b, 0))}`;
+  return fldAt(`A point is at ${f(curve)}. What's its acceleration at ${f(`t = ${t}`)}?`, [6 * a * t, 2 * b, 0], wrong, why);
+}
+
+function fldSpeed(rng) {
+  const all = rng.pick(TRIOS);
+  const [trio, size] = [all.slice(0, 3), all[3]];
+  const k = rng.int(1, 3);
+  const parts = trio.map((v) => k * v * rng.pick([1, -1]));
+  const total = k * trio.reduce((p, q) => p + q);
+  const wrong = [[total, 1], [k * k * size * size, 1], [k * size + 1, 1], [k * size - 1, 1]]; // prettier-ignore
+  return volIs(
+    `The velocity of a point is ${f(tuple(...parts))}. How fast is it?`,
+    [k * size, 1],
+    wrong,
+    f(`${ROOT}{${parts.map((v) => v ** 2).join(' + ')}}`),
+  );
+}
+
+function fldHelix(rng) {
+  const legs = rng.pick(FIELD_LEGS);
+  const k = rng.int(1, 3);
+  const [r, h, s] = legs.map((v) => k * v);
+  const ask = `How fast is a point on the helix ${f(`(${r}${COS} t, ${r}${SIN} t, ${h}t)`)}?`;
+  return volIs(ask, [s, 1], [[r + h, 1], [r, 1], [h, 1], [s * s, 1]], `${f(`${ROOT}{${r}^2 + ${h}^2}`)}, at every time`); // prettier-ignore
+}
+
+function fldLine(rng) {
+  const n = rng.int(2, 5);
+  const a = [0, 0, 0].map(() => rng.int(-4, 4));
+  const d = a.map(() => nonzero(rng, -3, 3));
+  const b = a.map((v, i) => v + n * d[i]);
+  const plus = (p, q, k = 1) => p.map((v, i) => v + k * q[i]);
+  const ask = `A straight path goes from ${f(tuple(...a))} at ${f('t = 0')} to ${f(tuple(...b))} at ${f(`t = ${n}`)}. Where is it at ${f('t = 1')}?`;
+  return fldAt(ask, plus(a, d), [d, plus(b, d, -1), plus(b, a, -1), plus(a, d, -1)], `One step is ${f(tuple(...d))}, and it's added to the start.`);
+}
+
+function fldSquare(rng) {
+  const [t, p, k] = [rng.int(1, 6), rng.int(1, 6), rng.int(1, 3)];
+  const b = 2 * k * t + p;
+  const ask = `A point is at ${f(tuple('t', inTime([k, 2], [-b, 1])))}. At which time is its velocity at a right angle to the arrow ${f(`(${p}, 1)`)}?`;
+  return volIs(ask, [t, 1], [[b, 2 * k], [b + p, 2 * k], [t + 1, 1], [b, k]], `The dot product has to be 0: ${f(`${p} + (${2 * k}t - ${b}) = 0`)}`); // prettier-ignore
+}
+
+function fldWay(rng) {
+  const [x, y, z, size] = rng.pick(TRIOS);
+  const t = rng.int(2, 9);
+  const ask = `A point has the velocity ${f(tuple(x, y, z))} all the time. How long is its path from ${f('t = 0')} to ${f(`t = ${t}`)}?`;
+  const wrong = [[(x + y + z) * t, 1], [size, 1], [size + t, 1], [size * size * t, 1]]; // prettier-ignore
+  return volIs(ask, [size * t, 1], wrong, `The speed is ${size}, and it goes on for ${t} units of time.`);
+}
+
+function fldTurns(rng) {
+  const [r, h, s] = rng.pick(FIELD_LEGS);
+  const n = rng.int(1, 4);
+  const ask = `How long is the helix ${f(`(${r}${COS} t, ${r}${SIN} t, ${h}t)`)} from ${f('t = 0')} to ${f(`t = ${2 * n}${PI}`)}?`;
+  const wrong = [[2 * n * r, 1], [n * s, 1], [2 * n * (r + h), 1], [2 * n * h, 1]]; // prettier-ignore
+  return volPi(ask, [2 * n * s, 1], wrong, `The speed is ${f(`${ROOT}{${r}^2 + ${h}^2} = ${s}`)} all the time.`);
+}
+
+function fldCubic(rng) {
+  const [a, b, c] = rng.pick(FIELD_CUBICS);
+  const t = rng.int(1, 3);
+  const ask = `How long is the curve ${f(tuple(inTime([a, 1]), inTime([b, 2]), inTime([c, 3])))} from ${f('t = 0')} to ${f(`t = ${t}`)}?`;
+  const wrong = [[a + 3 * c * t * t, 1], [a * t + b * t * t + c * t ** 3, 1], [a * t + 3 * c * t ** 3, 1], [a * t, 1]]; // prettier-ignore
+  return volIs(ask, [a * t + c * t ** 3, 1], wrong, `Below the root there's a square, so the speed is ${f(inTime([a, 0], [3 * c, 2]))}.`);
+}
+
+function fldThread(rng) {
+  const [a, b, c] = rng.pick(FIELD_LEGS);
+  const [n, k] = [rng.int(1, 4), rng.int(1, 3)];
+  const [around, up, right] = [a * k, b * k * n, c * k * n];
+  const turns = n === 1 ? 'once' : `${n} times`;
+  const tube = `A thread winds around a tube ${turns} and climbs ${up} cm evenly on the way. The tube has a circumference of ${around} cm.`;
+  const wrong = [[around * n + up, 1], [around * n, 1], [right + n, 1], [right - 1, 1]]; // prettier-ignore
+  return volIs(`${tube} How long is the thread, in cm?`, [right, 1], wrong, `You roll it out flat: a right triangle with the sides ${around * n} and ${up}`);
+}
+
+function fldCircle(rng) {
+  const [a, b] = [rng.int(2, 9), rng.int(1, 6)];
+  const wrong = [[a, b], [2 * b, a], [b * b, a * a], [b, 2 * a]]; // prettier-ignore
+  return volIs(`A circle has the radius ${f(frac(a, b))}. What's its curvature?`, [b, a], wrong, "It's 1 divided by the radius.");
+}
+
+function fldBend(rng) {
+  const [a, h, k] = [nonzero(rng, -6, 6), nonzero(rng, -5, 5), rng.int(-5, 5)];
+  const inside = `(x ${h > 0 ? '-' : '+'} ${abs(h)})^2`;
+  const tail = k === 0 ? '' : ` ${k < 0 ? '-' : '+'} ${abs(k)}`;
+  const size = abs(a);
+  const ask = `What's the curvature of ${f(`y = ${lead(a)}${inside}${tail}`)} at the point ${f(tuple(h, k))}?`;
+  return volIs(ask, [2 * size, 1], [[size, 1], [1, 2 * size], [4 * size, 1], [size, 2]], `The slope is 0 there, so only ${f(`|y''| = ${2 * size}`)} is left.`); // prettier-ignore
+}
+
+function fldCoil(rng) {
+  const [r, h] = [rng.int(1, 6), rng.int(1, 6)];
+  const below = r * r + h * h;
+  const ask = `What's the curvature of the helix ${f(`(${lead(r)}${COS} t, ${lead(r)}${SIN} t, ${lead(h)}t)`)}?`;
+  const why = `The acceleration has the length ${r} and points to the axis, and the speed squared is ${f(`${r}^2 + ${h}^2 = ${below}`)}.`;
+  return volIs(ask, [r, below], [[1, r], [h, below], [1, r + h], [below, r]], why); // prettier-ignore
+}
+
+function fldSide(rng) {
+  const [v, a, k] = [rng.pick([10, 12, 15, 20, 24, 30]), rng.int(2, 9), rng.int(1, 3)];
+  const radius = 10 * a * k;
+  const ask = `A car goes through a bend with a radius of ${radius} m, at ${v} m/s. How large is its acceleration to the side, in m/s²?`;
+  const wrong = [[v, radius], [radius, v], [v * v, 2 * radius], [2 * v, radius]]; // prettier-ignore
+  return volIs(ask, [v * v, radius], wrong, f(`\\frac{v^2}{R} = \\frac{${v * v}}{${radius}}`));
+}
+
+function fldAlong(rng) {
+  const [p, q, s] = rng.pick(FIELD_LEGS);
+  const [a, b] = [rng.int(1, 9), rng.int(1, 9)];
+  const [dot, cross] = [p * a + q * b, abs(p * b - q * a)];
+  const ask = `At one moment, the velocity is ${f(tuple(p, q))} and the acceleration is ${f(tuple(a, b))}. By how much does the speed grow per unit of time?`;
+  const why = `It's the part along the way: ${f(`\\frac{${p} ${DOT} ${a} + ${q} ${DOT} ${b}}{${s}}`)}`;
+  return volIs(ask, [dot, s], [[dot, 1], [cross, s], [a + b, 1], [dot, s * s]], why); // prettier-ignore
+}
+
+function fldWire(rng) {
+  const [p, q, s] = rng.pick(FIELD_LEGS.slice(0, 6));
+  const [a, b] = [rng.int(1, 5), rng.int(1, 5)];
+  const end = a * p + b * q;
+  const ask = `What is ${f(`${alongC} (${ofTwo([a, 1, 0], [b, 0, 1])}) \\, ds`)} along the straight way from ${f('(0, 0)')} to ${f(tuple(p, q))}?`;
+  const why = `With ${f(`(${p}t, ${q}t)`)}, it's ${f(`${integralFrom(0, 1)}${end}t ${DOT} ${s} \\, dt`)}.`;
+  return volIs(ask, [end * s, 2], [[end, 2], [end * s, 1], [end, 1], [(a + b) * s, 2]], why); // prettier-ignore
+}
+
+function fldArch(rng) {
+  const [k, r] = [rng.int(1, 6), rng.int(1, 6)];
+  const ask = `C is the upper half of the circle around the origin with the radius ${r}. What is ${f(`${alongC} ${lead(k)}y \\, ds`)}?`;
+  const wrong = [[2 * k * r, 1], [k * r * r, 1], [4 * k * r * r, 1], [k * r, 1]]; // prettier-ignore
+  return volIs(ask, [2 * k * r * r, 1], wrong, `${f(`${integralFrom(0, PI)}${lead(k * r)}${SIN} t ${DOT} ${r} \\, dt`)}, and the integral of the sine is 2.`);
+}
+
+function fldMean(rng) {
+  const [a, b, c] = [nonzero(rng, -4, 4), rng.int(1, 5), rng.int(12, 25)];
+  const [m, n, d, e] = [rng.int(-2, 2), rng.int(-1, 3), rng.int(1, 3), rng.int(1, 3)];
+  const at = ([x, y]) => a * x + b * y + c;
+  const [start, end] = [[m - d, n - e], [m + d, n + e]]; // prettier-ignore
+  const way = `A straight wire goes from ${f(tuple(...start))} to ${f(tuple(...end))}.`;
+  const ask = `${way} Its temperature is ${f(ofTwo([a, 1, 0], [b, 0, 1], [c, 0, 0]))}, in degrees. What's the average temperature on the wire?`;
+  const wrong = [[at(start), 1], [at(end), 1], [at(start) + at(end), 1], [c, 1]]; // prettier-ignore
+  return volIs(ask, [at([m, n]), 1], wrong, `It grows evenly, so it's the value in the middle, at ${f(tuple(m, n))}.`);
+}
+
+function fldArrow(rng) {
+  const [a, b, x, y] = [nonzero(rng, -5, 5), nonzero(rng, -4, 4), nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  const field = tuple(ofTwo([1, 1, 1], [a, 0, 0]), ofTwo([b, 1, 0], [-1, 0, 1]));
+  const wrong = [[b * x - y, x * y + a], [x + y + a, b * x - y], [x * y + a, b * x + y], [x * y - a, b * y - x]]; // prettier-ignore
+  const why = `You put in ${x} for ${f('x')} and ${y} for ${f('y')}.`;
+  return fldAt(`Which arrow does the field ${f(field)} have at the point ${f(tuple(x, y))}?`, [x * y + a, b * x - y], wrong, why);
+}
+
+function fldUphill(rng) {
+  const [a, b, x, y] = [rng.int(1, 4), nonzero(rng, -4, 4), nonzero(rng, -4, 4), nonzero(rng, -4, 4)];
+  const slope = 2 * a * x + b * y;
+  const ask = `Which arrow does the gradient field of ${f(`f = ${ofTwo([a, 2, 0], [b, 1, 1])}`)} have at the point ${f(tuple(x, y))}?`;
+  const wrong = [[b * x, slope], [2 * a * x, b * x], [2 * a * x + b, b], [a * x * x, b * x * y]]; // prettier-ignore
+  return fldAt(ask, [slope, b * x], wrong, f(`(${ofTwo([2 * a, 1, 0], [b, 0, 1])}, ${lead(b)}x)`));
+}
+
+function fldSteady(rng) {
+  const [p, q, x, y] = [nonzero(rng, -6, 6), rng.int(1, 6), rng.int(-3, 3), rng.int(-3, 3)];
+  const dx = nonzero(rng, -5, 5);
+  let dy = p * dx > 0 ? rng.int(1, 5) : 7;
+  if (p * dx + q * dy === 0) dy += 1;
+  const work = p * dx + q * dy;
+  const way = `the straight way from ${f(tuple(x, y))} to ${f(tuple(x + dx, y + dy))}`;
+  const wrong = [[p * dx - q * dy, 1], [p * dy + q * dx, 1], [p * (x + dx) + q * (y + dy), 1], [dx + dy, 1], [-work, 1]]; // prettier-ignore
+  const why = `The way is ${f(tuple(dx, dy))}, so it's ${f(`${p} ${DOT} ${inBrackets(dx)} + ${q} ${DOT} ${dy}`)}.`;
+  return volIs(`The force is ${f(tuple(p, q))} everywhere. How much work does it do on ${way}?`, [work, 1], wrong, why);
+}
+
+function fldCurved(rng) {
+  const [a, b, t] = [rng.int(1, 6), rng.int(1, 6), rng.int(1, 3)];
+  const cube = t ** 3;
+  const ask = `How much work does the field ${f(`(${lead(a)}y, ${lead(b)}x)`)} do along ${f('(t, t^2)')} from ${f('t = 0')} to ${f(`t = ${t}`)}?`;
+  const wrong = [[(a + b) * cube, 3], [(a + b) * cube, 1], [(a + 2 * b) * cube, 1], [(2 * a + b) * cube, 3]]; // prettier-ignore
+  return volIs(ask, [(a + 2 * b) * cube, 3], wrong, `The velocity is ${f('(1, 2t)')}, so it's ${f(`${integralFrom(0, t)}${a + 2 * b}t^2 \\, dt`)}.`);
+}
+
+function fldWhirl(rng) {
+  const [k, r] = [rng.int(1, 6), rng.int(1, 6)];
+  const way = rng.pick([1, -1]);
+  const word = way > 0 ? 'counterclockwise' : 'clockwise';
+  const ask = `What does the field ${f(`(-${lead(k)}y, ${lead(k)}x)`)} give along the circle around the origin with the radius ${r}, once ${word}?`;
+  const wrong = [[-way * 2 * k * r * r, 1], [way * 2 * k * r, 1], [way * k * r * r, 1], [way * 4 * k * r * r, 1]]; // prettier-ignore
+  const why = `The arrows lie along the circle and have the length ${k * r}, and the way is ${f(ofPi(2 * r, 1))} long.${way > 0 ? '' : ' You go against them.'}`;
+  return volPi(ask, [way * 2 * k * r * r, 1], wrong, why);
+}
+
+function fldCorner(rng) {
+  let [a, x, y] = [rng.int(1, 6), rng.int(1, 6), rng.int(1, 6)];
+  let b = a + rng.int(1, 5);
+  if (rng.int(0, 1)) [a, b] = [b, a];
+  const ground = rng.int(0, 1) === 0;
+  const [right, other] = ground ? [b, a] : [a, b];
+  const [first, then] = ground ? [y, x] : [x, y];
+  const way = `straight from ${f('(0, 0)')} to ${f(ground ? tuple(x, 0) : tuple(0, y))} and then straight to ${f(tuple(x, y))}`;
+  const wrong = [[other * x * y, 1], [(a + b) * x * y, 1], [(a + b) * x * y, 2], [right * (x + y), 1]]; // prettier-ignore
+  const why = `The first piece gives nothing. On the second one, it's ${f(`${right} ${DOT} ${first} ${DOT} ${then}`)}.`;
+  return volIs(`What is ${f(`${alongC} ${lead(a)}y \\, dx + ${lead(b)}x \\, dy`)}, ${way}?`, [right * x * y, 1], wrong, why);
+}
+
+function fldLoop(rng) {
+  const a = nonzero(rng, -9, 12);
+  let b = nonzero(rng, -9, 12);
+  if (a === b) b = a === -3 ? 2 : a + 3;
+  const ask = `A field gives ${a} along one way from A to B, and ${b} along another one. What does it give if you go to B on the first way and come back on the second one?`;
+  return volIs(ask, [a - b, 1], [[a + b, 1], [b - a, 1], [a * b, 1], [a, 1], [b, 1]], `Backward, the sign changes: ${f(`${a} - ${inBrackets(b)}`)}`); // prettier-ignore
+}
+
+function fldEnds(rng) {
+  const [a, b] = [rng.int(1, 3), nonzero(rng, -5, 5)];
+  let [x, y] = [rng.int(0, 3), rng.int(0, 3)];
+  const [u, v] = [rng.int(1, 4), rng.int(1, 4)];
+  const at = (p, q) => a * p * p * q + b * p;
+  if (at(u, v) === at(x, y)) [x, y] = [u, v + 1];
+  const [start, end] = [at(x, y), at(u, v)];
+  const path = `along a winding path from ${f(tuple(x, y))} to ${f(tuple(u, v))}`;
+  const ask = `The height is ${f(`f = ${ofTwo([a, 2, 1], [b, 1, 0])}`)}. What is ${f(`${alongC} ${DEL} f ${DOT} d${VEC}{r}`)} ${path}?`;
+  const wrong = [[start - end, 1], [end + start, 1], [end, 1], [end - start + b, 1]]; // prettier-ignore
+  return volIs(ask, [end - start, 1], wrong, `Only the ends count: ${f(`${end} - ${inBrackets(start)}`)}`);
+}
+
+function fldWhich(rng) {
+  const [a, b, c] = [rng.int(2, 6), rng.int(1, 5), rng.int(1, 5)];
+  const n = rng.int(1, 3);
+  const good = [
+    tuple(ofTwo([a, 0, 1], [b, 1, 0]), ofTwo([a, 1, 0], [c, 0, 1])),
+    tuple(ofTwo([n + 1, n, 1]), ofTwo([1, n + 1, 0], [c, 0, 0])),
+    tuple(ofTwo([b, 0, 2]), ofTwo([2 * b, 1, 1])),
+  ];
+  const bad = [
+    tuple(ofTwo([-a, 0, 1]), ofTwo([a, 1, 0])),
+    tuple(ofTwo([a, 0, 1], [b, 1, 0]), ofTwo([a + 1, 1, 0])),
+    tuple(ofTwo([b, 0, 2]), ofTwo([b, 1, 1])),
+    tuple(ofTwo([c, 1, 1]), ofTwo([c, 0, 1])),
+  ];
+  const why = `You compare crosswise: ${f('P_y')} and ${f('Q_x')} have to be the same.`;
+  return { prompt: 'Which of these fields has a potential?', right: f(rng.pick(good)), wrong: bad.map(f), why };
+}
+
+function fldMatch(rng) {
+  const [m, k, c] = [rng.int(1, 3), rng.int(1, 6), nonzero(rng, -5, 5)];
+  const a = k * (m + 1);
+  const field = tuple(ofTwo([a, m, 1]), `k${ofTwo([1, m + 1, 0])} ${c < 0 ? '-' : '+'} ${ofTwo([abs(c), 0, 1])}`);
+  const why = `${f(`P_y = ${ofTwo([a, m, 0])}`)} has to be the same as ${f(`Q_x = ${m + 1}k${ofTwo([1, m, 0])}`)}.`;
+  return volIs(`For which ${f('k')} does the field ${f(field)} have a potential?`, [k, 1], [[a, 1], [a * (m + 1), 1], [a, m + 2], [k + 1, 1]], why); // prettier-ignore
+}
+
+function fldHill(rng) {
+  const [a, b, c] = [nonzero(rng, -4, 4), nonzero(rng, -6, 6), nonzero(rng, -4, 4)];
+  const field = tuple(ofTwo([2 * a, 1, 0], [b, 0, 1]), ofTwo([b, 1, 0], [2 * c, 0, 1]));
+  const hill = (p, q, r) => ofTwo([p, 2, 0], [q, 1, 1], [r, 0, 2]);
+  const wrong = [hill(a, 2 * b, c), hill(2 * a, b, 2 * c), hill(a, -b, c), hill(a, b, 0), hill(a, b, -c)];
+  const why = `The first part gives ${f(ofTwo([a, 2, 0], [b, 1, 1]))}, and ${f(ofTwo([c, 0, 2]))} is still missing.`;
+  return volFormula(`Which potential does the field ${f(field)} have, if it's 0 at the origin?`, hill(a, b, c), hill(a, b, c), wrong, why);
+}
+
+function fldHillSpace(rng) {
+  const [a, b, c] = [rng.int(1, 5), nonzero(rng, -4, 4), nonzero(rng, -5, 5)];
+  const field = tuple(ofThree([a, 0, 1, 1], [c, 0, 0, 0]), ofThree([a, 1, 0, 1], [2 * b, 0, 1, 0]), ofThree([a, 1, 1, 0]));
+  const hill = (p, q, r) => ofThree([p, 1, 1, 1], [q, 0, 2, 0], [r, 1, 0, 0]);
+  const wrong = [hill(3 * a, b, c), hill(a, 2 * b, c), hill(a, b, 0), hill(a, -b, c), hill(a, b, -c)];
+  const why = `${f(ofThree([a, 1, 1, 1]))} is behind all three parts, but it counts only once.`;
+  return volFormula(`Which potential does the field ${f(field)} have, if it's 0 at the origin?`, hill(a, b, c), hill(a, b, c), wrong, why);
+}
+
+function fldSlide(rng) {
+  const [height, v] = rng.pick(FIELD_DROPS);
+  const word = rng.pick(['slide', 'track', 'ramp']);
+  const start = `You start from rest and go down a ${word} that's ${height} m high, without friction.`;
+  const ask = `${start} How fast are you at the bottom, in m/s? Use ${f('g = 10')} m/s².`;
+  const why = `${f(`v = ${ROOT}{2gh} = ${ROOT}{${v * v}}`)}, whatever the ${word} looks like`;
+  return volIs(ask, [v, 1], [[v * v, 2], [v, 2], [v * v, 1], [v + 2, 1]], why); // prettier-ignore
+}
+
+function fldSpring(rng) {
+  const [k, x] = [rng.int(1, 12), rng.int(2, 6)];
+  const start = `A spring pulls back with the force ${f(`-${lead(k)}x`)}, in newtons, with ${f('x')} in meters.`;
+  const ask = `${start} How much energy, in joules, is in it at ${f(`x = ${x}`)}?`;
+  return volIs(ask, [k * x * x, 2], [[k * x, 1], [k * x * x, 1], [k * x, 2], [k * k * x, 2]], f(`${integralFrom(0, x)}${lead(k)}x \\, dx`)); // prettier-ignore
+}
+
+function fldForce(rng) {
+  const [a, b, x, y] = [nonzero(rng, -3, 3), nonzero(rng, -4, 4), nonzero(rng, -3, 3), nonzero(rng, -3, 3)];
+  const [p, q] = [2 * a * x + b * y, b * x];
+  const ask = `The potential energy is ${f(`U = ${ofTwo([a, 2, 0], [b, 1, 1])}`)}. Which force acts at the point ${f(tuple(x, y))}?`;
+  const wrong = [[p, q], [-q, -p], [-p, q], [-2 * a * x, -q]]; // prettier-ignore
+  return fldAt(ask, [0 - p, 0 - q], wrong, `The force is ${f(`-${DEL} U`)}, so it points to where the energy is smaller.`);
+}
+
+/** The four numbers of a field (ax + by, cx + dy) whose divergence and curl aren't 0. */
+function fourOf(rng) {
+  const [a, b, c, d] = [0, 0, 0, 0].map(() => nonzero(rng, -7, 7));
+  const other = (n, not) => (n !== not ? n : n + (n === -1 ? 2 : 1));
+  return [a, b, other(c, b), other(d, -a)];
+}
+const evenField = (a, b, c, d) => tuple(ofTwo([a, 1, 0], [b, 0, 1]), ofTwo([c, 1, 0], [d, 0, 1]));
+
+function fldDiv(rng) {
+  const [a, b, c, d] = fourOf(rng);
+  const wrong = [[c - b, 1], [b + c, 1], [a - d, 1], [a + b + c + d, 1], [a * d, 1]]; // prettier-ignore
+  return volIs(`What's the divergence of ${f(evenField(a, b, c, d))}?`, [a + d, 1], wrong, `${f('P_x + Q_y')}: ${f(`${a} + ${inBrackets(d)}`)}`);
+}
+
+function fldCurl(rng) {
+  const [a, b, c, d] = fourOf(rng);
+  const wrong = [[a + d, 1], [b - c, 1], [b + c, 1], [a - d, 1]]; // prettier-ignore
+  return volIs(`What's the curl of ${f(evenField(a, b, c, d))}, as a number?`, [c - b, 1], wrong, `${f('Q_x - P_y')}: ${f(`${c} - ${inBrackets(b)}`)}`);
+}
+
+function fldDivAt(rng) {
+  const [a, b, c, x, y, z] = [0, 0, 0, 0, 0, 0].map(() => rng.int(1, 5));
+  const field = tuple(ofThree([a, 1, 1, 0]), ofThree([b, 0, 1, 1]), ofThree([c, 1, 0, 1]));
+  const wrong = [[a * x + b * y + c * z, 1], [a * x * y + b * y * z + c * x * z, 1], [a + b + c, 1], [a * y + b * z, 1]]; // prettier-ignore
+  const why = f(ofThree([a, 0, 1, 0], [b, 0, 0, 1], [c, 1, 0, 0]));
+  return volIs(`What's the divergence of ${f(field)} at the point ${f(tuple(x, y, z))}?`, [a * y + b * z + c * x, 1], wrong, why);
+}
+
+function fldDivRule(rng) {
+  const [a, b] = [nonzero(rng, -5, 5), nonzero(rng, -5, 5)];
+  const answer = (p, q) => ofTwo([p, 1, 1], [q, 0, 1]);
+  const right = answer(2 * a, 2 * b);
+  const wrong = [answer(a, b), answer(2 * a, b), answer(2 * a, -2 * b), ofTwo([-a, 2, 0]), ofTwo([a, 2, 0], [2 * b, 0, 1])];
+  const why = `${f(ofTwo([2 * a, 1, 1]))} from the first part, and ${f(ofTwo([2 * b, 0, 1]))} from the second one`;
+  return volFormula(`What's the divergence of ${f(tuple(ofTwo([a, 2, 1]), ofTwo([b, 0, 2])))}?`, right, right, wrong, why);
+}
+
+function fldCurlAt(rng) {
+  let [a, b, c] = [rng.int(1, 6), rng.int(1, 6), rng.int(1, 6)];
+  if (a === b && b === c) c = a + 1;
+  const [x, y, z] = [rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)];
+  const field = tuple(ofThree([a, 0, 1, 1]), ofThree([b, 1, 0, 1]), ofThree([c, 1, 1, 0]));
+  const right = [(c - b) * x, (a - c) * y, (b - a) * z];
+  const wrong = [right.map((v) => 0 - v), [right[0], -right[1], right[2]], [(c + b) * x, (a + c) * y, (b + a) * z], [c - b, a - c, b - a]]; // prettier-ignore
+  const why = `${f('(R_y - Q_z, P_z - R_x, Q_x - P_y)')}, where the first part is ${f(`${c}x - ${b}x`)}.`;
+  return fldAt(`What's the curl of ${f(field)} at the point ${f(tuple(x, y, z))}?`, right, wrong, why);
+}
+
+function fldWheel(rng) {
+  const w = rng.int(1, 25);
+  const way = rng.pick([1, -1]);
+  const field = way > 0 ? `(-${lead(w)}y, ${lead(w)}x)` : `(${lead(w)}y, -${lead(w)}x)`;
+  const wrong = [[way * w, 1], [-2 * way * w, 1], [w * w, 1], [-way * w, 1]]; // prettier-ignore
+  const why = "It's twice the angular speed, with a minus if it turns clockwise.";
+  return volIs(`The velocity field of a turning disk is ${f(field)}. What's its curl, as a number?`, [2 * way * w, 1], wrong, why);
+}
+
+function fldSign(rng) {
+  const [name, sign, right] = rng.pick(FIELD_SIGNS);
+  const n = sign * rng.int(1, 40);
+  const why =
+    name === 'divergence'
+      ? "The divergence says how much is added there: with a plus it's a source, and with a minus it's a sink."
+      : 'The curl says how a small wheel turns there: with a plus counterclockwise, and with a minus clockwise.';
+  const wrong = FIELD_SIGNS.map(([, , text]) => text).filter((text) => text !== right);
+  return { prompt: `The ${name} of a field in the plane is ${f(String(n))} at a point. What's there for sure?`, right, wrong, why };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -17865,6 +18283,47 @@ export const KINDS = Object.freeze({
   'vol-bent': kind('double-and-triple-integrals', 'New coordinates', 'advanced', volBent),
   'vol-undo': kind('double-and-triple-integrals', 'New coordinates', 'advanced', volUndo),
   'vol-which': kind('double-and-triple-integrals', 'New coordinates', 'entry', volWhich, false),
+  'fld-place': kind('curves-and-vector-fields', 'Paths in space', 'entry', fldPlace),
+  'fld-velocity': kind('curves-and-vector-fields', 'Paths in space', 'entry', fldVelocity),
+  'fld-accel': kind('curves-and-vector-fields', 'Paths in space', 'intermediate', fldAccel),
+  'fld-speed': kind('curves-and-vector-fields', 'Paths in space', 'entry', fldSpeed),
+  'fld-helix': kind('curves-and-vector-fields', 'Paths in space', 'intermediate', fldHelix),
+  'fld-line': kind('curves-and-vector-fields', 'Paths in space', 'intermediate', fldLine),
+  'fld-square': kind('curves-and-vector-fields', 'Paths in space', 'advanced', fldSquare),
+  'fld-way': kind('curves-and-vector-fields', 'Length and bends', 'entry', fldWay),
+  'fld-turns': kind('curves-and-vector-fields', 'Length and bends', 'intermediate', fldTurns),
+  'fld-cubic': kind('curves-and-vector-fields', 'Length and bends', 'advanced', fldCubic),
+  'fld-thread': kind('curves-and-vector-fields', 'Length and bends', 'intermediate', fldThread),
+  'fld-circle': kind('curves-and-vector-fields', 'Length and bends', 'entry', fldCircle),
+  'fld-bend': kind('curves-and-vector-fields', 'Length and bends', 'intermediate', fldBend),
+  'fld-coil': kind('curves-and-vector-fields', 'Length and bends', 'advanced', fldCoil),
+  'fld-side': kind('curves-and-vector-fields', 'Length and bends', 'intermediate', fldSide),
+  'fld-along': kind('curves-and-vector-fields', 'Length and bends', 'advanced', fldAlong),
+  'fld-wire': kind('curves-and-vector-fields', 'Along a wire', 'intermediate', fldWire),
+  'fld-arch': kind('curves-and-vector-fields', 'Along a wire', 'intermediate', fldArch),
+  'fld-mean': kind('curves-and-vector-fields', 'Along a wire', 'intermediate', fldMean),
+  'fld-arrow': kind('curves-and-vector-fields', 'Fields and work', 'entry', fldArrow),
+  'fld-uphill': kind('curves-and-vector-fields', 'Fields and work', 'intermediate', fldUphill),
+  'fld-steady': kind('curves-and-vector-fields', 'Fields and work', 'entry', fldSteady),
+  'fld-curved': kind('curves-and-vector-fields', 'Fields and work', 'intermediate', fldCurved),
+  'fld-whirl': kind('curves-and-vector-fields', 'Fields and work', 'intermediate', fldWhirl),
+  'fld-corner': kind('curves-and-vector-fields', 'Fields and work', 'intermediate', fldCorner),
+  'fld-loop': kind('curves-and-vector-fields', 'Fields and work', 'entry', fldLoop),
+  'fld-ends': kind('curves-and-vector-fields', 'Hidden hills', 'entry', fldEnds),
+  'fld-which': kind('curves-and-vector-fields', 'Hidden hills', 'intermediate', fldWhich, false),
+  'fld-match': kind('curves-and-vector-fields', 'Hidden hills', 'intermediate', fldMatch),
+  'fld-hill': kind('curves-and-vector-fields', 'Hidden hills', 'intermediate', fldHill),
+  'fld-hill-space': kind('curves-and-vector-fields', 'Hidden hills', 'advanced', fldHillSpace),
+  'fld-slide': kind('curves-and-vector-fields', 'Hidden hills', 'intermediate', fldSlide),
+  'fld-spring': kind('curves-and-vector-fields', 'Hidden hills', 'intermediate', fldSpring),
+  'fld-force': kind('curves-and-vector-fields', 'Hidden hills', 'advanced', fldForce),
+  'fld-div': kind('curves-and-vector-fields', 'Sources and whirls', 'entry', fldDiv),
+  'fld-curl': kind('curves-and-vector-fields', 'Sources and whirls', 'entry', fldCurl),
+  'fld-div-at': kind('curves-and-vector-fields', 'Sources and whirls', 'intermediate', fldDivAt),
+  'fld-div-rule': kind('curves-and-vector-fields', 'Sources and whirls', 'intermediate', fldDivRule),
+  'fld-curl-at': kind('curves-and-vector-fields', 'Sources and whirls', 'advanced', fldCurlAt),
+  'fld-wheel': kind('curves-and-vector-fields', 'Sources and whirls', 'intermediate', fldWheel),
+  'fld-sign': kind('curves-and-vector-fields', 'Sources and whirls', 'entry', fldSign, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

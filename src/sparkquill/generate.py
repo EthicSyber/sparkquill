@@ -86,6 +86,7 @@ TOPICS = (
     Topic("surfaces-and-slopes", "Endless surfaces and slopes", "Functions of two letters: cuts and level curves, partial derivatives, tangent planes, the gradient, slopes in every direction, and the chain rule.", "math"),
     Topic("peaks-and-valleys", "Endless peaks and valleys", "Level places and what they are, the best line, the closest point, the best value in a region and on a curve, Lagrange multipliers, and gradient descent.", "math"),
     Topic("double-and-triple-integrals", "Endless double and triple integrals", "Volumes from slices, regions with any border, both orders, averages and balance points, round coordinates, solids, and the Jacobian.", "math"),
+    Topic("curves-and-vector-fields", "Endless curves and vector fields", "Velocity and speed in space, lengths and bends, integrals along a wire and through a field, potentials, energy, divergence and curl.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -12362,6 +12363,364 @@ def _vol_which(rng: Rng) -> Made:
     return {"prompt": f"{start} {what}. What's the easiest choice?", "right": VOLUME_WAYS[right], "wrong": [w for i, w in enumerate(VOLUME_WAYS) if i != right], "why": why}
 
 
+COS, SIN, INT, VEC, DEL = "\\cos", "\\sin", "\\int", "\\vec", "\\nabla"
+FIELD_LEGS = ((3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (8, 6, 10), (6, 8, 10), (8, 15, 17), (15, 8, 17))
+#: (a, b, c) so that the curve (at, bt^2, ct^3) has the speed a + 3ct^2.
+FIELD_CUBICS = ((6, 3, 1), (3, 3, 2), (2, 3, 3), (1, 3, 6), (6, 6, 4), (12, 6, 2), (24, 6, 1))
+#: A height in meters, and how fast you are after it, with g = 10.
+FIELD_DROPS = (("0.2", 2), ("0.8", 4), ("1.8", 6), ("3.2", 8), ("5", 10), ("7.2", 12), ("9.8", 14), ("12.8", 16), ("16.2", 18), ("20", 20), ("45", 30))
+FIELD_SIGNS = (("divergence", 1, "A source"), ("divergence", -1, "A sink"), ("curl", 1, "A whirl that turns counterclockwise"), ("curl", -1, "A whirl that turns clockwise"))
+
+
+def _in_time(*terms: tuple[int, int]) -> str:
+    return _of_two(*terms, letters="t")
+
+
+def _tuple(*parts: object) -> str:
+    return "(" + ", ".join(map(str, parts)) + ")"
+
+
+def _fld_at(ask: str, right: tuple, wrong: list[tuple], why: str) -> Made:
+    """A question whose answer is a list of two or three numbers."""
+    bumped = [tuple(v + (i == j) for j, v in enumerate(right)) for i in range(len(right))]
+    more = [*bumped, tuple(v + 1 for v in right), tuple(v - 1 for v in right)]
+    return {"prompt": f"{ask} Answer as {'(x, y)' if len(right) == 2 else '(x, y, z)'}.", "right": _f(_tuple(*right)), "accept": [_tuple(*right)], "match": "math",
+            "wrong": [_f(_tuple(*w)) for w in _without(wrong, right)], "more": [_f(_tuple(*w)) for w in more], "why": why}
+
+
+def _fld_place(rng: Rng) -> Made:
+    a, b, c, d, t = rng.int(1, 5), rng.int(2, 9), rng.int(1, 4), rng.int(1, 3), rng.int(2, 4)
+    curve = _tuple(_in_time((a, 1)), _in_time((b, 0), (-c, 1)), _in_time((d, 2)))
+    return _fld_at(f"A drone is at {_f(curve)}. Where is it at {_f(f't = {t}')}?", (a * t, b - c * t, d * t * t),
+                   [(a * t, b - c * t, 2 * d * t), (a, -c, 2 * d * t), (a * t, b + c * t, d * t * t), (a + t, b - c, d * t)], f"You put in {t} for {_f('t')} in all three places.")
+
+
+def _fld_velocity(rng: Rng) -> Made:
+    a, b, c, t = rng.int(1, 4), _nonzero(rng, -6, 6), rng.int(1, 2), rng.int(1, 3)
+    curve = _tuple(_in_time((a, 2)), _in_time((b, 1)), _in_time((c, 3)))
+    return _fld_at(f"A point is at {_f(curve)}. What's its velocity at {_f(f't = {t}')}?", (2 * a * t, b, 3 * c * t * t),
+                   [(a * t * t, b * t, c * t ** 3), (2 * a, 0, 6 * c * t), (2 * a * t, b * t, 3 * c * t * t), (a * t, b, c * t * t)], f"The derivative of each place: {_f(_tuple(_in_time((2 * a, 1)), b, _in_time((3 * c, 2))))}")
+
+
+def _fld_accel(rng: Rng) -> Made:
+    a, b, c, t = rng.int(1, 3), rng.int(1, 6), _nonzero(rng, -7, 7), rng.int(1, 3)
+    curve = _tuple(_in_time((a, 3)), _in_time((b, 2)), _in_time((c, 1)))
+    return _fld_at(f"A point is at {_f(curve)}. What's its acceleration at {_f(f't = {t}')}?", (6 * a * t, 2 * b, 0),
+                   [(3 * a * t * t, 2 * b * t, c), (6 * a * t, 2 * b, c), (3 * a * t, b, 0), (6 * a, 2 * b, 0)], f"You take the derivative twice: {_f(_tuple(_in_time((6 * a, 1)), 2 * b, 0))}")
+
+
+def _fld_speed(rng: Rng) -> Made:
+    *trio, size = rng.pick(TRIOS)
+    k = rng.int(1, 3)
+    parts = [k * v * rng.pick((1, -1)) for v in trio]
+    total = k * sum(trio)
+    return _vol_is(f"The velocity of a point is {_f(_tuple(*parts))}. How fast is it?", (k * size, 1), [(total, 1), (k * k * size * size, 1), (k * size + 1, 1), (k * size - 1, 1)],
+                   f"{_f(f'{ROOT}{{{parts[0] ** 2} + {parts[1] ** 2} + {parts[2] ** 2}}}')}")
+
+
+def _fld_helix(rng: Rng) -> Made:
+    r, h, s = rng.pick(FIELD_LEGS)
+    k = rng.int(1, 3)
+    r, h, s = k * r, k * h, k * s
+    return _vol_is(f"How fast is a point on the helix {_f(f'({r}{COS} t, {r}{SIN} t, {h}t)')}?", (s, 1), [(r + h, 1), (r, 1), (h, 1), (s * s, 1)],
+                   f"{_f(f'{ROOT}{{{r}^2 + {h}^2}}')}, at every time")
+
+
+def _fld_line(rng: Rng) -> Made:
+    n = rng.int(2, 5)
+    a = tuple(rng.int(-4, 4) for _ in range(3))
+    d = tuple(_nonzero(rng, -3, 3) for _ in range(3))
+    b = tuple(p + n * q for p, q in zip(a, d))
+    return _fld_at(f"A straight path goes from {_f(_tuple(*a))} at {_f('t = 0')} to {_f(_tuple(*b))} at {_f(f't = {n}')}. Where is it at {_f('t = 1')}?", tuple(p + q for p, q in zip(a, d)),
+                   [d, tuple(p - q for p, q in zip(b, d)), tuple(q - p for p, q in zip(a, b)), tuple(p - q for p, q in zip(a, d))], f"One step is {_f(_tuple(*d))}, and it's added to the start.")
+
+
+def _fld_square(rng: Rng) -> Made:
+    t, p, k = rng.int(1, 6), rng.int(1, 6), rng.int(1, 3)
+    b = 2 * k * t + p
+    curve = _tuple("t", _in_time((k, 2), (-b, 1)))
+    return _vol_is(f"A point is at {_f(curve)}. At which time is its velocity at a right angle to the arrow {_f(f'({p}, 1)')}?", (t, 1), [(b, 2 * k), (b + p, 2 * k), (t + 1, 1), (b, k)],
+                   f"The dot product has to be 0: {_f(f'{p} + ({2 * k}t - {b}) = 0')}")
+
+
+def _fld_way(rng: Rng) -> Made:
+    *trio, size = rng.pick(TRIOS)
+    t = rng.int(2, 9)
+    return _vol_is(f"A point has the velocity {_f(_tuple(*trio))} all the time. How long is its path from {_f('t = 0')} to {_f(f't = {t}')}?", (size * t, 1),
+                   [(sum(trio) * t, 1), (size, 1), (size + t, 1), (size * size * t, 1)], f"The speed is {size}, and it goes on for {t} units of time.")
+
+
+def _fld_turns(rng: Rng) -> Made:
+    r, h, s = rng.pick(FIELD_LEGS)
+    n = rng.int(1, 4)
+    return _vol_pi(f"How long is the helix {_f(f'({r}{COS} t, {r}{SIN} t, {h}t)')} from {_f('t = 0')} to {_f(f't = {2 * n}{PI}')}?", (2 * n * s, 1), [(2 * n * r, 1), (n * s, 1), (2 * n * (r + h), 1), (2 * n * h, 1)],
+                   f"The speed is {_f(f'{ROOT}{{{r}^2 + {h}^2}} = {s}')} all the time.")
+
+
+def _fld_cubic(rng: Rng) -> Made:
+    a, b, c = rng.pick(FIELD_CUBICS)
+    t = rng.int(1, 3)
+    curve = _tuple(_in_time((a, 1)), _in_time((b, 2)), _in_time((c, 3)))
+    return _vol_is(f"How long is the curve {_f(curve)} from {_f('t = 0')} to {_f(f't = {t}')}?", (a * t + c * t ** 3, 1),
+                   [(a + 3 * c * t * t, 1), (a * t + b * t * t + c * t ** 3, 1), (a * t + 3 * c * t ** 3, 1), (a * t, 1)], f"Below the root there's a square, so the speed is {_f(_in_time((a, 0), (3 * c, 2)))}.")
+
+
+def _fld_thread(rng: Rng) -> Made:
+    a, b, c = rng.pick(FIELD_LEGS)
+    n, k = rng.int(1, 4), rng.int(1, 3)
+    around, up, right = a * k, b * k * n, c * k * n
+    turns = "once" if n == 1 else f"{n} times"
+    return _vol_is(f"A thread winds around a tube {turns} and climbs {up} cm evenly on the way. The tube has a circumference of {around} cm. How long is the thread, in cm?", (right, 1),
+                   [(around * n + up, 1), (around * n, 1), (right + n, 1), (right - 1, 1)], f"You roll it out flat: a right triangle with the sides {around * n} and {up}")
+
+
+def _fld_circle(rng: Rng) -> Made:
+    a, b = rng.int(2, 9), rng.int(1, 6)
+    r = _frac(a, b)
+    return _vol_is(f"A circle has the radius {_f(r)}. What's its curvature?", (b, a), [(a, b), (2 * b, a), (b * b, a * a), (b, 2 * a)], "It's 1 divided by the radius.")
+
+
+def _fld_bend(rng: Rng) -> Made:
+    a, h, k = _nonzero(rng, -6, 6), _nonzero(rng, -5, 5), rng.int(-5, 5)
+    inside = f"(x {'-' if h > 0 else '+'} {abs(h)})^2"
+    tail = "" if k == 0 else f" {'-' if k < 0 else '+'} {abs(k)}"
+    size = abs(a)
+    return _vol_is(f"What's the curvature of {_f(f'y = {_lead(a)}{inside}{tail}')} at the point {_f(_tuple(h, k))}?", (2 * size, 1), [(size, 1), (1, 2 * size), (4 * size, 1), (size, 2)],
+                   f"The slope is 0 there, so only {_f(f'|y{chr(39) * 2}| = {2 * size}')} is left.")
+
+
+def _fld_coil(rng: Rng) -> Made:
+    r, h = rng.int(1, 6), rng.int(1, 6)
+    below = r * r + h * h
+    return _vol_is(f"What's the curvature of the helix {_f(f'({_lead(r)}{COS} t, {_lead(r)}{SIN} t, {_lead(h)}t)')}?", (r, below), [(1, r), (h, below), (1, r + h), (below, r)],
+                   f"The acceleration has the length {r} and points to the axis, and the speed squared is {_f(f'{r}^2 + {h}^2 = {below}')}.")
+
+
+def _fld_side(rng: Rng) -> Made:
+    v, a, k = rng.pick((10, 12, 15, 20, 24, 30)), rng.int(2, 9), rng.int(1, 3)
+    radius = 10 * a * k
+    return _vol_is(f"A car goes through a bend with a radius of {radius} m, at {v} m/s. How large is its acceleration to the side, in m/s²?", (v * v, radius),
+                   [(v, radius), (radius, v), (v * v, 2 * radius), (2 * v, radius)], f"{_f(f'{FRAC}{{v^2}}{{R}} = {FRAC}{{{v * v}}}{{{radius}}}')}")
+
+
+def _fld_along(rng: Rng) -> Made:
+    p, q, s = rng.pick(FIELD_LEGS)
+    a, b = rng.int(1, 9), rng.int(1, 9)
+    dot, cross = p * a + q * b, abs(p * b - q * a)
+    return _vol_is(f"At one moment, the velocity is {_f(_tuple(p, q))} and the acceleration is {_f(_tuple(a, b))}. By how much does the speed grow per unit of time?", (dot, s),
+                   [(dot, 1), (cross, s), (a + b, 1), (dot, s * s)], f"It's the part along the way: {_f(f'{FRAC}{{{p} {DOT} {a} + {q} {DOT} {b}}}{{{s}}}')}")
+
+
+def _fld_wire(rng: Rng) -> Made:
+    p, q, s = rng.pick(FIELD_LEGS[:6])
+    a, b = rng.int(1, 5), rng.int(1, 5)
+    end = a * p + b * q
+    return _vol_is(f"What is {_f(f'{INT}_C ({_of_two((a, 1, 0), (b, 0, 1))}) {THIN} ds')} along the straight way from {_f('(0, 0)')} to {_f(_tuple(p, q))}?", (end * s, 2),
+                   [(end, 2), (end * s, 1), (end, 1), ((a + b) * s, 2)], f"With {_f(f'({p}t, {q}t)')}, it's {_f(f'{_int(0, 1)}{end}t {DOT} {s} {THIN} dt')}.")
+
+
+def _fld_arch(rng: Rng) -> Made:
+    k, r = rng.int(1, 6), rng.int(1, 6)
+    return _vol_is(f"C is the upper half of the circle around the origin with the radius {r}. What is {_f(f'{INT}_C {_lead(k)}y {THIN} ds')}?", (2 * k * r * r, 1), [(2 * k * r, 1), (k * r * r, 1), (4 * k * r * r, 1), (k * r, 1)],
+                   f"{_f(f'{_int(0, PI)}{_lead(k * r)}{SIN} t {DOT} {r} {THIN} dt')}, and the integral of the sine is 2.")
+
+
+def _fld_mean(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -4, 4), rng.int(1, 5), rng.int(12, 25)
+    m, n, d, e = rng.int(-2, 2), rng.int(-1, 3), rng.int(1, 3), rng.int(1, 3)
+    at = lambda x, y: a * x + b * y + c  # noqa: E731
+    start, end = (m - d, n - e), (m + d, n + e)
+    return _vol_is(f"A straight wire goes from {_f(_tuple(*start))} to {_f(_tuple(*end))}. Its temperature is {_f(_of_two((a, 1, 0), (b, 0, 1), (c, 0, 0)))}, in degrees. What's the average temperature on the wire?",
+                   (at(m, n), 1), [(at(*start), 1), (at(*end), 1), (at(*start) + at(*end), 1), (c, 1)], f"It grows evenly, so it's the value in the middle, at {_f(_tuple(m, n))}.")
+
+
+def _fld_arrow(rng: Rng) -> Made:
+    a, b, x, y = _nonzero(rng, -5, 5), _nonzero(rng, -4, 4), _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    field = _tuple(_of_two((1, 1, 1), (a, 0, 0)), _of_two((b, 1, 0), (-1, 0, 1)))
+    return _fld_at(f"Which arrow does the field {_f(field)} have at the point {_f(_tuple(x, y))}?", (x * y + a, b * x - y),
+                   [(b * x - y, x * y + a), (x + y + a, b * x - y), (x * y + a, b * x + y), (x * y - a, b * y - x)], f"You put in {x} for {_f('x')} and {y} for {_f('y')}.")
+
+
+def _fld_uphill(rng: Rng) -> Made:
+    a, b, x, y = rng.int(1, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4), _nonzero(rng, -4, 4)
+    return _fld_at(f"Which arrow does the gradient field of {_f(f'f = {_of_two((a, 2, 0), (b, 1, 1))}')} have at the point {_f(_tuple(x, y))}?", (2 * a * x + b * y, b * x),
+                   [(b * x, 2 * a * x + b * y), (2 * a * x, b * x), (2 * a * x + b, b), (a * x * x, b * x * y)], f"{_f(f'({_of_two((2 * a, 1, 0), (b, 0, 1))}, {_lead(b)}x)')}")
+
+
+def _fld_steady(rng: Rng) -> Made:
+    p, q, x, y = _nonzero(rng, -6, 6), rng.int(1, 6), rng.int(-3, 3), rng.int(-3, 3)
+    dx = _nonzero(rng, -5, 5)
+    dy = rng.int(1, 5) if p * dx > 0 else 7
+    work = p * dx + q * dy
+    if work == 0:
+        dy, work = dy + 1, work + q
+    return _vol_is(f"The force is {_f(_tuple(p, q))} everywhere. How much work does it do on the straight way from {_f(_tuple(x, y))} to {_f(_tuple(x + dx, y + dy))}?", (work, 1),
+                   [(p * dx - q * dy, 1), (p * dy + q * dx, 1), (p * (x + dx) + q * (y + dy), 1), (dx + dy, 1), (-work, 1)], f"The way is {_f(_tuple(dx, dy))}, so it's {_f(f'{p} {DOT} {_held(dx)} + {q} {DOT} {dy}')}.")
+
+
+def _fld_curved(rng: Rng) -> Made:
+    a, b, t = rng.int(1, 6), rng.int(1, 6), rng.int(1, 3)
+    cube = t ** 3
+    return _vol_is(f"How much work does the field {_f(f'({_lead(a)}y, {_lead(b)}x)')} do along {_f('(t, t^2)')} from {_f('t = 0')} to {_f(f't = {t}')}?", ((a + 2 * b) * cube, 3),
+                   [((a + b) * cube, 3), ((a + b) * cube, 1), ((a + 2 * b) * cube, 1), ((2 * a + b) * cube, 3)], f"The velocity is {_f('(1, 2t)')}, so it's {_f(f'{_int(0, t)}{a + 2 * b}t^2 {THIN} dt')}.")
+
+
+def _fld_whirl(rng: Rng) -> Made:
+    k, r = rng.int(1, 6), rng.int(1, 6)
+    way = rng.pick((1, -1))
+    word = "counterclockwise" if way > 0 else "clockwise"
+    return _vol_pi(f"What does the field {_f(f'(-{_lead(k)}y, {_lead(k)}x)')} give along the circle around the origin with the radius {r}, once {word}?", (way * 2 * k * r * r, 1),
+                   [(-way * 2 * k * r * r, 1), (way * 2 * k * r, 1), (way * k * r * r, 1), (way * 4 * k * r * r, 1)],
+                   f"The arrows lie along the circle and have the length {k * r}, and the way is {_f(_of_pi(2 * r, 1))} long." + ("" if way > 0 else " You go against them."))
+
+
+def _fld_corner(rng: Rng) -> Made:
+    a, x, y = rng.int(1, 6), rng.int(1, 6), rng.int(1, 6)
+    b = a + rng.int(1, 5)
+    if rng.int(0, 1):
+        a, b = b, a
+    first = rng.int(0, 1)
+    mid = (x, 0) if first == 0 else (0, y)
+    right, other = (b, a) if first == 0 else (a, b)
+    return _vol_is(f"What is {_f(f'{INT}_C {_lead(a)}y {THIN} dx + {_lead(b)}x {THIN} dy')}, straight from {_f('(0, 0)')} to {_f(_tuple(*mid))} and then straight to {_f(_tuple(x, y))}?", (right * x * y, 1),
+                   [(other * x * y, 1), ((a + b) * x * y, 1), ((a + b) * x * y, 2), (right * (x + y), 1)], f"The first piece gives nothing. On the second one, it's {_f(f'{right} {DOT} {y if first == 0 else x} {DOT} {x if first == 0 else y}')}.")
+
+
+def _fld_loop(rng: Rng) -> Made:
+    a = _nonzero(rng, -9, 12)
+    b = _nonzero(rng, -9, 12)
+    if a == b:
+        b = a + 3 if a != -3 else 2
+    return _vol_is(f"A field gives {a} along one way from A to B, and {b} along another one. What does it give if you go to B on the first way and come back on the second one?", (a - b, 1),
+                   [(a + b, 1), (b - a, 1), (a * b, 1), (a, 1), (b, 1)], f"Backward, the sign changes: {_f(f'{a} - {_held(b)}')}")
+
+
+def _fld_ends(rng: Rng) -> Made:
+    a, b = rng.int(1, 3), _nonzero(rng, -5, 5)
+    x, y, u, v = rng.int(0, 3), rng.int(0, 3), rng.int(1, 4), rng.int(1, 4)
+    at = lambda p, q: a * p * p * q + b * p  # noqa: E731
+    if at(u, v) == at(x, y):
+        x, y = u, v + 1
+    start, end = at(x, y), at(u, v)
+    return _vol_is(f"The height is {_f(f'f = {_of_two((a, 2, 1), (b, 1, 0))}')}. What is {_f(f'{INT}_C {DEL} f {DOT} d{VEC}{{r}}')} along a winding path from {_f(_tuple(x, y))} to {_f(_tuple(u, v))}?", (end - start, 1),
+                   [(start - end, 1), (end + start, 1), (end, 1), (end - start + b, 1)], f"Only the ends count: {_f(f'{end} - {_held(start)}')}")
+
+
+def _fld_which(rng: Rng) -> Made:
+    a, b, c = rng.int(2, 6), rng.int(1, 5), rng.int(1, 5)
+    n = rng.int(1, 3)
+    good = [_tuple(_of_two((a, 0, 1), (b, 1, 0)), _of_two((a, 1, 0), (c, 0, 1))), _tuple(_of_two((n + 1, n, 1)), _of_two((1, n + 1, 0), (c, 0, 0))), _tuple(_of_two((b, 0, 2)), _of_two((2 * b, 1, 1)))]
+    bad = [_tuple(_of_two((-a, 0, 1)), _of_two((a, 1, 0))), _tuple(_of_two((a, 0, 1), (b, 1, 0)), _of_two((a + 1, 1, 0))), _tuple(_of_two((b, 0, 2)), _of_two((b, 1, 1))),
+           _tuple(_of_two((c, 1, 1)), _of_two((c, 0, 1)))]
+    return {"prompt": "Which of these fields has a potential?", "right": _f(rng.pick(good)), "wrong": [_f(w) for w in bad], "why": f"You compare crosswise: {_f('P_y')} and {_f('Q_x')} have to be the same."}
+
+
+def _fld_match(rng: Rng) -> Made:
+    m, k, c = rng.int(1, 3), rng.int(1, 6), _nonzero(rng, -5, 5)
+    a = k * (m + 1)
+    field = _tuple(_of_two((a, m, 1)), f"k{_of_two((1, m + 1, 0))} {'-' if c < 0 else '+'} {_of_two((abs(c), 0, 1))}")
+    return _vol_is(f"For which {_f('k')} does the field {_f(field)} have a potential?", (k, 1), [(a, 1), (a * (m + 1), 1), (a, m + 2), (k + 1, 1)],
+                   f"{_f(f'P_y = {_of_two((a, m, 0))}')} has to be the same as {_f(f'Q_x = {m + 1}k{_of_two((1, m, 0))}')}.")
+
+
+def _fld_hill(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -4, 4), _nonzero(rng, -6, 6), _nonzero(rng, -4, 4)
+    field = _tuple(_of_two((2 * a, 1, 0), (b, 0, 1)), _of_two((b, 1, 0), (2 * c, 0, 1)))
+    hill = lambda p, q, r: _of_two((p, 2, 0), (q, 1, 1), (r, 0, 2))  # noqa: E731
+    return _vol_formula(f"Which potential does the field {_f(field)} have, if it's 0 at the origin?", hill(a, b, c), hill(a, b, c), [hill(a, 2 * b, c), hill(2 * a, b, 2 * c), hill(a, -b, c), hill(a, b, 0), hill(a, b, -c)],
+                        f"The first part gives {_f(_of_two((a, 2, 0), (b, 1, 1)))}, and {_f(_of_two((c, 0, 2)))} is still missing.")
+
+
+def _fld_hill_space(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 5), _nonzero(rng, -4, 4), _nonzero(rng, -5, 5)
+    three = lambda *terms: _of_two(*terms, letters="xyz")  # noqa: E731
+    field = _tuple(three((a, 0, 1, 1), (c, 0, 0, 0)), three((a, 1, 0, 1), (2 * b, 0, 1, 0)), three((a, 1, 1, 0)))
+    hill = lambda p, q, r: three((p, 1, 1, 1), (q, 0, 2, 0), (r, 1, 0, 0))  # noqa: E731
+    return _vol_formula(f"Which potential does the field {_f(field)} have, if it's 0 at the origin?", hill(a, b, c), hill(a, b, c), [hill(3 * a, b, c), hill(a, 2 * b, c), hill(a, b, 0), hill(a, -b, c), hill(a, b, -c)],
+                        f"{_f(three((a, 1, 1, 1)))} is behind all three parts, but it counts only once.")
+
+
+def _fld_slide(rng: Rng) -> Made:
+    height, v = rng.pick(FIELD_DROPS)
+    word = rng.pick(("slide", "track", "ramp"))
+    return _vol_is(f"You start from rest and go down a {word} that's {height} m high, without friction. How fast are you at the bottom, in m/s? Use {_f('g = 10')} m/s².", (v, 1),
+                   [(v * v, 2), (v, 2), (v * v, 1), (v + 2, 1)], f"{_f(f'v = {ROOT}{{2gh}} = {ROOT}{{{v * v}}}')}, whatever the {word} looks like")
+
+
+def _fld_spring(rng: Rng) -> Made:
+    k, x = rng.int(1, 12), rng.int(2, 6)
+    return _vol_is(f"A spring pulls back with the force {_f(f'-{_lead(k)}x')}, in newtons, with {_f('x')} in meters. How much energy, in joules, is in it at {_f(f'x = {x}')}?", (k * x * x, 2),
+                   [(k * x, 1), (k * x * x, 1), (k * x, 2), (k * k * x, 2)], f"{_f(f'{_int(0, x)}{_lead(k)}x {THIN} dx')}")
+
+
+def _fld_force(rng: Rng) -> Made:
+    a, b, x, y = _nonzero(rng, -3, 3), _nonzero(rng, -4, 4), _nonzero(rng, -3, 3), _nonzero(rng, -3, 3)
+    p, q = 2 * a * x + b * y, b * x
+    return _fld_at(f"The potential energy is {_f(f'U = {_of_two((a, 2, 0), (b, 1, 1))}')}. Which force acts at the point {_f(_tuple(x, y))}?", (-p, -q),
+                   [(p, q), (-q, -p), (-p, q), (-2 * a * x, -q)], f"The force is {_f(f'-{DEL} U')}, so it points to where the energy is smaller.")
+
+
+def _four(rng: Rng) -> tuple[int, int, int, int]:
+    a, b = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+    c, d = _nonzero(rng, -7, 7), _nonzero(rng, -7, 7)
+    return a, b, (c if c != b else c + (1 if c != -1 else 2)), (d if d != -a else d + (1 if d != -1 else 2))
+
+
+def _fld_div(rng: Rng) -> Made:
+    a, b, c, d = _four(rng)
+    field = _tuple(_of_two((a, 1, 0), (b, 0, 1)), _of_two((c, 1, 0), (d, 0, 1)))
+    return _vol_is(f"What's the divergence of {_f(field)}?", (a + d, 1), [(c - b, 1), (b + c, 1), (a - d, 1), (a + b + c + d, 1), (a * d, 1)], f"{_f('P_x + Q_y')}: {_f(f'{a} + {_held(d)}')}")
+
+
+def _fld_curl(rng: Rng) -> Made:
+    a, b, c, d = _four(rng)
+    field = _tuple(_of_two((a, 1, 0), (b, 0, 1)), _of_two((c, 1, 0), (d, 0, 1)))
+    return _vol_is(f"What's the curl of {_f(field)}, as a number?", (c - b, 1), [(a + d, 1), (b - c, 1), (b + c, 1), (a - d, 1)], f"{_f('Q_x - P_y')}: {_f(f'{c} - {_held(b)}')}")
+
+
+def _fld_div_at(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)
+    x, y, z = rng.int(1, 5), rng.int(1, 5), rng.int(1, 5)
+    three = lambda *term: _of_two(term, letters="xyz")  # noqa: E731
+    field = _tuple(three(a, 1, 1, 0), three(b, 0, 1, 1), three(c, 1, 0, 1))
+    return _vol_is(f"What's the divergence of {_f(field)} at the point {_f(_tuple(x, y, z))}?", (a * y + b * z + c * x, 1), [(a * x + b * y + c * z, 1), (a * x * y + b * y * z + c * x * z, 1), (a + b + c, 1), (a * y + b * z, 1)],
+                   f"{_f(_of_two((a, 0, 1, 0), (b, 0, 0, 1), (c, 1, 0, 0), letters='xyz'))}")
+
+
+def _fld_div_rule(rng: Rng) -> Made:
+    a, b = _nonzero(rng, -5, 5), _nonzero(rng, -5, 5)
+    answer = lambda p, q: _of_two((p, 1, 1), (q, 0, 1))  # noqa: E731
+    right = answer(2 * a, 2 * b)
+    return _vol_formula(f"What's the divergence of {_f(_tuple(_of_two((a, 2, 1)), _of_two((b, 0, 2))))}?", right, right, [answer(a, b), answer(2 * a, b), answer(2 * a, -2 * b), _of_two((-a, 2, 0)), _of_two((a, 2, 0), (2 * b, 0, 1))],
+                        f"{_f(_of_two((2 * a, 1, 1)))} from the first part, and {_f(_of_two((2 * b, 0, 1)))} from the second one")
+
+
+def _fld_curl_at(rng: Rng) -> Made:
+    a, b, c = rng.int(1, 6), rng.int(1, 6), rng.int(1, 6)
+    if a == b == c:
+        c = a + 1
+    x, y, z = rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)
+    three = lambda *term: _of_two(term, letters="xyz")  # noqa: E731
+    field = _tuple(three(a, 0, 1, 1), three(b, 1, 0, 1), three(c, 1, 1, 0))
+    right = ((c - b) * x, (a - c) * y, (b - a) * z)
+    return _fld_at(f"What's the curl of {_f(field)} at the point {_f(_tuple(x, y, z))}?", right, [tuple(-v for v in right), ((c - b) * x, (c - a) * y, (b - a) * z), ((c + b) * x, (a + c) * y, (b + a) * z), (c - b, a - c, b - a)],
+                   f"{_f('(R_y - Q_z, P_z - R_x, Q_x - P_y)')}, where the first part is {_f(f'{c}x - {b}x')}.")
+
+
+def _fld_wheel(rng: Rng) -> Made:
+    w = rng.int(1, 25)
+    way = rng.pick((1, -1))
+    field = f"(-{_lead(w)}y, {_lead(w)}x)" if way > 0 else f"({_lead(w)}y, -{_lead(w)}x)"
+    return _vol_is(f"The velocity field of a turning disk is {_f(field)}. What's its curl, as a number?", (2 * way * w, 1), [(way * w, 1), (-2 * way * w, 1), (w * w, 1), (-way * w, 1)], "It's twice the angular speed, with a minus if it turns clockwise.")
+
+
+def _fld_sign(rng: Rng) -> Made:
+    name, sign, right = rng.pick(FIELD_SIGNS)
+    n = sign * rng.int(1, 40)
+    why = "The divergence says how much is added there: with a plus it's a source, and with a minus it's a sink." if name == "divergence" else "The curl says how a small wheel turns there: with a plus counterclockwise, and with a minus clockwise."
+    return {"prompt": f"The {name} of a field in the plane is {_f(str(n))} at a point. What's there for sure?", "right": right, "wrong": [text for *_, text in FIELD_SIGNS if text != right], "why": why}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -13707,6 +14066,47 @@ KINDS: dict[str, Kind] = {
     "vol-bent": Kind("double-and-triple-integrals", "New coordinates", "advanced", _vol_bent),
     "vol-undo": Kind("double-and-triple-integrals", "New coordinates", "advanced", _vol_undo),
     "vol-which": Kind("double-and-triple-integrals", "New coordinates", "entry", _vol_which, typed=False),
+    "fld-place": Kind("curves-and-vector-fields", "Paths in space", "entry", _fld_place),
+    "fld-velocity": Kind("curves-and-vector-fields", "Paths in space", "entry", _fld_velocity),
+    "fld-accel": Kind("curves-and-vector-fields", "Paths in space", "intermediate", _fld_accel),
+    "fld-speed": Kind("curves-and-vector-fields", "Paths in space", "entry", _fld_speed),
+    "fld-helix": Kind("curves-and-vector-fields", "Paths in space", "intermediate", _fld_helix),
+    "fld-line": Kind("curves-and-vector-fields", "Paths in space", "intermediate", _fld_line),
+    "fld-square": Kind("curves-and-vector-fields", "Paths in space", "advanced", _fld_square),
+    "fld-way": Kind("curves-and-vector-fields", "Length and bends", "entry", _fld_way),
+    "fld-turns": Kind("curves-and-vector-fields", "Length and bends", "intermediate", _fld_turns),
+    "fld-cubic": Kind("curves-and-vector-fields", "Length and bends", "advanced", _fld_cubic),
+    "fld-thread": Kind("curves-and-vector-fields", "Length and bends", "intermediate", _fld_thread),
+    "fld-circle": Kind("curves-and-vector-fields", "Length and bends", "entry", _fld_circle),
+    "fld-bend": Kind("curves-and-vector-fields", "Length and bends", "intermediate", _fld_bend),
+    "fld-coil": Kind("curves-and-vector-fields", "Length and bends", "advanced", _fld_coil),
+    "fld-side": Kind("curves-and-vector-fields", "Length and bends", "intermediate", _fld_side),
+    "fld-along": Kind("curves-and-vector-fields", "Length and bends", "advanced", _fld_along),
+    "fld-wire": Kind("curves-and-vector-fields", "Along a wire", "intermediate", _fld_wire),
+    "fld-arch": Kind("curves-and-vector-fields", "Along a wire", "intermediate", _fld_arch),
+    "fld-mean": Kind("curves-and-vector-fields", "Along a wire", "intermediate", _fld_mean),
+    "fld-arrow": Kind("curves-and-vector-fields", "Fields and work", "entry", _fld_arrow),
+    "fld-uphill": Kind("curves-and-vector-fields", "Fields and work", "intermediate", _fld_uphill),
+    "fld-steady": Kind("curves-and-vector-fields", "Fields and work", "entry", _fld_steady),
+    "fld-curved": Kind("curves-and-vector-fields", "Fields and work", "intermediate", _fld_curved),
+    "fld-whirl": Kind("curves-and-vector-fields", "Fields and work", "intermediate", _fld_whirl),
+    "fld-corner": Kind("curves-and-vector-fields", "Fields and work", "intermediate", _fld_corner),
+    "fld-loop": Kind("curves-and-vector-fields", "Fields and work", "entry", _fld_loop),
+    "fld-ends": Kind("curves-and-vector-fields", "Hidden hills", "entry", _fld_ends),
+    "fld-which": Kind("curves-and-vector-fields", "Hidden hills", "intermediate", _fld_which, typed=False),
+    "fld-match": Kind("curves-and-vector-fields", "Hidden hills", "intermediate", _fld_match),
+    "fld-hill": Kind("curves-and-vector-fields", "Hidden hills", "intermediate", _fld_hill),
+    "fld-hill-space": Kind("curves-and-vector-fields", "Hidden hills", "advanced", _fld_hill_space),
+    "fld-slide": Kind("curves-and-vector-fields", "Hidden hills", "intermediate", _fld_slide),
+    "fld-spring": Kind("curves-and-vector-fields", "Hidden hills", "intermediate", _fld_spring),
+    "fld-force": Kind("curves-and-vector-fields", "Hidden hills", "advanced", _fld_force),
+    "fld-div": Kind("curves-and-vector-fields", "Sources and whirls", "entry", _fld_div),
+    "fld-curl": Kind("curves-and-vector-fields", "Sources and whirls", "entry", _fld_curl),
+    "fld-div-at": Kind("curves-and-vector-fields", "Sources and whirls", "intermediate", _fld_div_at),
+    "fld-div-rule": Kind("curves-and-vector-fields", "Sources and whirls", "intermediate", _fld_div_rule),
+    "fld-curl-at": Kind("curves-and-vector-fields", "Sources and whirls", "advanced", _fld_curl_at),
+    "fld-wheel": Kind("curves-and-vector-fields", "Sources and whirls", "intermediate", _fld_wheel),
+    "fld-sign": Kind("curves-and-vector-fields", "Sources and whirls", "entry", _fld_sign, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 

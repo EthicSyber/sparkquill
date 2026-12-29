@@ -5516,6 +5516,406 @@
       }
     },
     {
+      "line": "velocity((cos(t), sin(t), t), pi)",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right), \\pi\\right)",
+        "text": "[0, -1, 1]",
+        "tex": "\\left[0, -1, 1\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[-sin(t), cos(t), 1]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "Put in t = pi.",
+            "text": "[0, -1, 1]",
+            "tex": "\\left[0, -1, 1\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[1, 0, 0]",
+            "tex": "\\left[1, 0, 0\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(0, -1, 1)"
+            ],
+            [
+              "speed",
+              "sqrt(2)"
+            ],
+            [
+              "acceleration",
+              "(1, 0, 0)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tangentline((t, t^2, t^3), 1)",
+      "result": {
+        "typed": "\\operatorname{tangentline}\\left(\\left(t, t^{2}, t^{3}\\right), 1\\right)",
+        "text": "(t + 1, 2t + 1, 3t + 1)",
+        "tex": "\\text{(t + 1, 2t + 1, 3t + 1)}",
+        "steps": [
+          {
+            "say": "The point at t = 1:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The velocity:",
+            "text": "[1, 2t, 3t^2]",
+            "tex": "\\left[1, 2t, 3t^{2}\\right]"
+          },
+          {
+            "say": "The velocity there:",
+            "text": "[1, 2, 3]",
+            "tex": "\\left[1, 2, 3\\right]"
+          },
+          {
+            "say": "Start at the point, and go along the arrow. Here, t counts from the moment of touching.",
+            "text": "[t + 1, 2t + 1, 3t + 1]",
+            "tex": "\\left[t + 1, 2t + 1, 3t + 1\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((cos(t), sin(t), t), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2sqrt(2)*pi",
+        "tex": "2 \\sqrt{2} \\pi",
+        "decimal": "8.885765876",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[-sin(t), cos(t), 1]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(sqrt(2), t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\sqrt{2} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(2)*t",
+            "tex": "\\sqrt{2}t"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "2sqrt(2)*pi",
+            "tex": "2 \\sqrt{2} \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvature((t, t^2), 0)",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(t, t^{2}\\right), 0\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[1, 2t], [0, 2]",
+            "tex": "\\left[1, 2t\\right],\\; \\left[0, 2\\right]"
+          },
+          {
+            "say": "At t = 0:",
+            "text": "[1, 0], [0, 2]",
+            "tex": "\\left[1, 0\\right],\\; \\left[0, 2\\right]"
+          },
+          {
+            "say": "x' times y'' minus y' times x'':",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "The speed:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Take the size, and divide by the speed to the power of 3.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "The circle that fits best there has the radius 1/2."
+      }
+    },
+    {
+      "line": "motion((0, -10), (3, 20), (0, 2))",
+      "result": {
+        "typed": "\\operatorname{motion}\\left(\\left(0, -10\\right), \\left(3, 20\\right), \\left(0, 2\\right)\\right)",
+        "text": "(3t, -5t^2 + 20t + 2)",
+        "tex": "\\text{(3t, -5t^2 + 20t + 2)}",
+        "steps": [
+          {
+            "say": "Integrate the acceleration, and add the velocity at the start:",
+            "text": "[3, 20 - 10t]",
+            "tex": "\\left[3, 20 - 10t\\right]"
+          },
+          {
+            "say": "Integrate the velocity, and add the place at the start:",
+            "text": "[3t, -5t^2 + 20t + 2]",
+            "tex": "\\left[3t, -5t^{2} + 20t + 2\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "alongcurve(x*y, (cos(t), sin(t)), (t, 0, pi/2))",
+      "result": {
+        "typed": "\\operatorname{alongcurve}\\left(x y, \\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, \\frac{\\pi}{2}\\right)\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The function on the curve:",
+            "text": "cos(t)*sin(t)",
+            "tex": "\\cos\\left(t\\right) \\sin\\left(t\\right)"
+          },
+          {
+            "say": "A small piece of the curve is the speed times a small time. The speed:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Multiply, and integrate:",
+            "text": "integrate(cos(t)*sin(t), t, 0, pi/2)",
+            "tex": "\\int_{0}^{\\frac{\\pi}{2}} \\cos\\left(t\\right) \\sin\\left(t\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sin(t)^2/2",
+            "tex": "\\frac{\\sin^{2}\\left(t\\right)}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "work((-y, x), (cos(t), sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(-y, x\\right), \\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Their dot product:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(1, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "The curl of this field isn't 0, so another way between the same points can give another number."
+      }
+    },
+    {
+      "line": "potential((2x*y, x^2 + 1))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(2x y, x^{2} + 1\\right)\\right)",
+        "text": "x^2*y + y",
+        "tex": "x^{2}y + y",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "2x, 2x",
+            "tex": "2x,\\; 2x"
+          },
+          {
+            "say": "They're the same, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y.",
+            "text": "x^2*y",
+            "tex": "x^{2}y"
+          },
+          {
+            "say": "The derivative for y still needs 1, so integrate that for y, and add it.",
+            "text": "x^2*y + y",
+            "tex": "x^{2}y + y"
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "divergence((x*y, y^2, z))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(x y, y^{2}, z\\right)\\right)",
+        "text": "3y + 1",
+        "tex": "3y + 1",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[y, 2y, 1]",
+            "tex": "\\left[y, 2y, 1\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "3y + 1",
+            "tex": "3y + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curl((-y, x))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(-y, x\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, minus the one of the first part for y:",
+            "text": "1 - (-1)",
+            "tex": "1 - \\left(-1\\right)"
+          }
+        ],
+        "note": "A small wheel spins counterclockwise."
+      }
+    },
+    {
+      "line": "drift((-y, x), (1, 0), 0.1, 10)",
+      "result": {
+        "typed": "\\operatorname{drift}\\left(\\left(-y, x\\right), \\left(1, 0\\right), 0.1, 10\\right)",
+        "text": "(0.538971, 0.842473)",
+        "tex": "\\text{(0.538971, 0.842473)}",
+        "steps": [
+          {
+            "say": "In each step, go half of it along the arrow, and look at the arrow there. Then do the whole step of 1/10 with this second arrow."
+          }
+        ],
+        "note": "These are decimals, rounded to 6 digits.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "y",
+            "arrow"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "(0, 1)"
+            ],
+            [
+              "1",
+              "0.995",
+              "0.1",
+              "(-0.1, 0.995)"
+            ],
+            [
+              "2",
+              "0.980025",
+              "0.199",
+              "(-0.199, 0.980025)"
+            ],
+            [
+              "3",
+              "0.955225",
+              "0.296008",
+              "(-0.296008, 0.955225)"
+            ],
+            [
+              "4",
+              "0.920848",
+              "0.39005",
+              "(-0.39005, 0.920848)"
+            ],
+            [
+              "5",
+              "0.877239",
+              "0.480185",
+              "(-0.480185, 0.877239)"
+            ],
+            [
+              "6",
+              "0.824834",
+              "0.565507",
+              "(-0.565507, 0.824834)"
+            ],
+            [
+              "7",
+              "0.764159",
+              "0.645163",
+              "(-0.645163, 0.764159)"
+            ],
+            [
+              "8",
+              "0.695822",
+              "0.718353",
+              "(-0.718353, 0.695822)"
+            ],
+            [
+              "9",
+              "0.620508",
+              "0.784344",
+              "(-0.784344, 0.620508)"
+            ],
+            [
+              "10",
+              "0.538971",
+              "0.842473",
+              "(-0.842473, 0.538971)"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "det([[1, 2], [3, 4]])",
       "result": {
         "typed": "\\operatorname{det}\\left(\\begin{bmatrix}1 & 2 \\\\ 3 & 4\\end{bmatrix}\\right)",
@@ -16240,6 +16640,2596 @@
       "result": {
         "error": "SQ_MATH_DOMAIN",
         "message": "The point needs numbers, not letters.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "velocity((cos(t), sin(t), t))",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right)\\right)",
+        "text": "[-sin(t), cos(t), 1]",
+        "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[-sin(t), cos(t), 1]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[-cos(t), -sin(t), 0]",
+            "tex": "\\left[-\\cos\\left(t\\right), -\\sin\\left(t\\right), 0\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(-sin(t), cos(t), 1)"
+            ],
+            [
+              "speed",
+              "sqrt(2)"
+            ],
+            [
+              "acceleration",
+              "(-cos(t), -sin(t), 0)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "velocity((cos(t), sin(t), t), pi)",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right), \\pi\\right)",
+        "text": "[0, -1, 1]",
+        "tex": "\\left[0, -1, 1\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[-sin(t), cos(t), 1]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "Put in t = pi.",
+            "text": "[0, -1, 1]",
+            "tex": "\\left[0, -1, 1\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[1, 0, 0]",
+            "tex": "\\left[1, 0, 0\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(0, -1, 1)"
+            ],
+            [
+              "speed",
+              "sqrt(2)"
+            ],
+            [
+              "acceleration",
+              "(1, 0, 0)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "velocity((t^2, t^3))",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(t^{2}, t^{3}\\right)\\right)",
+        "text": "[2t, 3t^2]",
+        "tex": "\\left[2t, 3t^{2}\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[2t, 3t^2]",
+            "tex": "\\left[2t, 3t^{2}\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "abs(t)*sqrt(9t^2 + 4)",
+            "tex": "\\left|t\\right| \\cdot \\sqrt{9t^{2} + 4}"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[2, 6t]",
+            "tex": "\\left[2, 6t\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(2t, 3t^2)"
+            ],
+            [
+              "speed",
+              "abs(t)*sqrt(9t^2 + 4)"
+            ],
+            [
+              "acceleration",
+              "(2, 6t)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "velocity((t^2, t^3), 0)",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(t^{2}, t^{3}\\right), 0\\right)",
+        "text": "[0, 0]",
+        "tex": "\\left[0, 0\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[2t, 3t^2]",
+            "tex": "\\left[2t, 3t^{2}\\right]"
+          },
+          {
+            "say": "Put in t = 0.",
+            "text": "[0, 0]",
+            "tex": "\\left[0, 0\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[2, 0]",
+            "tex": "\\left[2, 0\\right]"
+          }
+        ],
+        "note": "The point stands still at this moment, so there is no direction.",
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(0, 0)"
+            ],
+            [
+              "speed",
+              "0"
+            ],
+            [
+              "acceleration",
+              "(2, 0)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "velocity((3t, 3t^2, 2t^3), 1)",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(3t, 3t^{2}, 2t^{3}\\right), 1\\right)",
+        "text": "[3, 6, 6]",
+        "tex": "\\left[3, 6, 6\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[3, 6t, 6t^2]",
+            "tex": "\\left[3, 6t, 6t^{2}\\right]"
+          },
+          {
+            "say": "Put in t = 1.",
+            "text": "[3, 6, 6]",
+            "tex": "\\left[3, 6, 6\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "9",
+            "tex": "9"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[0, 6, 12]",
+            "tex": "\\left[0, 6, 12\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(3, 6, 6)"
+            ],
+            [
+              "speed",
+              "9"
+            ],
+            [
+              "acceleration",
+              "(0, 6, 12)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "velocity((t - sin(t), 1 - cos(t)))",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(t - \\sin\\left(t\\right), 1 - \\cos\\left(t\\right)\\right)\\right)",
+        "text": "[1 - cos(t), sin(t)]",
+        "tex": "\\left[1 - \\cos\\left(t\\right), \\sin\\left(t\\right)\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[1 - cos(t), sin(t)]",
+            "tex": "\\left[1 - \\cos\\left(t\\right), \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "2abs(sin(t/2))",
+            "tex": "2 \\left|\\sin\\left(\\frac{t}{2}\\right)\\right|"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[sin(t), cos(t)]",
+            "tex": "\\left[\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(1 - cos(t), sin(t))"
+            ],
+            [
+              "speed",
+              "2abs(sin(t/2))"
+            ],
+            [
+              "acceleration",
+              "(sin(t), cos(t))"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "velocity((e^t*cos(t), e^t*sin(t)))",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(e^{t} \\cos\\left(t\\right), e^{t} \\sin\\left(t\\right)\\right)\\right)",
+        "text": "[e^t*cos(t) - e^t*sin(t), e^t*cos(t) + e^t*sin(t)]",
+        "tex": "\\left[e^{t} \\cos\\left(t\\right) - e^{t} \\sin\\left(t\\right), e^{t} \\cos\\left(t\\right) + e^{t} \\sin\\left(t\\right)\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[e^t*cos(t) - e^t*sin(t), e^t*cos(t) + e^t*sin(t)]",
+            "tex": "\\left[e^{t} \\cos\\left(t\\right) - e^{t} \\sin\\left(t\\right), e^{t} \\cos\\left(t\\right) + e^{t} \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "sqrt(2)*e^t",
+            "tex": "\\sqrt{2}e^{t}"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[-2e^t*sin(t), 2e^t*cos(t)]",
+            "tex": "\\left[-2e^{t} \\sin\\left(t\\right), 2e^{t} \\cos\\left(t\\right)\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(e^t*cos(t) - e^t*sin(t), e^t*cos(t) + e^t*sin(t))"
+            ],
+            [
+              "speed",
+              "sqrt(2)*e^t"
+            ],
+            [
+              "acceleration",
+              "(-2e^t*sin(t), 2e^t*cos(t))"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "velocity((a*cos(w*t), a*sin(w*t)))",
+      "result": {
+        "typed": "\\operatorname{velocity}\\left(\\left(a \\cos\\left(w t\\right), a \\sin\\left(w t\\right)\\right)\\right)",
+        "text": "[-a*w*sin(t*w), a*w*cos(t*w)]",
+        "tex": "\\left[-a w \\sin\\left(t w\\right), a w \\cos\\left(t w\\right)\\right]",
+        "steps": [
+          {
+            "say": "The derivative of each coordinate is the velocity:",
+            "text": "[-a*w*sin(t*w), a*w*cos(t*w)]",
+            "tex": "\\left[-a w \\sin\\left(t w\\right), a w \\cos\\left(t w\\right)\\right]"
+          },
+          {
+            "say": "The speed is the length of this arrow:",
+            "text": "abs(a)*abs(w)",
+            "tex": "\\left|a\\right| \\cdot \\left|w\\right|"
+          },
+          {
+            "say": "The derivative of the velocity is the acceleration:",
+            "text": "[-a*w^2*cos(t*w), -a*w^2*sin(t*w)]",
+            "tex": "\\left[-a w^{2} \\cos\\left(t w\\right), -a w^{2} \\sin\\left(t w\\right)\\right]"
+          }
+        ],
+        "table": {
+          "head": [
+            "what",
+            "value"
+          ],
+          "rows": [
+            [
+              "velocity",
+              "(-a*w*sin(t*w), a*w*cos(t*w))"
+            ],
+            [
+              "speed",
+              "abs(a)*abs(w)"
+            ],
+            [
+              "acceleration",
+              "(-a*w^2*cos(t*w), -a*w^2*sin(t*w))"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tangentline((t, t^2, t^3), 1)",
+      "result": {
+        "typed": "\\operatorname{tangentline}\\left(\\left(t, t^{2}, t^{3}\\right), 1\\right)",
+        "text": "(t + 1, 2t + 1, 3t + 1)",
+        "tex": "\\text{(t + 1, 2t + 1, 3t + 1)}",
+        "steps": [
+          {
+            "say": "The point at t = 1:",
+            "text": "[1, 1, 1]",
+            "tex": "\\left[1, 1, 1\\right]"
+          },
+          {
+            "say": "The velocity:",
+            "text": "[1, 2t, 3t^2]",
+            "tex": "\\left[1, 2t, 3t^{2}\\right]"
+          },
+          {
+            "say": "The velocity there:",
+            "text": "[1, 2, 3]",
+            "tex": "\\left[1, 2, 3\\right]"
+          },
+          {
+            "say": "Start at the point, and go along the arrow. Here, t counts from the moment of touching.",
+            "text": "[t + 1, 2t + 1, 3t + 1]",
+            "tex": "\\left[t + 1, 2t + 1, 3t + 1\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangentline((cos(t), sin(t)), pi/2)",
+      "result": {
+        "typed": "\\operatorname{tangentline}\\left(\\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\frac{\\pi}{2}\\right)",
+        "text": "(-t, 1)",
+        "tex": "\\text{(-t, 1)}",
+        "steps": [
+          {
+            "say": "The point at t = pi/2:",
+            "text": "[0, 1]",
+            "tex": "\\left[0, 1\\right]"
+          },
+          {
+            "say": "The velocity:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The velocity there:",
+            "text": "[-1, 0]",
+            "tex": "\\left[-1, 0\\right]"
+          },
+          {
+            "say": "Start at the point, and go along the arrow. Here, t counts from the moment of touching.",
+            "text": "[-t, 1]",
+            "tex": "\\left[-t, 1\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "tangentline((t^2, t^3), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The point stands still at this moment, so its velocity gives no line.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "curvelength((cos(t), sin(t), t), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2sqrt(2)*pi",
+        "tex": "2 \\sqrt{2} \\pi",
+        "decimal": "8.885765876",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[-sin(t), cos(t), 1]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(sqrt(2), t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\sqrt{2} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(2)*t",
+            "tex": "\\sqrt{2}t"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "2sqrt(2)*pi",
+            "tex": "2 \\sqrt{2} \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((3t, 4t), (t, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(3t, 4t\\right), \\left(t, 0, 2\\right)\\right)",
+        "text": "10",
+        "tex": "10",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[3, 4]",
+            "tex": "\\left[3, 4\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(5, t, 0, 2)",
+            "tex": "\\int_{0}^{2} 5 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(5, t, 0, 2) = 10",
+            "tex": "\\int_{0}^{2} 5 \\, dt = 10"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((t, t^2), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(t, t^{2}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "sqrt(5)/2 + ln(2 + sqrt(5))/4",
+        "tex": "\\frac{\\sqrt{5}}{2} + \\frac{\\ln\\left(2 + \\sqrt{5}\\right)}{4}",
+        "decimal": "1.478942858",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[1, 2t]",
+            "tex": "\\left[1, 2t\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "sqrt(4t^2 + 1)",
+            "tex": "\\sqrt{4t^{2} + 1}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(sqrt(4t^2 + 1), t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{4t^{2} + 1} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t*sqrt(4t^2 + 1)/2 + ln(abs(2t + sqrt(4t^2 + 1)))/4",
+            "tex": "\\frac{t \\sqrt{4t^{2} + 1}}{2} + \\frac{\\ln\\left(\\left|2t + \\sqrt{4t^{2} + 1}\\right|\\right)}{4}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "sqrt(5)/2 + ln(2 + sqrt(5))/4",
+            "tex": "\\frac{\\sqrt{5}}{2} + \\frac{\\ln\\left(2 + \\sqrt{5}\\right)}{4}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((t^2, t^3), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(t^{2}, t^{3}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "(13sqrt(13) - 8)/27",
+        "tex": "\\frac{13 \\sqrt{13} - 8}{27}",
+        "decimal": "1.439709873",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[2t, 3t^2]",
+            "tex": "\\left[2t, 3t^{2}\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "t*sqrt(9t^2 + 4)",
+            "tex": "t \\sqrt{9t^{2} + 4}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(t*sqrt(9t^2 + 4), t, 0, 1)",
+            "tex": "\\int_{0}^{1} t \\sqrt{9t^{2} + 4} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "(9t^2 + 4)^(3/2)/27",
+            "tex": "\\frac{\\left(9t^{2} + 4\\right)^{\\frac{3}{2}}}{27}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "(13sqrt(13) - 8)/27",
+            "tex": "\\frac{13 \\sqrt{13} - 8}{27}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((3t, 3t^2, 2t^3), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(3t, 3t^{2}, 2t^{3}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[3, 6t, 6t^2]",
+            "tex": "\\left[3, 6t, 6t^{2}\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "6t^2 + 3",
+            "tex": "6t^{2} + 3"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(6t^2 + 3, t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(6t^{2} + 3\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2t^3 + 3t",
+            "tex": "2t^{3} + 3t"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "5",
+            "tex": "5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((t - sin(t), 1 - cos(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(t - \\sin\\left(t\\right), 1 - \\cos\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "8",
+        "tex": "8",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[1 - cos(t), sin(t)]",
+            "tex": "\\left[1 - \\cos\\left(t\\right), \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "2sin(t/2)",
+            "tex": "2 \\sin\\left(\\frac{t}{2}\\right)"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(2sin(t/2), t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 2 \\sin\\left(\\frac{t}{2}\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "-4cos(t/2)",
+            "tex": "-4 \\cos\\left(\\frac{t}{2}\\right)"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "8",
+            "tex": "8"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((cos(t)^3, sin(t)^3), (t, 0, pi/2))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(\\cos^{3}\\left(t\\right), \\sin^{3}\\left(t\\right)\\right), \\left(t, 0, \\frac{\\pi}{2}\\right)\\right)",
+        "text": "3/2",
+        "tex": "\\frac{3}{2}",
+        "decimal": "1.5",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[-3cos(t)^2*sin(t), 3cos(t)*sin(t)^2]",
+            "tex": "\\left[-3 \\cos^{2}\\left(t\\right) \\sin\\left(t\\right), 3 \\cos\\left(t\\right) \\sin^{2}\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "3cos(t)*sin(t)",
+            "tex": "3 \\cos\\left(t\\right) \\sin\\left(t\\right)"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(3cos(t)*sin(t), t, 0, pi/2)",
+            "tex": "\\int_{0}^{\\frac{\\pi}{2}} 3 \\cos\\left(t\\right) \\sin\\left(t\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "3sin(t)^2/2",
+            "tex": "\\frac{3 \\sin^{2}\\left(t\\right)}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "3/2",
+            "tex": "\\frac{3}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((e^t*cos(t), e^t*sin(t)), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(e^{t} \\cos\\left(t\\right), e^{t} \\sin\\left(t\\right)\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "sqrt(2)*e - sqrt(2)",
+        "tex": "\\sqrt{2}e - \\sqrt{2}",
+        "decimal": "2.430017466",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[e^t*cos(t) - e^t*sin(t), e^t*cos(t) + e^t*sin(t)]",
+            "tex": "\\left[e^{t} \\cos\\left(t\\right) - e^{t} \\sin\\left(t\\right), e^{t} \\cos\\left(t\\right) + e^{t} \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "sqrt(2)*e^t",
+            "tex": "\\sqrt{2}e^{t}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(sqrt(2)*e^t, t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{2}e^{t} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(2)*e^t",
+            "tex": "\\sqrt{2}e^{t}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "sqrt(2)*e - sqrt(2)",
+            "tex": "\\sqrt{2}e - \\sqrt{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvelength((e^t, e^(-t), sqrt(2)*t), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(e^{t}, e^{-t}, \\sqrt{2}t\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "2.350402387",
+        "tex": "2.350402387",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[e^t, -1/e^t, sqrt(2)]",
+            "tex": "\\left[e^{t}, -\\frac{1}{e^{t}}, \\sqrt{2}\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "sqrt(1/e^(2t) + e^(2t) + 2)",
+            "tex": "\\sqrt{\\frac{1}{e^{2t}} + e^{2t} + 2}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(sqrt(1/e^(2t) + e^(2t) + 2), t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{\\frac{1}{e^{2t}} + e^{2t} + 2} \\, dt"
+          },
+          {
+            "say": "SparkQuill finds no antiderivative for t, so it adds up very many small parts.",
+            "text": "integrate(sqrt(1/e^(2t) + e^(2t) + 2), t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{\\frac{1}{e^{2t}} + e^{2t} + 2} \\, dt"
+          }
+        ],
+        "note": "This is a decimal."
+      }
+    },
+    {
+      "line": "curvelength((2cos(t), sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(2 \\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "9.688448221",
+        "tex": "9.688448221",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[-2sin(t), cos(t)]",
+            "tex": "\\left[-2 \\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "sqrt(4 - 3cos(t)^2)",
+            "tex": "\\sqrt{4 - 3 \\cos^{2}\\left(t\\right)}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(sqrt(4 - 3cos(t)^2), t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\sqrt{4 - 3 \\cos^{2}\\left(t\\right)} \\, dt"
+          },
+          {
+            "say": "SparkQuill finds no antiderivative for t, so it adds up very many small parts.",
+            "text": "integrate(sqrt(4 - 3cos(t)^2), t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\sqrt{4 - 3 \\cos^{2}\\left(t\\right)} \\, dt"
+          }
+        ],
+        "note": "This is a decimal."
+      }
+    },
+    {
+      "line": "curvelength((t, t^2, t^3), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{curvelength}\\left(\\left(t, t^{2}, t^{3}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "1.863022983",
+        "tex": "1.863022983",
+        "steps": [
+          {
+            "say": "The velocity:",
+            "text": "[1, 2t, 3t^2]",
+            "tex": "\\left[1, 2t, 3t^{2}\\right]"
+          },
+          {
+            "say": "The speed is its length:",
+            "text": "sqrt(9t^4 + 4t^2 + 1)",
+            "tex": "\\sqrt{9t^{4} + 4t^{2} + 1}"
+          },
+          {
+            "say": "Integrate the speed over the time.",
+            "text": "integrate(sqrt(9t^4 + 4t^2 + 1), t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{9t^{4} + 4t^{2} + 1} \\, dt"
+          },
+          {
+            "say": "SparkQuill finds no antiderivative for t, so it adds up very many small parts.",
+            "text": "integrate(sqrt(9t^4 + 4t^2 + 1), t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\sqrt{9t^{4} + 4t^{2} + 1} \\, dt"
+          }
+        ],
+        "note": "This is a decimal."
+      }
+    },
+    {
+      "line": "curvature((t, t^2), 0)",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(t, t^{2}\\right), 0\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[1, 2t], [0, 2]",
+            "tex": "\\left[1, 2t\\right],\\; \\left[0, 2\\right]"
+          },
+          {
+            "say": "At t = 0:",
+            "text": "[1, 0], [0, 2]",
+            "tex": "\\left[1, 0\\right],\\; \\left[0, 2\\right]"
+          },
+          {
+            "say": "x' times y'' minus y' times x'':",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "The speed:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Take the size, and divide by the speed to the power of 3.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "The circle that fits best there has the radius 1/2."
+      }
+    },
+    {
+      "line": "curvature((t, t^2))",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(t, t^{2}\\right)\\right)",
+        "text": "2/(4t^2 + 1)^(3/2)",
+        "tex": "\\frac{2}{\\left(4t^{2} + 1\\right)^{\\frac{3}{2}}}",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[1, 2t], [0, 2]",
+            "tex": "\\left[1, 2t\\right],\\; \\left[0, 2\\right]"
+          },
+          {
+            "say": "x' times y'' minus y' times x'':",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "The speed:",
+            "text": "sqrt(4t^2 + 1)",
+            "tex": "\\sqrt{4t^{2} + 1}"
+          },
+          {
+            "say": "Take the size, and divide by the speed to the power of 3.",
+            "text": "2/(4t^2 + 1)^(3/2)",
+            "tex": "\\frac{2}{\\left(4t^{2} + 1\\right)^{\\frac{3}{2}}}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curvature((3cos(t), 3sin(t)))",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(3 \\cos\\left(t\\right), 3 \\sin\\left(t\\right)\\right)\\right)",
+        "text": "1/3",
+        "tex": "\\frac{1}{3}",
+        "decimal": "0.3333333333",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[-3sin(t), 3cos(t)], [-3cos(t), -3sin(t)]",
+            "tex": "\\left[-3 \\sin\\left(t\\right), 3 \\cos\\left(t\\right)\\right],\\; \\left[-3 \\cos\\left(t\\right), -3 \\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "x' times y'' minus y' times x'':",
+            "text": "9",
+            "tex": "9"
+          },
+          {
+            "say": "The speed:",
+            "text": "3",
+            "tex": "3"
+          },
+          {
+            "say": "Take the size, and divide by the speed to the power of 3.",
+            "text": "1/3",
+            "tex": "\\frac{1}{3}"
+          }
+        ],
+        "note": "The circle that fits best has the radius 3."
+      }
+    },
+    {
+      "line": "curvature((cos(t), sin(t), t))",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right)\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[-sin(t), cos(t), 1], [-cos(t), -sin(t), 0]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right],\\; \\left[-\\cos\\left(t\\right), -\\sin\\left(t\\right), 0\\right]"
+          },
+          {
+            "say": "Their cross product:",
+            "text": "[sin(t), -cos(t), 1]",
+            "tex": "\\left[\\sin\\left(t\\right), -\\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "The speed:",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "Take the length, and divide by the speed to the power of 3.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ],
+        "note": "The circle that fits best has the radius 2."
+      }
+    },
+    {
+      "line": "curvature((2t, 3t + 1))",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(2t, 3t + 1\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[2, 3], [0, 0]",
+            "tex": "\\left[2, 3\\right],\\; \\left[0, 0\\right]"
+          },
+          {
+            "say": "x' times y'' minus y' times x'':",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "The speed:",
+            "text": "sqrt(13)",
+            "tex": "\\sqrt{13}"
+          },
+          {
+            "say": "Take the size, and divide by the speed to the power of 3.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "It never bends."
+      }
+    },
+    {
+      "line": "curvature((t, t^2, t^3), 0)",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(t, t^{2}, t^{3}\\right), 0\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[1, 2t, 3t^2], [0, 2, 6t]",
+            "tex": "\\left[1, 2t, 3t^{2}\\right],\\; \\left[0, 2, 6t\\right]"
+          },
+          {
+            "say": "At t = 0:",
+            "text": "[1, 0, 0], [0, 2, 0]",
+            "tex": "\\left[1, 0, 0\\right],\\; \\left[0, 2, 0\\right]"
+          },
+          {
+            "say": "Their cross product:",
+            "text": "[0, 0, 2]",
+            "tex": "\\left[0, 0, 2\\right]"
+          },
+          {
+            "say": "The speed:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Take the length, and divide by the speed to the power of 3.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "The circle that fits best there has the radius 1/2."
+      }
+    },
+    {
+      "line": "curvature((t^2, t^3), 0)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The point stands still there, so the formula has no value.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "curvature((2cos(t), sin(t)), 0)",
+      "result": {
+        "typed": "\\operatorname{curvature}\\left(\\left(2 \\cos\\left(t\\right), \\sin\\left(t\\right)\\right), 0\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The velocity and the acceleration:",
+            "text": "[-2sin(t), cos(t)], [-2cos(t), -sin(t)]",
+            "tex": "\\left[-2 \\sin\\left(t\\right), \\cos\\left(t\\right)\\right],\\; \\left[-2 \\cos\\left(t\\right), -\\sin\\left(t\\right)\\right]"
+          },
+          {
+            "say": "At t = 0:",
+            "text": "[0, 1], [-2, 0]",
+            "tex": "\\left[0, 1\\right],\\; \\left[-2, 0\\right]"
+          },
+          {
+            "say": "x' times y'' minus y' times x'':",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "The speed:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Take the size, and divide by the speed to the power of 3.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "The circle that fits best there has the radius 1/2."
+      }
+    },
+    {
+      "line": "motion((0, -10), (3, 20), (0, 2))",
+      "result": {
+        "typed": "\\operatorname{motion}\\left(\\left(0, -10\\right), \\left(3, 20\\right), \\left(0, 2\\right)\\right)",
+        "text": "(3t, -5t^2 + 20t + 2)",
+        "tex": "\\text{(3t, -5t^2 + 20t + 2)}",
+        "steps": [
+          {
+            "say": "Integrate the acceleration, and add the velocity at the start:",
+            "text": "[3, 20 - 10t]",
+            "tex": "\\left[3, 20 - 10t\\right]"
+          },
+          {
+            "say": "Integrate the velocity, and add the place at the start:",
+            "text": "[3t, -5t^2 + 20t + 2]",
+            "tex": "\\left[3t, -5t^{2} + 20t + 2\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "motion((0, 0, -9.81), (5, 0, 12), (0, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{motion}\\left(\\left(0, 0, -9.81\\right), \\left(5, 0, 12\\right), \\left(0, 0, 1\\right)\\right)",
+        "text": "(5t, 0, -981t^2/200 + 12t + 1)",
+        "tex": "\\text{(5t, 0, -981t^2/200 + 12t + 1)}",
+        "steps": [
+          {
+            "say": "Integrate the acceleration, and add the velocity at the start:",
+            "text": "[5, 0, 12 - 981t/100]",
+            "tex": "\\left[5, 0, 12 - \\frac{981t}{100}\\right]"
+          },
+          {
+            "say": "Integrate the velocity, and add the place at the start:",
+            "text": "[5t, 0, -981t^2/200 + 12t + 1]",
+            "tex": "\\left[5t, 0, -\\frac{981t^{2}}{200} + 12t + 1\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "motion((cos(t), 6t), (0, 1), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{motion}\\left(\\left(\\cos\\left(t\\right), 6t\\right), \\left(0, 1\\right), \\left(0, 0\\right)\\right)",
+        "text": "(1 - cos(t), t^3 + t)",
+        "tex": "\\text{(1 - cos(t), t^3 + t)}",
+        "steps": [
+          {
+            "say": "Integrate the acceleration, and add the velocity at the start:",
+            "text": "[sin(t), 3t^2 + 1]",
+            "tex": "\\left[\\sin\\left(t\\right), 3t^{2} + 1\\right]"
+          },
+          {
+            "say": "Integrate the velocity, and add the place at the start:",
+            "text": "[1 - cos(t), t^3 + t]",
+            "tex": "\\left[1 - \\cos\\left(t\\right), t^{3} + t\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "motion((0, -g), (a, b), (0, h))",
+      "result": {
+        "typed": "\\operatorname{motion}\\left(\\left(0, -g\\right), \\left(a, b\\right), \\left(0, h\\right)\\right)",
+        "text": "(a*t, -g*t^2/2 + b*t + h)",
+        "tex": "\\text{(a*t, -g*t^2/2 + b*t + h)}",
+        "steps": [
+          {
+            "say": "Integrate the acceleration, and add the velocity at the start:",
+            "text": "[a, b - g*t]",
+            "tex": "\\left[a, b - g t\\right]"
+          },
+          {
+            "say": "Integrate the velocity, and add the place at the start:",
+            "text": "[a*t, -g*t^2/2 + b*t + h]",
+            "tex": "\\left[a t, -\\frac{g t^{2}}{2} + b t + h\\right]"
+          }
+        ]
+      }
+    },
+    {
+      "line": "alongcurve(x*y, (cos(t), sin(t)), (t, 0, pi/2))",
+      "result": {
+        "typed": "\\operatorname{alongcurve}\\left(x y, \\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, \\frac{\\pi}{2}\\right)\\right)",
+        "text": "1/2",
+        "tex": "\\frac{1}{2}",
+        "decimal": "0.5",
+        "steps": [
+          {
+            "say": "The function on the curve:",
+            "text": "cos(t)*sin(t)",
+            "tex": "\\cos\\left(t\\right) \\sin\\left(t\\right)"
+          },
+          {
+            "say": "A small piece of the curve is the speed times a small time. The speed:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Multiply, and integrate:",
+            "text": "integrate(cos(t)*sin(t), t, 0, pi/2)",
+            "tex": "\\int_{0}^{\\frac{\\pi}{2}} \\cos\\left(t\\right) \\sin\\left(t\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sin(t)^2/2",
+            "tex": "\\frac{\\sin^{2}\\left(t\\right)}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "1/2",
+            "tex": "\\frac{1}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "alongcurve(1, (3t, 4t), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{alongcurve}\\left(1, \\left(3t, 4t\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "5",
+        "tex": "5",
+        "steps": [
+          {
+            "say": "The function on the curve:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "A small piece of the curve is the speed times a small time. The speed:",
+            "text": "5",
+            "tex": "5"
+          },
+          {
+            "say": "Multiply, and integrate:",
+            "text": "integrate(5, t, 0, 1)",
+            "tex": "\\int_{0}^{1} 5 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(5, t, 0, 1) = 5",
+            "tex": "\\int_{0}^{1} 5 \\, dt = 5"
+          }
+        ]
+      }
+    },
+    {
+      "line": "alongcurve(x + y, (t, 2t), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{alongcurve}\\left(x + y, \\left(t, 2t\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "3sqrt(5)/2",
+        "tex": "\\frac{3 \\sqrt{5}}{2}",
+        "decimal": "3.354101966",
+        "steps": [
+          {
+            "say": "The function on the curve:",
+            "text": "3t",
+            "tex": "3t"
+          },
+          {
+            "say": "A small piece of the curve is the speed times a small time. The speed:",
+            "text": "sqrt(5)",
+            "tex": "\\sqrt{5}"
+          },
+          {
+            "say": "Multiply, and integrate:",
+            "text": "integrate(3sqrt(5)*t, t, 0, 1)",
+            "tex": "\\int_{0}^{1} 3 \\sqrt{5}t \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "3sqrt(5)*t^2/2",
+            "tex": "\\frac{3 \\sqrt{5}t^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "3sqrt(5)/2",
+            "tex": "\\frac{3 \\sqrt{5}}{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "alongcurve(z, (cos(t), sin(t), t), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{alongcurve}\\left(z, \\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2sqrt(2)*pi^2",
+        "tex": "2 \\sqrt{2} \\pi^{2}",
+        "decimal": "27.9154568",
+        "steps": [
+          {
+            "say": "The function on the curve:",
+            "text": "t",
+            "tex": "t"
+          },
+          {
+            "say": "A small piece of the curve is the speed times a small time. The speed:",
+            "text": "sqrt(2)",
+            "tex": "\\sqrt{2}"
+          },
+          {
+            "say": "Multiply, and integrate:",
+            "text": "integrate(sqrt(2)*t, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} \\sqrt{2}t \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "sqrt(2)*t^2/2",
+            "tex": "\\frac{\\sqrt{2}t^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "2sqrt(2)*pi^2",
+            "tex": "2 \\sqrt{2} \\pi^{2}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "alongcurve(y, (t, t^2), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{alongcurve}\\left(y, \\left(t, t^{2}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "(18sqrt(5) - ln(2 + sqrt(5)))/64",
+        "tex": "\\frac{18 \\sqrt{5} - \\ln\\left(2 + \\sqrt{5}\\right)}{64}",
+        "decimal": "0.6063373144",
+        "steps": [
+          {
+            "say": "The function on the curve:",
+            "text": "t^2",
+            "tex": "t^{2}"
+          },
+          {
+            "say": "A small piece of the curve is the speed times a small time. The speed:",
+            "text": "sqrt(4t^2 + 1)",
+            "tex": "\\sqrt{4t^{2} + 1}"
+          },
+          {
+            "say": "Multiply, and integrate:",
+            "text": "integrate(t^2*sqrt(4t^2 + 1), t, 0, 1)",
+            "tex": "\\int_{0}^{1} t^{2} \\sqrt{4t^{2} + 1} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "(-2t*sqrt(4t^2 + 1) + 4t*(4t^2 + 1)^(3/2) - ln(abs(2t + sqrt(4t^2 + 1))))/64",
+            "tex": "\\frac{-2t \\sqrt{4t^{2} + 1} + 4t \\left(4t^{2} + 1\\right)^{\\frac{3}{2}} - \\ln\\left(\\left|2t + \\sqrt{4t^{2} + 1}\\right|\\right)}{64}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "(18sqrt(5) - ln(2 + sqrt(5)))/64",
+            "tex": "\\frac{18 \\sqrt{5} - \\ln\\left(2 + \\sqrt{5}\\right)}{64}"
+          }
+        ]
+      }
+    },
+    {
+      "line": "alongcurve(x^2 + y^2, (2cos(t), 2sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{alongcurve}\\left(x^{2} + y^{2}, \\left(2 \\cos\\left(t\\right), 2 \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "16pi",
+        "tex": "16 \\pi",
+        "decimal": "50.26548246",
+        "steps": [
+          {
+            "say": "The function on the curve:",
+            "text": "4",
+            "tex": "4"
+          },
+          {
+            "say": "A small piece of the curve is the speed times a small time. The speed:",
+            "text": "2",
+            "tex": "2"
+          },
+          {
+            "say": "Multiply, and integrate:",
+            "text": "integrate(8, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 8 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(8, t, 0, 2pi) = 16pi",
+            "tex": "\\int_{0}^{2 \\pi} 8 \\, dt = 16 \\pi"
+          }
+        ]
+      }
+    },
+    {
+      "line": "work((-y, x), (cos(t), sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(-y, x\\right), \\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Their dot product:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(1, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "The curl of this field isn't 0, so another way between the same points can give another number."
+      }
+    },
+    {
+      "line": "work((y, x), (t, t^2), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(y, x\\right), \\left(t, t^{2}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[t^2, t]",
+            "tex": "\\left[t^{2}, t\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[1, 2t]",
+            "tex": "\\left[1, 2t\\right]"
+          },
+          {
+            "say": "Their dot product:",
+            "text": "3t^2",
+            "tex": "3t^{2}"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(3t^2, t, 0, 1)",
+            "tex": "\\int_{0}^{1} 3t^{2} \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t^3",
+            "tex": "t^{3}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "1",
+            "tex": "1"
+          }
+        ],
+        "note": "This field has a potential, so only the first and the last point count."
+      }
+    },
+    {
+      "line": "work((y, x), (0, 0), (1, 1))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(y, x\\right), \\left(0, 0\\right), \\left(1, 1\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "From (0, 0) to (1, 1), the way is (t, t), for t from 0 to 1. The integral of 2t is 1."
+          }
+        ],
+        "note": "This field has a potential, so only the first and the last point count."
+      }
+    },
+    {
+      "line": "work((y, -x), (0, 0), (1, 0), (1, 1))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(y, -x\\right), \\left(0, 0\\right), \\left(1, 0\\right), \\left(1, 1\\right)\\right)",
+        "text": "-1",
+        "tex": "-1",
+        "steps": [
+          {
+            "say": "From (0, 0) to (1, 0), the way is (t, 0), for t from 0 to 1. The integral of 0 is 0."
+          },
+          {
+            "say": "From (1, 0) to (1, 1), the way is (1, t), for t from 0 to 1. The integral of -1 is -1."
+          },
+          {
+            "say": "Add the pieces.",
+            "text": "-1",
+            "tex": "-1"
+          }
+        ],
+        "note": "The curl of this field isn't 0, so another way between the same points can give another number."
+      }
+    },
+    {
+      "line": "work((y, -x), (0, 0), (0, 1), (1, 1))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(y, -x\\right), \\left(0, 0\\right), \\left(0, 1\\right), \\left(1, 1\\right)\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "From (0, 0) to (0, 1), the way is (0, t), for t from 0 to 1. The integral of 0 is 0."
+          },
+          {
+            "say": "From (0, 1) to (1, 1), the way is (t, 1), for t from 0 to 1. The integral of 1 is 1."
+          },
+          {
+            "say": "Add the pieces.",
+            "text": "1",
+            "tex": "1"
+          }
+        ],
+        "note": "The curl of this field isn't 0, so another way between the same points can give another number."
+      }
+    },
+    {
+      "line": "work((-y, x), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(-y, x\\right), \\left(0, 0\\right), \\left(1, 0\\right), \\left(1, 1\\right), \\left(0, 1\\right), \\left(0, 0\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "From (0, 0) to (1, 0), the way is (t, 0), for t from 0 to 1. The integral of 0 is 0."
+          },
+          {
+            "say": "From (1, 0) to (1, 1), the way is (1, t), for t from 0 to 1. The integral of 1 is 1."
+          },
+          {
+            "say": "From (1, 1) to (0, 1), the way is (1 - t, 1), for t from 0 to 1. The integral of 1 is 1."
+          },
+          {
+            "say": "From (0, 1) to (0, 0), the way is (0, 1 - t), for t from 0 to 1. The integral of 0 is 0."
+          },
+          {
+            "say": "Add the pieces.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "The curl of this field isn't 0, so another way between the same points can give another number."
+      }
+    },
+    {
+      "line": "work((-y/(x^2 + y^2), x/(x^2 + y^2)), (cos(t), sin(t)), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(-\\frac{y}{x^{2} + y^{2}}, \\frac{x}{x^{2} + y^{2}}\\right), \\left(\\cos\\left(t\\right), \\sin\\left(t\\right)\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi",
+        "tex": "2 \\pi",
+        "decimal": "6.283185307",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-sin(t), cos(t)]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right)\\right]"
+          },
+          {
+            "say": "Their dot product:",
+            "text": "1",
+            "tex": "1"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(1, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt"
+          },
+          {
+            "say": "Integrate for t.",
+            "text": "integrate(1, t, 0, 2pi) = 2pi",
+            "tex": "\\int_{0}^{2 \\pi} 1 \\, dt = 2 \\pi"
+          }
+        ],
+        "note": "The curl of this field is 0, but it has places without a value. A loop around such a place can still give something."
+      }
+    },
+    {
+      "line": "work((x, y, z), (cos(t), sin(t), t), (t, 0, 2pi))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(x, y, z\\right), \\left(\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right), \\left(t, 0, 2 \\pi\\right)\\right)",
+        "text": "2pi^2",
+        "tex": "2 \\pi^{2}",
+        "decimal": "19.7392088",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[cos(t), sin(t), t]",
+            "tex": "\\left[\\cos\\left(t\\right), \\sin\\left(t\\right), t\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[-sin(t), cos(t), 1]",
+            "tex": "\\left[-\\sin\\left(t\\right), \\cos\\left(t\\right), 1\\right]"
+          },
+          {
+            "say": "Their dot product:",
+            "text": "t",
+            "tex": "t"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(t, t, 0, 2pi)",
+            "tex": "\\int_{0}^{2 \\pi} t \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t^2/2",
+            "tex": "\\frac{t^{2}}{2}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "2pi^2",
+            "tex": "2 \\pi^{2}"
+          }
+        ],
+        "note": "This field has a potential, so only the first and the last point count."
+      }
+    },
+    {
+      "line": "work((y, z, x), (t, t^2, t^3), (t, 0, 1))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(y, z, x\\right), \\left(t, t^{2}, t^{3}\\right), \\left(t, 0, 1\\right)\\right)",
+        "text": "89/60",
+        "tex": "\\frac{89}{60}",
+        "decimal": "1.483333333",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[t^2, t^3, t]",
+            "tex": "\\left[t^{2}, t^{3}, t\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[1, 2t, 3t^2]",
+            "tex": "\\left[1, 2t, 3t^{2}\\right]"
+          },
+          {
+            "say": "Their dot product:",
+            "text": "2t^4 + 3t^3 + t^2",
+            "tex": "2t^{4} + 3t^{3} + t^{2}"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(2t^4 + 3t^3 + t^2, t, 0, 1)",
+            "tex": "\\int_{0}^{1} \\left(2t^{4} + 3t^{3} + t^{2}\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "2t^5/5 + 3t^4/4 + t^3/3",
+            "tex": "\\frac{2t^{5}}{5} + \\frac{3t^{4}}{4} + \\frac{t^{3}}{3}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "89/60",
+            "tex": "\\frac{89}{60}"
+          }
+        ],
+        "note": "The curl of this field isn't 0, so another way between the same points can give another number."
+      }
+    },
+    {
+      "line": "work((e^x, y), (t, t^2), (t, 0, 2))",
+      "result": {
+        "typed": "\\operatorname{work}\\left(\\left(e^{x}, y\\right), \\left(t, t^{2}\\right), \\left(t, 0, 2\\right)\\right)",
+        "text": "7 + e^2",
+        "tex": "7 + e^{2}",
+        "decimal": "14.3890561",
+        "steps": [
+          {
+            "say": "The field on the curve:",
+            "text": "[e^t, t^2]",
+            "tex": "\\left[e^{t}, t^{2}\\right]"
+          },
+          {
+            "say": "The velocity along the curve:",
+            "text": "[1, 2t]",
+            "tex": "\\left[1, 2t\\right]"
+          },
+          {
+            "say": "Their dot product:",
+            "text": "2t^3 + e^t",
+            "tex": "2t^{3} + e^{t}"
+          },
+          {
+            "say": "Integrate it over the time.",
+            "text": "integrate(2t^3 + e^t, t, 0, 2)",
+            "tex": "\\int_{0}^{2} \\left(2t^{3} + e^{t}\\right) \\, dt"
+          },
+          {
+            "say": "An antiderivative:",
+            "text": "t^4/2 + e^t",
+            "tex": "\\frac{t^{4}}{2} + e^{t}"
+          },
+          {
+            "say": "Put in the borders for t, and subtract.",
+            "text": "7 + e^2",
+            "tex": "7 + e^{2}"
+          }
+        ],
+        "note": "This field has a potential, so only the first and the last point count."
+      }
+    },
+    {
+      "line": "potential((2x*y, x^2 + 1))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(2x y, x^{2} + 1\\right)\\right)",
+        "text": "x^2*y + y",
+        "tex": "x^{2}y + y",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "2x, 2x",
+            "tex": "2x,\\; 2x"
+          },
+          {
+            "say": "They're the same, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y.",
+            "text": "x^2*y",
+            "tex": "x^{2}y"
+          },
+          {
+            "say": "The derivative for y still needs 1, so integrate that for y, and add it.",
+            "text": "x^2*y + y",
+            "tex": "x^{2}y + y"
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "potential((-y, x))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(-y, x\\right)\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "1, -1",
+            "tex": "1,\\; -1"
+          },
+          {
+            "say": "They're not the same."
+          }
+        ],
+        "note": "In a gradient, mixed derivatives are always the same. So this field is no gradient."
+      }
+    },
+    {
+      "line": "potential((x, y))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(x, y\\right)\\right)",
+        "text": "x^2/2 + y^2/2",
+        "tex": "\\frac{x^{2}}{2} + \\frac{y^{2}}{2}",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "0, 0",
+            "tex": "0,\\; 0"
+          },
+          {
+            "say": "They're the same, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y.",
+            "text": "x^2/2",
+            "tex": "\\frac{x^{2}}{2}"
+          },
+          {
+            "say": "The derivative for y still needs y, so integrate that for y, and add it.",
+            "text": "x^2/2 + y^2/2",
+            "tex": "\\frac{x^{2}}{2} + \\frac{y^{2}}{2}"
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "potential((y*z, x*z, x*y))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(y z, x z, x y\\right)\\right)",
+        "text": "x*y*z",
+        "tex": "x y z",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "[0, 0, 0]",
+            "tex": "\\left[0, 0, 0\\right]"
+          },
+          {
+            "say": "It's 0, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y and z.",
+            "text": "x*y*z",
+            "tex": "x y z"
+          },
+          {
+            "say": "The derivative for y is right already."
+          },
+          {
+            "say": "The derivative for z is right already."
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "potential((y*z + 1, x*z, x*y + 2z))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(y z + 1, x z, x y + 2z\\right)\\right)",
+        "text": "x*y*z + z^2 + x",
+        "tex": "x y z + z^{2} + x",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "[0, 0, 0]",
+            "tex": "\\left[0, 0, 0\\right]"
+          },
+          {
+            "say": "It's 0, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y and z.",
+            "text": "x*y*z + x",
+            "tex": "x y z + x"
+          },
+          {
+            "say": "The derivative for y is right already."
+          },
+          {
+            "say": "The derivative for z still needs 2z, so integrate that for z, and add it.",
+            "text": "x*y*z + z^2 + x",
+            "tex": "x y z + z^{2} + x"
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "potential((-y/(x^2 + y^2), x/(x^2 + y^2)))",
+      "result": {
+        "error": "SQ_MATH_UNSOLVED",
+        "message": "SparkQuill can't find this integral in exact form.",
+        "hint": "With two limits, nint gives it as a decimal."
+      }
+    },
+    {
+      "line": "potential((x/(x^2 + y^2), y/(x^2 + y^2)))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(\\frac{x}{x^{2} + y^{2}}, \\frac{y}{x^{2} + y^{2}}\\right)\\right)",
+        "text": "ln(x^2 + y^2)/2",
+        "tex": "\\frac{\\ln\\left(x^{2} + y^{2}\\right)}{2}",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "-2x*y/(x^2 + y^2)^2, -2x*y/(x^2 + y^2)^2",
+            "tex": "-\\frac{2x y}{\\left(x^{2} + y^{2}\\right)^{2}},\\; -\\frac{2x y}{\\left(x^{2} + y^{2}\\right)^{2}}"
+          },
+          {
+            "say": "They're the same, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y.",
+            "text": "ln(abs(x^2 + y^2))/2",
+            "tex": "\\frac{\\ln\\left(\\left|x^{2} + y^{2}\\right|\\right)}{2}"
+          },
+          {
+            "say": "The derivative for y is right already."
+          },
+          {
+            "say": "What's inside the absolute value is never below 0.",
+            "text": "ln(x^2 + y^2)/2",
+            "tex": "\\frac{\\ln\\left(x^{2} + y^{2}\\right)}{2}"
+          }
+        ],
+        "note": "Any constant can be added. The field has places without a value, so be careful with loops around them."
+      }
+    },
+    {
+      "line": "potential((-x/(x^2+y^2+z^2)^(3/2), -y/(x^2+y^2+z^2)^(3/2), -z/(x^2+y^2+z^2)^(3/2)))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(-\\frac{x}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, -\\frac{y}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, -\\frac{z}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}\\right)\\right)",
+        "text": "1/sqrt(x^2 + y^2 + z^2)",
+        "tex": "\\frac{1}{\\sqrt{x^{2} + y^{2} + z^{2}}}",
+        "steps": [
+          {
+            "say": "The curl of the field:",
+            "text": "[0, 0, 0]",
+            "tex": "\\left[0, 0, 0\\right]"
+          },
+          {
+            "say": "It's 0, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y and z.",
+            "text": "1/sqrt(x^2 + y^2 + z^2)",
+            "tex": "\\frac{1}{\\sqrt{x^{2} + y^{2} + z^{2}}}"
+          },
+          {
+            "say": "The derivative for y is right already."
+          },
+          {
+            "say": "The derivative for z is right already."
+          }
+        ],
+        "note": "Any constant can be added. The field has places without a value, so be careful with loops around them."
+      }
+    },
+    {
+      "line": "potential((e^x*cos(y), -e^x*sin(y)))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(e^{x} \\cos\\left(y\\right), -e^{x} \\sin\\left(y\\right)\\right)\\right)",
+        "text": "e^x*cos(y)",
+        "tex": "e^{x} \\cos\\left(y\\right)",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "-e^x*sin(y), -e^x*sin(y)",
+            "tex": "-e^{x} \\sin\\left(y\\right),\\; -e^{x} \\sin\\left(y\\right)"
+          },
+          {
+            "say": "They're the same, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y.",
+            "text": "e^x*cos(y)",
+            "tex": "e^{x} \\cos\\left(y\\right)"
+          },
+          {
+            "say": "The derivative for y is right already."
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "potential((0, x))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(0, x\\right)\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "1, 0",
+            "tex": "1,\\; 0"
+          },
+          {
+            "say": "They're not the same."
+          }
+        ],
+        "note": "In a gradient, mixed derivatives are always the same. So this field is no gradient."
+      }
+    },
+    {
+      "line": "potential((0, y))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(0, y\\right)\\right)",
+        "text": "y^2/2",
+        "tex": "\\frac{y^{2}}{2}",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "0, 0",
+            "tex": "0,\\; 0"
+          },
+          {
+            "say": "They're the same, so there is one."
+          },
+          {
+            "say": "The first part is 0, so nothing depends on x so far."
+          },
+          {
+            "say": "The derivative for y still needs y, so integrate that for y, and add it.",
+            "text": "y^2/2",
+            "tex": "\\frac{y^{2}}{2}"
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "potential((k*x, k*y))",
+      "result": {
+        "typed": "\\operatorname{potential}\\left(\\left(k x, k y\\right)\\right)",
+        "text": "k*x^2/2 + k*y^2/2",
+        "tex": "\\frac{k x^{2}}{2} + \\frac{k y^{2}}{2}",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, and the one of the first part for y:",
+            "text": "0, 0",
+            "tex": "0,\\; 0"
+          },
+          {
+            "say": "They're the same, so there is one."
+          },
+          {
+            "say": "Integrate the first part for x. What's missing can only depend on y.",
+            "text": "k*x^2/2",
+            "tex": "\\frac{k x^{2}}{2}"
+          },
+          {
+            "say": "The derivative for y still needs k*y, so integrate that for y, and add it.",
+            "text": "k*x^2/2 + k*y^2/2",
+            "tex": "\\frac{k x^{2}}{2} + \\frac{k y^{2}}{2}"
+          }
+        ],
+        "note": "Any constant can be added."
+      }
+    },
+    {
+      "line": "divergence((x*y, y^2, z))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(x y, y^{2}, z\\right)\\right)",
+        "text": "3y + 1",
+        "tex": "3y + 1",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[y, 2y, 1]",
+            "tex": "\\left[y, 2y, 1\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "3y + 1",
+            "tex": "3y + 1"
+          }
+        ]
+      }
+    },
+    {
+      "line": "divergence((x, y))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(x, y\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[1, 1]",
+            "tex": "\\left[1, 1\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "2",
+            "tex": "2"
+          }
+        ],
+        "note": "Everywhere, more flows out than in: a source."
+      }
+    },
+    {
+      "line": "divergence((-y, x))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(-y, x\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[0, 0]",
+            "tex": "\\left[0, 0\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "Everywhere, as much flows in as out."
+      }
+    },
+    {
+      "line": "divergence((x^2, y), (1, 2))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(x^{2}, y\\right), \\left(1, 2\\right)\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[2x, 1]",
+            "tex": "\\left[2x, 1\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "2x + 1",
+            "tex": "2x + 1"
+          },
+          {
+            "say": "Put in the point (1, 2).",
+            "text": "3",
+            "tex": "3"
+          }
+        ],
+        "note": "There, more flows out than in: a source."
+      }
+    },
+    {
+      "line": "divergence((x^2, -2x*y), (3, 1))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(x^{2}, -2x y\\right), \\left(3, 1\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[2x, -2x]",
+            "tex": "\\left[2x, -2x\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          },
+          {
+            "say": "Put in the point (3, 1).",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "There, as much flows in as out."
+      }
+    },
+    {
+      "line": "divergence((x/(x^2+y^2), y/(x^2+y^2)))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(\\frac{x}{x^{2} + y^{2}}, \\frac{y}{x^{2} + y^{2}}\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[1/(x^2 + y^2) - 2x^2/(x^2 + y^2)^2, 1/(x^2 + y^2) - 2y^2/(x^2 + y^2)^2]",
+            "tex": "\\left[\\frac{1}{x^{2} + y^{2}} - \\frac{2x^{2}}{\\left(x^{2} + y^{2}\\right)^{2}}, \\frac{1}{x^{2} + y^{2}} - \\frac{2y^{2}}{\\left(x^{2} + y^{2}\\right)^{2}}\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "Wherever it has a value, as much flows in as out."
+      }
+    },
+    {
+      "line": "divergence((x/(x^2+y^2+z^2)^(3/2), y/(x^2+y^2+z^2)^(3/2), z/(x^2+y^2+z^2)^(3/2)))",
+      "result": {
+        "typed": "\\operatorname{divergence}\\left(\\left(\\frac{x}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, \\frac{y}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}, \\frac{z}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{3}{2}}}\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "Each part gets the derivative for its own letter:",
+            "text": "[(-2x^2 + y^2 + z^2)/(x^2 + y^2 + z^2)^(5/2), (x^2 - 2y^2 + z^2)/(x^2 + y^2 + z^2)^(5/2), (x^2 + y^2 - 2z^2)/(x^2 + y^2 + z^2)^(5/2)]",
+            "tex": "\\left[\\frac{-2x^{2} + y^{2} + z^{2}}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{5}{2}}}, \\frac{x^{2} - 2y^{2} + z^{2}}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{5}{2}}}, \\frac{x^{2} + y^{2} - 2z^{2}}{\\left(x^{2} + y^{2} + z^{2}\\right)^{\\frac{5}{2}}}\\right]"
+          },
+          {
+            "say": "Add them.",
+            "text": "0",
+            "tex": "0"
+          }
+        ],
+        "note": "Wherever it has a value, as much flows in as out."
+      }
+    },
+    {
+      "line": "curl((-y, x))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(-y, x\\right)\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, minus the one of the first part for y:",
+            "text": "1 - (-1)",
+            "tex": "1 - \\left(-1\\right)"
+          }
+        ],
+        "note": "A small wheel spins counterclockwise."
+      }
+    },
+    {
+      "line": "curl((x, y))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(x, y\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, minus the one of the first part for y:",
+            "text": "0 - 0",
+            "tex": "0 - 0"
+          }
+        ],
+        "note": "A small wheel spins nowhere in this field."
+      }
+    },
+    {
+      "line": "curl((y, 0))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(y, 0\\right)\\right)",
+        "text": "-1",
+        "tex": "-1",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, minus the one of the first part for y:",
+            "text": "0 - 1",
+            "tex": "0 - 1"
+          }
+        ],
+        "note": "A small wheel spins clockwise."
+      }
+    },
+    {
+      "line": "curl((y*z, x^2, z*x))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(y z, x^{2}, z x\\right)\\right)",
+        "text": "[0, y - z, 2x - z]",
+        "tex": "\\left[0, y - z, 2x - z\\right]",
+        "steps": [
+          {
+            "say": "For x: the third part for y, minus the second part for z.",
+            "text": "a = 0 - 0",
+            "tex": "a = 0 - 0"
+          },
+          {
+            "say": "For y: the first part for z, minus the third part for x.",
+            "text": "b = y - z",
+            "tex": "b = y - z"
+          },
+          {
+            "say": "For z: the second part for x, minus the first part for y.",
+            "text": "c = 2x - z",
+            "tex": "c = 2x - z"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curl((-y, x, 0))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(-y, x, 0\\right)\\right)",
+        "text": "[0, 0, 2]",
+        "tex": "\\left[0, 0, 2\\right]",
+        "steps": [
+          {
+            "say": "For x: the third part for y, minus the second part for z.",
+            "text": "a = 0 - 0",
+            "tex": "a = 0 - 0"
+          },
+          {
+            "say": "For y: the first part for z, minus the third part for x.",
+            "text": "b = 0 - 0",
+            "tex": "b = 0 - 0"
+          },
+          {
+            "say": "For z: the second part for x, minus the first part for y.",
+            "text": "c = 1 - (-1)",
+            "tex": "c = 1 - \\left(-1\\right)"
+          }
+        ]
+      }
+    },
+    {
+      "line": "curl((y*z, x^2, z*x), (1, 2, 3))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(y z, x^{2}, z x\\right), \\left(1, 2, 3\\right)\\right)",
+        "text": "[0, -1, -1]",
+        "tex": "\\left[0, -1, -1\\right]",
+        "steps": [
+          {
+            "say": "For x: the third part for y, minus the second part for z.",
+            "text": "a = 0 - 0",
+            "tex": "a = 0 - 0"
+          },
+          {
+            "say": "For y: the first part for z, minus the third part for x.",
+            "text": "b = y - z",
+            "tex": "b = y - z"
+          },
+          {
+            "say": "For z: the second part for x, minus the first part for y.",
+            "text": "c = 2x - z",
+            "tex": "c = 2x - z"
+          },
+          {
+            "say": "Together:",
+            "text": "[0, y - z, 2x - z]",
+            "tex": "\\left[0, y - z, 2x - z\\right]"
+          },
+          {
+            "say": "Put in the point (1, 2, 3).",
+            "text": "[0, -1, -1]",
+            "tex": "\\left[0, -1, -1\\right]"
+          }
+        ],
+        "note": "A small wheel spins fastest if its axis points along this arrow."
+      }
+    },
+    {
+      "line": "curl((-y/(x^2+y^2), x/(x^2+y^2)))",
+      "result": {
+        "typed": "\\operatorname{curl}\\left(\\left(-\\frac{y}{x^{2} + y^{2}}, \\frac{x}{x^{2} + y^{2}}\\right)\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The derivative of the second part for x, minus the one of the first part for y:",
+            "text": "(1/(x^2 + y^2) - 2x^2/(x^2 + y^2)^2) - (2y^2/(x^2 + y^2)^2 - 1/(x^2 + y^2))",
+            "tex": "\\left(\\frac{1}{x^{2} + y^{2}} - \\frac{2x^{2}}{\\left(x^{2} + y^{2}\\right)^{2}}\\right) - \\left(\\frac{2y^{2}}{\\left(x^{2} + y^{2}\\right)^{2}} - \\frac{1}{x^{2} + y^{2}}\\right)"
+          }
+        ],
+        "note": "Wherever the field has a value, a small wheel doesn't spin."
+      }
+    },
+    {
+      "line": "drift((-y, x), (1, 0), 0.1, 10)",
+      "result": {
+        "typed": "\\operatorname{drift}\\left(\\left(-y, x\\right), \\left(1, 0\\right), 0.1, 10\\right)",
+        "text": "(0.538971, 0.842473)",
+        "tex": "\\text{(0.538971, 0.842473)}",
+        "steps": [
+          {
+            "say": "In each step, go half of it along the arrow, and look at the arrow there. Then do the whole step of 1/10 with this second arrow."
+          }
+        ],
+        "note": "These are decimals, rounded to 6 digits.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "y",
+            "arrow"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "(0, 1)"
+            ],
+            [
+              "1",
+              "0.995",
+              "0.1",
+              "(-0.1, 0.995)"
+            ],
+            [
+              "2",
+              "0.980025",
+              "0.199",
+              "(-0.199, 0.980025)"
+            ],
+            [
+              "3",
+              "0.955225",
+              "0.296008",
+              "(-0.296008, 0.955225)"
+            ],
+            [
+              "4",
+              "0.920848",
+              "0.39005",
+              "(-0.39005, 0.920848)"
+            ],
+            [
+              "5",
+              "0.877239",
+              "0.480185",
+              "(-0.480185, 0.877239)"
+            ],
+            [
+              "6",
+              "0.824834",
+              "0.565507",
+              "(-0.565507, 0.824834)"
+            ],
+            [
+              "7",
+              "0.764159",
+              "0.645163",
+              "(-0.645163, 0.764159)"
+            ],
+            [
+              "8",
+              "0.695822",
+              "0.718353",
+              "(-0.718353, 0.695822)"
+            ],
+            [
+              "9",
+              "0.620508",
+              "0.784344",
+              "(-0.784344, 0.620508)"
+            ],
+            [
+              "10",
+              "0.538971",
+              "0.842473",
+              "(-0.842473, 0.538971)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "drift((x, -y), (1, 2), 0.05, 40)",
+      "result": {
+        "typed": "\\operatorname{drift}\\left(\\left(x, -y\\right), \\left(1, 2\\right), 0.05, 40\\right)",
+        "text": "(7.38313, 0.270905)",
+        "tex": "\\text{(7.38313, 0.270905)}",
+        "steps": [
+          {
+            "say": "In each step, go half of it along the arrow, and look at the arrow there. Then do the whole step of 1/20 with this second arrow."
+          }
+        ],
+        "note": "These are decimals, rounded to 6 digits.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "y",
+            "arrow"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "2",
+              "(1, -2)"
+            ],
+            [
+              "4",
+              "1.2213",
+              "1.6376",
+              "(1.2213, -1.6376)"
+            ],
+            [
+              "8",
+              "1.49159",
+              "1.34087",
+              "(1.49159, -1.34087)"
+            ],
+            [
+              "12",
+              "1.82168",
+              "1.09791",
+              "(1.82168, -1.09791)"
+            ],
+            [
+              "16",
+              "2.22483",
+              "0.898969",
+              "(2.22483, -0.898969)"
+            ],
+            [
+              "20",
+              "2.71719",
+              "0.736077",
+              "(2.71719, -0.736077)"
+            ],
+            [
+              "24",
+              "3.31852",
+              "0.602701",
+              "(3.31852, -0.602701)"
+            ],
+            [
+              "28",
+              "4.05292",
+              "0.493493",
+              "(4.05292, -0.493493)"
+            ],
+            [
+              "32",
+              "4.94985",
+              "0.404073",
+              "(4.94985, -0.404073)"
+            ],
+            [
+              "36",
+              "6.04528",
+              "0.330855",
+              "(6.04528, -0.330855)"
+            ],
+            [
+              "40",
+              "7.38313",
+              "0.270905",
+              "(7.38313, -0.270905)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "drift((y, -x, 1), (1, 0, 0), 0.1, 5)",
+      "result": {
+        "typed": "\\operatorname{drift}\\left(\\left(y, -x, 1\\right), \\left(1, 0, 0\\right), 0.1, 5\\right)",
+        "text": "(0.877239, -0.480185, 0.5)",
+        "tex": "\\text{(0.877239, -0.480185, 0.5)}",
+        "steps": [
+          {
+            "say": "In each step, go half of it along the arrow, and look at the arrow there. Then do the whole step of 1/10 with this second arrow."
+          }
+        ],
+        "note": "These are decimals, rounded to 6 digits.",
+        "table": {
+          "head": [
+            "step",
+            "x",
+            "y",
+            "z",
+            "arrow"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "(0, -1, 1)"
+            ],
+            [
+              "1",
+              "0.995",
+              "-0.1",
+              "0.1",
+              "(-0.1, -0.995, 1)"
+            ],
+            [
+              "2",
+              "0.980025",
+              "-0.199",
+              "0.2",
+              "(-0.199, -0.980025, 1)"
+            ],
+            [
+              "3",
+              "0.955225",
+              "-0.296008",
+              "0.3",
+              "(-0.296008, -0.955225, 1)"
+            ],
+            [
+              "4",
+              "0.920848",
+              "-0.39005",
+              "0.4",
+              "(-0.39005, -0.920848, 1)"
+            ],
+            [
+              "5",
+              "0.877239",
+              "-0.480185",
+              "0.5",
+              "(-0.480185, -0.877239, 1)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "curl((y*z, x^2))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "A field with two parts can only use x and y.",
+        "hint": "In space, give it a third part, such as (y, z, 0)."
+      }
+    },
+    {
+      "line": "velocity((1, 2))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This curve has no letter that it runs with.",
+        "hint": "An example: (cos(t), sin(t))."
+      }
+    },
+    {
+      "line": "velocity((x*y, y))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Use t for the letter that the curve runs with.",
+        "hint": "An example: (cos(t), sin(t))."
+      }
+    },
+    {
+      "line": "work((y, x, z), (t, t), (t, 0, 1))",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "The field and the curve need the same number of parts.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "drift((1/x, 0), (0, 0), 0.1, 4)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "drift((x, y), (1, 1), 0.1, 0)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of steps is a whole number from 1 to 1000.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "work((1/x, 0), (t, 0), (t, -1, 1))",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The function has no value somewhere between the limits, so this integral does not exist.",
         "hint": ""
       }
     },

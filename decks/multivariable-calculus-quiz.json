@@ -5001,6 +5001,1670 @@
       "answer": "D",
       "category": "MV47: Which coordinates",
       "explanation": "A box or a ball around the region gives an upper limit."
+    },
+    {
+      "id": "mv48-q1",
+      "type": "multiple-choice",
+      "prompt": "How many letters does the formula of a curve in space need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two"
+        },
+        {
+          "id": "B",
+          "text": "Three"
+        },
+        {
+          "id": "C",
+          "text": "One"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "C",
+      "category": "MV48: On the move in space",
+      "explanation": "The time is enough. A surface needs two letters."
+    },
+    {
+      "id": "mv48-q2",
+      "type": "multiple-choice",
+      "prompt": "What do you see if you look at the helix $`(\\cos t, \\sin t, t)`$ straight from above?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A straight line"
+        },
+        {
+          "id": "B",
+          "text": "A circle"
+        },
+        {
+          "id": "C",
+          "text": "A spiral that gets wider and wider"
+        },
+        {
+          "id": "D",
+          "text": "A wave"
+        }
+      ],
+      "answer": "B",
+      "category": "MV48: On the move in space",
+      "explanation": "From above, only $`(\\cos t, \\sin t)`$ is left."
+    },
+    {
+      "id": "mv48-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you write the straight way from the point A to the point B, with t from 0 to 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Start at A, and add t times the arrow from A to B"
+        },
+        {
+          "id": "B",
+          "text": "Multiply A by t, and add B"
+        },
+        {
+          "id": "C",
+          "text": "Start at B, and add t times A"
+        },
+        {
+          "id": "D",
+          "text": "Take t times the middle of A and B"
+        }
+      ],
+      "answer": "A",
+      "category": "MV48: On the move in space",
+      "explanation": "At 0 you're at A, and at 1 at B."
+    },
+    {
+      "id": "mv48-q4",
+      "type": "multiple-choice",
+      "prompt": "Two flies have paths that cross. Do the flies crash?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, always"
+        },
+        {
+          "id": "B",
+          "text": "No, two flies never have the same path"
+        },
+        {
+          "id": "C",
+          "text": "Only if they're there at the same time"
+        },
+        {
+          "id": "D",
+          "text": "Only if both of them are equally fast"
+        }
+      ],
+      "answer": "C",
+      "category": "MV48: On the move in space",
+      "explanation": "A path doesn't know the clock."
+    },
+    {
+      "id": "mv49-q1",
+      "type": "multiple-choice",
+      "prompt": "How do you find the velocity of a point with three coordinates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You take the derivative of each coordinate"
+        },
+        {
+          "id": "B",
+          "text": "You add up the three coordinates"
+        },
+        {
+          "id": "C",
+          "text": "You divide the place by the time"
+        },
+        {
+          "id": "D",
+          "text": "You take the derivative of the length only"
+        }
+      ],
+      "answer": "A",
+      "category": "MV49: Which way, how fast",
+      "explanation": "Each coordinate has its own speed."
+    },
+    {
+      "id": "mv49-q2",
+      "type": "multiple-choice",
+      "prompt": "The velocity is $`(2, 1, 2)`$. How fast is the point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "5"
+        },
+        {
+          "id": "C",
+          "text": "9"
+        },
+        {
+          "id": "D",
+          "text": "$`\\sqrt{5}`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV49: Which way, how fast",
+      "explanation": "$`\\sqrt{4 + 1 + 4}`$"
+    },
+    {
+      "id": "mv49-q3",
+      "type": "multiple-choice",
+      "prompt": "A point goes around a circle, always at the same speed. Where does its acceleration point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Straight ahead"
+        },
+        {
+          "id": "B",
+          "text": "To the middle"
+        },
+        {
+          "id": "C",
+          "text": "Away from the middle"
+        },
+        {
+          "id": "D",
+          "text": "Nowhere, because it is always 0 there"
+        }
+      ],
+      "answer": "B",
+      "category": "MV49: Which way, how fast",
+      "explanation": "It only turns the velocity, so it's at a right angle to it."
+    },
+    {
+      "id": "mv49-q4",
+      "type": "multiple-choice",
+      "prompt": "What's a unit tangent?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The velocity at the time 1"
+        },
+        {
+          "id": "B",
+          "text": "The line through two points of a curve"
+        },
+        {
+          "id": "C",
+          "text": "The velocity, divided by its length"
+        },
+        {
+          "id": "D",
+          "text": "An arrow at a right angle to the curve"
+        }
+      ],
+      "answer": "C",
+      "category": "MV49: Which way, how fast",
+      "explanation": "It says which way, and nothing about how fast."
+    },
+    {
+      "id": "mv50-q1",
+      "type": "multiple-choice",
+      "prompt": "What do you integrate over the time to get the length of a path?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The velocity, coordinate by coordinate"
+        },
+        {
+          "id": "B",
+          "text": "The distance from the origin"
+        },
+        {
+          "id": "C",
+          "text": "The square of the speed"
+        },
+        {
+          "id": "D",
+          "text": "The speed"
+        }
+      ],
+      "answer": "D",
+      "category": "MV50: Unroll the spiral",
+      "explanation": "Speed times time is the way."
+    },
+    {
+      "id": "mv50-q2",
+      "type": "multiple-choice",
+      "prompt": "You walk a path twice as fast. What happens to its length?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It doubles"
+        },
+        {
+          "id": "B",
+          "text": "Nothing"
+        },
+        {
+          "id": "C",
+          "text": "It's cut in half"
+        },
+        {
+          "id": "D",
+          "text": "It becomes four times as large"
+        }
+      ],
+      "answer": "B",
+      "category": "MV50: Unroll the spiral",
+      "explanation": "The speed doubles, and the time is cut in half."
+    },
+    {
+      "id": "mv50-q3",
+      "type": "multiple-choice",
+      "prompt": "How can you find the length of a helix without an integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Look at it from above"
+        },
+        {
+          "id": "B",
+          "text": "Count the turns, and multiply by the height"
+        },
+        {
+          "id": "C",
+          "text": "Cut the tube open and roll it out flat"
+        },
+        {
+          "id": "D",
+          "text": "Measure the straight way from its start to its end"
+        }
+      ],
+      "answer": "C",
+      "category": "MV50: Unroll the spiral",
+      "explanation": "Then it's the longest side of a right triangle."
+    },
+    {
+      "id": "mv50-q4",
+      "type": "multiple-choice",
+      "prompt": "The speed is $`\\sqrt{(t - 2)^2}`$, from $`t = 0`$ to $`t = 4`$. What do you integrate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`|t - 2|`$"
+        },
+        {
+          "id": "B",
+          "text": "$`t - 2`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(t - 2)^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`t + 2`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV50: Unroll the spiral",
+      "explanation": "A speed is never negative. Without the bars, you'd get 0."
+    },
+    {
+      "id": "mv51-q1",
+      "type": "multiple-choice",
+      "prompt": "A circle has the radius 5. What's its curvature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "25"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{1}{25}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{5}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV51: Tight bends",
+      "explanation": "1 divided by the radius. The larger the circle, the less it bends."
+    },
+    {
+      "id": "mv51-q2",
+      "type": "multiple-choice",
+      "prompt": "Where does the parabola $`y = x^2`$ bend the most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At its lowest point"
+        },
+        {
+          "id": "B",
+          "text": "Far away from the origin"
+        },
+        {
+          "id": "C",
+          "text": "Everywhere the same"
+        },
+        {
+          "id": "D",
+          "text": "Where its slope is 1"
+        }
+      ],
+      "answer": "A",
+      "category": "MV51: Tight bends",
+      "explanation": "$`y''`$ is the same everywhere, but there, the slope is 0."
+    },
+    {
+      "id": "mv51-q3",
+      "type": "multiple-choice",
+      "prompt": "What has the curvature 0 everywhere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A very large circle"
+        },
+        {
+          "id": "B",
+          "text": "A helix"
+        },
+        {
+          "id": "C",
+          "text": "A straight line"
+        },
+        {
+          "id": "D",
+          "text": "A parabola"
+        }
+      ],
+      "answer": "C",
+      "category": "MV51: Tight bends",
+      "explanation": "It never changes its direction."
+    },
+    {
+      "id": "mv51-q4",
+      "type": "multiple-choice",
+      "prompt": "Why does the speed to the power of 3 stand below the fraction in the formula for the curvature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because space has three dimensions"
+        },
+        {
+          "id": "B",
+          "text": "So that the result is never negative"
+        },
+        {
+          "id": "C",
+          "text": "So that the clock doesn't matter"
+        },
+        {
+          "id": "D",
+          "text": "Because the acceleration has three parts"
+        }
+      ],
+      "answer": "C",
+      "category": "MV51: Tight bends",
+      "explanation": "The same path at another speed has the same bends."
+    },
+    {
+      "id": "mv52-q1",
+      "type": "multiple-choice",
+      "prompt": "You go through the same bend three times as fast. How much larger is the acceleration to the side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "9 times"
+        },
+        {
+          "id": "B",
+          "text": "3 times"
+        },
+        {
+          "id": "C",
+          "text": "6 times"
+        },
+        {
+          "id": "D",
+          "text": "27 times"
+        }
+      ],
+      "answer": "A",
+      "category": "MV52: What pushes you",
+      "explanation": "It's $`\\frac{v^2}{R}`$, and the speed is squared."
+    },
+    {
+      "id": "mv52-q2",
+      "type": "multiple-choice",
+      "prompt": "Which part of the acceleration changes the speed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The part to the side"
+        },
+        {
+          "id": "B",
+          "text": "The part along the way"
+        },
+        {
+          "id": "C",
+          "text": "Both of them equally"
+        },
+        {
+          "id": "D",
+          "text": "Neither, the speed only depends on the mass"
+        }
+      ],
+      "answer": "B",
+      "category": "MV52: What pushes you",
+      "explanation": "The part to the side only turns you."
+    },
+    {
+      "id": "mv52-q3",
+      "type": "multiple-choice",
+      "prompt": "The acceleration is 0. What does the point do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It stands still for sure"
+        },
+        {
+          "id": "B",
+          "text": "It goes around in a circle"
+        },
+        {
+          "id": "C",
+          "text": "It gets slower and slower"
+        },
+        {
+          "id": "D",
+          "text": "It keeps its speed and its direction"
+        }
+      ],
+      "answer": "D",
+      "category": "MV52: What pushes you",
+      "explanation": "Nothing changes, but that doesn't mean that nothing moves."
+    },
+    {
+      "id": "mv52-q4",
+      "type": "multiple-choice",
+      "prompt": "You know the acceleration at every moment. What else do you need to find the path?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the place at the end"
+        },
+        {
+          "id": "B",
+          "text": "The curvature at every point of it"
+        },
+        {
+          "id": "C",
+          "text": "The mass and the color of the point"
+        },
+        {
+          "id": "D",
+          "text": "The velocity and the place at the start"
+        }
+      ],
+      "answer": "D",
+      "category": "MV52: What pushes you",
+      "explanation": "You integrate twice, and each time a constant comes in."
+    },
+    {
+      "id": "mv53-q1",
+      "type": "multiple-choice",
+      "prompt": "What does $`\\int_C 1 \\, ds`$ give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The length of the curve"
+        },
+        {
+          "id": "B",
+          "text": "The area below the curve"
+        },
+        {
+          "id": "C",
+          "text": "1"
+        },
+        {
+          "id": "D",
+          "text": "The time you need"
+        }
+      ],
+      "answer": "A",
+      "category": "MV53: A wire with weight",
+      "explanation": "You add up all the tiny pieces of the way."
+    },
+    {
+      "id": "mv53-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you write $`ds`$ with the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\vec{v} \\, dt`$"
+        },
+        {
+          "id": "B",
+          "text": "$`|\\vec{v}| \\, dt`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{dt}{|\\vec{v}|}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`t \\, dt`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV53: A wire with weight",
+      "explanation": "In a tiny time, you go speed times time."
+    },
+    {
+      "id": "mv53-q3",
+      "type": "multiple-choice",
+      "prompt": "You go along a wire in the other direction. What happens to its mass, $`\\int_C f \\, ds`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes its sign"
+        },
+        {
+          "id": "B",
+          "text": "It becomes 0"
+        },
+        {
+          "id": "C",
+          "text": "It doubles"
+        },
+        {
+          "id": "D",
+          "text": "It stays the same"
+        }
+      ],
+      "answer": "D",
+      "category": "MV53: A wire with weight",
+      "explanation": "The speed is positive either way."
+    },
+    {
+      "id": "mv53-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you find the average of a function on a curve?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the value in the middle of the curve"
+        },
+        {
+          "id": "B",
+          "text": "Integrate it with $`ds`$, and divide by the time"
+        },
+        {
+          "id": "C",
+          "text": "Integrate it with $`ds`$, and divide by the length"
+        },
+        {
+          "id": "D",
+          "text": "Add the values at both ends, and divide by 2"
+        }
+      ],
+      "answer": "C",
+      "category": "MV53: A wire with weight",
+      "explanation": "It's the same idea as over an area."
+    },
+    {
+      "id": "mv54-q1",
+      "type": "multiple-choice",
+      "prompt": "What does a vector field give you at each point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An arrow"
+        },
+        {
+          "id": "B",
+          "text": "A number"
+        },
+        {
+          "id": "C",
+          "text": "A surface"
+        },
+        {
+          "id": "D",
+          "text": "A curve"
+        }
+      ],
+      "answer": "A",
+      "category": "MV54: Arrows everywhere",
+      "explanation": "It has a direction and a length, like the wind."
+    },
+    {
+      "id": "mv54-q2",
+      "type": "multiple-choice",
+      "prompt": "In which field do all the arrows point away from the origin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(x, y)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(y, x)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-y, x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(-x, -y)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV54: Arrows everywhere",
+      "explanation": "The arrow at a point is the way from the origin to that point."
+    },
+    {
+      "id": "mv54-q3",
+      "type": "multiple-choice",
+      "prompt": "How do the arrows of $`\\nabla f`$ lie to the level curves of f?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Along them"
+        },
+        {
+          "id": "B",
+          "text": "At right angles"
+        },
+        {
+          "id": "C",
+          "text": "At an angle of 45 degrees"
+        },
+        {
+          "id": "D",
+          "text": "It's different at each point"
+        }
+      ],
+      "answer": "B",
+      "category": "MV54: Arrows everywhere",
+      "explanation": "They point straight uphill."
+    },
+    {
+      "id": "mv54-q4",
+      "type": "multiple-choice",
+      "prompt": "A leaf follows the arrows of a field. What's true at each moment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its acceleration is the arrow at its place"
+        },
+        {
+          "id": "B",
+          "text": "Its velocity is the arrow at its place"
+        },
+        {
+          "id": "C",
+          "text": "It moves to the closest arrow"
+        },
+        {
+          "id": "D",
+          "text": "It stays on one level curve of its height"
+        }
+      ],
+      "answer": "B",
+      "category": "MV54: Arrows everywhere",
+      "explanation": "That gives an equation for each coordinate."
+    },
+    {
+      "id": "mv55-q1",
+      "type": "multiple-choice",
+      "prompt": "The arrows of a field are all at right angles to your way. How much work does the field do?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As much as possible"
+        },
+        {
+          "id": "B",
+          "text": "It depends on your speed"
+        },
+        {
+          "id": "C",
+          "text": "None"
+        },
+        {
+          "id": "D",
+          "text": "The length of the way"
+        }
+      ],
+      "answer": "C",
+      "category": "MV55: Tailwind and headwind",
+      "explanation": "The dot product is 0 at each place."
+    },
+    {
+      "id": "mv55-q2",
+      "type": "multiple-choice",
+      "prompt": "You go the same way back. What happens to $`\\int_C \\vec{F} \\cdot d\\vec{r}`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It changes its sign"
+        },
+        {
+          "id": "B",
+          "text": "It stays the same"
+        },
+        {
+          "id": "C",
+          "text": "It becomes 0"
+        },
+        {
+          "id": "D",
+          "text": "It doubles"
+        }
+      ],
+      "answer": "A",
+      "category": "MV55: Tailwind and headwind",
+      "explanation": "Tailwind becomes headwind."
+    },
+    {
+      "id": "mv55-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you multiply the field with, before you integrate over the time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speed, as a number"
+        },
+        {
+          "id": "B",
+          "text": "The length of the path"
+        },
+        {
+          "id": "C",
+          "text": "The acceleration, with a cross product"
+        },
+        {
+          "id": "D",
+          "text": "The velocity, with a dot product"
+        }
+      ],
+      "answer": "D",
+      "category": "MV55: Tailwind and headwind",
+      "explanation": "$`d\\vec{r} = \\vec{v} \\, dt`$"
+    },
+    {
+      "id": "mv55-q4",
+      "type": "multiple-choice",
+      "prompt": "What does the circle in the sign $`\\oint`$ mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The path is a circle with the radius 1"
+        },
+        {
+          "id": "B",
+          "text": "The result is 0"
+        },
+        {
+          "id": "C",
+          "text": "The path is a loop"
+        },
+        {
+          "id": "D",
+          "text": "You integrate twice"
+        }
+      ],
+      "answer": "C",
+      "category": "MV55: Tailwind and headwind",
+      "explanation": "It ends where it began."
+    },
+    {
+      "id": "mv56-q1",
+      "type": "multiple-choice",
+      "prompt": "You walk straight up, parallel to the y-axis. What's left of $`P \\, dx + Q \\, dy`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P \\, dx`$"
+        },
+        {
+          "id": "B",
+          "text": "Both of them"
+        },
+        {
+          "id": "C",
+          "text": "Nothing"
+        },
+        {
+          "id": "D",
+          "text": "$`Q \\, dy`$"
+        }
+      ],
+      "answer": "D",
+      "category": "MV56: Not every way is equal",
+      "explanation": "x stands still, so $`dx = 0`$."
+    },
+    {
+      "id": "mv56-q2",
+      "type": "multiple-choice",
+      "prompt": "Two ways from A to B give 5 and 2. What does the loop give, there on the first one and back on the second one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "7"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "10"
+        },
+        {
+          "id": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "B",
+      "category": "MV56: Not every way is equal",
+      "explanation": "Backward, the 2 gets a minus."
+    },
+    {
+      "id": "mv56-q3",
+      "type": "multiple-choice",
+      "prompt": "In a field, every loop gives 0. What does that say about two ways from A to B?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They give the same"
+        },
+        {
+          "id": "B",
+          "text": "They both give 0"
+        },
+        {
+          "id": "C",
+          "text": "They have the same length"
+        },
+        {
+          "id": "D",
+          "text": "One of them gives the negative of the other"
+        }
+      ],
+      "answer": "A",
+      "category": "MV56: Not every way is equal",
+      "explanation": "There on one and back on the other is a loop."
+    },
+    {
+      "id": "mv56-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you integrate along a way with a corner?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You leave out the corner and take the straight way"
+        },
+        {
+          "id": "B",
+          "text": "Piece by piece, and then you add"
+        },
+        {
+          "id": "C",
+          "text": "You can't, a path has to be smooth"
+        },
+        {
+          "id": "D",
+          "text": "You take the average of both pieces"
+        }
+      ],
+      "answer": "B",
+      "category": "MV56: Not every way is equal",
+      "explanation": "Each straight piece has its own formula."
+    },
+    {
+      "id": "mv57-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f`$ is 2 at the point A and 9 at the point B. How large is $`\\int_C \\nabla f \\cdot d\\vec{r}`$ from A to B?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "11"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "18"
+        },
+        {
+          "id": "D",
+          "text": "It depends on the way"
+        }
+      ],
+      "answer": "B",
+      "category": "MV57: Only the ends count",
+      "explanation": "It's the difference of the heights."
+    },
+    {
+      "id": "mv57-q2",
+      "type": "multiple-choice",
+      "prompt": "What does a gradient field give along a loop?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "The area inside"
+        },
+        {
+          "id": "C",
+          "text": "The length of the loop"
+        },
+        {
+          "id": "D",
+          "text": "The highest value of f"
+        }
+      ],
+      "answer": "A",
+      "category": "MV57: Only the ends count",
+      "explanation": "You come back to the same height."
+    },
+    {
+      "id": "mv57-q3",
+      "type": "multiple-choice",
+      "prompt": "Which rule is behind this theorem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The quotient rule"
+        },
+        {
+          "id": "B",
+          "text": "The chain rule"
+        },
+        {
+          "id": "C",
+          "text": "The theorem of Pythagoras"
+        },
+        {
+          "id": "D",
+          "text": "The rule for the area of a triangle"
+        }
+      ],
+      "answer": "B",
+      "category": "MV57: Only the ends count",
+      "explanation": "Along the path, the height changes by $`\\nabla f \\cdot \\vec{v}`$ per second."
+    },
+    {
+      "id": "mv57-q4",
+      "type": "multiple-choice",
+      "prompt": "What does it mean that a field is conservative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There's a function whose gradient it is"
+        },
+        {
+          "id": "B",
+          "text": "Its arrows all have the same length"
+        },
+        {
+          "id": "C",
+          "text": "It never changes with time"
+        },
+        {
+          "id": "D",
+          "text": "It has no arrow at the origin"
+        }
+      ],
+      "answer": "A",
+      "category": "MV57: Only the ends count",
+      "explanation": "This function is called its potential."
+    },
+    {
+      "id": "mv58-q1",
+      "type": "multiple-choice",
+      "prompt": "Which two derivatives do you compare for $`(P, Q)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`P_x`$ and $`Q_y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P_y`$ and $`Q_x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`P_x`$ and $`P_y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`Q_x`$ and $`Q_y`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV58: The cross test",
+      "explanation": "Crosswise: each part gets the letter of the other one."
+    },
+    {
+      "id": "mv58-q2",
+      "type": "multiple-choice",
+      "prompt": "Why do they have to be the same for a gradient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A gradient always has two equal parts"
+        },
+        {
+          "id": "B",
+          "text": "The order of two derivatives doesn't matter"
+        },
+        {
+          "id": "C",
+          "text": "The slope is the same in every direction"
+        },
+        {
+          "id": "D",
+          "text": "Both of them are always 0 for a gradient"
+        }
+      ],
+      "answer": "B",
+      "category": "MV58: The cross test",
+      "explanation": "Both are the mixed second derivative of f."
+    },
+    {
+      "id": "mv58-q3",
+      "type": "multiple-choice",
+      "prompt": "The test says that a field might be a gradient, but it has a hole. What can happen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A loop around the hole gives something else than 0"
+        },
+        {
+          "id": "B",
+          "text": "Every loop gives 0, so nothing can happen"
+        },
+        {
+          "id": "C",
+          "text": "The derivatives are no longer the same outside the hole"
+        },
+        {
+          "id": "D",
+          "text": "The field has two different arrows at each point"
+        }
+      ],
+      "answer": "A",
+      "category": "MV58: The cross test",
+      "explanation": "Next to the hole, all is well."
+    },
+    {
+      "id": "mv58-q4",
+      "type": "multiple-choice",
+      "prompt": "How many pairs do you have to compare for a field in space?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "3"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "9"
+        }
+      ],
+      "answer": "A",
+      "category": "MV58: The cross test",
+      "explanation": "One for each pair of letters: x and y, x and z, y and z."
+    },
+    {
+      "id": "mv59-q1",
+      "type": "multiple-choice",
+      "prompt": "$`f_x = 2x`$. What do you know about f?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's exactly $`x^2`$"
+        },
+        {
+          "id": "B",
+          "text": "It's $`x^2`$ plus a number, and never a y"
+        },
+        {
+          "id": "C",
+          "text": "It's 2 plus something that only has x in it"
+        },
+        {
+          "id": "D",
+          "text": "It's $`x^2`$ plus something that only has y in it"
+        }
+      ],
+      "answer": "D",
+      "category": "MV59: Find the hidden hill",
+      "explanation": "The derivative for x doesn't see a part without x."
+    },
+    {
+      "id": "mv59-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you check a potential that you've found?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You put in the origin, and it has to be 0"
+        },
+        {
+          "id": "B",
+          "text": "You integrate it once more"
+        },
+        {
+          "id": "C",
+          "text": "You take its derivatives, and compare them with the field"
+        },
+        {
+          "id": "D",
+          "text": "You look if it's positive everywhere"
+        }
+      ],
+      "answer": "C",
+      "category": "MV59: Find the hidden hill",
+      "explanation": "It has to give back both parts."
+    },
+    {
+      "id": "mv59-q3",
+      "type": "multiple-choice",
+      "prompt": "For $`(y, x)`$, somebody integrates both parts and adds them: $`2xy`$. What went wrong?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`xy`$ is in both parts, but counts only once"
+        },
+        {
+          "id": "B",
+          "text": "The two parts have to be subtracted"
+        },
+        {
+          "id": "C",
+          "text": "You have to multiply them instead"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, that's right"
+        }
+      ],
+      "answer": "A",
+      "category": "MV59: Find the hidden hill",
+      "explanation": "The gradient of $`2xy`$ is $`(2y, 2x)`$, twice too large."
+    },
+    {
+      "id": "mv59-q4",
+      "type": "multiple-choice",
+      "prompt": "Two people find the potentials $`xy`$ and $`xy + 4`$ for the same field. Who is right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the first one"
+        },
+        {
+          "id": "B",
+          "text": "Only the second one"
+        },
+        {
+          "id": "C",
+          "text": "Both"
+        },
+        {
+          "id": "D",
+          "text": "Nobody, there's only one arrow"
+        }
+      ],
+      "answer": "C",
+      "category": "MV59: Find the hidden hill",
+      "explanation": "A number that's added has no slope."
+    },
+    {
+      "id": "mv60-q1",
+      "type": "multiple-choice",
+      "prompt": "What does the work of all forces change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The energy of motion"
+        },
+        {
+          "id": "B",
+          "text": "The mass"
+        },
+        {
+          "id": "C",
+          "text": "The direction only"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, work is always 0"
+        }
+      ],
+      "answer": "A",
+      "category": "MV60: Energy stays",
+      "explanation": "It's the change of $`\\frac{1}{2}mv^2`$."
+    },
+    {
+      "id": "mv60-q2",
+      "type": "multiple-choice",
+      "prompt": "Two slides start at the same height. One is steep, the other one winds down slowly. Where are you faster at the bottom, without friction?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the steep one"
+        },
+        {
+          "id": "B",
+          "text": "On the winding one"
+        },
+        {
+          "id": "C",
+          "text": "It depends on your weight"
+        },
+        {
+          "id": "D",
+          "text": "Equally fast on both"
+        }
+      ],
+      "answer": "D",
+      "category": "MV60: Energy stays",
+      "explanation": "Only the height counts."
+    },
+    {
+      "id": "mv60-q3",
+      "type": "multiple-choice",
+      "prompt": "Which force has no potential?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gravity"
+        },
+        {
+          "id": "B",
+          "text": "The pull of a spring"
+        },
+        {
+          "id": "C",
+          "text": "The electric force between two charges at rest"
+        },
+        {
+          "id": "D",
+          "text": "Friction"
+        }
+      ],
+      "answer": "D",
+      "category": "MV60: Energy stays",
+      "explanation": "It works against you on every way, so a loop costs something."
+    },
+    {
+      "id": "mv60-q4",
+      "type": "multiple-choice",
+      "prompt": "The potential energy is $`U`$. What's the force?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\nabla U`$"
+        },
+        {
+          "id": "B",
+          "text": "$`-\\nabla U`$"
+        },
+        {
+          "id": "C",
+          "text": "$`U^2`$"
+        },
+        {
+          "id": "D",
+          "text": "$`\\frac{1}{2}U`$"
+        }
+      ],
+      "answer": "B",
+      "category": "MV60: Energy stays",
+      "explanation": "Things roll to where U is smaller."
+    },
+    {
+      "id": "mv61-q1",
+      "type": "multiple-choice",
+      "prompt": "What's the divergence of $`(P, Q)`$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`Q_x - P_y`$"
+        },
+        {
+          "id": "B",
+          "text": "$`P_y + Q_x`$"
+        },
+        {
+          "id": "C",
+          "text": "$`P_x + Q_y`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(P_x, Q_y)`$"
+        }
+      ],
+      "answer": "C",
+      "category": "MV61: Sources and sinks",
+      "explanation": "Each part gets the derivative for its own letter."
+    },
+    {
+      "id": "mv61-q2",
+      "type": "multiple-choice",
+      "prompt": "The divergence is negative at a point. What's there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A source"
+        },
+        {
+          "id": "B",
+          "text": "A whirl"
+        },
+        {
+          "id": "C",
+          "text": "A peak"
+        },
+        {
+          "id": "D",
+          "text": "A sink"
+        }
+      ],
+      "answer": "D",
+      "category": "MV61: Sources and sinks",
+      "explanation": "More flows in than out."
+    },
+    {
+      "id": "mv61-q3",
+      "type": "multiple-choice",
+      "prompt": "A wide river flows at the same speed everywhere. What's its divergence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As large as its speed"
+        },
+        {
+          "id": "B",
+          "text": "1"
+        },
+        {
+          "id": "C",
+          "text": "0"
+        },
+        {
+          "id": "D",
+          "text": "Negative, because the water leaves"
+        }
+      ],
+      "answer": "C",
+      "category": "MV61: Sources and sinks",
+      "explanation": "As much flows into each spot as out of it."
+    },
+    {
+      "id": "mv61-q4",
+      "type": "multiple-choice",
+      "prompt": "What kind of thing is the divergence at a point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An arrow"
+        },
+        {
+          "id": "B",
+          "text": "A curve"
+        },
+        {
+          "id": "C",
+          "text": "An angle"
+        },
+        {
+          "id": "D",
+          "text": "A number"
+        }
+      ],
+      "answer": "D",
+      "category": "MV61: Sources and sinks",
+      "explanation": "It says how much is added per area or per volume."
+    },
+    {
+      "id": "mv62-q1",
+      "type": "multiple-choice",
+      "prompt": "The curl in the plane is positive at a point. What does a small wheel do there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It spins clockwise"
+        },
+        {
+          "id": "B",
+          "text": "It stands still"
+        },
+        {
+          "id": "C",
+          "text": "It spins counterclockwise"
+        },
+        {
+          "id": "D",
+          "text": "It moves away from the origin"
+        }
+      ],
+      "answer": "C",
+      "category": "MV62: The little wheel",
+      "explanation": "With a minus, it would go the other way."
+    },
+    {
+      "id": "mv62-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the curl of a gradient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "0"
+        },
+        {
+          "id": "B",
+          "text": "The function itself"
+        },
+        {
+          "id": "C",
+          "text": "The slope"
+        },
+        {
+          "id": "D",
+          "text": "1"
+        }
+      ],
+      "answer": "A",
+      "category": "MV62: The little wheel",
+      "explanation": "The order of two derivatives doesn't matter."
+    },
+    {
+      "id": "mv62-q3",
+      "type": "multiple-choice",
+      "prompt": "All the water flows straight to the right, but faster at the top. Does a small wheel spin?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, clockwise"
+        },
+        {
+          "id": "B",
+          "text": "No, the water flows straight"
+        },
+        {
+          "id": "C",
+          "text": "Yes, counterclockwise"
+        },
+        {
+          "id": "D",
+          "text": "Only if it touches the ground"
+        }
+      ],
+      "answer": "A",
+      "category": "MV62: The little wheel",
+      "explanation": "Its upper side gets pushed harder."
+    },
+    {
+      "id": "mv62-q4",
+      "type": "multiple-choice",
+      "prompt": "A disk turns like a wheel. Its velocity field has the curl 8. What's its angular speed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "8"
+        },
+        {
+          "id": "B",
+          "text": "16"
+        },
+        {
+          "id": "C",
+          "text": "4"
+        },
+        {
+          "id": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "C",
+      "category": "MV62: The little wheel",
+      "explanation": "The curl is twice the angular speed."
+    },
+    {
+      "id": "mv63-q1",
+      "type": "multiple-choice",
+      "prompt": "You have to integrate a field along a complicated path. What do you try first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Find the length of the path"
+        },
+        {
+          "id": "B",
+          "text": "Draw the path as a circle"
+        },
+        {
+          "id": "C",
+          "text": "Put in the formula for the path right away"
+        },
+        {
+          "id": "D",
+          "text": "Look if the field has a potential"
+        }
+      ],
+      "answer": "D",
+      "category": "MV63: Read a field",
+      "explanation": "Then only the two ends count."
+    },
+    {
+      "id": "mv63-q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these changes its sign if you walk the other way?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\int_C \\vec{F} \\cdot d\\vec{r}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\int_C f \\, ds`$"
+        },
+        {
+          "id": "C",
+          "text": "The length of the curve"
+        },
+        {
+          "id": "D",
+          "text": "The curvature"
+        }
+      ],
+      "answer": "A",
+      "category": "MV63: Read a field",
+      "explanation": "A field has a direction, a density has none."
+    },
+    {
+      "id": "mv63-q3",
+      "type": "multiple-choice",
+      "prompt": "What does the curl of a field tell you about its integrals along paths?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If it's not 0, all the integrals are 0"
+        },
+        {
+          "id": "B",
+          "text": "If it's not 0, the way matters"
+        },
+        {
+          "id": "C",
+          "text": "If it's 0, the path has to be a circle"
+        },
+        {
+          "id": "D",
+          "text": "Nothing, it's only for wheels"
+        }
+      ],
+      "answer": "B",
+      "category": "MV63: Read a field",
+      "explanation": "It's the difference from the cross test."
+    },
+    {
+      "id": "mv63-q4",
+      "type": "multiple-choice",
+      "prompt": "Which field has the divergence 0 and the curl 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`(3, 4)`$"
+        },
+        {
+          "id": "B",
+          "text": "$`(x, y)`$"
+        },
+        {
+          "id": "C",
+          "text": "$`(-y, x)`$"
+        },
+        {
+          "id": "D",
+          "text": "$`(x, 0)`$"
+        }
+      ],
+      "answer": "A",
+      "category": "MV63: Read a field",
+      "explanation": "It's the same everywhere, so nothing is added and nothing spins."
     }
   ]
 }

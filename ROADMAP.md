@@ -337,7 +337,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Calculus with several variables, unit 1: surfaces and slopes** (v2.77.0): 16 lessons, from the first surface to the steepest way up a mountain, a deck with typed answers, endless practice, surfaces in graphs that you can turn, level curves and fields of arrows, and twelve new math tools
 - ✅ **Calculus with several variables, unit 2: peaks and valleys** (v2.78.0): 16 lessons, from the first level place to Lagrange multipliers and gradient descent, a deck with typed answers, endless practice, six new math tools, and systems of equations with products in them
 - ✅ **Calculus with several variables, unit 3: double and triple integrals** (v2.79.0): 16 lessons, from boxes under a roof to the Jacobian, a deck with typed answers, endless practice, and eleven new math tools
-- ⬜ **Calculus with several variables, unit 4**: curves and vector fields
+- ✅ **Calculus with several variables, unit 4: curves and vector fields** (v2.80.0): 16 lessons, from a path in space to divergence and curl, a deck with typed answers, endless practice, and eleven new math tools
 - ⬜ **Calculus with several variables, unit 5**: flux and the theorems of Green, Stokes and Gauss
 - ✅ **Linear algebra, unit 1: vectors and their combinations** (v2.61.0): 16 lessons, from a list with a meaning to all solutions of a system, a deck with typed answers, endless practice, the grid of two arrows in graphs, and five new math tools
 - ✅ **Linear algebra, unit 2: matrices as machines** (v2.62.0): 16 lessons, from mixing the columns to a neural network that you can check by hand, a deck with typed answers, endless practice, a flag in graphs, and seven new math tools

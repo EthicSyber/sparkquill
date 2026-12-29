@@ -22,7 +22,7 @@ const LEVEL = 'Every slope is 0, so the surface is level there.';
 
 const said = (words) => [words, null];
 const place = (p) => `(${p.map(say).join(', ')})`;
-const slope = (e, x) => simplify(diff(e, x));
+export const slope = (e, x) => simplify(diff(e, x));
 const summed = (trees) => (trees.length > 1 ? ['add', ...trees] : (trees[0] ?? NOTHING));
 const together = (names, values) => Object.fromEntries(names.map((n, i) => [n, values[i]]));
 

@@ -1,0 +1,718 @@
+{
+  "$schema": "../schema/deck.schema.json",
+  "schema": "sparkquill.deck/1",
+  "id": "curves-and-vector-fields",
+  "title": "Curves and vector fields",
+  "description": "Velocity and speed in space, lengths and bends of curves, integrals along a wire and through a field of arrows, potentials, energy, divergence and curl. You type every answer.",
+  "tags": [
+    "multivariable-calculus"
+  ],
+  "questions": [
+    {
+      "id": "pth-place",
+      "type": "command",
+      "prompt": "A drone is at $`(2t, 5 - t, t^2)`$. Where is it at $`t = 3`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(6, 2, 9)"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "entry",
+      "explanation": "You put in 3 three times."
+    },
+    {
+      "id": "pth-hit",
+      "type": "command",
+      "prompt": "A ball is at $`(4t, t, 20 - 5t^2)`$. At which time, after the start, does it reach the ground $`z = 0`$?",
+      "accept": [
+        "2"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "entry",
+      "explanation": "$`5t^2 = 20`$"
+    },
+    {
+      "id": "pth-line",
+      "type": "command",
+      "prompt": "A straight path goes from $`(1, 0, 2)`$ at $`t = 0`$ to $`(5, -4, 8)`$ at $`t = 1`$. Where is it at $`t = \\frac{1}{4}`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(2, -1, 7/2)"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "intermediate",
+      "explanation": "A quarter of the arrow $`(4, -4, 6)`$ is added to the start."
+    },
+    {
+      "id": "pth-rise",
+      "type": "command",
+      "prompt": "The helix $`(\\cos t, \\sin t, 3t)`$ goes around once. How much higher is it then?",
+      "accept": [
+        "6pi"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "intermediate",
+      "explanation": "One turn takes $`2\\pi`$, and it climbs 3 per unit of time."
+    },
+    {
+      "id": "pth-velocity",
+      "type": "command",
+      "prompt": "The place is $`(t^2, 3t, t^3)`$. What's the velocity at $`t = 2`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(4, 3, 12)"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "entry",
+      "explanation": "$`(2t, 3, 3t^2)`$"
+    },
+    {
+      "id": "pth-speed",
+      "type": "command",
+      "prompt": "The velocity is $`(6, 2, 3)`$. What's the speed?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "entry",
+      "explanation": "$`\\sqrt{36 + 4 + 9}`$"
+    },
+    {
+      "id": "pth-helix-speed",
+      "type": "command",
+      "prompt": "How fast is a point on $`(5\\cos t, 5\\sin t, 12t)`$?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "intermediate",
+      "explanation": "$`\\sqrt{25 + 144}`$, at every time"
+    },
+    {
+      "id": "pth-accel",
+      "type": "command",
+      "prompt": "The place is $`(t^3, t^2, 7t)`$. What's the acceleration at $`t = 1`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(6, 2, 0)"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "intermediate",
+      "explanation": "$`(6t, 2, 0)`$"
+    },
+    {
+      "id": "pth-unit",
+      "type": "command",
+      "prompt": "What's the unit tangent of $`(t^2, 4t)`$ at $`t = \\frac{3}{2}`$? Write $`(x, y)`$.",
+      "accept": [
+        "(3/5, 4/5)"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "intermediate",
+      "explanation": "The velocity is $`(3, 4)`$, and its length is 5."
+    },
+    {
+      "id": "pth-right",
+      "type": "command",
+      "prompt": "At which $`t > 0`$ is the velocity of $`(t, t^2 - 5t)`$ at a right angle to the arrow $`(3, 1)`$?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Paths in space",
+      "difficulty": "advanced",
+      "explanation": "$`3 + (2t - 5) = 0`$"
+    },
+    {
+      "id": "len-line",
+      "type": "command",
+      "prompt": "You walk at the constant velocity $`(2, 3, 6)`$ from $`t = 0`$ to $`t = 5`$. How long is the path?",
+      "accept": [
+        "35"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "entry",
+      "explanation": "The speed is 7."
+    },
+    {
+      "id": "len-helix",
+      "type": "command",
+      "prompt": "How long is $`(3\\cos t, 3\\sin t, 4t)`$ from $`t = 0`$ to $`t = 2\\pi`$?",
+      "accept": [
+        "10pi"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "intermediate",
+      "explanation": "The speed is 5, and one turn takes $`2\\pi`$."
+    },
+    {
+      "id": "len-cubic",
+      "type": "command",
+      "prompt": "How long is $`(6t, 3t^2, t^3)`$ from $`t = 0`$ to $`t = 2`$?",
+      "accept": [
+        "20"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "advanced",
+      "explanation": "The speed is $`\\sqrt{36 + 36t^2 + 9t^4} = 3t^2 + 6`$."
+    },
+    {
+      "id": "len-exp",
+      "type": "command",
+      "prompt": "How long is the spiral $`(e^t \\cos t, e^t \\sin t)`$ from $`t = 0`$ to $`t = 1`$?",
+      "accept": [
+        "sqrt(2)*(e - 1)"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "advanced",
+      "explanation": "The speed is $`\\sqrt{2} \\, e^t`$."
+    },
+    {
+      "id": "len-roll",
+      "type": "command",
+      "prompt": "A tube has a circumference of 24 cm. A thread goes around it exactly once and climbs 7 cm. How long is the thread, in cm?",
+      "accept": [
+        "25"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "intermediate",
+      "explanation": "Rolled out flat, it's the longest side of a right triangle."
+    },
+    {
+      "id": "bnd-circle",
+      "type": "command",
+      "prompt": "What's the curvature of a circle with the radius $`\\frac{1}{4}`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "entry",
+      "explanation": "1 divided by the radius"
+    },
+    {
+      "id": "bnd-parabola",
+      "type": "command",
+      "prompt": "What's the curvature of $`y = 3x^2`$ at the origin?",
+      "accept": [
+        "6"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{|y''|}{(1 + (y')^2)^{3/2}}`$ with the slope 0"
+    },
+    {
+      "id": "bnd-helix",
+      "type": "command",
+      "prompt": "What's the curvature of the helix $`(\\cos t, \\sin t, t)`$?",
+      "accept": [
+        "1/2"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "advanced",
+      "explanation": "The acceleration has the length 1, at a right angle to the way, and the speed squared is 2."
+    },
+    {
+      "id": "bnd-side",
+      "type": "command",
+      "prompt": "A car drives at 20 m/s through a bend with a radius of 80 m. How large is the acceleration to the side, in m/s²?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{v^2}{R}`$"
+    },
+    {
+      "id": "bnd-along",
+      "type": "command",
+      "prompt": "The velocity is $`(3, 4)`$ and the acceleration is $`(5, 10)`$. How large is the part of the acceleration along the way?",
+      "accept": [
+        "11"
+      ],
+      "match": "math",
+      "category": "Length and bends",
+      "difficulty": "advanced",
+      "explanation": "$`\\frac{\\vec{v} \\cdot \\vec{a}}{|\\vec{v}|} = \\frac{55}{5}`$"
+    },
+    {
+      "id": "wir-even",
+      "type": "command",
+      "prompt": "A wire is 6 m long, and each meter weighs 0.5 kg. How many kilograms does it weigh?",
+      "accept": [
+        "3"
+      ],
+      "match": "math",
+      "category": "Along a wire",
+      "difficulty": "entry",
+      "explanation": "The density is the same everywhere, so you multiply."
+    },
+    {
+      "id": "wir-line",
+      "type": "command",
+      "prompt": "What's $`\\int_C (x + y) \\, ds`$ along the straight way from $`(0, 0)`$ to $`(3, 4)`$?",
+      "accept": [
+        "35/2"
+      ],
+      "match": "math",
+      "category": "Along a wire",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^1 7t \\cdot 5 \\, dt`$"
+    },
+    {
+      "id": "wir-half",
+      "type": "command",
+      "prompt": "C is the upper half of the circle around the origin with the radius 2. What's $`\\int_C y \\, ds`$?",
+      "accept": [
+        "8"
+      ],
+      "match": "math",
+      "category": "Along a wire",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^{\\pi} 2\\sin t \\cdot 2 \\, dt`$"
+    },
+    {
+      "id": "wir-helix",
+      "type": "command",
+      "prompt": "What's $`\\int_C z \\, ds`$ along $`(3\\cos t, 3\\sin t, 4t)`$ from $`t = 0`$ to $`t = 1`$?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Along a wire",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_0^1 4t \\cdot 5 \\, dt`$"
+    },
+    {
+      "id": "wir-average",
+      "type": "command",
+      "prompt": "What's the average height of the upper half of the circle around the origin with the radius 1?",
+      "accept": [
+        "2/pi"
+      ],
+      "match": "math",
+      "category": "Along a wire",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_C y \\, ds = 2`$, and the length is $`\\pi`$."
+    },
+    {
+      "id": "fie-arrow",
+      "type": "command",
+      "prompt": "Which arrow does the field $`(xy, x - y)`$ have at $`(3, 2)`$? Write $`(x, y)`$.",
+      "accept": [
+        "(6, 1)"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "entry",
+      "explanation": "You put in 3 for x and 2 for y."
+    },
+    {
+      "id": "fie-gradient",
+      "type": "command",
+      "prompt": "Which arrow does the gradient field of $`f = x^2 + 3xy`$ have at $`(1, 2)`$? Write $`(x, y)`$.",
+      "accept": [
+        "(8, 3)"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "intermediate",
+      "explanation": "$`(2x + 3y, 3x)`$"
+    },
+    {
+      "id": "fie-strength",
+      "type": "command",
+      "prompt": "How long is the arrow of the field $`(2x, z, y)`$ at the point $`(1, 3, 6)`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "intermediate",
+      "explanation": "The arrow is $`(2, 6, 3)`$."
+    },
+    {
+      "id": "wrk-constant",
+      "type": "command",
+      "prompt": "The force is $`(2, 5)`$ everywhere, and you go from $`(0, 0)`$ to $`(4, 1)`$. How much work does it do?",
+      "accept": [
+        "13"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "entry",
+      "explanation": "$`2 \\cdot 4 + 5 \\cdot 1`$"
+    },
+    {
+      "id": "wrk-parabola",
+      "type": "command",
+      "prompt": "What's the work of $`(y, x^2)`$ along $`(t, t^2)`$ from $`t = 0`$ to $`t = 1`$?",
+      "accept": [
+        "5/6"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "intermediate",
+      "explanation": "$`\\int_0^1 (t^2 + 2t^3) \\, dt`$"
+    },
+    {
+      "id": "wrk-whirl",
+      "type": "command",
+      "prompt": "What does the whirl $`(-y, x)`$ give along the circle around the origin with the radius 3, once counterclockwise?",
+      "accept": [
+        "18pi"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "intermediate",
+      "explanation": "The arrows lie along the way and have the length 3: $`3 \\cdot 6\\pi`$."
+    },
+    {
+      "id": "wrk-space",
+      "type": "command",
+      "prompt": "What's the work of $`(z, x, y)`$ along $`(t, t^2, t^3)`$ from $`t = 0`$ to $`t = 1`$?",
+      "accept": [
+        "91/60"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "advanced",
+      "explanation": "$`\\int_0^1 (t^3 + 2t^2 + 3t^4) \\, dt`$"
+    },
+    {
+      "id": "wrk-corner",
+      "type": "command",
+      "prompt": "What's $`\\int_C y \\, dx + 2x \\, dy`$, first from $`(0, 0)`$ straight to $`(3, 0)`$, and then straight up to $`(3, 5)`$?",
+      "accept": [
+        "30"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "intermediate",
+      "explanation": "On the ground $`y = 0`$, so only $`2 \\cdot 3 \\cdot 5`$ is left."
+    },
+    {
+      "id": "wrk-other",
+      "type": "command",
+      "prompt": "And what's $`\\int_C y \\, dx + 2x \\, dy`$, if you go up to $`(0, 5)`$ first, and then straight to $`(3, 5)`$?",
+      "accept": [
+        "15"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "intermediate",
+      "explanation": "On the first piece $`x = 0`$, and on the second one $`y = 5`$ gives $`5 \\cdot 3`$."
+    },
+    {
+      "id": "wrk-triangle",
+      "type": "command",
+      "prompt": "What does the whirl $`(-y, x)`$ give along the triangle from $`(0, 0)`$ over $`(4, 0)`$ and $`(0, 3)`$ back to $`(0, 0)`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Fields and work",
+      "difficulty": "advanced",
+      "explanation": "Only the slanted side gives something, and it's twice the area."
+    },
+    {
+      "id": "hil-ends",
+      "type": "command",
+      "prompt": "$`f = x^2 y`$. What's $`\\int_C \\nabla f \\cdot d\\vec{r}`$ along any path from $`(1, 1)`$ to $`(3, 2)`$?",
+      "accept": [
+        "17"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "entry",
+      "explanation": "$`f(3, 2) - f(1, 1)`$"
+    },
+    {
+      "id": "hil-path",
+      "type": "command",
+      "prompt": "$`f = xe^y`$. What's $`\\int_C \\nabla f \\cdot d\\vec{r}`$ along $`(t^2, \\sin \\pi t)`$ from $`t = 0`$ to $`t = 2`$?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "intermediate",
+      "explanation": "The path goes from $`(0, 0)`$ to $`(4, 0)`$."
+    },
+    {
+      "id": "hil-test",
+      "type": "command",
+      "prompt": "Can $`(2xy, x^2)`$ be a gradient? Answer yes or no.",
+      "accept": [
+        "yes"
+      ],
+      "category": "Hidden hills",
+      "difficulty": "entry",
+      "explanation": "$`P_y = 2x`$ and $`Q_x = 2x`$"
+    },
+    {
+      "id": "hil-test-no",
+      "type": "command",
+      "prompt": "Can $`(y^2, x^2)`$ be a gradient? Answer yes or no.",
+      "accept": [
+        "no"
+      ],
+      "category": "Hidden hills",
+      "difficulty": "entry",
+      "explanation": "$`2y`$ and $`2x`$ are different."
+    },
+    {
+      "id": "hil-k",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(3x^2 y, kx^3 + y)`$ a gradient?",
+      "accept": [
+        "1"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "intermediate",
+      "explanation": "$`P_y = 3x^2`$ and $`Q_x = 3kx^2`$"
+    },
+    {
+      "id": "hil-k-more",
+      "type": "command",
+      "prompt": "For which $`k`$ is $`(kxy + z, 2x^2, x)`$ a gradient?",
+      "accept": [
+        "4"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "advanced",
+      "explanation": "$`P_y = kx`$ has to be the same as $`Q_x = 4x`$."
+    },
+    {
+      "id": "hil-find",
+      "type": "command",
+      "prompt": "Find the potential of $`(2x, 4y)`$ that's 0 at the origin. Write a formula with x and y.",
+      "accept": [
+        "x^2 + 2y^2"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "entry",
+      "explanation": "Each part has only its own letter."
+    },
+    {
+      "id": "hil-find-mixed",
+      "type": "command",
+      "prompt": "Find the potential of $`(y + 3, x - 2y)`$ that's 0 at the origin. Write a formula with x and y.",
+      "accept": [
+        "x*y + 3x - y^2"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "intermediate",
+      "explanation": "$`xy + 3x`$ from the first part, and $`-y^2`$ is still missing."
+    },
+    {
+      "id": "hil-find-exp",
+      "type": "command",
+      "prompt": "Find the potential of $`(2xe^y, x^2 e^y + 1)`$ that's 0 at the origin. Write a formula with x and y.",
+      "accept": [
+        "x^2*e^y + y"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "advanced",
+      "explanation": "$`x^2 e^y`$ from the first part, and y is still missing."
+    },
+    {
+      "id": "hil-find-space",
+      "type": "command",
+      "prompt": "Find the potential of $`(yz, xz + 2y, xy)`$ that's 0 at the origin. Write a formula with x, y and z.",
+      "accept": [
+        "x*y*z + y^2"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "advanced",
+      "explanation": "$`xyz`$ is in all three parts."
+    },
+    {
+      "id": "hil-hole",
+      "type": "command",
+      "prompt": "What does $`\\left(\\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2}\\right)`$ give along the circle around the origin with the radius 5, once counterclockwise?",
+      "accept": [
+        "2pi"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "advanced",
+      "explanation": "It adds up the angle, and there's a hole in the middle."
+    },
+    {
+      "id": "ene-slide",
+      "type": "command",
+      "prompt": "A slide is 5 m high. How fast are you at the bottom, in m/s, without friction and with $`g = 10`$ m/s²?",
+      "accept": [
+        "10"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "intermediate",
+      "explanation": "$`v = \\sqrt{2gh}`$"
+    },
+    {
+      "id": "ene-spring",
+      "type": "command",
+      "prompt": "A spring pulls with the force $`-6x`$, in newtons, with x in meters. How much energy, in joules, is in it at $`x = 2`$?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "intermediate",
+      "explanation": "$`\\frac{1}{2} \\cdot 6 \\cdot 2^2`$"
+    },
+    {
+      "id": "ene-force",
+      "type": "command",
+      "prompt": "The potential energy is $`U = x^2 - 3xy`$. Which force acts at $`(2, 1)`$? Write $`(x, y)`$.",
+      "accept": [
+        "(-1, 6)"
+      ],
+      "match": "math",
+      "category": "Hidden hills",
+      "difficulty": "advanced",
+      "explanation": "$`-\\nabla U = (-2x + 3y, 3x)`$"
+    },
+    {
+      "id": "div-plane",
+      "type": "command",
+      "prompt": "What's the divergence of $`(4x, 3y)`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "entry",
+      "explanation": "$`4 + 3`$"
+    },
+    {
+      "id": "div-formula",
+      "type": "command",
+      "prompt": "What's the divergence of $`(x^2 y, y^2)`$? Write a formula with x and y.",
+      "accept": [
+        "2x*y + 2y"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "intermediate",
+      "explanation": "$`2xy`$ from the first part, and $`2y`$ from the second one"
+    },
+    {
+      "id": "div-space",
+      "type": "command",
+      "prompt": "What's the divergence of $`(xy, yz, zx)`$ at the point $`(1, 2, 4)`$?",
+      "accept": [
+        "7"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "intermediate",
+      "explanation": "$`y + z + x`$"
+    },
+    {
+      "id": "div-k",
+      "type": "command",
+      "prompt": "For which $`k`$ does $`(5x + y, ky - x)`$ have no sources and no sinks?",
+      "accept": [
+        "-5"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "intermediate",
+      "explanation": "$`5 + k = 0`$"
+    },
+    {
+      "id": "div-gradient",
+      "type": "command",
+      "prompt": "$`f = x^3 + xy^2`$. What's the divergence of its gradient? Write a formula with x and y.",
+      "accept": [
+        "8x"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "advanced",
+      "explanation": "$`f_{xx} + f_{yy} = 6x + 2x`$"
+    },
+    {
+      "id": "cur-plane",
+      "type": "command",
+      "prompt": "What's the curl of $`(-3y, 2x)`$, as a number?",
+      "accept": [
+        "5"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "entry",
+      "explanation": "$`Q_x - P_y = 2 + 3`$"
+    },
+    {
+      "id": "cur-formula",
+      "type": "command",
+      "prompt": "What's the curl of $`(xy, x^2)`$, as a number for each point? Write a formula with x and y.",
+      "accept": [
+        "x"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "intermediate",
+      "explanation": "$`2x - x`$"
+    },
+    {
+      "id": "cur-space",
+      "type": "command",
+      "prompt": "What's the curl of $`(0, xz, xy)`$ at the point $`(2, 3, 5)`$? Write $`(x, y, z)`$.",
+      "accept": [
+        "(0, -3, 5)"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "advanced",
+      "explanation": "$`(R_y - Q_z, P_z - R_x, Q_x - P_y) = (x - x, -y, z)`$"
+    },
+    {
+      "id": "cur-wheel",
+      "type": "command",
+      "prompt": "The velocity field of a turning disk is $`(-6y, 6x)`$. What's its curl?",
+      "accept": [
+        "12"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "intermediate",
+      "explanation": "Twice the angular speed, which is 6"
+    },
+    {
+      "id": "cur-mixed",
+      "type": "command",
+      "prompt": "What's the divergence of the curl of $`(yz^2, x^3, xy^4)`$ at the point $`(1, 1, 1)`$?",
+      "accept": [
+        "0"
+      ],
+      "match": "math",
+      "category": "Sources and whirls",
+      "difficulty": "advanced",
+      "explanation": "The divergence of a curl is always 0."
+    }
+  ]
+}

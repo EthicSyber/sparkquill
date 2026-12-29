@@ -22,6 +22,7 @@ import * as de from './derivatives.js';
 import * as di from './distributions.js';
 import * as dq from './diffeq.js';
 import * as en from './endless.js';
+import * as fi from './fields.js';
 import * as it from './integrals.js';
 import * as li from './limits.js';
 import * as lk from './locks.js';
@@ -1444,6 +1445,19 @@ function gridOf(v) {
   return [x, a, b, small(n)];
 }
 
+const isSpan = (v) => Array.isArray(v) && v.length === 3 && isExpr(v[0]) && v[0].kind === 's';
+
+/** Work along a curve with a range, or along straight ways between points. */
+function workTool(field, ...way) {
+  if (way.length === 2 && isSpan(way[1])) return explained(fi.work(mx.vector(field), mx.vector(way[0]), spanOf(way[1])));
+  return explained(
+    fi.workOnLines(
+      mx.vector(field),
+      way.map((p) => mx.vector(p)),
+    ),
+  );
+}
+
 /** A tool for a function and two or three ranges. */
 const withSpans =
   (work) =>
@@ -2435,6 +2449,17 @@ const RUN = {
   balance: withSpans(vo.balance),
   inertia: withSpans(vo.inertia),
   gridsum: (e, ...ranges) => explained(vo.gridSum(expression(e), ranges.map(gridOf))),
+  velocity: (curve, at) => explained(fi.velocity(mx.vector(curve), at ? expression(at) : null)),
+  tangentline: (curve, at) => explained(fi.tangentLine(mx.vector(curve), expression(at))),
+  curvelength: (curve, r) => explained(fi.curveLength(mx.vector(curve), spanOf(r))),
+  curvature: (curve, at) => explained(fi.curvature(mx.vector(curve), at ? expression(at) : null)),
+  motion: (push, v0, start) => explained(fi.motion(mx.vector(push), mx.vector(v0), mx.vector(start))),
+  alongcurve: (e, curve, r) => explained(fi.alongCurve(expression(e), mx.vector(curve), spanOf(r))),
+  work: workTool,
+  potential: (field) => explained(fi.potential(mx.vector(field))),
+  divergence: (field, at) => explained(fi.divergence(mx.vector(field), at ? mx.vector(at) : null)),
+  curl: (field, at) => explained(fi.curl(mx.vector(field), at ? mx.vector(at) : null)),
+  drift: (field, start, size, count) => explained(fi.drift(mx.vector(field), mx.vector(start), expression(size), small(count))),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),

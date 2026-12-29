@@ -2,7 +2,7 @@
  * Integrals over areas and solids: one after the other, in another order, in
  * round coordinates, and what they're good for. Mirrors
  * src/sparkquill/mathkit/volumes.py. Every function that is exported gives back
- * [value, steps, note, table]. A range is a letter with its two borders. The
+ * [value, steps, note, table], besides the helpers for other files. A range is a letter with its two borders. The
  * inside integral comes first, and its borders may use the letters after it.
  */
 // prettier-ignore
@@ -31,7 +31,7 @@ const GAUSS = [-1, 1].flatMap((s) => SPOTS.map(([p, w]) => [s * p, w]));
 const TRIED = [0.013, 0.21, 0.39, 0.52, 0.68, 0.83, 0.987];
 
 const isFloat = (v) => typeof v === 'number';
-const floatOf = (v) => (isFloat(v) ? v : evalf(v));
+export const floatOf = (v) => (isFloat(v) ? v : evalf(v));
 const bordersOf = (ranges) => ranges.flatMap(([, a, b]) => [a, b]);
 const running = (ranges) => ranges.map(([n, a, b]) => [n, compileReal(a), compileReal(b)]);
 const told = (words) => [words, null];
@@ -134,7 +134,7 @@ function places(ranges) {
 }
 
 /** Without the absolute values whose inside keeps its sign in the whole region. */
-function plain(e, ranges) {
+export function plain(e, ranges) {
   for (const t of [...walk(e)].filter((p) => p.kind === 'f' && p.name === 'abs')) {
     const u = t.args[0];
     if (!isKnown(u, ranges)) continue;
@@ -146,7 +146,7 @@ function plain(e, ranges) {
   return simplify(e);
 }
 
-const callOf = (e, [n, a, b]) => ['call', 'integrate', treeOf(e), ['sym', n], treeOf(a), treeOf(b)];
+export const callOf = (e, [n, a, b]) => ['call', 'integrate', treeOf(e), ['sym', n], treeOf(a), treeOf(b)];
 
 function still(names) {
   if (!names.length) return '';
@@ -159,7 +159,8 @@ function oneByOne(e, ranges) {
   let now = e;
   for (const [k, r] of ranges.entries()) {
     const rest = ranges.slice(k + 1);
-    const where = k === 0 ? 'First the inside. ' : rest.length ? 'Now the next one. ' : 'Now the outside. ';
+    const spoken = k === 0 ? 'First the inside. ' : rest.length ? 'Now the next one. ' : 'Now the outside. ';
+    const where = ranges.length === 1 ? '' : spoken;
     const used = letters(now).filter((n) => n !== r[0]);
     let made;
     try {
@@ -192,7 +193,7 @@ function check(value, e, ranges) {
     throw new MathDomainError(NOT_THERE);
 }
 
-function integral(e, ranges) {
+export function integral(e, ranges) {
   let made;
   try {
     made = oneByOne(e, ranges);
@@ -240,7 +241,7 @@ function roundOf(names) {
 const shorter = (one, two) => (two.key.length < one.key.length ? two : one);
 
 /** A function in the new letters, as short as it gets. */
-function inNew(e, fresh, ranges) {
+export function inNew(e, fresh, ranges) {
   let out = simplify(subs(e, fresh));
   for (const t of [...walk(out)].filter((p) => p.kind === '+')) {
     const short = simplify(expand(t));
@@ -431,7 +432,7 @@ function spaceOf(ranges) {
 }
 
 const over = (top, low) => (isFloat(top) || isFloat(low) ? floatOf(top) / floatOf(low) : simplify(div(top, low)));
-const show = (v) => (isFloat(v) ? decimal(Math.abs(v) < 1e-12 ? 0 : v, 8) : say(v));
+export const show = (v) => (isFloat(v) ? decimal(Math.abs(v) < 1e-12 ? 0 : v, 8) : say(v));
 const isNothing = (v) => (isFloat(v) ? Math.abs(v) < 1e-12 : isZero(v));
 
 function result(e, ranges, name) {
