@@ -21,12 +21,12 @@ const EXAMPLE = '[0, 1], [1, 3], [2, 2]';
 const whole = (n) => new Q(BigInt(n));
 const [Q0, Q1, Q2, Q3] = [0, 1, 2, 3].map(whole);
 
-function number(e) {
+export function number(e) {
   if (!isNum(e)) throw new MathDomainError('This needs numbers such as 2, -0.5 or 3/4.');
   return e.q;
 }
 
-function pairs(points, least) {
+export function pairs(points, least) {
   if (!(points.length >= least && points.length <= MOST_POINTS) || points.some((p) => !Array.isArray(p) || p.length !== 2)) {
     throw new MathShapeError(`This needs ${least} to ${MOST_POINTS} points with two numbers each.`, { hint: `An example: ${EXAMPLE}.` });
   }
@@ -38,7 +38,7 @@ function pairs(points, least) {
 }
 
 const different = (vs) => new Set(vs.map(String)).size;
-const say = (v) => toText(treeOf(num(v)));
+export const say = (v) => toText(treeOf(num(v)));
 const held = (v) => (v.n < 0n || v.d > 1n ? `(${say(v)})` : say(v));
 const show = (v) => short(v, 10);
 const small = (v) => short(v, 3);

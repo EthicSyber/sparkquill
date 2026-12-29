@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.85.0] - 2026-12-29
+
+### Added
+
+- **Numerical methods, unit 4: slopes and areas from numbers.** 16 lessons, NM48 to NM63: look both ways, the bend from three points, more neighbors, at the edge, noise eats slopes, two poor guesses and one good one, areas from a table, middle or edges, two parts and one part, halve, mix and repeat, choose your places, work where it's hard, endless ranges and walls, too many corners, throw darts, and which rule.
+- **Slopes and areas from numbers**, a deck of 65 questions with typed answers, 64 more questions in the lesson quiz, and 16 achievements.
+- **Endless slopes and areas from numbers**: 41 kinds of questions with new numbers on every run, on the site and with `sparkquill generate slopes-and-areas-from-numbers`.
+- **Fifteen math tools for slopes and areas from numbers**: `bothsides` and `bendat` find a slope and a second derivative from neighbors, `stencil` makes your own formulas, `tableslope` and `tablearea` work on a table, `beststep` finds the step that noise leaves you, `richardson` mixes estimates, `middles`, `romberg`, `gausspoints`, `gaussarea` and `adaptive` find areas, `exactfor` tests a rule, `arearace` compares four of them, and `darts` throws random points in up to six dimensions.
+
 ## [2.84.0] - 2026-12-29
 
 ### Added
@@ -3223,7 +3232,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.84.0...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.85.0...HEAD
+[2.85.0]: https://github.com/EthicSyber/sparkquill/compare/v2.84.0...v2.85.0
 [2.84.0]: https://github.com/EthicSyber/sparkquill/compare/v2.83.0...v2.84.0
 [2.83.0]: https://github.com/EthicSyber/sparkquill/compare/v2.82.0...v2.83.0
 [2.82.0]: https://github.com/EthicSyber/sparkquill/compare/v2.81.0...v2.82.0

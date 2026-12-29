@@ -11,6 +11,7 @@ import { MathDomainError, MathError, MathLimitError, MathShapeError, MathSyntaxE
 import * as al from './algebra.js';
 import * as bs from './bases.js';
 import * as be from './bends.js';
+import * as es from './estimates.js';
 import * as ca from './calculus.js';
 import * as ch from './chance.js';
 import { conic, fromFocus } from './conics.js';
@@ -1623,6 +1624,8 @@ function fixedPointTool(e, start, ...times) {
   return explained(gu.fixedPoint(expression(isEquation ? e.right : e), expression(start), ...times.map((n) => small(n))));
 }
 
+const atStep = (work) => (e, at, h) => explained(work(expression(e), expression(at), expression(h)));
+
 const onPoints =
   (work) =>
   (...points) =>
@@ -2598,6 +2601,21 @@ const RUN = {
   bezier: onPoints(be.bezier),
   bezierat: (t, ...ps) => explained(be.bezierAt(t, ps)),
   leaveout: onPoints(be.leaveOut),
+  bothsides: atStep(es.bothSides),
+  bendat: atStep(es.bendAt),
+  stencil: (ps, k) => explained(es.stencil(numbers([ps]), small(k))),
+  tableslope: onPoints(es.tableSlope),
+  beststep: (a, b) => explained(es.bestStep(expression(a), expression(b))),
+  richardson: (vs, p) => explained(es.richardson(numbers([vs]), small(p))),
+  tablearea: onPoints(es.tableArea),
+  middles: inPieces(es.middles),
+  romberg: inPieces(es.romberg),
+  gausspoints: (n) => explained(es.gaussPoints(small(n))),
+  gaussarea: inPieces(es.gaussArea),
+  adaptive: (e, a, b, r) => explained(es.adaptive(expression(e), expression(a), expression(b), expression(r))),
+  exactfor: (ps, ws, a, b) => explained(es.exactFor(numbers([ps]), numbers([ws]), expression(a), expression(b))),
+  arearace: inPieces(es.race),
+  darts: (e, ...more) => explained(es.darts(expression(e), spansOf(more.slice(0, -1)), small(more[more.length - 1], 'a whole number of darts'))),
   planelimit: (e, at) => explained(sf.planeLimit(expression(e), mx.vector(at))),
   chain: (e, ...rules) => explained(sf.chain(expression(e), rules.map(ruleOf))),
   det: (m) => explained((mx.check(m, true).length > 3 ? mc : sy).determinant(m)),

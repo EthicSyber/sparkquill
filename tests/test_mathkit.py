@@ -3205,6 +3205,129 @@ def check_fields(kind: str, q: dict, asked: dict | None) -> None:
         assert judge(typed, asked["accept"], asked.get("form", "any")) == "right", typed
 
 
+def check_estimates(kind: str, q: dict, asked: dict | None) -> None:
+    """A question about slopes and areas from numbers, answered again with the rules of the lesson test, in fractions."""
+    from .test_estimate_lessons import ahead, arcs, bend, both, counts, edge, middle, mix, slants, slope_in
+    from .texmath import value
+    name, prompt = kind[4:], q["prompt"]
+    lines, plain = re.findall(r"\$`(.+?)`\$", prompt), re.sub(r"\$`.+?`\$", "", prompt)
+    v = [Fraction(x) for x in re.findall(r"(?<![\d^])-?\d+(?:\.\d+)?", plain)]
+    choices = {c["id"]: c["text"].strip("$`") for c in q["choices"]}
+    rule = lambda tex: lambda x: value(tex.split("=")[-1], {"x": x, "u": x})  # noqa: E731
+    last = lambda tex: Fraction(value(tex.split("=")[-1])).limit_denominator(1000)  # noqa: E731
+    ok, room = None, 1e-9
+    if name == "both":
+        a, x, m, y, b, z, _ = v
+        true = both({x: a, y: m, z: b}.get, y, z - y)
+    elif name == "ahead":
+        true = ahead(rule(lines[0]), v[0], last(lines[1]) * (1 if "ahead" in plain else -1))
+    elif name == "cube":
+        true = both(rule(lines[0]), v[0], last(lines[1]))
+    elif name == "smaller":
+        true = v[0] / v[1] ** (2 if "both sides" in plain else 1)
+    elif name == "bend":
+        true = bend(*v[:3], last(lines[0]) if lines else 1)
+    elif name == "line-up":
+        true = v[2] - edge({0: v[0], 1: v[1]}.get, 0, 1, 1)
+    elif name == "fourth":
+        p, h = v[-1], last(lines[1])
+        true = bend(*((p + k * h) ** 4 for k in (-1, 0, 1)), h)
+    elif name == "five":
+        true = sum(w * y for w, y in zip(counts([Fraction(k) for k in range(-2, 3)], 1), v))
+    elif name == "last":
+        ok = lambda t: value(t) + float(sum(v)) == 0  # noqa: E731
+    elif name == "degree":
+        ok = lambda t: int(t) + 1 == v[0]  # noqa: E731
+    elif name == "edge":
+        true = slope_in(list(enumerate(v[:3])), 2)
+    elif name == "uneven":
+        p, s, r, t = v
+        true = slope_in([(-p, -p * s), (0, 0), (r, r * t)], 0)
+    elif name == "noise":
+        true = (2 * v[0]) / (2 * v[1])
+    elif name == "method":
+        f = lambda x: v[0] * x ** 3 / 6  # noqa: E731
+        true = both(f, 0, last(lines[0]))
+    elif name == "best":
+        total = lambda h: v[0] / h + v[1] * h * h / 6  # noqa: E731
+        ok = lambda t: total(Fraction(t)) < min(total(Fraction(t) * k) for k in (Fraction(99, 100), Fraction(101, 100)))  # noqa: E731
+    elif name == "mix":
+        true = mix(v[1], v[2])
+    elif name == "mix-order":
+        true = mix(v[1], v[2], int(v[0]))
+    elif name == "left":
+        times = next(k for k, w in enumerate(("once", "twice", "three times"), 1) if w in plain)
+        true = Fraction(1, 2) ** int(v[0] * times)
+    elif name == "order":
+        a, b, c = v
+        ok = lambda t: abs(b - a) == abs(c - b) * 2 ** int(t)  # noqa: E731
+    elif name == "column":
+        true = mix(v[-2], v[-1], 2 * (1 if "trapezoids" in plain else int(v[0]) + 1))
+    elif name == "new":
+        n = int(v[0])
+        true = len({Fraction(k, n) for k in range(n + 1)} - {Fraction(2 * k, n) for k in range(n // 2 + 1)})
+    elif name == "piece":
+        true = slants([tuple(Fraction(x) for x in t.strip("()").split(", ")) for t in lines])
+    elif name == "table":
+        true = slants(list(zip(v[4:], v[:4])))
+    elif name == "even":
+        true = slants([(k * v[4], y) for k, y in enumerate(v[:4])])
+    elif name == "ride":
+        _, u, a, b, _, c = v
+        true = slants([(0, 0), (a, u), (a + b, u), (a + b + c, 0)])
+    elif name == "middle":
+        true = middle(rule(lines[0]), Fraction(0), v[2], int(v[0]))
+    elif name == "twice":
+        true = (v[1] + v[2]) / 2
+    elif name == "simpson-mix":
+        true = mix(v[0], (v[0] + v[1]) / 2)
+    elif name in ("simpson", "simpson-long"):
+        n = 2 if name == "simpson" else 4
+        h = v[4] - v[3] if n == 2 else v[5]
+        true = arcs(lambda k: v[int(k)], Fraction(0), Fraction(n), n) * h
+    elif name == "barrel":
+        h, a, m = v[:3]
+        true = arcs({0: a, 1: m, 2: a}.get, Fraction(0), Fraction(2), 2) * h / 2
+    elif name == "gauss":
+        f = rule(lines[0])
+        true = arcs(f, Fraction(-1), Fraction(1), 2)
+    elif name == "exact":
+        ok = lambda t: int(t) == 2 * v[0] - 1 if "Up to" in plain else 2 * int(t) - 1 == v[0]  # noqa: E731
+    elif name == "move":
+        x = last(lines[2])
+        true = v[0] + (v[1] - v[0]) * (x + 1) / 2
+    elif name == "test":
+        true = abs(mix(v[0], v[1], 4) - v[1])
+    elif name == "share":
+        true = v[0] * v[2] / v[1]
+    elif name == "tail":
+        f = rule(lines[0])
+        n = float(v[0])
+        true, room = arcs(lambda u: f(n / u) * n / u ** 2, 1e-6, 1, 40), 1e-5
+    elif name == "letter":
+        ok = (lambda t: 1 / value(t) == v[0]) if "infinity" in plain else (lambda t: abs(value(t) - 2 * rule(lines[1])(1) * math.sqrt(v[1])) < 1e-9)  # noqa: E731
+    elif name == "grid":
+        true = math.prod([v[0]] * int(v[1]))
+    elif name == "afford":
+        ok = lambda t: int(t) ** int(v[1]) == v[0]  # noqa: E731
+    elif name == "hits":
+        true = v[0] * v[2] / v[1]
+    elif name == "more":
+        ok = lambda t: abs(float(v[1]) * math.sqrt(v[0] / Fraction(t)) - float(v[2])) < 1e-9  # noqa: E731
+    elif name == "mean":
+        true = sum(v[2:]) / 4 * (v[1] - v[0])
+    elif name == "which":
+        best = {"Trapezoids": ("uneven times", "full period"), "Simpson": ("even strips", "vase"), "Gauss": ("minutes to compute", "digits of the area"), "Random": ("letters", "particles"), "Short pieces": ("steep peak", "straight up"), "Both sides": ("shaky", "rounded")}
+        ok = lambda t: any(t.startswith(w) and any(s in prompt for s in signs) for w, signs in best.items())  # noqa: E731
+    else:
+        raise AssertionError(kind)
+    ok = ok or (lambda t: abs(value(t) - float(true)) < room * max(1, abs(float(true))))
+    good = [key for key, text in choices.items() if ok(text)]
+    assert good == [q["answer"]] and len(set(choices.values())) == 4, (prompt, choices, q["answer"], good)
+    if asked and "accept" in asked:
+        assert judge(typed(f"$`{choices[q['answer']]}`$"), asked["accept"], asked.get("form", "any")) == "right", (prompt, asked["accept"])
+
+
 def check_bends(kind: str, q: dict, asked: dict | None) -> None:
     """A question about curves through points, answered again with the curves of the lesson test, in fractions."""
     from .test_bend_lessons import at, block, edges, far, go, pulled, slope_at, spline, step
@@ -4910,6 +5033,9 @@ def test_generated_math_is_right(kind):
             continue
         if kind.startswith("fld-"):
             check_fields(kind, q, asked)
+            continue
+        if kind.startswith("est-"):
+            check_estimates(kind, q, asked)
             continue
         if kind.startswith("crv-"):
             check_bends(kind, q, asked)

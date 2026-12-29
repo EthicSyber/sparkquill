@@ -4,7 +4,7 @@ summary: "How computers calculate: where rounding errors come from, how to solve
 project: equations, curves, areas and motion, worked out step by step to as many digits as you need
 school: Mathematics
 order: 110
-decks: [rounding-and-errors, solving-step-by-step, curves-through-points]
+decks: [rounding-and-errors, solving-step-by-step, curves-through-points, slopes-and-areas-from-numbers]
 quiz: numerical-methods-quiz
 tags: [numerical-methods]
 ---
@@ -32,7 +32,9 @@ For equations, `signchanges` looks for brackets and `cuts` counts the steps of a
 
 For curves, `between`, `turns`, `divided` and `neville` go through points, `howoff`, `howclose` and `chebyshev` show how far off they are, `hermite`, `spline`, `clamped` and `splineat` make smooth pieces, `bezier` and `bezierat` pull a curve into shape, and `leaveout` chooses a degree.
 
-After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:rounding-and-errors), [Endless solving step by step](/decks/generate:solving-step-by-step) and [Endless curves through points](/decks/generate:curves-through-points) have new numbers on every run. In the decks [Rounding and errors](/decks/rounding-and-errors), [Solving step by step](/decks/solving-step-by-step) and [Curves through points](/decks/curves-through-points), you type your answers.
+For slopes, `bothsides`, `bendat`, `stencil`, `tableslope` and `beststep` work with neighbors, and `richardson` mixes two estimates into a better one. For areas, there are `tablearea`, `middles`, `romberg`, `gausspoints`, `gaussarea`, `adaptive` and `darts`, and `exactfor` and `arearace` tell you how good a rule is.
+
+After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:rounding-and-errors), [Endless solving step by step](/decks/generate:solving-step-by-step), [Endless curves through points](/decks/generate:curves-through-points) and [Endless slopes and areas from numbers](/decks/generate:slopes-and-areas-from-numbers) have new numbers on every run. In the decks [Rounding and errors](/decks/rounding-and-errors), [Solving step by step](/decks/solving-step-by-step), [Curves through points](/decks/curves-through-points) and [Slopes and areas from numbers](/decks/slopes-and-areas-from-numbers), you type your answers.
 
 ## The path
 
@@ -99,6 +101,27 @@ After each lesson, take its quiz. [Endless rounding and errors](/decks/generate:
 | NM46 | A curve through every noisy point has learned the noise |
 | NM47 | Each problem has its own curve |
 
+### Unit 4: Slopes and areas from numbers
+
+| Lesson | The new idea |
+|---|---|
+| NM48 | From both sides, the bend cancels |
+| NM49 | A curve bends as much as the middle is away from its neighbors' mean |
+| NM50 | A formula that's right for the powers is right for polynomials |
+| NM51 | At the edge, two neighbors on one side do the job |
+| NM52 | A small step makes noise loud |
+| NM53 | Two wrong values mix into a much better one |
+| NM54 | Width times mean height, piece by piece |
+| NM55 | One look in the middle beats two at the edges |
+| NM56 | Two parts middle and one part edges make Simpson's rule |
+| NM57 | Mixing again and again gives digits for free |
+| NM58 | Well-chosen places need half as many heights |
+| NM59 | Short pieces only where the curve is hard |
+| NM60 | A new letter takes away walls and endless ranges |
+| NM61 | Every new letter multiplies the work of a grid |
+| NM62 | Random places don't care how many letters there are |
+| NM63 | Each problem has its own rule |
+
 ### What comes next
 
-Unit 4 asks numbers for slopes and areas: how steep is a curve, and how much is below it, if you only know some of its values? And at the end comes motion: springs, planets and epidemics, one small step after the other.
+Unit 5 puts everything in motion: if you know how fast things change, you can follow a spring, a planet or an epidemic, one small step after the other.

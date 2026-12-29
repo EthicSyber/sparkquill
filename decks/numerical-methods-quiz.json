@@ -5001,6 +5001,1670 @@
       "answer": "C",
       "category": "NM47: Which curve?",
       "explanation": "It has settled."
+    },
+    {
+      "id": "nm48-q1",
+      "type": "multiple-choice",
+      "prompt": "Why is a slope from both sides better than a slope from one side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The bend is the same on both sides, so it cancels"
+        },
+        {
+          "id": "B",
+          "text": "It uses a step that's half as long"
+        },
+        {
+          "id": "C",
+          "text": "It needs only one value"
+        },
+        {
+          "id": "D",
+          "text": "It rounds the result to fewer digits"
+        }
+      ],
+      "answer": "A",
+      "category": "NM48: Look both ways",
+      "explanation": "What's left is a much smaller error."
+    },
+    {
+      "id": "nm48-q2",
+      "type": "multiple-choice",
+      "prompt": "By what do you divide the difference of the values one step ahead and one step back?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By one step"
+        },
+        {
+          "id": "B",
+          "text": "By the square of the step"
+        },
+        {
+          "id": "C",
+          "text": "By two steps"
+        },
+        {
+          "id": "D",
+          "text": "By the value in the middle"
+        }
+      ],
+      "answer": "C",
+      "category": "NM48: Look both ways",
+      "explanation": "The two places are two steps apart."
+    },
+    {
+      "id": "nm48-q3",
+      "type": "multiple-choice",
+      "prompt": "With both sides, you make the step ten times smaller. What happens to the error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It gets about 10 times smaller"
+        },
+        {
+          "id": "B",
+          "text": "It gets about 100 times smaller"
+        },
+        {
+          "id": "C",
+          "text": "It stays the same"
+        },
+        {
+          "id": "D",
+          "text": "It gets about 1000 times smaller"
+        }
+      ],
+      "answer": "B",
+      "category": "NM48: Look both ways",
+      "explanation": "The order is 2."
+    },
+    {
+      "id": "nm48-q4",
+      "type": "multiple-choice",
+      "prompt": "At a corner, both sides together give a nice number. What's wrong with it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has to be doubled"
+        },
+        {
+          "id": "B",
+          "text": "It's the slope of the next corner"
+        },
+        {
+          "id": "C",
+          "text": "Nothing, it's exact"
+        },
+        {
+          "id": "D",
+          "text": "There's no slope there at all"
+        }
+      ],
+      "answer": "D",
+      "category": "NM48: Look both ways",
+      "explanation": "Compare the two single sides, and you'll see it."
+    },
+    {
+      "id": "nm49-q1",
+      "type": "multiple-choice",
+      "prompt": "The value in the middle is above the mean of its two neighbors. What does the curve do there?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It bends up"
+        },
+        {
+          "id": "B",
+          "text": "It rises"
+        },
+        {
+          "id": "C",
+          "text": "It bends down"
+        },
+        {
+          "id": "D",
+          "text": "It's a straight line"
+        }
+      ],
+      "answer": "C",
+      "category": "NM49: The bend from three points",
+      "explanation": "The middle sticks out like the top of a hill."
+    },
+    {
+      "id": "nm49-q2",
+      "type": "multiple-choice",
+      "prompt": "How much do the three values count in the simplest formula for the second derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1, -2, 1"
+        },
+        {
+          "id": "B",
+          "text": "-1, 0, 1"
+        },
+        {
+          "id": "C",
+          "text": "1, 4, 1"
+        },
+        {
+          "id": "D",
+          "text": "1, 1, 1"
+        }
+      ],
+      "answer": "A",
+      "category": "NM49: The bend from three points",
+      "explanation": "The outer ones once, and the middle one twice, taken away."
+    },
+    {
+      "id": "nm49-q3",
+      "type": "multiple-choice",
+      "prompt": "By what do you divide in the formula for the second derivative?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By two steps"
+        },
+        {
+          "id": "B",
+          "text": "By the step"
+        },
+        {
+          "id": "C",
+          "text": "By the square of the step"
+        },
+        {
+          "id": "D",
+          "text": "By 6"
+        }
+      ],
+      "answer": "C",
+      "category": "NM49: The bend from three points",
+      "explanation": "It's a slope of slopes, so you divide by the step twice."
+    },
+    {
+      "id": "nm49-q4",
+      "type": "multiple-choice",
+      "prompt": "One number in a table of a smooth curve has a typing mistake. Where do you see it best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the sum of all numbers"
+        },
+        {
+          "id": "B",
+          "text": "In the first number"
+        },
+        {
+          "id": "C",
+          "text": "In the largest number"
+        },
+        {
+          "id": "D",
+          "text": "In the second differences"
+        }
+      ],
+      "answer": "D",
+      "category": "NM49: The bend from three points",
+      "explanation": "They jump wildly around the mistake."
+    },
+    {
+      "id": "nm50-q1",
+      "type": "multiple-choice",
+      "prompt": "What's a stencil?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A table with the values of a function at even steps"
+        },
+        {
+          "id": "B",
+          "text": "A list of numbers that says how much each neighbor counts"
+        },
+        {
+          "id": "C",
+          "text": "A curve that goes through all points of a table"
+        },
+        {
+          "id": "D",
+          "text": "A step that's as small as the computer allows"
+        }
+      ],
+      "answer": "B",
+      "category": "NM50: More neighbors",
+      "explanation": "You put it on your row of values, and move it along."
+    },
+    {
+      "id": "nm50-q2",
+      "type": "multiple-choice",
+      "prompt": "How do you find the numbers of a stencil?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You try random numbers until the error is small"
+        },
+        {
+          "id": "B",
+          "text": "You take the values of the function itself"
+        },
+        {
+          "id": "C",
+          "text": "It has to be exact for 1, $`x`$, $`x^2`$ and so on"
+        },
+        {
+          "id": "D",
+          "text": "You divide 1 by the number of neighbors"
+        }
+      ],
+      "answer": "C",
+      "category": "NM50: More neighbors",
+      "explanation": "That gives one equation for each number."
+    },
+    {
+      "id": "nm50-q3",
+      "type": "multiple-choice",
+      "prompt": "Why do the numbers of a stencil for a derivative add up to 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Half of the places are negative"
+        },
+        {
+          "id": "B",
+          "text": "A flat line has the slope 0"
+        },
+        {
+          "id": "C",
+          "text": "The step is very small"
+        },
+        {
+          "id": "D",
+          "text": "The errors cancel by chance"
+        }
+      ],
+      "answer": "B",
+      "category": "NM50: More neighbors",
+      "explanation": "If all values are the same, the result has to be 0."
+    },
+    {
+      "id": "nm50-q4",
+      "type": "multiple-choice",
+      "prompt": "When does a wide stencil do harm?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "If the function is a polynomial"
+        },
+        {
+          "id": "B",
+          "text": "If there's a corner a few steps away"
+        },
+        {
+          "id": "C",
+          "text": "If the step is even"
+        },
+        {
+          "id": "D",
+          "text": "If the curve is smooth everywhere"
+        }
+      ],
+      "answer": "B",
+      "category": "NM50: More neighbors",
+      "explanation": "The far neighbors then tell you about another part of the curve."
+    },
+    {
+      "id": "nm51-q1",
+      "type": "multiple-choice",
+      "prompt": "You only know today's value and the ones before. What gives a good slope for today?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the last two values"
+        },
+        {
+          "id": "B",
+          "text": "The last three values"
+        },
+        {
+          "id": "C",
+          "text": "The first and the last value"
+        },
+        {
+          "id": "D",
+          "text": "The mean of all values"
+        }
+      ],
+      "answer": "B",
+      "category": "NM51: At the edge",
+      "explanation": "Two neighbors on the same side also give the order 2."
+    },
+    {
+      "id": "nm51-q2",
+      "type": "multiple-choice",
+      "prompt": "Something gets faster and faster. The slope of the last step belongs to which time?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The middle of the last step"
+        },
+        {
+          "id": "B",
+          "text": "The end of the last step"
+        },
+        {
+          "id": "C",
+          "text": "The start of the table"
+        },
+        {
+          "id": "D",
+          "text": "One step after the end"
+        }
+      ],
+      "answer": "A",
+      "category": "NM51: At the edge",
+      "explanation": "So the slope at the end is still larger."
+    },
+    {
+      "id": "nm51-q3",
+      "type": "multiple-choice",
+      "prompt": "The steps to the two neighbors aren't even. Whose piece counts more for the slope?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The longer one"
+        },
+        {
+          "id": "B",
+          "text": "The shorter one"
+        },
+        {
+          "id": "C",
+          "text": "Both count the same"
+        },
+        {
+          "id": "D",
+          "text": "The one on the right"
+        }
+      ],
+      "answer": "B",
+      "category": "NM51: At the edge",
+      "explanation": "It's closer to the point."
+    },
+    {
+      "id": "nm51-q4",
+      "type": "multiple-choice",
+      "prompt": "Why is a formula at the edge a bit worse than one with both sides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It uses one value more than it's allowed to"
+        },
+        {
+          "id": "B",
+          "text": "It always rounds to the next whole number"
+        },
+        {
+          "id": "C",
+          "text": "It only works for straight lines"
+        },
+        {
+          "id": "D",
+          "text": "Its neighbors are farther away, all on one side"
+        }
+      ],
+      "answer": "D",
+      "category": "NM51: At the edge",
+      "explanation": "The order is the same, but the error is larger."
+    },
+    {
+      "id": "nm52-q1",
+      "type": "multiple-choice",
+      "prompt": "Your values are rounded to three decimals. Why is a tiny step bad for the slope?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two values are too far apart, and the curve bends too much between them"
+        },
+        {
+          "id": "B",
+          "text": "The two values are almost the same, and their rounding errors are divided by the tiny step"
+        },
+        {
+          "id": "C",
+          "text": "The computer needs a lot more time, the smaller you make the step"
+        },
+        {
+          "id": "D",
+          "text": "The slope of a rounded value is always a whole number"
+        }
+      ],
+      "answer": "B",
+      "category": "NM52: Noise eats slopes",
+      "explanation": "Only the last digit is left, and it's wrong."
+    },
+    {
+      "id": "nm52-q2",
+      "type": "multiple-choice",
+      "prompt": "The method's error grows with the step, and the error from noise shrinks. Which step is best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "One in between, where the sum of both is smallest"
+        },
+        {
+          "id": "B",
+          "text": "The smallest one that the computer can store"
+        },
+        {
+          "id": "C",
+          "text": "The largest one that fits into the table"
+        },
+        {
+          "id": "D",
+          "text": "One where the error from noise is exactly 0"
+        }
+      ],
+      "answer": "A",
+      "category": "NM52: Noise eats slopes",
+      "explanation": "The sum makes a valley."
+    },
+    {
+      "id": "nm52-q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these does noise hurt the most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value"
+        },
+        {
+          "id": "B",
+          "text": "The second derivative"
+        },
+        {
+          "id": "C",
+          "text": "The area"
+        },
+        {
+          "id": "D",
+          "text": "The first derivative"
+        }
+      ],
+      "answer": "B",
+      "category": "NM52: Noise eats slopes",
+      "explanation": "There, the noise is divided by the square of the step."
+    },
+    {
+      "id": "nm52-q4",
+      "type": "multiple-choice",
+      "prompt": "Your measurements are noisy, and you need a slope. What helps?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take a step that's as small as possible"
+        },
+        {
+          "id": "B",
+          "text": "Use more digits for the step"
+        },
+        {
+          "id": "C",
+          "text": "Fit a smooth curve first, and take its slope"
+        },
+        {
+          "id": "D",
+          "text": "Use a formula with a higher order"
+        }
+      ],
+      "answer": "C",
+      "category": "NM52: Noise eats slopes",
+      "explanation": "The noise is then spread over many points."
+    },
+    {
+      "id": "nm53-q1",
+      "type": "multiple-choice",
+      "prompt": "A method has the order 2. How much of its error is left with half the step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About a quarter"
+        },
+        {
+          "id": "B",
+          "text": "About a half"
+        },
+        {
+          "id": "C",
+          "text": "About an eighth"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "A",
+      "category": "NM53: Two poor guesses, one good one",
+      "explanation": "Half squared is a quarter."
+    },
+    {
+      "id": "nm53-q2",
+      "type": "multiple-choice",
+      "prompt": "$`A`$ belongs to the step and $`B`$ to half of it. Which mix is right for the order 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\frac{A + B}{2}`$"
+        },
+        {
+          "id": "B",
+          "text": "$`\\frac{4B - A}{3}`$"
+        },
+        {
+          "id": "C",
+          "text": "$`\\frac{4A - B}{3}`$"
+        },
+        {
+          "id": "D",
+          "text": "$`2A - B`$"
+        }
+      ],
+      "answer": "B",
+      "category": "NM53: Two poor guesses, one good one",
+      "explanation": "The better value counts four times."
+    },
+    {
+      "id": "nm53-q3",
+      "type": "multiple-choice",
+      "prompt": "Nobody knows the true value. How can you still tell how good your estimate is?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Count the digits on the screen"
+        },
+        {
+          "id": "B",
+          "text": "Round it, and see if it's still the same"
+        },
+        {
+          "id": "C",
+          "text": "You can't, not even roughly"
+        },
+        {
+          "id": "D",
+          "text": "Compare it with the estimate for half the step"
+        }
+      ],
+      "answer": "D",
+      "category": "NM53: Two poor guesses, one good one",
+      "explanation": "The difference shows the size of the error."
+    },
+    {
+      "id": "nm53-q4",
+      "type": "multiple-choice",
+      "prompt": "What do you have to know before you mix two estimates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How fast the error shrinks"
+        },
+        {
+          "id": "B",
+          "text": "The true value"
+        },
+        {
+          "id": "C",
+          "text": "The highest point of the curve"
+        },
+        {
+          "id": "D",
+          "text": "How many digits the computer stores"
+        }
+      ],
+      "answer": "A",
+      "category": "NM53: Two poor guesses, one good one",
+      "explanation": "With the wrong order, the errors don't cancel."
+    },
+    {
+      "id": "nm54-q1",
+      "type": "multiple-choice",
+      "prompt": "A table shows the flow of water at some times. What does the area below it tell you?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "How fast the flow changes"
+        },
+        {
+          "id": "B",
+          "text": "The largest flow"
+        },
+        {
+          "id": "C",
+          "text": "How long the tap was open"
+        },
+        {
+          "id": "D",
+          "text": "How much water came out in all"
+        }
+      ],
+      "answer": "D",
+      "category": "NM54: Areas from a table",
+      "explanation": "Liters per minute, times minutes."
+    },
+    {
+      "id": "nm54-q2",
+      "type": "multiple-choice",
+      "prompt": "How large is one piece of a table, between two neighbors?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Width times the mean of the two heights"
+        },
+        {
+          "id": "B",
+          "text": "Width times the larger height"
+        },
+        {
+          "id": "C",
+          "text": "The product of the two heights"
+        },
+        {
+          "id": "D",
+          "text": "The difference of the heights, divided by the width"
+        }
+      ],
+      "answer": "A",
+      "category": "NM54: Areas from a table",
+      "explanation": "It's a trapezoid."
+    },
+    {
+      "id": "nm54-q3",
+      "type": "multiple-choice",
+      "prompt": "A hill bends down everywhere. You join its points with lines. How's the area?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Too large"
+        },
+        {
+          "id": "B",
+          "text": "Exactly right"
+        },
+        {
+          "id": "C",
+          "text": "Always 0"
+        },
+        {
+          "id": "D",
+          "text": "Too small"
+        }
+      ],
+      "answer": "D",
+      "category": "NM54: Areas from a table",
+      "explanation": "The lines cut off what's above them."
+    },
+    {
+      "id": "nm54-q4",
+      "type": "multiple-choice",
+      "prompt": "Your measurements shake a bit. Why does the area hardly care?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An area is always rounded to a whole number at the end anyway"
+        },
+        {
+          "id": "B",
+          "text": "Some errors go up and others go down, and in a sum they cancel"
+        },
+        {
+          "id": "C",
+          "text": "The errors are divided by the width, and it's tiny"
+        },
+        {
+          "id": "D",
+          "text": "Only the first and the last value count for an area"
+        }
+      ],
+      "answer": "B",
+      "category": "NM54: Areas from a table",
+      "explanation": "With slopes, it's the other way around."
+    },
+    {
+      "id": "nm55-q1",
+      "type": "multiple-choice",
+      "prompt": "How high is a strip in the midpoint rule?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As high as the curve at its left edge"
+        },
+        {
+          "id": "B",
+          "text": "As high as the mean of the two edges"
+        },
+        {
+          "id": "C",
+          "text": "As high as the highest point of the curve"
+        },
+        {
+          "id": "D",
+          "text": "As high as the curve in the middle of the strip"
+        }
+      ],
+      "answer": "D",
+      "category": "NM55: Middle or edges?",
+      "explanation": "So the curve sticks out on one side and leaves a gap on the other."
+    },
+    {
+      "id": "nm55-q2",
+      "type": "multiple-choice",
+      "prompt": "How does the error of the midpoint rule compare with the one of the trapezoids?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It's about twice as large, on the same side"
+        },
+        {
+          "id": "B",
+          "text": "It's about the same, on the same side"
+        },
+        {
+          "id": "C",
+          "text": "It's about half as large, on the other side"
+        },
+        {
+          "id": "D",
+          "text": "It's always 0"
+        }
+      ],
+      "answer": "C",
+      "category": "NM55: Middle or edges?",
+      "explanation": "One comes from the tangent, and the other one from the line between the ends."
+    },
+    {
+      "id": "nm55-q3",
+      "type": "multiple-choice",
+      "prompt": "You have the trapezoids and the middles for 8 strips. How do you get the trapezoids for 16?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take the mean of the two"
+        },
+        {
+          "id": "B",
+          "text": "Add the two"
+        },
+        {
+          "id": "C",
+          "text": "Work out all 17 heights again"
+        },
+        {
+          "id": "D",
+          "text": "Divide the trapezoids by 2"
+        }
+      ],
+      "answer": "A",
+      "category": "NM55: Middle or edges?",
+      "explanation": "The new edges are the old edges and the old middles."
+    },
+    {
+      "id": "nm55-q4",
+      "type": "multiple-choice",
+      "prompt": "A function has no value at the start of the range. Which rule can you still use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The trapezoid rule"
+        },
+        {
+          "id": "B",
+          "text": "The midpoint rule"
+        },
+        {
+          "id": "C",
+          "text": "Simpson's rule with 1, 4, 1"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "B",
+      "category": "NM55: Middle or edges?",
+      "explanation": "It never looks at the ends."
+    },
+    {
+      "id": "nm56-q1",
+      "type": "multiple-choice",
+      "prompt": "Why does Simpson's rule take the middles twice and the edges once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The middles are twice as many"
+        },
+        {
+          "id": "B",
+          "text": "Then the weights add up to 2"
+        },
+        {
+          "id": "C",
+          "text": "The edges are harder to work out"
+        },
+        {
+          "id": "D",
+          "text": "Then their errors cancel"
+        }
+      ],
+      "answer": "D",
+      "category": "NM56: Two parts and one part",
+      "explanation": "The edges are off by twice as much, on the other side."
+    },
+    {
+      "id": "nm56-q2",
+      "type": "multiple-choice",
+      "prompt": "Simpson's rule comes from a parabola. For which polynomials is it exact?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only up to $`x`$"
+        },
+        {
+          "id": "B",
+          "text": "Up to $`x^4`$"
+        },
+        {
+          "id": "C",
+          "text": "For all of them"
+        },
+        {
+          "id": "D",
+          "text": "Up to $`x^3`$"
+        }
+      ],
+      "answer": "D",
+      "category": "NM56: Two parts and one part",
+      "explanation": "For $`x^3`$, the errors left and right of the middle cancel."
+    },
+    {
+      "id": "nm56-q3",
+      "type": "multiple-choice",
+      "prompt": "You halve the step in Simpson's rule. How much of the error is left?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About a quarter"
+        },
+        {
+          "id": "B",
+          "text": "About a sixteenth"
+        },
+        {
+          "id": "C",
+          "text": "About a half"
+        },
+        {
+          "id": "D",
+          "text": "About an eighth"
+        }
+      ],
+      "answer": "B",
+      "category": "NM56: Two parts and one part",
+      "explanation": "The order is 4."
+    },
+    {
+      "id": "nm56-q4",
+      "type": "multiple-choice",
+      "prompt": "What did Kepler measure with the bottom, the middle and the top?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The way of the planets"
+        },
+        {
+          "id": "B",
+          "text": "The height of towers"
+        },
+        {
+          "id": "C",
+          "text": "The volume of barrels"
+        },
+        {
+          "id": "D",
+          "text": "The weight of wine"
+        }
+      ],
+      "answer": "C",
+      "category": "NM56: Two parts and one part",
+      "explanation": "The three areas count 1, 4 and 1."
+    },
+    {
+      "id": "nm57-q1",
+      "type": "multiple-choice",
+      "prompt": "What's in the first column of Romberg's table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The heights of the curve"
+        },
+        {
+          "id": "B",
+          "text": "The slopes at the edges"
+        },
+        {
+          "id": "C",
+          "text": "Trapezoids with 1, 2, 4 and so on strips"
+        },
+        {
+          "id": "D",
+          "text": "Results from random points"
+        }
+      ],
+      "answer": "C",
+      "category": "NM57: Halve, mix, repeat",
+      "explanation": "All other columns are mixes of the one before."
+    },
+    {
+      "id": "nm57-q2",
+      "type": "multiple-choice",
+      "prompt": "You go to the next line of Romberg's table. Which heights do you have to work out?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only those in the middle of the old strips"
+        },
+        {
+          "id": "B",
+          "text": "All of them, once more"
+        },
+        {
+          "id": "C",
+          "text": "Only the first and the last one"
+        },
+        {
+          "id": "D",
+          "text": "None"
+        }
+      ],
+      "answer": "A",
+      "category": "NM57: Halve, mix, repeat",
+      "explanation": "The old ones are still good."
+    },
+    {
+      "id": "nm57-q3",
+      "type": "multiple-choice",
+      "prompt": "What do you find in the second column of the table?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The midpoint rule"
+        },
+        {
+          "id": "B",
+          "text": "Simpson's rule"
+        },
+        {
+          "id": "C",
+          "text": "The true area"
+        },
+        {
+          "id": "D",
+          "text": "The size of the errors"
+        }
+      ],
+      "answer": "B",
+      "category": "NM57: Halve, mix, repeat",
+      "explanation": "It's 4 times the better one minus the other, divided by 3."
+    },
+    {
+      "id": "nm57-q4",
+      "type": "multiple-choice",
+      "prompt": "For which curve does Romberg's table hardly help?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$`\\sin x`$ from 0 to $`\\pi`$"
+        },
+        {
+          "id": "B",
+          "text": "$`e^x`$ from 0 to 1"
+        },
+        {
+          "id": "C",
+          "text": "$`\\sqrt{x}`$ from 0 to 1"
+        },
+        {
+          "id": "D",
+          "text": "$`x^4`$ from 0 to 1"
+        }
+      ],
+      "answer": "C",
+      "category": "NM57: Halve, mix, repeat",
+      "explanation": "It starts straight up, so it isn't smooth at 0."
+    },
+    {
+      "id": "nm58-q1",
+      "type": "multiple-choice",
+      "prompt": "Why can Gauss be exact with half as many heights?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He chooses the places, not only the weights"
+        },
+        {
+          "id": "B",
+          "text": "He rounds the heights to whole numbers"
+        },
+        {
+          "id": "C",
+          "text": "He uses the slopes, too"
+        },
+        {
+          "id": "D",
+          "text": "He leaves out the edges of the curve"
+        }
+      ],
+      "answer": "A",
+      "category": "NM58: Choose your places",
+      "explanation": "Each place gives him two choices."
+    },
+    {
+      "id": "nm58-q2",
+      "type": "multiple-choice",
+      "prompt": "Up to which degree is Gauss with 3 places exact?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "5"
+        },
+        {
+          "id": "B",
+          "text": "3"
+        },
+        {
+          "id": "C",
+          "text": "2"
+        },
+        {
+          "id": "D",
+          "text": "6"
+        }
+      ],
+      "answer": "A",
+      "category": "NM58: Choose your places",
+      "explanation": "It's twice the number of places, minus 1."
+    },
+    {
+      "id": "nm58-q3",
+      "type": "multiple-choice",
+      "prompt": "You have a table of measurements at every full hour. Can you use Gauss's places?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, if there are enough hours"
+        },
+        {
+          "id": "B",
+          "text": "Yes, after you've sorted the table"
+        },
+        {
+          "id": "C",
+          "text": "No, the places are already fixed"
+        },
+        {
+          "id": "D",
+          "text": "No, because the values are positive"
+        }
+      ],
+      "answer": "C",
+      "category": "NM58: Choose your places",
+      "explanation": "Nobody measured where he wants to look."
+    },
+    {
+      "id": "nm58-q4",
+      "type": "multiple-choice",
+      "prompt": "You use Gauss's places on a range that's 6 long. What do you do at the end?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Multiply by 3"
+        },
+        {
+          "id": "B",
+          "text": "Multiply by 6"
+        },
+        {
+          "id": "C",
+          "text": "Divide by 6"
+        },
+        {
+          "id": "D",
+          "text": "Nothing"
+        }
+      ],
+      "answer": "A",
+      "category": "NM58: Choose your places",
+      "explanation": "By half of the length, because his own range is 2 long."
+    },
+    {
+      "id": "nm59-q1",
+      "type": "multiple-choice",
+      "prompt": "How does an adaptive program notice a difficult piece?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The curve is above a certain height somewhere in this piece"
+        },
+        {
+          "id": "B",
+          "text": "The result for the whole piece differs from the result for its two halves"
+        },
+        {
+          "id": "C",
+          "text": "The piece is longer than all of the other pieces"
+        },
+        {
+          "id": "D",
+          "text": "The heights at its two ends are different"
+        }
+      ],
+      "answer": "B",
+      "category": "NM59: Work where it's hard",
+      "explanation": "Easy pieces give the same result both ways."
+    },
+    {
+      "id": "nm59-q2",
+      "type": "multiple-choice",
+      "prompt": "What does the program do with a difficult piece?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It cuts it in half and tests both halves"
+        },
+        {
+          "id": "B",
+          "text": "It leaves it out"
+        },
+        {
+          "id": "C",
+          "text": "It takes the mean of its neighbors"
+        },
+        {
+          "id": "D",
+          "text": "It starts the whole range again"
+        }
+      ],
+      "answer": "A",
+      "category": "NM59: Work where it's hard",
+      "explanation": "So short pieces only appear where they're needed."
+    },
+    {
+      "id": "nm59-q3",
+      "type": "multiple-choice",
+      "prompt": "A very thin needle is between the first places of an adaptive program. What happens?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The program finds it for sure"
+        },
+        {
+          "id": "B",
+          "text": "The program may miss it and be content"
+        },
+        {
+          "id": "C",
+          "text": "The program stops with an error"
+        },
+        {
+          "id": "D",
+          "text": "The needle gets counted twice"
+        }
+      ],
+      "answer": "B",
+      "category": "NM59: Work where it's hard",
+      "explanation": "It only knows what it sees."
+    },
+    {
+      "id": "nm59-q4",
+      "type": "multiple-choice",
+      "prompt": "You know that something happens at 0.3. How do you help the program?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "You leave out everything after it"
+        },
+        {
+          "id": "B",
+          "text": "You multiply the function by 0.3"
+        },
+        {
+          "id": "C",
+          "text": "You allow a larger error"
+        },
+        {
+          "id": "D",
+          "text": "You cut the range there yourself"
+        }
+      ],
+      "answer": "D",
+      "category": "NM59: Work where it's hard",
+      "explanation": "Then it looks closely at that place."
+    },
+    {
+      "id": "nm60-q1",
+      "type": "multiple-choice",
+      "prompt": "A curve has a corner in the middle of the range. What's the first thing to try?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Take a rule with a higher order"
+        },
+        {
+          "id": "B",
+          "text": "Cut the range at the corner"
+        },
+        {
+          "id": "C",
+          "text": "Take the letter $`x = u^2`$"
+        },
+        {
+          "id": "D",
+          "text": "Leave out the corner and its neighbors"
+        }
+      ],
+      "answer": "B",
+      "category": "NM60: Endless ranges and walls",
+      "explanation": "Each part is then smooth."
+    },
+    {
+      "id": "nm60-q2",
+      "type": "multiple-choice",
+      "prompt": "What does $`x = u^2`$ do for $`\\frac{1}{\\sqrt{x}}`$ near 0?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The range gets an end"
+        },
+        {
+          "id": "B",
+          "text": "The curve gets a corner"
+        },
+        {
+          "id": "C",
+          "text": "The area gets larger"
+        },
+        {
+          "id": "D",
+          "text": "The wall disappears"
+        }
+      ],
+      "answer": "D",
+      "category": "NM60: Endless ranges and walls",
+      "explanation": "$`dx = 2u\\,du`$ cancels the $`u`$ below."
+    },
+    {
+      "id": "nm60-q3",
+      "type": "multiple-choice",
+      "prompt": "How do you turn the range from 1 to infinity into a short one?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With $`x = u + 1`$"
+        },
+        {
+          "id": "B",
+          "text": "With $`x = 2u`$"
+        },
+        {
+          "id": "C",
+          "text": "With $`x = -u`$"
+        },
+        {
+          "id": "D",
+          "text": "With $`x = \\frac{1}{u}`$"
+        }
+      ],
+      "answer": "D",
+      "category": "NM60: Endless ranges and walls",
+      "explanation": "Then $`u`$ goes from 0 to 1."
+    },
+    {
+      "id": "nm60-q4",
+      "type": "multiple-choice",
+      "prompt": "You cut off the tail of an endless range. Which errors do you have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only one from the tail"
+        },
+        {
+          "id": "B",
+          "text": "Only one from the rule"
+        },
+        {
+          "id": "C",
+          "text": "One from the tail and one from the rule"
+        },
+        {
+          "id": "D",
+          "text": "None, if the curve falls"
+        }
+      ],
+      "answer": "C",
+      "category": "NM60: Endless ranges and walls",
+      "explanation": "It doesn't help to make only one of them tiny."
+    },
+    {
+      "id": "nm61-q1",
+      "type": "multiple-choice",
+      "prompt": "A grid has 10 places per direction. How many places does it have with 5 letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "50"
+        },
+        {
+          "id": "B",
+          "text": "100,000"
+        },
+        {
+          "id": "C",
+          "text": "500"
+        },
+        {
+          "id": "D",
+          "text": "10,000"
+        }
+      ],
+      "answer": "B",
+      "category": "NM61: Too many corners",
+      "explanation": "Ten times ten times ten, five times."
+    },
+    {
+      "id": "nm61-q2",
+      "type": "multiple-choice",
+      "prompt": "What's the curse of dimensionality?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "With every new letter, the work of a grid is multiplied"
+        },
+        {
+          "id": "B",
+          "text": "With every new letter, the function gets a new corner"
+        },
+        {
+          "id": "C",
+          "text": "Functions with many letters have no integrals at all"
+        },
+        {
+          "id": "D",
+          "text": "A computer can only store numbers with three letters"
+        }
+      ],
+      "answer": "A",
+      "category": "NM61: Too many corners",
+      "explanation": "With 20 letters, a grid is hopeless."
+    },
+    {
+      "id": "nm61-q3",
+      "type": "multiple-choice",
+      "prompt": "A ball fits exactly into a box with ten letters. How much of the box does it fill?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About half"
+        },
+        {
+          "id": "B",
+          "text": "About 80%"
+        },
+        {
+          "id": "C",
+          "text": "Less than 1%"
+        },
+        {
+          "id": "D",
+          "text": "All of it"
+        }
+      ],
+      "answer": "C",
+      "category": "NM61: Too many corners",
+      "explanation": "Almost everything is in the corners."
+    },
+    {
+      "id": "nm61-q4",
+      "type": "multiple-choice",
+      "prompt": "How do you get a rule for two letters from a rule for one letter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Add the weights of both directions"
+        },
+        {
+          "id": "B",
+          "text": "Use the weights only along the diagonal"
+        },
+        {
+          "id": "C",
+          "text": "Take the larger weight"
+        },
+        {
+          "id": "D",
+          "text": "Multiply the weights of both directions"
+        }
+      ],
+      "answer": "D",
+      "category": "NM61: Too many corners",
+      "explanation": "1, 4, 1 turns into a square with 16 in the middle."
+    },
+    {
+      "id": "nm62-q1",
+      "type": "multiple-choice",
+      "prompt": "How do random points give you an integral?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The largest height, times the number of points"
+        },
+        {
+          "id": "B",
+          "text": "The mean height, times the size of the range"
+        },
+        {
+          "id": "C",
+          "text": "The sum of all the heights, without anything else"
+        },
+        {
+          "id": "D",
+          "text": "The number of points, divided by the mean height"
+        }
+      ],
+      "answer": "B",
+      "category": "NM62: Throw darts",
+      "explanation": "It's the average, turned around."
+    },
+    {
+      "id": "nm62-q2",
+      "type": "multiple-choice",
+      "prompt": "You want one more right digit from a Monte Carlo method. How many times as many points do you need?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "2 times"
+        },
+        {
+          "id": "B",
+          "text": "10 times"
+        },
+        {
+          "id": "C",
+          "text": "100 times"
+        },
+        {
+          "id": "D",
+          "text": "1000 times"
+        }
+      ],
+      "answer": "C",
+      "category": "NM62: Throw darts",
+      "explanation": "The error only shrinks with the root of their number."
+    },
+    {
+      "id": "nm62-q3",
+      "type": "multiple-choice",
+      "prompt": "What's so good about random points if there are many letters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The error is 0 if there are enough letters"
+        },
+        {
+          "id": "B",
+          "text": "Each point needs fewer numbers than on a grid"
+        },
+        {
+          "id": "C",
+          "text": "The points avoid the corners by themselves"
+        },
+        {
+          "id": "D",
+          "text": "The error doesn't depend on the number of letters"
+        }
+      ],
+      "answer": "D",
+      "category": "NM62: Throw darts",
+      "explanation": "There's no grid that could explode."
+    },
+    {
+      "id": "nm62-q4",
+      "type": "multiple-choice",
+      "prompt": "Two runs of a program use the same start for their random numbers. What do they give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two results that differ a little"
+        },
+        {
+          "id": "B",
+          "text": "A result that's twice as good"
+        },
+        {
+          "id": "C",
+          "text": "An error"
+        },
+        {
+          "id": "D",
+          "text": "Exactly the same result"
+        }
+      ],
+      "answer": "D",
+      "category": "NM62: Throw darts",
+      "explanation": "A computer's random numbers come from a rule."
+    },
+    {
+      "id": "nm63-q1",
+      "type": "multiple-choice",
+      "prompt": "You have a table with uneven steps and need the area. Which rule fits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gauss"
+        },
+        {
+          "id": "B",
+          "text": "Simpson's rule"
+        },
+        {
+          "id": "C",
+          "text": "Trapezoids"
+        },
+        {
+          "id": "D",
+          "text": "Romberg"
+        }
+      ],
+      "answer": "C",
+      "category": "NM63: Which rule?",
+      "explanation": "The others need even steps or their own places."
+    },
+    {
+      "id": "nm63-q2",
+      "type": "multiple-choice",
+      "prompt": "You integrate a wave over exactly one full period. Which simple rule is amazingly good?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The rule that only looks at the left end"
+        },
+        {
+          "id": "B",
+          "text": "Random points"
+        },
+        {
+          "id": "C",
+          "text": "None of the simple ones"
+        },
+        {
+          "id": "D",
+          "text": "The trapezoids"
+        }
+      ],
+      "answer": "D",
+      "category": "NM63: Which rule?",
+      "explanation": "The errors cancel all the way around."
+    },
+    {
+      "id": "nm63-q3",
+      "type": "multiple-choice",
+      "prompt": "You need an integral with 50 letters. What do you use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A grid with Simpson's rule"
+        },
+        {
+          "id": "B",
+          "text": "Gauss with two places per letter"
+        },
+        {
+          "id": "C",
+          "text": "Random points"
+        },
+        {
+          "id": "D",
+          "text": "Romberg's table"
+        }
+      ],
+      "answer": "C",
+      "category": "NM63: Which rule?",
+      "explanation": "Even two places per letter would be $`2^{50}`$ places."
+    },
+    {
+      "id": "nm63-q4",
+      "type": "multiple-choice",
+      "prompt": "A program shows an area with twelve digits. How do you find out how many are right?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Count the zeros at the end of the number"
+        },
+        {
+          "id": "B",
+          "text": "Trust the program, because it shows them all"
+        },
+        {
+          "id": "C",
+          "text": "Work it out again with half the step, and compare"
+        },
+        {
+          "id": "D",
+          "text": "Divide the area by the length of the range"
+        }
+      ],
+      "answer": "C",
+      "category": "NM63: Which rule?",
+      "explanation": "The digits that stay the same are probably right."
     }
   ]
 }

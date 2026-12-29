@@ -20,6 +20,7 @@ from . import bends as be
 from . import calculus as ca
 from . import chance as pr
 from . import conics
+from . import estimates as es
 from . import columns as co
 from . import connections as cn
 from . import counting as ct
@@ -2997,6 +2998,10 @@ def t_fixedpoint(e, start, *times):
     return Answer(*gu.fixed_point(_expr(e), _expr(start), *map(_int, times)))
 
 
+def _at_a_step(work: Callable) -> Callable:
+    return lambda e, at, h: Answer(*work(_expr(e), _expr(at), _expr(h)))
+
+
 def _on_points(work: Callable) -> Callable:
     return lambda *points: Answer(*work(list(points)))
 
@@ -3512,6 +3517,21 @@ TOOLS = (
     _t(15, "bezier(point, ...)", "The formulas of a Bézier curve.", "bezier([0, 0], [1, 2], [3, 0])", _on_points(be.bezier), 2, 6),
     _t(15, "bezierat(t, point, ...)", "One point of a Bézier curve, line after line, and how to cut the curve there.", "bezierat(1/2, [0, 0], [1, 2], [3, 0])", lambda t, *ps: Answer(*be.bezier_at(t, list(ps))), 3, 7),
     _t(15, "leaveout(point, ...)", "Which degree guesses best what it hasn't seen.", "leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])", _on_points(be.leave_out), 4, 12),
+    _t(15, "bothsides(function, place, step)", "The slope from one step ahead, from one step back, and from both sides.", "bothsides(sin(x), 1, 0.1)", _at_a_step(es.both_sides), 3),
+    _t(15, "bendat(function, place, step)", "The second derivative from three values.", "bendat(sin(x), 1, 0.1)", _at_a_step(es.bend_at), 3),
+    _t(15, "stencil([places], order)", "How much each neighbor counts in a formula for a derivative.", "stencil([-1, 0, 1], 2)", lambda ps, k: Answer(*es.stencil(_numbers([ps]), _int(k))), 2),
+    _t(15, "tableslope(point, ...)", "The slope at each point of a table.", "tableslope([0, 1], [1, 3], [2, 4], [4, 5])", _on_points(es.table_slope), 3, 12),
+    _t(15, "beststep(noise, third derivative)", "The best step for a slope if the values are a little wrong.", "beststep(0.001, 1)", lambda a, b: Answer(*es.best_step(_expr(a), _expr(b))), 2),
+    _t(15, "richardson([values], order)", "Values for a step, half of it and so on, mixed so that the errors cancel.", "richardson([0.75, 0.6875], 2)", lambda vs, p: Answer(*es.richardson(_numbers([vs]), _int(p))), 2),
+    _t(15, "tablearea(point, ...)", "The area under a table of values, also if the steps aren't even.", "tablearea([0, 1], [1, 3], [2, 4], [4, 5])", _on_points(es.table_area), 2, 12),
+    _t(15, "middles(expression, from, to, pieces)", "The area from flat strips that are as high as the curve in their middle.", "middles(e^(-x^2), 0, 1, 4)", _pieces(es.middles), 4),
+    _t(15, "romberg(expression, from, to, rounds)", "Trapezoids with more and more pieces, and mixes in which the errors cancel.", "romberg(e^(-x^2), 0, 1, 3)", _pieces(es.romberg), 4),
+    _t(15, "gausspoints(number)", "Gauss's places and weights for an area from -1 to 1.", "gausspoints(3)", lambda n: Answer(*es.gauss_points(_int(n))), 1),
+    _t(15, "gaussarea(expression, from, to, places)", "The area from a few heights at Gauss's places.", "gaussarea(e^(-x^2), 0, 1, 3)", _pieces(es.gauss_area), 4),
+    _t(15, "adaptive(expression, from, to, error)", "The area with short pieces only where the curve is difficult.", "adaptive(sqrt(x), 0, 1, 0.0001)", lambda e, a, b, r: Answer(*es.adaptive(_expr(e), _expr(a), _expr(b), _expr(r))), 4),
+    _t(15, "exactfor([places], [weights], from, to)", "The largest degree for which a rule for areas is always right.", "exactfor([0, 1, 2], [1/3, 4/3, 1/3], 0, 2)", lambda ps, ws, a, b: Answer(*es.exact_for(_numbers([ps]), _numbers([ws]), _expr(a), _expr(b))), 4),
+    _t(15, "arearace(expression, from, to, heights)", "Four rules for an area with the same number of heights, and the error of each one.", "arearace(e^x, 0, 1, 5)", _pieces(es.race), 4),
+    _t(15, "darts(expression, range, ..., number)", "An integral over a box in up to six dimensions, from random points.", "darts(x*y, (x, 0, 1), (y, 0, 2), 1000)", lambda e, *more: Answer(*es.darts(_expr(e), _spans(more[:-1]), _int(more[-1], "a whole number of darts"))), 3, 8),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 NAMES = frozenset(BY_NAME)

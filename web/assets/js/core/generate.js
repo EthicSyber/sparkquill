@@ -18400,6 +18400,387 @@ function crvWhich(rng) {
   return { prompt, right: CURVE_NAMES[i], wrong: upTo(3, (k) => others[(start + k) % 5]), why: CURVE_REASONS[i] };
 }
 
+function estBoth(rng) {
+  const [a, h, u, d] = [rng.int(3, 20), rng.int(1, 3), rng.int(0, 30), nonzero(rng, -12, 12)];
+  const m = u + rng.int(1, 9);
+  const ask = `A function is ${u} at ${a - h}, ${m} at ${a} and ${u + d} at ${a + h}. What's its slope at ${a}, from both sides?`;
+  const wrong = [[d, h], [u + d - m, h], [m - u, h], [-d, 2 * h], [d + 1, 2 * h], [d + 2, 2 * h]]; // prettier-ignore
+  return volIs(ask, [d, 2 * h], wrong, f(`\\frac{${u + d} - ${u}}{2 ${DOT} ${h}}`));
+}
+
+function estAhead(rng) {
+  const [k, p, h, back] = [rng.int(1, 5), rng.int(3, 9), rng.int(1, 2), rng.int(0, 1)];
+  const [way, sign] = back ? ['back', -1] : ['ahead', 1];
+  const right = k * (2 * p + sign * h);
+  const ask = `${f(`f(x) = ${inFront(k)}x^2`)}. What slope do you get at ${p} with one step ${way} and ${f(`h = ${h}`)}?`;
+  const why = `In general, it's ${f(`${inFront(k)}(2x ${nextNumber(sign * h)})`)}. The true slope is ${2 * k * p}.`;
+  return volIs(ask, [right, 1], [[2 * k * p, 1], [k * (2 * p - sign * h), 1], [right * h + k, 1], [k * p, 1]], why); // prettier-ignore
+}
+
+function estCube(rng) {
+  const [p, h] = [rng.int(1, 6), rng.int(1, 3)];
+  const right = 3 * p * p + h * h;
+  const ask = `${f('f(x) = x^3')}. What slope do both sides together give at ${p} with ${f(`h = ${h}`)}?`;
+  const wrong = [[3 * p * p, 1], [right + 3 * p * h, 1], [2 * right, 1], [3 * p * p - h * h, 1], [right + 1, 1]]; // prettier-ignore
+  return volIs(ask, [right, 1], wrong, `The true slope is ${3 * p * p}, and the error is ${f(`h^2 = ${h * h}`)}.`);
+}
+
+function estSmaller(rng) {
+  const [k, e] = [rng.int(2, 10), rng.int(1, 9)];
+  const both = rng.int(0, 1);
+  const [way, right] = both ? ['both sides', e] : ['one side', e * k];
+  const ask = `A slope from ${way} is off by ${decimal(e * k * k, 4)}. You make the step ${k} times smaller. How large is the error now, about?`;
+  const wrong = [[both ? e * k : e, 4], [2 * e * k, 4], [e * k * k, 5], [e * k * k * 5, 5], [e * k * k * k, 4]]; // prettier-ignore
+  return decimalIs(ask, right, 4, wrong, `The order is ${both ? 2 : 1}, so the error gets ${both ? k * k : k} times smaller.`);
+}
+
+function estBend(rng) {
+  const [u, s, d, half] = [rng.int(0, 20), rng.int(-9, 9), nonzero(rng, -9, 9), rng.int(0, 1)];
+  const [v, w] = [u + s, u + 2 * s + d];
+  const [step, times] = half ? [f(over(1, 2)), 4] : ['1', 1];
+  const ask = `Three values in a row are ${u}, ${v} and ${w}, with the step ${step}. What's the second derivative in the middle, about?`;
+  const wrong = [[-times * d, 1], [(5 - times) * d, 1], [2 * d * times, 1], [2 * s + d, 1], [times * d + 1, 1], [u + v + w, 1]]; // prettier-ignore
+  return volIs(ask, [times * d, 1], wrong, f(`\\frac{${u} - 2 ${DOT} ${inBrackets(v)} ${nextNumber(w)}}{${half ? '0.5' : '1'}^2}`));
+}
+
+function estLineUp(rng) {
+  const [u, d, out] = [rng.int(20, 40), rng.int(-9, 9), nonzero(rng, -5, 5)];
+  const m = u + d + out;
+  const ask = `Three posts stand in a row, at even distances. The outer ones are ${u} and ${u + 2 * d} cm tall, and the middle one has ${m} cm. By how many cm is it above the line between the others? Below counts as negative.`;
+  return volIs(ask, [out, 1], [[-out, 1], [2 * out, 1], [m, 1], [out + d + 1, 1], [out + 20, 1]], `The line is at the mean, ${u + d} cm.`); // prettier-ignore
+}
+
+function estFourth(rng) {
+  const [p, h] = [rng.int(0, 5), rng.int(1, 3)];
+  const right = 12 * p * p + 2 * h * h;
+  const ask = `What does the formula with 1, −2, 1 say for the second derivative of ${f('x^4')} at ${p} with ${f(`h = ${h}`)}?`;
+  const wrong = [[12 * p * p, 1], [right * h * h + 4, 1], [12 * p * p + h * h, 1], [4 * p ** 3 + 1, 1], [right + 3, 1]]; // prettier-ignore
+  return volIs(ask, [right, 1], wrong, `The true value is ${12 * p * p}, and the error is ${f(`2h^2 = ${2 * h * h}`)}.`);
+}
+
+function estFive(rng) {
+  const [a, b, c, d, e] = upTo(5, () => rng.int(0, 12));
+  const top = a - 8 * b + 8 * d - e;
+  const ask = `The values at five places in a row are ${a}, ${b}, ${c}, ${d} and ${e}, with the step 1. What's the slope in the middle, with the numbers 1, −8, 0, 8, −1 and 12 below?`;
+  return volIs(ask, [top, 12], [[-top, 12], [d - b, 2], [top, 6], [8 * d - 8 * b, 12], [top + 6, 12], [top - 6, 12]], f(over(top, 12))); // prettier-ignore
+}
+
+function estLast(rng) {
+  const [a, b, c] = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), rng.int(-9, 9)];
+  const ask = `A stencil for a derivative has four numbers. Three of them are ${a}, ${b} and ${c}. What's the last one?`;
+  const s = a + b + c;
+  return volIs(ask, [-s, 1], [[s, 1], [1 - s, 1], [-s - 1, 1], [a * b, 1], [s + 12, 1]], 'They add up to 0, because a flat line has no slope.'); // prettier-ignore
+}
+
+function estDegree(rng) {
+  const n = rng.int(2, 30);
+  const ask = `You make a stencil with ${n} different places. Up to which degree can you make it exact for all polynomials, for sure?`;
+  return restIs(ask, n - 1, [n, n + 1, 2 * n - 1, 2 * n + 1], `With ${n} numbers, you can be right for ${n} powers, and the first one is ${f('x^0 = 1')}.`);
+}
+
+function estEdge(rng) {
+  const [a, s, d] = [rng.int(0, 20), rng.int(-6, 9), nonzero(rng, -6, 6)];
+  const [b, c] = [a + s, a + 2 * s + d];
+  const ask = `The last three values of a table are ${a}, ${b} and ${c}, with the step 1. What's the slope at the last one, from all three?`;
+  const wrong = [[s + d, 1], [2 * s + d, 2], [2 * s - d, 2], [s + 2 * d, 1], [2 * s + 5 * d, 2]]; // prettier-ignore
+  const sum = f(`\\frac{3 ${DOT} ${inBrackets(c)} - 4 ${DOT} ${inBrackets(b)} ${nextNumber(a)}}{2}`);
+  return volIs(ask, [2 * s + 3 * d, 2], wrong, `The last step is ${s + d}, and the steps change by ${d}. So add half of the change. ${sum}`);
+}
+
+function estUneven(rng) {
+  const [p, second, s, d] = [rng.int(1, 4), rng.int(1, 4), rng.int(-5, 9), nonzero(rng, -9, 9)];
+  const q = second + (p === second ? 1 : 0);
+  const n = p + q;
+  const ask = `To the left of a point, a table has a piece that's ${p} long, with the slope ${s}. To the right, it has a piece that's ${q} long, with the slope ${s + d}. What's the slope at the point, from the parabola through all three points?`;
+  const wrong = [[s * n + q * d, n], [2 * s + d, 2], [s * n - p * d, n], [2 * s + d, 1], [s * n + n * d, n]]; // prettier-ignore
+  return volIs(
+    ask,
+    [s * n + p * d, n],
+    wrong,
+    `The shorter piece counts more. ${f(`${over(q, n)} ${DOT} ${inBrackets(s)} + ${over(p, n)} ${DOT} ${inBrackets(s + d)}`)}`,
+  );
+}
+
+function estNoise(rng) {
+  const [k, j] = [rng.int(1, 9), rng.pick([1, 2, 4, 5])];
+  const ask = `Every value can be wrong by 0.0${k}. You take a slope from both sides with the step 0.${j}. By how much can the noise change it at most?`;
+  const why = `${f(`\\frac{2 ${DOT} 0.0${k}}{2 ${DOT} 0.${j}}`)}. In the worst case, one value is too large and the other one too small.`;
+  return volIs(ask, [k, 10 * j], [[k, 5 * j], [k, 20 * j], [k * j, 1000], [k, j], [k, 100 * j]], why); // prettier-ignore
+}
+
+function estMethod(rng) {
+  const [m, j] = [rng.int(1, 12), rng.int(1, 5)];
+  const top = m * j * j;
+  const ask = `The third derivative is at most ${m} in size. How large can the error of a slope from both sides be with ${f(`h = 0.${j}`)}, if all values are exact?`;
+  return volIs(ask, [top, 600], [[top, 200], [m * j, 60], [top, 1200], [top, 800], [top, 100]], f(`\\frac{${m} ${DOT} 0.${j}^2}{6}`)); // prettier-ignore
+}
+
+function estBest(rng) {
+  const [j, m] = [rng.int(1, 9), 3 * rng.int(1, 5)];
+  const noise = decimal(div(j ** 3 * m, 3), 3);
+  const ask = `Every value can be wrong by ${noise}, and the third derivative has the size ${m}. Which step is best for a slope from both sides?`;
+  return decimalIs(ask, j, 1, [[j * j, 2], [j ** 3, 3], [2 * j, 1], [j, 2], [5 * j, 2]], f(`\\sqrt[3]{\\frac{3 ${DOT} ${noise}}{${m}}}`)); // prettier-ignore
+}
+
+function estMix(rng) {
+  const [b, d] = [rng.int(5, 40), nonzero(rng, -9, 9)];
+  const ask = `A method has the order 2. With a step, it says ${b - d}, and with half of it, ${b}. What's Richardson's mix of the two?`;
+  const wrong = [[3 * b - d, 3], [b + d, 1], [2 * b - d, 2], [4 * b + d, 4], [3 * b + 4 * d, 3]]; // prettier-ignore
+  return volIs(ask, [3 * b + d, 3], wrong, f(`\\frac{4 ${DOT} ${b} - ${inBrackets(b - d)}}{3}`));
+}
+
+function estMixOrder(rng) {
+  const [p, b, j] = [rng.pick([1, 3, 4]), rng.int(5, 40), nonzero(rng, -3, 3)];
+  const n = 2 ** p;
+  const first = b - (n - 1) * j;
+  const ask = `A method has the order ${p}. With a step, it says ${first}, and with half of it, ${b}. What's Richardson's mix of the two?`;
+  const wrong = [[b - j, 1], [2 * b - (n - 1) * j, 2], [b + n * j, 1], [3 * b + (n - 1) * j, 3], [b + 2 * j, 1], [b + 3 * j, 1]]; // prettier-ignore
+  const sum = `${n} ${DOT} ${b} - ${inBrackets(first)}`;
+  return volIs(ask, [b + j, 1], wrong, `${f(`2^${p} = ${n}`)}, so it's ${f(n === 2 ? sum : `\\frac{${sum}}{${n - 1}}`)}`);
+}
+
+function estLeft(rng) {
+  const [p, m] = [rng.int(1, 4), rng.int(1, 3)];
+  const n = p * m;
+  const ask = `A method has the order ${p}. You halve its step ${['once', 'twice', 'three times'][m - 1]}. Which part of the error is left, about?`;
+  const wrong = [[1, 2 ** (n + 1)], [1, 2 * n + 1], [1, 2 ** (n + 2)], [1, 2 ** (n - 1)], [1, 3 ** m]]; // prettier-ignore
+  return volIs(ask, [1, 2 ** n], wrong, `${m === 1 ? 'One halving leaves' : 'Each halving leaves'} ${f(over(1, `2^${p}`))}.`);
+}
+
+function estOrder(rng) {
+  const [p, a, j, up] = [rng.int(1, 4), rng.int(200, 400), rng.int(1, 6), rng.pick([1, -1])];
+  const b = a + up * j * 2 ** p;
+  const ask = `With a step, half of it and a quarter of it, a method says ${a}, ${b} and ${b + up * j}. Which order does it seem to have?`;
+  return restIs(ask, p, without([1, 2, 3, 4, 5], p), `The changes are ${j * 2 ** p} and ${j}, so half the step leaves ${f(over(1, 2 ** p))}.`); // prettier-ignore
+}
+
+function estPiece(rng) {
+  const [a, w, u, v] = [rng.int(0, 9), rng.int(2, 9), rng.int(1, 12), rng.int(1, 12)];
+  const top = w * (u + v);
+  const ask = `A line goes from ${spotAt(a, u)} to ${spotAt(a + w, v)}. How large is the area below it, down to the axis?`;
+  const wrong = [[top, 1], [w * u, 1], [(a + w) * (u + v), 2], [top + 2, 2], [w * v + 1, 1]]; // prettier-ignore
+  return volIs(ask, [top, 2], wrong, f(`${w} ${DOT} \\frac{${u} + ${v}}{2}`));
+}
+
+function estTable(rng) {
+  const [p, q, r] = upTo(3, () => rng.int(1, 4));
+  const [a, b, c, d] = upTo(4, () => rng.int(0, 9));
+  const top = p * (a + b) + q * (b + c) + r * (c + d);
+  const ask = `A pump gives ${a}, ${b}, ${c} and ${d} liters per minute after 0, ${p}, ${p + q} and ${p + q + r} minutes. Between these times, the flow changes evenly. How many liters are that in all?`;
+  const wrong = [[top, 1], [(a + b + c + d) * (p + q + r), 4], [top + p + q, 2], [p * a + q * b + r * c, 1], [top + 5, 2], [top + 9, 2]]; // prettier-ignore
+  return volIs(ask, [top, 2], wrong, f(`${over(p * (a + b), 2)} + ${over(q * (b + c), 2)} + ${over(r * (c + d), 2)}`));
+}
+
+function estEven(rng) {
+  const [h, a, b, c, d] = [rng.int(2, 5), rng.int(0, 9), rng.int(1, 9), rng.int(1, 9), rng.int(0, 9)];
+  const top = h * (a + 2 * b + 2 * c + d);
+  const ask = `The heights ${a}, ${b}, ${c} and ${d} have the step ${h}. What's the area with trapezoids?`;
+  const wrong = [[h * (a + b + c + d), 1], [top, 2 * h], [top + h, 2], [h * (a + b + c), 1], [top, 1], [top + 3 * h, 2]]; // prettier-ignore
+  return volIs(ask, [top, 2], wrong, f(`${h} ${DOT} \\left(${over(a, 2)} + ${b} + ${c} + ${over(d, 2)}\\right)`));
+}
+
+function estRide(rng) {
+  const [a, b, c, u, v] = [2 * rng.int(2, 9), 2 * rng.int(5, 20), 2 * rng.int(2, 9), rng.int(3, 15), rng.int(0, 1)];
+  const [start, end] = [div(a * u, 2), div(c * u, 2)];
+  const right = start + b * u + end;
+  const ask = `${['A tram', 'A lift'][v]} speeds up evenly from 0 to ${u} m/s in ${a} seconds, keeps this speed for ${b} seconds, and slows down evenly to 0 in ${c} seconds. How many meters is that?`;
+  return restIs(ask, right, [(a + b + c) * u, b * u, right + a * u, right + u], `It's the area of a trapezoid. ${f(`${start} + ${b * u} + ${end}`)}`);
+}
+
+function estMiddle(rng) {
+  const [k, n, w] = [rng.int(1, 4), rng.int(1, 3), 2 * rng.int(1, 2)];
+  const top = k * w ** 3 * upTo(n, (i) => (2 * i + 1) ** 2).reduce((x, y) => x + y, 0);
+  const ask = `What does the midpoint rule with ${n} ${n === 1 ? 'strip' : 'strips'} say for the area below ${f(`${inFront(k)}x^2`)} from 0 to ${n * w}?`;
+  const wrong = [[k * (n * w) ** 3, 3], [top, 4 * w], [top, 2], [top + 4 * k * w, 4], [k * (n * w) ** 3, 2]]; // prettier-ignore
+  return volIs(ask, [top, 4], wrong, `Each strip is ${w} wide. Take the heights at ${upTo(n, (i) => div((2 * i + 1) * w, 2)).join(', ')}.`);
+}
+
+function estTwice(rng) {
+  const [n, t, d] = [rng.pick([4, 5, 8, 10, 20]), rng.int(20, 90), nonzero(rng, -9, 9)];
+  const ask = `With ${n} strips, the trapezoids give ${decimal(t, 1)}, and the middles give ${decimal(t + d, 1)}. What do the trapezoids give with ${2 * n} strips?`;
+  const wrong = [[10 * t - 5 * d, 2], [3 * t + 2 * d + 1, 1], [20 * t + 10 * d, 2], [10 * t + 10 * d + 5, 2], [10 * t + 15 * d, 2]]; // prettier-ignore
+  return decimalIs(ask, 10 * t + 5 * d, 2, wrong, 'The new edges are the old edges and the old middles, so take the mean.');
+}
+
+function estSimpsonMix(rng) {
+  const [t, d] = [rng.int(5, 60), nonzero(rng, -9, 9)];
+  const ask = `The trapezoids give ${t}, and the middles give ${t + d}, with the same strips. What does Simpson's rule give?`;
+  const wrong = [[3 * t + d, 3], [2 * t + d, 2], [3 * t + 4 * d, 3], [3 * t - d, 3], [t + 2 * d, 1]]; // prettier-ignore
+  return volIs(ask, [3 * t + 2 * d, 3], wrong, f(`\\frac{2 ${DOT} ${inBrackets(t + d)} + ${t}}{3}`));
+}
+
+function estSimpson(rng) {
+  const [a, w, u, m, v] = [rng.int(0, 6), 2 * rng.int(1, 6), rng.int(0, 9), rng.int(1, 9), rng.int(0, 9)];
+  const s = u + 4 * m + v;
+  const ask = `A curve has the heights ${u}, ${m} and ${v} at ${a}, ${a + div(w, 2)} and ${a + w}. What area does Simpson's rule give?`;
+  const wrong = [[w * s, 3], [w * (u + m + v), 3], [w * (u + 2 * m + v), 4], [w * s, 12], [w * s + w, 6], [w * (s + 3), 6]]; // prettier-ignore
+  return volIs(ask, [w * s, 6], wrong, f(`${over(w, 6)} ${DOT} (${u} + 4 ${DOT} ${m} + ${v})`));
+}
+
+function estSimpsonLong(rng) {
+  const h = rng.int(1, 6);
+  const [a, b, c, d, e] = upTo(5, () => rng.int(0, 9));
+  const s = a + 4 * b + 2 * c + 4 * d + e;
+  const ask = `The heights ${a}, ${b}, ${c}, ${d} and ${e} have the step ${h}. What area does Simpson's rule give?`;
+  const wrong = [[h * (s + 2 * c), 3], [h * s, 6], [h * (a + 2 * b + 2 * c + 2 * d + e), 2], [h * s, 1], [h * (s + 1), 3], [h * (s + 3), 3]]; // prettier-ignore
+  return volIs(ask, [h * s, 3], wrong, f(`${over(h, 3)} ${DOT} (${a} + ${4 * b} + ${2 * c} + ${4 * d} + ${e})`));
+}
+
+function estBarrel(rng) {
+  const [part, a, more] = [rng.int(1, 4), rng.int(5, 20), rng.int(1, 9)];
+  const [h, m] = [6 * part, a + more];
+  const right = part * (2 * a + 4 * m);
+  const ask = `A barrel is ${h} dm high. Its bottom and its top have ${a} dm² each, and in the middle, it has ${m} dm². What volume does Kepler's rule give, in dm³?`;
+  return restIs(ask, right, [h * a, h * m, part * (2 * a + m), div(h * (a + m), 2), right + h], f(`${over(h, 6)} ${DOT} (${a} + 4 ${DOT} ${m} + ${a})`));
+}
+
+function estColumn(rng) {
+  const [c, b, j] = [rng.int(1, 3), rng.int(3, 30), nonzero(rng, -2, 2)];
+  const n = 4 ** c;
+  const first = b - (n - 1) * j;
+  const ask = `In Romberg's table, two neighbors in the ${['column with the trapezoids', 'column for mix 1', 'column for mix 2'][c - 1]} are ${first} and below it ${b}. What's their mix in the next column?`;
+  const wrong = [[b - j, 1], [2 * b - (n - 1) * j, 2], [b + 2 * j, 1], [b - 2 * j, 1], [b + 3 * j, 1], [3 * b + (n - 1) * j, 3]]; // prettier-ignore
+  return volIs(ask, [b + j, 1], wrong, `Here, it's ${n} and ${n - 1}. ${f(`\\frac{${n} ${DOT} ${b} - ${inBrackets(first)}}{${n - 1}}`)}`);
+}
+
+function estNew(rng) {
+  const n = 2 ** rng.int(2, 9);
+  const half = div(n, 2);
+  const ask = `A line of Romberg's table has ${n} strips. How many heights are new, compared with the line before?`;
+  return restIs(ask, half, [n, n + 1, half + 1, div(n, 4)], `Only the middles of the ${half} old strips`);
+}
+
+function estGauss(rng) {
+  const [a, b, c] = [nonzero(rng, -6, 6), nonzero(rng, -9, 9), rng.int(-6, 9)];
+  const top = 2 * a + 6 * c;
+  const ask = `What do Gauss's two places give for the area below ${f(poly([a, b, c]))} from ${f('-1')} to ${f('1')}? They're at ${f('\\frac{1}{\\sqrt{3}}')} and at the opposite place, and each one counts 1.`;
+  const wrong = [[top + 6 * b, 3], [2 * a + 3 * c + 1, 3], [a + 3 * c, 3], [2 * a + 2 * c, 1], [top - 1, 3], [top + 2, 3], [top + 4, 3]]; // prettier-ignore
+  return volIs(ask, [top, 3], wrong, `${f('x')} cancels, and ${f('x^2')} is ${f(over(1, 3))} at both places.`);
+}
+
+function estExact(rng) {
+  const n = rng.int(2, 20);
+  if (rng.int(0, 1))
+    return restIs(
+      `Up to which degree is Gauss's rule with ${n} places exact for all polynomials?`,
+      2 * n - 1,
+      [2 * n, n, n - 1, 2 * n + 1],
+      f(`2 ${DOT} ${n} - 1`),
+    );
+  const ask = `A polynomial has the degree ${2 * n - 1}. How many of Gauss's places do you need so that its area is exactly right?`;
+  return restIs(ask, n, [2 * n, 2 * n - 1, n + 1, n - 1], `${f('n')} places are right up to the degree ${f('2n - 1')}.`);
+}
+
+function estMove(rng) {
+  const [a, r, size] = [rng.int(-5, 9), rng.int(1, 6), rng.int(1, 9)];
+  const k = rng.int(0, 1) ? -size : size;
+  const right = 10 * (a + r) + r * k;
+  const place = `${k < 0 ? '-' : ''}0.${size}`;
+  const ask = `A rule for the range from ${f('-1')} to ${f('1')} has the place ${f(place)}. You move the rule to the range from ${a} to ${a + 2 * r}. Where is this place then?`;
+  const why = `The middle is ${a + r}, and half of the length is ${r}. ${f(`${a + r} ${k < 0 ? '-' : '+'} ${r} ${DOT} 0.${size}`)}`;
+  const wrong = [[10 * a + r * k, 10], [10 * (a + r) + 2 * r * k, 10], [10 * (a + r) - r * k, 10], [10 * (a + r) + k + 100, 10], [right + 100, 10]]; // prettier-ignore
+  return volIs(ask, [right, 10], wrong, why);
+}
+
+function estTest(rng) {
+  const [j, b, up] = [rng.int(1, 9), rng.int(20, 90), rng.pick([1, -1])];
+  const ask = `Simpson's rule gives ${decimal(100 * b - up * 15 * j, 3)} for a piece as a whole, and ${decimal(b, 1)} for its two halves together. How large is the error of the second result, about?`;
+  const why = `The difference, divided by 15: ${f(`\\frac{${decimal(15 * j, 3)}}{15}`)}`;
+  return decimalIs(ask, j, 3, [[15 * j, 3], [5 * j, 3], [j, 2], [16 * j, 3], [3 * j, 3]], why); // prettier-ignore
+}
+
+function estShare(rng) {
+  const [k, j, n] = [rng.int(1, 6), rng.int(1, 9), rng.pick([2, 4, 5, 8])];
+  const ask = `An adaptive rule may be off by ${decimal(j * n, 4)} on a range that's ${k * n} long. How much of that may a piece use that's ${k} long?`;
+  const wrong = [[j * n, 4], [j * n * n, 4], [j, 3], [2 * j, 4], [j * n * 5, 5], [3 * j, 4]]; // prettier-ignore
+  return decimalIs(ask, j, 4, wrong, `The piece is ${f(over(1, n))} of the range.`);
+}
+
+function estTail(rng) {
+  const [c, n] = [rng.int(1, 9), rng.pick([10, 20, 25, 40, 50, 100, 200])];
+  const ask = `You cut off the area below ${f(over(c, 'x^2'))} at ${n}. How large is the tail that you leave out?`;
+  return volIs(ask, [c, n], [[c, n * n], [c, 2 * n], [2 * c, n], [c, n + 1], [c * n, 1]], `${f(over(c, 'x'))} at ${n}`); // prettier-ignore
+}
+
+function estLetter(rng) {
+  const [k, r, c, fold] = [rng.int(2, 9), rng.int(2, 12), rng.int(2, 9), rng.int(0, 1)];
+  if (fold) {
+    const ask = `You take ${f(`x = ${over(1, 'u')}`)} for an integral from ${k} to infinity. ${f('u')} goes from 0 up to which number?`;
+    return volIs(ask, [1, k], [[k, 1], [1, k * k], [1, 1], [2, k], [1, k + 1]], f(`u = ${over(1, 'x')}`)); // prettier-ignore
+  }
+  const ask = `You take ${f('x = u^2')} for the integral of ${f(over(c, '\\sqrt{x}'))} from 0 to ${r * r}. It turns into the area of a rectangle. How large is it?`;
+  const wrong = [[c * r, 1], [2 * c * r * r, 1], [2 * c, 1], [2 * c + r, 1], [2 * c * r + c, 1]]; // prettier-ignore
+  return volIs(ask, [2 * c * r, 1], wrong, `The height is ${2 * c}, and ${f('u')} goes from 0 to ${r}.`);
+}
+
+function estGrid(rng) {
+  const [n, d] = [rng.int(2, 10), rng.int(3, 5)];
+  const ask = `A grid has ${n} places in each direction. How many places does it have for a function with ${d} letters?`;
+  return restIs(ask, n ** d, [n * d, n ** (d - 1), d ** n + 1, n ** (d + 1), n + d], f(`${n}^${d}`));
+}
+
+function estAfford(rng) {
+  const [k, d] = [rng.int(2, 10), rng.int(2, 5)];
+  const ask = `You can afford ${k ** d} places in all, for a grid with ${d} letters. How many are that in each direction?`;
+  return restIs(ask, k, [k + 1, k * d, k + d + 1, k * k + 1], f(`${k}^${d} = ${k ** d}`));
+}
+
+function estHits(rng) {
+  const [n, v] = [rng.pick([50, 100, 200, 500]), rng.int(2, 40)];
+  const k = rng.int(div(n, 10), n - div(n, 10));
+  const ask = `A pond lies on a field of ${v} km². You pick ${n} random points of the field, and ${k} of them are in the pond. How large is the pond, about, in km²?`;
+  const wrong = [[(n - k) * v, n], [k, n], [k * v, 2 * n], [n, k], [k * v + n, n]]; // prettier-ignore
+  return volIs(ask, [k * v, n], wrong, f(`${over(k, n)} ${DOT} ${v}`));
+}
+
+function estMore(rng) {
+  const [k, n] = [rng.int(2, 10), 100 * rng.int(1, 9)];
+  const ask = `With ${n} random points, a result is usually off by ${decimal(k * 2, 2)}. How many points do you need so that it's usually off by 0.02?`;
+  const why = `The error has to get ${k} times smaller, and it shrinks with the root. ${f(`${n} ${DOT} ${k}^2`)}`;
+  return restIs(ask, n * k * k, [n * k, n * k * k * 2, n + 100 * k, n * k ** 3], why);
+}
+
+function estMean(rng) {
+  const [a, w] = [rng.int(0, 5), rng.int(2, 9)];
+  const v = upTo(4, () => rng.int(1, 9));
+  const s = v.reduce((x, y) => x + y, 0);
+  const ask = `You pick four random places between ${a} and ${a + w}. There, a function has the values ${v[0]}, ${v[1]}, ${v[2]} and ${v[3]}. What's your estimate for its integral over this range?`;
+  const wrong = [[s, 4], [w * s, 1], [(a + w) * s + 1, 4], [s, 1], [w * s + w, 4]]; // prettier-ignore
+  return volIs(ask, [w * s, 4], wrong, `The mean, times the length: ${f(`${w} ${DOT} ${over(s, 4)}`)}`);
+}
+
+const RULE_NAMES = ['Trapezoids', "Simpson's rule", "Gauss's places", 'Random points', 'Short pieces near the difficult spot', 'Both sides, with a large step'];
+const RULE_JOBS = [
+  ['A table has {n} values at uneven times, and you need the area below them.', 0],
+  ['You add up a wave at {n} even places over exactly one full period.', 0],
+  ['A table has the exact heights of a smooth curve at the edges of {n} pairs of even strips, and you need the area below it.', 1],
+  ["You know the area of the bottom, the middle and the top of a vase that's {n} cm high.", 1],
+  ['A function is smooth, each height takes {n} minutes to compute, and you may choose the places.', 2],
+  ['You need {n} digits of the area below a very smooth function, with as few heights as possible.', 2],
+  ['You need an integral with {n} letters.', 3],
+  ['You want the average of something over all positions of {n} particles.', 3],
+  ['A function is calm nearly everywhere, but it has one steep peak. You need its area with an error below 0.0{n}.', 4],
+  ['A curve starts straight up and is almost flat later. You need its area up to {n}.', 4],
+  ['A shaky sensor reports a position {n} times per second, and you need the speed.', 5],
+  ['Your {n} values are rounded to two decimals, and you need the slope in the middle.', 5],
+];
+const RULE_REASONS = [
+  'They take any table, and for a full wave, their errors cancel.',
+  'Parabolas fit smooth values at even steps, and the numbers 1, 4, 1 are all you need.',
+  'They get the most out of each height.',
+  "Their error doesn't depend on the number of letters.",
+  "That's where the work is needed.",
+  'With a small step, only the noise would be left.',
+];
+
+function estWhich(rng) {
+  const [text, i] = rng.pick(RULE_JOBS);
+  const others = RULE_NAMES.filter((_, k) => k !== i);
+  const start = rng.int(0, 4);
+  const prompt = `${text.replace('{n}', String(rng.int(11, 40)))} What do you take?`;
+  return { prompt, right: RULE_NAMES[i], wrong: upTo(3, (k) => others[(start + k) % 5]), why: RULE_REASONS[i] };
+}
+
 /** Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across. */
 // prettier-ignore
 const SIXTY = [[3, 8, 7], [5, 8, 7], [7, 15, 13], [8, 15, 13], [5, 21, 19], [16, 21, 19]];
@@ -20031,6 +20412,50 @@ export const KINDS = Object.freeze({
   'crv-hide': kind('curves-through-points', 'Which curve?', 'intermediate', crvHide),
   'crv-choose': kind('curves-through-points', 'Which curve?', 'entry', crvChoose),
   'crv-which': kind('curves-through-points', 'Which curve?', 'entry', crvWhich, false),
+  'est-both': kind('slopes-and-areas-from-numbers', 'Slopes', 'entry', estBoth),
+  'est-ahead': kind('slopes-and-areas-from-numbers', 'Slopes', 'entry', estAhead),
+  'est-cube': kind('slopes-and-areas-from-numbers', 'Slopes', 'intermediate', estCube),
+  'est-smaller': kind('slopes-and-areas-from-numbers', 'Slopes', 'entry', estSmaller),
+  'est-edge': kind('slopes-and-areas-from-numbers', 'Slopes', 'intermediate', estEdge),
+  'est-uneven': kind('slopes-and-areas-from-numbers', 'Slopes', 'intermediate', estUneven),
+  'est-five': kind('slopes-and-areas-from-numbers', 'Slopes', 'intermediate', estFive),
+  'est-last': kind('slopes-and-areas-from-numbers', 'Slopes', 'entry', estLast),
+  'est-degree': kind('slopes-and-areas-from-numbers', 'Slopes', 'entry', estDegree),
+  'est-bend': kind('slopes-and-areas-from-numbers', 'Bends', 'entry', estBend),
+  'est-line-up': kind('slopes-and-areas-from-numbers', 'Bends', 'entry', estLineUp),
+  'est-fourth': kind('slopes-and-areas-from-numbers', 'Bends', 'advanced', estFourth),
+  'est-noise': kind('slopes-and-areas-from-numbers', 'Noise and steps', 'intermediate', estNoise),
+  'est-method': kind('slopes-and-areas-from-numbers', 'Noise and steps', 'intermediate', estMethod),
+  'est-best': kind('slopes-and-areas-from-numbers', 'Noise and steps', 'advanced', estBest),
+  'est-mix': kind('slopes-and-areas-from-numbers', 'Better mixes', 'intermediate', estMix),
+  'est-mix-order': kind('slopes-and-areas-from-numbers', 'Better mixes', 'advanced', estMixOrder),
+  'est-left': kind('slopes-and-areas-from-numbers', 'Better mixes', 'intermediate', estLeft),
+  'est-order': kind('slopes-and-areas-from-numbers', 'Better mixes', 'intermediate', estOrder),
+  'est-column': kind('slopes-and-areas-from-numbers', 'Better mixes', 'advanced', estColumn),
+  'est-new': kind('slopes-and-areas-from-numbers', 'Better mixes', 'entry', estNew),
+  'est-piece': kind('slopes-and-areas-from-numbers', 'Areas', 'entry', estPiece),
+  'est-table': kind('slopes-and-areas-from-numbers', 'Areas', 'intermediate', estTable),
+  'est-even': kind('slopes-and-areas-from-numbers', 'Areas', 'intermediate', estEven),
+  'est-ride': kind('slopes-and-areas-from-numbers', 'Areas', 'entry', estRide),
+  'est-middle': kind('slopes-and-areas-from-numbers', 'Areas', 'intermediate', estMiddle),
+  'est-twice': kind('slopes-and-areas-from-numbers', 'Areas', 'entry', estTwice),
+  'est-simpson-mix': kind('slopes-and-areas-from-numbers', 'Areas', 'intermediate', estSimpsonMix),
+  'est-simpson': kind('slopes-and-areas-from-numbers', 'Areas', 'entry', estSimpson),
+  'est-simpson-long': kind('slopes-and-areas-from-numbers', 'Areas', 'intermediate', estSimpsonLong),
+  'est-barrel': kind('slopes-and-areas-from-numbers', 'Areas', 'intermediate', estBarrel),
+  'est-gauss': kind('slopes-and-areas-from-numbers', 'Clever places', 'intermediate', estGauss),
+  'est-exact': kind('slopes-and-areas-from-numbers', 'Clever places', 'entry', estExact),
+  'est-move': kind('slopes-and-areas-from-numbers', 'Clever places', 'intermediate', estMove),
+  'est-test': kind('slopes-and-areas-from-numbers', 'Clever places', 'intermediate', estTest),
+  'est-share': kind('slopes-and-areas-from-numbers', 'Clever places', 'entry', estShare),
+  'est-tail': kind('slopes-and-areas-from-numbers', 'Clever places', 'intermediate', estTail),
+  'est-letter': kind('slopes-and-areas-from-numbers', 'Clever places', 'intermediate', estLetter),
+  'est-grid': kind('slopes-and-areas-from-numbers', 'Many letters', 'entry', estGrid),
+  'est-afford': kind('slopes-and-areas-from-numbers', 'Many letters', 'intermediate', estAfford),
+  'est-hits': kind('slopes-and-areas-from-numbers', 'Many letters', 'entry', estHits),
+  'est-more': kind('slopes-and-areas-from-numbers', 'Many letters', 'intermediate', estMore),
+  'est-mean': kind('slopes-and-areas-from-numbers', 'Many letters', 'entry', estMean),
+  'est-which': kind('slopes-and-areas-from-numbers', 'Many letters', 'entry', estWhich, false),
   'angle-letter': kind('angles', 'Angles with a letter', 'advanced', angleLetter),
 });
 

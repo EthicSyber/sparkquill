@@ -4409,5 +4409,140 @@ export const TOOLS = [
     "example": "leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])",
     "least": 4,
     "most": 12
+  },
+  {
+    "name": "bothsides",
+    "call": "bothsides(function, place, step)",
+    "topic": "Numerical methods",
+    "about": "The slope from one step ahead, from one step back, and from both sides.",
+    "example": "bothsides(sin(x), 1, 0.1)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "bendat",
+    "call": "bendat(function, place, step)",
+    "topic": "Numerical methods",
+    "about": "The second derivative from three values.",
+    "example": "bendat(sin(x), 1, 0.1)",
+    "least": 3,
+    "most": 3
+  },
+  {
+    "name": "stencil",
+    "call": "stencil([places], order)",
+    "topic": "Numerical methods",
+    "about": "How much each neighbor counts in a formula for a derivative.",
+    "example": "stencil([-1, 0, 1], 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "tableslope",
+    "call": "tableslope(point, ...)",
+    "topic": "Numerical methods",
+    "about": "The slope at each point of a table.",
+    "example": "tableslope([0, 1], [1, 3], [2, 4], [4, 5])",
+    "least": 3,
+    "most": 12
+  },
+  {
+    "name": "beststep",
+    "call": "beststep(noise, third derivative)",
+    "topic": "Numerical methods",
+    "about": "The best step for a slope if the values are a little wrong.",
+    "example": "beststep(0.001, 1)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "richardson",
+    "call": "richardson([values], order)",
+    "topic": "Numerical methods",
+    "about": "Values for a step, half of it and so on, mixed so that the errors cancel.",
+    "example": "richardson([0.75, 0.6875], 2)",
+    "least": 2,
+    "most": 2
+  },
+  {
+    "name": "tablearea",
+    "call": "tablearea(point, ...)",
+    "topic": "Numerical methods",
+    "about": "The area under a table of values, also if the steps aren't even.",
+    "example": "tablearea([0, 1], [1, 3], [2, 4], [4, 5])",
+    "least": 2,
+    "most": 12
+  },
+  {
+    "name": "middles",
+    "call": "middles(expression, from, to, pieces)",
+    "topic": "Numerical methods",
+    "about": "The area from flat strips that are as high as the curve in their middle.",
+    "example": "middles(e^(-x^2), 0, 1, 4)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "romberg",
+    "call": "romberg(expression, from, to, rounds)",
+    "topic": "Numerical methods",
+    "about": "Trapezoids with more and more pieces, and mixes in which the errors cancel.",
+    "example": "romberg(e^(-x^2), 0, 1, 3)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "gausspoints",
+    "call": "gausspoints(number)",
+    "topic": "Numerical methods",
+    "about": "Gauss's places and weights for an area from -1 to 1.",
+    "example": "gausspoints(3)",
+    "least": 1,
+    "most": 1
+  },
+  {
+    "name": "gaussarea",
+    "call": "gaussarea(expression, from, to, places)",
+    "topic": "Numerical methods",
+    "about": "The area from a few heights at Gauss's places.",
+    "example": "gaussarea(e^(-x^2), 0, 1, 3)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "adaptive",
+    "call": "adaptive(expression, from, to, error)",
+    "topic": "Numerical methods",
+    "about": "The area with short pieces only where the curve is difficult.",
+    "example": "adaptive(sqrt(x), 0, 1, 0.0001)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "exactfor",
+    "call": "exactfor([places], [weights], from, to)",
+    "topic": "Numerical methods",
+    "about": "The largest degree for which a rule for areas is always right.",
+    "example": "exactfor([0, 1, 2], [1/3, 4/3, 1/3], 0, 2)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "arearace",
+    "call": "arearace(expression, from, to, heights)",
+    "topic": "Numerical methods",
+    "about": "Four rules for an area with the same number of heights, and the error of each one.",
+    "example": "arearace(e^x, 0, 1, 5)",
+    "least": 4,
+    "most": 4
+  },
+  {
+    "name": "darts",
+    "call": "darts(expression, range, ..., number)",
+    "topic": "Numerical methods",
+    "about": "An integral over a box in up to six dimensions, from random points.",
+    "example": "darts(x*y, (x, 0, 1), (y, 0, 2), 1000)",
+    "least": 3,
+    "most": 8
   }
 ];

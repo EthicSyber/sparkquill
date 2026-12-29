@@ -353,7 +353,7 @@ Your ask: a full set of math tools, then all of math from the basics to the most
 - ✅ **Numerical methods, unit 1: rounding and errors** (v2.82.0): 16 lessons, from 0.1 + 0.2 to the best step, a deck with typed answers, endless practice, and fourteen new math tools with values of up to 50 digits
 - ✅ **Numerical methods, unit 2: solving equations step by step** (v2.83.0): 16 lessons, from the first bracket to Kepler's equation, a deck with typed answers, endless practice, and fourteen new math tools
 - ✅ **Numerical methods, unit 3: curves through points** (v2.84.0): 16 lessons, from a line between two measurements to splines and Bézier curves, a deck with typed answers, endless practice, and fourteen new math tools
-- ⬜ **Numerical methods, unit 4**: slopes and areas from numbers
+- ✅ **Numerical methods, unit 4: slopes and areas from numbers** (v2.85.0): 16 lessons, from a slope with both sides to random points, a deck with typed answers, endless practice, and fifteen new math tools
 - ⬜ **Numerical methods, unit 5**: simulating motion
 - ⬜ **Beyond**: real analysis, abstract algebra and topology
 - 💭 A site of its own for mathematics, built on SparkQuill

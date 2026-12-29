@@ -1421,6 +1421,12 @@ howclose(sin(x), 0, pi, 6) | howclose(x^2, 0, 2, 3) | howclose(1/x, -1, 1, 3) | 
 hermite([1, 0], 1, [0, 0], 1) | spline([0, 0], [1, 2], [2, 1], [3, 3]) | spline([2, 1], [0, 0]) | spline([0, 0], [0.5, 1], [2, -1]) | clamped(0, 0, [0, 0], [1, 2], [2, 1]) | clamped(1, a, [0, 0], [1, 2])
 splineat(1.5, [0, 0], [1, 2], [2, 1], [3, 3]) | splineat(4, [0, 0], [1, 2]) | bezier([0, 0], [1, 2], [3, 0]) | bezier([0, 0], [0, 1], [1, 1], [1, 0]) | bezier([0, 0, 1], [1, 2, 3]) | bezier([0, 0], [1, 2, 3])
 bezierat(1/2, [0, 0], [1, 2], [3, 0]) | bezierat(2, [0, 0], [1, 2]) | bezierat(t, [0, 0], [1, 1]) | leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9]) | leaveout([0, 0], [1, 1], [2, 4], [3, 9], [4, 16]) | leaveout([0, 0], [1, 1], [2, 2])
+bothsides(sin(x), 1, 0.1) | bothsides(e^(-t^2), 1/2, 10^-6) | bothsides(x^2, 3, 2) | bothsides(5, 1, 0.1) | bendat(sin(x), 1, 0.1) | bendat(x^2, 7, 2) | bendat(ln(x), 0.1, 0.1) | stencil([-1, 0, 1], 2) | stencil([-1, 1], 1) | stencil([-2, -1, 0, 1, 2], 1) | stencil([0, 1/2, 3], 2) | stencil([1, 1], 1)
+tableslope([0, 1], [1, 3], [2, 4], [4, 5]) | tableslope([3, 0], [0, 1/2], [1, -1]) | tableslope([0, 0], [1, 1]) | beststep(0.001, 1) | beststep(10^-16, 2) | beststep(0, 1) | richardson([0.75, 0.6875], 2) | richardson([1, 1.5, 1.75], 1) | richardson([pi, 3, sqrt(9), 2], 3) | richardson([1], 2)
+tablearea([0, 1], [1, 3], [2, 4], [4, 5]) | tablearea([2, 1/3], [0, -1]) | middles(e^(-x^2), 0, 1, 4) | middles(1/sqrt(x), 0, 1, 10) | middles(3, 0, 2, 2) | middles(x, 1, 0, 2) | romberg(e^(-x^2), 0, 1, 3) | romberg(1/x, 0, 1, 2) | romberg(sqrt(t), 0, 1, 4)
+gausspoints(1) | gausspoints(3) | gausspoints(12) | gausspoints(13) | gaussarea(e^(-x^2), 0, 1, 3) | gaussarea(x^5, 0, 2, 3) | gaussarea(sqrt(x^2), -1, 2, 3) | gaussarea(sin(10x), 0, 2, 5) | adaptive(sqrt(x), 0, 1, 0.0001) | adaptive(x^3, 0, 2, 0.01) | adaptive(1/x, 0, 1, 0.1) | adaptive(sin(1000x), 0, 10, 10^-9)
+exactfor([0, 1, 2], [1/3, 4/3, 1/3], 0, 2) | exactfor([-1/sqrt(3), 1/sqrt(3)], [1, 1], -1, 1) | exactfor([0], [1], 0, 2) | exactfor([0, 1], [1], 0, 1) | arearace(e^x, 0, 1, 5) | arearace(1/(1 + 25x^2), -1, 1, 11) | arearace(sin(x)^2, 0, pi, 5) | arearace(abs(x), -1, 2, 5) | arearace(x, 0, 1, 4)
+darts(x*y, (x, 0, 1), (y, 0, 2), 1000) | darts(4sqrt(1 - x^2), (x, 0, 1), 250) | darts(1, (x, 0, 1), 10) | darts(sqrt(1 - x^2 - y^2), (x, 0, 1), (y, 0, 1), 100) | darts(x*y, (x, 0, 1), 100) | darts(x, (x, 0, y), 50)
 """
 
 #: (typed, right, form, tolerance)

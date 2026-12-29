@@ -16036,6 +16036,644 @@
       }
     },
     {
+      "line": "bothsides(sin(x), 1, 0.1)",
+      "result": {
+        "typed": "\\operatorname{bothsides}\\left(\\sin\\left(x\\right), 1, 0.1\\right)",
+        "text": "0.53940225217",
+        "tex": "0.53940225217",
+        "steps": [
+          {
+            "say": "The values at 0.9, 1 and 1.1 are 0.7833269096, 0.8414709848 and 0.8912073601."
+          },
+          {
+            "say": "For both sides, subtract the first value from the last one, and divide by two steps."
+          }
+        ],
+        "note": "The true slope is 0.5403023059.",
+        "table": {
+          "head": [
+            "Way",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "one step ahead",
+              "0.4973637525",
+              "0.0429"
+            ],
+            [
+              "one step back",
+              "0.5814407518",
+              "0.0411"
+            ],
+            [
+              "both sides",
+              "0.5394022522",
+              "0.0009"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bendat(sin(x), 1, 0.1)",
+      "result": {
+        "typed": "\\operatorname{bendat}\\left(\\sin\\left(x\\right), 1, 0.1\\right)",
+        "text": "-0.840769992687",
+        "tex": "-0.840769992687",
+        "steps": [
+          {
+            "say": "Add the two outer values, and take away the one in the middle twice."
+          },
+          {
+            "say": "Divide by the square of the step, 0.01."
+          }
+        ],
+        "note": "The true second derivative is -0.8414709848, so this is off by 0.000701.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0.9",
+              "0.7833269096",
+              "1"
+            ],
+            [
+              "1",
+              "0.8414709848",
+              "-2"
+            ],
+            [
+              "1.1",
+              "0.8912073601",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stencil([-1, 0, 1], 2)",
+      "result": {
+        "typed": "\\operatorname{stencil}\\left(\\left[-1, 0, 1\\right], 2\\right)",
+        "text": "(1, -2, 1)",
+        "tex": "\\left(1, -2, 1\\right)",
+        "steps": [
+          {
+            "say": "The formula has to be right for the powers 1, x and so on, up to x^2. That's a linear system for the 3 numbers."
+          },
+          {
+            "say": "Multiply each value by its number, add them up, and divide by h^2."
+          }
+        ],
+        "note": "The error shrinks like h^2.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "0",
+              "-2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tableslope([0, 1], [1, 3], [2, 4], [4, 5])",
+      "result": {
+        "typed": "\\operatorname{tableslope}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 4\\right], \\left[4, 5\\right]\\right)",
+        "text": "(5/2, 3/2, 5/6, 1/6)",
+        "tex": "\\left(\\frac{5}{2}, \\frac{3}{2}, \\frac{5}{6}, \\frac{1}{6}\\right)",
+        "steps": [
+          {
+            "say": "Draw a parabola through each point and its two neighbors, and take its slope at the point."
+          },
+          {
+            "say": "The first and the last point only have neighbors on one side. There, the parabola goes through the three points at the edge."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "Slope",
+            "From"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "5/2",
+              "one side"
+            ],
+            [
+              "1",
+              "3",
+              "3/2",
+              "both sides"
+            ],
+            [
+              "2",
+              "4",
+              "5/6",
+              "both sides"
+            ],
+            [
+              "4",
+              "5",
+              "1/6",
+              "one side"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "beststep(0.001, 1)",
+      "result": {
+        "typed": "\\operatorname{beststep}\\left(0.001, 1\\right)",
+        "text": "0.144225",
+        "tex": "0.144225",
+        "steps": [
+          {
+            "say": "If each value is wrong by at most 0.001, the slope can be wrong by 0.001/h. A small step makes that large."
+          },
+          {
+            "say": "The method itself is off by at most 1*h^2/6. A large step makes that large."
+          },
+          {
+            "say": "The sum is smallest where the slopes of both parts cancel: at the third root of 3 times the noise, divided by the third derivative."
+          }
+        ],
+        "note": "Even then, the slope can be off by 0.0104."
+      }
+    },
+    {
+      "line": "richardson([0.75, 0.6875], 2)",
+      "result": {
+        "typed": "\\operatorname{richardson}\\left(\\left[0.75, 0.6875\\right], 2\\right)",
+        "text": "0.666666666667",
+        "tex": "0.666666666667",
+        "steps": [
+          {
+            "say": "The error shrinks like h^2, so half a step leaves 1/4 of it. Take 4 times the better value, minus the other one, and divide by 3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Value",
+            "Mix 1"
+          ],
+          "rows": [
+            [
+              "h",
+              "0.75",
+              ""
+            ],
+            [
+              "h/2",
+              "0.6875",
+              "0.6666666667"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tablearea([0, 1], [1, 3], [2, 4], [4, 5])",
+      "result": {
+        "typed": "\\operatorname{tablearea}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 4\\right], \\left[4, 5\\right]\\right)",
+        "text": "29/2",
+        "tex": "\\frac{29}{2}",
+        "steps": [
+          {
+            "say": "Each piece is as large as its width times the mean of its two heights."
+          },
+          {
+            "say": "Add up all the pieces."
+          }
+        ],
+        "table": {
+          "head": [
+            "From",
+            "Mean height",
+            "Area"
+          ],
+          "rows": [
+            [
+              "0 to 1",
+              "2",
+              "2"
+            ],
+            [
+              "1 to 2",
+              "7/2",
+              "7/2"
+            ],
+            [
+              "2 to 4",
+              "9/2",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "middles(e^(-x^2), 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{middles}\\left(e^{-x^{2}}, 0, 1, 4\\right)",
+        "text": "0.748747131891",
+        "tex": "0.748747131891",
+        "steps": [
+          {
+            "say": "Each strip is 0.25 wide. Take the height in the middle of each one."
+          },
+          {
+            "say": "Add the heights, that's 2.994988528, and multiply by the width."
+          }
+        ],
+        "note": "The true area is 0.7468241328, so this is off by 0.00192.",
+        "table": {
+          "head": [
+            "Middle",
+            "Height"
+          ],
+          "rows": [
+            [
+              "0.125",
+              "0.984496437"
+            ],
+            [
+              "0.375",
+              "0.8688150563"
+            ],
+            [
+              "0.625",
+              "0.6766338462"
+            ],
+            [
+              "0.875",
+              "0.4650431881"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "romberg(e^(-x^2), 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{romberg}\\left(e^{-x^{2}}, 0, 1, 3\\right)",
+        "text": "0.746824018482",
+        "tex": "0.746824018482",
+        "steps": [
+          {
+            "say": "The first column has trapezoids with 1, 2, 4 and so on pieces. Each line only needs the new places in the middle."
+          },
+          {
+            "say": "Half a step leaves a quarter of the error. So 4 times the better value minus the other one, divided by 3, has a much smaller error. In the next columns, it's 16 and 15, then 64 and 63."
+          }
+        ],
+        "note": "The last line changed the result by 0.00000969. The true area is 0.7468241328, so this is off by 1.14*10^-7.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Trapezoids",
+            "Mix 1",
+            "Mix 2",
+            "Mix 3"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.6839397206",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.7313702518",
+              "0.7471804289",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "0.7429840978",
+              "0.7468553798",
+              "0.7468337098",
+              ""
+            ],
+            [
+              "8",
+              "0.7458656148",
+              "0.7468261205",
+              "0.7468241699",
+              "0.7468240185"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gausspoints(3)",
+      "result": {
+        "typed": "\\operatorname{gausspoints}\\left(3\\right)",
+        "text": "(-0.7745966692, 0, 0.7745966692)",
+        "tex": "\\left(-0.7745966692, 0, 0.7745966692\\right)",
+        "steps": [
+          {
+            "say": "The places are the zeros of the Legendre polynomial with the degree 3."
+          },
+          {
+            "say": "The weights are chosen so that the rule is exact for as many powers as possible."
+          }
+        ],
+        "note": "With 3 places, the rule is exact for every polynomial up to the degree 5.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-0.7745966692",
+              "0.5555555556"
+            ],
+            [
+              "0",
+              "0.8888888889"
+            ],
+            [
+              "0.7745966692",
+              "0.5555555556"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gaussarea(e^(-x^2), 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{gaussarea}\\left(e^{-x^{2}}, 0, 1, 3\\right)",
+        "text": "0.746814584191",
+        "tex": "0.746814584191",
+        "steps": [
+          {
+            "say": "Stretch the places from the range between -1 and 1 to the range from 0 to 1."
+          },
+          {
+            "say": "Multiply each height by its weight, add them up, and multiply by half of the length, 0.5."
+          }
+        ],
+        "note": "The true area is 0.7468241328, so this is off by 0.00000955.",
+        "table": {
+          "head": [
+            "x",
+            "Height",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0.1127016654",
+              "0.9873786603",
+              "0.5555555556"
+            ],
+            [
+              "0.5",
+              "0.7788007831",
+              "0.8888888889"
+            ],
+            [
+              "0.8872983346",
+              "0.4550725899",
+              "0.5555555556"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "adaptive(sqrt(x), 0, 1, 0.0001)",
+      "result": {
+        "typed": "\\operatorname{adaptive}\\left(\\sqrt{x}, 0, 1, 0.0001\\right)",
+        "text": "0.666663972068",
+        "tex": "0.666663972068",
+        "steps": [
+          {
+            "say": "Work out each piece twice: as one arc of a parabola, and as two arcs over its halves."
+          },
+          {
+            "say": "If the two are close, 1/15 of their difference says how large the error still is. If that's too much, cut the piece in half and look at both parts."
+          }
+        ],
+        "note": "9 pieces and 37 heights. The true area is 0.6666666667, so this is off by 0.00000269.",
+        "table": {
+          "head": [
+            "From",
+            "To",
+            "Area"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.00390625",
+              "0.0001602847326"
+            ],
+            [
+              "0.00390625",
+              "0.0078125",
+              "0.0002975940324"
+            ],
+            [
+              "0.0078125",
+              "0.015625",
+              "0.0008417230335"
+            ],
+            [
+              "0.015625",
+              "0.03125",
+              "0.002380752259"
+            ],
+            [
+              "0.03125",
+              "0.0625",
+              "0.006733784268"
+            ],
+            [
+              "0.0625",
+              "0.125",
+              "0.01904601808"
+            ],
+            [
+              "0.125",
+              "0.25",
+              "0.05387027414"
+            ],
+            [
+              "0.25",
+              "0.5",
+              "0.1523681446"
+            ],
+            [
+              "0.5",
+              "1",
+              "0.4309621932"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "exactfor([0, 1, 2], [1/3, 4/3, 1/3], 0, 2)",
+      "result": {
+        "typed": "\\operatorname{exactfor}\\left(\\left[0, 1, 2\\right], \\left[\\frac{1}{3}, \\frac{4}{3}, \\frac{1}{3}\\right], 0, 2\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Try the rule on 1, x, x^2 and so on. A rule that's right for these is right for all their mixes, so for every polynomial."
+          }
+        ],
+        "table": {
+          "head": [
+            "Power",
+            "The rule says",
+            "True area"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "x",
+              "2",
+              "2"
+            ],
+            [
+              "x^2",
+              "2.666666667",
+              "2.666666667"
+            ],
+            [
+              "x^3",
+              "4",
+              "4"
+            ],
+            [
+              "x^4",
+              "6.666666667",
+              "6.4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "arearace(e^x, 0, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{arearace}\\left(e^{x}, 0, 1, 5\\right)",
+        "text": "Gauss",
+        "tex": "\\text{Gauss}",
+        "steps": [
+          {
+            "say": "Each rule may look at 5 heights. The true area is 1.718281828."
+          }
+        ],
+        "note": "That's the rule with the smallest error here.",
+        "table": {
+          "head": [
+            "Rule",
+            "Area",
+            "Error"
+          ],
+          "rows": [
+            [
+              "trapezoids",
+              "1.727221905",
+              "0.00894"
+            ],
+            [
+              "middles",
+              "1.715421363",
+              "0.00286"
+            ],
+            [
+              "parabolas",
+              "1.718318842",
+              "0.000037"
+            ],
+            [
+              "Gauss",
+              "1.718281828",
+              "6.54*10^-13"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darts(x*y, (x, 0, 1), (y, 0, 2), 1000)",
+      "result": {
+        "typed": "\\operatorname{darts}\\left(x y, \\left(x, 0, 1\\right), \\left(y, 0, 2\\right), 1000\\right)",
+        "text": "1.0052",
+        "tex": "1.0052",
+        "steps": [
+          {
+            "say": "Throw 1000 darts at random places of the box, and take the mean of all the heights: 0.50258"
+          },
+          {
+            "say": "Multiply it by the size of the box, 2."
+          }
+        ],
+        "note": "The error is usually about 0.028. For one more digit, you need 100 times as many darts.",
+        "table": {
+          "head": [
+            "Darts",
+            "Estimate",
+            "Usual error"
+          ],
+          "rows": [
+            [
+              "10",
+              "0.95273",
+              "0.31"
+            ],
+            [
+              "100",
+              "0.97045",
+              "0.089"
+            ],
+            [
+              "1000",
+              "1.0052",
+              "0.028"
+            ]
+          ]
+        }
+      }
+    },
+    {
       "line": "critical(x^3 + y^3 - 3x*y)",
       "result": {
         "typed": "\\operatorname{critical}\\left(x^{3} + y^{3} - 3x y\\right)",
@@ -106465,6 +107103,1879 @@
         "error": "SQ_MATH_SYNTAX",
         "message": "leaveout got 3 values.",
         "hint": "Write leaveout(point, ...), for example leaveout([0, 1], [1, 2.8], [2, 5.1], [3, 7.2], [4, 8.9])."
+      }
+    },
+    {
+      "line": "bothsides(sin(x), 1, 0.1)",
+      "result": {
+        "typed": "\\operatorname{bothsides}\\left(\\sin\\left(x\\right), 1, 0.1\\right)",
+        "text": "0.53940225217",
+        "tex": "0.53940225217",
+        "steps": [
+          {
+            "say": "The values at 0.9, 1 and 1.1 are 0.7833269096, 0.8414709848 and 0.8912073601."
+          },
+          {
+            "say": "For both sides, subtract the first value from the last one, and divide by two steps."
+          }
+        ],
+        "note": "The true slope is 0.5403023059.",
+        "table": {
+          "head": [
+            "Way",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "one step ahead",
+              "0.4973637525",
+              "0.0429"
+            ],
+            [
+              "one step back",
+              "0.5814407518",
+              "0.0411"
+            ],
+            [
+              "both sides",
+              "0.5394022522",
+              "0.0009"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bothsides(e^(-t^2), 1/2, 10^-6)",
+      "result": {
+        "typed": "\\operatorname{bothsides}\\left(e^{-t^{2}}, \\frac{1}{2}, 10^{-6}\\right)",
+        "text": "-0.778800783071",
+        "tex": "-0.778800783071",
+        "steps": [
+          {
+            "say": "The values at 0.499999, 0.5 and 0.500001 are 0.7788015619, 0.7788007831 and 0.7788000043."
+          },
+          {
+            "say": "For both sides, subtract the first value from the last one, and divide by two steps."
+          }
+        ],
+        "note": "The true slope is -0.7788007831.",
+        "table": {
+          "head": [
+            "Way",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "one step ahead",
+              "-0.7788011725",
+              "3.89*10^-7"
+            ],
+            [
+              "one step back",
+              "-0.7788003937",
+              "3.89*10^-7"
+            ],
+            [
+              "both sides",
+              "-0.7788007831",
+              "6.49*10^-13"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bothsides(x^2, 3, 2)",
+      "result": {
+        "typed": "\\operatorname{bothsides}\\left(x^{2}, 3, 2\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "The values at 1, 3 and 5 are 1, 9 and 25."
+          },
+          {
+            "say": "For both sides, subtract the first value from the last one, and divide by two steps."
+          }
+        ],
+        "note": "The true slope is 6.",
+        "table": {
+          "head": [
+            "Way",
+            "Slope",
+            "Error"
+          ],
+          "rows": [
+            [
+              "one step ahead",
+              "8",
+              "2"
+            ],
+            [
+              "one step back",
+              "4",
+              "2"
+            ],
+            [
+              "both sides",
+              "6",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bothsides(5, 1, 0.1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "This needs a function with one letter.",
+        "hint": "An example: e^(-x^2)."
+      }
+    },
+    {
+      "line": "bendat(sin(x), 1, 0.1)",
+      "result": {
+        "typed": "\\operatorname{bendat}\\left(\\sin\\left(x\\right), 1, 0.1\\right)",
+        "text": "-0.840769992687",
+        "tex": "-0.840769992687",
+        "steps": [
+          {
+            "say": "Add the two outer values, and take away the one in the middle twice."
+          },
+          {
+            "say": "Divide by the square of the step, 0.01."
+          }
+        ],
+        "note": "The true second derivative is -0.8414709848, so this is off by 0.000701.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0.9",
+              "0.7833269096",
+              "1"
+            ],
+            [
+              "1",
+              "0.8414709848",
+              "-2"
+            ],
+            [
+              "1.1",
+              "0.8912073601",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bendat(x^2, 7, 2)",
+      "result": {
+        "typed": "\\operatorname{bendat}\\left(x^{2}, 7, 2\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "Add the two outer values, and take away the one in the middle twice."
+          },
+          {
+            "say": "Divide by the square of the step, 4."
+          }
+        ],
+        "note": "The true second derivative is 2, so this is off by 0.",
+        "table": {
+          "head": [
+            "x",
+            "Value",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "5",
+              "25",
+              "1"
+            ],
+            [
+              "7",
+              "49",
+              "-2"
+            ],
+            [
+              "9",
+              "81",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "bendat(ln(x), 0.1, 0.1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The logarithm of a number that isn't above zero is not defined.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "stencil([-1, 0, 1], 2)",
+      "result": {
+        "typed": "\\operatorname{stencil}\\left(\\left[-1, 0, 1\\right], 2\\right)",
+        "text": "(1, -2, 1)",
+        "tex": "\\left(1, -2, 1\\right)",
+        "steps": [
+          {
+            "say": "The formula has to be right for the powers 1, x and so on, up to x^2. That's a linear system for the 3 numbers."
+          },
+          {
+            "say": "Multiply each value by its number, add them up, and divide by h^2."
+          }
+        ],
+        "note": "The error shrinks like h^2.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "0",
+              "-2"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stencil([-1, 1], 1)",
+      "result": {
+        "typed": "\\operatorname{stencil}\\left(\\left[-1, 1\\right], 1\\right)",
+        "text": "(-1/2, 1/2)",
+        "tex": "\\left(-\\frac{1}{2}, \\frac{1}{2}\\right)",
+        "steps": [
+          {
+            "say": "The formula has to be right for 1 and for x. That's a linear system for the 2 numbers."
+          },
+          {
+            "say": "Multiply each value by its number, add them up, and divide by h."
+          }
+        ],
+        "note": "The error shrinks like h^2.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-1",
+              "-1/2"
+            ],
+            [
+              "1",
+              "1/2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stencil([-2, -1, 0, 1, 2], 1)",
+      "result": {
+        "typed": "\\operatorname{stencil}\\left(\\left[-2, -1, 0, 1, 2\\right], 1\\right)",
+        "text": "(1/12, -2/3, 0, 2/3, -1/12)",
+        "tex": "\\left(\\frac{1}{12}, -\\frac{2}{3}, 0, \\frac{2}{3}, -\\frac{1}{12}\\right)",
+        "steps": [
+          {
+            "say": "The formula has to be right for the powers 1, x and so on, up to x^4. That's a linear system for the 5 numbers."
+          },
+          {
+            "say": "Multiply each value by its number, add them up, and divide by h."
+          }
+        ],
+        "note": "The error shrinks like h^4.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-2",
+              "1/12"
+            ],
+            [
+              "-1",
+              "-2/3"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "2/3"
+            ],
+            [
+              "2",
+              "-1/12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stencil([0, 1/2, 3], 2)",
+      "result": {
+        "typed": "\\operatorname{stencil}\\left(\\left[0, \\frac{1}{2}, 3\\right], 2\\right)",
+        "text": "(4/3, -8/5, 4/15)",
+        "tex": "\\left(\\frac{4}{3}, -\\frac{8}{5}, \\frac{4}{15}\\right)",
+        "steps": [
+          {
+            "say": "The formula has to be right for the powers 1, x and so on, up to x^2. That's a linear system for the 3 numbers."
+          },
+          {
+            "say": "Multiply each value by its number, add them up, and divide by h^2."
+          }
+        ],
+        "note": "The error shrinks like h.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0",
+              "4/3"
+            ],
+            [
+              "1/2",
+              "-8/5"
+            ],
+            [
+              "3",
+              "4/15"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "stencil([1, 1], 1)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs 2 to 9 different places, counted in steps.",
+        "hint": "An example: stencil([-1, 0, 1], 2)."
+      }
+    },
+    {
+      "line": "tableslope([0, 1], [1, 3], [2, 4], [4, 5])",
+      "result": {
+        "typed": "\\operatorname{tableslope}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 4\\right], \\left[4, 5\\right]\\right)",
+        "text": "(5/2, 3/2, 5/6, 1/6)",
+        "tex": "\\left(\\frac{5}{2}, \\frac{3}{2}, \\frac{5}{6}, \\frac{1}{6}\\right)",
+        "steps": [
+          {
+            "say": "Draw a parabola through each point and its two neighbors, and take its slope at the point."
+          },
+          {
+            "say": "The first and the last point only have neighbors on one side. There, the parabola goes through the three points at the edge."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "Slope",
+            "From"
+          ],
+          "rows": [
+            [
+              "0",
+              "1",
+              "5/2",
+              "one side"
+            ],
+            [
+              "1",
+              "3",
+              "3/2",
+              "both sides"
+            ],
+            [
+              "2",
+              "4",
+              "5/6",
+              "both sides"
+            ],
+            [
+              "4",
+              "5",
+              "1/6",
+              "one side"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tableslope([3, 0], [0, 1/2], [1, -1])",
+      "result": {
+        "typed": "\\operatorname{tableslope}\\left(\\left[3, 0\\right], \\left[0, \\frac{1}{2}\\right], \\left[1, -1\\right]\\right)",
+        "text": "(-13/6, -5/6, 11/6)",
+        "tex": "\\left(-\\frac{13}{6}, -\\frac{5}{6}, \\frac{11}{6}\\right)",
+        "steps": [
+          {
+            "say": "Draw a parabola through each point and its two neighbors, and take its slope at the point."
+          },
+          {
+            "say": "The first and the last point only have neighbors on one side. There, the parabola goes through the three points at the edge."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "y",
+            "Slope",
+            "From"
+          ],
+          "rows": [
+            [
+              "0",
+              "1/2",
+              "-13/6",
+              "one side"
+            ],
+            [
+              "1",
+              "-1",
+              "-5/6",
+              "both sides"
+            ],
+            [
+              "3",
+              "0",
+              "11/6",
+              "one side"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tableslope([0, 0], [1, 1])",
+      "result": {
+        "error": "SQ_MATH_SYNTAX",
+        "message": "tableslope got 2 values.",
+        "hint": "Write tableslope(point, ...), for example tableslope([0, 1], [1, 3], [2, 4], [4, 5])."
+      }
+    },
+    {
+      "line": "beststep(0.001, 1)",
+      "result": {
+        "typed": "\\operatorname{beststep}\\left(0.001, 1\\right)",
+        "text": "0.144225",
+        "tex": "0.144225",
+        "steps": [
+          {
+            "say": "If each value is wrong by at most 0.001, the slope can be wrong by 0.001/h. A small step makes that large."
+          },
+          {
+            "say": "The method itself is off by at most 1*h^2/6. A large step makes that large."
+          },
+          {
+            "say": "The sum is smallest where the slopes of both parts cancel: at the third root of 3 times the noise, divided by the third derivative."
+          }
+        ],
+        "note": "Even then, the slope can be off by 0.0104."
+      }
+    },
+    {
+      "line": "beststep(10^-16, 2)",
+      "result": {
+        "typed": "\\operatorname{beststep}\\left(10^{-16}, 2\\right)",
+        "text": "0.00000531329",
+        "tex": "0.00000531329",
+        "steps": [
+          {
+            "say": "If each value is wrong by at most 1*10^-16, the slope can be wrong by 1*10^-16/h. A small step makes that large."
+          },
+          {
+            "say": "The method itself is off by at most 2*h^2/6. A large step makes that large."
+          },
+          {
+            "say": "The sum is smallest where the slopes of both parts cancel: at the third root of 3 times the noise, divided by the third derivative."
+          }
+        ],
+        "note": "Even then, the slope can be off by 2.82*10^-11."
+      }
+    },
+    {
+      "line": "beststep(0, 1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Both numbers have to be larger than 0.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "richardson([0.75, 0.6875], 2)",
+      "result": {
+        "typed": "\\operatorname{richardson}\\left(\\left[0.75, 0.6875\\right], 2\\right)",
+        "text": "0.666666666667",
+        "tex": "0.666666666667",
+        "steps": [
+          {
+            "say": "The error shrinks like h^2, so half a step leaves 1/4 of it. Take 4 times the better value, minus the other one, and divide by 3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Value",
+            "Mix 1"
+          ],
+          "rows": [
+            [
+              "h",
+              "0.75",
+              ""
+            ],
+            [
+              "h/2",
+              "0.6875",
+              "0.6666666667"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "richardson([1, 1.5, 1.75], 1)",
+      "result": {
+        "typed": "\\operatorname{richardson}\\left(\\left[1, 1.5, 1.75\\right], 1\\right)",
+        "text": "2",
+        "tex": "2",
+        "steps": [
+          {
+            "say": "The error shrinks like h, so half a step leaves 1/2 of it. Take the better value twice, minus the other one."
+          },
+          {
+            "say": "The error shrinks like h^2, so half a step leaves 1/4 of it. Take 4 times the better value, minus the other one, and divide by 3."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Value",
+            "Mix 1",
+            "Mix 2"
+          ],
+          "rows": [
+            [
+              "h",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "h/2",
+              "1.5",
+              "2",
+              ""
+            ],
+            [
+              "h/4",
+              "1.75",
+              "2",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "richardson([pi, 3, sqrt(9), 2], 3)",
+      "result": {
+        "typed": "\\operatorname{richardson}\\left(\\left[\\pi, 3, \\sqrt{9}, 2\\right], 3\\right)",
+        "text": "1.74158476416",
+        "tex": "1.74158476416",
+        "steps": [
+          {
+            "say": "The error shrinks like h^3, so half a step leaves 1/8 of it. Take 8 times the better value, minus the other one, and divide by 7."
+          },
+          {
+            "say": "The error shrinks like h^4, so half a step leaves 1/16 of it. Take 16 times the better value, minus the other one, and divide by 15."
+          },
+          {
+            "say": "The error shrinks like h^5, so half a step leaves 1/32 of it. Take 32 times the better value, minus the other one, and divide by 31."
+          }
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Value",
+            "Mix 1",
+            "Mix 2",
+            "Mix 3"
+          ],
+          "rows": [
+            [
+              "h",
+              "3.141592654",
+              "",
+              "",
+              ""
+            ],
+            [
+              "h/2",
+              "3",
+              "2.979772478",
+              "",
+              ""
+            ],
+            [
+              "h/4",
+              "3",
+              "3",
+              "3.001348501",
+              ""
+            ],
+            [
+              "h/8",
+              "2",
+              "1.857142857",
+              "1.780952381",
+              "1.741584764"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "richardson([1], 2)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs 2 to 10 values: one for a step, one for half of it, and so on.",
+        "hint": "An example: richardson([0.743, 0.7459], 2)."
+      }
+    },
+    {
+      "line": "tablearea([0, 1], [1, 3], [2, 4], [4, 5])",
+      "result": {
+        "typed": "\\operatorname{tablearea}\\left(\\left[0, 1\\right], \\left[1, 3\\right], \\left[2, 4\\right], \\left[4, 5\\right]\\right)",
+        "text": "29/2",
+        "tex": "\\frac{29}{2}",
+        "steps": [
+          {
+            "say": "Each piece is as large as its width times the mean of its two heights."
+          },
+          {
+            "say": "Add up all the pieces."
+          }
+        ],
+        "table": {
+          "head": [
+            "From",
+            "Mean height",
+            "Area"
+          ],
+          "rows": [
+            [
+              "0 to 1",
+              "2",
+              "2"
+            ],
+            [
+              "1 to 2",
+              "7/2",
+              "7/2"
+            ],
+            [
+              "2 to 4",
+              "9/2",
+              "9"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "tablearea([2, 1/3], [0, -1])",
+      "result": {
+        "typed": "\\operatorname{tablearea}\\left(\\left[2, \\frac{1}{3}\\right], \\left[0, -1\\right]\\right)",
+        "text": "-2/3",
+        "tex": "-\\frac{2}{3}",
+        "steps": [
+          {
+            "say": "Each piece is as large as its width times the mean of its two heights."
+          },
+          {
+            "say": "Add up all the pieces."
+          }
+        ],
+        "table": {
+          "head": [
+            "From",
+            "Mean height",
+            "Area"
+          ],
+          "rows": [
+            [
+              "0 to 2",
+              "-1/3",
+              "-2/3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "middles(e^(-x^2), 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{middles}\\left(e^{-x^{2}}, 0, 1, 4\\right)",
+        "text": "0.748747131891",
+        "tex": "0.748747131891",
+        "steps": [
+          {
+            "say": "Each strip is 0.25 wide. Take the height in the middle of each one."
+          },
+          {
+            "say": "Add the heights, that's 2.994988528, and multiply by the width."
+          }
+        ],
+        "note": "The true area is 0.7468241328, so this is off by 0.00192.",
+        "table": {
+          "head": [
+            "Middle",
+            "Height"
+          ],
+          "rows": [
+            [
+              "0.125",
+              "0.984496437"
+            ],
+            [
+              "0.375",
+              "0.8688150563"
+            ],
+            [
+              "0.625",
+              "0.6766338462"
+            ],
+            [
+              "0.875",
+              "0.4650431881"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "middles(1/sqrt(x), 0, 1, 10)",
+      "result": {
+        "typed": "\\operatorname{middles}\\left(\\frac{1}{\\sqrt{x}}, 0, 1, 10\\right)",
+        "text": "1.80892235973",
+        "tex": "1.80892235973",
+        "steps": [
+          {
+            "say": "Each strip is 0.1 wide. Take the height in the middle of each one."
+          },
+          {
+            "say": "Add the heights, that's 18.0892236, and multiply by the width."
+          }
+        ],
+        "note": "The true area is 2, so this is off by 0.191.",
+        "table": {
+          "head": [
+            "Middle",
+            "Height"
+          ],
+          "rows": [
+            [
+              "0.05",
+              "4.472135955"
+            ],
+            [
+              "0.15",
+              "2.581988897"
+            ],
+            [
+              "0.25",
+              "2"
+            ],
+            [
+              "0.35",
+              "1.690308509"
+            ],
+            [
+              "0.45",
+              "1.490711985"
+            ],
+            [
+              "0.55",
+              "1.348399725"
+            ],
+            [
+              "0.65",
+              "1.240347346"
+            ],
+            [
+              "0.75",
+              "1.154700538"
+            ],
+            [
+              "0.85",
+              "1.084652289"
+            ],
+            [
+              "0.95",
+              "1.025978352"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "middles(3, 0, 2, 2)",
+      "result": {
+        "typed": "\\operatorname{middles}\\left(3, 0, 2, 2\\right)",
+        "text": "6",
+        "tex": "6",
+        "steps": [
+          {
+            "say": "Each strip is 1 wide. Take the height in the middle of each one."
+          },
+          {
+            "say": "Add the heights, that's 6, and multiply by the width."
+          }
+        ],
+        "note": "This is the true area.",
+        "table": {
+          "head": [
+            "Middle",
+            "Height"
+          ],
+          "rows": [
+            [
+              "0.5",
+              "3"
+            ],
+            [
+              "1.5",
+              "3"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "middles(x, 1, 0, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "The first end has to be smaller than the second one.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "romberg(e^(-x^2), 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{romberg}\\left(e^{-x^{2}}, 0, 1, 3\\right)",
+        "text": "0.746824018482",
+        "tex": "0.746824018482",
+        "steps": [
+          {
+            "say": "The first column has trapezoids with 1, 2, 4 and so on pieces. Each line only needs the new places in the middle."
+          },
+          {
+            "say": "Half a step leaves a quarter of the error. So 4 times the better value minus the other one, divided by 3, has a much smaller error. In the next columns, it's 16 and 15, then 64 and 63."
+          }
+        ],
+        "note": "The last line changed the result by 0.00000969. The true area is 0.7468241328, so this is off by 1.14*10^-7.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Trapezoids",
+            "Mix 1",
+            "Mix 2",
+            "Mix 3"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.6839397206",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.7313702518",
+              "0.7471804289",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "0.7429840978",
+              "0.7468553798",
+              "0.7468337098",
+              ""
+            ],
+            [
+              "8",
+              "0.7458656148",
+              "0.7468261205",
+              "0.7468241699",
+              "0.7468240185"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "romberg(1/x, 0, 1, 2)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "romberg(sqrt(t), 0, 1, 4)",
+      "result": {
+        "typed": "\\operatorname{romberg}\\left(\\sqrt{t}, 0, 1, 4\\right)",
+        "text": "0.665592865129",
+        "tex": "0.665592865129",
+        "steps": [
+          {
+            "say": "The first column has trapezoids with 1, 2, 4 and so on pieces. Each line only needs the new places in the middle."
+          },
+          {
+            "say": "Half a step leaves a quarter of the error. So 4 times the better value minus the other one, divided by 3, has a much smaller error. In the next columns, it's 16 and 15, then 64 and 63."
+          }
+        ],
+        "note": "The last line changed the result by 0.00199. The true area is 0.6666666667, so this is off by 0.00107.",
+        "table": {
+          "head": [
+            "Pieces",
+            "Trapezoids",
+            "Mix 1",
+            "Mix 2",
+            "Mix 3",
+            "Mix 4"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.5",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "0.6035533906",
+              "0.6380711875",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "0.6432830462",
+              "0.6565262648",
+              "0.6577566033",
+              "",
+              ""
+            ],
+            [
+              "8",
+              "0.6581302216",
+              "0.6630792801",
+              "0.6635161478",
+              "0.6636075691",
+              ""
+            ],
+            [
+              "16",
+              "0.6635811969",
+              "0.6653981886",
+              "0.6655527825",
+              "0.6655851101",
+              "0.6655928651"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gausspoints(1)",
+      "result": {
+        "typed": "\\operatorname{gausspoints}\\left(1\\right)",
+        "text": "0",
+        "tex": "0",
+        "steps": [
+          {
+            "say": "The places are the zeros of the Legendre polynomial with the degree 1."
+          },
+          {
+            "say": "The weights are chosen so that the rule is exact for as many powers as possible."
+          }
+        ],
+        "note": "With 1 place, the rule is exact for every polynomial up to the degree 1.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gausspoints(3)",
+      "result": {
+        "typed": "\\operatorname{gausspoints}\\left(3\\right)",
+        "text": "(-0.7745966692, 0, 0.7745966692)",
+        "tex": "\\left(-0.7745966692, 0, 0.7745966692\\right)",
+        "steps": [
+          {
+            "say": "The places are the zeros of the Legendre polynomial with the degree 3."
+          },
+          {
+            "say": "The weights are chosen so that the rule is exact for as many powers as possible."
+          }
+        ],
+        "note": "With 3 places, the rule is exact for every polynomial up to the degree 5.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-0.7745966692",
+              "0.5555555556"
+            ],
+            [
+              "0",
+              "0.8888888889"
+            ],
+            [
+              "0.7745966692",
+              "0.5555555556"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gausspoints(12)",
+      "result": {
+        "typed": "\\operatorname{gausspoints}\\left(12\\right)",
+        "text": "(-0.9815606342, -0.9041172564, -0.7699026742, -0.5873179543, -0.367831499, -0.1252334085, 0.1252334085, 0.367831499, 0.5873179543, 0.7699026742, 0.9041172564, 0.9815606342)",
+        "tex": "\\left(-0.9815606342, -0.9041172564, -0.7699026742, -0.5873179543, -0.367831499, -0.1252334085, 0.1252334085, 0.367831499, 0.5873179543, 0.7699026742, 0.9041172564, 0.9815606342\\right)",
+        "steps": [
+          {
+            "say": "The places are the zeros of the Legendre polynomial with the degree 12."
+          },
+          {
+            "say": "The weights are chosen so that the rule is exact for as many powers as possible."
+          }
+        ],
+        "note": "With 12 places, the rule is exact for every polynomial up to the degree 23.",
+        "table": {
+          "head": [
+            "Place",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-0.9815606342",
+              "0.04717533639"
+            ],
+            [
+              "-0.9041172564",
+              "0.106939326"
+            ],
+            [
+              "-0.7699026742",
+              "0.1600783285"
+            ],
+            [
+              "-0.5873179543",
+              "0.2031674267"
+            ],
+            [
+              "-0.367831499",
+              "0.2334925365"
+            ],
+            [
+              "-0.1252334085",
+              "0.2491470458"
+            ],
+            [
+              "0.1252334085",
+              "0.2491470458"
+            ],
+            [
+              "0.367831499",
+              "0.2334925365"
+            ],
+            [
+              "0.5873179543",
+              "0.2031674267"
+            ],
+            [
+              "0.7699026742",
+              "0.1600783285"
+            ],
+            [
+              "0.9041172564",
+              "0.106939326"
+            ],
+            [
+              "0.9815606342",
+              "0.04717533639"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gausspoints(13)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of places has to be from 1 to 12.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "gaussarea(e^(-x^2), 0, 1, 3)",
+      "result": {
+        "typed": "\\operatorname{gaussarea}\\left(e^{-x^{2}}, 0, 1, 3\\right)",
+        "text": "0.746814584191",
+        "tex": "0.746814584191",
+        "steps": [
+          {
+            "say": "Stretch the places from the range between -1 and 1 to the range from 0 to 1."
+          },
+          {
+            "say": "Multiply each height by its weight, add them up, and multiply by half of the length, 0.5."
+          }
+        ],
+        "note": "The true area is 0.7468241328, so this is off by 0.00000955.",
+        "table": {
+          "head": [
+            "x",
+            "Height",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0.1127016654",
+              "0.9873786603",
+              "0.5555555556"
+            ],
+            [
+              "0.5",
+              "0.7788007831",
+              "0.8888888889"
+            ],
+            [
+              "0.8872983346",
+              "0.4550725899",
+              "0.5555555556"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gaussarea(x^5, 0, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{gaussarea}\\left(x^{5}, 0, 2, 3\\right)",
+        "text": "10.6666666667",
+        "tex": "10.6666666667",
+        "steps": [
+          {
+            "say": "Stretch the places from the range between -1 and 1 to the range from 0 to 2."
+          },
+          {
+            "say": "Multiply each height by its weight, add them up, and multiply by half of the length, 1."
+          }
+        ],
+        "note": "This is the true area.",
+        "table": {
+          "head": [
+            "x",
+            "Height",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0.2254033308",
+              "0.0005818374167",
+              "0.5555555556"
+            ],
+            [
+              "1",
+              "1",
+              "0.8888888889"
+            ],
+            [
+              "1.774596669",
+              "17.59941816",
+              "0.5555555556"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gaussarea(sqrt(x^2), -1, 2, 3)",
+      "result": {
+        "typed": "\\operatorname{gaussarea}\\left(\\sqrt{x^{2}}, -1, 2, 3\\right)",
+        "text": "2.60315833977",
+        "tex": "2.60315833977",
+        "steps": [
+          {
+            "say": "Stretch the places from the range between -1 and 1 to the range from -1 to 2."
+          },
+          {
+            "say": "Multiply each height by its weight, add them up, and multiply by half of the length, 1.5."
+          }
+        ],
+        "table": {
+          "head": [
+            "x",
+            "Height",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "-0.6618950039",
+              "0.6618950039",
+              "0.5555555556"
+            ],
+            [
+              "0.5",
+              "0.5",
+              "0.8888888889"
+            ],
+            [
+              "1.661895004",
+              "1.661895004",
+              "0.5555555556"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "gaussarea(sin(10x), 0, 2, 5)",
+      "result": {
+        "typed": "\\operatorname{gaussarea}\\left(\\sin\\left(10x\\right), 0, 2, 5\\right)",
+        "text": "-0.392827099327",
+        "tex": "-0.392827099327",
+        "steps": [
+          {
+            "say": "Stretch the places from the range between -1 and 1 to the range from 0 to 2."
+          },
+          {
+            "say": "Multiply each height by its weight, add them up, and multiply by half of the length, 1."
+          }
+        ],
+        "note": "The true area is 0.05919179382, so this is off by 0.452.",
+        "table": {
+          "head": [
+            "x",
+            "Height",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "0.09382015406",
+              "0.8064960852",
+              "0.2369268851"
+            ],
+            [
+              "0.4615306899",
+              "-0.9952912348",
+              "0.4786286705"
+            ],
+            [
+              "1",
+              "-0.5440211109",
+              "0.5688888889"
+            ],
+            [
+              "1.53846931",
+              "0.3176690313",
+              "0.4786286705"
+            ],
+            [
+              "1.906179846",
+              "0.2106526452",
+              "0.2369268851"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "adaptive(sqrt(x), 0, 1, 0.0001)",
+      "result": {
+        "typed": "\\operatorname{adaptive}\\left(\\sqrt{x}, 0, 1, 0.0001\\right)",
+        "text": "0.666663972068",
+        "tex": "0.666663972068",
+        "steps": [
+          {
+            "say": "Work out each piece twice: as one arc of a parabola, and as two arcs over its halves."
+          },
+          {
+            "say": "If the two are close, 1/15 of their difference says how large the error still is. If that's too much, cut the piece in half and look at both parts."
+          }
+        ],
+        "note": "9 pieces and 37 heights. The true area is 0.6666666667, so this is off by 0.00000269.",
+        "table": {
+          "head": [
+            "From",
+            "To",
+            "Area"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.00390625",
+              "0.0001602847326"
+            ],
+            [
+              "0.00390625",
+              "0.0078125",
+              "0.0002975940324"
+            ],
+            [
+              "0.0078125",
+              "0.015625",
+              "0.0008417230335"
+            ],
+            [
+              "0.015625",
+              "0.03125",
+              "0.002380752259"
+            ],
+            [
+              "0.03125",
+              "0.0625",
+              "0.006733784268"
+            ],
+            [
+              "0.0625",
+              "0.125",
+              "0.01904601808"
+            ],
+            [
+              "0.125",
+              "0.25",
+              "0.05387027414"
+            ],
+            [
+              "0.25",
+              "0.5",
+              "0.1523681446"
+            ],
+            [
+              "0.5",
+              "1",
+              "0.4309621932"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "adaptive(x^3, 0, 2, 0.01)",
+      "result": {
+        "typed": "\\operatorname{adaptive}\\left(x^{3}, 0, 2, 0.01\\right)",
+        "text": "4",
+        "tex": "4",
+        "steps": [
+          {
+            "say": "Work out each piece twice: as one arc of a parabola, and as two arcs over its halves."
+          },
+          {
+            "say": "If the two are close, 1/15 of their difference says how large the error still is. If that's too much, cut the piece in half and look at both parts."
+          }
+        ],
+        "note": "1 piece and 5 heights. This is the true area.",
+        "table": {
+          "head": [
+            "From",
+            "To",
+            "Area"
+          ],
+          "rows": [
+            [
+              "0",
+              "2",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "adaptive(1/x, 0, 1, 0.1)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "You can't divide by zero.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "adaptive(sin(1000x), 0, 10, 10^-9)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "Even 200 pieces aren't enough for this error.",
+        "hint": "Allow a larger error, or cut the range where the curve has a corner or a pole."
+      }
+    },
+    {
+      "line": "exactfor([0, 1, 2], [1/3, 4/3, 1/3], 0, 2)",
+      "result": {
+        "typed": "\\operatorname{exactfor}\\left(\\left[0, 1, 2\\right], \\left[\\frac{1}{3}, \\frac{4}{3}, \\frac{1}{3}\\right], 0, 2\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Try the rule on 1, x, x^2 and so on. A rule that's right for these is right for all their mixes, so for every polynomial."
+          }
+        ],
+        "table": {
+          "head": [
+            "Power",
+            "The rule says",
+            "True area"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "x",
+              "2",
+              "2"
+            ],
+            [
+              "x^2",
+              "2.666666667",
+              "2.666666667"
+            ],
+            [
+              "x^3",
+              "4",
+              "4"
+            ],
+            [
+              "x^4",
+              "6.666666667",
+              "6.4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "exactfor([-1/sqrt(3), 1/sqrt(3)], [1, 1], -1, 1)",
+      "result": {
+        "typed": "\\operatorname{exactfor}\\left(\\left[-\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}\\right], \\left[1, 1\\right], -1, 1\\right)",
+        "text": "3",
+        "tex": "3",
+        "steps": [
+          {
+            "say": "Try the rule on 1, x, x^2 and so on. A rule that's right for these is right for all their mixes, so for every polynomial."
+          }
+        ],
+        "table": {
+          "head": [
+            "Power",
+            "The rule says",
+            "True area"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "x",
+              "0",
+              "0"
+            ],
+            [
+              "x^2",
+              "0.6666666667",
+              "0.6666666667"
+            ],
+            [
+              "x^3",
+              "0",
+              "0"
+            ],
+            [
+              "x^4",
+              "0.2222222222",
+              "0.4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "exactfor([0], [1], 0, 2)",
+      "result": {
+        "typed": "\\operatorname{exactfor}\\left(\\left[0\\right], \\left[1\\right], 0, 2\\right)",
+        "text": "none",
+        "tex": "\\text{none}",
+        "steps": [
+          {
+            "say": "Try the rule on 1, x, x^2 and so on. A rule that's right for these is right for all their mixes, so for every polynomial."
+          }
+        ],
+        "note": "The weights have to add up to the length of the range.",
+        "table": {
+          "head": [
+            "Power",
+            "The rule says",
+            "True area"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "exactfor([0, 1], [1], 0, 1)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "This needs a list of places and a list of weights that's just as long.",
+        "hint": "An example: exactfor([0, 1, 2], [1/3, 4/3, 1/3], 0, 2)."
+      }
+    },
+    {
+      "line": "arearace(e^x, 0, 1, 5)",
+      "result": {
+        "typed": "\\operatorname{arearace}\\left(e^{x}, 0, 1, 5\\right)",
+        "text": "Gauss",
+        "tex": "\\text{Gauss}",
+        "steps": [
+          {
+            "say": "Each rule may look at 5 heights. The true area is 1.718281828."
+          }
+        ],
+        "note": "That's the rule with the smallest error here.",
+        "table": {
+          "head": [
+            "Rule",
+            "Area",
+            "Error"
+          ],
+          "rows": [
+            [
+              "trapezoids",
+              "1.727221905",
+              "0.00894"
+            ],
+            [
+              "middles",
+              "1.715421363",
+              "0.00286"
+            ],
+            [
+              "parabolas",
+              "1.718318842",
+              "0.000037"
+            ],
+            [
+              "Gauss",
+              "1.718281828",
+              "6.54*10^-13"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "arearace(1/(1 + 25x^2), -1, 1, 11)",
+      "result": {
+        "typed": "\\operatorname{arearace}\\left(\\frac{1}{1 + 25x^{2}}, -1, 1, 11\\right)",
+        "text": "middles",
+        "tex": "\\text{middles}",
+        "steps": [
+          {
+            "say": "Each rule may look at 11 heights. The true area is 0.5493603068."
+          }
+        ],
+        "note": "That's the rule with the smallest error here.",
+        "table": {
+          "head": [
+            "Rule",
+            "Area",
+            "Error"
+          ],
+          "rows": [
+            [
+              "trapezoids",
+              "0.5512217195",
+              "0.00186"
+            ],
+            [
+              "middles",
+              "0.5508152012",
+              "0.00145"
+            ],
+            [
+              "parabolas",
+              "0.5698340875",
+              "0.0205"
+            ],
+            [
+              "Gauss",
+              "0.5624581122",
+              "0.0131"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "arearace(sin(x)^2, 0, pi, 5)",
+      "result": {
+        "typed": "\\operatorname{arearace}\\left(\\sin^{2}\\left(x\\right), 0, \\pi, 5\\right)",
+        "text": "trapezoids",
+        "tex": "\\text{trapezoids}",
+        "steps": [
+          {
+            "say": "Each rule may look at 5 heights. The true area is 1.570796327."
+          }
+        ],
+        "note": "That's the rule with the smallest error here.",
+        "table": {
+          "head": [
+            "Rule",
+            "Area",
+            "Error"
+          ],
+          "rows": [
+            [
+              "trapezoids",
+              "1.570796327",
+              "0"
+            ],
+            [
+              "middles",
+              "1.570796327",
+              "0"
+            ],
+            [
+              "parabolas",
+              "1.570796327",
+              "0"
+            ],
+            [
+              "Gauss",
+              "1.570844713",
+              "0.0000484"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "arearace(abs(x), -1, 2, 5)",
+      "result": {
+        "error": "SQ_MATH_CONVERGENCE",
+        "message": "The true area can't be found with enough digits, so there's nothing to compare with.",
+        "hint": "Cut the range where the curve has a corner or a pole."
+      }
+    },
+    {
+      "line": "arearace(x, 0, 1, 4)",
+      "result": {
+        "error": "SQ_MATH_LIMIT",
+        "message": "The number of heights has to be 3, 5, 7, 9 or 11, because arcs of parabolas need an odd number.",
+        "hint": "Try smaller numbers."
+      }
+    },
+    {
+      "line": "darts(x*y, (x, 0, 1), (y, 0, 2), 1000)",
+      "result": {
+        "typed": "\\operatorname{darts}\\left(x y, \\left(x, 0, 1\\right), \\left(y, 0, 2\\right), 1000\\right)",
+        "text": "1.0052",
+        "tex": "1.0052",
+        "steps": [
+          {
+            "say": "Throw 1000 darts at random places of the box, and take the mean of all the heights: 0.50258"
+          },
+          {
+            "say": "Multiply it by the size of the box, 2."
+          }
+        ],
+        "note": "The error is usually about 0.028. For one more digit, you need 100 times as many darts.",
+        "table": {
+          "head": [
+            "Darts",
+            "Estimate",
+            "Usual error"
+          ],
+          "rows": [
+            [
+              "10",
+              "0.95273",
+              "0.31"
+            ],
+            [
+              "100",
+              "0.97045",
+              "0.089"
+            ],
+            [
+              "1000",
+              "1.0052",
+              "0.028"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darts(4sqrt(1 - x^2), (x, 0, 1), 250)",
+      "result": {
+        "typed": "\\operatorname{darts}\\left(4 \\sqrt{1 - x^{2}}, \\left(x, 0, 1\\right), 250\\right)",
+        "text": "3.1773",
+        "tex": "3.1773",
+        "steps": [
+          {
+            "say": "Throw 250 darts at random places of the box, and take the mean of all the heights: 3.1773"
+          },
+          {
+            "say": "Multiply it by the size of the box, 1."
+          }
+        ],
+        "note": "The error is usually about 0.056. For one more digit, you need 100 times as many darts.",
+        "table": {
+          "head": [
+            "Darts",
+            "Estimate",
+            "Usual error"
+          ],
+          "rows": [
+            [
+              "10",
+              "2.9318",
+              "0.35"
+            ],
+            [
+              "100",
+              "3.2885",
+              "0.085"
+            ],
+            [
+              "250",
+              "3.1773",
+              "0.056"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darts(1, (x, 0, 1), 10)",
+      "result": {
+        "typed": "\\operatorname{darts}\\left(1, \\left(x, 0, 1\\right), 10\\right)",
+        "text": "1",
+        "tex": "1",
+        "steps": [
+          {
+            "say": "Throw 10 darts at random places of the box, and take the mean of all the heights: 1"
+          },
+          {
+            "say": "Multiply it by the size of the box, 1."
+          }
+        ],
+        "note": "The error is usually about 0. For one more digit, you need 100 times as many darts.",
+        "table": {
+          "head": [
+            "Darts",
+            "Estimate",
+            "Usual error"
+          ],
+          "rows": [
+            [
+              "10",
+              "1",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "line": "darts(sqrt(1 - x^2 - y^2), (x, 0, 1), (y, 0, 1), 100)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "An even root of a negative number is not real.",
+        "hint": ""
+      }
+    },
+    {
+      "line": "darts(x*y, (x, 0, 1), 100)",
+      "result": {
+        "error": "SQ_MATH_SHAPE",
+        "message": "Each letter needs exactly one range.",
+        "hint": "An example: darts(x*y, (x, 0, 1), (y, 0, 2), 1000)."
+      }
+    },
+    {
+      "line": "darts(x, (x, 0, y), 50)",
+      "result": {
+        "error": "SQ_MATH_DOMAIN",
+        "message": "Here, the borders of a range have to be numbers, because the darts fly at a box.",
+        "hint": ""
       }
     }
   ],

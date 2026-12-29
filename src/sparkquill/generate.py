@@ -91,6 +91,7 @@ TOPICS = (
     Topic("rounding-and-errors", "Endless rounding and errors", "Absolute and relative errors, digits that count, base 2, the numbers in a computer, a machine with few digits, cancellation, condition and order.", "math"),
     Topic("solving-step-by-step", "Endless solving step by step", "Brackets and bisection, tangents and secants, the order of a method, fixed points, polynomials without a zero, pivots, and systems solved round by round.", "math"),
     Topic("curves-through-points", "Endless curves through points", "Lines between two points, polynomials through many and their errors, broken lines, splines, Bézier curves, and the right degree for noisy data.", "math"),
+    Topic("slopes-and-areas-from-numbers", "Endless slopes and areas from numbers", "Slopes from both sides, bends from three points, noise, better mixes, trapezoids, Simpson, Romberg, Gauss, and random points.", "math"),
     Topic("data", "Endless data", "Shares, means, medians, quartiles, outliers, spread, samples and z-scores.", "math"),
     Topic("chance", "Endless chance", "Dice, bags, trees, what you already know, counting, expected values and spread.", "math"),
     Topic("distributions", "Endless distributions", "Hits and misses, waiting, rare events, chances as areas, bell curves and sums of them.", "math"),
@@ -13944,6 +13945,323 @@ def _crv_which(rng: Rng) -> Made:
     return {"prompt": f"{text.replace('{n}', str(rng.int(8, 40)))} What do you take?", "right": CURVE_NAMES[i], "wrong": [others[(start + k) % 5] for k in range(3)], "why": why}
 
 
+def _est_both(rng: Rng) -> Made:
+    a, h, u, d = rng.int(3, 20), rng.int(1, 3), rng.int(0, 30), _nonzero(rng, -12, 12)
+    m = u + rng.int(1, 9)
+    ask = f"A function is {u} at {a - h}, {m} at {a} and {u + d} at {a + h}. What's its slope at {a}, from both sides?"
+    return _vol_is(ask, (d, 2 * h), [(d, h), (u + d - m, h), (m - u, h), (-d, 2 * h), (d + 1, 2 * h), (d + 2, 2 * h)], _f(_over_text(f"{u + d} - {u}", f"2 {DOT} {h}")))
+
+
+def _est_ahead(rng: Rng) -> Made:
+    k, p, h, back = rng.int(1, 5), rng.int(3, 9), rng.int(1, 2), rng.int(0, 1)
+    way, sign = ("back", -1) if back else ("ahead", 1)
+    right = k * (2 * p + sign * h)
+    ask = f"{_f(f'f(x) = {_in_front(k)}x^2')}. What slope do you get at {p} with one step {way} and {_f(f'h = {h}')}?"
+    return _vol_is(ask, (right, 1), [(2 * k * p, 1), (k * (2 * p - sign * h), 1), (right * h + k, 1), (k * p, 1)], f"In general, it's {_f(f'{_in_front(k)}(2x {_poly_next_number(sign * h)})')}. The true slope is {2 * k * p}.")
+
+
+def _est_cube(rng: Rng) -> Made:
+    p, h = rng.int(1, 6), rng.int(1, 3)
+    right = 3 * p * p + h * h
+    ask = f"{_f('f(x) = x^3')}. What slope do both sides together give at {p} with {_f(f'h = {h}')}?"
+    return _vol_is(ask, (right, 1), [(3 * p * p, 1), (right + 3 * p * h, 1), (2 * right, 1), (3 * p * p - h * h, 1), (right + 1, 1)], f"The true slope is {3 * p * p}, and the error is {_f(f'h^2 = {h * h}')}.")
+
+
+def _est_smaller(rng: Rng) -> Made:
+    k, e = rng.int(2, 10), rng.int(1, 9)
+    both = rng.int(0, 1)
+    way, right = ("both sides", e) if both else ("one side", e * k)
+    ask = f"A slope from {way} is off by {_decimal(e * k * k, 4)}. You make the step {k} times smaller. How large is the error now, about?"
+    return _decimal_is(ask, right, 4, [(e * k if both else e, 4), (2 * e * k, 4), (e * k * k, 5), (e * k * k * 5, 5), (e * k * k * k, 4)], f"The order is {2 if both else 1}, so the error gets {k * k if both else k} times smaller.")
+
+
+def _est_bend(rng: Rng) -> Made:
+    u, s, d, half = rng.int(0, 20), rng.int(-9, 9), _nonzero(rng, -9, 9), rng.int(0, 1)
+    v, w = u + s, u + 2 * s + d
+    step, times = (_f(_over(1, 2)), 4) if half else ("1", 1)
+    ask = f"Three values in a row are {u}, {v} and {w}, with the step {step}. What's the second derivative in the middle, about?"
+    return _vol_is(ask, (times * d, 1), [(-times * d, 1), ((5 - times) * d, 1), (2 * d * times, 1), (2 * s + d, 1), (times * d + 1, 1), (u + v + w, 1)], _f(_over_text(f"{u} - 2 {DOT} {_held(v)} {_poly_next_number(w)}", f"{'0.5' if half else '1'}^2")))
+
+
+def _est_line_up(rng: Rng) -> Made:
+    u, d, out = rng.int(20, 40), rng.int(-9, 9), _nonzero(rng, -5, 5)
+    m = u + d + out
+    ask = f"Three posts stand in a row, at even distances. The outer ones are {u} and {u + 2 * d} cm tall, and the middle one has {m} cm. By how many cm is it above the line between the others? Below counts as negative."
+    return _vol_is(ask, (out, 1), [(-out, 1), (2 * out, 1), (m, 1), (out + d + 1, 1), (out + 20, 1)], f"The line is at the mean, {u + d} cm.")
+
+
+def _est_fourth(rng: Rng) -> Made:
+    p, h = rng.int(0, 5), rng.int(1, 3)
+    right = 12 * p * p + 2 * h * h
+    ask = f"What does the formula with 1, −2, 1 say for the second derivative of {_f('x^4')} at {p} with {_f(f'h = {h}')}?"
+    return _vol_is(ask, (right, 1), [(12 * p * p, 1), (right * h * h + 4, 1), (12 * p * p + h * h, 1), (4 * p ** 3 + 1, 1), (right + 3, 1)], f"The true value is {12 * p * p}, and the error is {_f(f'2h^2 = {2 * h * h}')}.")
+
+
+def _est_five(rng: Rng) -> Made:
+    a, b, c, d, e = (rng.int(0, 12) for _ in range(5))
+    top = a - 8 * b + 8 * d - e
+    ask = f"The values at five places in a row are {a}, {b}, {c}, {d} and {e}, with the step 1. What's the slope in the middle, with the numbers 1, −8, 0, 8, −1 and 12 below?"
+    return _vol_is(ask, (top, 12), [(-top, 12), (d - b, 2), (top, 6), (8 * d - 8 * b, 12), (top + 6, 12), (top - 6, 12)], _f(_over(top, 12)))
+
+
+def _est_last(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -9, 9), _nonzero(rng, -9, 9), rng.int(-9, 9)
+    ask = f"A stencil for a derivative has four numbers. Three of them are {a}, {b} and {c}. What's the last one?"
+    s = a + b + c
+    return _vol_is(ask, (-s, 1), [(s, 1), (1 - s, 1), (-s - 1, 1), (a * b, 1), (s + 12, 1)], "They add up to 0, because a flat line has no slope.")
+
+
+def _est_degree(rng: Rng) -> Made:
+    n = rng.int(2, 30)
+    return _rest_is(f"You make a stencil with {n} different places. Up to which degree can you make it exact for all polynomials, for sure?", n - 1, [n, n + 1, 2 * n - 1, 2 * n + 1], f"With {n} numbers, you can be right for {n} powers, and the first one is {_f('x^0 = 1')}.")
+
+
+def _est_edge(rng: Rng) -> Made:
+    a, s, d = rng.int(0, 20), rng.int(-6, 9), _nonzero(rng, -6, 6)
+    b, c = a + s, a + 2 * s + d
+    ask = f"The last three values of a table are {a}, {b} and {c}, with the step 1. What's the slope at the last one, from all three?"
+    return _vol_is(ask, (2 * s + 3 * d, 2), [(s + d, 1), (2 * s + d, 2), (2 * s - d, 2), (s + 2 * d, 1), (2 * s + 5 * d, 2)], f"The last step is {s + d}, and the steps change by {d}. So add half of the change. {_f(_over_text(f'3 {DOT} {_held(c)} - 4 {DOT} {_held(b)} {_poly_next_number(a)}', 2))}")
+
+
+def _est_uneven(rng: Rng) -> Made:
+    p, q, s, d = rng.int(1, 4), rng.int(1, 4), rng.int(-5, 9), _nonzero(rng, -9, 9)
+    q += p == q
+    ask = f"To the left of a point, a table has a piece that's {p} long, with the slope {s}. To the right, it has a piece that's {q} long, with the slope {s + d}. What's the slope at the point, from the parabola through all three points?"
+    n = p + q
+    return _vol_is(ask, (s * n + p * d, n), [(s * n + q * d, n), (2 * s + d, 2), (s * n - p * d, n), (2 * s + d, 1), (s * n + n * d, n)], f"The shorter piece counts more. {_f(f'{_over(q, n)} {DOT} {_held(s)} + {_over(p, n)} {DOT} {_held(s + d)}')}")
+
+
+def _est_noise(rng: Rng) -> Made:
+    k, j = rng.int(1, 9), rng.pick((1, 2, 4, 5))
+    ask = f"Every value can be wrong by 0.0{k}. You take a slope from both sides with the step 0.{j}. By how much can the noise change it at most?"
+    return _vol_is(ask, (k, 10 * j), [(k, 5 * j), (k, 20 * j), (k * j, 1000), (k, j), (k, 100 * j)], f"{_f(_over_text(f'2 {DOT} 0.0{k}', f'2 {DOT} 0.{j}'))}. In the worst case, one value is too large and the other one too small.")
+
+
+def _est_method(rng: Rng) -> Made:
+    m, j = rng.int(1, 12), rng.int(1, 5)
+    ask = f"The third derivative is at most {m} in size. How large can the error of a slope from both sides be with {_f(f'h = 0.{j}')}, if all values are exact?"
+    return _vol_is(ask, (m * j * j, 600), [(m * j * j, 200), (m * j, 60), (m * j * j, 1200), (m * j * j, 800), (m * j * j, 100)], _f(_over_text(f"{m} {DOT} 0.{j}^2", 6)))
+
+
+def _est_best(rng: Rng) -> Made:
+    j, m = rng.int(1, 9), 3 * rng.int(1, 5)
+    noise = _decimal(j ** 3 * m // 3, 3)
+    ask = f"Every value can be wrong by {noise}, and the third derivative has the size {m}. Which step is best for a slope from both sides?"
+    under = _over_text(f"3 {DOT} {noise}", m)
+    return _decimal_is(ask, j, 1, [(j * j, 2), (j ** 3, 3), (2 * j, 1), (j, 2), (5 * j, 2)], _f(f"{ROOT}[3]{{{under}}}"))
+
+
+def _est_mix(rng: Rng) -> Made:
+    b, d = rng.int(5, 40), _nonzero(rng, -9, 9)
+    ask = f"A method has the order 2. With a step, it says {b - d}, and with half of it, {b}. What's Richardson's mix of the two?"
+    return _vol_is(ask, (3 * b + d, 3), [(3 * b - d, 3), (b + d, 1), (2 * b - d, 2), (4 * b + d, 4), (3 * b + 4 * d, 3)], _f(_over_text(f"4 {DOT} {b} - {_held(b - d)}", 3)))
+
+
+def _est_mix_order(rng: Rng) -> Made:
+    p, b, j = rng.pick((1, 3, 4)), rng.int(5, 40), _nonzero(rng, -3, 3)
+    n = 2 ** p
+    ask = f"A method has the order {p}. With a step, it says {b - (n - 1) * j}, and with half of it, {b}. What's Richardson's mix of the two?"
+    return _vol_is(ask, (b + j, 1), [(b - j, 1), (2 * b - (n - 1) * j, 2), (b + n * j, 1), (3 * b + (n - 1) * j, 3), (b + 2 * j, 1), (b + 3 * j, 1)], f"{_f(f'2^{p} = {n}')}, so it's {_f(f'{n} {DOT} {b} - {_held(b - (n - 1) * j)}' if n == 2 else _over_text(f'{n} {DOT} {b} - {_held(b - (n - 1) * j)}', n - 1))}")
+
+
+def _est_left(rng: Rng) -> Made:
+    p, m = rng.int(1, 4), rng.int(1, 3)
+    n = p * m
+    return _vol_is(f"A method has the order {p}. You halve its step {('once', 'twice', 'three times')[m - 1]}. Which part of the error is left, about?", (1, 2 ** n), [(1, 2 ** (n + 1)), (1, 2 * n + 1), (1, 2 ** (n + 2)), (1, 2 ** (n - 1)), (1, 3 ** m)], f"{'One halving leaves' if m == 1 else 'Each halving leaves'} {_f(_over(1, f'2^{p}'))}.")
+
+
+def _est_order(rng: Rng) -> Made:
+    p, a, j, up = rng.int(1, 4), rng.int(200, 400), rng.int(1, 6), rng.pick((1, -1))
+    b = a + up * j * 2 ** p
+    ask = f"With a step, half of it and a quarter of it, a method says {a}, {b} and {b + up * j}. Which order does it seem to have?"
+    return _rest_is(ask, p, [k for k in range(1, 6) if k != p], f"The changes are {j * 2 ** p} and {j}, so half the step leaves {_f(_over(1, 2 ** p))}.")
+
+
+def _est_piece(rng: Rng) -> Made:
+    a, w, u, v = rng.int(0, 9), rng.int(2, 9), rng.int(1, 12), rng.int(1, 12)
+    ask = f"A line goes from {_spot_at(a, u)} to {_spot_at(a + w, v)}. How large is the area below it, down to the axis?"
+    return _vol_is(ask, (w * (u + v), 2), [(w * (u + v), 1), (w * u, 1), ((a + w) * (u + v), 2), (w * (u + v) + 2, 2), (w * v + 1, 1)], _f(f"{w} {DOT} {_over_text(f'{u} + {v}', 2)}"))
+
+
+def _est_table(rng: Rng) -> Made:
+    p, q, r = rng.int(1, 4), rng.int(1, 4), rng.int(1, 4)
+    a, b, c, d = (rng.int(0, 9) for _ in range(4))
+    top = p * (a + b) + q * (b + c) + r * (c + d)
+    ask = f"A pump gives {a}, {b}, {c} and {d} liters per minute after 0, {p}, {p + q} and {p + q + r} minutes. Between these times, the flow changes evenly. How many liters are that in all?"
+    return _vol_is(ask, (top, 2), [(top, 1), ((a + b + c + d) * (p + q + r), 4), (top + p + q, 2), (p * a + q * b + r * c, 1), (top + 5, 2), (top + 9, 2)], f"{_f(f'{_over(p * (a + b), 2)} + {_over(q * (b + c), 2)} + {_over(r * (c + d), 2)}')}")
+
+
+def _est_even(rng: Rng) -> Made:
+    h, a, b, c, d = rng.int(2, 5), rng.int(0, 9), rng.int(1, 9), rng.int(1, 9), rng.int(0, 9)
+    top = h * (a + 2 * b + 2 * c + d)
+    ask = f"The heights {a}, {b}, {c} and {d} have the step {h}. What's the area with trapezoids?"
+    return _vol_is(ask, (top, 2), [(h * (a + b + c + d), 1), (top, 2 * h), (top + h, 2), (h * (a + b + c), 1), (top, 1), (top + 3 * h, 2)], _f(f"{h} {DOT} \\left({_over(a, 2)} + {b} + {c} + {_over(d, 2)}\\right)"))
+
+
+def _est_ride(rng: Rng) -> Made:
+    a, b, c, u, v = 2 * rng.int(2, 9), 2 * rng.int(5, 20), 2 * rng.int(2, 9), rng.int(3, 15), rng.int(0, 1)
+    right = a * u // 2 + b * u + c * u // 2
+    who = ("A tram", "A lift")[v]
+    ask = f"{who} speeds up evenly from 0 to {u} m/s in {a} seconds, keeps this speed for {b} seconds, and slows down evenly to 0 in {c} seconds. How many meters is that?"
+    return _rest_is(ask, right, [(a + b + c) * u, b * u, right + a * u, right + u], f"It's the area of a trapezoid. {_f(f'{a * u // 2} + {b * u} + {c * u // 2}')}")
+
+
+def _est_middle(rng: Rng) -> Made:
+    k, n, w = rng.int(1, 4), rng.int(1, 3), 2 * rng.int(1, 2)
+    top = k * w ** 3 * sum((2 * i + 1) ** 2 for i in range(n))
+    ask = f"What does the midpoint rule with {n} {'strip' if n == 1 else 'strips'} say for the area below {_f(f'{_in_front(k)}x^2')} from 0 to {n * w}?"
+    return _vol_is(ask, (top, 4), [(k * (n * w) ** 3, 3), (top, 4 * w), (top, 2), (top + 4 * k * w, 4), (k * (n * w) ** 3, 2)], f"Each strip is {w} wide. Take the heights at {', '.join(str((2 * i + 1) * w // 2) for i in range(n))}.")
+
+
+def _est_twice(rng: Rng) -> Made:
+    n, t, d = rng.pick((4, 5, 8, 10, 20)), rng.int(20, 90), _nonzero(rng, -9, 9)
+    ask = f"With {n} strips, the trapezoids give {_decimal(t, 1)}, and the middles give {_decimal(t + d, 1)}. What do the trapezoids give with {2 * n} strips?"
+    return _decimal_is(ask, 10 * t + 5 * d, 2, [(10 * t - 5 * d, 2), (3 * t + 2 * d + 1, 1), (20 * t + 10 * d, 2), (10 * t + 10 * d + 5, 2), (10 * t + 15 * d, 2)], "The new edges are the old edges and the old middles, so take the mean.")
+
+
+def _est_simpson_mix(rng: Rng) -> Made:
+    t, d = rng.int(5, 60), _nonzero(rng, -9, 9)
+    ask = f"The trapezoids give {t}, and the middles give {t + d}, with the same strips. What does Simpson's rule give?"
+    return _vol_is(ask, (3 * t + 2 * d, 3), [(3 * t + d, 3), (2 * t + d, 2), (3 * t + 4 * d, 3), (3 * t - d, 3), (t + 2 * d, 1)], _f(_over_text(f"2 {DOT} {_held(t + d)} + {t}", 3)))
+
+
+def _est_simpson(rng: Rng) -> Made:
+    a, w, u, m, v = rng.int(0, 6), 2 * rng.int(1, 6), rng.int(0, 9), rng.int(1, 9), rng.int(0, 9)
+    s = u + 4 * m + v
+    ask = f"A curve has the heights {u}, {m} and {v} at {a}, {a + w // 2} and {a + w}. What area does Simpson's rule give?"
+    return _vol_is(ask, (w * s, 6), [(w * s, 3), (w * (u + m + v), 3), (w * (u + 2 * m + v), 4), (w * s, 12), (w * s + w, 6), (w * (s + 3), 6)], _f(f"{_over(w, 6)} {DOT} ({u} + 4 {DOT} {m} + {v})"))
+
+
+def _est_simpson_long(rng: Rng) -> Made:
+    h = rng.int(1, 6)
+    a, b, c, d, e = (rng.int(0, 9) for _ in range(5))
+    s = a + 4 * b + 2 * c + 4 * d + e
+    ask = f"The heights {a}, {b}, {c}, {d} and {e} have the step {h}. What area does Simpson's rule give?"
+    return _vol_is(ask, (h * s, 3), [(h * (s + 2 * c), 3), (h * s, 6), (h * (a + 2 * b + 2 * c + 2 * d + e), 2), (h * s, 1), (h * (s + 1), 3), (h * (s + 3), 3)], _f(f"{_over(h, 3)} {DOT} ({a} + {4 * b} + {2 * c} + {4 * d} + {e})"))
+
+
+def _est_barrel(rng: Rng) -> Made:
+    h, a, more = 6 * rng.int(1, 4), rng.int(5, 20), rng.int(1, 9)
+    m = a + more
+    right = h // 6 * (2 * a + 4 * m)
+    ask = f"A barrel is {h} dm high. Its bottom and its top have {a} dm² each, and in the middle, it has {m} dm². What volume does Kepler's rule give, in dm³?"
+    return _rest_is(ask, right, [h * a, h * m, h // 6 * (2 * a + m), h * (a + m) // 2, right + h], _f(f"{_over(h, 6)} {DOT} ({a} + 4 {DOT} {m} + {a})"))
+
+
+def _est_column(rng: Rng) -> Made:
+    c, b, j = rng.int(1, 3), rng.int(3, 30), _nonzero(rng, -2, 2)
+    n = 4 ** c
+    ask = f"In Romberg's table, two neighbors in the {('column with the trapezoids', 'column for mix 1', 'column for mix 2')[c - 1]} are {b - (n - 1) * j} and below it {b}. What's their mix in the next column?"
+    return _vol_is(ask, (b + j, 1), [(b - j, 1), (2 * b - (n - 1) * j, 2), (b + 2 * j, 1), (b - 2 * j, 1), (b + 3 * j, 1), (3 * b + (n - 1) * j, 3)], f"Here, it's {n} and {n - 1}. {_f(_over_text(f'{n} {DOT} {b} - {_held(b - (n - 1) * j)}', n - 1))}")
+
+
+def _est_new(rng: Rng) -> Made:
+    k = rng.int(2, 9)
+    n = 2 ** k
+    return _rest_is(f"A line of Romberg's table has {n} strips. How many heights are new, compared with the line before?", n // 2, [n, n + 1, n // 2 + 1, n // 4], f"Only the middles of the {n // 2} old strips")
+
+
+def _est_gauss(rng: Rng) -> Made:
+    a, b, c = _nonzero(rng, -6, 6), _nonzero(rng, -9, 9), rng.int(-6, 9)
+    top = 2 * a + 6 * c
+    ask = f"What do Gauss's two places give for the area below {_f(_poly(a, b, c))} from {_f('-1')} to {_f('1')}? They're at {_f(f'{FRAC}{{1}}{{{ROOT}{{3}}}}')} and at the opposite place, and each one counts 1."
+    return _vol_is(ask, (top, 3), [(top + 6 * b, 3), (2 * a + 3 * c + 1, 3), (a + 3 * c, 3), (2 * a + 2 * c, 1), (top - 1, 3), (top + 2, 3), (top + 4, 3)], f"{_f('x')} cancels, and {_f('x^2')} is {_f(_over(1, 3))} at both places.")
+
+
+def _est_exact(rng: Rng) -> Made:
+    n = rng.int(2, 20)
+    if rng.int(0, 1):
+        return _rest_is(f"Up to which degree is Gauss's rule with {n} places exact for all polynomials?", 2 * n - 1, [2 * n, n, n - 1, 2 * n + 1], _f(f"2 {DOT} {n} - 1"))
+    return _rest_is(f"A polynomial has the degree {2 * n - 1}. How many of Gauss's places do you need so that its area is exactly right?", n, [2 * n, 2 * n - 1, n + 1, n - 1], f"{_f('n')} places are right up to the degree {_f('2n - 1')}.")
+
+
+def _est_move(rng: Rng) -> Made:
+    a, r, k = rng.int(-5, 9), rng.int(1, 6), rng.int(1, 9)
+    if rng.int(0, 1):
+        k = -k
+    right = 10 * (a + r) + r * k
+    place, sign = f"{'-' if k < 0 else ''}0.{abs(k)}", "-" if k < 0 else "+"
+    ask = f"A rule for the range from {_f('-1')} to {_f('1')} has the place {_f(place)}. You move the rule to the range from {a} to {a + 2 * r}. Where is this place then?"
+    return _vol_is(ask, (right, 10), [(10 * a + r * k, 10), (10 * (a + r) + 2 * r * k, 10), (10 * (a + r) - r * k, 10), (10 * (a + r) + k + 100, 10), (right + 100, 10)], f"The middle is {a + r}, and half of the length is {r}. {_f(f'{a + r} {sign} {r} {DOT} 0.{abs(k)}')}")
+
+
+def _est_test(rng: Rng) -> Made:
+    j, b, up = rng.int(1, 9), rng.int(20, 90), rng.pick((1, -1))
+    ask = f"Simpson's rule gives {_decimal(100 * b - up * 15 * j, 3)} for a piece as a whole, and {_decimal(b, 1)} for its two halves together. How large is the error of the second result, about?"
+    return _decimal_is(ask, j, 3, [(15 * j, 3), (5 * j, 3), (j, 2), (16 * j, 3), (3 * j, 3)], f"The difference, divided by 15: {_f(_over_text(_decimal(15 * j, 3), 15))}")
+
+
+def _est_share(rng: Rng) -> Made:
+    k, j, n = rng.int(1, 6), rng.int(1, 9), rng.pick((2, 4, 5, 8))
+    ask = f"An adaptive rule may be off by {_decimal(j * n, 4)} on a range that's {k * n} long. How much of that may a piece use that's {k} long?"
+    return _decimal_is(ask, j, 4, [(j * n, 4), (j * n * n, 4), (j, 3), (2 * j, 4), (j * n * 5, 5), (3 * j, 4)], f"The piece is {_f(_over(1, n))} of the range.")
+
+
+def _est_tail(rng: Rng) -> Made:
+    c, n = rng.int(1, 9), rng.pick((10, 20, 25, 40, 50, 100, 200))
+    ask = f"You cut off the area below {_f(_over_text(c, 'x^2'))} at {n}. How large is the tail that you leave out?"
+    return _vol_is(ask, (c, n), [(c, n * n), (c, 2 * n), (2 * c, n), (c, n + 1), (c * n, 1)], f"{_f(_over_text(c, 'x'))} at {n}")
+
+
+def _est_letter(rng: Rng) -> Made:
+    k, r, c, fold = rng.int(2, 9), rng.int(2, 12), rng.int(2, 9), rng.int(0, 1)
+    if fold:
+        ask = f"You take {_f('x = ' + _over(1, 'u'))} for an integral from {k} to infinity. {_f('u')} goes from 0 up to which number?"
+        return _vol_is(ask, (1, k), [(k, 1), (1, k * k), (1, 1), (2, k), (1, k + 1)], _f("u = " + _over(1, "x")))
+    ask = f"You take {_f('x = u^2')} for the integral of {_f(_over_text(c, ROOT + '{x}'))} from 0 to {r * r}. It turns into the area of a rectangle. How large is it?"
+    return _vol_is(ask, (2 * c * r, 1), [(c * r, 1), (2 * c * r * r, 1), (2 * c, 1), (2 * c + r, 1), (2 * c * r + c, 1)], f"The height is {2 * c}, and {_f('u')} goes from 0 to {r}.")
+
+
+def _est_grid(rng: Rng) -> Made:
+    n, d = rng.int(2, 10), rng.int(3, 5)
+    return _rest_is(f"A grid has {n} places in each direction. How many places does it have for a function with {d} letters?", n ** d, [n * d, n ** (d - 1), d ** n + 1, n ** (d + 1), n + d], _f(f"{n}^{d}"))
+
+
+def _est_afford(rng: Rng) -> Made:
+    k, d = rng.int(2, 10), rng.int(2, 5)
+    return _rest_is(f"You can afford {k ** d} places in all, for a grid with {d} letters. How many are that in each direction?", k, [k + 1, k * d, k + d + 1, k * k + 1], _f(f"{k}^{d} = {k ** d}"))
+
+
+def _est_hits(rng: Rng) -> Made:
+    n, v = rng.pick((50, 100, 200, 500)), rng.int(2, 40)
+    k = rng.int(n // 10, n - n // 10)
+    ask = f"A pond lies on a field of {v} km². You pick {n} random points of the field, and {k} of them are in the pond. How large is the pond, about, in km²?"
+    return _vol_is(ask, (k * v, n), [((n - k) * v, n), (k, n), (k * v, 2 * n), (n, k), (k * v + n, n)], _f(f"{_over(k, n)} {DOT} {v}"))
+
+
+def _est_more(rng: Rng) -> Made:
+    k, n = rng.int(2, 10), 100 * rng.int(1, 9)
+    ask = f"With {n} random points, a result is usually off by {_decimal(k * 2, 2)}. How many points do you need so that it's usually off by 0.02?"
+    return _rest_is(ask, n * k * k, [n * k, n * k * k * 2, n + 100 * k, n * k ** 3], f"The error has to get {k} times smaller, and it shrinks with the root. {_f(f'{n} {DOT} {k}^2')}")
+
+
+def _est_mean(rng: Rng) -> Made:
+    a, w = rng.int(0, 5), rng.int(2, 9)
+    v = [rng.int(1, 9) for _ in range(4)]
+    s = sum(v)
+    ask = f"You pick four random places between {a} and {a + w}. There, a function has the values {v[0]}, {v[1]}, {v[2]} and {v[3]}. What's your estimate for its integral over this range?"
+    return _vol_is(ask, (w * s, 4), [(s, 4), (w * s, 1), ((a + w) * s + 1, 4), (s, 1), (w * s + w, 4)], f"The mean, times the length: {_f(f'{w} {DOT} {_over(s, 4)}')}")
+
+
+RULE_NAMES = ("Trapezoids", "Simpson's rule", "Gauss's places", "Random points", "Short pieces near the difficult spot", "Both sides, with a large step")
+RULE_JOBS = (
+    ("A table has {n} values at uneven times, and you need the area below them.", 0), ("You add up a wave at {n} even places over exactly one full period.", 0),
+    ("A table has the exact heights of a smooth curve at the edges of {n} pairs of even strips, and you need the area below it.", 1), ("You know the area of the bottom, the middle and the top of a vase that's {n} cm high.", 1),
+    ("A function is smooth, each height takes {n} minutes to compute, and you may choose the places.", 2), ("You need {n} digits of the area below a very smooth function, with as few heights as possible.", 2),
+    ("You need an integral with {n} letters.", 3), ("You want the average of something over all positions of {n} particles.", 3),
+    ("A function is calm nearly everywhere, but it has one steep peak. You need its area with an error below 0.0{n}.", 4), ("A curve starts straight up and is almost flat later. You need its area up to {n}.", 4),
+    ("A shaky sensor reports a position {n} times per second, and you need the speed.", 5), ("Your {n} values are rounded to two decimals, and you need the slope in the middle.", 5))
+
+
+def _est_which(rng: Rng) -> Made:
+    text, i = rng.pick(RULE_JOBS)
+    others = [name for k, name in enumerate(RULE_NAMES) if k != i]
+    start = rng.int(0, 4)
+    why = ("They take any table, and for a full wave, their errors cancel.", "Parabolas fit smooth values at even steps, and the numbers 1, 4, 1 are all you need.", "They get the most out of each height.",
+           "Their error doesn't depend on the number of letters.", "That's where the work is needed.", "With a small step, only the noise would be left.")[i]
+    return {"prompt": f"{text.replace('{n}', str(rng.int(11, 40)))} What do you take?", "right": RULE_NAMES[i], "wrong": [others[(start + k) % 5] for k in range(3)], "why": why}
+
+
 #: Triangles with whole sides a < b, and an angle between them of 60° or 120°: a, b and the side across.
 SIXTY = ((3, 8, 7), (5, 8, 7), (7, 15, 13), (8, 15, 13), (5, 21, 19), (16, 21, 19))
 WIDE = ((3, 5, 7), (7, 8, 13), (5, 16, 19), (11, 24, 31), (7, 33, 37), (9, 15, 21))
@@ -15491,6 +15809,50 @@ KINDS: dict[str, Kind] = {
     "crv-hide": Kind("curves-through-points", "Which curve?", "intermediate", _crv_hide),
     "crv-choose": Kind("curves-through-points", "Which curve?", "entry", _crv_choose),
     "crv-which": Kind("curves-through-points", "Which curve?", "entry", _crv_which, typed=False),
+    "est-both": Kind("slopes-and-areas-from-numbers", "Slopes", "entry", _est_both),
+    "est-ahead": Kind("slopes-and-areas-from-numbers", "Slopes", "entry", _est_ahead),
+    "est-cube": Kind("slopes-and-areas-from-numbers", "Slopes", "intermediate", _est_cube),
+    "est-smaller": Kind("slopes-and-areas-from-numbers", "Slopes", "entry", _est_smaller),
+    "est-edge": Kind("slopes-and-areas-from-numbers", "Slopes", "intermediate", _est_edge),
+    "est-uneven": Kind("slopes-and-areas-from-numbers", "Slopes", "intermediate", _est_uneven),
+    "est-five": Kind("slopes-and-areas-from-numbers", "Slopes", "intermediate", _est_five),
+    "est-last": Kind("slopes-and-areas-from-numbers", "Slopes", "entry", _est_last),
+    "est-degree": Kind("slopes-and-areas-from-numbers", "Slopes", "entry", _est_degree),
+    "est-bend": Kind("slopes-and-areas-from-numbers", "Bends", "entry", _est_bend),
+    "est-line-up": Kind("slopes-and-areas-from-numbers", "Bends", "entry", _est_line_up),
+    "est-fourth": Kind("slopes-and-areas-from-numbers", "Bends", "advanced", _est_fourth),
+    "est-noise": Kind("slopes-and-areas-from-numbers", "Noise and steps", "intermediate", _est_noise),
+    "est-method": Kind("slopes-and-areas-from-numbers", "Noise and steps", "intermediate", _est_method),
+    "est-best": Kind("slopes-and-areas-from-numbers", "Noise and steps", "advanced", _est_best),
+    "est-mix": Kind("slopes-and-areas-from-numbers", "Better mixes", "intermediate", _est_mix),
+    "est-mix-order": Kind("slopes-and-areas-from-numbers", "Better mixes", "advanced", _est_mix_order),
+    "est-left": Kind("slopes-and-areas-from-numbers", "Better mixes", "intermediate", _est_left),
+    "est-order": Kind("slopes-and-areas-from-numbers", "Better mixes", "intermediate", _est_order),
+    "est-column": Kind("slopes-and-areas-from-numbers", "Better mixes", "advanced", _est_column),
+    "est-new": Kind("slopes-and-areas-from-numbers", "Better mixes", "entry", _est_new),
+    "est-piece": Kind("slopes-and-areas-from-numbers", "Areas", "entry", _est_piece),
+    "est-table": Kind("slopes-and-areas-from-numbers", "Areas", "intermediate", _est_table),
+    "est-even": Kind("slopes-and-areas-from-numbers", "Areas", "intermediate", _est_even),
+    "est-ride": Kind("slopes-and-areas-from-numbers", "Areas", "entry", _est_ride),
+    "est-middle": Kind("slopes-and-areas-from-numbers", "Areas", "intermediate", _est_middle),
+    "est-twice": Kind("slopes-and-areas-from-numbers", "Areas", "entry", _est_twice),
+    "est-simpson-mix": Kind("slopes-and-areas-from-numbers", "Areas", "intermediate", _est_simpson_mix),
+    "est-simpson": Kind("slopes-and-areas-from-numbers", "Areas", "entry", _est_simpson),
+    "est-simpson-long": Kind("slopes-and-areas-from-numbers", "Areas", "intermediate", _est_simpson_long),
+    "est-barrel": Kind("slopes-and-areas-from-numbers", "Areas", "intermediate", _est_barrel),
+    "est-gauss": Kind("slopes-and-areas-from-numbers", "Clever places", "intermediate", _est_gauss),
+    "est-exact": Kind("slopes-and-areas-from-numbers", "Clever places", "entry", _est_exact),
+    "est-move": Kind("slopes-and-areas-from-numbers", "Clever places", "intermediate", _est_move),
+    "est-test": Kind("slopes-and-areas-from-numbers", "Clever places", "intermediate", _est_test),
+    "est-share": Kind("slopes-and-areas-from-numbers", "Clever places", "entry", _est_share),
+    "est-tail": Kind("slopes-and-areas-from-numbers", "Clever places", "intermediate", _est_tail),
+    "est-letter": Kind("slopes-and-areas-from-numbers", "Clever places", "intermediate", _est_letter),
+    "est-grid": Kind("slopes-and-areas-from-numbers", "Many letters", "entry", _est_grid),
+    "est-afford": Kind("slopes-and-areas-from-numbers", "Many letters", "intermediate", _est_afford),
+    "est-hits": Kind("slopes-and-areas-from-numbers", "Many letters", "entry", _est_hits),
+    "est-more": Kind("slopes-and-areas-from-numbers", "Many letters", "intermediate", _est_more),
+    "est-mean": Kind("slopes-and-areas-from-numbers", "Many letters", "entry", _est_mean),
+    "est-which": Kind("slopes-and-areas-from-numbers", "Many letters", "entry", _est_which, typed=False),
     "angle-letter": Kind("angles", "Angles with a letter", "advanced", _angle_letter),
 }
 
