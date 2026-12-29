@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.91.3] - 2026-12-29
+
+### Fixed
+
+- The achievements page makes the cards of a set when you open it, and not before. 2.91.2 made them in quiet moments, and tens of thousands of folded elements still kept a slow phone busy as soon as something measured the page. On a slowed-down processor, the time it's blocked went from 370 to about 10 milliseconds. The browser's own search only finds achievements in sets that are open now.
+- The browser tests on GitHub install the `sparkquill` command again. One of them makes a new site with it, and failed after the checks were split into parts.
+
+### Changed
+
+- The page speed check prints how long each page is blocked, and says which browser it needs to see what GitHub sees.
+
 ## [2.91.2] - 2026-12-29
 
 ### Fixed
@@ -3312,7 +3323,8 @@ First release. SparkQuill replaces the Flask **QuizModel** app and the terminal 
 - No HTML injection sinks anywhere in the code, enforced by tests.
 - `referrer` set to `no-referrer`; no third-party requests of any kind.
 
-[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.2...HEAD
+[Unreleased]: https://github.com/EthicSyber/sparkquill/compare/v2.91.3...HEAD
+[2.91.3]: https://github.com/EthicSyber/sparkquill/compare/v2.91.2...v2.91.3
 [2.91.2]: https://github.com/EthicSyber/sparkquill/compare/v2.91.1...v2.91.2
 [2.91.1]: https://github.com/EthicSyber/sparkquill/compare/v2.91.0...v2.91.1
 [2.91.0]: https://github.com/EthicSyber/sparkquill/compare/v2.90.0...v2.91.0

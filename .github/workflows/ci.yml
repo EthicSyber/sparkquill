@@ -75,6 +75,11 @@ jobs:
         part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
+      # One test makes a new site with `sparkquill init` and builds it.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
       - uses: actions/setup-node@v7
         with:
           node-version: 22

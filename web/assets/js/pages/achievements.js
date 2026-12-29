@@ -1,7 +1,6 @@
 /** Achievements (achievements.html): what is unlocked, what is close, and what every one takes. */
 import { boot } from '../ui/shell.js';
 import { h, mount, $ } from '../ui/dom.js';
-import { whenIdle } from '../ui/idle.js';
 import { achievementCard, achievementPanel, tierLine } from '../ui/achievements.js';
 import { achievementProgress, achievementState, loadAchievements, nextUp, unlockReached } from '../core/achievements.js';
 import { loadProfile } from '../core/storage.js';
@@ -34,13 +33,12 @@ boot(async ({ store }) => {
   const sets = h('div');
   const ofSet = new Map(index.sets.map((set) => [set, []]));
   for (const a of list) ofSet.get(a.set).push(a);
-  let stopFilling = () => {};
 
   /**
-   * One set, folded. There are far too many cards to make them all before the page can be used, so a set gets
-   * its cards when it opens, or in a quiet moment, because the browser's search finds text in folded sets too.
+   * One set, folded. All cards together are tens of thousands of elements, and even folded ones cost a slow phone
+   * time whenever something measures the page. So a set gets its cards when it opens, and not before.
    */
-  function setBox(set, all, isShown, isOpen, later) {
+  function setBox(set, all, isShown, isOpen) {
     const cards = h('ul', { class: 'achievements' });
     const fill = () => {
       if (!cards.childElementCount)
@@ -50,7 +48,6 @@ boot(async ({ store }) => {
         );
     };
     if (isOpen) fill();
-    else later.push(fill);
     return h(
       'details',
       { class: 'achievement-set', id: set.id, open: isOpen, ontoggle: fill },
@@ -65,8 +62,6 @@ boot(async ({ store }) => {
   }
 
   function draw() {
-    stopFilling();
-    const later = [];
     const isShown = (a) => show.value === 'all' || (show.value === 'unlocked') === Boolean(a.day);
     const wanted = location.hash.slice(1);
     const groups = index.groups.map((group) => {
@@ -79,12 +74,11 @@ boot(async ({ store }) => {
             'section',
             { class: 'achievement-group' },
             h('h2', { class: 'section-title' }, group.title),
-            inGroup.map(({ set, all }) => setBox(set, all, isShown, set.id === wanted || show.value === 'unlocked', later)),
+            inGroup.map(({ set, all }) => setBox(set, all, isShown, set.id === wanted || show.value === 'unlocked')),
           )
         : null;
     });
     mount(sets, groups.some(Boolean) ? groups : h('p', { class: 'empty' }, 'Nothing here yet. Finish a lesson or clear a lab to unlock your first one.'));
-    stopFilling = whenIdle(later);
   }
 
   show.addEventListener('change', draw);

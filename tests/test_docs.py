@@ -74,6 +74,19 @@ def test_ci_runs_every_part_of_the_browser_tests():
     assert jobs.count("sparkquill build --out _site") == 1 and jobs.count("name: github-pages") == 3   # two downloads and the deploy's environment
 
 
+def test_ci_jobs_install_what_their_tests_call():
+    """The browser tests call `sparkquill`, and a job without it only fails on GitHub."""
+    jobs = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8").split("\njobs:\n")[1]
+    job = {name: text for name, text in re.findall(r"^  ([a-z]+):\n((?:(?:    .*)?\n)+)", jobs + "\n", re.M)}
+    calls = [p.name for p in sorted((ROOT / "tests" / "browser").glob("*.mjs")) if re.search(r"""(?:execFileSync|spawnSync|spawn)\('sparkquill'""", p.read_text(encoding="utf-8"))]
+    assert calls == ["starter.spec.mjs"] and "npm run test:browser" in job["browser"]
+    for name, text in job.items():
+        if "npm run test:browser" in text or re.search(r"run: sparkquill ", text):
+            assert re.search(r"actions/setup-python@.*pip install -e ", text, re.S), name
+        if re.search(r"run: npm (?:run|test)", text):
+            assert re.search(r"actions/setup-node@.*npm ci", text, re.S), name
+
+
 def test_package_ships_the_decks():
     """`python -m build` makes the wheel from the sdist, so both must carry decks/."""
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")

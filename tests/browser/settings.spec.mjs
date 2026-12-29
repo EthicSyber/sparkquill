@@ -69,6 +69,7 @@ test('a new theme and the list of shortcuts unlock an achievement each, once', a
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(toasts).toHaveCount(0);
   await open(page, 'achievements.html');
+  await page.getByRole('combobox', { name: /^Show/ }).selectOption('unlocked');
   await expect(page.locator('.achievement.is-unlocked')).toHaveCount(2);
 });
 
